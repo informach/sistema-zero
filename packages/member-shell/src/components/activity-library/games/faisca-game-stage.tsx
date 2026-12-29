@@ -761,6 +761,9 @@ function GameStage({
                   onClick={recomecar}
                 />
               )}
+              {desfazer && !programa ? (
+                <BotaoComFigura acao="desfazer" emPeNoCelular {...desfazer} />
+              ) : null}
             </>
           )
         }

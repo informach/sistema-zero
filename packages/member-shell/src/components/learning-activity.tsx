@@ -13,6 +13,7 @@ import { Button } from '@sistemazero/ui/button'
 import { usePecasDoKids } from '@sistemazero/ui/kids'
 import { CheckCircle2, Gamepad2, Hand, Lightbulb } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
+import { ehFacaVoce } from '../lib/passos-da-parte'
 import type { LessonBlockView } from '../lib/types'
 import { FaiscaGameMomentos } from './faisca-game-lesson'
 import { useLearningExecution } from './learning-execution-context'
@@ -313,17 +314,11 @@ function Activity({
   const set = (value: LearningAnswers) => change(value)
   /** O jogo da Faísca (seção "Faça você"): a rodada tem Zappy, dica e conferência próprios. */
   const faisca = a.type === 'faisca-game'
-  const facaVoce =
-    faisca &&
-    !(
-      kids &&
-      a.momentos.some(({ interaction }) =>
-        /^aula_(exp|ct|iv|aq|vs|rl)_/.test(interaction.config.mechanic),
-      )
-    )
-  // A missão usa o próprio rótulo Faça você na barra que acompanha a expansão.
+  const facaVoce = faisca && (!kids || ehFacaVoce(a))
+  // A missão usa o próprio rótulo Faça você na barra que acompanha a expansão. Quando só um dos
+  // momentos é no computador, quem escolhe entre a barra e o cabeçalho é o momento aberto.
   const naBarra =
-    kids && faisca && a.momentos.every((m) => m.interaction.config.mechanic === 'simulador')
+    kids && faisca && a.momentos.some((m) => m.interaction.config.mechanic === 'simulador')
   const rotulo = (
     <p
       className={`sz-lesson-chip inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary${naBarra ? ' kids-unit-verde' : ''}`}
@@ -385,6 +380,7 @@ function Activity({
       {a.type === 'faisca-game' && (
         <FaiscaGameMomentos
           rotulo={naBarra ? rotulo : undefined}
+          cabecalho={naBarra ? header : undefined}
           activity={a}
           answers={answers}
           result={result}
