@@ -27,7 +27,7 @@ function entity(entityId: number, extra: Partial<EntityStateView> = {}): EntityS
 
 function snapshot(
   tick: number,
-  entities: EntityStateView[],
+  entities: readonly EntityStateView[],
   extra: Partial<ConfirmedSnapshot> = {},
 ): ConfirmedSnapshot {
   return {
