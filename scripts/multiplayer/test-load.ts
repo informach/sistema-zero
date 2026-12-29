@@ -52,6 +52,11 @@ const mode = argument('mode', 'carga') as
   | 'deltas'
 const protocol = Number(argument('protocolo', '2')) === 1 ? 1 : 2
 const outDir = resolve(argument('out', '.cache/multiplayer-carga')!)
+/**
+ * Diagnóstico do soak: `arquivo` guarda os checkpoints num diretório comum aos nós, sem o S3 local
+ * (o mesmo `FileCheckpointStore` dos testes), para separar a memória do cliente S3 da do resto.
+ */
+const storage = argument('armazenamento', 's3') === 'arquivo' ? 'arquivo' : 's3'
 const duration = Number(argument('duration', '180'))
 const levels = (argument('rooms', '4,8,10,20,30,100') ?? '').split(',').map(Number)
 const workers = Number(argument('workers', '3'))
@@ -70,9 +75,11 @@ const outcomes: StageOutcome[] = []
 
 async function withStack<T>(work: (stack: LoadStack) => Promise<T>, nodes = 2): Promise<T> {
   const stack = await LoadStack.create()
+  const checkpointDir =
+    storage === 'arquivo' ? await mkdtemp(join(tmpdir(), 'mp-carga-checkpoints-')) : null
   try {
     for (const name of ['a', 'b', 'c', 'd'].slice(0, nodes)) {
-      const node = await stack.startNode(name)
+      const node = await stack.startNode(name, checkpointDir ? { checkpointDir } : {})
       await stack.startGateway(name, node)
     }
     return await work(stack)
