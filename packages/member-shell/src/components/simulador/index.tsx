@@ -11,7 +11,12 @@ import {
   type SimPlay,
   type VirtualFile,
 } from '@sistemazero/core/activity-games/simulador'
-import { BarraDoComputador, Computador, ProgramasDaMesa } from '@sistemazero/ui/kids/computador'
+import {
+  AltoDoComputador,
+  BarraDoComputador,
+  Computador,
+  ProgramasDaMesa,
+} from '@sistemazero/ui/kids/computador'
 import {
   type ComponentType,
   type ReactNode,
@@ -24,7 +29,7 @@ import {
 } from 'react'
 import { usePedidoDaVez } from '../activity-library/games/explorador/pedido-da-vez'
 import type { ExploradorGameProps } from '../activity-library/games/explorador/tipos'
-import { Botao, Cabecalho, desde, Passos } from '../kids'
+import { Botao, desde, Passos } from '../kids'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { Arquivos, Lixeira } from './arquivos'
 import { Ajustes, Calculadora, Mensagens } from './avulsos'
@@ -255,18 +260,24 @@ function Mesa({
   const comCalculadora = aVista.length > 1 && aVista.includes('Calculadora')
   const pedido = convite ?? pedidoDoPasso(c, s)?.pergunta ?? c.goal
   const dito = recado || pedido
-  const orientacao = livre?.aviso || recado || (!emUso ? c.goal : '')
+  const convida = emUso ? '' : c.goal
+  const novidade = livre?.aviso || recado
+  const orientacao = novidade || convida
   // Numa missão, a prática pega a tela inteira. No uso livre ela abre na página, como os outros
   // programas, e quem aumenta é o botão da barra.
   const praticaCheia = emPratica && !livre
   return (
     <div className="kz-missao-do-pc" data-band={faixa}>
       {livre && !ampliado ? (
-        <Cabecalho
-          className="kz-alto-do-pc"
-          titulo={c.title}
-          frase={<span role="status">{orientacao}</span>}
-          ouvir={orientacao ? [c.title, orientacao] : [c.title]}
+        <AltoDoComputador
+          nome={c.title}
+          frase={convida}
+          recado={novidade}
+          ouvir={
+            <ZappyOuvirButton
+              textos={[c.title, convida, novidade].filter((texto): texto is string => !!texto)}
+            />
+          }
           voltar={livre.voltar}
           apoios={livre.apoios}
         />

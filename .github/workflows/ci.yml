@@ -1739,6 +1739,7 @@ jobs:
           node packages/community-kids/tests/galerias-browser.mjs
           node packages/community-kids/tests/ajuda-ao-lado-browser.mjs
           node packages/community-kids/tests/sonora-browser.mjs
+          node packages/community-kids/tests/meu-computador-browser.mjs
           node packages/community-kids/tests/galerias-de-verdade-browser.mjs
           node packages/community-kids/tests/avisos-browser.mjs
           node packages/community-kids/tests/entrada-browser.mjs

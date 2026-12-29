@@ -2,8 +2,9 @@
 
 import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import { clsx } from 'clsx'
-import { LayoutGrid, Maximize2, Minimize2, Wifi, WifiOff } from 'lucide-react'
+import { LayoutGrid, Maximize2, Minimize2, Monitor, Wifi, WifiOff } from 'lucide-react'
 import { type ReactNode, useLayoutEffect, useRef } from 'react'
+import { Placa } from '../biblioteca'
 import { Desenho } from '../icone'
 import { fundoDoPalco, type LugarDoPalco } from '../jogo/fundos'
 import { Ladrilho } from '../ladrilho'
@@ -26,6 +27,41 @@ const PAREDE: Record<AgeBand, LugarDoPalco> = {
   arquiteto: 'festival',
   visionario: 'festival',
   realizador: 'sala',
+}
+
+/**
+ * O alto da página do Meu Computador, com as peças do alto das outras ferramentas: a volta, a
+ * plaquinha com o nome, o Ouvir e os Apoios. O `recado` é o que acabou de acontecer.
+ */
+export function AltoDoComputador({
+  nome,
+  frase,
+  recado,
+  voltar,
+  ouvir,
+  apoios,
+}: {
+  nome: string
+  /** O que fazer agora. Com um programa aberto não há frase: quem fala é a janela dele. */
+  frase?: string
+  recado?: string
+  voltar?: ReactNode
+  ouvir?: ReactNode
+  apoios?: ReactNode
+}) {
+  return (
+    <header className="kz-galeria__alto kz-alto-do-pc">
+      <div className="kz-linha">
+        {voltar}
+        <Placa nome={nome} lugar={frase} cor="verde" icone={Monitor} />
+        {ouvir}
+      </div>
+      <p role="status" className="kz-alto-do-pc__recado">
+        {recado}
+      </p>
+      <div className="kz-galeria__lado">{apoios}</div>
+    </header>
+  )
 }
 
 /**

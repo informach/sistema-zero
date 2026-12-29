@@ -4628,7 +4628,9 @@
   .kz-placa .kz-ladrilho {
     display: none;
   }
-  :is([data-band="faisca"], [data-band="explorador"], .kz-galeria) .kz-placa .kz-ladrilho {
+  :is([data-band="faisca"], [data-band="explorador"], .kz-galeria, .kz-alto-do-pc)
+    .kz-placa
+    .kz-ladrilho {
     display: grid;
   }
 
