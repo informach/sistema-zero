@@ -196,7 +196,7 @@ export async function importedConversationSourceFixture(
     action: 'activate',
     expectedVersion: 1,
     plans: captured
-      .filter((item, i) => i === 0 || captured[i - 1]?.plan.id !== item.plan.id)
+      .filter((item, i, items) => i === 0 || items[i - 1]?.plan.id !== item.plan.id)
       .map((item) => ({
         planId: item.plan.id,
         expectedPlanHash: item.plan.sourceHash,
