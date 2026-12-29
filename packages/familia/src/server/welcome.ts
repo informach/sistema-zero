@@ -8,6 +8,7 @@ import {
 import type { SessionUser } from '@sistemazero/member-shell/lib/types'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
+import { proximoPasso } from '@/lib/welcome-next'
 
 /**
  * As boas-vindas do adulto no Sistema Zero Família (proposta Família, 1.8): cada adulto completa
@@ -47,10 +48,13 @@ export const WelcomeBodySchema = z.strictObject({
   requestId: z.uuid(),
 })
 
-/** Para onde vai quem termina: quem marcou acompanhar uma criança vai cadastrá-la; os outros, ao
- *  Início (que, sem perfil de criança, é todo da pessoa). */
-export function welcomeDestination(audience: AdultPublicIdentityView['welcomeAudience']): string {
-  return audience === 'me_and_child_now' ? '/minha-familia/criancas/nova' : '/'
+/* Links de retorno e edição são tratados na tela. Aqui vale a escolha do primeiro acesso. */
+export function welcomeDestination(
+  audience: AdultPublicIdentityView['welcomeAudience'],
+  purposes?: AdultPublicIdentityView['welcomePurposes'],
+): string {
+  return proximoPasso({ returnTo: null, editar: false, audience, purposes: new Set(purposes) })
+    .destino
 }
 
 function refuse(code: string, status: number, message?: string) {
@@ -107,7 +111,7 @@ export function createWelcomeRoute(deps: WelcomeDeps) {
           ok: true,
           identity: identity.data,
           // A resposta DE AGORA decide o próximo passo; quem pulou vai ao Início.
-          next: welcomeDestination(welcomeAudience),
+          next: welcomeDestination(welcomeAudience, welcomePurposes),
         },
         { headers: { 'cache-control': 'private, no-store' } },
       )

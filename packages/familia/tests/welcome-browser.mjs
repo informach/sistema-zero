@@ -47,7 +47,16 @@ await runFamiliaComponentBrowser(
             },
             400,
           )
-        return send({ ok: true, next: '/minha-familia/criancas/nova' })
+        const first = body.welcomePurposes?.find((p) => p !== 'acompanhar')
+        const next =
+          body.welcomeAudience === 'me_and_child_now'
+            ? '/minha-familia/criancas/nova'
+            : first === 'criar'
+              ? '/criar'
+              : first === 'aprender'
+                ? '/aprender'
+                : '/'
+        return send({ ok: true, next })
       }
       // Lote 7: o passo 3 lê as preferências da conta e grava só o que mudou.
       if (url.pathname === '/api/members/preferences') {
@@ -63,13 +72,13 @@ await runFamiliaComponentBrowser(
   async ({ page, origin, artifacts, assertFonts }) => {
     await page.setViewportSize({ width: 1280, height: 900 })
     await page.goto(`${origin}/boas-vindas`)
-    await page.getByRole('heading', { name: 'Boas-vindas!' }).waitFor()
+    await page.getByRole('heading', { name: 'Boas-vindas, Mariana!' }).waitFor()
     await assertFonts()
     await conferirEspacos(page)
     await page.screenshot({ path: join(artifacts, 'boas-vindas-1280.png'), fullPage: true })
 
     // Sem apelido: o erro fica preso ao campo e nada vai ao servidor.
-    await page.getByRole('button', { name: 'Começar' }).click()
+    await page.getByRole('button', { name: 'Ir para o Início' }).click()
     const nickname = page.getByLabel('Apelido público')
     assert.equal(await nickname.getAttribute('aria-invalid'), 'true')
     assert.equal(await nickname.evaluate((el) => el === document.activeElement), true)
@@ -77,21 +86,18 @@ await runFamiliaComponentBrowser(
 
     // Nome completo como apelido: a mesma frase do Auth aparece no campo, antes do envio.
     await nickname.fill('mariana costa')
-    await page.getByRole('button', { name: 'Começar' }).click()
+    await page.getByRole('button', { name: 'Ir para o Início' }).click()
     await page.getByText('Escolha um apelido diferente do seu nome completo.').waitFor()
     assert.equal(posts.length, 0, 'a régua local já barra o nome completo')
 
     await nickname.fill('Lua Criadora')
     assert.equal(await nickname.getAttribute('aria-invalid'), null, 'o erro sai ao corrigir')
-    await page.getByText('Disponível. É assim que os outros adultos vão ver você.').waitFor()
+    await page.getByText(/Prévia na Comunidade/).waitFor()
     // Lote 7, passo 3: "Texto maior" vale na hora (o <html> ganha a marca).
     await page.getByRole('switch', { name: 'Texto maior' }).click()
     assert.equal(await page.evaluate(() => document.documentElement.dataset.szTextoMaior), 'true')
-    await page.getByText('Acompanhar uma criança', { exact: true }).click()
-    assert.equal(
-      await page.getByRole('checkbox', { name: /Acompanhar uma criança/ }).isChecked(),
-      true,
-    )
+    await page.getByText('Acompanhar no Kids', { exact: true }).click()
+    assert.equal(await page.getByRole('checkbox', { name: /Acompanhar no Kids/ }).isChecked(), true)
 
     await page.setViewportSize({ width: 390, height: 844 })
     await conferirEspacos(page)
@@ -104,7 +110,7 @@ await runFamiliaComponentBrowser(
 
     await Promise.all([
       page.waitForURL((url) => url.pathname === '/minha-familia/criancas/nova'),
-      page.getByRole('button', { name: 'Começar' }).click(),
+      page.getByRole('button', { name: 'Ir para o cadastro no Kids' }).click(),
     ])
     assert.deepEqual(prefs, [{ platform: { version: 1, largeText: true } }])
     assert.equal(posts.length, 1)
@@ -115,6 +121,82 @@ await runFamiliaComponentBrowser(
     assert.deepEqual(sent.welcomePurposes, ['acompanhar'])
     assert.equal(sent.firstName, 'Mariana')
     assert.equal(sent.expectedVersion, 0)
+
+    async function abrir(next = '') {
+      await page.setViewportSize({ width: 1280, height: 900 })
+      await page.goto(`${origin}/boas-vindas${next ? `?next=${encodeURIComponent(next)}` : ''}`)
+      await page.getByRole('heading', { name: 'Boas-vindas, Mariana!' }).waitFor()
+      await page.getByLabel('Apelido público').fill('Lua Azul')
+    }
+
+    async function foto(nome, width) {
+      await page.setViewportSize({ width, height: 850 })
+      await page.evaluate(async () => {
+        document.activeElement?.blur()
+        await document.fonts.ready
+        await Promise.all(Array.from(document.images, (image) => image.decode()))
+      })
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), nome)
+      await page.screenshot({ path: join(artifacts, `${nome}-${width}.png`), fullPage: true })
+    }
+
+    async function continuar(acao, destino, publico) {
+      const antes = posts.length
+      await Promise.all([
+        page.waitForURL(origin + destino),
+        page.getByRole('button', { name: acao, exact: true }).click(),
+      ])
+      assert.equal(posts.length, antes + 1)
+      assert.equal(posts.at(-1).welcomeAudience, publico)
+    }
+
+    await abrir()
+    await page.getByText('Aprender para mim', { exact: true }).click()
+    await foto('formacao', 1280)
+    await foto('formacao', 390)
+    await continuar('Ver cursos e trilhas', '/aprender', 'just_me')
+
+    await abrir()
+    await page.getByText('Acompanhar no Kids', { exact: true }).click()
+    await foto('kids', 1280)
+    await foto('kids', 390)
+    await page.getByRole('radio', { name: /Mais tarde/ }).check()
+    await page.getByText('Aprender para mim', { exact: true }).click()
+    await foto('mais-tarde', 1280)
+    await foto('mais-tarde', 390)
+    await continuar('Ver cursos e trilhas', '/aprender', 'child_later')
+    assert.deepEqual(posts.at(-1).welcomePurposes, ['acompanhar', 'aprender'])
+
+    await abrir()
+    await page.getByText('Criar um projeto', { exact: true }).click()
+    await page.getByText('Aprender para mim', { exact: true }).click()
+    await foto('criar', 1280)
+    await foto('criar', 390)
+    await continuar('Explorar ferramentas', '/criar', 'just_me')
+    assert.deepEqual(posts.at(-1).welcomePurposes, ['criar', 'aprender'])
+
+    for (const [nome, next, acao] of [
+      ['vivi', '/cursos/como-ajudar-seu-filho-autista-nas-frustracoes/comecar', 'Ir para a aula'],
+      ['helena', '/cursos/transformando-o-vilao-em-aliado', 'Abrir meu curso'],
+      [
+        'assinatura',
+        '/conta/assinar?plano=mensal&porta=kids&indicacao=ABC123',
+        'Continuar para a assinatura',
+      ],
+    ]) {
+      await abrir(next)
+      assert.equal(await page.getByRole('checkbox').count(), 0)
+      assert.equal(await page.getByRole('switch').count(), 0)
+      if (nome !== 'assinatura')
+        await page.getByText(nome === 'vivi' ? /Curso com a Vivi/ : /Curso com a Helena/).waitFor()
+      await foto(nome, 1280)
+      await foto(nome, 390)
+      await page.locator('summary').click()
+      assert.equal(await page.getByRole('switch').count(), 3)
+      await foto(nome, 320)
+      await continuar(acao, next.replace('ABC123', 'abc123'), null)
+      assert.equal(posts.at(-1).welcomePurposes, undefined)
+    }
   },
 )
 console.log('Boas-vindas: apelido conferido, resposta opcional e próximo passo certo.')

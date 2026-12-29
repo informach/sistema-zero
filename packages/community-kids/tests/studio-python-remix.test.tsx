@@ -25,6 +25,9 @@ const { KidsSpaceViewClient } = await import('../src/components/kids/kids-space-
 const originalFetch = globalThis.fetch
 const idbDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB')
 Object.defineProperty(globalThis, 'indexedDB', { value: new IDBFactory(), configurable: true })
+// Carregar o importador real junto às demais dependências da suíte. O clique ainda
+// precisa autorizar, importar e persistir uma cópia nova no espaço do perfil.
+await import('@sistemazero/studio/project-import')
 afterAll(() => {
   if (idbDescriptor) Object.defineProperty(globalThis, 'indexedDB', idbDescriptor)
   else Reflect.deleteProperty(globalThis, 'indexedDB')
@@ -37,6 +40,10 @@ afterEach(() => {
 })
 
 async function setup(kind: 'classic' | 'pro' = 'classic') {
+  // A gravação no IndexedDB termina com a navegação da própria cópia.
+  // Aguardar esse evento em vez de consultar o DOM repetidamente.
+  const navigation = Promise.withResolvers<void>()
+  push.mockImplementation(() => navigation.resolve())
   const f = await pythonEnvironmentFixture(kind)
   if (f.project.kind === 'classic') f.project.publication = { playId: crypto.randomUUID() }
   else f.project.proMeta.publication = { playId: crypto.randomUUID() }
@@ -191,6 +198,11 @@ async function setup(kind: 'classic' | 'pro' = 'classic') {
   }
   return {
     ...f,
+    async expectStudio() {
+      await act(async () => navigation.promise)
+      expect(push).toHaveBeenCalledTimes(1)
+      expect(push).toHaveBeenCalledWith('/estudio')
+    },
     viewerId,
     requests,
     props,
@@ -244,7 +256,7 @@ for (const kind of ['classic', 'pro'] as const)
       { wrapper: naFaixa('construtor') },
     )
     await fazerAMinhaVersao()
-    await waitFor(() => expect(push).toHaveBeenCalledWith('/estudio'))
+    await f.expectStudio()
     const copies = await listAllProjects(getProjectStorageScope(f.viewerId))
     expect(copies).toHaveLength(1)
     expect(copies[0]?.id).not.toBe(f.project.id)
@@ -284,7 +296,7 @@ test('legacy JavaScript remix keeps its source and does not request a Python per
   f.play(async () => Response.json(source))
   render(<KidsSpaceViewClient {...f.props} />, { wrapper: naFaixa('construtor') })
   await fazerAMinhaVersao()
-  await waitFor(() => expect(push).toHaveBeenCalledWith('/estudio'))
+  await f.expectStudio()
   const copies = await listAllProjects(getProjectStorageScope(f.viewerId))
   expect(copies).toHaveLength(1)
   const copy = await loadSanitizedProjectById(copies[0]!.id, getProjectStorageScope(f.viewerId))
@@ -405,7 +417,7 @@ test('equivalent refreshed remix rights preserve a pending operation', async () 
   await act(async () => {
     finish(Response.json(f.options))
   })
-  await waitFor(() => expect(push).toHaveBeenCalledWith('/estudio'))
+  await f.expectStudio()
   expect(await listAllProjects(getProjectStorageScope(f.viewerId))).toHaveLength(1)
 })
 

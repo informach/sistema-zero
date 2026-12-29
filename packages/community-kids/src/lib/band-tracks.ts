@@ -46,7 +46,15 @@ export function itemHref(item: LearnerTrackItemView, from?: string): string | nu
     // A etapa biblioteca inteira (Marco B) abre a lista das atividades dela, dentro da trilha.
     const trackId =
       'trackId' in item && typeof item.trackId === 'string' ? item.trackId : trackOfOrigin(from)
-    return trackId ? libraryStepHref(trackId, item.id) : null
+    if (!trackId) return null
+    // A trilha já trouxe o destino do desafio. Evita abrir outra página só para
+    // redirecionar. A ficha continua conferindo revisão e licença no servidor.
+    const library = item.library
+    if (library?.libraryId === item.id && library.total === 1 && library.activities.length === 1) {
+      const [only] = library.activities
+      if (only) return libraryActivityHref(trackId, item.id, only)
+    }
+    return libraryStepHref(trackId, item.id)
   }
   if (item.kind === 'course')
     return item.slug ? `/cursos/${item.slug}${from ? `?de=${encodeURIComponent(from)}` : ''}` : null

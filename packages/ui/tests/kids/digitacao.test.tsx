@@ -20,9 +20,11 @@ import {
   trocou,
 } from '../../src/kids/computador/fala-da-digitacao'
 import { precisao, ritmo } from '../../src/kids/computador/historico-digitacao'
+import { RodadaDeDigitacao } from '../../src/kids/computador/rodada-de-digitacao'
 import { TecladoDoPc } from '../../src/kids/computador/teclado'
 import {
   alvoDe,
+  corDoDedo,
   fileirasDa,
   maoDoShift,
   marks,
@@ -188,6 +190,71 @@ test('a Faísca só vê as vogais ou os três números, com uma tecla acesa', ()
     expect(tela.match(/<button/g)?.length).toBe(n)
     expect(tela.match(/data-da-vez/g)?.length).toBe(1)
   }
+})
+
+test('a Faísca mostra as duas mãos e marca só o dedo da tecla atual, inclusive no computador', () => {
+  const rodada = (frase: string, noPrograma: boolean, feita = false) =>
+    renderToStaticMarkup(
+      <RodadaDeDigitacao
+        faixa="faisca"
+        nivel={1}
+        frase={frase}
+        ativo
+        noPrograma={noPrograma}
+        feita={feita}
+        som={() => {}}
+        onPedido={() => {}}
+        onResposta={() => {}}
+        onFim={() => {}}
+      />,
+    )
+  for (const noPrograma of [false, true]) {
+    for (const [frase, dedo, nome] of [
+      ['a', 0, 'Mindinho esquerdo'],
+      ['eu', 2, 'Médio esquerdo'],
+      ['i', 7, 'Médio direito'],
+      ['o', 8, 'Anelar direito'],
+      ['u', 6, 'Indicador direito'],
+      ['1', 0, 'Mindinho esquerdo'],
+      ['2', 1, 'Anelar esquerdo'],
+      ['3', 2, 'Médio esquerdo'],
+    ] as const) {
+      const tela = rodada(frase, noPrograma)
+      const maos = tela.match(/<svg class="kz-dig-mao".*?<\/svg>/g) ?? []
+      expect(maos).toHaveLength(2)
+      expect(maos[dedo < 5 ? 0 : 1]).toContain(`fill="${corDoDedo(dedo)}"`)
+      expect(maos[dedo < 5 ? 0 : 1]).toContain(`data-dedo-ativo="${dedo}"`)
+      expect(maos[dedo < 5 ? 1 : 0]).not.toContain('data-dedo-ativo')
+      expect(tela).toContain(`${frase.charAt(0).toUpperCase()} · ${nome}`)
+    }
+    const fim = rodada('eu', noPrograma, true)
+    expect(fim).not.toContain('data-da-vez')
+    expect(fim).not.toContain('data-dedo-ativo')
+  }
+})
+
+test('as duas mãos permanecem em todas as faixas, a pista inicial depende do nível', () => {
+  for (const faixa of FAIXAS)
+    for (const nivel of [1, 2, 3, 4])
+      for (const ajuda of [false, true]) {
+        const tela = renderToStaticMarkup(
+          <RodadaDeDigitacao
+            faixa={faixa}
+            nivel={nivel}
+            frase="eu"
+            ativo
+            ajuda={ajuda}
+            som={() => {}}
+            onPedido={() => {}}
+            onResposta={() => {}}
+            onFim={() => {}}
+          />,
+        )
+        expect(tela.match(/class="kz-dig-mao"/g)).toHaveLength(2)
+        expect(tela.includes('data-dedo-ativo="2"')).toBe(nivel === 1 || ajuda)
+        expect(tela.includes('data-da-vez')).toBe(nivel === 1 || ajuda)
+        expect(tela.includes('Médio')).toBe(nivel === 1 || ajuda)
+      }
 })
 
 test('cada faixa vê o teclado que a frase pede', () => {

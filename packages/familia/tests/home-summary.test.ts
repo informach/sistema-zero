@@ -24,7 +24,7 @@ function crianca(
 
 describe('a frase das decisões', () => {
   test('por extenso até dez, no singular com uma', () => {
-    expect(decisoesFrase(0)).toBe('Nada esperando por você hoje.')
+    expect(decisoesFrase(0)).toBe('Tudo em dia com as decisões da família.')
     expect(decisoesFrase(1)).toBe('Uma decisão espera por você.')
     expect(decisoesFrase(2)).toBe('Duas decisões esperam por você.')
     expect(decisoesFrase(3)).toBe('Três decisões esperam por você.')
@@ -57,23 +57,23 @@ describe('a frase-resumo do Início', () => {
         children: [crianca('Theo', { days: 4 }), crianca('Sofia', { days: 1 })],
         course: COURSE,
       }),
-    ).toBe('Nada esperando por você hoje. Theo e Sofia estudaram nesta semana.')
+    ).toBe('Tudo em dia com as decisões da família. Theo e Sofia estudaram nesta semana.')
   })
 
   test('uma criança diz em quantos dias (InicioUmaCrianca)', () => {
     expect(
       homeSummary({ decisions: 0, children: [crianca('Theo', { days: 4 })], course: COURSE }),
-    ).toBe('Nada esperando por você hoje. Theo estudou em 4 dias nesta semana.')
+    ).toBe('Tudo em dia com as decisões da família. Theo estudou em 4 dias nesta semana.')
     expect(
       homeSummary({ decisions: 0, children: [crianca('Theo', { days: 1 })], course: COURSE }),
-    ).toBe('Nada esperando por você hoje. Theo estudou em 1 dia nesta semana.')
+    ).toBe('Tudo em dia com as decisões da família. Theo estudou em 1 dia nesta semana.')
     expect(
       homeSummary({
         decisions: 0,
         children: [crianca('Theo', { lessons: 1, usage: false })],
         course: COURSE,
       }),
-    ).toBe('Nada esperando por você hoje. Theo estudou nesta semana.')
+    ).toBe('Tudo em dia com as decisões da família. Theo estudou nesta semana.')
   })
 
   test('só quem estudou entra', () => {
@@ -85,7 +85,7 @@ describe('a frase-resumo do Início', () => {
       }),
     ).toBe('Uma decisão espera por você. Theo estudou em 2 dias nesta semana.')
     expect(homeSummary({ decisions: 0, children: [crianca('Sofia')], course: COURSE })).toBe(
-      'Nada esperando por você hoje.',
+      'Tudo em dia com as decisões da família.',
     )
   })
 
@@ -97,7 +97,7 @@ describe('a frase-resumo do Início', () => {
         course: COURSE,
       }),
     ).toBe(
-      'Nada esperando por você hoje. A semana de Sofia não carregou, tente de novo daqui a pouco.',
+      'Tudo em dia com as decisões da família. A semana de Sofia não carregou, tente de novo daqui a pouco.',
     )
     expect(
       homeSummary({
@@ -106,7 +106,7 @@ describe('a frase-resumo do Início', () => {
         course: COURSE,
       }),
     ).toBe(
-      'Nada esperando por você hoje. As semanas de Theo e Sofia não carregaram, tente de novo daqui a pouco.',
+      'Tudo em dia com as decisões da família. As semanas de Theo e Sofia não carregaram, tente de novo daqui a pouco.',
     )
   })
 

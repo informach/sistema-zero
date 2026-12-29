@@ -15,7 +15,6 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { nextItem } from '@/lib/band-tracks'
 import { savePlatformPreference } from '@/lib/save-platform-preference'
-import { TresPassos } from '../aprender/como-aprender'
 import { ChamarAdulto } from '../moldura/chamar-adulto'
 import { AltoDaTrilha } from './alto'
 import { type DesafioDaTrilha, IrAlem, Metas, PremioDaTrilha, ProximaSugestao } from './ao-lado'
@@ -124,16 +123,6 @@ export function Trilha({
   return (
     <div className="kz-trilha">
       {alto}
-      {faixa === 'construtor' || faixa === 'inventor' ? (
-        <Cartao
-          como="section"
-          aria-label="Como aprender nesta trilha"
-          className="flex flex-col gap-[calc(var(--fx-vao)*0.45)]"
-        >
-          <p className="kz-apoio m-0">Como aprender nesta trilha</p>
-          <TresPassos faixa={faixa} />
-        </Cartao>
-      ) : null}
       {desde(faixa, 'arquiteto') ? (
         <div className="grid items-start gap-[calc(var(--fx-vao)*1.1)] xl:grid-cols-[minmax(0,1fr)_18.75rem]">
           <div className="flex min-w-0 flex-col gap-(--fx-vao)">{conteudo}</div>

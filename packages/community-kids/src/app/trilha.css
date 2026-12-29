@@ -989,3 +989,44 @@
   width: 1.2em;
   height: 1.2em;
 }
+
+/* Na Faísca a apresentação da trilha tem a sua própria escala, distinta da retomada de aula. */
+@media (width >= 64rem) {
+  [data-band="faisca"] .kz-destaque:has(#aprender-agora) {
+    & .kz-destaque__texto {
+      padding: 2.25rem 1.5rem 2.5rem 2.75rem;
+    }
+    & .kz-destaque__sobre {
+      gap: 0.875rem;
+    }
+    & .kz-destaque__figura {
+      width: 6.5rem;
+      height: 6.5rem;
+    }
+    & .kz-destaque__sobre > p,
+    & .kz-destaque__titulo {
+      line-height: 1.08;
+    }
+    & .kz-destaque__acoes {
+      gap: 1rem;
+    }
+    & .kz-bolinhas {
+      --kz-lado: 2.875rem;
+      --kz-entre: 1.875rem;
+      & > i[data-estado="agora"] {
+        width: 3.75rem;
+      }
+    }
+  }
+}
+
+@media (width >= 64rem) {
+  [data-band="inventor"] .kz-destaque[data-lugar="curso"] .kz-selo--materia {
+    min-height: 0;
+    padding: 0.3em 1em 0.3em 0.35em;
+    gap: 0.55em;
+    & > .kz-ladrilho {
+      --kz-lado: calc(var(--fx-ladrilho) * 0.7);
+    }
+  }
+}

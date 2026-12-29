@@ -342,3 +342,43 @@ describe('os modelos do Molda e as ideias do Pensa (19/12/2026)', () => {
       ])
     })
 })
+
+test('as músicas do Sonora (29/12/2026): só o lado da criança, no endereço delas', async () => {
+  const calls: string[] = []
+  const rotas = createStudioGameMarksRoutes({
+    session: { getSession: async () => child },
+    gateway: {
+      gatewayFetch: async (path, options) => {
+        calls.push(`${options.method} ${path}`)
+        return {
+          status: 200,
+          body:
+            options.method === 'GET'
+              ? { removed: [], renames: [] }
+              : {
+                  id: markId,
+                  itemId: 'm1',
+                  removedAt: '2026-12-29T10:00:00.000Z',
+                  expiresAt: '2027-01-28T10:00:00.000Z',
+                },
+        }
+      },
+    },
+    tool: 'sonora',
+  })
+  const ver = { 'x-sz-viewer': profileId }
+  const url = 'http://kids.test/api/criacoes/musicas-do-sonora'
+  expect((await rotas.list.GET(new Request(url, { headers: ver }))).status).toBe(200)
+  const tirada = await rotas.remove.POST(
+    new Request(`${url}/tirados`, {
+      method: 'POST',
+      headers: ver,
+      body: JSON.stringify({ itemId: 'm1', name: 'Festa' }),
+    }),
+  )
+  expect(tirada.status).toBe(200)
+  expect(calls).toEqual([
+    'GET /members/sonora-song-marks',
+    'POST /members/sonora-song-marks/removed',
+  ])
+})

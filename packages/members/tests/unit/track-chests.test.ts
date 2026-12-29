@@ -6,7 +6,9 @@ import {
   unitChestView,
 } from '../../src/application/band-tracks/learner-tracks.service'
 import { NativeOwnGamificationService } from '../../src/application/gamification/native-own-gamification.service'
+import type { LearningCourseRequest } from '../../src/application/learning/learning-course-authorization'
 import type { OpenableTrackItem } from '../../src/domain/band-tracks/band-tracks'
+import type { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
 import { UnitNotCompletedError } from '../../src/domain/gamification/gamification.errors'
 import { trackChestEvents } from '../../src/domain/gamification/learning-awards'
@@ -44,7 +46,13 @@ const item = (id: string, extra: Partial<OpenableTrackItem> = {}): OpenableTrack
 function montar(
   unit: { state: 'fechado' | 'pronto' | 'aberto' },
   plan: { courseSlugs: string[]; extra: { xp: number; coins: number } | null },
+  options: { courseMs?: number; closeAtEnd?: boolean; changeOwner?: boolean } = {},
 ) {
+  const creator = randomUUID()
+  const familyId = randomUUID()
+  let now = time().getTime()
+  let checks = 0
+  const clock = () => new Date(now)
   const pagos: { unitId: string; prize: { xp: number; coins: number } }[] = []
   const delta = (xp: number, coins: number) => ({
     xpAwarded: xp,
@@ -63,11 +71,12 @@ function montar(
             ? {
                 kind: 'learner_profile',
                 profileId: actor.actor.profileId,
-                creatorAccountSnapshotId: randomUUID(),
+                creatorAccountSnapshotId:
+                  options.changeOwner && checks > 0 ? randomUUID() : creator,
                 authorizerAccountId: actor.actor.userId,
-                familyId: randomUUID(),
+                familyId,
                 financialOriginAccountId: null,
-                clock: time,
+                clock,
                 deliveryActor: actor,
                 authCreatedAtUTC6: '2026-01-01T00:00:00.123456Z',
               }
@@ -75,45 +84,60 @@ function montar(
                 kind: 'adult_account',
                 accountId: actor.accountId,
                 role: 'customer',
-                clock: time,
+                clock,
                 deliveryActor: actor,
                 authCreatedAtUTC6: '2026-01-01T00:00:00.654321Z',
               },
         ),
     },
     store: {
+      courseChest: async (context: LearningCreationContext) => {
+        now += options.courseMs ?? 0
+        context.assertCurrent()
+        return delta(25, 15)
+      },
       trackChest: async (
-        _context: unknown,
+        context: LearningCreationContext,
         unitId: string,
         prize: { xp: number; coins: number },
       ) => {
+        context.assertCurrent()
         pagos.push({ unitId, prize })
         return delta(prize.xp, prize.coins)
       },
     } as never,
     // O curso da unidade fora do acesso: o baú da unidade abre mesmo assim, sem os módulos dele.
     courses: {
-      course: async () => {
-        throw new AccessDeniedError()
+      course: async (request: LearningCourseRequest) => {
+        if (!options.courseMs) throw new AccessDeniedError()
+        const context = await request.storage.resolve()
+        return { mode: 'study', context, window: context.executionWindow, assertCurrent: () => now }
       },
     } as never,
     community: {} as never,
     bands: {} as never,
     tools: {} as never,
     tracks: {
-      unitChest: async () => ({
-        unit: {
-          id: U1,
-          title: 'Primeiros passos',
-          start: 0,
-          count: 2,
-          done: 2,
-          chest: { state: unit.state, xp: 60, coins: 35 },
-        },
-        plan: { pendingModules: 0, allModules: 0, ...plan },
-      }),
+      unitChest: async () => {
+        checks++
+        return {
+          unit: {
+            id: U1,
+            title: 'Primeiros passos',
+            start: 0,
+            count: 2,
+            done: 2,
+            chest: {
+              state: options.closeAtEnd && checks > 1 ? ('fechado' as const) : unit.state,
+              xp: 60,
+              coins: 35,
+            },
+          },
+          plan: { pendingModules: 0, allModules: 0, ...plan },
+        }
+      },
     },
-    clock: time,
+    clock,
   })
   return { service, pagos }
 }
@@ -170,6 +194,25 @@ describe('as unidades da trilha', () => {
     expect(unitChestView(proprio, false, 1, 1)).toEqual({ state: 'pronto', xp: 95, coins: 55 })
   })
 
+  test('retomar depois de um pagamento parcial só chama cursos pendentes ou sem contagem', () => {
+    const [group] = trackUnitGroups({
+      id: TRACK,
+      items: [item('pago'), item('parcial'), item('sem-contagem')],
+    })
+    if (!group) throw Error('Faltou a unidade implícita.')
+    const plan = unitChestPlan(
+      group,
+      'faisca',
+      new Map([
+        ['pago', { units: 2, opened: 2 }],
+        ['parcial', { units: 2, opened: 1 }],
+      ]),
+    )
+    expect(plan.courseSlugs).toEqual(['parcial', 'sem-contagem'])
+    expect([plan.pendingModules, plan.allModules]).toEqual([1, 4])
+    expect(unitChestView(plan, true, 3, 3)).toEqual({ state: 'aberto', xp: 100, coins: 60 })
+  })
+
   test('abrir: paga o prêmio a mais pela unidade; curso fora do acesso não segura; fechado recusa', async () => {
     const pronto = montar(
       { state: 'pronto' },
@@ -187,6 +230,19 @@ describe('as unidades da trilha', () => {
     const zero = montar({ state: 'pronto' }, { courseSlugs: [], extra: null })
     await zero.service.trackUnitChest(crianca, KIDS, TRACK, U1)
     expect(zero.pagos).toEqual([{ unitId: U1, prize: { xp: 0, coins: 0 } }])
+  })
+
+  test('sete cursos podem levar mais de dois segundos sem pagar com a primeira autorização', async () => {
+    const plan = { courseSlugs: Array.from({ length: 7 }, (_, i) => `curso-${i}`), extra: null }
+    const ok = montar({ state: 'pronto' }, plan, { courseMs: 350 })
+    const reward = await ok.service.trackUnitChest(crianca, KIDS, TRACK, U1)
+    expect([reward.xpAwarded, reward.coinsAwarded]).toEqual([175, 105])
+    expect(ok.pagos).toHaveLength(1)
+    for (const options of [{ closeAtEnd: true }, { changeOwner: true }, { courseMs: 2100 }]) {
+      const blocked = montar({ state: 'pronto' }, plan, { courseMs: 350, ...options })
+      await expect(blocked.service.trackUnitChest(crianca, KIDS, TRACK, U1)).rejects.toThrow()
+      expect(blocked.pagos).toEqual([])
+    }
   })
 
   test('o evento do ledger e a missão "Abra 1 baú"', () => {

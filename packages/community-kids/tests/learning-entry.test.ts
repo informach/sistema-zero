@@ -52,6 +52,20 @@ test('navegar já lê a aula uma vez, sem esperar o player e sem aproveitar o re
   expect(entry.lesson(lesson, 'perfil', signal)).toBeUndefined()
   expect(calls).toHaveLength(1)
 })
+test('o desafio vindo da trilha adianta somente a ficha e o histórico e a tela consome o par uma vez', async () => {
+  const entry = setup()
+  entry.navigate(`${activity}&de=trilha-${id}`)
+  const signal = new AbortController().signal
+  const pedido = entry.sheet(sheet, 'perfil', signal)
+  expect(pedido).toBeDefined()
+  expect((await pedido)?.map((res) => res.status)).toEqual([200, 200])
+  expect(calls.map(({ url }) => url)).toEqual([
+    `/api/bibliotecas/fichas/${id}/${revisionId}`,
+    `/api/bibliotecas/tentativas?activityId=${id}&history=true`,
+  ])
+  expect(entry.sheet(sheet, 'perfil', signal)).toBeUndefined()
+})
+
 test('troca de perfil, aula ou aba descarta a resposta em trânsito', () => {
   const entry = setup()
   const { signal } = new AbortController()

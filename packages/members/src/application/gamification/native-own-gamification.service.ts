@@ -16,6 +16,7 @@ import { NativeOwnGamificationUnavailableError } from '../../domain/gamification
 import { captureLearningStorageWindow } from '../../domain/learning/learning-storage-window'
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
 import type { HubGateway } from '../../domain/ports/hub-gateway.port'
+import { canonicalJson } from '../../domain/shared/stable-json'
 import type { LearnerTracksService } from '../band-tracks/learner-tracks.service'
 import type { ToolAccessService } from '../creator-tools/tool-access.service'
 import type { LearnerBandService } from '../learner-band/learner-band.service'
@@ -283,18 +284,36 @@ export class NativeOwnGamificationService {
     trackId: string,
     unitId: string,
   ): Promise<GamificationDeltaView> {
-    const actor = LearningDeliveryActorSchema.parse(input),
-      context = await this.current(actor, 'kids')
-    if (context.identity.kind !== 'learner_profile' || !this.deps.tracks)
+    const actor = LearningDeliveryActorSchema.parse(input)
+    const tracks = this.deps.tracks
+    if (actor.kind !== 'learner_profile' || !tracks)
       throw new AccessDeniedError('Só a criança abre o baú da trilha.')
-    const { unit, plan } = await this.deps.tracks.unitChest(actor, session, trackId, unitId)
-    context.assertCurrent()
-    if (unit.chest.state === 'fechado') throw new UnitNotCompletedError()
+    const check = async () => {
+      const context = await this.current(actor, 'kids')
+      if (context.identity.kind !== 'learner_profile')
+        throw new AccessDeniedError('Só a criança abre o baú da trilha.')
+      const { unit, plan } = await tracks.unitChest(actor, session, trackId, unitId)
+      context.assertCurrent()
+      if (unit.chest.state === 'fechado') throw new UnitNotCompletedError()
+      return { context, unit, plan }
+    }
+    const initial = await check()
+    const { plan } = initial
+    // Cada curso e o baú final são transações separadas. Vincule todas ao mesmo perfil e
+    // à mesma geração sem reutilizar a autorização da primeira leitura para novos pagamentos.
+    const sameOwner = (context: LearningCreationContext) => {
+      if (
+        canonicalJson(context.identity) !== canonicalJson(initial.context.identity) ||
+        context.authCreatedAtUTC6 !== initial.context.authCreatedAtUTC6
+      )
+        throw new NativeOwnGamificationUnavailableError()
+    }
     let xp = 0
     let coins = 0
     for (const slug of plan.courseSlugs) {
       try {
         const course = await this.chestCourse(actor, slug)
+        sameOwner(course.context)
         const delta = await this.deps.store.courseChest(course.context, course.authorized)
         xp += delta?.xpAwarded ?? 0
         coins += delta?.coinsAwarded ?? 0
@@ -310,10 +329,19 @@ export class NativeOwnGamificationService {
         throw error
       }
     }
+    // Uma trilha longa pode exceder a janela do Auth. Depois dos módulos, revalide
+    // sessão, visibilidade e conclusão antes da escrita, sem prolongar nenhuma janela.
+    const final = plan.courseSlugs.length ? await check() : initial
+    sameOwner(final.context)
+    if (
+      final.unit.id !== initial.unit.id ||
+      final.plan.courseSlugs.some((slug) => !plan.courseSlugs.includes(slug))
+    )
+      throw new NativeOwnGamificationUnavailableError()
     const delta = await this.deps.store.trackChest(
-      context,
-      unit.id,
-      plan.extra ?? { xp: 0, coins: 0 },
+      final.context,
+      final.unit.id,
+      final.plan.extra ?? { xp: 0, coins: 0 },
     )
     return {
       ...delta,

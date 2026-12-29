@@ -91,6 +91,7 @@ export function RodadaDaDigitacao({
   return (
     <RodadaDeDigitacao
       faixa={c.band}
+      nivel={c.typing?.level ?? 1}
       frase={frase}
       pista={pistaDe(c)}
       ativo={!disabled || feita}

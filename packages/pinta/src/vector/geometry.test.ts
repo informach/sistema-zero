@@ -43,6 +43,17 @@ describe('parsePathD', () => {
     expect(parsePathD('M 0 0 L 5 5 Z')?.commands).toHaveLength(3)
   })
 
+  it('o traço e o pingo já guardados pelo Pensa ganham caixa e se movem no Pinta', () => {
+    const risco = { ...path, d: 'M8 16L65 27L120 100' }
+    expect(shapeBounds(risco)).toEqual({ x: 8, y: 16, width: 112, height: 84 })
+    expect(translateShape(risco, -5, 1)).toMatchObject({ d: 'M 3 17 L 60 28 L 115 101' })
+    const ponto = { ...path, d: 'M64 40l.1 .1' }
+    expect(translateShape(ponto, 2, 5)).toMatchObject({ d: 'M 66 45 L 66.1 45.1' })
+    expect(parsePathD('M64 40l5 4')).toBeNull()
+    expect(parsePathD('M64 40L80')).toBeNull()
+    expect(parsePathD('M64 40L80 48Z')).toBeNull()
+  })
+
   it('recusa comandos relativos/desconhecidos (fica quieto)', () => {
     expect(parsePathD('m 0 0 l 5 5')).toBeNull()
     expect(parsePathD('M 0 0 Q 1 1 2 2')).toBeNull()

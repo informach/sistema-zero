@@ -85,7 +85,29 @@ await runFamiliaComponentBrowser(
     async api(_request, url, send) {
       // O Início chega pronto do servidor; a moldura lê o número de decisões e os recados.
       if (url.pathname === '/api/familia/pendencias') return send({ count: 0, items: [] })
-      if (url.pathname.includes('unread')) return send({ count: 1 })
+      if (url.pathname.includes('unread')) {
+        const cenario = new URL(_request.headers.referer ?? 'http://local').searchParams.get(
+          'variacao',
+        )
+        return send({
+          count:
+            cenario &&
+            [
+              'avulso',
+              'compra',
+              'compra-dupla',
+              'compra-concluida',
+              'formacao',
+              'estudar',
+              'projeto',
+              'cadastro',
+              'acompanhamento',
+              'pedidos',
+            ].includes(cenario)
+              ? 0
+              : 1,
+        })
+      }
       return send({ error: { code: 'NOT_FOUND' } }, 404)
     },
   },
@@ -144,7 +166,7 @@ await runFamiliaComponentBrowser(
         }
         if (variacao === 'sem-curso') {
           await page.getByRole('heading', { name: 'Escolha o seu próximo curso' }).waitFor()
-          await page.getByText('Ainda não começou outro curso.').waitFor()
+          await page.getByText('Hora de escolher o próximo desafio.').waitFor()
           // Sem "Para você", o Mural entra no rodapé ao lado de Recados e da comunidade.
           await page.getByRole('heading', { name: 'No Mural' }).waitFor()
         }
@@ -158,7 +180,7 @@ await runFamiliaComponentBrowser(
         }
         if (variacao === 'sem-crianca') {
           assert.equal(await precisa.count(), 0)
-          await page.getByText('Primeiro: Aprender para mim').waitFor()
+          await page.getByRole('heading', { name: 'Continue de onde parou' }).waitFor()
           await page.getByRole('link', { name: 'Mudar o que aparece primeiro' }).waitFor()
           await page.getByRole('heading', { name: 'Seu jogo em andamento' }).waitFor()
           await page.getByText('Estúdio · salvo ontem às 21h10').waitFor()
@@ -166,7 +188,7 @@ await runFamiliaComponentBrowser(
           await page.getByRole('heading', { name: 'Minha lista' }).waitFor()
           await page.getByRole('heading', { name: 'No Mural' }).waitFor()
           await page.getByText(/3 jogos novos/).waitFor()
-          await page.getByRole('heading', { name: 'Seu plano tem vaga para crianças' }).waitFor()
+          assert.equal(await page.locator('#vaga-para-crianca').count(), 0)
           await page.getByText('Seu ritmo: você estudou em 1 dia nesta semana.').waitFor()
           assert.equal(await page.getByRole('navigation', { name: 'Crianças' }).count(), 0)
           // Os três caminhos no tom de cada parte: três chãos diferentes.
@@ -239,6 +261,7 @@ await runFamiliaComponentBrowser(
         '/aprender#todos-os-cursos',
       )
       assert.equal(await page.getByText('Cadastrar uma criança', { exact: true }).count(), 0)
+      assert.equal(await page.locator('#mais-familia, #por-onde-seguir').count(), 0)
       await semRolagemLateral(page, 'avulso')
       await page.screenshot({ path: join(artifacts, `avulso-${largura}.png`), fullPage: true })
       await page.goto(`${origin}/?variacao=agora`)
@@ -250,13 +273,87 @@ await runFamiliaComponentBrowser(
       await semRolagemLateral(page, 'agora')
       await page.screenshot({ path: join(artifacts, `agora-${largura}.png`), fullPage: true })
       await page.goto(`${origin}/?variacao=adiar`)
-      await page
-        .getByText('Primeiro: Criar jogos eu mesmo · Acompanhar uma criança mais tarde')
-        .waitFor()
+      await page.getByRole('heading', { name: 'Que tal desenhar uma rotina?' }).waitFor()
       assert.equal(await page.getByText('Seu plano tem vaga para crianças').count(), 0)
       assert.ok(await page.locator('a[href="/minha-familia"]').count())
       await semRolagemLateral(page, 'adiar')
       await page.screenshot({ path: join(artifacts, `adiar-${largura}.png`), fullPage: true })
+    }
+    for (const nome of [
+      'compra',
+      'compra-dupla',
+      'compra-concluida',
+      'formacao',
+      'estudar',
+      'projeto',
+      'cadastro',
+      'acompanhamento',
+      'pedidos',
+    ]) {
+      for (const largura of [1440, 390, 320]) {
+        await page.setViewportSize({ width: largura, height: 850 })
+        await page.goto(`${origin}/?variacao=${nome}`)
+        await page.getByRole('heading', { level: 1 }).waitFor()
+        const main = page.locator('main')
+        await main.locator('h2').first().waitFor({ state: 'attached' })
+        await page.evaluate(async () => {
+          await document.fonts.ready
+          await Promise.all(
+            Array.from(document.querySelectorAll('main img[src^="/entrada/"]'), (img) =>
+              img.decode(),
+            ),
+          )
+        })
+        await semRolagemLateral(page, nome)
+        const antes = async (a, b) =>
+          assert(
+            await page.evaluate(
+              ([x, y]) =>
+                Boolean(
+                  document.querySelector(x)?.compareDocumentPosition(document.querySelector(y)) &
+                    Node.DOCUMENT_POSITION_FOLLOWING,
+                ),
+              [a, b],
+            ),
+            nome,
+          )
+        if (nome === 'pedidos') {
+          const pedidos = await page.getByRole('heading', { name: 'Precisa de você' }).boundingBox()
+          const semana = await page.locator('#semana-das-criancas').boundingBox()
+          const curso = await page.locator('#continue').boundingBox()
+          assert(
+            pedidos &&
+              semana &&
+              curso &&
+              pedidos.y < semana.y &&
+              (largura > 768 || semana.y < curso.y),
+          )
+        }
+        if (nome === 'acompanhamento') await antes('#semana-das-criancas', '#continue')
+        if (nome === 'projeto') await antes('#primeira-ideia', '#proximo-curso')
+        if (nome === 'cadastro') await antes('#adicionar-agora', '#proximo-curso')
+        if (nome === 'formacao')
+          assert.equal(await main.getByRole('link', { name: 'Começar o curso' }).count(), 2)
+        if (nome === 'compra-concluida')
+          assert.equal(await main.getByRole('link', { name: 'Rever o curso' }).count(), 1)
+        if (nome === 'compra')
+          assert.equal(
+            await main.getByRole('link', { name: 'Continuar a aula 3' }).getAttribute('href'),
+            '/cursos/como-ajudar-seu-filho-autista-nas-frustracoes/aulas/aula-3',
+          )
+        if (nome === 'compra-dupla')
+          assert.equal(await main.getByRole('link', { name: 'Começar o curso' }).count(), 1)
+        const compra = nome.startsWith('compra')
+        assert.equal(await main.locator('#mais-familia').count(), compra ? 1 : 0)
+        assert.equal(
+          await main.getByText(/Acesso até/).count(),
+          nome === 'compra-dupla' ? 2 : compra ? 1 : 0,
+        )
+        if (compra) assert.equal(await main.locator('a[href="/pacote"]').count(), 1)
+        if (nome === 'projeto' || nome === 'estudar' || nome === 'formacao' || compra)
+          assert.equal(await main.locator('a[href="/minha-familia/criancas/nova"]').count(), 0)
+        await page.screenshot({ path: join(artifacts, `${nome}-${largura}.png`), fullPage: true })
+      }
     }
     // As pranchas abertas no mesmo navegador (com a folha da proposta), para olhar lado a lado.
     // Numa aba à parte: os scripts do canvas não rodam fora dele e não contam como erro da tela.

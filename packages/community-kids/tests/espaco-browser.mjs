@@ -13,10 +13,20 @@ async function conferirCartaoDaFaisca(page) {
   const opcao = page.locator('.kz-jeito__bloco .kz-escolha').first()
   assert.equal(await opcao.evaluate((el) => getComputedStyle(el).borderRadius), '24px')
   const porta = page.locator('.kz-porta--mao').first()
+  const desenho = porta.locator('[data-tool-art="pinta"]')
+  assert.equal((await desenho.boundingBox()).width, 74)
   assert.equal(await porta.evaluate((el) => getComputedStyle(el).borderRadius), '32px')
   await cartao.getByRole('button', { name: 'Ouvir meu nome' }).waitFor()
   await page.evaluate(() => document.fonts.ready)
   const largura = page.viewportSize().width
+  if (largura === 390) {
+    const chaves = page.locator('.kz-jeito__bloco .kz-chave')
+    assert.ok((await chaves.count()) >= 2)
+    for (const chave of await chaves.all()) {
+      const { width, height } = await chave.boundingBox()
+      assert.deepEqual([width, height], [92, 52])
+    }
+  }
   if (largura === 390 && (await page.locator('#vou-viajar').count())) {
     const pergunta = page.locator('#vou-viajar-pergunta')
     assert.equal(await pergunta.evaluate((el) => getComputedStyle(el).fontSize), '23px')
@@ -386,6 +396,7 @@ async function conferirMesaDoQuarto(page) {
       painel: painel.width,
       pronto: caixa('.kz-editor__fim > .kz-botao--terminar').height,
       desfazer: caixa(seletor)?.width,
+      seta: caixa(`${seletor} .kz-ladrilho > svg`)?.width,
       espacos: estilo && [estilo.paddingInlineStart, estilo.columnGap, estilo.paddingInlineEnd],
       figura: caixa(`${seletor} .kz-ladrilho`)?.width,
       cartao: cartao && [cartao.width, cartao.height],
@@ -422,6 +433,12 @@ async function conferirMesaDoQuarto(page) {
       assert.ok(Math.abs(botao.x + botao.width / 2 - 195) < 1, 'Grade deve ficar centralizada')
       assert.ok(await grade.evaluate((e) => parseFloat(getComputedStyle(e).fontSize) > 0))
     }
+  }
+  if (!mesa.faisca && [390, 834].includes(mesa.largura)) {
+    assert.ok(
+      Math.abs(mesa.seta - mesa.desfazer * 0.46) < 0.02,
+      'A seta de Desfazer acompanha o tamanho do botão compacto',
+    )
   }
   if (!mesa.faisca && mesa.largura === 834 && page.viewportSize().height >= 1024) {
     const selo = page.locator('.kz-montar .kz-editor__guardado .kz-selo--feito')

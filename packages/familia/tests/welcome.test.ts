@@ -196,16 +196,19 @@ describe('boas-vindas do adulto', () => {
     }
   })
 
-  test('adiar mantém as escolhas e leva ao Início sem exigir cadastro', async () => {
+  test('adiar mantém a ordem e abre o primeiro interesse pessoal sem exigir cadastro', async () => {
     const { route, saveIdentity } = setup()
     const choices = { welcomeAudience: 'child_later', welcomePurposes: ['criar', 'acompanhar'] }
     const result = await route.POST(request(choices))
-    expect(await result.json()).toMatchObject({ next: '/' })
+    expect(await result.json()).toMatchObject({ next: '/criar' })
     expect(saveIdentity).toHaveBeenCalledWith(expect.objectContaining(choices))
   })
 
   test('o próximo passo segue só a resposta', () => {
     expect(welcomeDestination('just_me')).toBe('/')
+    expect(welcomeDestination('just_me', ['aprender', 'criar'])).toBe('/aprender')
+    expect(welcomeDestination('child_later', ['acompanhar', 'criar'])).toBe('/criar')
+    expect(welcomeDestination('child_later', ['acompanhar'])).toBe('/')
     expect(welcomeDestination('child_later')).toBe('/')
     expect(welcomeDestination(null)).toBe('/')
     expect(welcomeDestination('me_and_child_now')).toBe('/minha-familia/criancas/nova')
@@ -213,7 +216,7 @@ describe('boas-vindas do adulto', () => {
 })
 
 /**
- * Mesa da família, lote 7 (prancha `BoasVindas`): o passo 3, "Como você prefere usar". O nome e o
+ * Mesa da família, lote 7 (prancha `BoasVindas`): o passo 3, "Leitura e vídeos". O nome e o
  * apelido gravam primeiro; depois vão só as preferências mexidas (`PUT /api/members/preferences`,
  * o mesmo corpo da Conta), aplicadas na hora. A falha não prende: a tela avisa que dá para ajustar
  * em Conta e segue para o mesmo destino.
@@ -235,8 +238,13 @@ describe('boas-vindas: o passo 3', () => {
           body: typeof init?.body === 'string' ? JSON.parse(init.body) : null,
           viewer: new Headers(init?.headers).get('x-sz-viewer'),
         })
-        if (path === '/api/familia/boas-vindas')
-          return Response.json({ ok: true, next: '/minha-familia/criancas/nova' })
+        if (path === '/api/familia/boas-vindas') {
+          const body = JSON.parse(String(init?.body))
+          return Response.json({
+            ok: true,
+            next: welcomeDestination(body.welcomeAudience, body.welcomePurposes),
+          })
+        }
         if (path === '/api/members/preferences' && method === 'GET')
           return Response.json({ platform: { version: 1, captions: true } })
         return preferences()
@@ -270,24 +278,43 @@ describe('boas-vindas: o passo 3', () => {
     )
   }
 
+  test('editar uma escolha existente não reinicia o cadastro no Kids', async () => {
+    install(() => Response.json({}))
+    render(
+      createElement(WelcomeClient, {
+        viewerId: userId,
+        firstName: 'Mariana',
+        lastName: 'Costa',
+        identity: {
+          ...identity,
+          welcomeAudience: 'me_and_child_now',
+          welcomePurposes: ['acompanhar'],
+        },
+      }),
+    )
+    expect(screen.getByRole('radio', { name: 'Agora' }).getAttribute('name')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar alterações' }))
+    await waitFor(() => expect(assigned).toEqual(['/']))
+  })
+
   test('acompanhar mais tarde aparece após marcar e permite mudar de ideia', async () => {
     install(() => Response.json({}))
     renderWelcome()
-    fireEvent.click(screen.getByText('Acompanhar uma criança'))
+    fireEvent.click(screen.getByText('Acompanhar no Kids'))
     fireEvent.click(screen.getByRole('radio', { name: /Mais tarde/ }))
-    expect(screen.queryByText(/o próximo passo é cadastrar/)).toBeNull()
-    expect(screen.getByText(/pode cadastrar a criança depois/)).toBeTruthy()
+    expect(screen.queryByText(/Na próxima tela, você pode conferir o acesso ao Kids/)).toBeNull()
+    expect(screen.getByText(/Quando quiser, crie o perfil/)).toBeTruthy()
     fireEvent.click(screen.getByRole('radio', { name: 'Agora' }))
-    expect(screen.getByText(/o próximo passo é cadastrar/)).toBeTruthy()
+    expect(screen.getByText(/Na próxima tela, você pode conferir o acesso ao Kids/)).toBeTruthy()
     await waitFor(() => expect(calls.length).toBeGreaterThan(0))
   })
 
   test('os três passos à vista; a preferência mexida vale na hora e grava depois do nome', async () => {
     install(() => Response.json({ platform: { version: 1, largeText: true } }))
     renderWelcome()
-    expect(screen.getByRole('heading', { name: /Como você se chama/ })).toBeTruthy()
-    expect(screen.getByRole('heading', { name: /O que você quer fazer por aqui\?/ })).toBeTruthy()
-    expect(screen.getByRole('heading', { name: /Como você prefere usar/ })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /Seu nome e seu apelido/ })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /Por onde você quer começar\?/ })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /Leitura e vídeos/ })).toBeTruthy()
     // A leitura da conta chega: "Legendas nos vídeos" já vem ligada.
     await waitFor(() =>
       expect(
@@ -299,10 +326,10 @@ describe('boas-vindas: o passo 3', () => {
     fireEvent.change(screen.getByLabelText('Apelido público'), {
       target: { value: 'Lua Criadora' },
     })
-    expect(screen.getByText('Disponível. É assim que os outros adultos vão ver você.')).toBeTruthy()
-    fireEvent.click(screen.getByText('Acompanhar uma criança'))
-    expect(screen.getByText(/o próximo passo é cadastrar o perfil dela/)).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Começar' }))
+    expect(screen.getByText(/Prévia na Comunidade/)).toBeTruthy()
+    fireEvent.click(screen.getByText('Acompanhar no Kids'))
+    expect(screen.getByText(/Na próxima tela, você pode conferir o acesso ao Kids/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Ir para o cadastro no Kids' }))
     await waitFor(() => expect(assigned).toEqual(['/minha-familia/criancas/nova']))
     const writes = calls.filter((call) => call.method !== 'GET')
     expect(writes.map((call) => `${call.method} ${call.path}`)).toEqual([
@@ -326,9 +353,9 @@ describe('boas-vindas: o passo 3', () => {
     fireEvent.change(screen.getByLabelText('Apelido público'), {
       target: { value: 'Lua Criadora' },
     })
-    fireEvent.click(screen.getByRole('button', { name: 'Começar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Ir para o Início' }))
     await screen.findByText(/Dá para ajustar depois, em Conta/)
-    await waitFor(() => expect(assigned).toEqual(['/minha-familia/criancas/nova']))
+    await waitFor(() => expect(assigned).toEqual(['/']))
   })
 
   test('sem mexer nas preferências, nada vai além do nome e do apelido', async () => {
@@ -337,10 +364,12 @@ describe('boas-vindas: o passo 3', () => {
     fireEvent.change(screen.getByLabelText('Apelido público'), {
       target: { value: 'Lua Criadora' },
     })
-    fireEvent.click(screen.getByRole('button', { name: 'Começar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Ir para o Início' }))
     await waitFor(() => expect(assigned).toHaveLength(1))
     expect(calls.filter((call) => call.method === 'PUT')).toHaveLength(0)
     // Sem "Acompanhar", a frase do próximo passo não aparece.
-    expect(screen.queryByText(/o próximo passo é cadastrar o perfil dela/) === null).toBe(true)
+    expect(
+      screen.queryByText(/Na próxima tela, você pode conferir o acesso ao Kids/) === null,
+    ).toBe(true)
   })
 })
