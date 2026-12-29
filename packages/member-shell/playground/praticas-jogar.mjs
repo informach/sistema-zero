@@ -133,7 +133,30 @@ async function digitacao(pg, m, erro) {
   await tecla(pg, /^[qáàãâ]$/i.test(letras[0]) ? 'z' : 'q')
   if (!(await chegou(pg, 'quase'))) erro('a tecla trocada não foi avisada')
   if (await feitas()) erro('a tecla trocada andou')
-  for (const letra of letras) await tecla(pg, m.faixa === 'faisca' ? letra.toLowerCase() : letra)
+  for (const letra of letras) {
+    if (m.faixa === 'faisca') {
+      const guia = await pg.evaluate(() => {
+        const maos = [...document.querySelectorAll('.kz-dig-mao')]
+        const som = document.querySelector('.kz-dig-sons').getBoundingClientRect()
+        const visiveis =
+          maos.length === 2 &&
+          maos.every((mao) => {
+            const r = mao.getBoundingClientRect()
+            return r.width > 0 && r.height > 0 && (r.right <= som.left || r.top >= som.bottom)
+          })
+        const acesa = document.querySelector('.kz-dig-tecla[data-da-vez]')
+        const marcas = document.querySelectorAll('.kz-dig-mao [data-dedo-ativo]')
+        return (
+          visiveis &&
+          acesa &&
+          marcas.length === 1 &&
+          marcas[0].getAttribute('fill') === acesa.style.getPropertyValue('--dedo').trim()
+        )
+      })
+      if (!guia) erro(`mãos ou indicação do dedo na tecla ${letra}`)
+    }
+    await tecla(pg, m.faixa === 'faisca' ? letra.toLowerCase() : letra)
+  }
   if (!(await chegou(pg, 'certa'))) erro('não passou')
   if ((await feitas()) !== letras.length) erro('faltou letra')
   const { botoes } = await olhar(pg)

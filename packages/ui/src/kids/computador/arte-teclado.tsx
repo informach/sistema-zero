@@ -5,11 +5,14 @@ export function MaoDoPc({
   right,
   active,
   duasMaos,
+  soAtivo,
 }: {
   right?: boolean
   active: number
   /** A mão inteira de uma cor só, como as teclas dela. */
   duasMaos?: boolean
+  /** Na Faísca só o dedo da vez tem a bolinha colorida. */
+  soAtivo?: boolean
 }) {
   const code = (i: number) => (right ? 9 - i : i)
   return (
@@ -33,19 +36,22 @@ export function MaoDoPc({
         [62, 14],
         [88, 26],
         [121, 59],
-      ].map(([x, y], i) => (
-        <g key={x}>
-          {active === code(i) && (
-            <circle cx={x} cy={y} r="13" fill="white" stroke="var(--sz-ink)" strokeWidth="2.5" />
-          )}
-          <circle
-            cx={x}
-            cy={y}
-            r={active === code(i) ? 9 : 5.7}
-            fill={corDoDedo(code(i), duasMaos)}
-          />
-        </g>
-      ))}
+      ].map(([x, y], i) =>
+        soAtivo && active !== code(i) ? null : (
+          <g key={x}>
+            {active === code(i) && (
+              <circle cx={x} cy={y} r="13" fill="white" stroke="var(--sz-ink)" strokeWidth="2.5" />
+            )}
+            <circle
+              cx={x}
+              cy={y}
+              r={active === code(i) ? 9 : 5.7}
+              data-dedo-ativo={active === code(i) ? active : undefined}
+              fill={corDoDedo(code(i), duasMaos)}
+            />
+          </g>
+        ),
+      )}
     </svg>
   )
 }
