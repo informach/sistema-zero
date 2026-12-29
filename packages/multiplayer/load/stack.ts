@@ -254,6 +254,16 @@ export class LoadStack {
     )
   }
 
+  /** O diagnóstico de memória do nó (só o ensaio): depois de um coletor completo. */
+  async heap(name: string): Promise<unknown> {
+    const node = this.nodes.get(name)
+    if (!node) return null
+    return fetch(`${node.controlUrl}/heap`).then(
+      (response) => response.json() as Promise<unknown>,
+      () => null,
+    )
+  }
+
   async status(name: string): Promise<{ rooms: string[]; binding: string | null } | null> {
     const node = this.nodes.get(name)
     if (!node) return null

@@ -57,6 +57,11 @@ export interface StageSpec {
   concurrency: number
   soak?: boolean
   memoryEverySeconds?: number
+  /**
+   * Diagnóstico do soak: a cada tantos segundos, o heap de cada nó depois de um coletor completo
+   * (o que sobra vivo, por tipo de objeto). O coletor forçado mexe na latência: só no diagnóstico.
+   */
+  heapEverySeconds?: number
   /** Salas por borda (o rollback abre cada sala num nó escolhido). */
   gatewayOf?: (index: number) => number
   /** Qual publicação cada sala usa (o rollback: a única que o nó N-1 conhece). */
@@ -85,6 +90,8 @@ export interface StageExtra {
   poolRoomsPerProcess: number[][]
   /** O p95 do tempo de parede do passo no kernel (a CPU por tick é o orçamento). */
   kernelWallP95Ms: Partial<Record<'2d' | '3d', number | null>>
+  /** O diagnóstico de memória (`heapEverySeconds`): por nó, ao longo da etapa. */
+  heap?: { atSeconds: number; node: string; stats: unknown }[]
 }
 
 const DIMENSION_OF: Record<ScenarioName, '2d' | '3d'> = {
@@ -219,6 +226,18 @@ export async function runStage(
   const endAt = performance.now() + spec.durationSeconds * 1000
   const memoryEvery = (spec.memoryEverySeconds ?? 5) * 1000
   let nextMemory = performance.now() + memoryEvery
+  const heapEvery = (spec.heapEverySeconds ?? 0) * 1000
+  const heap: NonNullable<StageExtra['heap']> = []
+  const sampleHeap = async () => {
+    for (const name of stack.nodes.keys())
+      heap.push({
+        atSeconds: (performance.now() - before.at) / 1000,
+        node: name,
+        stats: await stack.heap(name),
+      })
+  }
+  if (heapEvery) await sampleHeap()
+  let nextHeap = performance.now() + heapEvery
   while (performance.now() < endAt) {
     await Bun.sleep(2_000)
     const seen = new Map<string, number>()
@@ -232,6 +251,10 @@ export async function runStage(
       const usage = await stack.usage()
       peakRss = Math.max(peakRss, usage.rssBytes)
       memory.push(sampleOf((performance.now() - before.at) / 1000, usage))
+    }
+    if (heapEvery && performance.now() >= nextHeap) {
+      nextHeap += heapEvery
+      await sampleHeap()
     }
   }
   const plans = await chaos
@@ -374,6 +397,7 @@ export async function runStage(
       (value) => value.pool?.roomsPerProcess ?? [],
     ),
     kernelWallP95Ms,
+    ...(heap.length ? { heap } : {}),
   }
   // Espera as salas fecharem antes da etapa seguinte (cada etapa começa do zero).
   const closeDeadline = performance.now() + 90_000

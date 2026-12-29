@@ -198,6 +198,7 @@ if (mode === 'soak') {
       warmupSeconds: 60,
       soak: true,
       memoryEverySeconds: 30,
+      heapEverySeconds: Number(argument('heap-every', '0')),
     })
   })
 }
