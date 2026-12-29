@@ -14,6 +14,7 @@ import {
 } from './members'
 import { getSession } from './session'
 import { studioGate } from './studio-gate'
+import { studioToolsForSession } from './studio-preview'
 
 export interface KidsCreativeTool {
   id: CreativeTool
@@ -38,19 +39,28 @@ export const getCreativeTools = cache(async () => {
   ])
   const body = gamification?.status === 200 ? gamification.body : null
   const learner = learnerToolsForSession(body, session)
+  const studioTools = learner && (await studioToolsForSession(learner, session))
   const toolIds: CreativeTool[] = ['estudio-completo', 'pinta', 'pensa', 'molda']
   const tools: KidsCreativeTool[] = toolIds.map((tool) => {
     const value = access?.body?.access?.[tool]
     const owned = access?.status === 200 && typeof value === 'boolean' ? value : null
-    return { id: tool, owned, ...creativeToolState({ tool, owned, tools: learner }) }
+    return {
+      id: tool,
+      owned,
+      ...creativeToolState({
+        tool,
+        owned,
+        tools: tool === 'estudio-completo' ? studioTools : learner,
+      }),
+    }
   })
   const studio = tools.find((tool) => tool.id === 'estudio-completo')!
   if (studio.state === 'available') {
     // Reuse the entry gate, including known-block filtering. The team (`catalog: 'all'`) does
     // not read or reconcile a learner's curriculum.
     const unlocks =
-      learner?.catalog === 'all' ? null : await getStudioUnlocksReadonly().catch(() => null)
-    const gate = studioGate(learner, unlocks)
+      studioTools?.catalog === 'all' ? null : await getStudioUnlocksReadonly().catch(() => null)
+    const gate = studioGate(studioTools, unlocks)
     studio.studioCurriculum =
       gate.kind === 'open' ? 'ready' : gate.kind === 'unavailable' ? 'unavailable' : 'empty'
   }

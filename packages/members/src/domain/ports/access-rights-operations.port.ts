@@ -223,7 +223,7 @@ export interface AccessRightsOperations {
   ): Promise<readonly { id: string; sourceKind: string; sourceId: string }[]>
   continuityCandidates(now: Date, limit: number): Promise<ContinuityCandidate[]>
   issueContinuity(input: ContinuityIssue, now: Date): Promise<void>
-  recordShadow(input: ShadowObservation): Promise<void>
+  recordShadow(observations: readonly ShadowObservation[]): Promise<void>
   shadowSummary(since: Date): Promise<unknown>
   prune(
     cutoffs: Readonly<{ shadow: Date; decisions: Date }>,

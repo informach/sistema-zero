@@ -1,4 +1,5 @@
 import { PalettePicker } from '@sistemazero/member-shell/components/palette-picker'
+import { Pencil } from 'lucide-react'
 import Link from 'next/link'
 import { PasswordSection, PersonalDataSection } from '@/app/(app)/conta/profile-client'
 import { AmbassadorSection } from '@/components/community/profile/ambassador-section'
@@ -8,15 +9,10 @@ import { PersonAvatar } from '@/components/community/user-menu'
 import { ComoPrefiroUsar } from '@/components/familia/account/como-prefiro-usar'
 import { StudioOpenRouterCard } from '@/components/familia/account/studio-openrouter-card'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
-import {
-  AVATAR_EDITOR_HREF,
-  type ContaDados,
-  linhaDaPessoa,
-  partesDaConta,
-  voceNoSistemaZero,
-} from '@/lib/conta'
-import { BOAS_VINDAS_HREF } from '@/lib/familia-routes'
+import { AVATAR_EDITOR_HREF, type ContaDados, partesDaConta, voceNoSistemaZero } from '@/lib/conta'
+import { BOAS_VINDAS_HREF, FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { getUserDisplayName } from '@/lib/user-display'
+import { ContaGaveta } from './conta-gaveta'
 
 /**
  * A parte já escreve o título; o seletor o empresta em vez de escrever a própria legenda. Dois
@@ -38,19 +34,12 @@ const PALETTE_SKIN = [
   '[&_label>span.sr-only]:not-sr-only [&_label>span.sr-only]:text-center [&_label>span.sr-only]:font-extrabold [&_label>span.sr-only]:text-[0.85rem]',
 ].join(' ')
 
-/**
- * A Conta da Mesa da família (lote 6, 16/12/2026, prancha `Conta`): o cartão marinho com o nome,
- * o apelido, o e-mail e "Tenho um código"; o menu lateral na ordem da prancha; "Como prefiro usar"
- * primeiro, com a prévia do texto; a cor, os dados, "Você no Sistema Zero" e "Indicações" lado a
- * lado; e "Na comunidade", "Créditos e voz" e "Senha" como gavetas. Tudo já lido no servidor
- * (`server/conta.ts`); a escrita é a de sempre, de cada parte.
- */
 export function ContaView({
   dados,
   openRouter = dados.contaPropria,
 }: {
   dados: ContaDados
-  /** A conexão do Estúdio com o OpenRouter (só a conta própria; a prova de navegador desliga). */
+  /** A conexão do Estúdio com o OpenRouter (só a conta própria). */
   openRouter?: boolean
 }) {
   const { user } = dados
@@ -65,43 +54,175 @@ export function ContaView({
     creditos: dados.ai !== null,
     indicacoes: dados.indicacoes !== null,
     contaPropria: dados.contaPropria,
+    assistentes: openRouter,
   })
+  const maisTarde =
+    dados.boasVindas?.state === 'ok' && dados.boasVindas.value.welcomeAudience === 'child_later'
   const voce = dados.boasVindas ? voceNoSistemaZero(dados.boasVindas) : null
 
   return (
     <div className="sz-page flex flex-col gap-6 pt-7 pb-16">
       <section aria-labelledby="conta-titulo" className="sz-card overflow-hidden p-0">
         <div className="sz-palco flex flex-wrap items-center gap-[1.1rem] px-7 py-6 max-md:px-5">
-          <Link
-            href={AVATAR_EDITOR_HREF}
-            prefetch={false}
-            aria-label={dados.avatarUrl ? 'Editar meu avatar' : 'Criar meu avatar'}
-            className="rounded-full"
-          >
-            <PersonAvatar user={pessoa} tone="estrela" className="size-[3.55rem] text-[1.33rem]" />
-          </Link>
+          {dados.readOnly ? (
+            <PersonAvatar user={pessoa} tone="estrela" className="size-14" />
+          ) : (
+            <Link
+              href={AVATAR_EDITOR_HREF}
+              prefetch={false}
+              aria-label={dados.avatarUrl ? 'Editar meu avatar' : 'Criar meu avatar'}
+              className="flex items-center gap-3 rounded-full max-sm:w-full"
+            >
+              <span className="relative">
+                <PersonAvatar
+                  user={pessoa}
+                  tone="estrela"
+                  className="size-[3.55rem] text-[1.33rem]"
+                />
+                <span className="absolute -right-1 -bottom-0.5 rounded-full bg-white p-1">
+                  <Pencil className="size-3.5 text-[#002d70]" aria-hidden />
+                </span>
+              </span>
+              <span className="text-white text-[0.88rem] font-bold underline underline-offset-4 sm:hidden">
+                {dados.avatarUrl ? 'Editar avatar' : 'Criar avatar'}
+              </span>
+            </Link>
+          )}
           <div className="flex min-w-0 flex-1 basis-[13rem] flex-col gap-0.5">
             <span className="sz-kicker">Conta</span>
             <h1 id="conta-titulo" className="sz-h1 break-words text-[1.8rem]">
               {nome}
             </h1>
-            <span className="break-words text-(--texto-claro-2) text-[0.85rem]">
-              {linhaDaPessoa(dados.apelido, user.email)}
-            </span>
+            <span className="break-words text-(--texto-claro-2) text-[0.85rem]">{user.email}</span>
+            {dados.apelido ? (
+              <span className="break-words text-[0.9rem]">
+                Apelido público · <b>{dados.apelido}</b>
+              </span>
+            ) : null}
           </div>
-          {/* Lote F: o bilhete da escola (F1). Só a própria conta do responsável faz o primeiro
-              acesso; a página do bilhete confere de novo. */}
-          {dados.contaPropria ? (
-            <Link href="/bilhete" prefetch={false} className="sz-btn-white min-h-11">
-              Tenho um código
-            </Link>
-          ) : null}
+          <Link
+            href={FAMILIA_ROUTES.compras}
+            prefetch={false}
+            className="sz-btn-white min-h-11 max-sm:w-full"
+          >
+            Compras e assinatura
+          </Link>
         </div>
       </section>
 
       <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[13.4rem_minmax(0,1fr)] lg:items-start">
         <ProfileNav partes={partes} />
         <div className="flex min-w-0 flex-col gap-6">
+          {voce ? (
+            <section
+              id="voce"
+              aria-labelledby="conta-voce"
+              className="sz-card flex scroll-mt-28 flex-col gap-3 p-5 md:p-7"
+            >
+              <h2 id="conta-voce" className="sz-h2">
+                O que aparece primeiro no Início
+              </h2>
+              {voce.kind === 'falhou' ? (
+                <NaoDeuParaLer parte="suas escolhas">
+                  Suas preferências continuam guardadas.
+                </NaoDeuParaLer>
+              ) : (
+                <>
+                  <p className="text-muted-foreground">
+                    {voce.kind === 'sem-resposta'
+                      ? 'Escolha por onde quer começar. Você pode estudar, criar projetos ou acompanhar uma criança e mudar de ideia quando quiser.'
+                      : maisTarde
+                        ? 'Você deixou o Kids para depois. Pode continuar aprendendo no Família e escolher quando começar a acompanhar uma criança.'
+                        : voce.escolhidas.some((item) => item.purpose === 'acompanhar')
+                          ? 'Suas escolhas ajudam a organizar o Início. Para ver as atividades ou ajustar o acesso de uma criança, abra Minha família.'
+                          : 'Suas escolhas ajudam a organizar o Início. Você pode aprender e criar no seu ritmo, sem cadastrar uma criança.'}
+                  </p>
+                  {voce.kind === 'respostas' ? (
+                    <ul
+                      className="grid gap-3 sm:grid-cols-[repeat(auto-fit,minmax(11rem,1fr))]"
+                      aria-label="Suas escolhas"
+                    >
+                      {voce.escolhidas.map(({ purpose, rotulo }, index) => {
+                        const [href, rotuloLink, tom] =
+                          purpose === 'acompanhar'
+                            ? [
+                                FAMILIA_ROUTES.minhaFamilia,
+                                maisTarde ? 'Conhecer Minha família' : 'Abrir Minha família',
+                                'sz-parte-familia',
+                              ]
+                            : purpose === 'criar'
+                              ? [FAMILIA_ROUTES.criar, 'Ir para Criar', 'sz-parte-criar']
+                              : [FAMILIA_ROUTES.aprender, 'Ir para Aprender', 'sz-parte-aprender']
+                        return (
+                          <li
+                            key={purpose}
+                            className={`sz-cartao-parte ${tom} flex flex-col gap-1 px-4 pt-4 pb-2`}
+                          >
+                            <b className="text-(--parte)">
+                              {voce.emOrdem ? `${index + 1} · ` : ''}
+                              {rotulo}
+                            </b>
+                            <Link
+                              href={href}
+                              prefetch={false}
+                              className="sz-link mt-auto inline-flex items-center min-h-11"
+                            >
+                              {rotuloLink}
+                            </Link>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  ) : null}
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    {!dados.readOnly ? (
+                      <Link
+                        href={BOAS_VINDAS_HREF}
+                        prefetch={false}
+                        className="sz-btn-outline min-h-11"
+                      >
+                        {voce.kind === 'sem-resposta'
+                          ? 'Personalizar meu Início'
+                          : 'Mudar minhas escolhas'}
+                      </Link>
+                    ) : null}
+                    <Link href="/" className="sz-link inline-flex min-h-11 items-center">
+                      Ver meu Início
+                    </Link>
+                  </div>
+                </>
+              )}
+            </section>
+          ) : null}
+          {dados.cadastroIndisponivel ? (
+            <section id="dados" className="sz-card scroll-mt-28 p-6">
+              <h2 className="sz-h2">Dados pessoais</h2>
+              <NaoDeuParaLer parte="seus dados">
+                Tente de novo para conferir o nome e o telefone antes de editar.
+              </NaoDeuParaLer>
+            </section>
+          ) : (
+            <PersonalDataSection user={user} readOnly={dados.readOnly} apelido={dados.apelido} />
+          )}
+          <section aria-label="Perfil e acesso" className="sz-card px-2.5 py-2">
+            <PublicProfileSettings
+              initial={dados.preferencias}
+              viewerId={dados.viewerId}
+              readOnly={dados.readOnly}
+              ai={dados.ai}
+              podeEditarApelido={dados.contaPropria}
+            />
+            {dados.cadastroIndisponivel ? (
+              <ContaGaveta id="senha" titulo="Senha" apoio="Consulte as opções de acesso">
+                <NaoDeuParaLer parte="as opções de acesso" />
+              </ContaGaveta>
+            ) : (
+              <PasswordSection
+                impersonating={dados.impersonating}
+                passwordSet={dados.passwordSet}
+              />
+            )}
+          </section>
           <ComoPrefiroUsar viewerId={dados.viewerId} readOnly={dados.readOnly} />
           <section
             id="cor"
@@ -113,8 +234,7 @@ export function ContaView({
                 Cor da plataforma
               </h2>
               <p className="text-[0.85rem] text-muted-foreground">
-                Muda a cor dos botões e dos destaques. A moldura marinho e as cores das crianças
-                continuam as mesmas.
+                Escolha a cor dos botões e destaques da sua área. O menu continua azul-marinho.
               </p>
             </div>
             <PalettePicker
@@ -125,76 +245,19 @@ export function ContaView({
               className={PALETTE_SKIN}
             />
           </section>
-          <PersonalDataSection user={user} readOnly={dados.readOnly} apelido={dados.apelido} />
-          <div className="grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr))]">
-            {voce ? (
-              <section
-                id="voce"
-                aria-labelledby="conta-voce"
-                className="sz-card flex scroll-mt-28 flex-col gap-3 p-6 md:p-7"
+
+          {openRouter ? (
+            <section aria-label="Ferramentas de criação" className="sz-card px-2.5 py-2">
+              <ContaGaveta
+                id="assistentes"
+                titulo="Assistentes no Estúdio"
+                apoio="Consulte o uso incluído e a conexão opcional com o OpenRouter."
               >
-                <h2 id="conta-voce" className="sz-h3">
-                  Você no Sistema Zero
-                </h2>
-                {voce.kind === 'falhou' ? (
-                  <NaoDeuParaLer>As respostas das boas-vindas continuam guardadas.</NaoDeuParaLer>
-                ) : voce.kind === 'sem-resposta' ? (
-                  <p className="text-[0.85rem] text-muted-foreground">
-                    Você ainda não contou o que quer fazer por aqui. Responder ajuda a pôr no Início
-                    o que importa para você primeiro.
-                  </p>
-                ) : (
-                  <>
-                    <p className="text-[0.85rem] text-muted-foreground">
-                      {voce.emOrdem
-                        ? 'O que você escolheu nas boas-vindas. O Início segue esta ordem.'
-                        : 'O que você escolheu nas boas-vindas.'}
-                    </p>
-                    <ul className="flex flex-wrap gap-2" aria-label="Suas respostas">
-                      {voce.escolhidas.map((item, index) => (
-                        <li
-                          key={item.purpose}
-                          className="sz-tag sz-tag-marinho min-h-7 max-w-full whitespace-normal text-[0.85rem] [overflow-wrap:anywhere]"
-                        >
-                          {voce.emOrdem ? `${index + 1} · ${item.rotulo}` : item.rotulo}
-                        </li>
-                      ))}
-                      {voce.outras.map((item) => (
-                        <li
-                          key={item.purpose}
-                          className="sz-tag min-h-7 max-w-full whitespace-normal text-[0.85rem] [overflow-wrap:anywhere]"
-                        >
-                          <span className="sr-only">Não escolhida: </span>
-                          {item.rotulo}
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-                {voce.kind !== 'falhou' && !dados.readOnly ? (
-                  <Link
-                    href={BOAS_VINDAS_HREF}
-                    prefetch={false}
-                    className="sz-btn-outline min-h-11 self-start"
-                  >
-                    {voce.kind === 'sem-resposta' ? 'Responder agora' : 'Mudar as respostas'}
-                  </Link>
-                ) : null}
-              </section>
-            ) : null}
-            {dados.indicacoes ? <AmbassadorSection initial={dados.indicacoes} /> : null}
-          </div>
-          <section aria-label="Outras partes da conta" className="sz-card px-2.5 py-2">
-            <PublicProfileSettings
-              initial={dados.preferencias}
-              viewerId={dados.viewerId}
-              readOnly={dados.readOnly}
-              ai={dados.ai}
-            />
-            <PasswordSection impersonating={dados.impersonating} passwordSet={dados.passwordSet} />
-          </section>
-          {/* A conexão do Estúdio com o OpenRouter (veio da Conta dos pais do Kids, #32). */}
-          {openRouter ? <StudioOpenRouterCard /> : null}
+                <StudioOpenRouterCard />
+              </ContaGaveta>
+            </section>
+          ) : null}
+          {dados.indicacoes ? <AmbassadorSection initial={dados.indicacoes} /> : null}
         </div>
       </div>
     </div>

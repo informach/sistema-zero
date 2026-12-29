@@ -127,3 +127,24 @@ test('falha no serviço de blocos permite tentar de novo sem exibir a coleção 
     }),
   ).toBeNull()
 })
+
+for (const faixa of ['faisca', 'construtor']) {
+  test(`Meu espaço abre em ${faixa} mesmo se as trilhas ainda não responderam`, async () => {
+    contexto.mockResolvedValue({ presentationBand: faixa })
+    let entregar!: () => void
+    trilhas.mockReturnValue(
+      new Promise((resolve) => {
+        entregar = () => resolve(null)
+      }),
+    )
+    const pagina = abrir()
+    try {
+      expect(
+        await Promise.race([pagina.then(() => 'abriu'), Bun.sleep(200).then(() => 'esperou')]),
+      ).toBe('abriu')
+      expect(trilhas).toHaveBeenCalledTimes(1)
+    } finally {
+      entregar()
+    }
+  })
+}

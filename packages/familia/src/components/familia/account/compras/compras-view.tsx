@@ -65,7 +65,31 @@ export function ComprasView({
           </span>
         </nav>
         <h1 className="sz-h1">Compras e assinatura</h1>
-        <p className="sz-lead">Consulte seus pagamentos, cursos avulsos e assinaturas.</p>
+        <p className="sz-lead">Confira o que você comprou e acompanhe os pagamentos.</p>
+        <nav
+          aria-label="Atalhos de compras"
+          className="flex flex-wrap items-center gap-x-5 gap-y-1"
+        >
+          <a className="sz-link inline-flex items-center min-h-11" href="#compras-historico">
+            Ver pagamentos
+          </a>
+          <Link
+            className="sz-link inline-flex items-center min-h-11"
+            href={FAMILIA_ROUTES.aprender}
+            prefetch={false}
+          >
+            Ir para Aprender
+          </Link>
+          {contaPropria ? (
+            <Link
+              className="sz-link inline-flex items-center min-h-11"
+              href="/ajuda?canal=financeiro#falar"
+              prefetch={false}
+            >
+              Ajuda com uma cobrança
+            </Link>
+          ) : null}
+        </nav>
       </header>
       <SubscriptionsSection
         key={revisao}

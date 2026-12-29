@@ -135,6 +135,29 @@ export class LearnerSectionProgressionService {
       lesson = structuredClone(lessonInput),
       sectionId = IdentityUuidSchema.parse(sectionInput)
     const inspection = await this.inspectCaptured(context, lesson, options)
+    this.assertInspectedSection(inspection, sectionId)
+    return inspection
+  }
+
+  /** Reconciliação sem fechar seções, entregar trabalhos ou regravar progresso. */
+  async assertSectionReadOnly(
+    input: LearningStorageContext,
+    lessonInput: LessonWithContent,
+    sectionInput: string,
+  ) {
+    const sectionId = IdentityUuidSchema.parse(sectionInput)
+    const inspection = await this.inspectReadOnly(
+      LearningStorageContextSchema.parse(input),
+      structuredClone(lessonInput),
+    )
+    this.assertInspectedSection(inspection, sectionId)
+    return inspection
+  }
+
+  private assertInspectedSection(
+    inspection: Awaited<ReturnType<LearnerSectionProgressionService['inspectCaptured']>>,
+    sectionId: string,
+  ) {
     if (!inspection.facts.structure.sections.some((section) => section.id === sectionId))
       throw new LessonNotFoundError('Seção não encontrada')
     if (
@@ -142,7 +165,6 @@ export class LearnerSectionProgressionService {
       'locked'
     )
       throw new SectionLockedError()
-    return inspection
   }
 
   async assertBlock(
@@ -173,15 +195,23 @@ export class LearnerSectionProgressionService {
     const context = LearningStorageContextSchema.parse(input),
       lesson = structuredClone(lessonInput),
       blockId = IdentityUuidSchema.parse(blockInput)
+    const inspection = await this.inspectReadOnly(context, lesson, options)
+    this.assertInspectedBlock(inspection, blockId, submission)
+    return inspection
+  }
+
+  private async inspectReadOnly(
+    context: LearningStorageContext,
+    lesson: LessonWithContent,
+    options: Pick<ReadOptions, 'signal'> = {},
+  ) {
     const read = () => this.deps.facts.read(context, lesson)
     const facts = await (options.signal ? awaitWithSignal(read, options.signal) : read())
     const sectionProgress =
       hasComingSoonBlock(lesson.blocks) || !hasSectionProgression(facts.structure.sections)
         ? undefined
         : calculateSectionProgress({ ...facts, lesson, now: this.deps.clock() }).view
-    const inspection = { facts, sectionProgress }
-    this.assertInspectedBlock(inspection, blockId, submission)
-    return inspection
+    return { facts, sectionProgress }
   }
 
   /**

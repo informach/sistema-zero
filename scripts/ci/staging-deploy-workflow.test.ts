@@ -221,7 +221,7 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
     typecheck: 50,
     ci: 5,
     'ci-estudio': 60,
-    'ci-pacotes': 45,
+    'ci-pacotes': 75,
     'ci-banco': 60,
     'ci-multiplayer': 40,
     'ci-sandbox': 40,

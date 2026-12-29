@@ -90,6 +90,12 @@ export function advanceUsageClock(
 
 /** Divide `seconds` segundos a partir de `from` entre os dias civis de São Paulo. */
 export function splitUsageSeconds(from: Date, seconds: number): UsageParcel[] {
+  // Quase todo batimento cabe num único dia. Só divida segundo a segundo na virada.
+  if (seconds > 0 && Number.isInteger(seconds)) {
+    const day = saoPauloDayKey(from)
+    if (seconds === 1 || day === saoPauloDayKey(new Date(from.getTime() + (seconds - 1) * 1000)))
+      return [{ day, seconds }]
+  }
   const parcels: UsageParcel[] = []
   for (let offset = 0; offset < seconds; offset++) {
     const day = saoPauloDayKey(new Date(from.getTime() + offset * 1000))

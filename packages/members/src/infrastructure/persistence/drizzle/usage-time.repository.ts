@@ -1,6 +1,6 @@
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { advanceUsageClock } from '@sistemazero/core/usage-time'
-import { and, asc, between, eq, sql } from 'drizzle-orm'
+import { and, asc, between, eq, inArray, sql } from 'drizzle-orm'
 import type {
   UsageBeatInput,
   UsageTimeRepository,
@@ -57,11 +57,7 @@ export class DrizzleUsageTimeRepository implements UsageTimeRepository {
     while (queue.length) {
       const batch = queue.splice(0, MAX_BEATS_PER_TRANSACTION)
       try {
-        const balances = await this.db.transaction(async (tx) => {
-          const values: number[] = []
-          for (const { input } of batch) values.push(await this.applyBeat(tx, input))
-          return values
-        })
+        const balances = await this.db.transaction((tx) => this.applyBeats(tx, batch))
         for (const [i, { done }] of batch.entries()) done.resolve(balances[i]!)
       } catch (error) {
         for (const { done } of batch) done.reject(error)
@@ -70,11 +66,8 @@ export class DrizzleUsageTimeRepository implements UsageTimeRepository {
     this.waiting.delete(key)
   }
 
-  private async applyBeat(
-    tx: Transaction,
-    { userId, accountId, now, action, tabId }: UsageBeatInput,
-  ) {
-    const day = saoPauloDayKey(now)
+  private async applyBeats(tx: Transaction, batch: PendingBeat[]) {
+    const { userId, accountId, now, action, tabId } = batch[0]!.input
     // No fluxo normal o relógio já existe. Trave a linha antes de calcular a
     // parcela. Na primeira abertura, só quem criou a linha é dono do instante inicial.
     const lockClock = () =>
@@ -91,38 +84,74 @@ export class DrizzleUsageTimeRepository implements UsageTimeRepository {
         .values({ userId, accountId, ...next, updatedAt: now })
         .onConflictDoNothing()
         .returning({ userId: usageTimeClocks.userId })
-      if (created) return readUsageSecondsOn(tx, userId, day)
+      if (created && batch.length === 1)
+        return [await readUsageSecondsOn(tx, userId, saoPauloDayKey(now))]
       // Outra aba ganhou a corrida. O INSERT esperou por ela e agora podemos ler seu cursor.
       clock = (await lockClock())[0]
       if (!clock) throw new Error('Não foi possível ler o relógio de uso.')
     }
-    const advance = advanceUsageClock(clock, now, action, tabId)
-    let today: number | undefined
-    for (const parcel of advance.parcels) {
-      const [total] = await tx
+    // A linha travada acima serializa também com outras réplicas. Simule em ordem e
+    // guarde o incremento acumulado de cada resposta, mesmo se a aba parar ou virar o dia.
+    let cursor = clock
+    let changedAt: Date | undefined
+    const increments = new Map<string, { seconds: number; updatedAt: Date }>()
+    const snapshots = batch.map(({ input }) => {
+      const { next, parcels } = advanceUsageClock(cursor, input.now, input.action, input.tabId)
+      if (
+        next.lastTabId !== cursor.lastTabId ||
+        next.lastBeatAt?.getTime() !== cursor.lastBeatAt?.getTime()
+      )
+        changedAt = input.now
+      cursor = next
+      for (const { day, seconds } of parcels) {
+        increments.set(day, {
+          seconds: (increments.get(day)?.seconds ?? 0) + seconds,
+          updatedAt: input.now,
+        })
+      }
+      const day = saoPauloDayKey(input.now)
+      return { day, extra: increments.get(day)?.seconds ?? 0 }
+    })
+    // Uma leitura só para conhecer os saldos ANTES do lote. Subtrair do resultado
+    // do INSERT perderia informação quando um dia chegasse ao teto de 86400 s.
+    // No caso usual (uma parcela hoje), RETURNING já traz a única resposta.
+    const useReturning = snapshots.length === 1 && snapshots[0]!.extra > 0
+    const totals = new Map<string, number>()
+    if (!useReturning) {
+      const days = [...new Set(snapshots.map(({ day }) => day))]
+      const before = await tx
+        .select({ day: usageTimeDays.day, seconds: usageTimeDays.seconds })
+        .from(usageTimeDays)
+        .where(and(eq(usageTimeDays.userId, userId), inArray(usageTimeDays.day, days)))
+      for (const row of before) totals.set(row.day, row.seconds)
+    }
+    if (increments.size) {
+      const after = await tx
         .insert(usageTimeDays)
-        .values({ userId, accountId, day: parcel.day, seconds: parcel.seconds, updatedAt: now })
+        .values([...increments].map(([day, value]) => ({ userId, accountId, day, ...value })))
         .onConflictDoUpdate({
           target: [usageTimeDays.userId, usageTimeDays.day],
           set: {
-            seconds: sql`least(86400, ${usageTimeDays.seconds} + ${parcel.seconds})`,
-            updatedAt: now,
+            seconds: sql`least(86400, ${usageTimeDays.seconds} + excluded.seconds)`,
+            updatedAt: sql`excluded.updated_at`,
           },
         })
-        .returning({ seconds: usageTimeDays.seconds })
-      if (parcel.day === day) today = total?.seconds
+        .returning({ day: usageTimeDays.day, seconds: usageTimeDays.seconds })
+      if (useReturning) for (const row of after) totals.set(row.day, row.seconds)
     }
     if (
-      advance.next.lastTabId !== clock.lastTabId ||
-      advance.next.lastBeatAt?.getTime() !== clock.lastBeatAt?.getTime()
+      changedAt &&
+      (cursor.lastTabId !== clock.lastTabId ||
+        cursor.lastBeatAt?.getTime() !== clock.lastBeatAt?.getTime())
     ) {
       await tx
         .update(usageTimeClocks)
-        .set({ ...advance.next, updatedAt: now })
+        .set({ ...cursor, updatedAt: changedAt })
         .where(eq(usageTimeClocks.userId, userId))
     }
-    // Sem parcela hoje (inclusive na virada do dia), ainda precisamos do saldo de hoje.
-    return today ?? readUsageSecondsOn(tx, userId, day)
+    return snapshots.map(({ day, extra }) =>
+      Math.min(86400, (totals.get(day) ?? 0) + (useReturning ? 0 : extra)),
+    )
   }
 
   async secondsOn(userId: string, day: string) {

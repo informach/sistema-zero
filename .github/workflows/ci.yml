@@ -250,7 +250,9 @@ jobs:
   ci-pacotes:
     name: ci-pacotes
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    # Em 52611209888, os testes de pacotes passaram em 40 min e 44 s,
+    # mas a soma com a instalação e os kits atingiu 45 min. Manter os prazos de cada teste.
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v5
 

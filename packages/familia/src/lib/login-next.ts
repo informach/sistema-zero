@@ -28,7 +28,6 @@ const FAMILY_RETURNS: readonly string[] = [
   '/conta',
   '/conta/compras',
   '/recados',
-  '/ajuda',
   // Revisão do lote F: o bilhete da escola, aberto pelo QR antes de entrar. Só o caminho: o código
   // fica depois do `#` e nunca vai no endereço da volta.
   '/bilhete',
@@ -71,6 +70,22 @@ export function safeLoginNext(raw: unknown): string | null {
     return null
   }
   if (url.origin !== BASE) return null
+  // Só os atalhos de assunto da Ajuda. Nunca repasse texto, busca ou identificação do chamado.
+  if (url.pathname === '/ajuda') {
+    const filas = url.searchParams.getAll('fila')
+    const canais = url.searchParams.getAll('canal')
+    if (filas.length + canais.length !== 1) return '/ajuda'
+    const [fila] = filas
+    if (
+      fila === 'acesso_conta_compra' ||
+      fila === 'incidente_tecnico' ||
+      fila === 'denuncia_comunidade'
+    )
+      return `/ajuda?fila=${fila}`
+    const [canal] = canais
+    if (canal === 'privacidade' || canal === 'financeiro') return `/ajuda?canal=${canal}`
+    return '/ajuda'
+  }
   if (url.pathname === GUARDIAN_INVITATION_ACCEPT) return GUARDIAN_INVITATION_ACCEPT
   const moved = MOVED_RETURNS[url.pathname]
   if (moved) return moved

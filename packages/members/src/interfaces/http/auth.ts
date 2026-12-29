@@ -328,7 +328,15 @@ export function resolveStudioFreeActor(
   const userId = audience === 'adult' ? resolveAdultLearnerId(headers) : resolveUserId(headers)
   const accountId = resolveAccountId(headers)
   const privileged = isPrivilegedActor(headers)
-  if (audience === 'kids' && privileged) resolveKidsStaffPreviewActor(headers)
+  if (audience === 'kids' && privileged) {
+    if (
+      headers['x-auth-kids-institution-id'] !== undefined ||
+      headers['x-auth-app'] === 'escola' ||
+      headers['x-auth-desktop-device-id'] !== undefined
+    )
+      throw new ForbiddenError('A prévia da equipe exige uma sessão pessoal.')
+    resolveKidsStaffPreviewActor(headers)
+  }
   if (
     audience === 'kids' &&
     !privileged &&

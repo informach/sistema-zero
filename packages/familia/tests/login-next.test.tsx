@@ -17,6 +17,26 @@ afterEach(() => {
 })
 
 describe('a volta do login', () => {
+  test('a Ajuda conserva só um assunto conhecido, sem o conteúdo da conversa', () => {
+    for (const q of [
+      'canal=financeiro',
+      'canal=privacidade',
+      'fila=incidente_tecnico',
+      'fila=acesso_conta_compra',
+      'fila=denuncia_comunidade',
+    ]) {
+      expect(safeLoginNext(`/ajuda?${q}&token=fora&q=privado#falar`)).toBe(`/ajuda?${q}`)
+    }
+    for (const q of [
+      'chamado=11111111-aaaa-4111-8111-111111111111',
+      'canal=outro',
+      'canal=privacidade&canal=financeiro',
+      'fila=incidente_tecnico&canal=financeiro',
+      'q=privado',
+    ]) {
+      expect(safeLoginNext(`/ajuda?${q}`)).toBe('/ajuda')
+    }
+  })
   test('preserva só uma indicação pública na assinatura', () => {
     expect(safeLoginNext('/conta/assinar?porta=kids&indicacao=Ana-123&token=x')).toBe(
       '/conta/assinar?porta=kids&indicacao=ana-123',
@@ -80,6 +100,7 @@ describe('a volta do login', () => {
   test('entrar com a volta aceita leva ao bilhete; com uma volta torta, ao Início', async () => {
     for (const [next, destination] of [
       ['/bilhete', '/boas-vindas?next=%2Fbilhete'],
+      ['/ajuda?canal=financeiro', '/boas-vindas?next=%2Fajuda%3Fcanal%3Dfinanceiro'],
       ['//evil.example', '/'],
       [null, '/'],
     ] as const) {

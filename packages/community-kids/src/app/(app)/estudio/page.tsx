@@ -4,9 +4,7 @@ import {
   learnerTools,
   learnerToolsForSession,
 } from '@sistemazero/member-shell/lib/learner-tools'
-import { isPrivilegedRole } from '@sistemazero/member-shell/lib/studio-tier'
 import { studioExampleFilesBase } from '@sistemazero/member-shell/server/studio-example-files'
-import { canShowPythonCreation } from '@sistemazero/member-shell/server/studio-unlocks'
 import {
   EstudioSemBlocos,
   FerramentaDeOutraFaixa,
@@ -24,6 +22,7 @@ import {
 import { childMayOpenRooms } from '@/server/multiplayer-kids'
 import { getSession } from '@/server/session'
 import { studioGate } from '@/server/studio-gate'
+import { studioGalleryOptions, studioToolsForSession } from '@/server/studio-preview'
 import { prepareStudioServices } from '@/server/studio-services'
 import { vozDoNome } from '@/server/voz-do-nome'
 
@@ -82,8 +81,9 @@ export default async function EstudioPage({
   // Falha ao ler as ferramentas não pode virar Faísca: isso esconderia ferramentas de uma
   // criança que já as tem. Mantemos o mesmo estado honesto de indisponibilidade.
   if (gam?.status !== 200) return NAO_ABRIU
-  const tools = learnerToolsForSession(gam.body, session)
-  if (!tools) return NAO_ABRIU
+  const learner = learnerToolsForSession(gam.body, session)
+  if (!learner) return NAO_ABRIU
+  const tools = await studioToolsForSession(learner, session)
   // As ferramentas da faixa decidem livre/Ponte/Pro; a paleta vem do CURRÍCULO e os cursos
   // conquistados decidem os BLOCOS. O produto pode estar comprado pela conta, mas a criação
   // livre só começa com algum bloco conquistado. Dentro das aulas o Estúdio segue disponível.
@@ -109,14 +109,9 @@ export default async function EstudioPage({
   const { tier } = gate
   // No Explorador, falar o nome do jogo não depende do Zappy.
   const [services, falaDoNome] = await Promise.all([
-    readServices(session, tools, gam.body),
+    readServices(session, learner, gam.body),
     vozDoNome(tools.band, session),
   ])
-  // Exemplos prontos (vitrine + "Exemplos clássicos") aparecem SÓ p/ a EQUIPE
-  // interna (superadmin/admin/staff), enquanto a usuária valida o catálogo — o
-  // cliente segue sem eles. Deriva do PAPEL da conta, não do rank: uma criança
-  // que chegou a Lenda (rank `god`) NÃO é equipe e continua sem exemplos.
-  const showExamples = tools.catalog === 'all' && isPrivilegedRole(session?.role)
   return (
     <StudioFullClient
       viewerId={session?.id ?? null}
@@ -124,17 +119,15 @@ export default async function EstudioPage({
       voiceInputEnabled={services.voiceInputEnabled || falaDoNome}
       tier={tier}
       preferencesReadOnly={isReadonlyImpersonation(session)}
-      showExamples={showExamples}
-      // Laboratório do Multiplayer: só a equipe, pelo mesmo papel da conta.
-      multiplayerLab={showExamples}
+      {...studioGalleryOptions(
+        tools,
+        session?.role,
+        unlocksRes?.status === 200 && unlocksRes.body ? unlocksRes.body.blocks : [],
+      )}
       // MP-45: a aba "Jogar junto" da criança (Multiplayer aberto para as famílias e a chave
       // "Abrir salas com os jogos que criou"). O servidor das salas decide de novo a cada sala.
       multiplayerRooms={childMayOpenRooms(session, gam.body) ? 'child' : undefined}
       exampleFilesBaseUrl={studioExampleFilesBase()}
-      showPythonCreation={canShowPythonCreation(
-        tools.catalog === 'all' ? session?.role : undefined,
-        unlocksRes?.status === 200 && unlocksRes.body ? unlocksRes.body.blocks : [],
-      )}
       taskId={missao ?? null}
       initialProjectId={projeto ?? null}
       // "Fazer no Estúdio" do Pensa Faísca: o cliente só usa o quadro com o projeto dele.
