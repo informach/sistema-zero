@@ -5131,3 +5131,12 @@ Na Faísca, a v2 reúne os cinco retratos em uma única moldura. O gerador confe
 imagens dos três níveis e mantém os arquivos v1 para as abas anteriores. Uma mudança na arte
 exclusiva de um nível exige separar os recursos antes de publicar. A prova fica em
 `tests/bibliotecas/pacotes-computacao.test.ts` e `tests/bibliotecas/ler-pacotes.test.ts`.
+
+### Desafio final pela trilha (29/12/2026)
+
+Quando a etapa contém a biblioteca correspondente com uma única atividade e o total
+confere, `itemHref` já usa `libraryActivityHref` com a revisão publicada e a origem da
+trilha. Isso evita baixar uma página de mapa só para redirecionar e permite adiantar
+a ficha e o histórico no clique. A rota antiga continua válida para links salvos e
+para listas incompletas. A ficha ainda resolve a biblioteca pela revisão no Members
+e confere a licença antes de oferecer o início. Abrir o link não cria tentativa.
