@@ -199,11 +199,17 @@ const RESPOSTAS = [
   ),
 ]
 
+const GERAL = canal('c3', 'geral', 'Geral', 'members', 'Conversa livre.', 0)
+
 function conversas(): ConversasLeitura {
   if (variacao === 'fechado') return { estado: 'fechado' }
   if (variacao === 'falha') return { estado: 'falhou' }
   const vazio = variacao === 'vazio'
-  const canal = canalInicial(CANAIS, params.get('canal') ?? 'telas-e-aparelhos')
+  const canais =
+    variacao === 'sem-canal-do-convite'
+      ? [GERAL, ...CANAIS.filter((c) => c.postingPolicy === 'staff_only')]
+      : CANAIS
+  const canal = canalInicial(canais, params.get('canal') ?? 'telas-e-aparelhos')
   const titulos =
     canal?.id === 'c2'
       ? [
@@ -235,7 +241,7 @@ function conversas(): ConversasLeitura {
   return {
     estado: 'ok',
     podeInteragir: variacao !== 'visitante',
-    canais: CANAIS,
+    canais,
     canal,
     filtro: vazio ? 'sem-resposta' : 'recentes',
     conversas:
