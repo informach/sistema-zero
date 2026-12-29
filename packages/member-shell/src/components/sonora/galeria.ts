@@ -7,7 +7,8 @@ export const chaveSonora = (perfil: string, faixa: AgeBand) => `sz-sonora-v1:${p
 export type Musica = Arranjo & { id: string; nome: string; band: AgeBand }
 export interface Galeria {
   // Sem marca = projeto da primeira versão local. Nunca presumir que já subiu.
-  nuvem?: Record<string, { revisao: number; pendente: boolean }>
+  // `em` = quando a música mudou pela última vez, em milissegundos.
+  nuvem?: Record<string, { revisao: number; pendente: boolean; em?: number }>
   lista: Musica[]
   versoes: Record<string, { p: Musica; data: number }[]>
 }
@@ -32,7 +33,7 @@ export function validarGaleria(db: Galeria, b: AgeBand): Galeria {
     return lido.success && cabeNaFaixa(b, lido.data)
   }
   if (
-    !db.lista?.length ||
+    !Array.isArray(db.lista) ||
     !db.lista.every(valido) ||
     new Set(db.lista.map((p) => p.id)).size !== db.lista.length ||
     !db.versoes ||
@@ -42,9 +43,20 @@ export function validarGaleria(db: Galeria, b: AgeBand): Galeria {
   return db
 }
 
-export function sonsDoPerfil(perfil: string, faixa: AgeBand): StudioSonoraItem[] {
+/** Quando a música mudou. As da primeira versão só têm a hora em que nasceram, no fim do id. */
+export function mudouEm(db: Galeria, id: string): number {
+  const nascida = Number(id.slice(-13))
+  return db.nuvem?.[id]?.em ?? (nascida > 1e12 ? nascida : 0)
+}
+
+export function sonsDoPerfil(
+  perfil: string,
+  faixa: AgeBand,
+  tiradas: ReadonlySet<string> = new Set(),
+): StudioSonoraItem[] {
   const musicas = lerGaleria(chaveSonora(perfil, faixa), faixa)?.lista ?? []
   return musicas.flatMap((p) => {
+    if (tiradas.has(p.id)) return []
     function item(name: string, fx?: number): StudioSonoraItem {
       return {
         id: `sonora:${p.id}:${fx ?? 'musica'}`,
