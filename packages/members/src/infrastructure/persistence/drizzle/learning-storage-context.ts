@@ -128,6 +128,7 @@ export async function withLearningStorageWrite<T>(
     at: Date,
     budget: LearningStorageSqlBudget,
   ) => Promise<T>,
+  expiredAfterCommit?: () => LearningIdentityUnavailableError,
 ): Promise<T> {
   const current = captureLearningStorageWindow(input, clock),
     identity = current.identity
@@ -167,7 +168,20 @@ export async function withLearningStorageWrite<T>(
       guard.assertCurrent()
       return result
     })
-    current.assertCurrent()
+    // Só uma transação resolvida confirma o COMMIT. Uma falha dentro da transação,
+    // no transporte ou na resposta do banco nunca entra na reconciliação.
+    try {
+      current.assertCurrent()
+    } catch (error) {
+      if (
+        expiredAfterCommit &&
+        identity.kind === 'learner_profile' &&
+        error instanceof LearningIdentityUnavailableError &&
+        clock().getTime() >= current.deadline
+      )
+        throw expiredAfterCommit()
+      throw error
+    }
     return result
   } catch (cause) {
     if (transientSqlFailure(cause)) throw new LearningIdentityUnavailableError()
