@@ -114,6 +114,11 @@ export class SendPauseReminderService {
           link: this.familyLink,
         },
       })
+      if (receipt.status === 'SUPPRESSED' || receipt.status === 'FAILED') {
+        await this.reminders.markFailed(lease, this.clock())
+        this.logger.warn('subscription.pause.reminder_not_sent', { ...log, status: receipt.status })
+        return 'FAILED'
+      }
       await this.reminders.markSent(lease, receipt.id, this.clock())
       this.logger.info('subscription.pause.reminder_sent', { ...log, messageId: receipt.id })
       return 'SENT'
@@ -143,5 +148,5 @@ function familyAccountLink(value: string): string {
       !(url.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(url.hostname)))
   )
     throw new ValidationError('Endereço da conta da família inválido')
-  return url.toString()
+  return new URL('/conta/compras', url).toString()
 }

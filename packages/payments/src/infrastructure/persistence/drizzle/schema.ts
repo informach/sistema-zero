@@ -599,7 +599,8 @@ export const subscriptionRecoveryCases = paymentsSchema.table(
     (${table.initialNoticeId} is null and ${table.initialNoticeAcceptedAt} is null and ${table.deadlineAt} is null)
     or (${table.initialNoticeId} is not null and ${table.initialNoticeAcceptedAt} is not null and ${table.deadlineAt} is not null
       and ${table.initialNoticeAcceptedAt} >= ${table.openedAt}
-      and ${table.deadlineAt} = ${table.initialNoticeAcceptedAt} + ((${table.policy}->>'windowDays')::integer * interval '86400 seconds'))
+      and ${table.deadlineAt} = (case when ${table.policy}->>'program' = 'family' and ${table.policy}->>'paidThrough' is not null
+      then (${table.policy}->>'paidThrough')::timestamptz else ${table.initialNoticeAcceptedAt} end) + ((${table.policy}->>'windowDays')::integer * interval '86400 seconds'))
   )`,
     ),
     check(

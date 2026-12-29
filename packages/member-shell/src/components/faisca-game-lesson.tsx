@@ -14,11 +14,13 @@ import {
   type PublicFaiscaGameActivity,
 } from '@sistemazero/core/learning'
 import { ArrowRight, BookOpen, History, RotateCcw, Star } from 'lucide-react'
-import { useState } from 'react'
+import { type ReactNode, useRef, useState } from 'react'
 import { cn } from '../lib/cn'
 import { FaiscaGameStage } from './activity-library/games/faisca-game-stage'
 import { Botao, BotaoComFigura } from './kids'
 import { OficinaDePratica } from './oficinas-de-pratica'
+import { MolduraDaMissao } from './simulador/na-aula'
+import { praticaDireta } from './simulador/programas'
 import { ZappyOuvirButton } from './zappy-ouvir-button'
 
 /** As mecânicas das aulas da Faísca: a criança ainda não lê, então a tela só mostra o que serve a ela. */
@@ -115,6 +117,7 @@ function momentoInicial(
  * conclusão da seção é a de sempre (o servidor diz `passed` quando os dois momentos passaram).
  */
 export function FaiscaGameMomentos({
+  rotulo,
   activity,
   answers,
   result,
@@ -123,6 +126,7 @@ export function FaiscaGameMomentos({
   onAnswers,
   onCheck,
 }: {
+  rotulo?: ReactNode
   activity: PublicFaiscaGameActivity
   answers: LearningAnswers
   result: LearningResult | null
@@ -138,6 +142,7 @@ export function FaiscaGameMomentos({
   const [reinicios, reiniciar] = useState(0)
   const [dicas, setDicas] = useState(0)
   const [orientando, setOrientando] = useState(false)
+  const cartao = useRef<HTMLDivElement>(null)
   const [revendo, setRevendo] = useState(false)
   const momento = activity.momentos[index]
   if (!momento) return null
@@ -200,7 +205,18 @@ export function FaiscaGameMomentos({
     i < index || (i === index && passou) || Boolean(result?.passed)
 
   // No computador, o que vem depois mora no pé da aula, no lugar do Conferir.
-  const noComputador = momento.interaction.config.mechanic === 'simulador'
+  const config = momento.interaction.config
+  const noComputador = config.mechanic === 'simulador'
+  const programa = noComputador ? praticaDireta(config) : null
+  // A Dica pode estar no rodapé da aula, fora do cartão. Só devolva o teclado a esta rodada.
+  const retomarTeclado =
+    programa === 'Digitação'
+      ? () => {
+          cartao.current
+            ?.querySelector<HTMLElement>('[data-treino-da-aula]')
+            ?.focus({ preventScroll: true })
+        }
+      : undefined
   const proximo = activity.momentos[index + 1]?.title ?? 'Continuar'
   const falaAoAbrir = reverFalaAoAbrir(
     momento.interaction.config.mechanic,
@@ -212,9 +228,10 @@ export function FaiscaGameMomentos({
   const botaoDaLinha =
     'fg-rever flex min-h-14 min-w-14 shrink-0 items-center justify-center gap-2 rounded-full border-2 border-border bg-background px-4 font-bold text-lg sm:px-5'
 
-  return (
+  const conteudo = (
     <div
-      className="sz-faisca-faca space-y-4"
+      className={cn('sz-faisca-faca', !noComputador && 'space-y-4')}
+      ref={cartao}
       data-momento={momento.key}
       // A Faísca tem a tela dela; as outras faixas ficam mais enxutas no tablet deitado
       // (`faisca-games.css`).
@@ -267,6 +284,7 @@ export function FaiscaGameMomentos({
             <button
               type="button"
               onClick={() => {
+                retomarTeclado?.()
                 setRevendo((v) => !v)
                 setOrientando(false)
               }}
@@ -302,7 +320,7 @@ export function FaiscaGameMomentos({
         >
           <span>
             <strong className="mr-2">
-              {momento.interaction.config.mechanic === 'aula_rl_computacao'
+              {noComputador || momento.interaction.config.mechanic === 'aula_rl_computacao'
                 ? 'Para lembrar'
                 : 'No vídeo:'}
             </strong>
@@ -314,6 +332,7 @@ export function FaiscaGameMomentos({
       <OficinaDePratica activity={activity} />
       <FaiscaGameStage
         naAula
+        aoAlternarDica={retomarTeclado}
         aoAcertar={
           !noComputador
             ? undefined
@@ -403,5 +422,17 @@ export function FaiscaGameMomentos({
         </div>
       ) : null}
     </div>
+  )
+  return noComputador ? (
+    <MolduraDaMissao
+      rotulo={rotulo}
+      programa={programa}
+      faixa={config.band}
+      concluiu={ultimo && passou}
+    >
+      {conteudo}
+    </MolduraDaMissao>
+  ) : (
+    conteudo
   )
 }

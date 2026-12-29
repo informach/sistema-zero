@@ -23,6 +23,7 @@ type PropsDaJanela = ComponentProps<typeof JanelaDoPrograma>
 
 /** O que cada programa recebe do computador. */
 export interface Tela {
+  perfilLivre?: string
   bloqueada?: boolean
   c: SimConfig
   s: Machine
@@ -181,3 +182,8 @@ export function useFocoAoNascer<T extends HTMLElement>() {
   }, [])
   return ref
 }
+
+export type TelaDaPratica = Pick<
+  Tela,
+  'c' | 's' | 'act' | 'faixa' | 'programa' | 'janela' | 'bloqueada' | 'perfilLivre'
+> & { direta?: boolean | 'aula' }

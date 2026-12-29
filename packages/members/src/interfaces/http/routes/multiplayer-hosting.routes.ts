@@ -8,10 +8,15 @@ import {
   HOSTING_DECISIONS_TOKEN_HEADER,
   HostingDecisionRequestSchema,
 } from '@sistemazero/core/multiplayer/hosting-decision'
+import {
+  HOSTING_RIGHTS_PATH,
+  HostingRightsRequestSchema,
+} from '@sistemazero/core/multiplayer/hosting-rights'
 import { PLAY_PEOPLE_PATH, PlayPeopleRequestSchema } from '@sistemazero/core/multiplayer/invitation'
 import { safeEqual } from '@sistemazero/core/security'
 import { Elysia } from 'elysia'
 import type { HostedPlayService } from '../../../application/studio/hosted-play.service'
+import type { HostingRightsService } from '../../../application/studio/hosting-rights.service'
 import type { MultiplayerHostingService } from '../../../application/studio/multiplayer-hosting.service'
 import type { MultiplayerPlayPeopleService } from '../../../application/studio/multiplayer-play-people.service'
 
@@ -27,6 +32,11 @@ export function multiplayerHostingRoutes(deps: {
   people?: Pick<MultiplayerPlayPeopleService, 'answer'>
   /** MP-27: o autor do post visível, para a sala de uma publicação. Sem ela, a rota é 404. */
   publicationAuthor?: Pick<HostedPlayService, 'publicationAuthor'>
+  /**
+   * MP-47/48 (28/12/2026): o direito de abrir salas resolvido (prazo, fonte e carências), para o
+   * cartão das salas da criança no Família e o Admin. Sem ele, a rota é 404.
+   */
+  rights?: Pick<HostingRightsService, 'answer'>
 }) {
   return (
     new Elysia({ name: 'multiplayer-hosting' })
@@ -72,6 +82,18 @@ export function multiplayerHostingRoutes(deps: {
           return deps.publicationAuthor.publicationAuthor(body)
         },
         { body: PublicationAuthorRequestSchema },
+      )
+      .post(
+        HOSTING_RIGHTS_PATH,
+        async ({ body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.rights) {
+            set.status = 404
+            return { error: { code: 'NOT_FOUND' } }
+          }
+          return deps.rights.answer(body)
+        },
+        { body: HostingRightsRequestSchema },
       )
   )
 }

@@ -24,8 +24,20 @@ const GUARDIAN_ROOM_ACTION_ROUTE =
 /** O Admin (MP-48): as listas e o uso por GET; encerrar e decidir por POST, com motivo. */
 const ADMIN_ROOM_CLOSE_ROUTE = /^\/v1\/admin\/rooms\/([0-9a-f-]{36})\/close$/i
 const ADMIN_REPORT_DECISION_ROUTE = /^\/v1\/admin\/reports\/([0-9a-f-]{36})\/decision$/i
+/** MP-48 (28/12): o direito de quem abriu a sala, só leitura. */
+const ADMIN_ROOM_RIGHTS_ROUTE = /^\/v1\/admin\/rooms\/([0-9a-f-]{36})\/rights$/i
 /** As consultas que as listas aceitam; qualquer outra chave é recusada. */
-const ROOMS_QUERY_KEYS = new Set(['state', 'engine', 'code', 'title', 'people', 'cursor', 'limit'])
+const ROOMS_QUERY_KEYS = new Set([
+  'status',
+  'state',
+  'engine',
+  'origin',
+  'code',
+  'title',
+  'people',
+  'cursor',
+  'limit',
+])
 const REPORTS_QUERY_KEYS = new Set([
   'status',
   'reason',
@@ -49,6 +61,8 @@ export const SUPERVISION_HTTP_ROUTES: readonly (readonly [string, 'GET' | 'POST'
     // MP-48: o Admin › Conteúdo › Multiplayer.
     ['/v1/admin/rooms', 'GET'],
     ['/v1/admin/rooms/:roomId/close', 'POST'],
+    // MP-48 (28/12): o direito de quem abriu, só leitura.
+    ['/v1/admin/rooms/:roomId/rights', 'GET'],
     ['/v1/admin/reports', 'GET'],
     ['/v1/admin/reports/:reportId/decision', 'POST'],
     ['/v1/admin/usage', 'GET'],
@@ -73,7 +87,7 @@ export interface SupervisionApiDeps {
   /** O Admin de Multiplayer. Sem ele, as rotas recusam (indisponível). */
   adminRooms?: Pick<
     AdminRoomsService,
-    'listRooms' | 'closeRoom' | 'listReports' | 'decideReport' | 'usage'
+    'listRooms' | 'closeRoom' | 'listReports' | 'decideReport' | 'usage' | 'roomRights'
   >
   /** MP-54: a capacidade e o custo. Sem ele, a rota recusa (indisponível). */
   capacity?: Pick<CapacityReportService, 'report'>
@@ -109,11 +123,12 @@ export function createSupervisionApi(deps: SupervisionApiDeps) {
     const path = url.pathname
     const close = ADMIN_ROOM_CLOSE_ROUTE.exec(path)
     const decision = ADMIN_REPORT_DECISION_ROUTE.exec(path)
+    const rights = ADMIN_ROOM_RIGHTS_ROUTE.exec(path)
     const list =
       path === '/v1/admin/rooms' ? 'rooms' : path === '/v1/admin/reports' ? 'reports' : null
     const usage = path === '/v1/admin/usage'
     const capacity = path === '/v1/admin/capacity'
-    if (!close && !decision && !list && !usage && !capacity)
+    if (!close && !decision && !rights && !list && !usage && !capacity)
       return json(404, { error: { code: 'NOT_FOUND' } })
     const method = close || decision ? 'POST' : 'GET'
     if (request.method !== method) return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
@@ -127,6 +142,11 @@ export function createSupervisionApi(deps: SupervisionApiDeps) {
       }
       const service = deps.adminRooms
       if (!service) throw new RoomRefusal('SERVICE_UNAVAILABLE')
+      if (rights) {
+        // Sem consulta: o direito é da sala inteira.
+        if ([...url.searchParams.keys()].length) throw new RoomRefusal('RULES_INVALID')
+        return json(200, await service.roomRights(actor, rights[1] as string))
+      }
       if (usage) {
         const query = AdminUsageQuerySchema.safeParse(queryOf(url, USAGE_QUERY_KEYS))
         if (!query.success) throw new RoomRefusal('RULES_INVALID')

@@ -111,6 +111,8 @@ describe('MP-48: a borda do Admin de Multiplayer', () => {
       ['multiplayer-admin-usage', ['GET'], '/multiplayer/v1/admin/usage'],
       // MP-54: a capacidade e o custo, leitura da equipe.
       ['multiplayer-admin-capacity', ['GET'], '/multiplayer/v1/admin/capacity'],
+      // MP-48 (28/12): o direito de quem abriu, só leitura.
+      ['multiplayer-admin-room-rights', ['GET'], '/multiplayer/v1/admin/rooms/:roomId/rights'],
       ['multiplayer-admin-room-close', ['POST'], '/multiplayer/v1/admin/rooms/:roomId/close'],
       [
         'multiplayer-admin-report-decision',
@@ -143,6 +145,7 @@ describe('MP-48: a borda do Admin de Multiplayer', () => {
       'multiplayer-admin-reports',
       'multiplayer-admin-usage',
       'multiplayer-admin-capacity',
+      'multiplayer-admin-room-rights',
     ])
   })
 
@@ -159,6 +162,7 @@ describe('MP-48: a borda do Admin de Multiplayer', () => {
       ['GET', '/multiplayer/v1/admin/reports'],
       ['GET', '/multiplayer/v1/admin/usage'],
       ['GET', '/multiplayer/v1/admin/capacity'],
+      ['GET', `/multiplayer/v1/admin/rooms/${id}/rights`],
       ['POST', `/multiplayer/v1/admin/rooms/${id}/close`],
       ['POST', `/multiplayer/v1/admin/reports/${id}/decision`],
     ] as const) {

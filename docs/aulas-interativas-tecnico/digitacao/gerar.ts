@@ -16,8 +16,8 @@ const area = 'pc-codigos-maquinas'
 const chaveRodada = (r: number) => `rodada-${r + 1}`
 const instrucao = (f: Faixa) =>
   f === 'faisca'
-    ? 'Abra Digitação. Toque na tecla igual. Volte e confira.'
-    : 'Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.'
+    ? 'Toque na tecla igual. Volte e confira.'
+    : 'Copie o modelo e toque em Voltar à atividade. Depois, confira.'
 function rodadas(f: Faixa, p: Pratica, nivel: number, id: string, textos: Pratica['textos']) {
   return textos.map((phrase, i) =>
     montar(
@@ -57,18 +57,26 @@ function aula(f: Faixa, courseSlug: string, p: Aula, nivel: number, n: number) {
     n === 1
       ? 'Você pode usar o teclado físico ou o da tela.'
       : 'Ative Dicas para ver a próxima tecla. Pause para rever a orientação.'
-  const titulo = 'Faça você'
+  const titulo = 'Digitação'
+  const orientar =
+    f === 'faisca'
+      ? 'Toque na tecla igual. Conclua a rodada e confira.'
+      : 'Copie o modelo, toque em Concluir rodada e depois em Conferir.'
   const pratica = rodadas(f, p, nivel, `a-${n}`, p.treino)
   const momentos = pratica.map((interaction, i) => ({
     key: chaveRodada(i),
     title: ['Para começar', 'Outra sequência', 'Última rodada'][i],
     rever: p.dica,
-    interaction,
+    interaction: { ...interaction, prompt: orientar },
   }))
   const exemplo =
     f === 'faisca' ? `Vamos começar com ${modelo}.` : `Comece com “${modelo}”. ${ajuda}`
   // A orientação e o caderno apoiam a prática. Só as três rodadas são critérios de conclusão.
   const blocks = [
+    {
+      key: 'video-1',
+      plannedVideo: `Título: ${p.titulo}. ${p.objetivo} Mostre o bloco Faça você. ${p.dica} Demonstre “${modelo}” no teclado e mostre como concluir a rodada e conferir.`,
+    },
     {
       key: 'orientacao',
       content: { kind: 'dialogue', pose: 'speaking', text: `${p.dica} ${exemplo}` },
@@ -80,7 +88,7 @@ function aula(f: Faixa, courseSlug: string, p: Aula, nivel: number, n: number) {
             content: {
               kind: 'materials',
               title: 'Passo a passo do projeto · Digitação',
-              bookPreview: true,
+              bookPreview: false,
               items: [],
             },
           },
@@ -91,7 +99,7 @@ function aula(f: Faixa, courseSlug: string, p: Aula, nivel: number, n: number) {
       content: {
         kind: 'interactive',
         title: titulo,
-        instructions: instrucao(f),
+        instructions: orientar,
         hints: [],
         required: true,
         activity: { type: 'faisca-game', momentos },
@@ -134,7 +142,7 @@ function atividade(f: Faixa, p: Pratica, j: number, i: number) {
   return {
     sourceNamespace,
     key,
-    contentVersion: 2,
+    contentVersion: 3,
     content: {
       title: p.titulo,
       description: p.objetivo,
@@ -261,7 +269,7 @@ export function arquivos(f: Faixa) {
     `# ${titulo}`,
     `**Título do curso:** ${titulo}`,
     `**Descrição curta:** ${convites[0]} ${convites[1]}`,
-    `**Descrição longa:** ${objetivo} São nove aulas no computador simulado. Pratique no seu ritmo, com ajuda para encontrar as teclas.`,
+    `**Descrição longa:** ${objetivo} São nove aulas com prática de digitação. Pratique no seu ritmo, com ajuda para encontrar as teclas.`,
   ]
   for (const [j, [id, nivel]] of niveis.entries()) {
     const key = bibliotecas[j]!
@@ -289,7 +297,7 @@ export function arquivos(f: Faixa) {
       kind: 'library',
       sourceNamespace,
       key,
-      contentVersion: 2,
+      contentVersion: 3,
       library: {
         slug: key,
         title: `${titulo} · ${nivel}`,

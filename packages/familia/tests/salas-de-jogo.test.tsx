@@ -250,3 +250,85 @@ describe('Salas de jogo de Ana', () => {
     expect(screen.queryByText('Salas de jogo de Ana') === null).toBe(true)
   })
 })
+
+describe('MP-47 (28/12): o prazo de abrir salas e a origem do direito', () => {
+  // As datas vêm prontas do Members (a regra da MP-11); a tela só formata em São Paulo.
+  const coberto = {
+    state: 'covered' as const,
+    accessEnd: '2027-03-31T15:00:00.000Z',
+    sources: ['family-plan' as const],
+  }
+  const acabou = {
+    state: 'ended' as const,
+    endedAt: '2027-01-10T15:00:00.000Z',
+    saveUntil: '2027-02-09T15:00:00.000Z',
+    openUntil: '2027-04-10T15:00:00.000Z',
+    sources: ['school' as const],
+  }
+
+  test('com o direito: o prazo completo e a origem; sem prazo, só a origem', () => {
+    expect(regras.frasesDoDireito(coberto, 'Ana')).toEqual([
+      'Pode abrir salas até 31/03/2027, pelo plano da família.',
+    ])
+    expect(regras.frasesDoDireito({ ...coberto, accessEnd: null }, 'Ana')).toEqual([
+      'Pode abrir salas pelo plano da família.',
+    ])
+    expect(
+      regras.frasesDoDireito({ ...coberto, sources: ['family-plan', 'school', 'invite'] }, 'Ana'),
+    ).toEqual([
+      'Pode abrir salas até 31/03/2027, pelo plano da família, pela escola e por um convite.',
+    ])
+  })
+
+  test('depois do fim: salas encerradas, os jogos guardados e as duas carências', () => {
+    expect(regras.frasesDoDireito(acabou, 'Ana', new Date('2027-01-20T12:00:00.000Z'))).toEqual([
+      'Salas encerradas em 10/01. Os jogos ficam guardados até 10/04.',
+      'Até 09/02, Ana ainda pode salvar mudanças nos jogos.',
+      'O direito vinha pela escola.',
+    ])
+    expect(regras.frasesDoDireito(acabou, 'Ana', new Date('2027-03-01T12:00:00.000Z'))).toEqual([
+      'Salas encerradas em 10/01. Os jogos ficam guardados até 10/04.',
+      'Desde 09/02, os jogos abrem só para ver e baixar.',
+      'O direito vinha pela escola.',
+    ])
+    expect(regras.frasesDoDireito(acabou, 'Ana', new Date('2027-05-01T12:00:00.000Z'))).toEqual([
+      'Salas encerradas em 10/01. Os jogos ficaram guardados até 10/04.',
+      'O direito vinha pela escola.',
+    ])
+  })
+
+  test('sem fonte, sem resposta do Members ou serviço antigo: nada; nunca "pais" nem travessão', () => {
+    expect(regras.frasesDoDireito({ state: 'none' }, 'Ana')).toEqual([])
+    expect(regras.frasesDoDireito(null, 'Ana')).toEqual([])
+    expect(regras.frasesDoDireito(undefined, 'Ana')).toEqual([])
+    const todas = [
+      ...regras.frasesDoDireito(coberto, 'Ana'),
+      ...regras.frasesDoDireito(acabou, 'Ana', new Date('2027-01-20T12:00:00.000Z')),
+      ...Object.values(regras.ORIGEM_DO_DIREITO),
+    ].join(' ')
+    expect(/\bpais\b/i.test(todas)).toBe(false)
+    expect(todas.includes('—')).toBe(false)
+  })
+
+  test('o cartão mostra o prazo que o serviço mandou, antes das salas', async () => {
+    serve((url) => {
+      if (url.endsWith('/studio-games')) return Response.json(jogos)
+      return Response.json({ ...salas, rights: coberto })
+    })
+    render(<SalasDeJogo profileId={ANA} name="Ana" />)
+    expect(
+      await screen.findByText('Pode abrir salas até 31/03/2027, pelo plano da família.'),
+    ).toBeTruthy()
+    expect(screen.getByText('Abertas por Ana (2 de 3)')).toBeTruthy()
+  })
+
+  test('com o Members fora (rights null), o cartão segue sem prazo', async () => {
+    serve((url) => {
+      if (url.endsWith('/studio-games')) return Response.json(jogos)
+      return Response.json({ ...salas, rights: null })
+    })
+    const { container } = render(<SalasDeJogo profileId={ANA} name="Ana" />)
+    expect(await screen.findByText('Abertas por Ana (2 de 3)')).toBeTruthy()
+    expect(container.querySelector('[data-prazo-das-salas]') === null).toBe(true)
+  })
+})

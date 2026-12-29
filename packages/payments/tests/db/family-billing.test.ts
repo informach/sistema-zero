@@ -391,7 +391,8 @@ describe.skipIf(!url)('cobrança da família: Postgres real', () => {
       repo.enqueue({
         action,
         recipients: [ana, bruno, bruno.toUpperCase(), 'nao-e-uuid'],
-        reminderDays: 60,
+        // Uma aba desatualizada pede 30 dias depois de a família já ter escolhido 60.
+        reminderDays: 30,
         now: requestedAt,
       })
     const [first, second] = await Promise.all([enqueue(), enqueue()])
@@ -407,6 +408,7 @@ describe.skipIf(!url)('cobrança da família: Postgres real', () => {
     ])
     const leases = [...mine(a ?? []), ...mine(b ?? [])]
     expect(leases.map((lease) => lease.notice.accountId).sort()).toEqual([ana, bruno].sort())
+    expect(leases.map(({ notice }) => notice.reminderDays)).toEqual([60, 60])
     expect(leases[0]?.notice).toMatchObject({
       familyId,
       action: 'pause',

@@ -1,17 +1,22 @@
 import 'server-only'
 import {
   AdminCapacitySchema,
+  AdminPublicationActionInputSchema,
   type AdminReport,
   AdminReportDecisionInputSchema,
   AdminReportDecisionResultSchema,
   AdminReportsPageSchema,
   AdminRoomCloseInputSchema,
   AdminRoomCloseResultSchema,
+  AdminRoomRightsSchema,
   AdminRoomsPageSchema,
+  type AdminShowcasePlay,
+  AdminShowcasePlaysSchema,
   AdminUsageSchema,
+  HUB_ADMIN_SHOWCASE_PLAYS_PATH,
 } from '@sistemazero/core/multiplayer/admin-rooms'
 import { NextResponse } from 'next/server'
-import type { z } from 'zod'
+import { z } from 'zod'
 import {
   multiplayerAdminSearchOf,
   multiplayerAdminUpstream,
@@ -29,6 +34,8 @@ const error = (status: number, code: string, message: string) =>
   NextResponse.json({ error: { code, message } }, { status, headers: NO_STORE })
 
 const UNAVAILABLE = 'O serviço de salas não respondeu agora. Tente de novo.'
+/** O Hub responde `{ ok: true }` a aprovar e a esconder um post. */
+const HubActionResultSchema = z.object({ ok: z.literal(true) })
 /** As recusas do serviço de salas (só código) escritas para a equipe. */
 const SERVICE_MESSAGES: Record<string, string> = {
   INVITE_INVALID: 'Esta sala ou esta denúncia não existe mais.',
@@ -205,21 +212,31 @@ export function createMultiplayerAdminHandler(deps: MultiplayerAdminDeps) {
       return error(401, 'UNAUTHORIZED', 'Entre novamente para continuar.')
     if (!isTeamRole(user.role)) return error(403, 'FORBIDDEN', 'Esta área é da equipe.')
     if (operation.write && !canWriteRole(user.role))
-      return error(403, 'FORBIDDEN', 'Encerrar e decidir pedem a permissão de moderação.')
+      return error(
+        403,
+        'FORBIDDEN',
+        'Encerrar, decidir, aprovar e retirar pedem a permissão de moderação.',
+      )
     let body: unknown
     if (operation.write) {
       const raw = await readJson(request)
       const parsed =
         operation.kind === 'room-close'
           ? AdminRoomCloseInputSchema.safeParse(raw)
-          : AdminReportDecisionInputSchema.safeParse(raw)
+          : operation.kind === 'report-decision'
+            ? AdminReportDecisionInputSchema.safeParse(raw)
+            : AdminPublicationActionInputSchema.safeParse(raw)
       if (!parsed.success)
         return error(400, 'INVALID_INPUT', 'Escreva o motivo (de 3 a 500 caracteres).')
       body = parsed.data
     }
     const query: Record<string, string> = { ...operation.query }
     let truncated = false
-    if (operation.kind === 'rooms' || operation.kind === 'reports') {
+    if (
+      operation.kind === 'rooms' ||
+      operation.kind === 'reports' ||
+      operation.kind === 'publications'
+    ) {
       const q = multiplayerAdminSearchOf(url.searchParams)
       if (q === '') return error(400, 'INVALID_INPUT', 'A busca tem até 60 caracteres.')
       if (q) {
@@ -288,6 +305,40 @@ export function createMultiplayerAdminHandler(deps: MultiplayerAdminDeps) {
         const closed = read(AdminRoomCloseResultSchema)
         return closed ? NextResponse.json(closed, { headers: NO_STORE }) : invalid()
       }
+      case 'room-rights': {
+        const rights = read(AdminRoomRightsSchema)
+        if (!rights) return invalid()
+        const people = await hydrate(deps, [rights.author.profileId], [rights.author.accountId])
+        return NextResponse.json({ ...rights, people }, { headers: NO_STORE })
+      }
+      case 'publications': {
+        const page = read(AdminRoomsPageSchema)
+        if (!page) return invalid()
+        const [people, plays] = await Promise.all([
+          hydrate(
+            deps,
+            page.rooms.map((room) => room.author.profileId),
+            page.rooms.map((room) => room.author.accountId),
+          ),
+          showcasePlays(
+            deps,
+            page.rooms.flatMap((room) =>
+              room.origin.publicationId ? [room.origin.publicationId] : [],
+            ),
+          ),
+        ])
+        return NextResponse.json(
+          { ...page, people, plays, searchTruncated: truncated },
+          { headers: NO_STORE },
+        )
+      }
+      case 'publication-approve':
+      case 'publication-withdraw': {
+        const done = read(HubActionResultSchema)
+        return done
+          ? NextResponse.json({ ok: true }, { headers: NO_STORE })
+          : error(502, 'UPSTREAM_INVALID', 'O Mural respondeu fora do combinado.')
+      }
       case 'reports': {
         const page = read(AdminReportsPageSchema)
         if (!page) return invalid()
@@ -310,6 +361,37 @@ export function createMultiplayerAdminHandler(deps: MultiplayerAdminDeps) {
         return NextResponse.json({ ...decided, people }, { headers: NO_STORE })
       }
     }
+  }
+}
+
+/**
+ * MP-48 (28/12): o estado de revisão das publicações da fila, lido no Hub pelo `playId`. Em
+ * melhor esforço: sem o Hub, `null` e a tela diz que o estado do Mural não veio (as ações seguem
+ * pelo post que a pessoa já via).
+ */
+async function showcasePlays(
+  deps: MultiplayerAdminDeps,
+  playIds: readonly string[],
+): Promise<AdminShowcasePlay[] | null> {
+  const unique = [...new Set(playIds.map((id) => id.toLowerCase()))]
+  if (!unique.length) return []
+  try {
+    const plays: AdminShowcasePlay[] = []
+    for (const ids of chunks(unique, 100)) {
+      const response = await deps.gatewayFetch(HUB_ADMIN_SHOWCASE_PLAYS_PATH, {
+        method: 'GET',
+        query: { playIds: ids.join(',') },
+      })
+      if (response.status !== 200) return null
+      const parsed = AdminShowcasePlaysSchema.safeParse(response.body)
+      if (!parsed.success) return null
+      const asked = new Set(ids)
+      // Post de outro `playId` é resposta de outro pedido: a fila não o mostra.
+      plays.push(...parsed.data.plays.filter((play) => asked.has(play.playId.toLowerCase())))
+    }
+    return plays
+  } catch {
+    return null
   }
 }
 

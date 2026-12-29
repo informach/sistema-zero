@@ -197,6 +197,8 @@ export function oQueFalta(
     return { hint: 'Abra todos os dias e compare a diferença entre a mínima e a máxima.' }
   const falta = rules.find((r) => !r.accept.some((vale) => confere(r.key, vale, v[r.key])))
   // A rodada é obrigatória mesmo em uma missão com outras ações e perguntas.
+  if (!falta && c.workshop && v.oficina !== 'sim')
+    return { key: 'oficina', hint: 'Complete a rodada da Oficina de Ideias e volte à atividade.' }
   if (!falta && c.typing && v.digitou !== 'sim')
     return { key: 'digitou', hint: 'Complete a rodada de digitação e volte à atividade.' }
   if (!falta) return undefined

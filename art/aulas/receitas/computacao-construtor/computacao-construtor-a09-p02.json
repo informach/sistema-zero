@@ -153,11 +153,7 @@
       "ate": "o que você faria para conferir se a história funciona?",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca",
-            "zappy"
-          ],
+          "ids": ["helena", "dede-crianca", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -174,11 +170,7 @@
       "de": "Em Slides, mostre o assunto e uma ideia de cuidado. Salve e apresente!",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca",
-            "zappy"
-          ],
+          "ids": ["helena", "dede-crianca", "zappy"],
           "ocultar": true,
           "firme": true
         }

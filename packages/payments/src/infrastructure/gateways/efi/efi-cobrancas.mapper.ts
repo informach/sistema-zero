@@ -14,8 +14,9 @@ import { parseFirstSubscriptionCharge } from './subscription-creation-proof'
  * Mapeia o status de uma cobrança da API Cobranças (boleto) da Efí para o nosso
  * vocabulário (`ProviderChargeStatus`).
  *
- * paid/settled → paga; canceled/expired → expirada; unpaid/contested → falha;
- * refunded → estornada; new/waiting/identified/approved/link → pendente.
+ * paid/settled → paga; canceled/expired → expirada; unpaid → falha; contested → contestada
+ * (MP-13: status final da cobrança paga, não é recusa); refunded → estornada;
+ * new/waiting/identified/approved/link → pendente.
  */
 export function mapCobrancasStatus(status: string | undefined): ProviderChargeStatus {
   switch (status) {
@@ -26,8 +27,9 @@ export function mapCobrancasStatus(status: string | undefined): ProviderChargeSt
     case 'expired':
       return 'EXPIRED'
     case 'unpaid':
-    case 'contested':
       return 'FAILED'
+    case 'contested':
+      return 'CONTESTED'
     case 'refunded':
       return 'REFUNDED'
     default:
@@ -39,7 +41,8 @@ export function mapCobrancasStatus(status: string | undefined): ProviderChargeSt
  * Mapeia o status de uma cobrança de CARTÃO (one-step) da API Cobranças. Difere
  * do boleto (`mapCobrancasStatus`): aqui `approved` (transação aprovada e
  * capturada no fluxo one-step) é **PAID**; `unpaid` (recusada) é FAILED;
- * `waiting` (em análise) é PENDING.
+ * `waiting` (em análise) é PENDING. `contested` (MP-13) é a contestação no cartão: CONTESTED,
+ * nunca FAILED (num pagamento já pago, FAILED não muda nada e a contestação se perdia).
  */
 export function mapCardStatus(status: string | undefined): ProviderChargeStatus {
   switch (status) {
@@ -49,8 +52,9 @@ export function mapCardStatus(status: string | undefined): ProviderChargeStatus 
       return 'PAID'
     case 'unpaid':
     case 'canceled':
-    case 'contested':
       return 'FAILED'
+    case 'contested':
+      return 'CONTESTED'
     case 'refunded':
       return 'REFUNDED'
     default:

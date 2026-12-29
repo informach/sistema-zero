@@ -164,12 +164,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca",
-            "debinha-crianca",
-            "zappy"
-          ],
+          "ids": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -186,12 +181,7 @@
       "de": "Leia os registros. Envie a imagem autorizada e dê o crédito.",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca",
-            "debinha-crianca",
-            "zappy"
-          ],
+          "ids": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
           "ocultar": true,
           "firme": true
         }

@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { IdentityUuidSchema } from '../identity'
+import { HostingRightsSchema } from './hosting-rights'
 import { MULTIPLAYER_ENGINE_LANGUAGES } from './types'
 
 /**
@@ -13,6 +14,8 @@ import { MULTIPLAYER_ENGINE_LANGUAGES } from './types'
  * - `playing`: as salas de outras pessoas em que a criança está jogando agora, com o rótulo de
  *   quem abriu (o apelido público; da mesma família, também o perfil, para a tela dizer o nome) e
  *   como ela entrou. Nunca o nome real de quem é de outra família, nem quem mais está na sala.
+ *
+ * - `rights`: o direito dela de abrir salas, como o Members resolve (`./hosting-rights`).
  *
  * Encerrar fecha a sala da criança para todo mundo; tirar a criança tira só ela (e a bloqueia
  * naquela sala). Responsável de outra criança recebe o mesmo que nada existir.
@@ -81,6 +84,13 @@ export const GuardianRoomsSchema = z.strictObject({
     rooms: z.array(GuardianHostedRoomSchema).max(GUARDIAN_ROOMS_HOSTING_LIMIT),
   }),
   playing: z.array(GuardianPlayingRoomSchema).max(16),
+  /**
+   * MP-47 (28/12/2026): o direito da criança de abrir salas, resolvido pelo Members (a regra da
+   * MP-11): o prazo, a origem e, depois do fim, as carências para salvar e abrir os jogos. `null`:
+   * o Members não respondeu agora (a tela não mostra prazo nenhum). Ausente: um serviço de salas
+   * anterior a este campo, durante a mesma onda de publicação.
+   */
+  rights: HostingRightsSchema.nullable().optional(),
 })
 export type GuardianRooms = z.infer<typeof GuardianRoomsSchema>
 

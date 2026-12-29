@@ -448,6 +448,39 @@ describe('HandleSubscriptionNotificationService (ciclos)', () => {
     expect((await subscriptions.findById(subId))?.status).not.toBe('CANCELED')
   })
 
+  test('MP-13: ciclo pago contestado vira REFUNDED com o aviso do estorno do ciclo (chargeback)', async () => {
+    gateway.cardStatus = 'PAID'
+    gateway.setCycleChargeAmount('cycle-1', 1000n)
+    await handler.handleCycle({ subscriptionId: providerSubId, chargeId: 'cycle-1' })
+    gateway.cardStatus = 'CONTESTED'
+    await handler.handleCycle({ subscriptionId: providerSubId, chargeId: 'cycle-1' })
+    await handler.handleCycle({ subscriptionId: providerSubId, chargeId: 'cycle-1' })
+
+    const cycle = await payments.findByProviderPaymentId('EFI', 'cycle-1')
+    expect(cycle?.status).toBe('REFUNDED')
+    const refunded = payments.outbox.filter((e) => e.eventName === 'payment.refunded')
+    expect(refunded).toHaveLength(1)
+    expect(refunded[0]?.payload).toMatchObject({
+      paymentId: cycle?.id,
+      subscriptionId: subId,
+      cause: 'chargeback',
+      cycleAccess: cycle?.cycleAccess,
+    })
+    // O ciclo contado não volta, e a assinatura não é cancelada pela contestação.
+    const sub = await subscriptions.findById(subId)
+    expect(sub?.cyclesCompleted).toBe(1)
+    expect(sub?.status).not.toBe('CANCELED')
+  })
+
+  test('MP-13: ciclo contestado nunca visto pago aqui: falha, sem aviso de estorno', async () => {
+    gateway.cardStatus = 'CONTESTED'
+    gateway.setCycleChargeAmount('cycle-c', 1000n)
+    await handler.handleCycle({ subscriptionId: providerSubId, chargeId: 'cycle-c' })
+    expect((await payments.findByProviderPaymentId('EFI', 'cycle-c'))?.status).toBe('FAILED')
+    expect(payments.outbox.some((e) => e.eventName === 'payment.refunded')).toBe(false)
+    expect((await subscriptions.findById(subId))?.cyclesCompleted).toBe(0)
+  })
+
   test('recusa seguida de confirmação real liquida o mesmo ciclo uma única vez', async () => {
     gateway.setCycleChargeAmount('recovered-cycle', 1000n)
     gateway.cardStatus = 'FAILED'

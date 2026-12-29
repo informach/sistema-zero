@@ -321,20 +321,26 @@ function Activity({
         /^aula_(exp|ct|iv|aq|vs|rl)_/.test(interaction.config.mechanic),
       )
     )
+  // A missão usa o próprio rótulo Faça você na barra que acompanha a expansão.
+  const naBarra =
+    kids && faisca && a.momentos.every((m) => m.interaction.config.mechanic === 'simulador')
+  const rotulo = (
+    <p
+      className={`sz-lesson-chip inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary${naBarra ? ' kids-unit-verde' : ''}`}
+      data-chip={
+        facaVoce ? 'faisca-game' : a.type === 'project-play' || faisca ? 'project-play' : 'html'
+      }
+    >
+      {facaVoce ? <Hand size={14} aria-hidden /> : <Gamepad2 size={14} aria-hidden />}
+      {facaVoce ? 'Faça você' : 'Jogue'}
+    </p>
+  )
   const header = (
     <div className="space-y-2">
       {/* ⚠️ O chip diz o que FAZER, não se a atividade é obrigatória: isso já tem linha
             própria logo acima do bloco (`sz-lesson-requirement`, "Atividade obrigatória" ×
             "Atividade concluída"), e o texto antigo daqui era a segunda cópia dela. */}
-      <p
-        className="sz-lesson-chip inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary"
-        data-chip={
-          facaVoce ? 'faisca-game' : a.type === 'project-play' || faisca ? 'project-play' : 'html'
-        }
-      >
-        {facaVoce ? <Hand size={14} aria-hidden /> : <Gamepad2 size={14} aria-hidden />}
-        {facaVoce ? 'Faça você' : 'Jogue'}
-      </p>
+      {rotulo}
       {/* "Faça você" já está no chip: o título igual fica só para o leitor de tela. */}
       <h3
         id={`${id}-title`}
@@ -378,6 +384,7 @@ function Activity({
       )}
       {a.type === 'faisca-game' && (
         <FaiscaGameMomentos
+          rotulo={naBarra ? rotulo : undefined}
           activity={a}
           answers={answers}
           result={result}
@@ -480,6 +487,7 @@ function Activity({
       )}
     </fieldset>
   )
+  if (naBarra) return <div className="sz-lesson-activity">{body}</div>
   return a.type === 'project-play' ? (
     <ProjectPlayActivityView activity={a} answers={answers} onChange={set} header={header}>
       {body}

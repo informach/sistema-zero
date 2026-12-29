@@ -4,7 +4,7 @@
 
 **Descrição curta:** Registre espaços da escola e suas medidas. Digite as expressões que ajudam a dimensionar o projeto.
 
-**Descrição longa:** Registre espaços da escola e suas medidas. Digite as expressões que ajudam a dimensionar o projeto. Passe os dados da planta para pequenas linhas de código. Confira a medida, o cálculo e o código do painel. São nove aulas no computador simulado. Pratique no seu ritmo, com ajuda para encontrar as teclas.
+**Descrição longa:** Registre espaços da escola e suas medidas. Digite as expressões que ajudam a dimensionar o projeto. Passe os dados da planta para pequenas linhas de código. Confira a medida, o cálculo e o código do painel. São nove aulas com prática de digitação. Pratique no seu ritmo, com ajuda para encontrar as teclas.
 
 ## Módulo 1 · Mapa da escola
 

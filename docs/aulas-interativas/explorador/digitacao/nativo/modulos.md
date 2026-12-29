@@ -4,7 +4,7 @@
 
 **Descrição curta:** Encontre no teclado as letras das coisas do parque. Use o espaço para separar as palavras.
 
-**Descrição longa:** Encontre no teclado as letras das coisas do parque. Use o espaço para separar as palavras. Complete os nomes com acentos, til e cedilha. Escreva o convite para a turma brincar. São nove aulas no computador simulado. Pratique no seu ritmo, com ajuda para encontrar as teclas.
+**Descrição longa:** Encontre no teclado as letras das coisas do parque. Use o espaço para separar as palavras. Complete os nomes com acentos, til e cedilha. Escreva o convite para a turma brincar. São nove aulas com prática de digitação. Pratique no seu ritmo, com ajuda para encontrar as teclas.
 
 ## Módulo 1 · Pelas letras do parque
 

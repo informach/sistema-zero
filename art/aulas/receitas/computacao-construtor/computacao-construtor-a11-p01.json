@@ -118,10 +118,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca"
-          ],
+          "ids": ["helena", "dede-crianca"],
           "ocultar": true,
           "firme": true
         }

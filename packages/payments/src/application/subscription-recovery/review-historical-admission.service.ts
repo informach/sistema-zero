@@ -3,7 +3,10 @@ import type { SubscriptionRepository } from '../../domain/ports/subscription-rep
 import { ValidationError } from '../../domain/shared/errors'
 import { verifiedBillingAudience } from '../../domain/subscription-recovery/billing-audience'
 import { SubscriptionRecoveryCase } from '../../domain/subscription-recovery/recovery-case'
-import { recoveryPolicyForSubscription } from '../../domain/subscription-recovery/recovery-policy'
+import {
+  recoveryDue,
+  recoveryPolicyForSubscription,
+} from '../../domain/subscription-recovery/recovery-policy'
 import type { RecoveryPolicyRepository } from '../../domain/subscription-recovery/recovery-policy-repository.port'
 import type { SubscriptionRecoveryRepository } from '../../domain/subscription-recovery/recovery-repository.port'
 import {
@@ -116,8 +119,16 @@ export class ReviewHistoricalAdmissionService {
       throw new ValidationError(
         'A operadora não confirma uma origem atual e inequívoca. Nenhum acompanhamento foi aberto.',
       )
+    const snapshot = candidate.toSnapshot()
+    const policy =
+      snapshot.policy.program === 'family'
+        ? { ...snapshot.policy, paidThrough: proof.paidThrough }
+        : snapshot.policy
+    if (policy.program === 'family' && (!policy.paidThrough || recoveryDue(policy, now) <= now))
+      throw new ValidationError('Não foi possível comprovar uma carência em curso.')
     const item = SubscriptionRecoveryCase.open({
-      ...candidate.toSnapshot(),
+      ...snapshot,
+      policy,
       firstFailureAt: proof.chargeCreatedAt,
       now,
     })

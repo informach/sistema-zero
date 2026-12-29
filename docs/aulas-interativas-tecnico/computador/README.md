@@ -1,6 +1,6 @@
 # O computador das atividades: guia de quem escreve missões
 
-O computador das atividades é uma mecânica só (`simulador`) com dezesseis programas e sete jeitos de tela, um por faixa. Cada missão é um pedido, os passos, os dados e a conferência. A tela sai sozinha das peças do design system: quem escreve a missão não desenha nada.
+O computador das atividades é uma mecânica só (`simulador`) com dezessete programas e sete jeitos de tela, um por faixa. Cada missão é um pedido, os passos, os dados e a conferência. A tela sai sozinha das peças do design system: quem escreve a missão não desenha nada.
 
 A proposta visual está em `docs/propostas/computador-das-atividades-2026-12-28/`. O funcionamento por dentro está em `packages/member-shell/CLAUDE.md` e `packages/core/CLAUDE.md`.
 
@@ -42,7 +42,7 @@ Do Inventor em diante, as formas que se repetem já estão em [moldes.ts](moldes
 | Campo | O que é |
 | --- | --- |
 | `nome`, `fala`, `dica`, `fim` | Título, pedido inteiro, dica geral e o que se aprendeu. Até 220 letras. |
-| `apps` | Os programas, separados por vírgula: Arquivos, Navegador, Mensagens, Texto, Desenho, Slides, Planilha, Calculadora, Banco, Mercado, Jornal, Investimentos, Laboratório, Ajustes, Lixeira, Digitação. |
+| `apps` | Os programas, separados por vírgula: Arquivos, Navegador, Mensagens, Texto, Desenho, Slides, Planilha, Calculadora, Banco, Mercado, Jornal, Investimentos, Laboratório, Ajustes, Lixeira, Digitação, Oficina de Ideias. |
 | `arquivos`, `paginas` | O que já está no computador e no acervo da busca (`arquivo()`, `pasta()`, `pagina()`, `dados()`). |
 | `painel` | O que o Laboratório, o Banco, o Mercado, o Jornal, a Planilha, os Slides ou os Investimentos mostram. |
 | `palavras`, `nomes` | Faísca e Explorador: buscas e nomes de arquivo prontos para tocar. |
@@ -127,3 +127,13 @@ O conteúdo mora no banco. Depois de gerar, siga `docs/operations/publicar-bibli
 O gerador grava também o catálogo que a professora usa para montar a aula: `packages/admin/src/lib/missoes-do-computador/<faixa>.json`, com as missões das bibliotecas e as das aulas do Construtor. Não edite esses arquivos à mão.
 
 No editor da aula, "Ver missões" abre a página **Missões do computador**: escolher por faixa, matéria e programa, testar na tela da criança, conferir as regras e copiar a missão. As regras e o caminho do exemplo aparecem em frases, montadas por `em-palavras.ts`. Chave nova em `confere`, ação nova em `faz` ou programa novo precisa ganhar a frase ali: `packages/admin/tests/missoes-do-computador.test.ts` lê todas as missões e reprova a que ficar sem frase, repetida ou sem exemplo que cumpra as regras.
+
+## Prática direta e uso livre
+
+Na biblioteca ou na aula, uma rodada com apenas Digitação e `typing` ou apenas Oficina de Ideias e `workshop` abre a prática diretamente. Voltar sai sem registrar uma solução. Depois de atingir a meta, Voltar à atividade registra a resposta para Conferir. A máquina valida a frase ou recalcula o resultado das escolhas no servidor.
+
+No Kids, `/meu-computador` usa a faixa do perfil ativo. A mesa reproduz os ícones de `NAMESA` na prancha Mesa da proposta de 28/12/2026. O menu reúne os programas que aparecem nas missões da faixa, mais Digitação e Oficina de Ideias. O X fecha a janela. As práticas livres e os arquivos ficam separados por perfil e faixa neste navegador. A busca, as mensagens e a nuvem são simuladas. O uso livre não dá crédito nas atividades.
+
+Ao mudar os exemplos das missões, rode `bun docs/aulas-interativas-tecnico/computador/uso-livre.ts` para atualizar o acervo inicial. Confira a compatibilidade dos arquivos já salvos antes de trocar identificadores. As atividades da Oficina são geradas por `bun docs/aulas-interativas-tecnico/oficina/gerar.ts`. Confira os manifestos com `bun test docs/aulas-interativas-tecnico/qa/oficina.test.ts`. O cadastro das bibliotecas no Admin é separado do deploy.
+
+O acervo inicial de uso livre é selecionado na página de servidor de **Meu Computador**. Apenas a configuração da faixa ativa segue para o cliente, e cada programa prepara seu painel quando é aberto. Preserve essa separação ao editar o simulador incorporado às aulas e bibliotecas. O bloco **Faça você** abre as tarefas de Digitação e Oficina de Ideias diretamente. As outras missões do computador continuam com a área de trabalho.

@@ -159,6 +159,13 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   e as ações com motivo (`moderation_decisions`, só inserção). A busca chega pronta do BFF do
   Admin: `code`, `title` e `people` (ids achados no Auth), em OU; o Uso tira `excludeAccountIds`.
   `rooms.title` é o nome do projeto conferido na criação (`ResolvedRoomOrigin.title`), só exibição.
+  28/12/2026: `status=closed` lista as encerradas dos últimos 30 dias (ordem e cursor pelo
+  `closed_at`) com o `close_reason` cru (a tela escreve a causa); `origin` filtra pela origem do
+  jogo (a fila das publicações); `GET /v1/admin/rooms/:id/rights` devolve o direito gravado na sala
+  e o que o Members resolve agora (`HostingRightsReader` → `MembersHostingRights`, rota privada
+  `HOSTING_RIGHTS_PATH` com o `MP_MEMBERS_HOSTING_TOKEN`). A sala da turma e a prévia da equipe não
+  perguntam. O cartão do responsável (`GuardianRoomsService.view`) leva o mesmo direito
+  (`rights`), perguntado só DEPOIS da guarda conferida; o Members fora dá `null`.
 - **Capacidade global e custo (MP-54, migration 0027).** `CapacityPolicy.admit` decide só se uma
   sala NOVA cabe, na transação da criação, sob a trava `mp.capacity` (sempre DEPOIS das do autor e
   dos anfitriões) e com a contagem no banco (`capacityOpenRooms`: todas as contas, a reservada
@@ -171,6 +178,14 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   painel em `GET /v1/admin/capacity`. Tudo em `docs/operacao/multiplayer/capacidade-e-custos.md`.
   Teste novo de `RoomService` usa `testCapacity()` (`tests/helpers/room-service.ts`); o de
   capacidade usa banco isolado (a contagem é global).
+- ⚠️ **A saída de um jogo pelas regras (MP-58, 29/12/2026).** `projectRoomOutput`
+  (`@sistemazero/core/multiplayer/output-projection`) calcula, das regras, a saída da sala no ritmo
+  normal (15 Hz, quatro pessoas, todas as instâncias vivas) no mesmo JSON que o `RoomOutputBudget`
+  conta; `multiplayer-sim/tests/output-projection.test.ts` prova com o kernel que ela nunca fica
+  abaixo do retrato real. Com o retrato INTEIRO a cada entrega, quase todos os jogos das fixtures
+  passam de 256 KiB/s (a corrida 2D real já manda 251 KiB/s; a 3D, 326): a recusa na publicação
+  ainda não existe e espera a decisão da dona (`docs/qa/multiplayer/MP-58-RECUSA-E-VOLTA-20261229.md`).
+  Não ligue a recusa sem essa decisão: ela recusaria a família, o Turtle, o Pygame Zero e os 3D.
 - ⚠️ **O certificado de carga tem escopo (MP-60).** `CapacityCertificate.scope` guarda o kernel
   (`COMMITTED_KERNEL_HASH`), os processos por nó (`KERNEL_PROCESSES_PER_NODE`, `process-pool.ts`),
   as réplicas e o `limitOverride` de `.railway/staging-services/multiplayer.json`. Mudou um deles

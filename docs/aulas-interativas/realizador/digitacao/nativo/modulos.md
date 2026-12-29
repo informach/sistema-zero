@@ -4,7 +4,7 @@
 
 **Descrição curta:** Pratique a digitação de nomes de setores, arquivos e pedidos. Registre datas, horários e valores de serviços.
 
-**Descrição longa:** Pratique a digitação de nomes de setores, arquivos e pedidos. Registre datas, horários e valores de serviços. Digite mensagens profissionais curtas e confira cada detalhe. Confirme o serviço, o horário e o valor em uma mensagem. São nove aulas no computador simulado. Pratique no seu ritmo, com ajuda para encontrar as teclas.
+**Descrição longa:** Pratique a digitação de nomes de setores, arquivos e pedidos. Registre datas, horários e valores de serviços. Digite mensagens profissionais curtas e confira cada detalhe. Confirme o serviço, o horário e o valor em uma mensagem. São nove aulas com prática de digitação. Pratique no seu ritmo, com ajuda para encontrar as teclas.
 
 ## Módulo 1 · A rotina de atendimento
 

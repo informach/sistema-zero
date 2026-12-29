@@ -5,13 +5,13 @@ import {
   EXIT_REASONS,
   type ExitReason,
 } from '@sistemazero/core/business-metrics'
+import { familyPauseReminderAt } from '@sistemazero/core/family-commerce'
 import {
   SubscriptionCardUpdate,
   SubscriptionChargeRetry,
   SubscriptionOperationNotice,
 } from '@sistemazero/member-shell/components/billing/subscription-card-update'
 import { useMySubscriptions } from '@sistemazero/member-shell/components/billing/use-my-subscriptions'
-
 import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
 import { Check, CreditCard, Pause, Receipt, ShieldCheck } from 'lucide-react'
@@ -35,13 +35,17 @@ import {
   compraTemDetalhe,
   criancasNoPlanoTexto,
   descricaoDaCompra,
+  efeitoDaSaida,
   enderecoDoHistorico,
   erroDaAcao,
   FILTROS_DO_HISTORICO,
+  fimDoCiclo,
   fraseDosAdultos,
+  impedimentoParaVoltar,
   juntarNomes,
   nomesDosAdultos,
   periodoDaAssinatura,
+  prazoDaRenovacao,
   primeiroCicloEmConferencia,
   quantosAdultos,
   rotaDaAssinatura,
@@ -119,6 +123,10 @@ function PaymentStatusChip({ status }: { status: string }) {
 function SubscriptionStatusChip({ sub }: { sub: AssinaturaNaTela }) {
   if (sub.status !== 'CANCELED' && primeiroCicloEmConferencia(sub))
     return <span className="sz-tag sz-tag-atencao">Pagamento em conferência</span>
+  if (sub.status === 'ACTIVE' && sub.cancelRequestedAt)
+    return <span className="sz-tag sz-tag-atencao">Encerramento em confirmação</span>
+  if (sub.pause?.reminder && ['CANCELED', 'EXPIRED'].includes(sub.status))
+    return <span className="sz-tag">Renovação pausada</span>
   const { status } = sub
   const label = SUBSCRIPTION_STATUS_LABELS[status] ?? status
   if (status === 'ACTIVE')
@@ -178,6 +186,20 @@ export function SubscriptionsSection({
   const familia = leitura.kind === 'ok' ? leitura.view : null
   const assinaturas = assinaturasNaTela(familia, subs)
   const destaque = assinaturaEmDestaque(assinaturas)
+  const [agora, setAgora] = useState(() => Date.now())
+  const fimPago = destaque?.billing?.paidPeriod?.endsAt
+  useEffect(() => {
+    if (!fimPago) return
+    const tick = () => setAgora(Date.now())
+    tick()
+    const timer = window.setInterval(tick, 30000)
+    window.addEventListener('focus', tick)
+    return () => {
+      window.clearInterval(timer)
+      window.removeEventListener('focus', tick)
+    }
+  }, [fimPago])
+  const prazo = prazoDaRenovacao(destaque, agora)
   const conferindo = destaque ? primeiroCicloEmConferencia(destaque) : false
   const prontas = !loading && leitura.kind !== 'lendo'
   // biome-ignore lint/correctness/useExhaustiveDependencies: o destaque é recriado a cada render; a página só precisa saber quando muda o que ela usa (id, estado e quem troca o cartão).
@@ -194,6 +216,18 @@ export function SubscriptionsSection({
     onDestaque,
   ])
 
+  function abrirPausa(sub: AssinaturaNaTela) {
+    setAgora(Date.now())
+    setConfirming(null)
+    setPauseDays(30)
+    setPausing(sub)
+  }
+  function abrirCancelamento(sub: AssinaturaNaTela) {
+    setAgora(Date.now())
+    setReason('')
+    setConfirming(sub)
+  }
+
   async function pause(sub: AssinaturaNaTela) {
     setSendingPause(true)
     setAviso(null)
@@ -204,7 +238,12 @@ export function SubscriptionsSection({
         { reminderDays: pauseDays },
       )
       // O lembrete conta do fim do período pago (ou do pedido, se esse fim já passou).
-      const texto = `Assinatura pausada. O acesso continua até o fim do período já pago e o lembrete chega por e-mail em ${formatDay(result?.reminder?.remindAt)}.`
+      const data = result?.reminder?.remindAt
+      const texto = data
+        ? 'Renovação pausada. Lembrete agendado para ' +
+          formatDay(data) +
+          '. A assinatura não volta sozinha.'
+        : 'Pedido de pausa recebido. Confira o lembrete em Compras.'
       toast.success(texto)
       setAviso({ texto, reauth: false, ok: true })
     } catch (error) {
@@ -227,7 +266,7 @@ export function SubscriptionsSection({
       await apiSend(rotaDaAssinatura(sub), 'DELETE', reason ? { reason } : {})
       const texto = primeiroCicloEmConferencia(sub)
         ? 'Renovação cancelada. Consulte a primeira cobrança no histórico.'
-        : 'Renovação cancelada. O acesso continua até o fim do período já pago.'
+        : `Renovação cancelada. ${efeitoDaSaida(sub, Date.now())}`
       toast.success(texto)
       setAviso({ texto, reauth: false, ok: true })
     } catch (error) {
@@ -258,8 +297,13 @@ export function SubscriptionsSection({
   const comebackId = comebackSubscriptionId(subs)
   const outras = assinaturas.filter((item) => item.id !== destaque.id)
   const ativa = destaque.status === 'ACTIVE' && !destaque.cancelRequestedAt
-  const next = conferindo ? null : proximaCobranca(destaque)
-  const frase = familia ? fraseDosAdultos(familia, destaque) : null
+  const encerrada =
+    destaque.daFamilia && ['CANCELED', 'EXPIRED'].includes(destaque.status) && !conferindo
+  const impedimento = encerrada && familia ? impedimentoParaVoltar(familia.items, agora) : null
+  const fim = fimDoCiclo(destaque)
+  const aindaPago = fim && fim.instante > agora
+  const next = conferindo || prazo ? null : proximaCobranca(destaque)
+  const frase = familia && ativa && destaque.daFamilia ? fraseDosAdultos(familia, destaque) : null
   const adultos = familia && destaque.daFamilia ? nomesDosAdultos(familia.adults) : null
   const preco = formatCentsStr(destaque.amountInCents)
   const faixa = Boolean(frase || (ativa && destaque.daFamilia))
@@ -286,12 +330,24 @@ export function SubscriptionsSection({
               {destaque.description ?? 'Assinatura'}
             </h2>
           </div>
-          <SubscriptionStatusChip sub={destaque} />
+          {prazo ? (
+            <span className="sz-tag sz-tag-atencao">Renovação a confirmar</span>
+          ) : (
+            <SubscriptionStatusChip sub={destaque} />
+          )}
         </div>
         <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <Numero valor={preco} rotulo={periodoDaAssinatura(destaque.intervalMonths)} />
           <Numero
-            valor={next ? dayPt.format(next) : ativa ? 'Data a confirmar' : 'Sem nova cobrança'}
+            valor={
+              destaque.cancelRequestedAt && destaque.status === 'ACTIVE'
+                ? 'Em confirmação'
+                : next
+                  ? dayPt.format(next)
+                  : ativa
+                    ? 'Data a confirmar'
+                    : 'Sem nova cobrança'
+            }
             rotulo={
               destaque.card
                 ? next
@@ -318,12 +374,95 @@ export function SubscriptionsSection({
         </dl>
       </div>
 
+      {encerrada ? (
+        <section
+          className="flex flex-col gap-3 border-b border-border p-6 md:px-7"
+          aria-labelledby="volta-familia"
+        >
+          <h3 id="volta-familia" className="sz-h3">
+            {aindaPago
+              ? 'Aproveitem o período já pago'
+              : impedimento
+                ? 'Confira sua assinatura'
+                : 'Querem continuar de onde pararam?'}
+          </h3>
+          <p>
+            {impedimento ||
+              'O histórico, os projetos e as conquistas da família continuam guardados. Para voltar ao Família e ao Kids, escolha um plano e confirme uma nova assinatura.'}
+          </p>
+          {destaque.pause?.reminder ? (
+            <p>
+              O lembrete para quem paga está agendado para{' '}
+              <strong>{formatDay(destaque.pause.reminder.remindAt)}</strong>. Ele não reativa a
+              assinatura nem gera cobrança.
+            </p>
+          ) : null}
+          <p className="text-sm text-muted-foreground">
+            Cursos comprados separadamente continuam disponíveis até o fim do prazo de cada compra.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            {!impedimento && familia?.callerCanManageBilling ? (
+              <Link href={FAMILIA_ROUTES.assinar} prefetch={false} className="sz-btn min-h-11">
+                Ver planos para voltar
+              </Link>
+            ) : null}
+            {!impedimento && !familia?.callerCanManageBilling ? (
+              <p>Para voltar, peça a quem cuida dos pagamentos da família que confira os planos.</p>
+            ) : null}
+            <Link
+              href={FAMILIA_ROUTES.aprender}
+              prefetch={false}
+              className="sz-btn-outline min-h-11"
+            >
+              {aindaPago ? 'Continuar aprendendo' : 'Ver meus cursos'}
+            </Link>
+            {impedimento && !aindaPago ? (
+              <Link href={FAMILIA_ROUTES.ajuda} className="sz-btn-quiet min-h-11">
+                Pedir ajuda
+              </Link>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
       {ativa ||
       conferindo ||
-      destaque.pause?.reminder ||
-      destaque.cancelRequestedAt ||
+      (destaque.pause?.reminder && !encerrada) ||
+      (destaque.cancelRequestedAt && !encerrada) ||
       destaque.pendingOperation ? (
         <div className="flex flex-col gap-3 p-6 md:px-7">
+          {prazo ? (
+            <div
+              role="status"
+              className="space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950"
+            >
+              <h3 className="font-semibold">
+                {prazo.encerrada
+                  ? 'A carência desta mensalidade terminou'
+                  : 'Sua família está no período de carência'}
+              </h3>
+              <p>
+                Ainda não temos a confirmação desta renovação.{' '}
+                {prazo.encerrada ? 'O prazo terminou em ' : 'O acesso da assinatura continua até '}
+                <strong>{prazo.data} (horário de Brasília)</strong>.
+              </p>
+              <p>
+                {destaque.pendingOperation
+                  ? 'Há uma solicitação em andamento. Aguarde a confirmação antes de tentar novamente.'
+                  : 'No histórico, procure a mensalidade deste período. Se foi recusada, selecione “Conferir regularização”. Alterar o cartão sozinho não paga essa mensalidade.'}
+              </p>
+              <p>
+                Se já pagou ou a cobrança está em análise, aguarde a confirmação e evite pagar de
+                novo.
+              </p>
+              <div className="flex flex-wrap gap-4 font-semibold underline">
+                <a href="#compras-historico">Ver histórico</a>
+                <button type="button" onClick={() => void load()}>
+                  Atualizar situação
+                </button>
+                <Link href={FAMILIA_ROUTES.ajuda}>Pedir ajuda</Link>
+              </div>
+            </div>
+          ) : null}
           {conferindo ? (
             <div>
               <p role="status">
@@ -339,15 +478,14 @@ export function SubscriptionsSection({
           <SubscriptionOperationNotice operation={destaque.pendingOperation} />
           {destaque.cancelRequestedAt && destaque.status === 'ACTIVE' ? (
             <p role="status" className="text-muted-foreground">
-              Cancelamento solicitado. Aguardando confirmação da operadora; seu período já pago
-              continua preservado.
+              Pedido recebido. Aguarde a confirmação da operadora antes de tentar novamente.{' '}
+              {destaque.pause?.reminder ? 'O lembrete já foi agendado.' : null}
             </p>
           ) : null}
-          {destaque.pause?.reminder ? (
-            <p role="status" className="text-muted-foreground">
-              Assinatura pausada. Lembrete por e-mail em{' '}
-              {formatDay(destaque.pause.reminder.remindAt)}; nada volta a cobrar sem uma nova
-              contratação.
+          {destaque.pause?.reminder && !encerrada && !destaque.cancelRequestedAt ? (
+            <p role="status">
+              Lembrete previsto para {formatDay(destaque.pause.reminder.remindAt)}. Nenhuma
+              reativação automática.
             </p>
           ) : null}
           {ativa ? (
@@ -364,14 +502,11 @@ export function SubscriptionsSection({
                 </Acao>
               ) : null}
               {destaque.pause?.available && !conferindo ? (
-                <Acao texto="A renovação para e mandamos um lembrete em 30 ou 60 dias, como preferir.">
+                <Acao texto="Interrompe a renovação e agenda um lembrete. A volta depende de uma nova assinatura.">
                   <button
                     type="button"
                     className="sz-btn-outline min-h-11 w-full"
-                    onClick={() => {
-                      setPauseDays(30)
-                      setPausing(destaque)
-                    }}
+                    onClick={() => abrirPausa(destaque)}
                   >
                     <Pause aria-hidden className="size-4" />
                     Pausar
@@ -382,13 +517,13 @@ export function SubscriptionsSection({
                 texto={
                   conferindo
                     ? 'Interrompe as próximas cobranças. A primeira ainda está em conferência.'
-                    : 'Pela conta, sem telefonema. O acesso continua até o fim do período pago.'
+                    : 'Interrompe as próximas renovações, sem agendar lembrete.'
                 }
               >
                 <button
                   type="button"
                   className="sz-btn-danger min-h-11 w-full"
-                  onClick={() => setConfirming(destaque)}
+                  onClick={() => abrirCancelamento(destaque)}
                 >
                   Cancelar a renovação
                 </button>
@@ -443,7 +578,7 @@ export function SubscriptionsSection({
                       setPauseDays(30)
                       setPausing(sub)
                     }}
-                    onCancelar={() => setConfirming(sub)}
+                    onCancelar={() => abrirCancelamento(sub)}
                     onUpdated={() => void load()}
                   />
                 ))}
@@ -487,18 +622,19 @@ export function SubscriptionsSection({
           }
         >
           <p className="text-muted-foreground">
-            Pausar cancela a próxima renovação: nenhuma nova cobrança acontece e o{' '}
-            <strong className="text-foreground">
-              acesso da família continua até o fim do período já pago
-            </strong>
-            . Nada volta a cobrar sozinho; para voltar, basta contratar de novo pela conta.
+            A pausa interrompe as renovações. Quem paga recebe um lembrete por e-mail.{' '}
+            <strong className="text-foreground">{efeitoDaSaida(pausing, agora)}</strong> O histórico
+            e os projetos ficam guardados. Para voltar, você precisa confirmar uma nova assinatura.
             {pausing.daFamilia && familia && familia.adults.length > 1
               ? ' Os adultos da família recebem o aviso.'
               : ''}
           </p>
           <fieldset className="mt-4" disabled={sendingPause}>
             <legend className="font-medium">
-              Quando quer o lembrete? Contamos a partir do fim do período já pago.
+              Quando enviar o lembrete?{' '}
+              {(fimDoCiclo(pausing)?.instante ?? 0) > agora
+                ? 'Contamos a partir do fim do período pago.'
+                : 'Contamos a partir de hoje.'}
             </legend>
             {([30, 60] as const).map((days) => (
               <label key={days} className="mt-2 flex min-h-11 items-center gap-2">
@@ -509,7 +645,14 @@ export function SubscriptionsSection({
                   checked={pauseDays === days}
                   onChange={() => setPauseDays(days)}
                 />
-                Em {days} dias
+                {days} dias ·{' '}
+                {formatDay(
+                  familyPauseReminderAt({
+                    paidEndsAt: pausing.billing?.paidPeriod?.endsAt ?? null,
+                    requestedAt: new Date(agora).toISOString(),
+                    days,
+                  }),
+                )}
               </label>
             ))}
           </fieldset>
@@ -549,11 +692,11 @@ export function SubscriptionsSection({
               'O cancelamento interrompe as renovações. A primeira cobrança ainda está em conferência.'
             ) : (
               <>
-                Ninguém é cobrado de novo, e o{' '}
-                <strong className="text-foreground">
-                  acesso continua até o fim do período já pago
-                </strong>
-                . Depois disso, a plataforma fica indisponível até uma nova assinatura.
+                A renovação vai parar.{' '}
+                <strong className="text-foreground">{efeitoDaSaida(confirming, agora)}</strong>
+                {confirming.daFamilia
+                  ? ' Os projetos ficam guardados. Cursos avulsos mantêm seus prazos.'
+                  : null}
               </>
             )}
             {confirming.daFamilia && familia && familia.adults.length > 1
@@ -561,7 +704,7 @@ export function SubscriptionsSection({
               : ''}
           </p>
           <label className="mt-4 block">
-            <span className="block font-medium">Quer contar por que está saindo? (opcional)</span>
+            <span className="block font-medium">Motivo da saída (opcional)</span>
             <select
               className="mt-1 min-h-11 w-full rounded-md border border-border bg-background p-2"
               value={reason}
@@ -576,6 +719,67 @@ export function SubscriptionsSection({
               ))}
             </select>
           </label>
+          {confirming.daFamilia &&
+          !primeiroCicloEmConferencia(confirming) &&
+          reason &&
+          reason !== 'outro' ? (
+            <aside aria-live="polite" className="mt-4 rounded-xl bg-(--chao-2) p-4 text-sm">
+              {reason === 'problema_tecnico' ? (
+                <>
+                  <p>
+                    Se algo não funcionou, nossa equipe pode ajudar. Você também pode cancelar aqui
+                    mesmo.
+                  </p>
+                  <Link
+                    className="sz-btn-quiet min-h-11"
+                    href={FAMILIA_ROUTES.ajuda}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    Abrir ajuda em outra aba
+                  </Link>
+                </>
+              ) : reason === 'pouco_uso' || reason === 'perdeu_interesse' ? (
+                <>
+                  <p>
+                    {reason === 'perdeu_interesse'
+                      ? 'O Kids pode esperar. Sua formação no Família continua disponível com a assinatura.'
+                      : 'Mesmo sem usar o Kids, você pode escolher uma aula para um desafio em casa.'}
+                  </p>
+                  <Link
+                    href={FAMILIA_ROUTES.aprender}
+                    target="_blank"
+                    rel="noopener"
+                    className="sz-btn-quiet min-h-11"
+                  >
+                    Ver cursos em outra aba
+                  </Link>
+                </>
+              ) : confirming.pause?.available ? (
+                <>
+                  <p>
+                    {reason === 'preco'
+                      ? 'Se o orçamento apertou, pause e decida depois.'
+                      : 'Sem tempo agora? A pausa inclui um lembrete.'}{' '}
+                    Nada recomeça sozinho.
+                  </p>
+                  <button
+                    type="button"
+                    className="sz-btn-quiet min-h-11"
+                    disabled={canceling}
+                    onClick={() => abrirPausa(confirming)}
+                  >
+                    Ver opções de pausa
+                  </button>
+                </>
+              ) : (
+                <p>
+                  Você pode cancelar a renovação agora e voltar quando fizer sentido. Uma nova
+                  assinatura exige sua confirmação.
+                </p>
+              )}
+            </aside>
+          ) : null}
         </Dialog>
       ) : null}
       {confirmar.dialogo}
@@ -660,8 +864,8 @@ function OutraAssinatura({
       <SubscriptionOperationNotice operation={sub.pendingOperation} />
       {sub.pause?.reminder ? (
         <p role="status" className="basis-full text-muted-foreground">
-          Assinatura pausada. Lembrete por e-mail em {formatDay(sub.pause.reminder.remindAt)}; nada
-          volta a cobrar sem uma nova contratação.
+          Lembrete previsto para {formatDay(sub.pause.reminder.remindAt)}. A assinatura não volta
+          sozinha.
         </p>
       ) : null}
       {ativa && sub.podeTrocarCartao ? (
@@ -704,7 +908,15 @@ const COLUMNS_CONTA = 'lg:grid-cols-[5.5rem_minmax(0,1fr)_5rem_6rem_6rem_6.5rem]
  * `familia`, pede o histórico da família (`scope=family`, cada item com quem pagou); se a conta não
  * faz parte de uma família que vê a cobrança, cai no histórico da própria conta.
  */
-export function PurchasesClient({ familia = false }: { familia?: boolean } = {}) {
+export function PurchasesClient({
+  familia = false,
+  onRegularizada,
+  semRenovacao,
+}: {
+  familia?: boolean
+  onRegularizada?: () => void
+  semRenovacao?: string
+} = {}) {
   const [page, setPage] = useState<Paginated<LinhaDoHistorico> | null>(null)
   const [offset, setOffset] = useState(0)
   const [kind, setKind] = useState<PaymentKind | null>(null)
@@ -874,12 +1086,19 @@ export function PurchasesClient({ familia = false }: { familia?: boolean } = {})
                   {compraTemDetalhe(payment) &&
                   payment.status === 'FAILED' &&
                   payment.method === 'CREDIT_CARD' &&
-                  payment.subscriptionId ? (
+                  payment.subscriptionId &&
+                  payment.subscriptionId !== semRenovacao ? (
                     <div className="px-3 pb-4">
                       <SubscriptionChargeRetry
                         subscriptionId={payment.subscriptionId}
                         paymentId={payment.id}
-                        onUpdated={() => void load(offset, kind, daFamilia)}
+                        onUpdated={() => {
+                          toast.success(
+                            'Pagamento confirmado. O cartão foi atualizado para as próximas renovações.',
+                          )
+                          onRegularizada?.()
+                          void load(offset, kind, daFamilia)
+                        }}
                       />
                     </div>
                   ) : null}

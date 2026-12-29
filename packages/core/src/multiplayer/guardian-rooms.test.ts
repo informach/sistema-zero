@@ -68,3 +68,38 @@ describe('visão do responsável sobre as salas da criança', () => {
     ).toBe(false)
   })
 })
+
+describe('MP-47 (28/12): o direito da criança no cartão das salas', () => {
+  const base = { profileId: child, hosting: { limit: 3, rooms: [] }, playing: [] }
+  test('aceita o direito resolvido, o Members fora (null) e o serviço anterior (sem o campo)', () => {
+    for (const rights of [
+      { state: 'covered', accessEnd: '2027-03-31T03:00:00.000Z', sources: ['family-plan'] },
+      {
+        state: 'ended',
+        endedAt: '2027-01-10T03:00:00.000Z',
+        saveUntil: '2027-02-09T03:00:00.000Z',
+        openUntil: '2027-04-10T03:00:00.000Z',
+        sources: ['school'],
+      },
+      { state: 'none' },
+      null,
+    ])
+      expect(GuardianRoomsSchema.safeParse({ ...base, rights }).success).toBe(true)
+    expect(GuardianRoomsSchema.safeParse(base).success).toBe(true)
+  })
+
+  test('recusa direito fora do contrato (fonte desconhecida, valor da compra)', () => {
+    expect(
+      GuardianRoomsSchema.safeParse({
+        ...base,
+        rights: { state: 'covered', accessEnd: null, sources: ['cartao-da-avo'] },
+      }).success,
+    ).toBe(false)
+    expect(
+      GuardianRoomsSchema.safeParse({
+        ...base,
+        rights: { state: 'covered', accessEnd: null, sources: ['family-plan'], amount: 99 },
+      }).success,
+    ).toBe(false)
+  })
+})

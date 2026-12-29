@@ -16,14 +16,15 @@ import {
   isConstructorLibrary,
 } from '@/components/kids/construtor/matematica/niveis'
 import { vilaTier } from '@/components/kids/explorador/vila-progress'
-import { libraryActivityHref } from '@/lib/band-tracks'
+import { libraryActivityHref, libraryStepHref } from '@/lib/band-tracks'
 import {
   type FaiscaParada,
   faiscaTrilhaDaBiblioteca,
   faiscaTrilhaDasParadas,
 } from '@/lib/faisca-biblioteca'
 import { faixaDaMatematica, nivelDaMatematica } from '../construtor/matematica/nomes'
-import { MATERIAS } from './dados'
+import { ordemDaDigitacao } from './catalogo-digitacao'
+import { MATERIAS, NOME_DO_NIVEL } from './dados'
 import type { PropsDoMapaDasBibliotecas } from './mapa-das-bibliotecas'
 import type { NivelDoMapa } from './mapas'
 
@@ -95,11 +96,16 @@ function desenhoDeComputacao(paradas: readonly ComTitulo[]) {
 /** A página avulsa não tem a trilha. Reconhecer só o catálogo completo que o Members entregou. */
 export function desenhoDoDocumento(pagina?: { items: readonly ComTitulo[]; hasMore: boolean }) {
   if (!pagina || pagina.hasMore) return
-  return desenhoDeComputacao(separarLaboratorios(pagina.items).paradas)
+  return (
+    ordemDaDigitacao(pagina.items)?.desenho ??
+    desenhoDeComputacao(separarLaboratorios(pagina.items).paradas)
+  )
 }
 
 /** Identificar só a ilustração. A abertura ainda depende da consulta atual ao acervo e à licença. */
 export function mapaDaEtapa(atividades: readonly Atividade[]): { desenho: DesenhoDaEtapa } | null {
+  const digitacao = ordemDaDigitacao(atividades)
+  if (digitacao) return { desenho: digitacao.desenho }
   atividades = separarLaboratorios(atividades).paradas
   const computacao = desenhoDeComputacao(atividades)
   if (computacao) return { desenho: computacao }
@@ -140,6 +146,20 @@ export function etapaTemMapa(atividades: readonly Atividade[]): boolean {
   return mapaDaEtapa(atividades) !== null
 }
 
+/** Dentro da trilha, a troca de nível mantém o caminho de volta e só oferece etapas dela. */
+export function niveisDaDigitacao(
+  trilha: { id: string; items: readonly LearnerTrackItemView[] },
+  faixa: AgeBand,
+) {
+  return trilha.items.flatMap(({ library }) => {
+    if (!library) return []
+    const mapa = ordemDaDigitacao(library.activities)
+    if (!mapa || mapa.desenho.faixa !== faixa) return []
+    const id = mapa.desenho.nivel
+    return [{ id, nome: NOME_DO_NIVEL[id], href: libraryStepHref(trilha.id, library.libraryId) }]
+  })
+}
+
 /** A última ilha do mapa: a prova que vem logo depois desta biblioteca na trilha. */
 export function provaDaEtapa(
   trilha: { id: string; items: readonly LearnerTrackItemView[] },
@@ -151,7 +171,12 @@ export function provaDaEtapa(
   if (!prova || !unica) return null
   const financas = etapa.library && financeira(etapa.library.activities)
   return {
-    nome: financas ? MATERIAS.financas.final : MATERIAS.matematica.final,
+    nome:
+      etapa.library && ordemDaDigitacao(etapa.library.activities)
+        ? MATERIAS.digitacao.final
+        : financas
+          ? MATERIAS.financas.final
+          : MATERIAS.matematica.final,
     href: libraryActivityHref(trilha.id, prova.libraryId, unica),
     feito: prova.done >= prova.total,
   }

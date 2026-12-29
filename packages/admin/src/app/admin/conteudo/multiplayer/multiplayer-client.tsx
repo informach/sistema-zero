@@ -5,7 +5,9 @@ import {
   type AdminReport,
   type AdminReportsPage,
   type AdminRoom,
+  type AdminRoomRights,
   type AdminRoomsPage,
+  type AdminShowcasePlay,
   type AdminUsage,
 } from '@sistemazero/core/multiplayer/admin-rooms'
 import { Badge } from '@sistemazero/ui/badge'
@@ -24,7 +26,7 @@ import {
 import { Textarea } from '@sistemazero/ui/textarea'
 import { Search } from 'lucide-react'
 import Link from 'next/link'
-import { useCallback, useEffect, useId, useState } from 'react'
+import { Fragment, type ReactNode, useCallback, useEffect, useId, useState } from 'react'
 import { toast } from 'sonner'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { EmptyState, LoadError } from '@/components/admin/empty-state'
@@ -34,6 +36,9 @@ import { TableSkeletonRows } from '@/components/admin/table-skeleton'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import {
+  causaDoFim,
+  direitoAgora,
+  direitoGravado,
   ENGINE_LABELS,
   estadoDaSala,
   haQuanto,
@@ -42,17 +47,19 @@ import {
   jogoDaSala,
   type MultiplayerPeople,
   pessoaNaSala,
+  postDaPublicacao,
   quandoFoiDenunciada,
   quemAbriu,
   quemDenunciou,
   REPORT_REASON_LABELS,
+  SHOWCASE_STATUS_LABELS,
   STATE_LABELS,
 } from '@/lib/multiplayer-admin'
 import { BOTH_COMMUNITIES_LABEL } from '@/lib/platform'
 import { canWriteRole } from '@/lib/types'
 import { Capacidade } from './capacidade'
 
-export type MultiplayerTab = 'salas' | 'denuncias' | 'uso'
+export type MultiplayerTab = 'salas' | 'encerradas' | 'publicacoes' | 'denuncias' | 'uso'
 
 const BASE = '/admin/conteudo/multiplayer'
 const API = '/api/admin/multiplayer'
@@ -73,6 +80,9 @@ type Leitura<T> =
   | { state: 'falhou' }
 
 type RoomsView = AdminRoomsPage & { people: MultiplayerPeople; searchTruncated?: boolean }
+/** A fila das publicações: as salas e o estado dos posts no Mural (`null`: o Hub não respondeu). */
+type PublicationsView = RoomsView & { plays: AdminShowcasePlay[] | null }
+type RightsView = AdminRoomRights & { people: MultiplayerPeople }
 type ReportsView = AdminReportsPage & { people: MultiplayerPeople; searchTruncated?: boolean }
 
 /** A busca vai ao servidor só quando a pessoa para de digitar. */
@@ -124,7 +134,7 @@ export function MultiplayerClient({
     <div className="flex flex-col gap-5">
       <AdminHeader
         title="Multiplayer"
-        description="Salas de jogo abertas, denúncias das crianças e uso das salas."
+        description="Salas de jogo abertas e encerradas, publicações, denúncias das crianças e uso das salas."
         community={BOTH_COMMUNITIES_LABEL}
       />
       <nav
@@ -134,6 +144,8 @@ export function MultiplayerClient({
         {(
           [
             ['salas', 'Salas', BASE],
+            ['encerradas', 'Encerradas', `${BASE}/encerradas`],
+            ['publicacoes', 'Publicações', `${BASE}/publicacoes`],
             ['denuncias', `Denúncias${openCount ? ` (${openCount})` : ''}`, `${BASE}/denuncias`],
             ['uso', 'Uso', `${BASE}/uso`],
           ] as const
@@ -154,9 +166,14 @@ export function MultiplayerClient({
         ))}
       </nav>
       {canModerate ? null : (
-        <ReadOnlyNotice>Encerrar uma sala e decidir uma denúncia pedem a moderação.</ReadOnlyNotice>
+        <ReadOnlyNotice>
+          Encerrar uma sala, decidir uma denúncia, aprovar e retirar uma publicação pedem a
+          moderação.
+        </ReadOnlyNotice>
       )}
       {tab === 'salas' ? <Salas canModerate={canModerate} /> : null}
+      {tab === 'encerradas' ? <Encerradas /> : null}
+      {tab === 'publicacoes' ? <Publicacoes canModerate={canModerate} /> : null}
       {tab === 'denuncias' ? (
         <Denuncias canModerate={canModerate} onOpenCount={setOpenCount} />
       ) : null}
@@ -181,6 +198,7 @@ function MotivoDialog({
   title,
   description,
   confirmText,
+  confirmVariant = 'destructive',
   onClose,
   onConfirm,
 }: {
@@ -188,6 +206,8 @@ function MotivoDialog({
   title: string
   description: string
   confirmText: string
+  /** Aprovar uma publicação não é destrutivo. */
+  confirmVariant?: 'destructive' | 'default'
   onClose: () => void
   onConfirm: (reason: string) => Promise<boolean>
 }) {
@@ -210,7 +230,7 @@ function MotivoDialog({
             Voltar
           </Button>
           <Button
-            variant="destructive"
+            variant={confirmVariant}
             disabled={!valid || sending}
             onClick={async () => {
               setSending(true)
@@ -245,6 +265,7 @@ function Salas({ canModerate }: { canModerate: boolean }) {
   const [estado, setEstado] = useState<(typeof ESTADOS)[number]>('all')
   const [motor, setMotor] = useState<(typeof MOTORES)[number]>('all')
   const [encerrar, setEncerrar] = useState<AdminRoom | null>(null)
+  const [direito, setDireito] = useState<AdminRoom | null>(null)
   const [mais, setMais] = useState(false)
   const termo = useAdiado(busca)
   const consulta = useCallback(
@@ -396,15 +417,25 @@ function Salas({ canModerate }: { canModerate: boolean }) {
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right">
-                      <Button
-                        variant="destructive"
-                        size="sm"
-                        disabled={!canModerate}
-                        aria-label={`Encerrar a sala ${room.code}`}
-                        onClick={() => setEncerrar(room)}
-                      >
-                        Encerrar
-                      </Button>
+                      <div className="flex justify-end gap-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          aria-label={`Ver o direito de quem abriu a sala ${room.code}`}
+                          onClick={() => setDireito(room)}
+                        >
+                          Direito
+                        </Button>
+                        <Button
+                          variant="destructive"
+                          size="sm"
+                          disabled={!canModerate}
+                          aria-label={`Encerrar a sala ${room.code}`}
+                          onClick={() => setEncerrar(room)}
+                        >
+                          Encerrar
+                        </Button>
+                      </div>
                     </TableCell>
                   </TableRow>
                 ))
@@ -439,6 +470,7 @@ function Salas({ canModerate }: { canModerate: boolean }) {
           ) : null}
         </div>
       ) : null}
+      <DireitoDialog room={direito} onClose={() => setDireito(null)} />
       <MotivoDialog
         open={encerrar !== null}
         title={encerrar ? `Encerrar a sala ${encerrar.code}?` : ''}
@@ -454,6 +486,528 @@ function Salas({ canModerate }: { canModerate: boolean }) {
             return true
           } catch (error) {
             toast.error((error as ApiError).message ?? 'Não deu para encerrar agora.')
+            return false
+          }
+        }}
+      />
+    </div>
+  )
+}
+
+/**
+ * A lista paginada de salas de uma aba (encerradas ou a fila das publicações), com o "carregar
+ * mais" pelo cursor do serviço. `juntar` soma o que a aba traz além das salas.
+ */
+function useSalasPaginadas<V extends RoomsView>(
+  caminho: string,
+  consulta: (cursor?: string) => URLSearchParams,
+  juntar: (atual: V, pagina: V) => V = (atual, pagina) => ({
+    ...pagina,
+    rooms: [...atual.rooms, ...pagina.rooms],
+    people: { ...atual.people, ...pagina.people },
+  }),
+) {
+  const [leitura, setLeitura] = useState<Leitura<V>>({ state: 'lendo' })
+  const [mais, setMais] = useState(false)
+  const ler = useCallback(
+    async (signal?: AbortSignal) => {
+      try {
+        const page = await apiGet<V>(`${API}/${caminho}?${consulta()}`, { signal })
+        setLeitura({ state: 'ok', value: page })
+      } catch (error) {
+        if (!signal?.aborted) setLeitura(falhaDe(error))
+      }
+    },
+    [caminho, consulta],
+  )
+  useEffect(() => {
+    const controller = new AbortController()
+    void ler(controller.signal)
+    return () => controller.abort()
+  }, [ler])
+  async function carregarMais() {
+    if (leitura.state !== 'ok' || !leitura.value.nextCursor) return
+    setMais(true)
+    try {
+      const page = await apiGet<V>(`${API}/${caminho}?${consulta(leitura.value.nextCursor)}`)
+      setLeitura((atual) =>
+        atual.state === 'ok' ? { state: 'ok', value: juntar(atual.value, page) } : atual,
+      )
+    } catch (error) {
+      toast.error((error as ApiError).message ?? 'Não carregou mais salas.')
+    } finally {
+      setMais(false)
+    }
+  }
+  return { leitura, ler, carregarMais, mais }
+}
+
+function Linhas({ titulo, linhas }: { titulo: string; linhas: readonly [string, string][] }) {
+  const id = useId()
+  return (
+    <section aria-labelledby={id} className="flex flex-col gap-1.5">
+      <h3 id={id} className="font-bold">
+        {titulo}
+      </h3>
+      <dl className="grid gap-x-4 gap-y-1.5 sm:grid-cols-[210px_minmax(0,1fr)]">
+        {linhas.map(([rotulo, valor]) => (
+          <Fragment key={rotulo}>
+            <dt className="text-muted-foreground">{rotulo}</dt>
+            <dd>{valor}</dd>
+          </Fragment>
+        ))}
+      </dl>
+    </section>
+  )
+}
+
+/**
+ * MP-48 (28/12/2026): o direito de quem abriu a sala, só leitura: o que a sala gravou ao abrir e
+ * o que o Members resolve agora (fonte, prazo e carências). Nada aqui muda direito nenhum.
+ */
+function DireitoDialog({ room, onClose }: { room: AdminRoom | null; onClose: () => void }) {
+  const [leitura, setLeitura] = useState<Leitura<RightsView>>({ state: 'lendo' })
+  const roomId = room?.roomId ?? null
+  const ler = useCallback(
+    async (signal?: AbortSignal) => {
+      if (!roomId) return
+      setLeitura({ state: 'lendo' })
+      try {
+        const rights = await apiGet<RightsView>(`${API}/rooms/${roomId}/rights`, { signal })
+        setLeitura({ state: 'ok', value: rights })
+      } catch (error) {
+        if (!signal?.aborted) setLeitura(falhaDe(error))
+      }
+    },
+    [roomId],
+  )
+  useEffect(() => {
+    const controller = new AbortController()
+    void ler(controller.signal)
+    return () => controller.abort()
+  }, [ler])
+  return (
+    <Dialog
+      open={room !== null}
+      onClose={onClose}
+      title={room ? `Direito de quem abriu a sala ${room.code}` : ''}
+      description="Só leitura: o que a sala gravou e o que vale agora para quem abriu."
+      footer={
+        <Button variant="outline" onClick={onClose}>
+          Fechar
+        </Button>
+      }
+    >
+      {leitura.state === 'lendo' ? (
+        <p className="text-sm text-muted-foreground">Abrindo o direito…</p>
+      ) : leitura.state === 'ok' ? (
+        <div className="flex flex-col gap-4 text-sm">
+          <p>
+            Quem abriu: <strong>{quemAbriu(leitura.value, leitura.value.people)}</strong>
+          </p>
+          <Linhas titulo="O que a sala gravou" linhas={direitoGravado(leitura.value)} />
+          <Linhas titulo="O que vale agora" linhas={direitoAgora(leitura.value)} />
+        </div>
+      ) : (
+        <LoadError what="o direito de quem abriu" onRetry={() => void ler()} />
+      )}
+    </Dialog>
+  )
+}
+
+/** A busca e o filtro de motor das abas de salas. */
+function BuscaDeSalas({
+  busca,
+  onBusca,
+  children,
+}: {
+  busca: string
+  onBusca: (value: string) => void
+  children?: ReactNode
+}) {
+  return (
+    <div className="flex flex-wrap gap-2.5">
+      <label className="flex min-h-11 min-w-[280px] flex-1 items-center gap-2 rounded-xl border border-border bg-card px-3 text-sm text-muted-foreground">
+        <Search className="size-[18px]" aria-hidden />
+        <Input
+          value={busca}
+          onChange={(event) => onBusca(event.target.value)}
+          placeholder="Buscar por sala, jogo ou família"
+          aria-label="Buscar por sala, jogo ou família"
+          className="border-0 bg-transparent px-0 shadow-none focus-visible:ring-0"
+        />
+      </label>
+      {children}
+    </div>
+  )
+}
+
+/**
+ * MP-48 (28/12/2026): as salas encerradas nos últimos 30 dias, com a causa do fim escrita a partir
+ * do código que o serviço gravou, e o direito de quem abriu.
+ */
+function Encerradas() {
+  const [busca, setBusca] = useState('')
+  const [motor, setMotor] = useState<(typeof MOTORES)[number]>('all')
+  const [direito, setDireito] = useState<AdminRoom | null>(null)
+  const termo = useAdiado(busca)
+  const consulta = useCallback(
+    (cursor?: string) =>
+      new URLSearchParams({
+        status: 'closed',
+        engine: motor,
+        limit: '100',
+        ...(termo ? { q: termo } : {}),
+        ...(cursor ? { cursor } : {}),
+      }),
+    [motor, termo],
+  )
+  const { leitura, ler, carregarMais, mais } = useSalasPaginadas<RoomsView>('rooms', consulta)
+  const salas = leitura.state === 'ok' ? leitura.value.rooms : []
+  if (leitura.state === 'desligado') return <Desligado />
+  return (
+    <div className="flex flex-col gap-4">
+      <BuscaDeSalas busca={busca} onBusca={setBusca}>
+        <Select
+          aria-label="Motor"
+          value={motor}
+          onChange={(event) => {
+            if (umDe(MOTORES, event.target.value)) setMotor(event.target.value)
+          }}
+        >
+          <option value="all">Motor: todos</option>
+          {Object.entries(ENGINE_LABELS).map(([id, label]) => (
+            <option key={id} value={id}>
+              Motor: {label}
+            </option>
+          ))}
+        </Select>
+      </BuscaDeSalas>
+      {leitura.state === 'falhou' ? (
+        <LoadError what="as salas encerradas" onRetry={() => void ler()} />
+      ) : (
+        <div className="overflow-hidden rounded-[18px] border border-border bg-card">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Sala</TableHead>
+                <TableHead>Jogo</TableHead>
+                <TableHead>Quem abriu</TableHead>
+                <TableHead>Encerrada</TableHead>
+                <TableHead>Causa do fim</TableHead>
+                <TableHead>
+                  <span className="sr-only">Ações</span>
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {leitura.state === 'lendo' ? (
+                <TableSkeletonRows columns={6} rows={4} />
+              ) : (
+                salas.map((room) => (
+                  <TableRow key={room.roomId}>
+                    <TableCell className="font-mono">{room.code}</TableCell>
+                    <TableCell>
+                      <div className="flex flex-col">
+                        <strong className="font-semibold">
+                          {jogoDaSala(room, leitura.value.people)}
+                        </strong>
+                        <span className="text-[13px] text-muted-foreground">
+                          {ENGINE_LABELS[room.engineId]}
+                        </span>
+                      </div>
+                    </TableCell>
+                    <TableCell>{quemAbriu(room, leitura.value.people)}</TableCell>
+                    <TableCell>{room.closedAt ? haQuanto(room.closedAt) : '–'}</TableCell>
+                    <TableCell>{causaDoFim(room.closeReason)}</TableCell>
+                    <TableCell className="text-right">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        aria-label={`Ver o direito de quem abriu a sala ${room.code}`}
+                        onClick={() => setDireito(room)}
+                      >
+                        Direito
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                ))
+              )}
+            </TableBody>
+          </Table>
+          {leitura.state === 'ok' && !salas.length ? (
+            <EmptyState
+              zappy="happy"
+              title={
+                termo
+                  ? 'Nenhuma sala encerrada com essa busca.'
+                  : 'Nenhuma sala encerrada nos últimos 30 dias.'
+              }
+            />
+          ) : null}
+        </div>
+      )}
+      {leitura.state === 'ok' ? <BuscaAmpla show={leitura.value.searchTruncated} /> : null}
+      {leitura.state === 'ok' ? (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-[13px] text-muted-foreground">
+            {leitura.value.total === 1
+              ? '1 sala encerrada nos últimos 30 dias.'
+              : `${leitura.value.total} salas encerradas nos últimos 30 dias.`}
+          </p>
+          {leitura.value.nextCursor ? (
+            <Button variant="outline" disabled={mais} onClick={() => void carregarMais()}>
+              {mais ? 'Carregando…' : 'Carregar mais salas'}
+            </Button>
+          ) : null}
+        </div>
+      ) : null}
+      <DireitoDialog room={direito} onClose={() => setDireito(null)} />
+    </div>
+  )
+}
+
+const juntarPublicacoes = (
+  atual: PublicationsView,
+  pagina: PublicationsView,
+): PublicationsView => ({
+  ...pagina,
+  rooms: [...atual.rooms, ...pagina.rooms],
+  people: { ...atual.people, ...pagina.people },
+  plays: atual.plays && pagina.plays ? [...atual.plays, ...pagina.plays] : null,
+})
+
+type AcaoNaPublicacao = {
+  kind: 'approve' | 'withdraw'
+  post: AdminShowcasePlay
+  room: AdminRoom
+  /** O mesmo a cada nova tentativa da mesma decisão: o Hub responde a gravada. */
+  operationId: string
+}
+
+/**
+ * MP-48 (28/12/2026): a fila das salas de jogos publicados, com o estado da revisão do post no
+ * Mural e as ações que o Hub já tinha: aprovar o post que espera revisão e retirar do Mural o que
+ * está visível (as salas da publicação fecham). As duas pedem a moderação e vão para a Auditoria.
+ */
+function Publicacoes({ canModerate }: { canModerate: boolean }) {
+  const [busca, setBusca] = useState('')
+  const [situacao, setSituacao] = useState<'open' | 'closed'>('open')
+  const [direito, setDireito] = useState<AdminRoom | null>(null)
+  const [acao, setAcao] = useState<AcaoNaPublicacao | null>(null)
+  const termo = useAdiado(busca)
+  const consulta = useCallback(
+    (cursor?: string) =>
+      new URLSearchParams({
+        status: situacao,
+        limit: '100',
+        ...(termo ? { q: termo } : {}),
+        ...(cursor ? { cursor } : {}),
+      }),
+    [situacao, termo],
+  )
+  const { leitura, ler, carregarMais, mais } = useSalasPaginadas<PublicationsView>(
+    'publications',
+    consulta,
+    juntarPublicacoes,
+  )
+  const salas = leitura.state === 'ok' ? leitura.value.rooms : []
+  const plays = leitura.state === 'ok' ? leitura.value.plays : null
+  if (leitura.state === 'desligado') return <Desligado />
+  return (
+    <div className="flex flex-col gap-4">
+      <BuscaDeSalas busca={busca} onBusca={setBusca}>
+        <Select
+          aria-label="Salas"
+          value={situacao}
+          onChange={(event) => {
+            if (event.target.value === 'open' || event.target.value === 'closed')
+              setSituacao(event.target.value)
+          }}
+        >
+          <option value="open">Salas: abertas agora</option>
+          <option value="closed">Salas: encerradas (30 dias)</option>
+        </Select>
+      </BuscaDeSalas>
+      {leitura.state === 'ok' && plays === null ? (
+        <p role="status" className="text-[13px] text-muted-foreground">
+          O Mural não respondeu agora: o estado de revisão dos posts não veio.
+        </p>
+      ) : null}
+      {leitura.state === 'falhou' ? (
+        <LoadError what="as salas das publicações" onRetry={() => void ler()} />
+      ) : (
+        <div className="overflow-hidden rounded-[18px] border border-border bg-card">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Sala</TableHead>
+                <TableHead>Jogo publicado</TableHead>
+                <TableHead>Quem publicou</TableHead>
+                <TableHead>Sala agora</TableHead>
+                <TableHead>No Mural</TableHead>
+                <TableHead>
+                  <span className="sr-only">Ações</span>
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {leitura.state === 'lendo' ? (
+                <TableSkeletonRows columns={6} rows={4} />
+              ) : (
+                salas.map((room) => {
+                  const post = postDaPublicacao(plays ?? undefined, room.origin.publicationId)
+                  return (
+                    <TableRow key={room.roomId}>
+                      <TableCell className="font-mono">{room.code}</TableCell>
+                      <TableCell>
+                        <div className="flex flex-col">
+                          <strong className="font-semibold">
+                            {jogoDaSala(room, leitura.value.people)}
+                          </strong>
+                          <span className="text-[13px] text-muted-foreground">
+                            {ENGINE_LABELS[room.engineId]} · revisão{' '}
+                            <span className="font-mono">{room.origin.revision.slice(0, 8)}</span>
+                          </span>
+                        </div>
+                      </TableCell>
+                      <TableCell>{quemAbriu(room, leitura.value.people)}</TableCell>
+                      <TableCell>
+                        {room.state === 'closed'
+                          ? `Encerrada: ${causaDoFim(room.closeReason)}`
+                          : `${STATE_LABELS[room.state]}, ${room.players} de ${room.capacity}`}
+                      </TableCell>
+                      <TableCell>
+                        {post ? (
+                          <Badge
+                            variant={
+                              post.status === 'visible'
+                                ? 'success'
+                                : post.status === 'pending'
+                                  ? 'warning'
+                                  : 'muted'
+                            }
+                          >
+                            {SHOWCASE_STATUS_LABELS[post.status]}
+                          </Badge>
+                        ) : plays === null ? (
+                          'Sem resposta do Mural'
+                        ) : (
+                          'Post não encontrado'
+                        )}
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <div className="flex justify-end gap-2">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            aria-label={`Ver o direito de quem abriu a sala ${room.code}`}
+                            onClick={() => setDireito(room)}
+                          >
+                            Direito
+                          </Button>
+                          {post?.status === 'pending' ? (
+                            <Button
+                              size="sm"
+                              disabled={!canModerate}
+                              aria-label={`Aprovar no Mural o jogo da sala ${room.code}`}
+                              onClick={() =>
+                                setAcao({
+                                  kind: 'approve',
+                                  post,
+                                  room,
+                                  operationId: crypto.randomUUID(),
+                                })
+                              }
+                            >
+                              Aprovar
+                            </Button>
+                          ) : null}
+                          {post?.status === 'visible' ? (
+                            <Button
+                              variant="destructive"
+                              size="sm"
+                              disabled={!canModerate}
+                              aria-label={`Retirar do Mural o jogo da sala ${room.code}`}
+                              onClick={() =>
+                                setAcao({
+                                  kind: 'withdraw',
+                                  post,
+                                  room,
+                                  operationId: crypto.randomUUID(),
+                                })
+                              }
+                            >
+                              Retirar do Mural
+                            </Button>
+                          ) : null}
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  )
+                })
+              )}
+            </TableBody>
+          </Table>
+          {leitura.state === 'ok' && !salas.length ? (
+            <EmptyState
+              zappy="happy"
+              title={
+                termo
+                  ? 'Nenhuma sala de jogo publicado com essa busca.'
+                  : situacao === 'open'
+                    ? 'Nenhuma sala de jogo publicado aberta agora.'
+                    : 'Nenhuma sala de jogo publicado encerrada nos últimos 30 dias.'
+              }
+            />
+          ) : null}
+        </div>
+      )}
+      {leitura.state === 'ok' ? <BuscaAmpla show={leitura.value.searchTruncated} /> : null}
+      {leitura.state === 'ok' && leitura.value.nextCursor ? (
+        <Button
+          variant="outline"
+          className="self-start"
+          disabled={mais}
+          onClick={() => void carregarMais()}
+        >
+          {mais ? 'Carregando…' : 'Carregar mais salas'}
+        </Button>
+      ) : null}
+      <DireitoDialog room={direito} onClose={() => setDireito(null)} />
+      <MotivoDialog
+        open={acao !== null}
+        title={
+          !acao
+            ? ''
+            : acao.kind === 'approve'
+              ? `Aprovar no Mural o jogo da sala ${acao.room.code}?`
+              : `Retirar do Mural o jogo da sala ${acao.room.code}?`
+        }
+        description={
+          acao?.kind === 'approve'
+            ? 'O post aparece no Mural para quem pode ver.'
+            : 'O post sai do Mural e as salas desta publicação fecham. O motivo vai para o recado da moderação.'
+        }
+        confirmText={acao?.kind === 'approve' ? 'Aprovar' : 'Retirar do Mural'}
+        confirmVariant={acao?.kind === 'approve' ? 'default' : 'destructive'}
+        onClose={() => setAcao(null)}
+        onConfirm={async (reason) => {
+          if (!acao) return false
+          try {
+            await apiSend(`${API}/publications/${acao.post.threadId}/${acao.kind}`, 'POST', {
+              reason,
+              operationId: acao.operationId,
+            })
+            toast.success(
+              acao.kind === 'approve'
+                ? 'O post foi aprovado no Mural.'
+                : 'O post saiu do Mural. As salas da publicação fecham agora.',
+            )
+            await ler()
+            return true
+          } catch (error) {
+            toast.error((error as ApiError).message ?? 'Não deu agora. Tente de novo.')
             return false
           }
         }}

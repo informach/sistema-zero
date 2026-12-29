@@ -35,6 +35,7 @@ import {
 import { ZappyStill } from '../../lesson-ui/mascot'
 import { DiarioDoComputador, temDiario } from '../../simulador/diario'
 import { MissaoNaAula } from '../../simulador/na-aula'
+import { praticaDireta } from '../../simulador/programas'
 import { semAUltima, usePedidoDoComputador } from '../../simulador/registro'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { AreaDoJogo } from './area-do-jogo'
@@ -143,6 +144,7 @@ export type GameStageProps = Readonly<{
   onDecide: (state: ActivityFaiscaGameState) => void
   /** A tela da biblioteca no Kids. Sem ela, o jogo está dentro de uma aula. */
   naAula?: boolean
+  aoAlternarDica?: () => void
   /** O computador na aula: o que vem depois de acertar, no pé, onde estava o Conferir. */
   aoAcertar?: Readonly<{ comandos?: ReactNode; acao?: ReactNode }>
   tela?: TelaDoPlayer
@@ -173,6 +175,7 @@ function GameStage({
   onCheck,
   onDecide,
   naAula = false,
+  aoAlternarDica,
   aoAcertar,
   tela,
 }: GameStageProps) {
@@ -410,6 +413,9 @@ function GameStage({
       onDecide(next)
     else onChange(next)
   }
+  const programa = config.mechanic === 'simulador' ? praticaDireta(config) : null
+  const praticaEmAndamento =
+    programa !== null && state.play.mechanic === 'simulador' && state.play.steps.length === 0
   const temConferir =
     confirmar ||
     delayed ||
@@ -652,7 +658,7 @@ function GameStage({
                   passou={passed || readOnly}
                   quase={quase && !dito}
                   onTentar={largar}
-                  desligado={disabled || toy}
+                  desligado={disabled || toy || praticaEmAndamento}
                   onConferir={temConferir ? conferir : undefined}
                 />
               }
@@ -704,22 +710,29 @@ function GameStage({
     )
   }
   if (config.mechanic === 'simulador') {
+    // As edições anteriores à prática embutida ainda citam o botão da biblioteca.
+    const pedido = programa
+      ? asked
+          .replace('Voltar à atividade', 'Concluir rodada')
+          .replace('Volte e confira.', 'Conclua a rodada e confira.')
+      : asked
     const quase = checked && !passed && !largou
     const texto = passed || quase || dito ? balloon : null
     const respondido = texto === asked ? null : texto
     return (
       <MissaoNaAula
+        programa={programa}
         faixa={config.band}
         fala={{
           pose: passed ? 'celebrating' : respondido && !quase ? 'speaking' : 'thinking',
-          ouvir: respondido ? [respondido, ...(passed ? [] : [asked])] : [asked],
+          ouvir: respondido ? [respondido, ...(passed ? [] : [pedido])] : [pedido],
           resposta: respondido
             ? {
                 tipo: passed ? 'certa' : (tipo ?? (quase ? 'quase' : undefined)),
                 texto: respondido,
               }
             : null,
-          children: asked,
+          children: pedido,
         }}
         comandos={
           passed ? (
@@ -732,15 +745,22 @@ function GameStage({
                   emPeNoCelular
                   aria-pressed={tipo === 'dica' && said !== null}
                   disabled={locked}
-                  onClick={() => (tipo === 'dica' && said !== null ? setSaid(null) : pedirDica())}
+                  onClick={() => {
+                    aoAlternarDica?.()
+                    if (tipo === 'dica' && said !== null) setSaid(null)
+                    else pedirDica()
+                  }}
                 />
               ) : null}
-              <BotaoComFigura
-                acao="recomecar"
-                emPeNoCelular
-                disabled={locked}
-                onClick={recomecar}
-              />
+              {/* A prática aberta já oferece Recomeçar com confirmação da criança. */}
+              {!praticaEmAndamento && (
+                <BotaoComFigura
+                  acao="recomecar"
+                  emPeNoCelular
+                  disabled={locked}
+                  onClick={recomecar}
+                />
+              )}
             </>
           )
         }
@@ -752,7 +772,11 @@ function GameStage({
               Tentar de novo
             </Botao>
           ) : (
-            <Botao papel="terminar" disabled={disabled || !canCheck} onClick={conferir}>
+            <Botao
+              papel="terminar"
+              disabled={disabled || !canCheck || praticaEmAndamento}
+              onClick={conferir}
+            >
               Conferir
             </Botao>
           )

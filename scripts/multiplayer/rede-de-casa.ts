@@ -11,6 +11,8 @@
  *   inclusive o pc1, entram por esse endereço (`jogar_em_rede.py <ip>:<porta>`), nunca pelo
  *   127.0.0.1. A sala registra de que endereço veio cada entrada.
  * - No meio da partida, a rede do pc3 cai (`docker network disconnect`) e volta com o MESMO IP.
+ *   O pc3 tem que voltar em poucos segundos depois que a rede volta (`VOLTA_MAXIMA_SEGUNDOS`): a
+ *   biblioteca percebe o silêncio da sala e volta pela chave sem esperar o TCP (MP-58, 29/12).
  * - A sala registra o `publicHash` do kernel em cada tick; cada computador registra o hash que
  *   recalculou de cada estado que recebeu (`sistemazero_multiplayer/registro.py`). Tudo tem que
  *   bater, tick por tick, inclusive no pc3 depois da volta.
@@ -42,6 +44,14 @@ const SUBREDE = '172.30.57'
 const COMPUTADORES = [1, 2, 3, 4] as const
 const QUEM_CAI = 3
 const SEGUNDOS_SEM_REDE = 30
+/**
+ * Quanto o pc3 pode levar, no máximo, entre a rede voltar e o primeiro estado chegar de novo. A
+ * biblioteca já está tentando voltar (o silêncio da sala é percebido em 3 s, bem antes dos 30 s
+ * sem rede) e tenta a cada segundo. Medido no CI (run 52457367828): 0,77 s; antes desta mudança,
+ * 22 a 23 s (o TCP retransmitindo). 3 s cobre a espera de 1 s entre tentativas mais uma tentativa
+ * inteira de 2 s (a de uma rede que volta no meio dela), cerca de 4 vezes o medido.
+ */
+const VOLTA_MAXIMA_SEGUNDOS = 3
 const ip = (pc: number) => `${SUBREDE}.${10 + pc}`
 const nome = (pc: number) => `sz-mp49-pc${pc}`
 // O Python qualificado (3.14.2), pela imagem oficial, fixada pelo digest.
@@ -279,13 +289,21 @@ try {
     `a rodada com os quatro\n${aberta.saida}\n${jogadores.map((j) => j.saida).join('\n')}`,
   )
   await Bun.sleep(10_000)
-  const caiu = Date.now()
+  const antesDeCair = Date.now()
   docker(['network', 'disconnect', REDE, nome(QUEM_CAI)])
+  // A rede caiu em algum instante entre `antesDeCair` e `caiu`.
+  const caiu = Date.now()
   await Bun.sleep(SEGUNDOS_SEM_REDE * 1000)
+  // E voltou em algum instante entre `antesDeVoltar` e `voltou`.
+  const antesDeVoltar = Date.now()
   docker(['network', 'connect', '--ip', ip(QUEM_CAI), REDE, nome(QUEM_CAI)])
+  const voltou = Date.now()
   relatorio.queda = {
     computador: `pc${QUEM_CAI}`,
-    segundosSemRede: Math.round((Date.now() - caiu) / 1000),
+    segundosSemRede: Math.round((voltou - antesDeCair) / 1000),
+    // Quanto cada comando do Docker levou (a incerteza de quando a rede caiu e voltou).
+    desconectarMs: caiu - antesDeCair,
+    conectarMs: voltou - antesDeVoltar,
   }
 
   const relatorios: { computador: string; vaga: number }[] = []
@@ -332,6 +350,7 @@ try {
     if (!daCasa.has(entrada.de))
       throw new Error(`A sala recebeu uma entrada de ${entrada.de}, fora da rede de casa.`)
   const porComputador: Record<string, Record<string, unknown>> = {}
+  const silencioDe = new Map<number, number>()
   const vistos: Map<number, string>[] = []
   for (const pc of COMPUTADORES) {
     const linhas = lerLinhas<Linha>(join(registros, `pc${pc}.jsonl`))
@@ -350,6 +369,7 @@ try {
       if (i > 0) maiorSilencio = Math.max(maiorSilencio, linha.t - linhas[i - 1]!.t)
     }
     vistos.push(vista)
+    silencioDe.set(pc, maiorSilencio)
     const ticks = [...vista.keys()]
     porComputador[`pc${pc}`] = {
       vaga: relatorios.find((r) => r.computador === `pc${pc}`)?.vaga,
@@ -376,6 +396,21 @@ try {
     )
   if ((queda.ultimo as number) < ultimoDosOutros - 90)
     throw new Error(`O pc${QUEM_CAI} não acompanhou a partida depois da volta.`)
+  // A volta depois que a rede voltou, pelo lado de cima: o silêncio do pc3 começou no máximo
+  // quando o `disconnect` terminou (`caiu`) e a rede só voltou depois de o `connect` começar
+  // (`antesDeVoltar`). Do registro vale só a duração do silêncio (cada computador tem o seu relógio).
+  const voltaSegundos = silencioDe.get(QUEM_CAI)! - (antesDeVoltar - caiu) / 1000
+  relatorio.voltaDepoisDaRedeSegundos = Math.round(voltaSegundos * 1000) / 1000
+  relatorio.voltaMaximaSegundos = VOLTA_MAXIMA_SEGUNDOS
+  // O maior intervalo entre dois estados nos computadores que não caíram (o ritmo da sala).
+  relatorio.maiorIntervaloSemQuedaSegundos = Math.max(
+    ...COMPUTADORES.filter((pc) => pc !== QUEM_CAI).map((pc) => silencioDe.get(pc)!),
+  )
+  if (voltaSegundos > VOLTA_MAXIMA_SEGUNDOS)
+    throw new Error(
+      `O pc${QUEM_CAI} levou ${voltaSegundos.toFixed(1)} s para voltar depois que a rede voltou ` +
+        `(o máximo é ${VOLTA_MAXIMA_SEGUNDOS} s).`,
+    )
   const vagaQueCaiu = queda.vaga as number
   // A sala percebeu a queda (a conexão parada acumulou estados e caiu) e o pc3 voltou pela chave do
   // lugar: uma segunda entrada do mesmo endereço, na MESMA vaga.

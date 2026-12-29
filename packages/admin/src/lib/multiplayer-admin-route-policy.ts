@@ -2,6 +2,12 @@
  * A lista EXPLÍCITA do que o BFF `/api/admin/multiplayer/[...path]` repassa ao serviço de salas
  * (MP-48, `/multiplayer/v1/admin/...`). O navegador nunca escolhe o caminho de cima: o que não está
  * aqui é 404 no próprio painel, e cada operação diz se só lê (equipe) ou se age (moderação).
+ *
+ * MP-48 (28/12/2026): o direito de quem abriu (`rooms/:id/rights`, leitura) e a fila das
+ * publicações (`publications`, as salas de jogos publicados com o estado de revisão do Mural, que
+ * o BFF lê no Hub), com as duas ações que o Hub já tinha: aprovar (`publications/:postId/approve`)
+ * e retirar do Mural (`publications/:postId/withdraw`, o "esconder" do Hub, que avisa o serviço de
+ * salas e fecha as salas da publicação).
  */
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -11,13 +17,19 @@ export type MultiplayerAdminOperation =
   | { kind: 'reports'; path: string; query: Record<string, string>; write: false }
   | { kind: 'usage'; path: string; query: Record<string, string>; write: false }
   | { kind: 'capacity'; path: string; query: Record<string, string>; write: false }
+  | { kind: 'room-rights'; path: string; query: Record<string, string>; write: false }
+  | { kind: 'publications'; path: string; query: Record<string, string>; write: false }
   | { kind: 'room-close'; path: string; query: Record<string, string>; write: true }
   | { kind: 'report-decision'; path: string; query: Record<string, string>; write: true }
+  | { kind: 'publication-approve'; path: string; query: Record<string, string>; write: true }
+  | { kind: 'publication-withdraw'; path: string; query: Record<string, string>; write: true }
 
 /** As chaves de busca de cada lista; os valores o serviço confere (e recusa o que não conhece). */
 const QUERY_KEYS = {
-  rooms: ['state', 'engine', 'cursor', 'limit'],
+  rooms: ['status', 'state', 'engine', 'origin', 'cursor', 'limit'],
   reports: ['status', 'reason', 'cursor', 'limit'],
+  // A fila das publicações: a origem é sempre a publicação (posta pelo próprio BFF).
+  publications: ['status', 'engine', 'cursor', 'limit'],
 } as const
 
 /**
@@ -74,9 +86,31 @@ export function multiplayerAdminUpstream(
     // MP-54: a capacidade global e o custo medido (Uso e Negócio › Custos de uso).
     if (head === 'capacity')
       return { kind: 'capacity', path: '/multiplayer/v1/admin/capacity', query: {}, write: false }
+    if (head === 'publications')
+      return {
+        kind: 'publications',
+        path: '/multiplayer/v1/admin/rooms',
+        query: { ...queryOf(QUERY_KEYS.publications, search), origin: 'publication' },
+        write: false,
+      }
     return null
   }
+  if (method === 'GET' && head === 'rooms' && id && UUID.test(id) && action === 'rights')
+    return {
+      kind: 'room-rights',
+      path: `/multiplayer/v1/admin/rooms/${id.toLowerCase()}/rights`,
+      query: {},
+      write: false,
+    }
   if (method !== 'POST' || !id || !UUID.test(id)) return null
+  if (head === 'publications' && (action === 'approve' || action === 'withdraw'))
+    return {
+      kind: action === 'approve' ? 'publication-approve' : 'publication-withdraw',
+      // Retirar é o "esconder" do Hub: o post sai do Mural e as salas da publicação fecham.
+      path: `/hub/admin/threads/${id.toLowerCase()}/${action === 'approve' ? 'approve' : 'hide'}`,
+      query: {},
+      write: true,
+    }
   if (head === 'rooms' && action === 'close')
     return {
       kind: 'room-close',

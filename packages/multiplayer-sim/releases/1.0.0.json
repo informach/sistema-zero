@@ -70,8 +70,8 @@
     {
       "target": "pacote-local",
       "url": "pacote-local/sistemazero-multiplayer-pacote-local-1.0.0.zip",
-      "sha256": "79882c3e4fefd3c21cdcc3a0d2b0a13b5bb921f73376cb4e877057abeadc4d43",
-      "bytes": 5339450
+      "sha256": "be562f31d62c15d2804366eafd8621c229cebaabb0b2871ee33e75211510d1d3",
+      "bytes": 5344461
     }
   ]
 }

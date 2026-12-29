@@ -68,6 +68,7 @@ describe('payment.refunded: o que o consumidor precisa para revogar só aquele p
     )
     expect(payload).toMatchObject({
       consumerId: 'funnel',
+      cause: 'refund',
       cycleAccess: { kind: 'VERIFIED_PERIOD', period },
     })
     expect(typeof payload?.subscriptionId).toBe('string')

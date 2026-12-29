@@ -1298,6 +1298,16 @@ export interface PaymentView {
     observedAt: string | null
     completedAt: string | null
   } | null
+  /**
+   * MP-13: contestação no cartão (chargeback) que liquidou a venda: a operadora devolveu o valor e
+   * o acesso que a venda concedeu foi revogado pelo caminho do estorno. Ausente no serviço anterior.
+   */
+  chargeback?: { observedAt: string } | null
+  /** MP-13: contestação que espera a conferência da equipe (a venda continua paga). */
+  chargebackReview?: {
+    observedAt: string
+    reason: 'REFUND_IN_FLIGHT' | 'CREDIT_LINKED'
+  } | null
 }
 
 /** Janela de garantia da oferta comprada (resolvida no BFF: metadata.offerId → catálogo). */

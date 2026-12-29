@@ -1,3 +1,4 @@
+import { familyGraceAccessEnd } from '@sistemazero/core/family-commerce'
 import type { FamilySubscriptionReadRepository } from '../../domain/family-billing/family-billing'
 import type { PaymentGateway } from '../../domain/ports/payment-gateway.port'
 import type { SubscriptionMyReadRepository } from '../../domain/ports/subscription-my-read.port'
@@ -158,6 +159,10 @@ export class CancelSubscriptionService {
     if (
       proof.subscriptionStatus !== 'ACTIVE' ||
       proof.paymentStatus !== 'FAILED' ||
+      (item.policy.program === 'family' &&
+        (!proof.paidThrough ||
+          proof.hasLaterCharge ||
+          this.clock().getTime() < Date.parse(familyGraceAccessEnd(proof.paidThrough)))) ||
       proof.paymentOperationPending ||
       (executionId && proof.cancellationOperationPending) ||
       !proof.chargeCreatedAt

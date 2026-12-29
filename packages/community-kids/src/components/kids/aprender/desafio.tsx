@@ -92,7 +92,7 @@ export function DesafioDaFaixa({
             rotulo={`Etapas do desafio de ${nome}`}
             conta={etapasLine(desafio.done, desafio.total)}
             cor="amarelo"
-            className="w-full max-w-md"
+            className="w-full max-w-[23.75rem]"
           />
         </div>
         <Botao

@@ -300,10 +300,7 @@
       "ate": "Conte comigo: quantas fileiras ele fez, e quantas cadeiras em cada uma?",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca"
-          ],
+          "ids": ["helena", "dede-crianca"],
           "ocultar": true,
           "firme": true
         }

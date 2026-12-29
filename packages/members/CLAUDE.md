@@ -73,6 +73,20 @@ ainda vai ganhar alguma delas, pela MESMA regra do editor: `extensionsStillToEar
 abre com o catálogo inteiro; sem `extensions` (projeto sem lista, reconferência do prazo) nada muda.
 Testes: `tests/unit/multiplayer-hosting.test.ts` ("extensão que a criança ainda vai ganhar").
 
+## Direito de abrir salas para quem cuida (MP-47/48, 28/12/2026)
+
+Rota privada `HOSTING_RIGHTS_PATH` (`@sistemazero/core/multiplayer/hosting-rights`, o token da
+`hosting-decision`, sem gateway): o `HostingRightsService` responde o direito de um autor
+(`covered` com o fim e as fontes de agora, `ended` com T, T + 30 e T + 90, ou `none`) pela regra da
+MP-11, a mesma do jogo hospedado e da continuidade do projeto: `HostedPlayService.sourcedIntervalsOf`
+(as fontes do `intervalsOf`, cada uma com o TIPO: `entitlementSource`/`evidenceSource`) e as
+constantes de `studio-work-continuity`. A decisão do jogo hospedado (`decide`) NÃO passa pela
+classificação (o `intervalsOf` lê as mesmas fontes sem classificar). A conta da criança é a do
+registro; no adulto, um perfil infantil nunca vira conta adulta. Quem usa: o cartão das salas da
+criança no Família e o direito de quem abriu no Admin (pelo serviço de salas). O presente do link
+de convite (`scholarship:` na matrícula) é `invite`; a matrícula não guarda quem convidou.
+Testes: `tests/unit/hosting-rights.test.ts`.
+
 ## Jogo hospedado do Mural: T + 12 meses (MP-26, 24/12/2026)
 
 `POST /members/internal/studio/hosted-play` (token interno + consumidor member-shell, sem gateway;

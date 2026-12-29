@@ -2,7 +2,7 @@ import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import type { CorDeFuncao } from '../regua'
 import type { Icone } from '../tipos'
 
-export type Materia = 'matematica' | 'financas' | 'computacao'
+export type Materia = 'matematica' | 'financas' | 'computacao' | 'digitacao'
 
 export interface ParadaDoMapa {
   nome: string

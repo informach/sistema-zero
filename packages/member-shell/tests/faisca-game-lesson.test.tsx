@@ -5,6 +5,7 @@ import {
   isInteractiveBlock,
   publicInteractiveBlock,
 } from '@sistemazero/core/learning'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { renderToReadableStream, renderToStaticMarkup } from 'react-dom/server'
 import { InteractiveLessonBlock } from '../src/components/learning-activity'
 import { InteractiveLessonBlock as Pratica } from '../src/components/lesson-interactive'
@@ -155,4 +156,42 @@ test('a prática pode aguardar o vídeo e abrir com o conteúdo público da aula
   const html = await new Response(stream).text()
   expect(html).toContain('Como no vídeo')
   expect(html).not.toContain('Gabarito secreto!')
+})
+
+test('Digitação usa o único cabeçalho Faça você dentro do cartão com as três rodadas', async () => {
+  const aula = JSON.parse(
+    readFileSync(
+      new URL(
+        '../../../docs/aulas-interativas/construtor/digitacao/nativo/aula-1.manifesto.json',
+        import.meta.url,
+      ),
+      'utf8',
+    ),
+  )
+  const conteudo = aula.blocks.find((b: { key: string }) => b.key === 'faca-voce').content
+  const saida = await renderToReadableStream(
+    <PecasDoKids>
+      <InteractiveLessonBlock
+        previewContent={conteudo}
+        block={{
+          id: 'digitar',
+          blockRevision: 'r1',
+          kind: 'interactive',
+          sortOrder: 0,
+          content: publicInteractiveBlock(conteudo),
+        }}
+      />
+    </PecasDoKids>,
+  )
+  await saida.allReady
+  const html = await new Response(saida).text()
+  expect(html.match(/data-chip="faisca-game"/g)).toHaveLength(1)
+  expect(html.match(/Faça você/g)).toHaveLength(1)
+  expect(html).not.toContain('Pratique')
+  expect(html.match(/>Recomeçar</g)).toHaveLength(1)
+  expect(html).toContain('kz-pratica-na-aula')
+  expect(html).not.toContain('kz-computador')
+  expect(html).toMatch(
+    /<header[^>]*>.*Faça você.*Digitação.*Expandir.*<\/header>.*Para começar.*Outra sequência.*Última rodada.*Rever/s,
+  )
 })

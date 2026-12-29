@@ -133,6 +133,14 @@ export function Retomada(props: DaRetomada & { acao: HomeAction }) {
               Ver o curso
             </Botao>
           ) : null}
+          {adulto && retomando ? (
+            <Recolhivel titulo="Relembrar por onde continuar">
+              <p>
+                Reabra {acao.title}. Consulte o exemplo ou o registro da etapa e escolha uma próxima
+                ação. Você pode pedir ajuda.
+              </p>
+            </Recolhivel>
+          ) : null}
           {estrelas !== null ? (
             <span className="kz-linha">
               <Estrelas acesas={estrelas} />
@@ -173,14 +181,6 @@ export function Retomada(props: DaRetomada & { acao: HomeAction }) {
           {acao.description ?? (adulto ? kidsPlatformPresentation(faixa).startDescription : null)}
         </p>
       )}
-      {adulto && retomando ? (
-        <Recolhivel titulo="Relembrar por onde continuar" className="order-last">
-          <p>
-            Reabra {acao.title}. Consulte o exemplo ou o registro da etapa e escolha uma próxima
-            ação. Você pode pedir ajuda.
-          </p>
-        </Recolhivel>
-      ) : null}
     </Destaque>
   )
 }

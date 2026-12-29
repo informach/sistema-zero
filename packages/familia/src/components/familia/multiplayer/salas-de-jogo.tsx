@@ -15,6 +15,7 @@ import {
   detalheDaSalaAberta,
   detalheDaSalaEmQueJoga,
   fraseDoEncerrar,
+  frasesDoDireito,
   type IrmaosPorPerfil,
   irmaosPorPerfil,
   lerNomesDosJogos,
@@ -117,6 +118,7 @@ export function SalasDeJogo({
         />
       ) : (
         <>
+          <PrazoDasSalas frases={frasesDoDireito(leitura.salas.rights, name)} />
           <span className="sz-kicker">{tituloDasAbertas(leitura.salas, name)}</span>
           {leitura.salas.hosting.rooms.length ? (
             <ul className="flex list-none flex-col gap-2 p-0">
@@ -211,6 +213,21 @@ export function SalasDeJogo({
         }}
       />
     </section>
+  )
+}
+
+/**
+ * MP-47 (28/12/2026): o prazo de abrir salas e de onde vem o direito, com as datas que o Members
+ * decidiu. Sem direito resolvido (sem fonte, ou o Members fora do ar), não aparece.
+ */
+function PrazoDasSalas({ frases }: { frases: readonly string[] }) {
+  if (!frases.length) return null
+  return (
+    <div data-prazo-das-salas className="sz-soft flex flex-col gap-0.5 px-4 py-3 text-[0.9rem]">
+      {frases.map((frase) => (
+        <p key={frase}>{frase}</p>
+      ))}
+    </div>
   )
 }
 

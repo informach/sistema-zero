@@ -6,16 +6,18 @@ import { Play } from 'lucide-react'
 import { type ComponentProps, useMemo, useState } from 'react'
 import Link from '@/components/kids/learning-link'
 import type { FaiscaParada, Item } from '@/lib/faisca-biblioteca'
+import { enderecoDaAtividade } from '../explorador/volta-ao-mapa'
 import { AdultoDoMapa, type TextoDoAdulto } from './adulto-do-mapa'
 import { BibliotecaComMapa, nomeDoMapa } from './biblioteca-com-mapa'
 import type { ParadaDoJogo } from './dados'
 import { type EstrelasDaBiblioteca, useEstrelas } from './estrelas'
+import type { DesenhoDaEtapa } from './etapa-com-mapa'
 import { desenhoDasMissoes } from './etapa-com-mapa'
 
 /** O que toda biblioteca passa ao mapa, sem mexer. */
 export type DaBiblioteca = Pick<
   ComponentProps<typeof BibliotecaComMapa>,
-  'libraryId' | 'voltar' | 'final' | 'avaliacoes'
+  'libraryId' | 'voltar' | 'final' | 'avaliacoes' | 'niveisDaTrilha'
 >
 
 const ACOMPANHAR = [
@@ -183,5 +185,27 @@ export function MapaDasMissoes({
         </Janela>
       ) : null}
     </>
+  )
+}
+
+export function MapaDigitacao({
+  items,
+  desenho,
+  origem,
+  ...biblioteca
+}: DaBiblioteca & { items: readonly Item[]; desenho: DesenhoDaEtapa; origem?: string }) {
+  const andamento = useEstrelas(biblioteca.libraryId, items)
+  return (
+    <BibliotecaComMapa
+      {...biblioteca}
+      {...desenho}
+      jogos={andamento?.jogos ?? null}
+      ultimo={andamento?.ultimo ?? null}
+      abrir={(jogo) => ({
+        como: Link,
+        prefetch: false,
+        href: enderecoDaAtividade(biblioteca.libraryId, items[jogo - 1]!, origem),
+      })}
+    />
   )
 }

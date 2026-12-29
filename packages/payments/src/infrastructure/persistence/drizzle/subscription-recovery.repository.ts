@@ -150,6 +150,20 @@ export class DrizzleSubscriptionRecoveryRepository implements SubscriptionRecove
             ),
           ),
         )
+      // A receipt wakes the family case before D3/D7. It is a signal to recheck
+      // the provider, never authority to close the case or send a confirmation.
+      const received = tx
+        .select({ id: payments.id })
+        .from(payments)
+        .where(
+          and(
+            eq(payments.id, cases.paymentId),
+            eq(payments.subscriptionId, cases.subscriptionId),
+            eq(payments.consumerId, cases.consumerId),
+            eq(payments.status, 'PAID'),
+            sql`${payments.cycleAccess}->>'kind' = 'VERIFIED_PERIOD'`,
+          ),
+        )
       const rows = await tx
         .select()
         .from(cases)
@@ -157,6 +171,13 @@ export class DrizzleSubscriptionRecoveryRepository implements SubscriptionRecove
           and(
             or(
               lte(cases.nextActionAt, input.now),
+              and(
+                eq(cases.state, 'OPEN'),
+                sql`${cases.policy}->>'program' = 'family'`,
+                // Preserve the coordinator's short backoff on a transient error.
+                gt(cases.nextActionAt, new Date(input.now.getTime() + 120_000)),
+                exists(received),
+              ),
               and(inArray(cases.state, ['RECOVERED', 'CANCELED']), exists(pendingCloseout)),
               and(
                 eq(cases.state, 'RECOVERED'),

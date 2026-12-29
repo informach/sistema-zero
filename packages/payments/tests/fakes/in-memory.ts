@@ -65,6 +65,20 @@ export class InMemoryPaymentRepository implements PaymentRepository {
   readonly outbox: OutboxMessage[] = []
   private readonly chargeAttempts = new Map<string, number>()
 
+  async listVerifiedCycles(subscriptionId: string, consumerId: string) {
+    return Array.from(this.byId.values()).flatMap((p) =>
+      p.subscriptionId === subscriptionId &&
+      p.consumerId === consumerId &&
+      p.provider === 'EFI' &&
+      p.method.type === 'CREDIT_CARD' &&
+      p.status === 'PAID' &&
+      p.providerPaymentId &&
+      p.cycleAccess?.kind === 'VERIFIED_PERIOD'
+        ? [{ chargeId: p.providerPaymentId, period: p.cycleAccess.period }]
+        : [],
+    )
+  }
+
   async save(payment: PaymentAggregate): Promise<void> {
     // Concorrência otimista: o writer com versão defasada perde (igual ao real).
     const existing = this.byId.get(payment.id)

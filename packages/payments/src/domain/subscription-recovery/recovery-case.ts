@@ -1,7 +1,7 @@
 import { AggregateRoot } from '../shared/aggregate-root'
 import { DomainEvent } from '../shared/domain-event'
 import { ValidationError } from '../shared/errors'
-import { DAY_MS, type RecoveryPolicy, snapshotRecoveryPolicy } from './recovery-policy'
+import { DAY_MS, type RecoveryPolicy, recoveryDue, snapshotRecoveryPolicy } from './recovery-policy'
 
 export type RecoveryState =
   | 'OPEN'
@@ -134,7 +134,12 @@ export class SubscriptionRecoveryCase extends AggregateRoot<string> {
       deadlineAt: null,
       lastReminderDay: 0,
       lastProviderCheckAt: null,
-      nextActionAt: new Date(input.now),
+      nextActionAt: new Date(
+        Math.max(
+          input.now.getTime(),
+          input.policy.paidThrough ? Date.parse(input.policy.paidThrough) : 0,
+        ),
+      ),
       closedAt: null,
     }
     return new SubscriptionRecoveryCase(data, true)
@@ -175,7 +180,7 @@ export class SubscriptionRecoveryCase extends AggregateRoot<string> {
           !validDate(copy.deadlineAt!) ||
           copy.initialNoticeAcceptedAt! < copy.openedAt ||
           copy.deadlineAt!.getTime() !==
-            copy.initialNoticeAcceptedAt!.getTime() + copy.policy.windowDays * DAY_MS)) ||
+            recoveryDue(copy.policy, copy.initialNoticeAcceptedAt!).getTime())) ||
       (copy.lastReminderDay !== 0 && !copy.policy.reminderDays.includes(copy.lastReminderDay)) ||
       (copy.nextActionAt !== null && !validDate(copy.nextActionAt)) ||
       (copy.lastProviderCheckAt !== null && !validDate(copy.lastProviderCheckAt)) ||
@@ -213,11 +218,21 @@ export class SubscriptionRecoveryCase extends AggregateRoot<string> {
       throw new ValidationError('Aceite do aviso inicial inválido')
     this.data.initialNoticeId = messageId
     this.data.initialNoticeAcceptedAt = new Date(acceptedAt)
-    this.data.deadlineAt = new Date(acceptedAt.getTime() + this.data.policy.windowDays * DAY_MS)
-    this.data.nextActionAt = new Date(
-      acceptedAt.getTime() +
-        (this.data.policy.reminderDays[0] ?? this.data.policy.windowDays) * DAY_MS,
+    this.data.deadlineAt = recoveryDue(this.data.policy, acceptedAt)
+    // A late first contact cannot trigger immediate cancellation or a burst of reminders.
+    if (this.data.policy.paidThrough && acceptedAt >= this.data.deadlineAt) {
+      this.contactFailed(now)
+      return
+    }
+    this.scheduleNextNotice()
+  }
+
+  private scheduleNextNotice() {
+    const accepted = this.data.initialNoticeAcceptedAt!
+    const day = this.data.policy.reminderDays.find(
+      (d) => d > this.data.lastReminderDay && recoveryDue(this.data.policy, accepted, d) > accepted,
     )
+    this.data.nextActionAt = recoveryDue(this.data.policy, accepted, day)
   }
 
   /** Atraso do scheduler agrupa lembretes; nunca retorna três mensagens acumuladas. */
@@ -229,14 +244,23 @@ export class SubscriptionRecoveryCase extends AggregateRoot<string> {
     if (['RECOVERED', 'CANCELED', 'MANUAL_REVIEW'].includes(this.data.state)) return null
     if (this.data.state === 'CANCEL_PENDING' || this.data.state === 'PAYMENT_PENDING')
       return { kind: 'RECONCILE' }
-    if (!this.data.initialNoticeAcceptedAt || !this.data.deadlineAt)
+    if (!this.data.initialNoticeAcceptedAt || !this.data.deadlineAt) {
+      if (
+        this.data.policy.paidThrough &&
+        (now.getTime() < Date.parse(this.data.policy.paidThrough) ||
+          now >= recoveryDue(this.data.policy, now))
+      )
+        return null
       return { kind: 'INITIAL_NOTICE' }
+    }
     if (now >= this.data.deadlineAt) return { kind: 'CHECK_CANCELLATION' }
     const day = this.data.policy.reminderDays
       .filter(
         (candidate) =>
           candidate > this.data.lastReminderDay &&
-          now.getTime() >= this.data.initialNoticeAcceptedAt!.getTime() + candidate * DAY_MS,
+          recoveryDue(this.data.policy, this.data.initialNoticeAcceptedAt!, candidate) >
+            this.data.initialNoticeAcceptedAt! &&
+          now >= recoveryDue(this.data.policy, this.data.initialNoticeAcceptedAt!, candidate),
       )
       .at(-1)
     return day === undefined ? null : { kind: 'REMINDER', day }
@@ -247,12 +271,7 @@ export class SubscriptionRecoveryCase extends AggregateRoot<string> {
     if (step?.kind !== 'REMINDER' || step.day !== day)
       throw new ValidationError('Lembrete não é o atual')
     this.data.lastReminderDay = day
-    const nextDay =
-      this.data.policy.reminderDays.find((candidate) => candidate > day) ??
-      this.data.policy.windowDays
-    this.data.nextActionAt = new Date(
-      this.data.initialNoticeAcceptedAt!.getTime() + nextDay * DAY_MS,
-    )
+    this.scheduleNextNotice()
   }
 
   applySource(proof: RecoverySourceProof, now: Date): void {
@@ -293,15 +312,16 @@ export class SubscriptionRecoveryCase extends AggregateRoot<string> {
       this.data.nextActionAt = new Date(now)
     } else {
       this.transition('OPEN', null, now)
-      if (!this.data.initialNoticeAcceptedAt) this.data.nextActionAt = new Date(now)
-      else {
-        const nextDay =
-          this.data.policy.reminderDays.find((day) => day > this.data.lastReminderDay) ??
-          this.data.policy.windowDays
+      if (!this.data.initialNoticeAcceptedAt) {
+        const { policy } = this.data
+        if (policy.paidThrough && now >= recoveryDue(policy, now)) {
+          this.contactFailed(now)
+          return
+        }
         this.data.nextActionAt = new Date(
-          this.data.initialNoticeAcceptedAt.getTime() + nextDay * DAY_MS,
+          Math.max(now.getTime(), policy.paidThrough ? Date.parse(policy.paidThrough) : 0),
         )
-      }
+      } else this.scheduleNextNotice()
     }
   }
 

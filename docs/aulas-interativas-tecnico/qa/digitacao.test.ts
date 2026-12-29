@@ -83,9 +83,23 @@ for (const f of FAIXAS)
         workspaceBlockId: s.workspaceKey,
       }))
       const blocks = m.blocks.map((b) => {
-        if (!('content' in b)) throw Error(arquivo)
+        if ('plannedVideo' in b)
+          return { id: b.key, kind: 'video' as const, content: { kind: 'video' as const } }
         return { id: b.key, kind: b.content.kind, content: b.content }
       })
+      expect(m.blocks.filter((b) => 'plannedVideo' in b)).toHaveLength(1)
+      expect(sections[0]?.blockIds[0]).toBe('video-1')
+      expect(
+        readFileSync(join(base, `digitacao/nativo/capas-das-aulas/aula-0${i + 1}-parte-01.png`))
+          .length,
+      ).toBeGreaterThan(10000)
+      const materiais = blocks.filter((b) => b.kind === 'materials')
+      expect(materiais).toHaveLength(i === 0 ? 1 : 0)
+      if (i === 0)
+        expect(materiais[0]?.content).toMatchObject({
+          bookPreview: false,
+          title: 'Passo a passo do projeto · Digitação',
+        })
       expect(validateLessonSections(sections, blocks)).toBeNull()
       expect(sectionCompletionIssues(sections, blocks)).toEqual([])
       const bloco = blocks.find((b) => b.id === 'faca-voce')?.content

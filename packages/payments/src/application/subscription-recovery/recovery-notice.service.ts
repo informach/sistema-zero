@@ -10,6 +10,7 @@ import {
   type RecoveryNoticeSnapshot,
   recoveryNoticeTemplateKey,
 } from '../../domain/subscription-recovery/recovery-notice.port'
+import { recoveryDue } from '../../domain/subscription-recovery/recovery-policy'
 import type { RecoveryLease } from '../../domain/subscription-recovery/recovery-repository.port'
 
 type NoticeResult = 'ACCEPTED' | 'PENDING' | 'FAILED'
@@ -173,15 +174,23 @@ export class RecoveryNoticeService {
         !(url.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(url.hostname)))
     )
       throw new ValidationError('Endereço de regularização inválido')
+    if (item.policy.program === 'family') {
+      url.pathname = '/conta/compras'
+      url.hash = 'compras-assinatura'
+    }
     url.searchParams.set('assinatura', item.subscriptionId)
     url.searchParams.set('regularizacao', item.id)
-    const deadline = item.deadlineAt
+    const due =
+      item.deadlineAt ?? (item.policy.paidThrough ? recoveryDue(item.policy, item.openedAt) : null)
+    const deadline = due
       ? new Intl.DateTimeFormat('pt-BR', {
           dateStyle: 'long',
           timeStyle: 'short',
           timeZone: 'America/Sao_Paulo',
-        }).format(item.deadlineAt)
-      : ''
+        }).format(due)
+      : item.policy.program === 'family'
+        ? 'consulte a validade na sua conta'
+        : ''
     return {
       channel: 'email',
       templateKey: recoveryNoticeTemplateKey(item.policy, item.audience, purpose),

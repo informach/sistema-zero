@@ -24,9 +24,9 @@ const jogo = (nome: string, estrelas: number | null = 0, resto = {}): ParadaDoJo
   ...resto,
 })
 const NIVEIS = ['basico', 'intermediario', 'avancado'] as const
-const MATERIAS = ['matematica', 'financas', 'computacao'] as const
+const MATERIAS = ['matematica', 'financas', 'computacao', 'digitacao'] as const
 
-describe('os 63 mapas desenhados', () => {
+describe('os 84 mapas desenhados', () => {
   test('cada jogo aparece uma vez, com ícone, e nenhum número fica de fora', async () => {
     for (const faixa of AGE_BANDS)
       for (const materia of MATERIAS) {
