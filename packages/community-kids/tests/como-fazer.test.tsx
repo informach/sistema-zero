@@ -9,6 +9,7 @@ import { ExplicacoesDoAssunto } from '../src/components/kids/ajuda/explicacoes'
 import { sobreAFerramenta } from '../src/components/kids/ajuda/ferramenta'
 import { backToSection, HELP_NAV, NAV_ITEMS } from '../src/components/kids/nav'
 import { nomeDoAssunto } from '../src/lib/ajuda'
+import { dicasDaFaixa } from '../src/lib/dicas-de-uso'
 import { COLECOES, colecao, EXPLICACOES } from './support/ajuda'
 import { renderNaFaixa } from './support/plataforma'
 
@@ -137,6 +138,24 @@ describe('a primeira página', () => {
 })
 
 describe('procurar', () => {
+  for (const [faixa, termo] of [
+    ['construtor', 'regra'],
+    ['inventor', 'hipotese'],
+  ] as const) {
+    it(`${faixa}: mostra a orientação da trilha na ajuda e encontra os passos mesmo sem tutoriais`, () => {
+      const view = abrir(faixa, { tutorials: [] })
+      const link = () => view.getByRole('link', { name: /Como aprender nesta trilha/ })
+      const href = '/como-fazer?dica=aprender-na-trilha'
+      expect(link().getAttribute('href')).toBe(href)
+      expect(dicasDaFaixa(faixa).find((d) => d.id === 'aprender-na-trilha')?.passos).toHaveLength(3)
+      for (const q of ['trilha', termo]) {
+        buscar(view, q)
+        expect(link().getAttribute('href')).toBe(href)
+        expect(view.getByRole('status').textContent).toBe('1 explicação')
+      }
+    })
+  }
+
   it('"pre visualizacao" e "prévia" abrem a explicação exata, e dizem o assunto dela', () => {
     const view = abrir('construtor')
     for (const palavra of ['pre visualizacao', 'prévia']) {
