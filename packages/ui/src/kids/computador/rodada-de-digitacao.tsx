@@ -32,7 +32,7 @@ const LUGAR: Partial<Record<AgeBand, LugarDoPalco>> = {
 }
 /** Parou mais do que isso? O relógio do ritmo não anda: ler a frase não é digitar devagar. */
 const PAUSA_MS = 3000
-/** No Visionário a tecla acende sozinha depois desta espera. */
+/** Só no intermediário a pausa pode acender a pista. */
 const ESPERA_DA_LUZ_MS = 4000
 
 /* ── Quem ouve o teclado de verdade ── */
@@ -84,6 +84,7 @@ const vazia = () => ({
  */
 export function RodadaDeDigitacao({
   faixa,
+  nivel,
   frase,
   pista,
   pedido: outroPedido,
@@ -97,6 +98,8 @@ export function RodadaDeDigitacao({
   onFim,
 }: {
   faixa: AgeBand
+  /** 1 básico, 2 intermediário, 3 avançado, 4 desafio final. */
+  nivel: number
   frase: string
   /** A linha curta embaixo do pedido: "Volte a F e J". */
   pista?: string
@@ -106,7 +109,7 @@ export function RodadaDeDigitacao({
   ativo: boolean
   /** Já terminou antes: a aula reaberta mostra a frase completa. */
   feita?: boolean
-  /** A Dica está aberta: no Visionário, a tecla acende. */
+  /** A Dica revela a tecla e o dedo em qualquer nível. */
   ajuda?: boolean
   /** Dentro da janela do Meu Computador: tudo um pouco menor e sem cenário. */
   noPrograma?: boolean
@@ -129,7 +132,7 @@ export function RodadaDeDigitacao({
   const pelasTeclas = useRef(false)
   const [tocada, tocar] = useState('')
   const [sons, ligarSons] = useState(comSom)
-  const [demorou, demorar] = useState(false)
+  const [pausa, marcarPausa] = useState<string | null>(null)
 
   const inicio = faixa === 'faisca'
   const pequeno = inicio || faixa === 'explorador'
@@ -138,7 +141,15 @@ export function RodadaDeDigitacao({
   const fim = feita || r.pos >= frase.length
   const esperada = frase[r.pos] ?? ''
   const alvo = fim ? null : alvoDe(esperada, r.acento, r.caps)
-  const acesa = !fim && (faixa !== 'visionario' || ajuda || demorou || r.troca !== '')
+  // Uma pista só vale para a tecla atual. O acento e a letra são dois toques diferentes.
+  const passo = `${r.pos}:${r.acento}`
+  const acesa =
+    !fim &&
+    (nivel === 1 ||
+      ajuda ||
+      (nivel === 2 && pausa === passo) ||
+      ((nivel === 2 || nivel === 3) && r.troca !== ''))
+  const pistaAtiva = acesa ? alvo : null
   const digitou = r.hits + r.errors > 0
   // Sobre a frase inteira: um engano na primeira letra não vira 0%.
   const palavras = ritmo(r.pos, r.elapsed)
@@ -154,13 +165,12 @@ export function RodadaDeDigitacao({
     contar.current.onPedido([titulo, apoio])
   }, [titulo, apoio])
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: a espera recomeça a cada letra
   useEffect(() => {
-    demorar(false)
-    if (faixa !== 'visionario' || fim || !ativo) return
-    const relogio = setTimeout(() => demorar(true), ESPERA_DA_LUZ_MS)
+    marcarPausa(null)
+    if (nivel !== 2 || fim || !ativo) return
+    const relogio = setTimeout(() => marcarPausa(passo), ESPERA_DA_LUZ_MS)
     return () => clearTimeout(relogio)
-  }, [faixa, fim, ativo, r.pos, r.acento])
+  }, [nivel, fim, ativo, passo])
   useEffect(() => {
     if (!tocada) return
     const relogio = setTimeout(() => tocar(''), 140)
@@ -214,11 +224,13 @@ export function RodadaDeDigitacao({
     if (sons) contar.current.som(ok ? (acabou ? 880 : 550) : 185)
     if (!ok)
       contar.current.onResposta(
-        trocou(faixa, {
-          tocou: s.acento ? (escrito.normalize('NFD')[0] ?? escrito) : c,
-          esperada: s.acento ? (certa.normalize('NFD')[0] ?? certa) : certa,
-          caps: s.caps,
-        }),
+        nivel === 4
+          ? ['Tente de novo. Se precisar, toque em Dica.']
+          : trocou(faixa, {
+              tocou: s.acento ? (escrito.normalize('NFD')[0] ?? escrito) : c,
+              esperada: s.acento ? (certa.normalize('NFD')[0] ?? certa) : certa,
+              caps: s.caps,
+            }),
       )
     if (acabou) {
       if (raiz.current?.contains(document.activeElement))
@@ -363,13 +375,13 @@ export function RodadaDeDigitacao({
   )
   const modelo = (
     <div className={inicio ? 'kz-dig-modelo' : 'kz-dig-folha__alto'}>
-      <MaoDoPc soAtivo={inicio} duasMaos={duasMaos} active={dedoAceso(alvo, acesa, 'esquerda')} />
+      <MaoDoPc soAtivo={inicio} duasMaos={duasMaos} active={dedoAceso(pistaAtiva, 'esquerda')} />
       <Frase faixa={faixa} frase={frase} pos={fim ? frase.length : r.pos} />
       <MaoDoPc
         right
         soAtivo={inicio}
         duasMaos={duasMaos}
-        active={dedoAceso(alvo, acesa, 'direita')}
+        active={dedoAceso(pistaAtiva, 'direita')}
       />
     </div>
   )
@@ -377,7 +389,7 @@ export function RodadaDeDigitacao({
     <div className="kz-dig-inicio">
       {modelo}
       <span className="kz-so-leitor" aria-live="polite">
-        {alvo ? `${alvo.tecla.toUpperCase()} · ${nomeDoDedo(alvo.dedo)}` : ''}
+        {pistaAtiva ? `${pistaAtiva.tecla.toUpperCase()} · ${nomeDoDedo(pistaAtiva.dedo)}` : ''}
       </span>
       {teclado}
       {botaoDosSons}
@@ -401,7 +413,9 @@ export function RodadaDeDigitacao({
             ) : acesa ? (
               <DedoDaVez alvo={alvo} />
             ) : (
-              <span className="kz-dig-espera">A tecla acende se você demorar</span>
+              <span className="kz-dig-espera">
+                {nivel === 2 ? 'A tecla acende se você demorar' : 'Use Dica se precisar'}
+              </span>
             )}
           </div>
           <div className="kz-dig-guia__lado">
@@ -438,13 +452,9 @@ export function RodadaDeDigitacao({
   )
 }
 
-/** O dedo que trabalha em cada mão: o da tecla e, com Shift, o mindinho da outra. */
-function dedoAceso(
-  alvo: ReturnType<typeof alvoDe> | null,
-  acesa: boolean,
-  mao: 'esquerda' | 'direita',
-) {
-  if (!alvo || !acesa) return -1
+/** Com Shift, o mindinho da outra mão também participa. */
+function dedoAceso(alvo: ReturnType<typeof alvoDe> | null, mao: 'esquerda' | 'direita') {
+  if (!alvo) return -1
   const daMao = (dedo: number) => (mao === 'esquerda' ? dedo < 5 : dedo >= 5)
   if (daMao(alvo.dedo)) return alvo.dedo
   return alvo.shift && daMao(maoDoShift(alvo.dedo)) ? maoDoShift(alvo.dedo) : -1
