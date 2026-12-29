@@ -1,5 +1,5 @@
 import { createRequire } from 'node:module'
-import { expect, type Page, test } from '@playwright/test'
+import { expect, type Locator, type Page, test } from '@playwright/test'
 
 /**
  * MP-48 (28/12/2026): o Axe no navegador do Admin › Conteúdo › Multiplayer, nos três navegadores
@@ -47,25 +47,41 @@ async function violacoesSerias(page: Page): Promise<{ id: string; alvos: unknown
     .map((violation) => ({ id: violation.id, alvos: violation.nodes.map((node) => node.target) }))
 }
 
-const ABAS = [
-  { caminho: '/admin/salas', pronto: 'Corrida no espaço' },
+/** Cada aba e o que diz que ela terminou de carregar (texto da tela, nunca de um `<option>`). */
+const ABAS: readonly { caminho: string; pronto: (page: Page) => Locator }[] = [
+  {
+    caminho: '/admin/salas',
+    pronto: (page) => page.getByRole('cell', { name: /Corrida no espaço/ }),
+  },
   // Duda encerrou "Labirinto" no começo do ensaio: a aba tem uma linha com a causa.
-  { caminho: '/admin/encerradas', pronto: 'Quem hospedava a partida encerrou a sala' },
-  { caminho: '/admin/publicacoes', pronto: 'Pulo do sapo' },
-  { caminho: '/admin/denuncias', pronto: 'Tem alguém aqui que eu não conheço' },
-  { caminho: '/admin/uso', pronto: 'Salas abertas agora' },
-] as const
+  {
+    caminho: '/admin/encerradas',
+    pronto: (page) => page.getByRole('cell', { name: 'Quem hospedava a partida encerrou a sala' }),
+  },
+  {
+    caminho: '/admin/publicacoes',
+    pronto: (page) => page.getByRole('cell', { name: /Pulo do sapo/ }),
+  },
+  {
+    caminho: '/admin/denuncias',
+    pronto: (page) => page.getByRole('heading', { name: 'Tem alguém aqui que eu não conheço' }),
+  },
+  {
+    caminho: '/admin/uso',
+    pronto: (page) => page.getByText('Salas abertas agora', { exact: true }).first(),
+  },
+]
 
 for (const aba of ABAS)
   test(`Axe sem violação séria: ${aba.caminho}`, async ({ page }) => {
     await page.goto(aba.caminho)
-    await expect(page.getByText(aba.pronto).first()).toBeVisible()
+    await expect(aba.pronto(page)).toBeVisible()
     expect(await violacoesSerias(page)).toEqual([])
   })
 
 test('Axe sem violação séria nas janelas: o direito de quem abriu e o motivo', async ({ page }) => {
   await page.goto('/admin/salas')
-  await expect(page.getByText('Corrida no espaço')).toBeVisible()
+  await expect(page.getByRole('cell', { name: /Corrida no espaço/ })).toBeVisible()
   await page
     .getByRole('button', { name: /^Ver o direito de quem abriu a sala / })
     .first()
