@@ -1,9 +1,12 @@
 import { describe, expect, test } from 'bun:test'
 import { COMMITTED_KERNEL_HASH } from '@sistemazero/multiplayer-sim/committed-kernel'
 import {
-  familyProject,
-  familyProjectFormat2,
+  // MP-58: a sala online só abre o jogo que cabe no teto de saída; em 3D, a coleta com 4 faíscas
+  // (`onlineFamilyRules`). Em 2D é a mesma coleta de sempre.
+  onlineFamilyProject as familyProject,
+  onlineFamilyProjectFormat2 as familyProjectFormat2,
   familyRules,
+  onlineFamilyProject as onlineFamilyProjectWith,
   projectScriptFor,
 } from '../../../../tests/multiplayer/fixtures'
 import { generateHTML } from '../../../generators/html'
@@ -502,10 +505,17 @@ SZGameKit3D.loadScene(${JSON.stringify(fonte.assetId)});`
   test('MP-38: o Mundo 3D com o cenário do Molda abre a sala com o mesmo resultado do laboratório', async () => {
     const { criarTransporteDeEnsaio } = await import('../../../testing/scene3dTransportFixture')
     const fonte = await criarTransporteDeEnsaio({ comRampa: true })
-    const raw = familyProject('cooperative', 'world-3d')
-    raw.assets = fonte.assets as never
-    raw.files['script.js'] += `
+    // MP-58: a água do cenário escreve cinco campos públicos em cada corpo a cada tick; com as quatro
+    // pessoas e qualquer faísca, a sala mandaria mais que o teto (372 KiB/s com 4 faíscas, 257 com
+    // 1): ela recusa (`ROOM_OUTPUT_EXCEEDED`, conferido no fim). A partida que abre a sala aqui é a
+    // coleta sem faíscas (218 KiB/s), o bastante para o cenário do Molda com a água.
+    const comFaiscas = familyProject('cooperative', 'world-3d')
+    const raw = onlineFamilyProjectWith('cooperative', 'world-3d', 0)
+    for (const project of [raw, comFaiscas]) {
+      project.assets = fonte.assets as never
+      project.files['script.js'] += `
 SZWorld3D.loadScene(${JSON.stringify(fonte.assetId)});`
+    }
     const { field: _field, ...flat } = flatWorld3dMap()
     const photo = {
       ...flat,
@@ -532,6 +542,15 @@ SZWorld3D.loadScene(${JSON.stringify(fonte.assetId)});`
     )
     expect(result.manifest.rulesHash).toBe(lab.rulesHash)
     expect<unknown>(result.world3dMap).toEqual(lab.world3dMap)
+    const recusada = await compileSavedMultiplayerProject(
+      comFaiscas,
+      COMMITTED_KERNEL_HASH,
+      signal(),
+      {
+        captureWorld3dCollisionMap: async () => photo,
+      },
+    )
+    expect(recusada).toMatchObject({ ok: false, reason: 'output' })
   }, 60_000)
 
   test('a entrada de servidor carrega e compila num processo sem DOM', async () => {

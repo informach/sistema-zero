@@ -6,7 +6,8 @@
  */
 import { createBlankProjectSnapshot } from '../../../src/core/blankProject'
 import { convertClassicToProTree } from '../../../src/state/convertToPro'
-import { familyProject } from '../../../tests/multiplayer/fixtures'
+// MP-58: a coleta que abre a sala online (em 3D, com 4 faíscas: a de 8 passa do teto de saída).
+import { onlineFamilyProject as familyProject } from '../../../tests/multiplayer/fixtures'
 import { labProject } from '../multiplayer-editor-lab/labProject'
 
 const variant = process.argv[2] ?? 'ok'

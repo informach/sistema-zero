@@ -180,6 +180,82 @@ export function projectScriptFor(rules: Json, engine: FamilyEngine = 'game-2d'):
   ].join('\n')
 }
 
+/**
+ * MP-58: a coleta da família que abre a sala ONLINE. A sala recusa na publicação o jogo que projeta
+ * mandar às telas mais que 256 KiB/s com deltas (`ROOM_OUTPUT_EXCEEDED`). Em 3D, as 8 faíscas com
+ * corpo que se mexe passam do teto (cerca de 297 KiB/s; `room-output.test.ts`); a coleta que abre a
+ * sala online nos testes do servidor, do Pro e dos ensaios usa 4 (cerca de 232 KiB/s). Em 2D (244
+ * KiB/s) ela é a mesma de sempre. Os adaptadores e o laboratório seguem com a coleta de 8.
+ */
+export const ONLINE_3D_SPARKS = 4
+const THREE_D_ENGINES = new Set<FamilyEngine>(['game-3d', 'game-3d-advanced', 'world-3d'])
+
+function withSparks(effects: unknown, count: number): unknown {
+  if (Array.isArray(effects)) return effects.map((effect) => withSparks(effect, count))
+  if (!effects || typeof effects !== 'object') return effects
+  const record = effects as Json
+  const next: Json = {}
+  for (const [key, value] of Object.entries(record)) next[key] = withSparks(value, count)
+  if (record.kind === 'for-entities' && record.definitionId === 'spark') next.maxIterations = count
+  return next
+}
+
+/** Os efeitos e as ações que falam das faíscas (`spark`), para tirá-las da coleta. */
+function mentionsSpark(value: unknown): boolean {
+  return JSON.stringify(value).includes('"spark"')
+}
+
+export function onlineFamilyRules(
+  variant: RulesVariant,
+  engine: FamilyEngine = 'game-2d',
+  sparks = ONLINE_3D_SPARKS,
+): Json {
+  const rules = familyRules(variant, engine)
+  if (!THREE_D_ENGINES.has(engine)) return rules
+  // Sem faíscas: a coleta sem o modelo e sem as ações dele (soltar e apagar a faísca).
+  if (sparks === 0)
+    return {
+      ...rules,
+      entities: (rules.entities as Json[]).filter((entity) => entity.id !== 'spark'),
+      actions: (rules.actions as Json[]).filter((action) => !mentionsSpark(action)),
+    }
+  return {
+    ...rules,
+    entities: (rules.entities as Json[]).map((entity) =>
+      entity.id === 'spark' ? { ...entity, maxInstances: sparks } : entity,
+    ),
+    actions: withSparks(rules.actions, sparks),
+  }
+}
+
+/** A coleta da família para a sala online (`onlineFamilyRules`), no formato 3. */
+export function onlineFamilyProject(
+  variant: RulesVariant,
+  engine: FamilyEngine,
+  sparks = ONLINE_3D_SPARKS,
+) {
+  const project = familyProject(variant, engine)
+  return {
+    ...project,
+    files: {
+      ...project.files,
+      'script.js': projectScriptFor(onlineFamilyRules(variant, engine, sparks), engine),
+    },
+  }
+}
+
+/** A coleta da família para a sala online, no formato 2 (o que o Estúdio grava). */
+export function onlineFamilyProjectFormat2(variant: RulesVariant, engine: FamilyEngine) {
+  const project = familyProjectFormat2(variant, engine)
+  return {
+    ...project,
+    files: {
+      ...project.files,
+      'script.js': projectScriptFor(onlineFamilyRules(variant, engine), engine),
+    },
+  }
+}
+
 export function familyProject(variant: RulesVariant, engine: FamilyEngine) {
   return {
     formatVersion: 3,

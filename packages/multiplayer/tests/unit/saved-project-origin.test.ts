@@ -9,7 +9,11 @@ import {
 } from '@sistemazero/studio/multiplayer-saved-project'
 import { multiplayerGatewayFromEnv } from '../../../api-gateway/src/infrastructure/config/multiplayer-routes'
 import { flatWorld3dMap } from '../../../studio/src/official-extensions/multiplayer/__tests__/world3dMap'
-import { familyProject, familyProjectFormat2 } from '../../../studio/tests/multiplayer/fixtures'
+import {
+  // MP-58: a sala online só abre o jogo que cabe no teto de saída (em 3D, a coleta com 4 faíscas).
+  onlineFamilyProject as familyProject,
+  onlineFamilyProjectFormat2 as familyProjectFormat2,
+} from '../../../studio/tests/multiplayer/fixtures'
 import type { MultiplayerActor } from '../../src/domain/actor'
 import {
   compiledRefusal,
