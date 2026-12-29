@@ -16,38 +16,15 @@ import {
 } from '../../../../../scripts/multiplayer/sdk-release-deps'
 import type { PythonMultiplayerEngineId } from '../../../src/export/pythonMultiplayerLocal'
 import { pythonFixtureSource } from '../../../src/python/extensions/multiplayer/__tests__/harness'
+import { MOTORES_PYTHON_DA_BANCADA } from './motores'
 
+/** Um modo por motor, para os três modos aparecerem nos downloads. */
 const JOGOS_PARA_BAIXAR = [
-  {
-    motor: 'python-turtle',
-    bancada: 'turtle',
-    modelo: 'classic-turtleDrawing',
-    modo: 'cooperative',
-  },
-  {
-    motor: 'python-pgzero',
-    bancada: 'pgzero',
-    modelo: 'classic-pgzeroGame',
-    modo: 'competitive-action',
-  },
-  {
-    motor: 'python-pygame',
-    bancada: 'pygame',
-    modelo: 'classic-pygame-update-none',
-    modo: 'cooperative',
-  },
-  {
-    motor: 'python-raylib-2d',
-    bancada: 'raylib2d',
-    modelo: 'classic-raylibSceneShapes2d',
-    modo: 'turn-based',
-  },
-  {
-    motor: 'python-raylib-3d',
-    bancada: 'raylib3d',
-    modelo: 'classic-raylibSceneShapes3d',
-    modo: 'cooperative',
-  },
+  { ...MOTORES_PYTHON_DA_BANCADA['python-turtle']!, modo: 'cooperative' },
+  { ...MOTORES_PYTHON_DA_BANCADA['python-pgzero']!, modo: 'competitive-action' },
+  { ...MOTORES_PYTHON_DA_BANCADA['python-pygame']!, modo: 'cooperative' },
+  { ...MOTORES_PYTHON_DA_BANCADA['python-raylib-2d']!, modo: 'turn-based' },
+  { ...MOTORES_PYTHON_DA_BANCADA['python-raylib-3d']!, modo: 'cooperative' },
 ] as const
 
 const saida = process.argv[2]

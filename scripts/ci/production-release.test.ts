@@ -1021,17 +1021,44 @@ describe('MP-60: provas obrigatórias do Multiplayer na mesma tentativa', () => 
     const localJobs = (localOs ?? '')
       .split(',')
       .map((os) => `multiplayer-pacote-local-${os.trim()}`)
+    // MP-51: os exemplos de referência, por navegador e parte, e o pacote local por sistema.
+    const examples =
+      /\n {2}multiplayer-exemplos:[\s\S]*?navegador: \[([^\]]+)\][\s\S]*?parte: \[([^\]]+)\]/.exec(
+        workflow,
+      )
+    const exampleJobs = (examples?.[1] ?? '')
+      .split(',')
+      .flatMap((browser) =>
+        (examples?.[2] ?? '')
+          .split(',')
+          .map((part) => `multiplayer-exemplos-${browser.trim()}-${part.trim()}`),
+      )
+    const nativeBlock =
+      /\n {2}multiplayer-exemplos-nativo:[\s\S]*?include:([\s\S]*?)\n {4}defaults:/.exec(
+        workflow,
+      )?.[1] ?? ''
+    const nativeJobs = [...nativeBlock.matchAll(/- os: (\S+)/g)].map(
+      (match) => `multiplayer-exemplos-nativo-${match[1]}`,
+    )
+    const matrixJobs = [...localJobs, ...exampleJobs, ...nativeJobs]
     for (const proof of proofs) {
       expect(productionMultiplayerProofs[proof].length).toBeGreaterThan(0)
       for (const job of productionMultiplayerProofs[proof]) {
         expect(productionCiJobs).toContain(job)
-        const declared = workflow.includes(`\n    name: ${job}\n`) || localJobs.includes(job)
+        const declared = workflow.includes(`\n    name: ${job}\n`) || matrixJobs.includes(job)
         expect(declared).toBe(true)
       }
     }
     // Os três sistemas do pacote local, nenhum a menos.
     expect(localJobs).toHaveLength(3)
     for (const job of localJobs) expect(productionCiJobs).toContain(job)
+    // As seis partes dos exemplos no navegador e os três sistemas dos exemplos baixados.
+    expect(exampleJobs).toHaveLength(6)
+    expect(nativeJobs).toHaveLength(3)
+    for (const job of exampleJobs)
+      expect(productionMultiplayerProofs['multiplayer-browser-matrix']).toContain(job)
+    for (const job of nativeJobs)
+      expect(productionMultiplayerProofs['multiplayer-native-matrix']).toContain(job)
   })
 
   test('release com UI verde e paridade ausente não qualifica', () => {

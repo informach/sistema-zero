@@ -25,6 +25,7 @@ import { simulatorCopy } from '../simulator/panelCopy'
 import { openLocalRoom } from '../simulator/roomClient'
 import type { PlayerSlot } from '../simulator/types'
 import { loadGameIntoFrame } from './frameSource'
+import { LabRoomState } from './LabRoomState'
 import { compileForLab } from './labCompile'
 import { type LabProblem, labSupport, loadCommittedKernel } from './labInputs'
 import { pythonReleaseOpensMultiplayer } from './labPython'
@@ -309,6 +310,7 @@ export function EditorMultiplayerPanel(): JSX.Element {
               <pre className="m-0 whitespace-pre-wrap break-words">{state.problem.detail}</pre>
             </details>
           ) : null}
+          <LabRoomState snapshot={state.snapshot} />
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {LAB_SLOTS.map((slot) => (
               <section

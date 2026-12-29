@@ -6,6 +6,9 @@
  * as regras para o pacote); o kernel vem do app (`/multiplayer/`, a rota do playground). O spec
  * entrega a configuração, a release, o esqueleto do motor e o jogo (`/jogo.json`). Nada aqui
  * substitui o compilador, o analisador, o kernel ou a montagem do zip.
+ *
+ * MP-51: com `laboratorio: true` no jogo, o editor liga o laboratório e a galeria da equipe (como
+ * as contas de equipe): a aba "Quatro jogadores" com os exemplos de referência e as quatro telas.
  */
 import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer/compiler-contract'
 import {
@@ -125,6 +128,9 @@ async function main() {
         runtimeEnvironment={environment}
         pythonLevel={3}
         allowedModes={['blocks', 'bridge', 'code']}
+        // MP-51: os exemplos de referência abrem pela galeria da equipe, na aba "Quatro jogadores".
+        multiplayerLab={game.laboratorio === true}
+        showExamples={game.laboratorio === true}
       />
     </div>,
   )

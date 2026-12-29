@@ -1,0 +1,411 @@
+/**
+ * MP-51: o que os e2e da tela de cada exemplo de referência fazem no laboratório da equipe (aba
+ * "Quatro jogadores"), igual para os motores JavaScript (playground) e Python (bancada do editor
+ * com a release de QA): escolher o exemplo na seção "Exemplos de referência", abrir as quatro
+ * telas, ler o que a sala confirmou para cada tela (o quadro "O que a sala confirmou" do
+ * laboratório) e jogar pelo teclado de cada tela.
+ *
+ * Nada aqui fala com a sala: as teclas vão para a tela do jogador (o iframe dele), e o que se
+ * confere é o estado que a sala local (o kernel qualificado num Worker) mandou para cada tela.
+ */
+import { expect, type Page } from '@playwright/test'
+import type { PlanoDoExemplo } from '../../../../../scripts/multiplayer/exemplos-de-referencia'
+
+export type { PlanoDoExemplo }
+
+export interface EstadoDaTela {
+  readonly tick: number
+  readonly entities: readonly {
+    readonly entityId: number
+    readonly definitionId: string
+    readonly ownerSlot: number | null
+    readonly playerBinding: boolean
+    readonly position: readonly number[]
+    readonly fields: readonly { readonly fieldId: string; readonly value: unknown }[]
+  }[]
+  readonly globals: readonly { readonly fieldId: string; readonly value: unknown }[]
+  readonly teams: readonly { readonly teamId: string; readonly score: number }[]
+  readonly objectives: readonly {
+    readonly objectiveId: string
+    readonly progress: number
+    readonly completed: boolean
+  }[]
+  readonly currentPlayer: number | null
+  readonly finished: boolean
+  readonly winner: number | null
+  readonly phaseId: string
+  readonly mode: string
+  readonly players: readonly number[]
+}
+
+export interface Sala {
+  readonly tick: number
+  readonly finished: boolean
+  readonly winner: number | null
+  readonly failure: string | null
+  readonly views: Readonly<
+    Record<string, { readonly tick: number; readonly state: EstadoDaTela | null }>
+  >
+}
+
+export const VAGAS = [1, 2, 3, 4] as const
+
+/** A seção da equipe: "Ver os exemplos", o exemplo e "Usar este exemplo", com a confirmação. */
+export async function usarExemplo(page: Page, plano: PlanoDoExemplo) {
+  await page.getByRole('tab', { name: 'Quatro jogadores' }).click()
+  const secao = page.getByRole('region', { name: 'Exemplos de referência' })
+  await secao.getByRole('button', { name: 'Ver os exemplos' }).click()
+  const item = secao.locator(`li[data-example-id="${plano.id}"]`)
+  await expect(item).toContainText(plano.nome, { timeout: 30_000 })
+  await item.getByRole('button', { name: 'Usar este exemplo' }).click()
+  await item.getByRole('button', { name: 'Trocar o código' }).click()
+  await expect(secao.getByRole('status')).toHaveText('Pronto! O exemplo está no projeto.')
+}
+
+export const fase = (page: Page) => page.getByRole('dialog').locator('[role="status"][data-phase]')
+
+/** Abre as quatro telas e espera a partida; um problema reprova já, com a frase e o detalhe. */
+export async function abrirQuatroTelas(page: Page, prazo: number, erros: readonly string[]) {
+  await page.getByRole('button', { name: 'Abrir as quatro telas' }).click()
+  await expect
+    .poll(
+      async () => {
+        const atual = await fase(page).getAttribute('data-phase')
+        if (atual !== 'failed') return atual
+        const detalhe = await page
+          .getByRole('dialog')
+          .locator('details pre')
+          .textContent()
+          .catch(() => '')
+        return `failed: ${await fase(page).textContent()} ${detalhe} ${erros.slice(-8).join(' | ')}`
+      },
+      { timeout: prazo, intervals: [500] },
+    )
+    .toBe('playing')
+  await expect(page.getByRole('dialog').locator('iframe[data-player]')).toHaveCount(4)
+  // O quadro "O que a sala confirmou" (da equipe): aberto, ele publica o estado de cada tela.
+  const quadro = page.getByRole('dialog').locator('details[data-lab-room]')
+  await quadro.locator('summary').click()
+  await expect(page.locator('[data-lab-room-state]')).toHaveCount(1)
+}
+
+export async function sala(page: Page): Promise<Sala> {
+  const bruto = await page.locator('[data-lab-room-state]').getAttribute('data-lab-room-state')
+  if (!bruto) throw new Error('O quadro da sala não publicou o estado.')
+  return JSON.parse(bruto) as Sala
+}
+
+export function estado(atual: Sala, vaga: number): EstadoDaTela {
+  const tela = atual.views[String(vaga)]?.state
+  if (!tela) throw new Error(`A tela do Jogador ${vaga} ainda não tem estado confirmado.`)
+  return tela
+}
+
+export function plano2d(plano: PlanoDoExemplo, posicao: readonly number[]): [number, number] {
+  return plano.dimensao === '3d'
+    ? [posicao[0] ?? 0, posicao[2] ?? 0]
+    : [posicao[0] ?? 0, posicao[1] ?? 0]
+}
+
+/** O personagem de uma vaga, como a tela `vista` recebeu (plano do kernel). */
+export function heroi(atual: Sala, vista: number, dono: number, plano: PlanoDoExemplo) {
+  const entidade = estado(atual, vista).entities.find(
+    (item) => item.playerBinding && item.ownerSlot === dono,
+  )
+  if (!entidade) throw new Error(`Sem o personagem do Jogador ${dono} na tela ${vista}.`)
+  return plano2d(plano, entidade.position)
+}
+
+/** O que a sala decidiu, sem o que muda a cada passo (posições e tick). */
+export function decisao(tela: EstadoDaTela) {
+  return JSON.stringify({
+    fase: tela.phaseId,
+    vez: tela.currentPlayer,
+    fim: tela.finished,
+    vencedor: tela.winner,
+    globais: tela.globals,
+    equipes: tela.teams,
+    metas: tela.objectives,
+    pontos: tela.entities
+      .filter((item) => item.playerBinding)
+      .map((item) => [item.ownerSlot, item.fields]),
+  })
+}
+
+/** As quatro telas com a mesma decisão da sala (e a sala viva). Devolve a decisão comum. */
+export async function mesmaDecisao(page: Page) {
+  let comum: EstadoDaTela | null = null
+  await expect
+    .poll(
+      async () => {
+        const atual = await sala(page)
+        if (atual.failure) return `a sala falhou: ${atual.failure}`
+        const decisoes = VAGAS.map((vaga) => decisao(estado(atual, vaga)))
+        comum = estado(atual, 1)
+        return new Set(decisoes).size === 1 ? 'iguais' : decisoes.join('\n')
+      },
+      { timeout: 15_000, intervals: [250] },
+    )
+    .toBe('iguais')
+  return comum as unknown as EstadoDaTela
+}
+
+/** Espera a condição sobre o que a sala mandou (todas as telas). */
+export async function esperarSala(
+  page: Page,
+  condicao: (atual: Sala) => boolean,
+  motivo: string,
+  prazo = 20_000,
+) {
+  await expect
+    .poll(async () => (condicao(await sala(page)) ? 'ok' : motivo), {
+      timeout: prazo,
+      intervals: [150],
+    })
+    .toBe('ok')
+}
+
+/** A tela de um jogador recebe o foco do teclado (a primeira tela sem botão em cima). */
+export type Focar = (page: Page, vaga: number) => Promise<void>
+
+/**
+ * Segura uma seta na tela da vaga até o personagem dela andar no estado que a sala mandou
+ * (para todas as telas); os outros personagens não mudam. Devolve o vetor que a seta moveu.
+ */
+export async function andarSo(
+  page: Page,
+  focar: Focar,
+  plano: PlanoDoExemplo,
+  vaga: number,
+  seta: 'ArrowRight' | 'ArrowLeft' | 'ArrowUp' | 'ArrowDown' = 'ArrowRight',
+): Promise<[number, number]> {
+  const antes = await sala(page)
+  const inicio = VAGAS.map((dono) => heroi(antes, vaga, dono, plano))
+  await focar(page, vaga)
+  await page.keyboard.down(seta)
+  try {
+    await esperarSala(
+      page,
+      (atual) =>
+        VAGAS.every((vista) => {
+          const [x, y] = heroi(atual, vista, vaga, plano)
+          const [x0, y0] = inicio[vaga - 1]!
+          return Math.hypot(x - x0, y - y0) > 0.4
+        }),
+      `o personagem do Jogador ${vaga} não andou com a seta da tela dele`,
+    )
+  } finally {
+    await page.keyboard.up(seta)
+  }
+  // Parado: a posição fica (sem inércia) e nenhum outro personagem mexeu.
+  await page.waitForTimeout(400)
+  const depois = await sala(page)
+  for (const vista of VAGAS)
+    for (const dono of VAGAS) {
+      if (dono === vaga) continue
+      const [x, y] = heroi(depois, vista, dono, plano)
+      const [x0, y0] = inicio[dono - 1]!
+      expect(
+        Math.hypot(x - x0, y - y0),
+        `a seta da tela ${vaga} mexeu o personagem do Jogador ${dono} (tela ${vista})`,
+      ).toBeLessThan(1e-6)
+    }
+  const [x, y] = heroi(depois, vaga, vaga, plano)
+  const [x0, y0] = inicio[vaga - 1]!
+  const tamanho = Math.hypot(x - x0, y - y0)
+  return [(x - x0) / tamanho, (y - y0) / tamanho]
+}
+
+/**
+ * Leva o personagem da vaga até o ponto do kernel pelas setas da tela dele, em toques curtos,
+ * conferindo a posição que a sala confirmou a cada toque. `direita` e `cima` são os vetores que as
+ * setas moveram (medidos antes), então vale para 2D, 3D e o Mundo 3D.
+ */
+export async function levarAte(
+  page: Page,
+  focar: Focar,
+  plano: PlanoDoExemplo,
+  vaga: number,
+  alvo: readonly number[],
+  tolerancia: number,
+  direita: readonly [number, number],
+  cima: readonly [number, number],
+) {
+  const [tx, ty] = plano2d(plano, alvo)
+  await focar(page, vaga)
+  for (let passo = 0; passo < 120; passo++) {
+    const [x, y] = heroi(await sala(page), vaga, vaga, plano)
+    const dx = tx - x
+    const dy = ty - y
+    const distancia = Math.hypot(dx, dy)
+    if (distancia <= tolerancia) return
+    const lado = dx * direita[0] + dy * direita[1]
+    const frente = dx * cima[0] + dy * cima[1]
+    const teclas: string[] = []
+    if (Math.abs(lado) > tolerancia / 3) teclas.push(lado > 0 ? 'ArrowRight' : 'ArrowLeft')
+    if (Math.abs(frente) > tolerancia / 3) teclas.push(frente > 0 ? 'ArrowUp' : 'ArrowDown')
+    if (!teclas.length)
+      teclas.push(
+        Math.abs(lado) > Math.abs(frente)
+          ? lado > 0
+            ? 'ArrowRight'
+            : 'ArrowLeft'
+          : frente > 0
+            ? 'ArrowUp'
+            : 'ArrowDown',
+      )
+    const tempo = distancia > 3 * tolerancia ? 160 : 50
+    for (const tecla of teclas) await page.keyboard.down(tecla)
+    await page.waitForTimeout(tempo)
+    for (const tecla of teclas) await page.keyboard.up(tecla)
+    await page.waitForTimeout(160)
+  }
+  const [x, y] = heroi(await sala(page), vaga, vaga, plano)
+  throw new Error(
+    `O Jogador ${vaga} não chegou em ${JSON.stringify(alvo)} pelas setas: está em ${x}, ${y}.`,
+  )
+}
+
+/** O item mais perto do personagem que ainda está na partida (o kernel tira o que foi pego). */
+export function maisPerto(
+  atual: Sala,
+  plano: PlanoDoExemplo,
+  vaga: number,
+  pontos: readonly (readonly number[])[],
+) {
+  const [x, y] = heroi(atual, vaga, vaga, plano)
+  return [...pontos].sort((a, b) => {
+    const [ax, ay] = plano2d(plano, a)
+    const [bx, by] = plano2d(plano, b)
+    return Math.hypot(ax - x, ay - y) - Math.hypot(bx - x, by - y)
+  })[0]!
+}
+
+export const valor = (tela: EstadoDaTela, campo: string) =>
+  tela.globals.find((item) => item.fieldId === campo)?.value
+export const meta = (tela: EstadoDaTela) =>
+  tela.objectives.find((item) => item.objectiveId === 'meta')
+export const placarDa = (tela: EstadoDaTela, equipe: string) =>
+  tela.teams.find((item) => item.teamId === equipe)?.score
+
+/**
+ * Joga um pedaço do exemplo pelas telas e confere, a cada passo, o que a sala decidiu:
+ * - turnos: a vez passa pelos quatro (cada um anda e soma 1 na sua vez; fora da vez, nada muda);
+ * - os outros: cada um anda só o seu personagem; depois o Jogador 1 faz o que o exemplo pede
+ *   (pegar o item mais perto, marcar, pegar a bandeira depois de ser recusado longe dela, chegar,
+ *   coletar ou abrir o baú) e o placar sobe na tela de todo mundo.
+ */
+export async function jogarExemplo(page: Page, focar: Focar, plano: PlanoDoExemplo) {
+  if (plano.tipo === 'turnos') {
+    for (const vaga of VAGAS) {
+      await esperarSala(
+        page,
+        (atual) => VAGAS.every((vista) => estado(atual, vista).currentPlayer === vaga),
+        `a vez não chegou ao Jogador ${vaga}`,
+      )
+      await andarSo(page, focar, plano, vaga)
+      if (vaga === 1) {
+        // Fora da vez: o Jogador 2 aperta e a sala recusa (nada muda em nenhuma tela).
+        await focar(page, 2)
+        await page.keyboard.press(plano.teclas.um)
+        await page.waitForTimeout(1500)
+        const recusada = await mesmaDecisao(page)
+        expect(valor(recusada, 'total'), 'a jogada fora da vez mudou o total').toBe(0)
+        expect(recusada.currentPlayer).toBe(1)
+      }
+      await focar(page, vaga)
+      await page.keyboard.press(plano.teclas.um)
+      await esperarSala(
+        page,
+        (atual) => VAGAS.every((vista) => valor(estado(atual, vista), 'total') === vaga),
+        `o total não chegou a ${vaga} em todas as telas`,
+      )
+    }
+    const decidida = await mesmaDecisao(page)
+    expect(decidida.currentPlayer).toBe(1)
+    expect(decidida.finished).toBe(false)
+    return
+  }
+  let direita: [number, number] = [1, 0]
+  for (const vaga of VAGAS) {
+    const vetor = await andarSo(page, focar, plano, vaga)
+    if (vaga === 1) direita = vetor
+  }
+  const cima = await andarSo(page, focar, plano, 1, 'ArrowUp')
+  const alcance = plano.alcance
+  switch (plano.tipo) {
+    case 'cooperacao': {
+      const alvo = maisPerto(await sala(page), plano, 1, plano.itens)
+      await levarAte(page, focar, plano, 1, alvo, alcance * 0.5, direita, cima)
+      await esperarSala(
+        page,
+        (atual) => VAGAS.every((vista) => (meta(estado(atual, vista))?.progress ?? 0) >= 1),
+        'a meta da turma não subiu em todas as telas',
+      )
+      break
+    }
+    case 'desenho': {
+      await focar(page, 1)
+      await page.keyboard.press(plano.teclas.espaco)
+      await esperarSala(
+        page,
+        (atual) => VAGAS.every((vista) => meta(estado(atual, vista))?.progress === 1),
+        'a marca do Jogador 1 não entrou na figura em todas as telas',
+      )
+      break
+    }
+    case 'bandeira': {
+      // Longe da bandeira, a sala recusa: ninguém vence.
+      await focar(page, 1)
+      await page.keyboard.press(plano.teclas.espaco)
+      await page.waitForTimeout(1500)
+      const longe = await mesmaDecisao(page)
+      expect(longe.finished, 'o pedido longe da bandeira venceu').toBe(false)
+      await levarAte(page, focar, plano, 1, plano.bandeira!, alcance * 0.6, direita, cima)
+      await page.keyboard.press(plano.teclas.espaco)
+      await esperarSala(
+        page,
+        (atual) => VAGAS.every((vista) => estado(atual, vista).winner === 1),
+        'o Jogador 1 não venceu na bandeira em todas as telas',
+      )
+      break
+    }
+    case 'corrida': {
+      await levarAte(page, focar, plano, 1, plano.chegada!, alcance * 0.5, direita, cima)
+      await esperarSala(
+        page,
+        (atual) => VAGAS.every((vista) => estado(atual, vista).winner === 1),
+        'o Jogador 1 não venceu a corrida em todas as telas',
+      )
+      break
+    }
+    case 'coleta': {
+      const alvo = maisPerto(await sala(page), plano, 1, plano.itens)
+      await levarAte(page, focar, plano, 1, alvo, alcance * 0.5, direita, cima)
+      await esperarSala(
+        page,
+        (atual) =>
+          VAGAS.every(
+            (vista) =>
+              estado(atual, vista)
+                .entities.find((item) => item.playerBinding && item.ownerSlot === 1)
+                ?.fields.find((item) => item.fieldId === 'pontos')?.value === 1,
+          ),
+        'o ponto do Jogador 1 não chegou a todas as telas',
+      )
+      break
+    }
+    case 'hibrido': {
+      const bau = maisPerto(await sala(page), plano, 1, plano.baus)
+      await levarAte(page, focar, plano, 1, bau, alcance * 0.6, direita, cima)
+      await page.keyboard.press(plano.teclas.espaco)
+      await esperarSala(
+        page,
+        (atual) => VAGAS.every((vista) => (meta(estado(atual, vista))?.progress ?? 0) >= 1),
+        'o baú aberto pelo Jogador 1 não chegou a todas as telas',
+      )
+      break
+    }
+  }
+  await mesmaDecisao(page)
+}

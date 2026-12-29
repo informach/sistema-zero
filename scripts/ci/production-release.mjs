@@ -37,16 +37,24 @@ export const productionMultiplayerProofs = Object.freeze({
   'multiplayer-wss-recovery': Object.freeze(['ci-multiplayer']),
   // Kernel reproduzível da fonte, lock e ABI, e a paridade entre os hosts (MP-01/05/06/07).
   'multiplayer-kernel-parity': Object.freeze(['multiplayer-kernel', 'ci-multiplayer']),
-  // As telas nos três navegadores: online, modos, Python e aparelhos (MP-21/22/45/57).
+  // As telas nos três navegadores: online, modos, Python e aparelhos (MP-21/22/45/57) e a tela de
+  // cada exemplo de referência pela galeria da equipe, em duas partes por navegador (MP-51).
   'multiplayer-browser-matrix': Object.freeze([
     'multiplayer-online-browser',
     'multiplayer-online-modos',
     'multiplayer-python-browser',
     'multiplayer-dispositivos',
+    'multiplayer-exemplos-chromium-1',
+    'multiplayer-exemplos-chromium-2',
+    'multiplayer-exemplos-firefox-1',
+    'multiplayer-exemplos-firefox-2',
+    'multiplayer-exemplos-webkit-1',
+    'multiplayer-exemplos-webkit-2',
   ]),
   // O pacote local com as wheels reais nos três sistemas (MP-49) e, no ambiente simulado, o botão
   // "Baixar o código" nos três navegadores com os zips baixados rodando, quatro computadores numa
-  // rede Docker sem internet (queda e volta, hash do kernel por tick) e o Raylib com janela no Mac.
+  // rede Docker sem internet (queda e volta, hash do kernel por tick) e o Raylib com janela no Mac;
+  // e os exemplos de referência Python baixados, jogados no pacote local nos três sistemas (MP-51).
   'multiplayer-native-matrix': Object.freeze([
     'multiplayer-pacote-local-ubuntu-24.04',
     'multiplayer-pacote-local-windows-latest',
@@ -54,6 +62,9 @@ export const productionMultiplayerProofs = Object.freeze({
     'multiplayer-baixar-fonte',
     'multiplayer-rede-de-casa',
     'multiplayer-raylib-mac',
+    'multiplayer-exemplos-nativo-ubuntu-24.04',
+    'multiplayer-exemplos-nativo-windows-latest',
+    'multiplayer-exemplos-nativo-macos-latest',
   ]),
   // Artefatos do lançamento iguais ao manifesto, do mesmo lock, com licenças, dependências e a
   // varredura de segredos (MP-53), montados no job do pacote local de cada sistema.
