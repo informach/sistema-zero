@@ -111,41 +111,47 @@ test('free examples require earned extension grants at discovery and after fresh
     expect(await listAllProjects()).toEqual([])
   }))
 
+// O primeiro preparo carrega o catálogo real. Dar tempo para salvar,
+// reabrir e restaurar o IndexedDB antes de iniciar a prova do outro modo.
 for (const mode of ['blocks', 'bridge'] as const)
-  test(`a Classic Python example starts in ${mode} and persists its editable source intact`, async () =>
-    fixture(async (port) => {
-      const source = 'import turtle\nvelocidade = 3\nturtle.forward(velocidade)\n'
-      const entry = {
-        ...fixtureEntry(async () => ({
-          entrypoint: 'main.py',
-          files: { 'main.py': source, 'README.md': 'Um jogo editável nos três modos.' },
-          assets: [],
-        })),
-        kind: 'classic' as const,
-        mode,
-      }
-      const selections: unknown[] = []
-      const prepare = port.prepare
-      port.prepare = async (selection) => {
-        selections.push(selection)
-        return prepare(selection)
-      }
-      const project = await createPythonExampleProject(entry, port, options())
-      expect(project.kind).toBe('classic')
-      expect(project.mode).toBe(mode)
-      if (project.kind !== 'classic') throw new Error('Classic project required')
-      expect(project.files['main.py']).toBe(source)
-      expect(project).not.toHaveProperty('tree')
-      expect(selections).toEqual([{ kind: 'classic', environmentKey: 'approved' }])
-      const reopened = await loadSanitizedProjectById(project.id)
-      expect(reopened?.programmingLanguage).toBe('python')
-      expect(reopened?.kind).toBe('classic')
-      expect(reopened?.mode).toBe(mode)
-      if (reopened?.programmingLanguage !== 'python' || reopened.kind !== 'classic')
-        throw new Error('Saved Classic Python project required')
-      expect(reopened.files).toEqual(project.files)
-      expect(reopened.installedExtensions).toEqual(project.installedExtensions)
-    }, 'classic'))
+  test(
+    `a Classic Python example starts in ${mode} and persists its editable source intact`,
+    async () =>
+      fixture(async (port) => {
+        const source = 'import turtle\nvelocidade = 3\nturtle.forward(velocidade)\n'
+        const entry = {
+          ...fixtureEntry(async () => ({
+            entrypoint: 'main.py',
+            files: { 'main.py': source, 'README.md': 'Um jogo editável nos três modos.' },
+            assets: [],
+          })),
+          kind: 'classic' as const,
+          mode,
+        }
+        const selections: unknown[] = []
+        const prepare = port.prepare
+        port.prepare = async (selection) => {
+          selections.push(selection)
+          return prepare(selection)
+        }
+        const project = await createPythonExampleProject(entry, port, options())
+        expect(project.kind).toBe('classic')
+        expect(project.mode).toBe(mode)
+        if (project.kind !== 'classic') throw new Error('Classic project required')
+        expect(project.files['main.py']).toBe(source)
+        expect(project).not.toHaveProperty('tree')
+        expect(selections).toEqual([{ kind: 'classic', environmentKey: 'approved' }])
+        const reopened = await loadSanitizedProjectById(project.id)
+        expect(reopened?.programmingLanguage).toBe('python')
+        expect(reopened?.kind).toBe('classic')
+        expect(reopened?.mode).toBe(mode)
+        if (reopened?.programmingLanguage !== 'python' || reopened.kind !== 'classic')
+          throw new Error('Saved Classic Python project required')
+        expect(reopened.files).toEqual(project.files)
+        expect(reopened.installedExtensions).toEqual(project.installedExtensions)
+      }, 'classic'),
+    20_000,
+  )
 
 /** Real catalog validation, inert artifact hashes: this fixture never executes Python. */
 async function withAudio(
