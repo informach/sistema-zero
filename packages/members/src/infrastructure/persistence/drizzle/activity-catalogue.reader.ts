@@ -50,7 +50,8 @@ type ActivityRow = {
   number: number
   title: string
   publishedAt: string
-  variants: { id: string; title: string }[]
+  variants: { id: string; title: string; assessment?: boolean | null }[]
+  compositionSlug?: string
   levels: { from: number; to: number } | null
   ageBand: string | null
   learningArea: string | null
@@ -76,11 +77,10 @@ const active = ACTIVITY_REVISION_ACTIVE
  */
 const expedicoes = FAISCA_TRAILS.filter(
   ({ perfil, level }) => perfil === 'explorador' && !level.startsWith('financas'),
-)
+).map(({ level, stops }) => ({ slug: `matematica-explorador-${level}`, stops }))
 export const LIBRARY_COMPOSITION = sql`case l.slug
   ${sql.join(
-    expedicoes.map(({ level, stops }) => {
-      const slug = `matematica-explorador-${level}`
+    expedicoes.map(({ slug, stops }) => {
       const titles = sql.join(
         stops.map(({ title }) => sql`${title}`),
         sql`, `,
@@ -258,7 +258,7 @@ export class DrizzleActivityCatalogueReader implements ActivityCatalogueReader {
   async activities(
     current: ActivityCatalogueAuthority,
     libraryId: string,
-    query: ActivityCatalogueQuery,
+    query: ActivityCatalogueQuery & { withAssessmentHint?: 'true' },
     band: ActivityBandFilter | null = null,
   ) {
     const cursor = after(query, 'activities', libraryId)
@@ -271,6 +271,11 @@ export class DrizzleActivityCatalogueReader implements ActivityCatalogueReader {
     // A idade sugerida da ficha só vai ao responsável (Mesa da família, lote 4): a página da
     // criança continua só com `levels`.
     const guardian = !(current instanceof CurrentActivityLearner)
+    // Mesmo filtro das candidatas. Usar as variantes já lidas sem buscar o
+    // histórico de questões e sem devolver modos ou soluções para a criança.
+    const hint = !guardian && !cursor && !band && query.withAssessmentHint === 'true'
+    const mode = hint ? sql`, 'assessment', v->'interactionPolicy'->>'mode'='assessment'` : sql``
+    const slug = hint ? sql`,l.slug as "compositionSlug"` : sql``
     const suggestedAges = guardian
       ? sql`,r.content->'record'->'suggestedAges' as "suggestedAges"`
       : sql``
@@ -278,11 +283,11 @@ export class DrizzleActivityCatalogueReader implements ActivityCatalogueReader {
       await budget()
       const rows = await tx.execute<ActivityRow>(sql`
         select a.id as "activityId",r.id as "revisionId",r.number,r.title,${exact(sql`r.published_at`)} as "publishedAt",
-          ${exact(sql`a.created_at`)} as "createdAt",coalesce((select jsonb_agg(jsonb_build_object('id',v->>'id','title',v->>'title'))
+          ${exact(sql`a.created_at`)} as "createdAt",coalesce((select jsonb_agg(jsonb_build_object('id',v->>'id','title',v->>'title'${mode}))
             from jsonb_array_elements(r.content->'variants') v where v->>'audience'='home'),'[]'::jsonb) as variants,
           r.content->'record'->'levels' as levels,
           r.content->'record'->'pedagogicalClassifications' as "pedagogicalClassifications",
-          r.content->'record'->>'ageBand' as "ageBand",r.content->'record'->>'learningArea' as "learningArea"${suggestedAges}
+          r.content->'record'->>'ageBand' as "ageBand",r.content->'record'->>'learningArea' as "learningArea"${suggestedAges}${slug}
         from members.activities a join members.activity_libraries l on l.id=a.library_id
         join members.activity_revisions r on r.id=a.current_revision_id
         left join members.activity_revision_withdrawals w on w.revision_id=r.id
@@ -291,9 +296,18 @@ export class DrizzleActivityCatalogueReader implements ActivityCatalogueReader {
       const items = Array.from(rows).slice(0, query.limit),
         last = items.at(-1),
         hasMore = rows.length > query.limit
-      return (guardian ? GuardianActivityCataloguePageSchema : ActivityCataloguePageSchema).parse({
+      const page = (
+        guardian ? GuardianActivityCataloguePageSchema : ActivityCataloguePageSchema
+      ).parse({
         items: items.map(
-          ({ createdAt: _at, pedagogicalClassifications, suggestedAges: ages, ...item }) => {
+          ({
+            createdAt: _at,
+            compositionSlug: _slug,
+            variants,
+            pedagogicalClassifications,
+            suggestedAges: ages,
+            ...item
+          }) => {
             const referenceBand = AgeBandSchema.safeParse(band?.band ?? item.ageBand)
             const classifications = toLearnerPedagogicalClassifications(
               coursePedagogicalClassifications({ pedagogicalClassifications }),
@@ -303,6 +317,7 @@ export class DrizzleActivityCatalogueReader implements ActivityCatalogueReader {
             const parsedAges = ActivitySuggestedAgesSchema.safeParse(ages)
             return {
               ...item,
+              variants: hint ? variants.map(({ id, title }) => ({ id, title })) : variants,
               ...(classifications.length > 0
                 ? { pedagogicalClassifications: classifications }
                 : {}),
@@ -316,6 +331,13 @@ export class DrizzleActivityCatalogueReader implements ActivityCatalogueReader {
             ? { kind: 'activities', libraryId, createdAt: last.createdAt, id: last.activityId }
             : null,
       })
+      if (!hint || !last) return page
+      const found = items.some((item) => item.variants.some((v) => v.assessment === true))
+      // O recorte por títulos do Explorador pode ocultar uma revisão ainda publicada.
+      // Sem certeza de que a lista está inteira, a tela usa a consulta de sempre.
+      if (!found && (hasMore || expedicoes.some((entry) => last.compositionSlug === entry.slug)))
+        return page
+      return { ...page, hasAssessments: found }
     })
   }
 }

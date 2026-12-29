@@ -22,9 +22,9 @@ export interface ActivityCatalogueReader {
   activities(
     current: ActivityCatalogueAuthority,
     libraryId: string,
-    query: ActivityCatalogueQuery,
+    query: ActivityCatalogueQuery & { withAssessmentHint?: 'true' },
     band?: ActivityBandFilter | null,
-  ): Promise<GuardianActivityCataloguePage>
+  ): Promise<GuardianActivityCataloguePage & { hasAssessments?: boolean }>
   library(
     current: ActivityCatalogueAuthority,
     libraryId: string,

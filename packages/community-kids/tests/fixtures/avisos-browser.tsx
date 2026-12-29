@@ -202,6 +202,7 @@ const TELAS: Record<string, () => ReactNode> = {
   ),
   'bau-nao-abriu': () => <BauNaoAbriu onTentar={nada} onFechar={nada} />,
   ajuda: () => <AjudaDaAula form={ajuda()} temBlocos />,
+  'ajuda-com-voz': () => <AjudaDaAula form={ajuda({ voice: true })} temBlocos />,
   'ajuda-escrita': () => (
     <AjudaDaAula form={ajuda({ text: 'O placar não muda.', voice: true })} temBlocos />
   ),

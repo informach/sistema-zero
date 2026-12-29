@@ -320,6 +320,30 @@ const nomes: Record<string, LibraryLearnerPresentation> = {}
 const por = (slug: string, [title, invitation]: Nome, label: string) => {
   nomes[slug] = { title, invitation, label }
 }
+const OFICINA: Record<string, Nome> = {
+  faisca: ['A feirinha do Zappy', 'Monte a cesta com as frutas que o Zappy pediu.'],
+  explorador: ['Minha quitanda', 'Atenda cada pedido pelo valor combinado.'],
+  construtor: ['Barraca de limonada', 'Venda a quantidade pedida sem sobras e com lucro.'],
+  inventor: [
+    'Laboratório de ideias',
+    'Teste um protótipo que resolva as duas necessidades da pessoa.',
+  ],
+  arquiteto: [
+    'Fábrica de cadernos',
+    'Escolha material e equipe para entregar no prazo com o lucro pedido.',
+  ],
+  visionario: [
+    'Copo Circular',
+    'Planeje aluguéis para atingir a meta de reutilização com lucro e sem sobras.',
+  ],
+  realizador: [
+    'Proposta de serviço',
+    'Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.',
+  ],
+}
+for (const [faixa, nome] of Object.entries(OFICINA))
+  por(`empreendedorismo-${faixa}-basico`, nome, 'Oficina de Ideias')
+
 const DIGITACAO: Record<string, Tres> = {
   faisca: [
     ['O som das vogais', 'Ache a tecla igual e ouça o Zappy.'],

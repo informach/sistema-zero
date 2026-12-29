@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Depois do número da hora digite h sem espaço. Confira o acento em às. Comece com “Hoje às 9h.”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A. Comece com “Hoje às 9h.”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "instructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -26,20 +26,22 @@
             {
               "key": "rodada-1",
               "title": "Para começar",
-              "rever": "Depois do número da hora digite h sem espaço. Confira o acento em às.",
+              "rever": "Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                "hints": ["Depois do número da hora digite h sem espaço. Confira o acento em às."],
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A."
+                ],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "dg-ct-a-9-1",
                   "band": "construtor",
                   "title": "Hora da venda",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                  "help": "Depois do número da hora digite h sem espaço. Confira o acento em às.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A.",
                   "apps": ["Digitação"],
                   "model": "desktop",
                   "data": [],
@@ -49,10 +51,10 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Hora e h juntos",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "tip": "Depois do número da hora digite h sem espaço. Confira o acento em às.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A.",
                       "done": [
                         {
                           "key": "digitou"
@@ -84,20 +86,22 @@
             {
               "key": "rodada-2",
               "title": "Outra sequência",
-              "rever": "Depois do número da hora digite h sem espaço. Confira o acento em às.",
+              "rever": "Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                "hints": ["Depois do número da hora digite h sem espaço. Confira o acento em às."],
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A."
+                ],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "dg-ct-a-9-2",
                   "band": "construtor",
                   "title": "Hora da venda",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                  "help": "Depois do número da hora digite h sem espaço. Confira o acento em às.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A.",
                   "apps": ["Digitação"],
                   "model": "desktop",
                   "data": [],
@@ -107,10 +111,10 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Hora e h juntos",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "tip": "Depois do número da hora digite h sem espaço. Confira o acento em às.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A.",
                       "done": [
                         {
                           "key": "digitou"
@@ -142,20 +146,22 @@
             {
               "key": "rodada-3",
               "title": "Última rodada",
-              "rever": "Depois do número da hora digite h sem espaço. Confira o acento em às.",
+              "rever": "Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                "hints": ["Depois do número da hora digite h sem espaço. Confira o acento em às."],
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A."
+                ],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "dg-ct-a-9-3",
                   "band": "construtor",
                   "title": "Hora da venda",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                  "help": "Depois do número da hora digite h sem espaço. Confira o acento em às.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A.",
                   "apps": ["Digitação"],
                   "model": "desktop",
                   "data": [],
@@ -165,10 +171,10 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Hora e h juntos",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "tip": "Depois do número da hora digite h sem espaço. Confira o acento em às.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A.",
                       "done": [
                         {
                           "key": "digitou"

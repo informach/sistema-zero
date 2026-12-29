@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.digitacao",
   "key": "digitacao-explorador-avancado",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "library": {
     "slug": "digitacao-explorador-avancado",
     "title": "Digitação · Explorador · Avançado",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "ex.digitacao.3.1",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O C de laço",
         "description": "Localizar o Ç no teclado.",
@@ -65,15 +65,15 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
+          "Observe a ordem dos toques nas três rodadas. Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -94,7 +94,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -108,7 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": ["Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C."],
                     "config": {
                       "mechanic": "simulador",
@@ -116,7 +116,7 @@
                       "id": "dg-ex-b-3-1-1",
                       "band": "explorador",
                       "title": "O C de laço",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -127,9 +127,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Ache o Ç perto do L",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
                           "done": [
                             {
@@ -178,7 +178,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": ["Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C."],
                     "config": {
                       "mechanic": "simulador",
@@ -186,7 +186,7 @@
                       "id": "dg-ex-b-3-1-2",
                       "band": "explorador",
                       "title": "O C de laço",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -197,9 +197,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Ache o Ç perto do L",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
                           "done": [
                             {
@@ -248,7 +248,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": ["Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C."],
                     "config": {
                       "mechanic": "simulador",
@@ -256,7 +256,7 @@
                       "id": "dg-ex-b-3-1-3",
                       "band": "explorador",
                       "title": "O C de laço",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -267,9 +267,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Ache o Ç perto do L",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
                           "done": [
                             {
@@ -337,7 +337,7 @@
               "objective": "Localizar o Ç no teclado.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C."
               ],
               "rubricVersion": 1
@@ -363,9 +363,9 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "ex.digitacao.3.2",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
-        "title": "O chapéu de onda",
+        "title": "A onda do til",
         "description": "Formar ã e õ com o til.",
         "objectives": [
           {
@@ -409,15 +409,15 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Toque no til e depois na vogal. O sinal aparece junto com a letra."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Toque no til e depois na vogal. O sinal aparece junto com a letra."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Toque no til e depois na vogal. O sinal aparece junto com a letra.",
+          "Observe a ordem dos toques nas três rodadas. Toque no til e depois na vogal. O sinal aparece junto com a letra.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -438,29 +438,29 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Toque no til e depois na vogal. O sinal aparece junto com a letra."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Parte 1 · O chapéu de onda",
+                "title": "Parte 1 · A onda do til",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": ["Toque no til e depois na vogal. O sinal aparece junto com a letra."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "dg-ex-b-3-2-1",
                       "band": "explorador",
-                      "title": "O chapéu de onda",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "title": "A onda do til",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Toque no til e depois na vogal. O sinal aparece junto com a letra.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -471,9 +471,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Til antes da vogal",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Toque no til e depois na vogal. O sinal aparece junto com a letra.",
                           "done": [
                             {
@@ -515,22 +515,22 @@
               },
               {
                 "key": "rodada-2",
-                "title": "Parte 2 · O chapéu de onda",
+                "title": "Parte 2 · A onda do til",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": ["Toque no til e depois na vogal. O sinal aparece junto com a letra."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "dg-ex-b-3-2-2",
                       "band": "explorador",
-                      "title": "O chapéu de onda",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "title": "A onda do til",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Toque no til e depois na vogal. O sinal aparece junto com a letra.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -541,9 +541,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Til antes da vogal",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Toque no til e depois na vogal. O sinal aparece junto com a letra.",
                           "done": [
                             {
@@ -585,22 +585,22 @@
               },
               {
                 "key": "rodada-3",
-                "title": "Parte 3 · O chapéu de onda",
+                "title": "Parte 3 · A onda do til",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": ["Toque no til e depois na vogal. O sinal aparece junto com a letra."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "dg-ex-b-3-2-3",
                       "band": "explorador",
-                      "title": "O chapéu de onda",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "title": "A onda do til",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Toque no til e depois na vogal. O sinal aparece junto com a letra.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -611,9 +611,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Til antes da vogal",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Toque no til e depois na vogal. O sinal aparece junto com a letra.",
                           "done": [
                             {
@@ -671,7 +671,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "O chapéu de onda",
+              "topic": "A onda do til",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -681,7 +681,7 @@
               "objective": "Formar ã e õ com o til.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Toque no til e depois na vogal. O sinal aparece junto com a letra."
               ],
               "rubricVersion": 1
@@ -707,7 +707,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "ex.digitacao.3.3",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Acento agudo",
         "description": "Combinar o acento agudo com a vogal.",
@@ -753,15 +753,15 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
+          "Observe a ordem dos toques nas três rodadas. Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -782,7 +782,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -796,7 +796,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé."
                     ],
@@ -806,7 +806,7 @@
                       "id": "dg-ex-b-3-3-1",
                       "band": "explorador",
                       "title": "Acento agudo",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -817,9 +817,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Acento antes da vogal",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
                           "done": [
                             {
@@ -868,7 +868,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé."
                     ],
@@ -878,7 +878,7 @@
                       "id": "dg-ex-b-3-3-2",
                       "band": "explorador",
                       "title": "Acento agudo",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -889,9 +889,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Acento antes da vogal",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
                           "done": [
                             {
@@ -940,7 +940,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé."
                     ],
@@ -950,7 +950,7 @@
                       "id": "dg-ex-b-3-3-3",
                       "band": "explorador",
                       "title": "Acento agudo",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -961,9 +961,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Acento antes da vogal",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
                           "done": [
                             {
@@ -1031,7 +1031,7 @@
               "objective": "Combinar o acento agudo com a vogal.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé."
               ],
               "rubricVersion": 1

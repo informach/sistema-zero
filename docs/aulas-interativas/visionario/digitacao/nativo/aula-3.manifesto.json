@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora. Comece com “08/05”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora. Comece com “08/05”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "instructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora."
                 ],
@@ -40,7 +40,7 @@
                   "id": "dg-vs-a-3-1",
                   "band": "visionario",
                   "title": "Data e hora",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -51,9 +51,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Leia em pares",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora.",
                       "done": [
                         {
@@ -90,7 +90,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora."
                 ],
@@ -100,7 +100,7 @@
                   "id": "dg-vs-a-3-2",
                   "band": "visionario",
                   "title": "Data e hora",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -111,9 +111,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Leia em pares",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora.",
                       "done": [
                         {
@@ -150,7 +150,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora."
                 ],
@@ -160,7 +160,7 @@
                   "id": "dg-vs-a-3-3",
                   "band": "visionario",
                   "title": "Data e hora",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -171,9 +171,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Leia em pares",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora.",
                       "done": [
                         {

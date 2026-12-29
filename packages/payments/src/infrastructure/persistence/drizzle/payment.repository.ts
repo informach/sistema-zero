@@ -1,9 +1,11 @@
+import { readBillingPeriod } from '@sistemazero/core/billing'
 import { and, asc, eq, gt, inArray, isNotNull, isNull, lt, or, sql } from 'drizzle-orm'
 import { PaymentAggregate, type PaymentSnapshot } from '../../../domain/payment/payment.aggregate'
 import type {
   ClaimedCharge,
   PaymentRepository,
 } from '../../../domain/ports/payment-repository.port'
+import { conflictsWithVerifiedCycle } from '../../../domain/subscription/billing-origin'
 import { verifiedBillingAudience } from '../../../domain/subscription-recovery/billing-audience'
 import type { Currency } from '../../../domain/value-objects/money'
 import { PG_CHANNELS } from './channels'
@@ -24,12 +26,64 @@ type PaymentRow = typeof payments.$inferSelect
 export class DrizzlePaymentRepository implements PaymentRepository {
   constructor(private readonly db: Database) {}
 
+  async listVerifiedCycles(subscriptionId: string, consumerId: string) {
+    const rows = await this.db
+      .select({
+        chargeId: payments.providerPaymentId,
+        access: payments.cycleAccess,
+      })
+      .from(payments)
+      .where(
+        and(
+          eq(payments.subscriptionId, subscriptionId),
+          eq(payments.consumerId, consumerId),
+          eq(payments.provider, 'EFI'),
+          eq(payments.method, 'CREDIT_CARD'),
+          eq(payments.status, 'PAID'),
+          sql`${payments.cycleAccess}->>'kind' = 'VERIFIED_PERIOD'`,
+        ),
+      )
+    return rows.map((row) => {
+      if (!row.chargeId || row.access?.kind !== 'VERIFIED_PERIOD')
+        throw new Error('Ciclo sem identidade ou período confirmado')
+      return { chargeId: row.chargeId, period: readBillingPeriod(row.access.period) }
+    })
+  }
+
   async save(payment: PaymentAggregate): Promise<void> {
     const snap = payment.toSnapshot()
     const events = [...payment.events]
     const values = snapshotToRow(snap)
 
     await this.db.transaction(async (tx) => {
+      // Two distinct charge IDs can race for the same month. Serialize grants on
+      // the subscription and recheck after the lock, before publishing either event.
+      if (
+        snap.subscriptionId &&
+        snap.provider === 'EFI' &&
+        snap.cycleAccess?.kind === 'VERIFIED_PERIOD' &&
+        events.some(
+          (e) =>
+            e.eventName === 'payment.paid' ||
+            e.eventName === 'payment.subscription_period_confirmed',
+        )
+      ) {
+        const [monthly] = await tx
+          .select({ id: subscriptions.id })
+          .from(subscriptions)
+          .where(
+            and(eq(subscriptions.id, snap.subscriptionId), eq(subscriptions.intervalMonths, 1)),
+          )
+          .for('update')
+        if (monthly) {
+          const cycles = await new DrizzlePaymentRepository(tx).listVerifiedCycles(
+            snap.subscriptionId,
+            snap.consumerId,
+          )
+          if (conflictsWithVerifiedCycle(cycles, snap.providerPaymentId, snap.cycleAccess.period))
+            throw new Error('Período ocupado durante a confirmação. Reconsultar assinatura.')
+        }
+      }
       if (payment.isNew) {
         // Renovações de assinaturas históricas herdam a classificação já conferida.
         // É só uma projeção de relatórios: não escreve metadata nem autoriza cobrança/acesso.

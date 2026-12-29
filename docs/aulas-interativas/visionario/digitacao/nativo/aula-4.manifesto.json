@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos. Comece com “R$ 5,00”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos. Comece com “R$ 5,00”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "instructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos."
                 ],
@@ -40,7 +40,7 @@
                   "id": "dg-vs-a-4-1",
                   "band": "visionario",
                   "title": "Custos por item",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -51,9 +51,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira os centavos",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos.",
                       "done": [
                         {
@@ -90,7 +90,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos."
                 ],
@@ -100,7 +100,7 @@
                   "id": "dg-vs-a-4-2",
                   "band": "visionario",
                   "title": "Custos por item",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -111,9 +111,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira os centavos",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos.",
                       "done": [
                         {
@@ -150,7 +150,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos."
                 ],
@@ -160,7 +160,7 @@
                   "id": "dg-vs-a-4-3",
                   "band": "visionario",
                   "title": "Custos por item",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -171,9 +171,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira os centavos",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos.",
                       "done": [
                         {

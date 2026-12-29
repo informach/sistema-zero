@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado. Comece com “Pode confirmar?”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado. Comece com “Pode confirmar?”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "instructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado."
                 ],
@@ -40,7 +40,7 @@
                   "id": "dg-rl-a-9-1",
                   "band": "realizador",
                   "title": "Confirmação escrita",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -51,9 +51,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira o sinal final",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
                       "done": [
                         {
@@ -90,7 +90,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado."
                 ],
@@ -100,7 +100,7 @@
                   "id": "dg-rl-a-9-2",
                   "band": "realizador",
                   "title": "Confirmação escrita",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -111,9 +111,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira o sinal final",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
                       "done": [
                         {
@@ -150,7 +150,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado."
                 ],
@@ -160,7 +160,7 @@
                   "id": "dg-rl-a-9-3",
                   "band": "realizador",
                   "title": "Confirmação escrita",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -171,9 +171,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira o sinal final",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
                       "done": [
                         {

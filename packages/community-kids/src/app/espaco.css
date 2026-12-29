@@ -223,13 +223,13 @@
     flex-wrap: wrap;
     gap: calc(var(--fx-vao) * 0.5);
   }
-  /* No tablet cada botão ocupa o que o nome dele pede, e nenhum quebra em duas linhas. */
+  /* As ações aceitam duas linhas quando o nome não cabe ou o texto está ampliado. */
   .kz-eu-faisca__botoes > .kz-botao {
     flex: 1 1 auto;
-    padding-inline: calc(var(--fx-vao) * 0.5);
-    white-space: nowrap;
+    padding-inline: var(--kz-espaco-lateral, calc(var(--fx-vao) * 0.5));
+    white-space: normal;
   }
-  @media (width < 40rem) {
+  @media (width < 46rem) {
     .kz-eu-faisca__botoes > .kz-botao {
       width: 100%;
     }
@@ -264,6 +264,91 @@
     }
   }
 
+  .kz-eu-faisca__nome {
+    display: flex;
+    align-items: center;
+    gap: 1.125rem;
+    min-width: 0;
+  }
+  .kz-eu-faisca__curto {
+    display: none;
+  }
+  @media (46rem <= width < 80rem) {
+    .kz-eu-faisca__personagem {
+      display: none;
+    }
+    .kz-eu-faisca__curto {
+      display: inline;
+    }
+    .kz-eu-faisca__botoes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      --kz-espaco-lateral: 0.5rem;
+    }
+  }
+  /* EspacoC e EspacoT mostram as estrelas logo abaixo do nome. */
+  @media (width < 80rem) {
+    .kz-carta.kz-eu-faisca {
+      padding: 1.5rem;
+      border-radius: 1.875rem;
+    }
+    .kz-eu-faisca,
+    .kz-eu-faisca__alto,
+    .kz-eu-faisca__alto > div {
+      gap: 1.125rem;
+    }
+    .kz-eu-faisca__alto > div {
+      max-width: 100%;
+    }
+    .kz-eu-faisca__rosto {
+      width: 8.75rem;
+      height: 8.75rem;
+      margin: 0;
+      box-shadow: 0 0 0 7px var(--kz-branco);
+    }
+    .kz-eu-faisca__nome {
+      justify-content: center;
+      gap: 0.875rem;
+      min-height: 3.5rem;
+    }
+    .kz-eu-faisca .kz-titulo {
+      min-width: 0;
+      font-size: 2.875rem;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+    .kz-eu-faisca .kz-selo,
+    .kz-eu-faisca__legenda {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      min-height: 0;
+      overflow: hidden;
+      padding: 0;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .kz-eu-faisca__conta:has(.kz-estrelas) {
+      min-height: 0;
+      padding: 0;
+      background: transparent;
+    }
+    .kz-eu-faisca .kz-estrelas {
+      gap: 0.375rem;
+    }
+    .kz-eu-faisca .kz-estrelas svg {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+    .kz-eu-faisca__botoes {
+      gap: 1rem;
+    }
+    .kz-parte-no-cartao .kz-secao {
+      font-size: 1.75rem;
+      letter-spacing: -0.01em;
+      line-height: 1.08;
+    }
+  }
   /* ── Meu percurso e Minhas faixas: um cartão, um número por coluna ── */
   .kz-numeros-grandes {
     display: grid;
@@ -282,6 +367,18 @@
     align-items: center;
     gap: calc(var(--fx-vao) * 0.5);
     min-width: 0;
+  }
+  .kz-numeros-grandes.kz-percurso > li {
+    gap: calc(var(--fx-icone) * 0.6);
+  }
+  .kz-numeros-grandes.kz-percurso > li > span:last-child,
+  .kz-percurso .kz-nome {
+    display: block;
+  }
+  /* A segunda linha mantém a altura do texto da faixa, inclusive ao quebrar. */
+  .kz-percurso .kz-apoio,
+  [aria-labelledby="meu-percurso"] + nav .kz-porta__texto .kz-apoio {
+    display: inline;
   }
   .kz-numeros-grandes > li > .kz-ladrilho {
     --kz-lado: calc(var(--fx-ladrilho) * 1.2);
@@ -577,7 +674,8 @@
     & .kz-escolhas--linha {
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
     }
-    & .kz-escolha {
+    & .kz-escolha,
+    & .kz-escolhas--linha .kz-escolha {
       align-items: center;
       font-size: var(--fx-texto);
       line-height: normal;
@@ -1475,6 +1573,50 @@
       font-size: 0;
       gap: 0;
       padding: 0;
+    }
+  }
+}
+
+/* Nas telas pequenas, as partes e o público ficam juntos antes da lista de tipos. */
+@layer utilities {
+  @media (width < 40rem) {
+    .kz-parte-no-cartao > [aria-labelledby="minhas-conquistas"] {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+    .kz-parte-no-cartao [aria-labelledby="minhas-conquistas"] > .kz-linha {
+      display: contents;
+    }
+    .kz-parte-no-cartao [aria-labelledby="minhas-conquistas"] .kz-solto {
+      grid-area: 3 / 1 / 4 / -1;
+      margin: 0;
+    }
+    .kz-parte-no-cartao [aria-labelledby="minhas-conquistas"] .kz-botao {
+      width: 100%;
+    }
+    .kz-parte-no-cartao .kz-medalhas {
+      grid-area: 2 / 1 / 3 / -1;
+    }
+  }
+
+  @container kz-montar (width < 40rem) {
+    .kz-montar__painel
+      > .kz-filtros-personagem:has(.kz-partes-do-personagem + .kz-filtro--lista):has(
+        .kz-abas--naturais
+      ) {
+      display: flex;
+      flex-direction: column;
+      reading-flow: flex-visual;
+      gap: inherit;
+      & > :first-child {
+        display: contents;
+      }
+      & .kz-filtro--lista {
+        /* Na coluna, a base de 8rem usada para a largura passaria a ser altura. */
+        flex: none;
+        order: 1;
+      }
     }
   }
 }

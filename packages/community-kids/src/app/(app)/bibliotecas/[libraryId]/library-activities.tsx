@@ -11,9 +11,9 @@ import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/esta
 import { useLearningEntry } from '@sistemazero/member-shell/components/learning-entry'
 import { pageSessionId } from '@sistemazero/member-shell/lib/session-fetch'
 import dynamic from 'next/dynamic'
-import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef } from 'react'
+import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { adiantar, lerAcervo, lerMapa } from '@/components/kids/bibliotecas/adiantado'
-import { useAvaliacoes } from '@/components/kids/bibliotecas/avaliacoes'
+import { verificarAvaliacoes } from '@/components/kids/bibliotecas/avaliacoes'
 import { BibliotecaSemMapa } from '@/components/kids/bibliotecas/biblioteca-sem-mapa'
 import {
   consumirDocumento,
@@ -96,7 +96,9 @@ export function LibraryActivities({
   const saida = trilhaId
     ? { href: `/trilhas/${trilhaId}`, label: 'Voltar para a trilha' }
     : { href: '/bibliotecas', label: 'Voltar para as bibliotecas' }
-  const avaliacoes = useAvaliacoes(libraryId, comAvaliacoes)
+  const [comProvas, setComProvas] = useState<string | null>(null)
+  const avaliacoes =
+    comAvaliacoes && comProvas === libraryId ? `/bibliotecas/${libraryId}/avaliacoes` : null
   const daBiblioteca = { libraryId, voltar: saida, final, avaliacoes }
   // Recolher as duas leituras antes de useCataloguePage. A paginação troca o sinal
   // do acervo, mas não deve interromper o histórico enquanto o mapa está aberto.
@@ -113,6 +115,13 @@ export function LibraryActivities({
       pageSessionId(),
       performance.now(),
     )
+    if (comAvaliacoes) {
+      void verificarAvaliacoes(libraryId, saida.signal, documento)
+        .then((tem) => {
+          if (!saida.signal.aborted) setComProvas(tem ? libraryId : null)
+        })
+        .catch(() => undefined)
+    }
     const clique = trilhaId ? entry?.library(libraryId, subjectKey, saida.signal) : undefined
     const inicial = clique ?? (combinar ? lerMapa(libraryId, saida.signal, documento) : undefined)
     inicial?.data.catch(() => undefined)
@@ -123,7 +132,7 @@ export function LibraryActivities({
       liberar()
       saida.abort()
     }
-  }, [combinar, entry, libraryId, primeiraLeitura, subjectKey, trilhaId])
+  }, [comAvaliacoes, combinar, entry, libraryId, primeiraLeitura, subjectKey, trilhaId])
   const load = useCallback(
     async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
       const inicial = !cursor ? primeira.current : undefined

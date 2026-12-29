@@ -72,6 +72,7 @@ export interface Missao {
   semInternet?: boolean
   desenho?: SimConfig['draw']
   escrever?: SimConfig['write']
+  oficina?: SimConfig['workshop']
   digitacao?: SimConfig['typing']
   slides?: SimConfig['slides']
   recado?: SimConfig['mail']
@@ -264,6 +265,7 @@ export function montar(m: Missao, faixa: Faixa, id: string): Interacao {
     ...(m.nomes ? { names: m.nomes } : {}),
     ...(m.semInternet ? { offline: true } : {}),
     ...(m.desenho ? { draw: m.desenho } : {}),
+    ...(m.oficina ? { workshop: m.oficina } : {}),
     ...(m.digitacao ? { typing: m.digitacao } : {}),
     ...(m.escrever ? { write: m.escrever } : {}),
     ...(m.slides ? { slides: m.slides } : {}),

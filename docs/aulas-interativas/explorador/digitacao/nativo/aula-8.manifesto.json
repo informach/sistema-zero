@@ -2,14 +2,14 @@
   "version": 5,
   "courseSlug": "digitacao-explorador",
   "lessonSlug": "digitacao-explorador-aula-8",
-  "title": "O chapéu de onda",
+  "title": "A onda do til",
   "blocks": [
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque no til e depois na vogal. O sinal aparece junto com a letra. Comece com “mão”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Toque no til e depois na vogal. O sinal aparece junto com a letra. Comece com “mão”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "instructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,15 +30,15 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": ["Toque no til e depois na vogal. O sinal aparece junto com a letra."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "dg-ex-a-8-1",
                   "band": "explorador",
-                  "title": "O chapéu de onda",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "title": "A onda do til",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Toque no til e depois na vogal. O sinal aparece junto com a letra.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -49,9 +49,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Til antes da vogal",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Toque no til e depois na vogal. O sinal aparece junto com a letra.",
                       "done": [
                         {
@@ -88,15 +88,15 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": ["Toque no til e depois na vogal. O sinal aparece junto com a letra."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "dg-ex-a-8-2",
                   "band": "explorador",
-                  "title": "O chapéu de onda",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "title": "A onda do til",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Toque no til e depois na vogal. O sinal aparece junto com a letra.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -107,9 +107,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Til antes da vogal",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Toque no til e depois na vogal. O sinal aparece junto com a letra.",
                       "done": [
                         {
@@ -146,15 +146,15 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": ["Toque no til e depois na vogal. O sinal aparece junto com a letra."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "dg-ex-a-8-3",
                   "band": "explorador",
-                  "title": "O chapéu de onda",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "title": "A onda do til",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Toque no til e depois na vogal. O sinal aparece junto com a letra.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -165,9 +165,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Til antes da vogal",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Toque no til e depois na vogal. O sinal aparece junto com a letra.",
                       "done": [
                         {
@@ -179,7 +179,7 @@
                   "typing": {
                     "level": 3,
                     "round": 3,
-                    "phrase": "balão"
+                    "phrase": "põe"
                   }
                 },
                 "solution": {
@@ -192,8 +192,8 @@
                       "hint": "Complete a sequência e volte à atividade."
                     }
                   ],
-                  "example": [["digitar", "balão"]],
-                  "explanation": "Você digitou “balão” na ordem certa."
+                  "example": [["digitar", "põe"]],
+                  "explanation": "Você digitou “põe” na ordem certa."
                 }
               }
             }

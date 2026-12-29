@@ -11,6 +11,7 @@ import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { FaiscaGameStage } from '../src/components/activity-library/games/faisca-game-stage'
 import { Placa, Voltar } from '../src/components/kids'
+import { MeuComputador } from '../src/components/simulador/meu-computador'
 import { type AulaDaAmostra, PaginaDaAula } from './computador-aula'
 
 const pedido = new URLSearchParams(location.search)
@@ -62,7 +63,7 @@ function Pagina({ missao }: { missao: Missao }) {
     PC: { config, solution, steps, s: reproduzir(config, steps), passou: result?.result },
   })
   const conferir = () => {
-    const r = simLogica.evaluate(config, solution as never, state.play as never)
+    const r = simLogica.evaluate(config, solution as never, state.play as never, {} as never)
     dar({
       result: r.result,
       feedback: r.feedback,
@@ -102,7 +103,7 @@ function Pagina({ missao }: { missao: Missao }) {
           : {
               barra: (apoio) => (
                 <BarraDoJogo
-                  voltar={<Voltar href="#">Trilha</Voltar>}
+                  voltar={<Voltar href="#" para="a trilha" />}
                   placa={<Placa nome={config.title} lugar={missao.arquivo} cor="roxo" />}
                   apoio={apoio}
                 />
@@ -117,7 +118,9 @@ function Pagina({ missao }: { missao: Missao }) {
 const raiz = document.getElementById('app')
 if (raiz)
   createRoot(raiz).render(
-    amostra ? (
+    pedido.has('livre') && missao ? (
+      <MeuComputador faixa={missao.config.band} perfil="amostra" />
+    ) : amostra ? (
       <PaginaDaAula
         amostra={{ ...amostra, faixa: band }}
         parte={Number(pedido.get('parte') ?? amostra.parte ?? amostra.sections.length)}

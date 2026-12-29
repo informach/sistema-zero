@@ -43,6 +43,7 @@ from sistemazero_multiplayer import protocolo  # noqa: E402
 from sistemazero_multiplayer.jogo import ErroDoJogo, carregar_jogo  # noqa: E402
 from sistemazero_multiplayer.kernel import ErroDoKernel  # noqa: E402
 from sistemazero_multiplayer.limites import LIMITES  # noqa: E402
+from sistemazero_multiplayer.registro import Registro  # noqa: E402
 from sistemazero_multiplayer.sala import RecusaDaSala, Sala  # noqa: E402
 
 PORTA_PADRAO = 47900
@@ -62,24 +63,41 @@ MENSAGENS = {
 }
 
 
+def _da_rede_de_casa(endereco):
+    """Um endereço privado de verdade (nem loopback, nem link-local, nem 0.0.0.0)."""
+    try:
+        ip = ipaddress.ip_address(endereco)
+    except ValueError:
+        return False
+    return ip.is_private and not (ip.is_loopback or ip.is_link_local or ip.is_unspecified)
+
+
 def endereco_da_casa():
     """O endereço deste computador na rede de casa, sem mandar nada para lugar nenhum.
 
-    `connect` num socket UDP só escolhe a placa de rede; nenhum pacote sai. Se o computador não
-    estiver numa rede de casa, a sala fica só neste computador (127.0.0.1).
+    `connect` num socket UDP só escolhe a placa de rede; nenhum pacote sai. Numa rede de casa sem
+    saída para a internet (sem rota padrão: um roteador sem internet configurado assim, uma rede
+    só de cabos), essa escolha falha; aí vale o endereço privado que o nome deste computador tem na
+    rede. Se nada servir, a sala fica só neste computador (127.0.0.1).
     """
     sonda = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     try:
         sonda.connect(('10.255.255.255', 1))
         endereco = sonda.getsockname()[0]
     except OSError:
-        endereco = '127.0.0.1'
+        endereco = None
     finally:
         sonda.close()
-    ip = ipaddress.ip_address(endereco)
-    if not (ip.is_private or ip.is_loopback) or ip.is_unspecified:
-        return '127.0.0.1'
-    return endereco
+    if endereco is not None and _da_rede_de_casa(endereco):
+        return endereco
+    try:
+        do_nome = [info[4][0] for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET)]
+    except OSError:
+        do_nome = []
+    for candidato in do_nome:
+        if _da_rede_de_casa(candidato):
+            return candidato
+    return '127.0.0.1'
 
 
 def da_casa(endereco):
@@ -124,8 +142,10 @@ class Lugar:
 
 
 class Servidor:
-    def __init__(self, jogo, *, endereco, porta, comecar_com=None, mostrar=print):
+    def __init__(self, jogo, *, endereco, porta, comecar_com=None, mostrar=print, registro=None):
         self.jogo = jogo
+        # Só nos ensaios (`--registro`): o hash público do kernel em cada tick e cada entrada.
+        self.registro = registro
         self.endereco = endereco
         self.porta = porta
         self.comecar_com = comecar_com
@@ -202,6 +222,10 @@ class Servidor:
         self._desligar(lugar, motivo)
         if ligado and not self._fechada.is_set() and self.lugares.get(lugar.vaga) is lugar:
             self.sala.soltar_movimento(lugar.vaga)
+            # Toda queda aparece no terminal da sala, também a da conexão lenta (a rede do computador
+            # sumiu e os estados se acumularam) e a de mensagem fora do protocolo.
+            self.mostrar(f'Jogador {lugar.vaga} caiu. O lugar fica guardado por '
+                         f'{int(PRAZO_PARA_VOLTAR)} segundos.')
 
     # ------------------------------------------------------------- conexões
     async def atender(self, leitor, escritor):
@@ -240,6 +264,8 @@ class Servidor:
                 lugar.escritor.close()
             lugar.escritor = escritor
             lugar.caiu_em = None
+            if self.registro is not None:
+                self.registro.escrever(entrou=lugar.vaga, de=str(par[0]))
             escritor.write(protocolo.codificar('bem-vindo', {
                 'vaga': lugar.vaga, 'endereco': self.texto_do_endereco,
                 'sala': self._sala_para(lugar.vaga)}))
@@ -275,8 +301,6 @@ class Servidor:
         finally:
             if lugar is not None and lugar.escritor is escritor:
                 self._cair(lugar)
-                self.mostrar(f'Jogador {lugar.vaga} caiu. O lugar fica guardado por '
-                             f'{int(PRAZO_PARA_VOLTAR)} segundos.')
             if not escritor.is_closing():
                 escritor.close()
 
@@ -364,6 +388,9 @@ class Servidor:
             self._talvez_comecar()
 
     def _entregar(self, relatorio):
+        if self.registro is not None:
+            resultado = relatorio['resultado']
+            self.registro.escrever(tick=resultado['publicState']['tick'], hash=resultado['publicHash'])
         for vaga, _epoca, visao, _urgente in relatorio['entregas']:
             lugar = self.lugares.get(vaga)
             if lugar is not None:
@@ -468,8 +495,9 @@ async def principal(argumentos):
         print(erro)
         return 2
     endereco = '127.0.0.1' if argumentos.so_este_computador else endereco_da_casa()
+    registro = Registro(argumentos.registro) if argumentos.registro else None
     servidor = Servidor(jogo, endereco=endereco, porta=argumentos.porta,
-                        comecar_com=argumentos.comecar_com)
+                        comecar_com=argumentos.comecar_com, registro=registro)
     for tentativa in range(10):
         try:
             await servidor.abrir()
@@ -502,6 +530,8 @@ async def principal(argumentos):
         if terminal is not None:
             terminal.cancel()
         await servidor.fechar()
+        if registro is not None:
+            registro.fechar()
     print('Sala fechada.')
     return 0
 
@@ -523,6 +553,8 @@ def main(argv=None):
                         help='aceita só janelas deste computador (127.0.0.1)')
     leitor.add_argument('--sem-terminal', action='store_true', help=argparse.SUPPRESS)
     leitor.add_argument('--anunciar', action='store_true', help=argparse.SUPPRESS)
+    # Para os ensaios: uma linha JSON por tick com o hash público do kernel (`registro.py`).
+    leitor.add_argument('--registro', help=argparse.SUPPRESS)
     argumentos = leitor.parse_args(argv)
     try:
         return asyncio.run(principal(argumentos))

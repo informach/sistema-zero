@@ -11,6 +11,7 @@ import {
   juntarNomes,
   nomesDosAdultos,
   podeIncluirExtra,
+  prazoDaRenovacao,
   rotaDaAssinatura,
   vagasDaCrianca,
 } from '../src/lib/compras'
@@ -153,4 +154,23 @@ describe('Compras: histórico, vagas e extras', () => {
     expect(erroDaExtra('PARENT_REAUTH_REQUIRED', 'x')).toContain('confirme que é você')
     expect(erroDaExtra('FAMILY_EXTRA_LIMIT', null)).toContain('máximo')
   })
+})
+
+test('prazo da mensalidade aparece só para quem paga, do fim pago até o limite de Brasília', () => {
+  const base = assinaturasNaTela(familia(), [])[0]!
+  const item = {
+    ...base,
+    billing: {
+      ...base.billing!,
+      paidPeriod: { startsAt: '2027-03-28T03:00:00Z', endsAt: '2027-04-28T03:00:00Z' },
+    },
+  }
+  const fim = Date.parse('2027-05-05T03:00:00Z')
+  expect(prazoDaRenovacao(item, Date.parse(item.billing.paidPeriod.endsAt) - 1)).toBeNull()
+  expect(prazoDaRenovacao(item, fim - 1)?.encerrada).toBe(false)
+  expect(prazoDaRenovacao(item, fim)?.encerrada).toBe(true)
+  expect(prazoDaRenovacao(item, fim)?.data).toContain('00:00')
+  expect(prazoDaRenovacao({ ...item, minha: false }, fim)).toBeNull()
+  expect(prazoDaRenovacao({ ...item, intervalMonths: 12 }, fim)).toBeNull()
+  expect(prazoDaRenovacao({ ...item, status: 'CANCELED' }, fim)).toBeNull()
 })

@@ -7,26 +7,43 @@ import { useLearningEntry } from '../learning-entry'
 import { useLearningExecution } from '../learning-execution-context'
 import { ZAPPY_SRC } from '../lesson-ui/mascot'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
-import type { Tela } from './comum'
+import type { TelaDaPratica } from './comum'
 
 /** Só uma rodada pedida pela atividade pode gerar uma ação no registro da missão. */
-export function Digitacao({ c, s, act, faixa, janela, programa, bloqueada }: Tela) {
+export function Digitacao({
+  direta,
+  perfilLivre,
+  c,
+  s,
+  act,
+  faixa,
+  janela,
+  programa,
+  bloqueada,
+}: TelaDaPratica) {
   const pessoa = useLearningEntry()?.viewerId
   const aula = useLearningExecution()
-  const perfil = pessoa ?? aula?.viewerId
+  const perfil = perfilLivre ?? pessoa ?? aula?.viewerId
   const storage = perfil ? `sz:digitacao:1:${faixa}:${perfil}` : undefined
   return (
     <DigitacaoDoPc
       key={JSON.stringify([storage, faixa, c.id, c.typing])}
+      direta={direta}
       faixa={faixa}
-      storage={storage}
+      storage={c.typing?.phrase ? undefined : storage}
       janela={{ programa, ...janela }}
       ativo={!!janela.emUso && !bloqueada}
       missions={treinos[faixa]}
       tarefa={
         c.typing && {
           ...c.typing,
-          ...(c.typing.phrase ? { titulo: c.title } : {}),
+          ...(c.typing.phrase
+            ? {
+                titulo: c.title,
+                dica: c.help,
+                pista: c.steps?.[0]?.app === 'Digitação' ? c.steps[0].title : undefined,
+              }
+            : {}),
           concluir: (frase) => {
             if (s.values.digitou === 'sim' || act('digitar', frase)) janela.onFechar?.()
           },

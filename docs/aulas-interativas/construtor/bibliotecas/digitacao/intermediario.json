@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.digitacao",
   "key": "digitacao-construtor-intermediario",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "library": {
     "slug": "digitacao-construtor-intermediario",
     "title": "Digitação · Construtor · Intermediário",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "ct.digitacao.2.1",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Nomes na placa",
         "description": "Usar Shift só na inicial de um nome.",
@@ -65,15 +65,15 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra.",
+          "Observe a ordem dos toques nas três rodadas. Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -94,7 +94,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -108,7 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra."
                     ],
@@ -118,7 +118,7 @@
                       "id": "dg-ct-b-2-1-1",
                       "band": "construtor",
                       "title": "Nomes na placa",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -129,9 +129,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Comece com maiúscula",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra.",
                           "done": [
                             {
@@ -180,7 +180,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra."
                     ],
@@ -190,7 +190,7 @@
                       "id": "dg-ct-b-2-1-2",
                       "band": "construtor",
                       "title": "Nomes na placa",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -201,9 +201,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Comece com maiúscula",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra.",
                           "done": [
                             {
@@ -252,7 +252,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra."
                     ],
@@ -262,7 +262,7 @@
                       "id": "dg-ct-b-2-1-3",
                       "band": "construtor",
                       "title": "Nomes na placa",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -273,9 +273,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Comece com maiúscula",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra.",
                           "done": [
                             {
@@ -343,7 +343,7 @@
               "objective": "Usar Shift só na inicial de um nome.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra."
               ],
               "rubricVersion": 1
@@ -369,7 +369,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "ct.digitacao.2.2",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Fim da frase",
         "description": "Combinar inicial maiúscula e ponto final.",
@@ -415,15 +415,15 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Comece com Shift e uma letra. Toque no ponto logo após a última palavra."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Comece com Shift e uma letra. Toque no ponto logo após a última palavra."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",
+          "Observe a ordem dos toques nas três rodadas. Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -444,7 +444,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Comece com Shift e uma letra. Toque no ponto logo após a última palavra."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -458,7 +458,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Comece com Shift e uma letra. Toque no ponto logo após a última palavra."
                     ],
@@ -468,7 +468,7 @@
                       "id": "dg-ct-b-2-2-1",
                       "band": "construtor",
                       "title": "Fim da frase",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -479,9 +479,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Feche com ponto",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",
                           "done": [
                             {
@@ -530,7 +530,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Comece com Shift e uma letra. Toque no ponto logo após a última palavra."
                     ],
@@ -540,7 +540,7 @@
                       "id": "dg-ct-b-2-2-2",
                       "band": "construtor",
                       "title": "Fim da frase",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -551,9 +551,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Feche com ponto",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",
                           "done": [
                             {
@@ -602,7 +602,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Comece com Shift e uma letra. Toque no ponto logo após a última palavra."
                     ],
@@ -612,7 +612,7 @@
                       "id": "dg-ct-b-2-2-3",
                       "band": "construtor",
                       "title": "Fim da frase",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -623,9 +623,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Feche com ponto",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",
                           "done": [
                             {
@@ -693,7 +693,7 @@
               "objective": "Combinar inicial maiúscula e ponto final.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Comece com Shift e uma letra. Toque no ponto logo após a última palavra."
               ],
               "rubricVersion": 1
@@ -719,7 +719,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "ct.digitacao.2.3",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Pergunta ou aviso",
         "description": "Distinguir a interrogação da exclamação ao digitar.",
@@ -765,15 +765,15 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Use Shift com a barra para perguntar e com o número 1 para dar um aviso."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Use Shift com a barra para perguntar e com o número 1 para dar um aviso."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Use Shift com a barra para perguntar e com o número 1 para dar um aviso.",
+          "Observe a ordem dos toques nas três rodadas. Use Shift com a barra para perguntar e com o número 1 para dar um aviso.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -794,7 +794,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Use Shift com a barra para perguntar e com o número 1 para dar um aviso."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -808,7 +808,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Use Shift com a barra para perguntar e com o número 1 para dar um aviso."
                     ],
@@ -818,7 +818,7 @@
                       "id": "dg-ct-b-2-3-1",
                       "band": "construtor",
                       "title": "Pergunta ou aviso",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Use Shift com a barra para perguntar e com o número 1 para dar um aviso.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -829,9 +829,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira o sinal final",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Use Shift com a barra para perguntar e com o número 1 para dar um aviso.",
                           "done": [
                             {
@@ -880,7 +880,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Use Shift com a barra para perguntar e com o número 1 para dar um aviso."
                     ],
@@ -890,7 +890,7 @@
                       "id": "dg-ct-b-2-3-2",
                       "band": "construtor",
                       "title": "Pergunta ou aviso",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Use Shift com a barra para perguntar e com o número 1 para dar um aviso.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -901,9 +901,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira o sinal final",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Use Shift com a barra para perguntar e com o número 1 para dar um aviso.",
                           "done": [
                             {
@@ -952,7 +952,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Use Shift com a barra para perguntar e com o número 1 para dar um aviso."
                     ],
@@ -962,7 +962,7 @@
                       "id": "dg-ct-b-2-3-3",
                       "band": "construtor",
                       "title": "Pergunta ou aviso",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Use Shift com a barra para perguntar e com o número 1 para dar um aviso.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -973,9 +973,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira o sinal final",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Use Shift com a barra para perguntar e com o número 1 para dar um aviso.",
                           "done": [
                             {
@@ -1043,7 +1043,7 @@
               "objective": "Distinguir a interrogação da exclamação ao digitar.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Use Shift com a barra para perguntar e com o número 1 para dar um aviso."
               ],
               "rubricVersion": 1

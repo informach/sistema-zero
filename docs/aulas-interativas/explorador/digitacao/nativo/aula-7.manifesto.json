@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C. Comece com “laço”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C. Comece com “laço”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "instructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": ["Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C."],
                 "config": {
                   "mechanic": "simulador",
@@ -38,7 +38,7 @@
                   "id": "dg-ex-a-7-1",
                   "band": "explorador",
                   "title": "O C de laço",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -49,9 +49,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Ache o Ç perto do L",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
                       "done": [
                         {
@@ -88,7 +88,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": ["Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C."],
                 "config": {
                   "mechanic": "simulador",
@@ -96,7 +96,7 @@
                   "id": "dg-ex-a-7-2",
                   "band": "explorador",
                   "title": "O C de laço",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -107,9 +107,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Ache o Ç perto do L",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
                       "done": [
                         {
@@ -146,7 +146,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": ["Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C."],
                 "config": {
                   "mechanic": "simulador",
@@ -154,7 +154,7 @@
                   "id": "dg-ex-a-7-3",
                   "band": "explorador",
                   "title": "O C de laço",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -165,9 +165,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Ache o Ç perto do L",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
                       "done": [
                         {

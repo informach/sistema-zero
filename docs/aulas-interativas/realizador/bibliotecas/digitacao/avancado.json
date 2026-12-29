@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.digitacao",
   "key": "digitacao-realizador-avancado",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "library": {
     "slug": "digitacao-realizador-avancado",
     "title": "Digitação · Realizador · Avançado",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "rl.digitacao.3.1",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Abertura da mensagem",
         "description": "Usar vírgula e pontuação no cumprimento.",
@@ -65,15 +65,15 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final.",
+          "Observe a ordem dos toques nas três rodadas. Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -94,7 +94,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -108,7 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final."
                     ],
@@ -118,7 +118,7 @@
                       "id": "dg-rl-b-3-1-1",
                       "band": "realizador",
                       "title": "Abertura da mensagem",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -129,9 +129,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Vírgula antes do nome",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final.",
                           "done": [
                             {
@@ -180,7 +180,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final."
                     ],
@@ -190,7 +190,7 @@
                       "id": "dg-rl-b-3-1-2",
                       "band": "realizador",
                       "title": "Abertura da mensagem",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -201,9 +201,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Vírgula antes do nome",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final.",
                           "done": [
                             {
@@ -252,7 +252,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final."
                     ],
@@ -262,7 +262,7 @@
                       "id": "dg-rl-b-3-1-3",
                       "band": "realizador",
                       "title": "Abertura da mensagem",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -273,9 +273,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Vírgula antes do nome",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final.",
                           "done": [
                             {
@@ -340,7 +340,7 @@
               "objective": "Usar vírgula e pontuação no cumprimento.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final."
               ],
               "rubricVersion": 1
@@ -366,7 +366,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "rl.digitacao.3.2",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Canal de contato",
         "description": "Transcrever endereços fictícios com arroba e ponto.",
@@ -412,15 +412,15 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços.",
+          "Observe a ordem dos toques nas três rodadas. Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -441,8 +441,8 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
-              "Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços."
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
             "steps": [
@@ -455,9 +455,9 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
-                      "Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços."
+                      "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -465,8 +465,8 @@
                       "id": "dg-rl-b-3-2-1",
                       "band": "realizador",
                       "title": "Canal de contato",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "help": "Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
                       "apps": ["Digitação"],
                       "model": "desktop",
                       "data": [],
@@ -476,10 +476,10 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Digite sem espaços",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                          "tip": "Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
                           "done": [
                             {
                               "key": "digitou"
@@ -527,9 +527,9 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
-                      "Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços."
+                      "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -537,8 +537,8 @@
                       "id": "dg-rl-b-3-2-2",
                       "band": "realizador",
                       "title": "Canal de contato",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "help": "Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
                       "apps": ["Digitação"],
                       "model": "desktop",
                       "data": [],
@@ -548,10 +548,10 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Digite sem espaços",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                          "tip": "Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
                           "done": [
                             {
                               "key": "digitou"
@@ -599,9 +599,9 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
-                      "Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços."
+                      "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -609,8 +609,8 @@
                       "id": "dg-rl-b-3-2-3",
                       "band": "realizador",
                       "title": "Canal de contato",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "help": "Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
                       "apps": ["Digitação"],
                       "model": "desktop",
                       "data": [],
@@ -620,10 +620,10 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Digite sem espaços",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                          "tip": "Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
                           "done": [
                             {
                               "key": "digitou"
@@ -687,8 +687,8 @@
               "objective": "Transcrever endereços fictícios com arroba e ponto.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
-                "Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços."
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal."
               ],
               "rubricVersion": 1
             }
@@ -713,7 +713,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "rl.digitacao.3.3",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Confirmação escrita",
         "description": "Distinguir perguntas e confirmações ao concluir uma mensagem.",
@@ -759,15 +759,15 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
+          "Observe a ordem dos toques nas três rodadas. Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -788,7 +788,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -802,7 +802,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado."
                     ],
@@ -812,7 +812,7 @@
                       "id": "dg-rl-b-3-3-1",
                       "band": "realizador",
                       "title": "Confirmação escrita",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -823,9 +823,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira o sinal final",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
                           "done": [
                             {
@@ -874,7 +874,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado."
                     ],
@@ -884,7 +884,7 @@
                       "id": "dg-rl-b-3-3-2",
                       "band": "realizador",
                       "title": "Confirmação escrita",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -895,9 +895,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira o sinal final",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
                           "done": [
                             {
@@ -946,7 +946,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado."
                     ],
@@ -956,7 +956,7 @@
                       "id": "dg-rl-b-3-3-3",
                       "band": "realizador",
                       "title": "Confirmação escrita",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -967,9 +967,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira o sinal final",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
                           "done": [
                             {
@@ -1034,7 +1034,7 @@
               "objective": "Distinguir perguntas e confirmações ao concluir uma mensagem.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado."
               ],
               "rubricVersion": 1

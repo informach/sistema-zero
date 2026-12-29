@@ -42,6 +42,7 @@ import {
   juntarNomes,
   nomesDosAdultos,
   periodoDaAssinatura,
+  prazoDaRenovacao,
   primeiroCicloEmConferencia,
   quantosAdultos,
   rotaDaAssinatura,
@@ -178,6 +179,20 @@ export function SubscriptionsSection({
   const familia = leitura.kind === 'ok' ? leitura.view : null
   const assinaturas = assinaturasNaTela(familia, subs)
   const destaque = assinaturaEmDestaque(assinaturas)
+  const [agora, setAgora] = useState(() => Date.now())
+  const fimPago = destaque?.billing?.paidPeriod?.endsAt
+  useEffect(() => {
+    if (!fimPago) return
+    const tick = () => setAgora(Date.now())
+    tick()
+    const timer = window.setInterval(tick, 30000)
+    window.addEventListener('focus', tick)
+    return () => {
+      window.clearInterval(timer)
+      window.removeEventListener('focus', tick)
+    }
+  }, [fimPago])
+  const prazo = prazoDaRenovacao(destaque, agora)
   const conferindo = destaque ? primeiroCicloEmConferencia(destaque) : false
   const prontas = !loading && leitura.kind !== 'lendo'
   // biome-ignore lint/correctness/useExhaustiveDependencies: o destaque é recriado a cada render; a página só precisa saber quando muda o que ela usa (id, estado e quem troca o cartão).
@@ -258,7 +273,7 @@ export function SubscriptionsSection({
   const comebackId = comebackSubscriptionId(subs)
   const outras = assinaturas.filter((item) => item.id !== destaque.id)
   const ativa = destaque.status === 'ACTIVE' && !destaque.cancelRequestedAt
-  const next = conferindo ? null : proximaCobranca(destaque)
+  const next = conferindo || prazo ? null : proximaCobranca(destaque)
   const frase = familia ? fraseDosAdultos(familia, destaque) : null
   const adultos = familia && destaque.daFamilia ? nomesDosAdultos(familia.adults) : null
   const preco = formatCentsStr(destaque.amountInCents)
@@ -286,7 +301,11 @@ export function SubscriptionsSection({
               {destaque.description ?? 'Assinatura'}
             </h2>
           </div>
-          <SubscriptionStatusChip sub={destaque} />
+          {prazo ? (
+            <span className="sz-tag sz-tag-atencao">Renovação a confirmar</span>
+          ) : (
+            <SubscriptionStatusChip sub={destaque} />
+          )}
         </div>
         <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <Numero valor={preco} rotulo={periodoDaAssinatura(destaque.intervalMonths)} />
@@ -324,6 +343,39 @@ export function SubscriptionsSection({
       destaque.cancelRequestedAt ||
       destaque.pendingOperation ? (
         <div className="flex flex-col gap-3 p-6 md:px-7">
+          {prazo ? (
+            <div
+              role="status"
+              className="space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950"
+            >
+              <h3 className="font-semibold">
+                {prazo.encerrada
+                  ? 'A carência desta mensalidade terminou'
+                  : 'Sua família está no período de carência'}
+              </h3>
+              <p>
+                Ainda não temos a confirmação desta renovação.{' '}
+                {prazo.encerrada ? 'O prazo terminou em ' : 'O acesso da assinatura continua até '}
+                <strong>{prazo.data} (horário de Brasília)</strong>.
+              </p>
+              <p>
+                {destaque.pendingOperation
+                  ? 'Há uma solicitação em andamento. Aguarde a confirmação antes de tentar novamente.'
+                  : 'No histórico, procure a mensalidade deste período. Se foi recusada, selecione “Conferir regularização”. Alterar o cartão sozinho não paga essa mensalidade.'}
+              </p>
+              <p>
+                Se já pagou ou a cobrança está em análise, aguarde a confirmação e evite pagar de
+                novo.
+              </p>
+              <div className="flex flex-wrap gap-4 font-semibold underline">
+                <a href="#compras-historico">Ver histórico</a>
+                <button type="button" onClick={() => void load()}>
+                  Atualizar situação
+                </button>
+                <Link href={FAMILIA_ROUTES.ajuda}>Pedir ajuda</Link>
+              </div>
+            </div>
+          ) : null}
           {conferindo ? (
             <div>
               <p role="status">
@@ -704,7 +756,13 @@ const COLUMNS_CONTA = 'lg:grid-cols-[5.5rem_minmax(0,1fr)_5rem_6rem_6rem_6.5rem]
  * `familia`, pede o histórico da família (`scope=family`, cada item com quem pagou); se a conta não
  * faz parte de uma família que vê a cobrança, cai no histórico da própria conta.
  */
-export function PurchasesClient({ familia = false }: { familia?: boolean } = {}) {
+export function PurchasesClient({
+  familia = false,
+  onRegularizada,
+}: {
+  familia?: boolean
+  onRegularizada?: () => void
+} = {}) {
   const [page, setPage] = useState<Paginated<LinhaDoHistorico> | null>(null)
   const [offset, setOffset] = useState(0)
   const [kind, setKind] = useState<PaymentKind | null>(null)
@@ -879,7 +937,13 @@ export function PurchasesClient({ familia = false }: { familia?: boolean } = {})
                       <SubscriptionChargeRetry
                         subscriptionId={payment.subscriptionId}
                         paymentId={payment.id}
-                        onUpdated={() => void load(offset, kind, daFamilia)}
+                        onUpdated={() => {
+                          toast.success(
+                            'Pagamento confirmado. O cartão foi atualizado para as próximas renovações.',
+                          )
+                          onRegularizada?.()
+                          void load(offset, kind, daFamilia)
+                        }}
                       />
                     </div>
                   ) : null}

@@ -300,7 +300,7 @@ export function Navegador(tela: Tela) {
           <b className="kz-nome">O que você quer descobrir?</b>
           <p>
             {comTexto
-              ? 'Escreva uma ou duas palavras do pedido. Tudo o que aparece aqui é do acervo da missão.'
+              ? 'Escreva uma ou duas palavras do pedido. A busca mostra apenas páginas do acervo simulado.'
               : 'Toque em uma palavra lá em cima.'}
           </p>
         </div>

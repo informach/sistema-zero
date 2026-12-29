@@ -1,26 +1,24 @@
-'use client'
-
 import { ActivityAssessmentCandidatesSchema } from '@sistemazero/core/activity-learning/candidates'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { useEffect, useState } from 'react'
+import type { MapaInicial } from './documento-inicial'
 
-/** O endereço dos simulados desta biblioteca, quando ela tem algum. */
-export function useAvaliacoes(libraryId: string, ligado: boolean): string | null {
-  const [tem, setTem] = useState(false)
-  useEffect(() => {
-    if (!ligado) return
-    const pedido = new AbortController()
-    void sessionFetch(`/api/bibliotecas/avaliacoes?${new URLSearchParams({ libraryId })}`, {
+/** Só para o atalho. A página de simulados sempre consulta as provas atuais. */
+export async function verificarAvaliacoes(
+  libraryId: string,
+  signal: AbortSignal,
+  documento?: MapaInicial['dados'],
+): Promise<boolean> {
+  const dados = await documento
+  signal.throwIfAborted()
+  if (dados === null) return false
+  if (dados && 'page' in dados && dados.hasAssessments !== undefined) return dados.hasAssessments
+  const resposta = await sessionFetch(
+    `/api/bibliotecas/avaliacoes?${new URLSearchParams({ libraryId })}`,
+    {
       cache: 'no-store',
-      signal: pedido.signal,
-    })
-      .then(async (resposta) => {
-        if (!resposta.ok) return
-        const { items } = ActivityAssessmentCandidatesSchema.parse(await resposta.json())
-        if (!pedido.signal.aborted) setTem(items.length > 0)
-      })
-      .catch(() => undefined)
-    return () => pedido.abort()
-  }, [libraryId, ligado])
-  return ligado && tem ? `/bibliotecas/${libraryId}/avaliacoes` : null
+      signal,
+    },
+  )
+  if (!resposta.ok) return false
+  return ActivityAssessmentCandidatesSchema.parse(await resposta.json()).items.length > 0
 }

@@ -6,9 +6,9 @@
   "nome": "Digitação",
   "objetivo": "Pratique a digitação de nomes de setores, arquivos e pedidos. Registre datas, horários e valores de serviços. Digite mensagens profissionais curtas e confira cada detalhe. Confirme o serviço, o horário e o valor em uma mensagem.",
   "metas": [
-    "Alternar letras e números em um identificador.",
-    "Registrar preço e centavos na moeda brasileira.",
-    "Distinguir perguntas e confirmações ao concluir uma mensagem.",
+    "Digitar nomes de pastas e códigos de pedidos, preservando zeros iniciais.",
+    "Registrar prazos, horários e valores em reais.",
+    "Escrever saudações, endereços eletrônicos fictícios e confirmações.",
     "Confirmar uma entrega com data, hora e preço."
   ],
   "cursos": [

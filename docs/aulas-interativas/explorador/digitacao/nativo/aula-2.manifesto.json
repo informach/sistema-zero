@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Suba o dedo para tocar em O ou U. Depois volte à fileira do meio. Comece com “sol”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Suba até a fileira de O, U e P. Depois volte à fileira do meio. Comece com “sol”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "instructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -26,20 +26,20 @@
             {
               "key": "rodada-1",
               "title": "Para começar",
-              "rever": "Suba o dedo para tocar em O ou U. Depois volte à fileira do meio.",
+              "rever": "Suba até a fileira de O, U e P. Depois volte à fileira do meio.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                "hints": ["Suba o dedo para tocar em O ou U. Depois volte à fileira do meio."],
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": ["Suba até a fileira de O, U e P. Depois volte à fileira do meio."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "dg-ex-a-2-1",
                   "band": "explorador",
                   "title": "Olhe para cima",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                  "help": "Suba o dedo para tocar em O ou U. Depois volte à fileira do meio.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Suba até a fileira de O, U e P. Depois volte à fileira do meio.",
                   "apps": ["Digitação"],
                   "model": "desktop",
                   "data": [],
@@ -49,10 +49,10 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Suba uma fileira",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "tip": "Suba o dedo para tocar em O ou U. Depois volte à fileira do meio.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Suba até a fileira de O, U e P. Depois volte à fileira do meio.",
                       "done": [
                         {
                           "key": "digitou"
@@ -84,20 +84,20 @@
             {
               "key": "rodada-2",
               "title": "Outra sequência",
-              "rever": "Suba o dedo para tocar em O ou U. Depois volte à fileira do meio.",
+              "rever": "Suba até a fileira de O, U e P. Depois volte à fileira do meio.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                "hints": ["Suba o dedo para tocar em O ou U. Depois volte à fileira do meio."],
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": ["Suba até a fileira de O, U e P. Depois volte à fileira do meio."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "dg-ex-a-2-2",
                   "band": "explorador",
                   "title": "Olhe para cima",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                  "help": "Suba o dedo para tocar em O ou U. Depois volte à fileira do meio.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Suba até a fileira de O, U e P. Depois volte à fileira do meio.",
                   "apps": ["Digitação"],
                   "model": "desktop",
                   "data": [],
@@ -107,10 +107,10 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Suba uma fileira",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "tip": "Suba o dedo para tocar em O ou U. Depois volte à fileira do meio.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Suba até a fileira de O, U e P. Depois volte à fileira do meio.",
                       "done": [
                         {
                           "key": "digitou"
@@ -142,20 +142,20 @@
             {
               "key": "rodada-3",
               "title": "Última rodada",
-              "rever": "Suba o dedo para tocar em O ou U. Depois volte à fileira do meio.",
+              "rever": "Suba até a fileira de O, U e P. Depois volte à fileira do meio.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                "hints": ["Suba o dedo para tocar em O ou U. Depois volte à fileira do meio."],
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": ["Suba até a fileira de O, U e P. Depois volte à fileira do meio."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "dg-ex-a-2-3",
                   "band": "explorador",
                   "title": "Olhe para cima",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                  "help": "Suba o dedo para tocar em O ou U. Depois volte à fileira do meio.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Suba até a fileira de O, U e P. Depois volte à fileira do meio.",
                   "apps": ["Digitação"],
                   "model": "desktop",
                   "data": [],
@@ -165,10 +165,10 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Suba uma fileira",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "tip": "Suba o dedo para tocar em O ou U. Depois volte à fileira do meio.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Suba até a fileira de O, U e P. Depois volte à fileira do meio.",
                       "done": [
                         {
                           "key": "digitou"

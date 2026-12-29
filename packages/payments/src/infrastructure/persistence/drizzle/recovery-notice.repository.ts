@@ -6,6 +6,7 @@ import type {
   RecoveryNoticeRepository,
   RecoveryNoticeSnapshot,
 } from '../../../domain/subscription-recovery/recovery-notice.port'
+import { recoveryDue } from '../../../domain/subscription-recovery/recovery-policy'
 import type { RecoveryLease } from '../../../domain/subscription-recovery/recovery-repository.port'
 import { ConcurrencyConflictError } from './concurrency.error'
 import type { Database } from './db'
@@ -125,7 +126,7 @@ export class DrizzleRecoveryNoticeRepository implements RecoveryNoticeRepository
         input.now < item.deadlineAt &&
         item.policy.reminderDays.includes(input.day) &&
         input.day > item.lastReminderDay &&
-        input.now.getTime() >= item.initialNoticeAcceptedAt.getTime() + input.day * 86_400_000
+        input.now >= recoveryDue(item.policy, item.initialNoticeAcceptedAt, input.day)
       const closed =
         input.day === 0 &&
         ((input.purpose === 'RECOVERED' && item.state === 'RECOVERED') ||

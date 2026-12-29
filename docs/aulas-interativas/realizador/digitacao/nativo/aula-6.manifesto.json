@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos. Comece com “R$ 8,50”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos. Comece com “R$ 8,50”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "instructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos."
                 ],
@@ -40,7 +40,7 @@
                   "id": "dg-rl-a-6-1",
                   "band": "realizador",
                   "title": "Recibo",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -51,9 +51,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Revise os centavos",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos.",
                       "done": [
                         {
@@ -90,7 +90,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos."
                 ],
@@ -100,7 +100,7 @@
                   "id": "dg-rl-a-6-2",
                   "band": "realizador",
                   "title": "Recibo",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -111,9 +111,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Revise os centavos",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos.",
                       "done": [
                         {
@@ -150,7 +150,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos."
                 ],
@@ -160,7 +160,7 @@
                   "id": "dg-rl-a-6-3",
                   "band": "realizador",
                   "title": "Recibo",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -171,9 +171,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Revise os centavos",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos.",
                       "done": [
                         {

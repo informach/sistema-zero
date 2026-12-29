@@ -1,0 +1,78 @@
+@layer components {
+  .kz-item.kz-escolha-projeto {
+    padding-block: calc(var(--fx-vao) * 0.6);
+  }
+  .kz-escolha-projeto .kz-item__texto > .kz-apoio {
+    margin-top: calc(var(--fx-apoio) * 0.2);
+  }
+  /* No celular a ação vem depois do balão. A subgrade a encaixa entre
+     o texto e o Ouvir nas telas maiores, sem duplicar o link. */
+  .kz-ponte {
+    display: grid;
+    justify-items: start;
+    gap: var(--fx-vao);
+  }
+  .kz-ponte .kz-balao__caixa {
+    font-size: var(--fx-texto);
+  }
+  .kz-ponte .kz-balao__texto {
+    font-size: 1.1em;
+    line-height: 1.28;
+    gap: 0;
+  }
+  @media (width >= 40rem) {
+    .kz-ponte {
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+      align-items: center;
+      justify-items: stretch;
+      gap: calc(var(--fx-texto) * 0.7);
+    }
+    .kz-ponte .kz-figura {
+      margin-inline-end: calc(1.125rem - var(--fx-texto) * 0.7);
+    }
+    .kz-ponte .kz-balao {
+      gap: inherit;
+    }
+    .kz-ponte .kz-balao,
+    .kz-ponte .kz-balao__caixa {
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-row: 1;
+      grid-column: 1 / -1;
+    }
+    .kz-ponte .kz-balao__caixa {
+      grid-column: 2 / -1;
+    }
+    .kz-ponte .kz-balao__caixa > .kz-ouvir {
+      grid-column: 3;
+    }
+    .kz-ponte > .kz-botao {
+      grid-row: 1;
+      grid-column: 3;
+      z-index: 1;
+    }
+  }
+  @media (22rem <= width < 40rem) {
+    .kz-ponte .kz-balao:not(.kz-balao--cima) {
+      gap: 1.125rem;
+    }
+    .kz-ponte .kz-balao:not(.kz-balao--cima) > .kz-figura {
+      width: var(--fx-zappy);
+      height: var(--fx-zappy);
+    }
+  }
+  @media (40rem <= width < 80rem) {
+    :is([data-band="construtor"], [data-band="inventor"])
+      .kz-cabecalho__lado:has(.kz-novo-projeto) {
+      margin-inline-end: calc(1.125rem - var(--fx-icone) * 0.6);
+    }
+  }
+  @media (width < 40rem) {
+    .kz-cabecalho:has(.kz-novo-projeto) > .kz-linha {
+      row-gap: 0;
+    }
+    .kz-cabecalho .kz-cabecalho__lado:has(.kz-novo-projeto) {
+      margin-block-start: 0.875rem;
+    }
+  }
+}

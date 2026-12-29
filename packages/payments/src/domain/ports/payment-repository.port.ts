@@ -1,4 +1,5 @@
 import type { PaymentAggregate } from '../payment/payment.aggregate'
+import type { VerifiedCycle } from '../subscription/billing-origin'
 
 export interface ClaimedCharge {
   payment: PaymentAggregate
@@ -14,6 +15,7 @@ export interface ClaimedCharge {
  * nem seja publicado sem que o estado tenha sido persistido.
  */
 export interface PaymentRepository {
+  listVerifiedCycles(subscriptionId: string, consumerId: string): Promise<VerifiedCycle[]>
   save(payment: PaymentAggregate): Promise<void>
   findById(id: string): Promise<PaymentAggregate | null>
   findByIdempotencyKey(consumerId: string, idempotencyKey: string): Promise<PaymentAggregate | null>

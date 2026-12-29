@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual. Comece com “lado = 4”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual. Comece com “lado = 4”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "instructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual."
                 ],
@@ -40,7 +40,7 @@
                   "id": "dg-aq-a-7-1",
                   "band": "arquiteto",
                   "title": "Variáveis",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -51,9 +51,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Isole o sinal de igual",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
                       "done": [
                         {
@@ -90,7 +90,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual."
                 ],
@@ -100,7 +100,7 @@
                   "id": "dg-aq-a-7-2",
                   "band": "arquiteto",
                   "title": "Variáveis",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -111,9 +111,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Isole o sinal de igual",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
                       "done": [
                         {
@@ -150,7 +150,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual."
                 ],
@@ -160,7 +160,7 @@
                   "id": "dg-aq-a-7-3",
                   "band": "arquiteto",
                   "title": "Variáveis",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -171,9 +171,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Isole o sinal de igual",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
                       "done": [
                         {

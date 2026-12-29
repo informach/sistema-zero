@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.digitacao",
   "key": "digitacao-realizador-desafio-final",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "library": {
     "slug": "digitacao-realizador-desafio-final",
     "title": "Digitação · Realizador · Desafio final",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "rl.digitacao.4.1",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Pedido confirmado",
         "description": "Confirmar uma entrega com data, hora e preço.",
@@ -65,15 +65,15 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Leia como cliente. Confira qual serviço foi marcado, quando será feito e quanto custa."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Leia como cliente. Confira qual serviço foi marcado, quando será feito e quanto custa."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Leia como cliente. Confira qual serviço foi marcado, quando será feito e quanto custa.",
+          "Observe a ordem dos toques nas três rodadas. Leia como cliente. Confira qual serviço foi marcado, quando será feito e quanto custa.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -94,7 +94,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Leia como cliente. Confira qual serviço foi marcado, quando será feito e quanto custa."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -108,7 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Leia como cliente. Confira qual serviço foi marcado, quando será feito e quanto custa."
                     ],
@@ -118,7 +118,7 @@
                       "id": "dg-rl-b-4-1-1",
                       "band": "realizador",
                       "title": "Pedido confirmado",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Leia como cliente. Confira qual serviço foi marcado, quando será feito e quanto custa.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -129,9 +129,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confirme o serviço",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Leia como cliente. Confira qual serviço foi marcado, quando será feito e quanto custa.",
                           "done": [
                             {
@@ -180,7 +180,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Leia como cliente. Confira qual serviço foi marcado, quando será feito e quanto custa."
                     ],
@@ -190,7 +190,7 @@
                       "id": "dg-rl-b-4-1-2",
                       "band": "realizador",
                       "title": "Pedido confirmado",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Leia como cliente. Confira qual serviço foi marcado, quando será feito e quanto custa.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -201,9 +201,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Indique data e hora",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Leia como cliente. Confira qual serviço foi marcado, quando será feito e quanto custa.",
                           "done": [
                             {
@@ -215,7 +215,7 @@
                       "typing": {
                         "level": 4,
                         "round": 2,
-                        "phrase": "Dia 8 às 13:30."
+                        "phrase": "08/11 às 13:30."
                       }
                     },
                     "solution": {
@@ -228,8 +228,8 @@
                           "hint": "Complete a sequência e volte à atividade."
                         }
                       ],
-                      "example": [["digitar", "Dia 8 às 13:30."]],
-                      "explanation": "Você digitou “Dia 8 às 13:30.” na ordem certa."
+                      "example": [["digitar", "08/11 às 13:30."]],
+                      "explanation": "Você digitou “08/11 às 13:30.” na ordem certa."
                     }
                   }
                 },
@@ -252,7 +252,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Leia como cliente. Confira qual serviço foi marcado, quando será feito e quanto custa."
                     ],
@@ -262,7 +262,7 @@
                       "id": "dg-rl-b-4-1-3",
                       "band": "realizador",
                       "title": "Pedido confirmado",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Leia como cliente. Confira qual serviço foi marcado, quando será feito e quanto custa.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -273,9 +273,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Informe o preço",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Leia como cliente. Confira qual serviço foi marcado, quando será feito e quanto custa.",
                           "done": [
                             {
@@ -301,7 +301,7 @@
                         }
                       ],
                       "example": [["digitar", "Total de R$ 89,90."]],
-                      "explanation": "Você digitou “Total de R$ 89,90.” na ordem certa."
+                      "explanation": "Confirmação pronta! O cliente já pode conferir a data, o horário e o preço."
                     }
                   }
                 },
@@ -340,7 +340,7 @@
               "objective": "Confirmar uma entrega com data, hora e preço.",
               "prerequisites": ["Ter praticado o nível Avançado."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Leia como cliente. Confira qual serviço foi marcado, quando será feito e quanto custa."
               ],
               "rubricVersion": 1

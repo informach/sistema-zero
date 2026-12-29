@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos. Comece com “03/08”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras. Comece com “03/08”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "instructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -26,13 +26,13 @@
             {
               "key": "rodada-1",
               "title": "Para começar",
-              "rever": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.",
+              "rever": "Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
-                  "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos."
+                  "Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras."
                 ],
                 "config": {
                   "mechanic": "simulador",
@@ -40,8 +40,8 @@
                   "id": "dg-rl-a-4-1",
                   "band": "realizador",
                   "title": "Agenda do mês",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                  "help": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras.",
                   "apps": ["Digitação"],
                   "model": "desktop",
                   "data": [],
@@ -51,10 +51,10 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Separe com barras",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "tip": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras.",
                       "done": [
                         {
                           "key": "digitou"
@@ -86,13 +86,13 @@
             {
               "key": "rodada-2",
               "title": "Outra sequência",
-              "rever": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.",
+              "rever": "Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
-                  "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos."
+                  "Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras."
                 ],
                 "config": {
                   "mechanic": "simulador",
@@ -100,8 +100,8 @@
                   "id": "dg-rl-a-4-2",
                   "band": "realizador",
                   "title": "Agenda do mês",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                  "help": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras.",
                   "apps": ["Digitação"],
                   "model": "desktop",
                   "data": [],
@@ -111,10 +111,10 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Separe com barras",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "tip": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras.",
                       "done": [
                         {
                           "key": "digitou"
@@ -146,13 +146,13 @@
             {
               "key": "rodada-3",
               "title": "Última rodada",
-              "rever": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.",
+              "rever": "Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
-                  "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos."
+                  "Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras."
                 ],
                 "config": {
                   "mechanic": "simulador",
@@ -160,8 +160,8 @@
                   "id": "dg-rl-a-4-3",
                   "band": "realizador",
                   "title": "Agenda do mês",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                  "help": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras.",
                   "apps": ["Digitação"],
                   "model": "desktop",
                   "data": [],
@@ -171,10 +171,10 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Separe com barras",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "tip": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras.",
                       "done": [
                         {
                           "key": "digitou"

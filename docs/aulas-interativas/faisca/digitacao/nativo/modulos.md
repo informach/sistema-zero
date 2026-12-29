@@ -4,7 +4,7 @@
 
 **Descrição curta:** Ache a tecla igual e ouça o Zappy. Toque nos números no ritmo que quiser.
 
-**Descrição longa:** Ache a tecla igual e ouça o Zappy. Toque nos números no ritmo que quiser. Veja o que se repete e toque na ordem. Repita as três sequências para completar a senha. São nove aulas no computador simulado. Pratique no seu ritmo, com ajuda para encontrar as teclas.
+**Descrição longa:** Ache a tecla igual e ouça o Zappy. Toque nos números no ritmo que quiser. Veja o que se repete e toque na ordem. Repita as três sequências para completar a senha. São nove aulas com prática de digitação. Pratique no seu ritmo, com ajuda para encontrar as teclas.
 
 ## Módulo 1 · As vogais do Zappy
 
