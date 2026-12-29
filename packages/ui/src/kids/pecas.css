@@ -9011,6 +9011,7 @@
     display: none;
   }
   .kz-recados-acoes .kz-item {
+    border-radius: var(--fx-raio-carta);
     padding: calc(var(--fx-vao) * 0.6);
   }
   .kz-recados-acoes .kz-item > .kz-ladrilho {
