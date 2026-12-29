@@ -38,6 +38,11 @@ const ANTIGA = {
   releaseId: '2026-12-24-multiplayer-raylib-1',
   manifestSha256: '5b2c99712c42dc4d89c3e8d1d082250dd80437d6c21075f63bfa5f4e6d79ce38',
 }
+/** A release seguinte (Members com a política 0b3c18bb desde 29/12, 19:3x UTC). */
+const ESCOLA = {
+  releaseId: '2026-12-29-multiplayer-escola-1',
+  manifestSha256: '083c08fe76cc89875617b73c1e8f5945f25b8f29af8169454c01eb90cdba782a',
+}
 const RAIZ_DO_REPO = fileURLToPath(new URL('../../..', import.meta.url))
 const SALA_MINUTOS = Number(process.env.ACEITE_SALA_ABERTA_MIN ?? '10')
 
@@ -119,6 +124,7 @@ test('aceite MP-22 na staging: release Python, salas e objetivos', async ({ brow
     ['healthz', '/healthz'],
     ['nova', `/v1/runtime-deployments/${NOVA.manifestSha256}`],
     ['antiga', `/v1/runtime-deployments/${ANTIGA.manifestSha256}`],
+    ['escola', `/v1/runtime-deployments/${ESCOLA.manifestSha256}`],
   ] as const) {
     const inicio = performance.now()
     const r = await fetch(`${WORKER}${caminho}`)
@@ -135,7 +141,22 @@ test('aceite MP-22 na staging: release Python, salas e objetivos', async ({ brow
   const equipe = await novaPessoa(browser, 'equipe')
   await entrarNoKids(contas, equipe, await codigoDeAcesso(contas, admin, equipePerfil, 'equipe'))
   tempos.equipe_abrir_estudio_ms = await abrirEstudio(equipe.page, contas.kids)
-  const opcoesEquipe = await bff(equipe.page, '/api/studio/free-options')
+  // O Members de staging estava reiniciando com a política nova (0b3c18bb, doze hosts, a release
+  // da escola): espera ela chegar (até 10 min) antes das leituras, sem aceitar resposta de erro.
+  let opcoesEquipe = await bff(equipe.page, '/api/studio/free-options')
+  const esperaDoMembers = performance.now()
+  while (
+    performance.now() - esperaDoMembers < 600_000 &&
+    (opcoesEquipe.status !== 200 ||
+      !JSON.stringify(opcoesEquipe.dados ?? {}).includes(ESCOLA.manifestSha256))
+  ) {
+    await equipe.page.waitForTimeout(20_000)
+    opcoesEquipe = await bff(equipe.page, '/api/studio/free-options')
+  }
+  registrar('members-com-a-politica-nova', {
+    escolaNoCatalogo: JSON.stringify(opcoesEquipe.dados ?? {}).includes(ESCOLA.manifestSha256),
+    esperaMs: Math.round(performance.now() - esperaDoMembers),
+  })
   const catalogoKids = politicas(opcoesEquipe.dados as Json | null)
   registrar('opcoes-livres-kids', {
     quem: 'equipe',
@@ -151,8 +172,12 @@ test('aceite MP-22 na staging: release Python, salas e objetivos', async ({ brow
   registrar('novo-projeto', { quem: 'equipe', controles: opcoesDoDialogo })
   await dialogo.getByRole('button', { name: 'Agora não' }).click()
 
+  // A sdk-1 no catálogo: ativa, ou retirada se a release da escola já entrou como a ativa.
+  const ativas = catalogoKids.filter((p) => p.status === 'active').map((p) => p.releaseId)
   const ativaNoCatalogo = catalogoKids.some(
-    (p) => p.manifest === NOVA.manifestSha256 && p.status === 'active',
+    (p) =>
+      p.manifest === NOVA.manifestSha256 &&
+      (p.status === 'active' || (p.status === 'retired' && ativas.includes(ESCOLA.releaseId))),
   )
   const antigaNoCatalogo = catalogoKids.some(
     (p) => p.manifest === ANTIGA.manifestSha256 && p.status === 'retired',
@@ -165,6 +190,7 @@ test('aceite MP-22 na staging: release Python, salas e objetivos', async ({ brow
     ['nova', NOVA],
     ['antiga-24-12', ANTIGA],
     ['salva-25-10', null],
+    ['escola', ESCOLA],
   ] as const) {
     const sujeito = sujeitoTurtle(release)
     const revisao = createHash('sha256').update(JSON.stringify(sujeito)).digest('hex')
@@ -208,7 +234,12 @@ test('aceite MP-22 na staging: release Python, salas e objetivos', async ({ brow
       : 'falhou',
     {
       worker: worker.nova,
-      catalogoDoMembersNoKids: { novaAtiva: ativaNoCatalogo },
+      catalogoDoMembersNoKids: {
+        sdk1NoCatalogo: ativaNoCatalogo,
+        ativas,
+        politicas: catalogoKids.length,
+      },
+      escola: { worker: worker.escola, autorizacao: execucao.escola },
       autorizacao: n,
       telaDoKids: { canCreatePython: opcoesEquipe.dados?.canCreatePython ?? null, opcoesDoDialogo },
     },
@@ -322,6 +353,149 @@ test('aceite MP-22 na staging: release Python, salas e objetivos', async ({ brow
     const antigo = resultados['2-projeto-python-antigo']
     if (antigo) antigo.evidencia = { ...(antigo.evidencia as Json), mural: pythonNoMural }
   }
+
+  // ── MP-38/44, seção 6: o Mundo 3D com o cenário do Molda, a água e o Mundo 3D do Pro, criados
+  // pela própria conta da equipe. A aba "Jogar junto" do editor pede a chave "Abrir salas" do
+  // perfil: o responsável (a própria conta admin de teste) liga e, no fim, volta como estava.
+  const mp38: Json = { inicio: new Date().toISOString() }
+  const caminhoDaChave = `/members/parents/children/${equipePerfil.profileId}/controls`
+  const lida = await borda(contas, 'GET', caminhoDaChave, undefined, admin)
+  const antes = objeto(lida.dados?.controls) ? lida.dados.controls : null
+  mp38.chaveAntes = antes
+    ? {
+        multiplayerHost: antes.multiplayerHost,
+        multiplayerParticipate: antes.multiplayerParticipate,
+      }
+    : { status: lida.status }
+  let ligou = false
+  const editor = equipe.page
+  try {
+    if (antes && antes.multiplayerHost !== true) {
+      const r = await borda(contas, 'PUT', caminhoDaChave, { multiplayerHost: true }, admin)
+      ligou = r.status === 200
+      mp38.ligarChave = r.status
+    }
+    await abrirEstudio(editor, contas.kids)
+    await editor.getByRole('button', { name: 'Novo projeto' }).click()
+    const novo = editor.getByRole('dialog')
+    await expect(novo).toBeVisible()
+    const mais = novo.getByRole('button', { name: 'Mais criações' })
+    if (await mais.isVisible().catch(() => false)) await mais.click()
+    mp38.pontosDePartida = await controles(editor, '[role="dialog"]')
+    await foto(editor, 'mp38-1-pontos-de-partida')
+    const mundo = novo.getByRole('button', { name: /^Mundo 3D/ })
+    if (!(await mundo.isVisible().catch(() => false))) {
+      mp38.mundo3d = 'o "Novo projeto" da equipe não oferece o Mundo 3D'
+      await novo.getByRole('button', { name: 'Agora não' }).click()
+    } else {
+      await mundo.click()
+      const inicio = performance.now()
+      await novo.getByRole('button', { name: 'Criar e abrir' }).click()
+      await expect(editor.getByRole('button', { name: /Mais blocos/ }).first()).toBeVisible({
+        timeout: 120_000,
+      })
+      tempos.mp38_criar_mundo3d_ate_editor_ms = Math.round(performance.now() - inicio)
+      await foto(editor, 'mp38-2-mundo3d-no-editor')
+      const abas = async () =>
+        editor
+          .getByRole('tab')
+          .evaluateAll((els) => els.map((e) => (e.textContent ?? '').trim()).filter(Boolean))
+      mp38.abasAntes = await abas()
+      await editor
+        .getByRole('button', { name: /Mais blocos/ })
+        .first()
+        .click()
+      await editor.waitForTimeout(3_000)
+      await foto(editor, 'mp38-3-mais-blocos')
+      // Cada extensão oferecida e o botão de pôr no jogo (o texto do cartão, sem a descrição longa).
+      const oferta = await editor.evaluate(() =>
+        [...document.querySelectorAll('button')]
+          .filter((b) => /Pôr no meu jogo|Tirar do jogo/.test(b.textContent ?? ''))
+          .map((b) => {
+            let cartao: HTMLElement | null = b
+            for (let i = 0; i < 4 && cartao?.parentElement; i++) cartao = cartao.parentElement
+            return `${(b.textContent ?? '').trim()} :: ${(cartao?.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 90)}`
+          }),
+      )
+      mp38.extensoesOferecidas = oferta
+      const multiplayer = editor
+        .locator('div, li, article, section')
+        .filter({ hasText: /Multiplayer/ })
+        .filter({ has: editor.getByRole('button', { name: 'Pôr no meu jogo' }) })
+        .last()
+      if (await multiplayer.isVisible().catch(() => false)) {
+        await multiplayer.getByRole('button', { name: 'Pôr no meu jogo' }).click()
+        await editor.waitForTimeout(3_000)
+        mp38.multiplayerPosto = true
+      } else mp38.multiplayerPosto = 'o Multiplayer não aparece em "Mais blocos" para a equipe'
+      await editor.keyboard.press('Escape')
+      mp38.molda = (await controles(editor)).filter((c) => /Molda|cenário|Cenário/.test(c))
+      mp38.abasDepois = await abas()
+      mp38.pro = (await controles(editor)).filter((c) => /\bPro\b/.test(c))
+      const jogarJunto = editor.getByRole('tab', { name: 'Jogar junto' })
+      const quatro = editor.getByRole('tab', { name: 'Quatro jogadores' })
+      mp38.quatroJogadores = await quatro.isVisible().catch(() => false)
+      mp38.jogarJunto = await jogarJunto.isVisible().catch(() => false)
+      if (mp38.jogarJunto === true) {
+        await jogarJunto.click()
+        const painel = editor.locator('[data-multiplayer-online]').first()
+        await expect(painel).toBeVisible({ timeout: 30_000 })
+        const marcaDoWorker = equipe.rede.length
+        const abrirSala = painel.getByRole('button', { name: 'Abrir a sala online' })
+        await expect(abrirSala).toBeVisible({ timeout: 30_000 })
+        const t0 = performance.now()
+        mp38.salaPedidaUtc = new Date().toISOString()
+        await abrirSala.click()
+        await expect
+          .poll(async () => (await painel.getAttribute('data-phase')) ?? '', { timeout: 120_000 })
+          .toMatch(/lobby|error|closed|refused/)
+          .catch(() => undefined)
+        mp38.fase = await painel.getAttribute('data-phase')
+        tempos.mp38_abrir_sala_mundo3d_ms = Math.round(performance.now() - t0)
+        mp38.painel = (await painel.innerText()).replace(/\s+/g, ' ').slice(0, 400)
+        mp38.workerNaSala = [
+          ...new Set(
+            equipe.rede
+              .slice(marcaDoWorker)
+              .filter((l) => l.includes('/api/multiplayer/') || l.includes('workers.dev'))
+              .map((l) => l.replace(/[0-9a-f-]{36}|[0-9A-Z]{26}/g, ':id')),
+          ),
+        ]
+        await foto(editor, 'mp38-4-sala-do-mundo3d')
+        const encerrar = painel.getByRole('button', { name: 'Encerrar a sala' })
+        if (await encerrar.isVisible().catch(() => false)) {
+          await editor.waitForTimeout(30_000)
+          await encerrar.click()
+          mp38.salaEncerradaUtc = new Date().toISOString()
+        }
+      }
+    }
+  } catch (erro) {
+    mp38.erro = String(erro).slice(0, 500)
+    await foto(editor, 'mp38-erro')
+  } finally {
+    if (ligou) {
+      const volta = await borda(contas, 'PUT', caminhoDaChave, { multiplayerHost: false }, admin)
+      mp38.chaveDeVolta = volta.status
+    }
+    mp38.fim = new Date().toISOString()
+  }
+  registrar('mp38-44', mp38)
+  const motivoDoLaboratorio =
+    'a aba "Quatro jogadores" só existe no laboratório da equipe (`multiplayerLab`), que o Kids só liga com catálogo `all`, e o perfil da equipe é sessão de estudante (catálogo `earned`)'
+  resultado(
+    'mp38-1-mundo3d-cenario-molda',
+    mp38.quatroJogadores === true ? 'passou' : 'nao-provado',
+    { ...mp38, motivo: mp38.quatroJogadores === true ? null : motivoDoLaboratorio },
+  )
+  resultado('mp38-2-agua-do-cenario', 'nao-provado', {
+    motivo: `pede a partida do laboratório com o cenário do Molda; ${motivoDoLaboratorio}`,
+  })
+  resultado('mp38-3-mundo3d-pro', 'nao-provado', {
+    motivo: motivoDoLaboratorio,
+    pro: mp38.pro ?? null,
+    salaDoMundo3d: mp38.fase ?? null,
+  })
 
   // ── 3 e 4. Sala online com duas pessoas (o jogo guardado da equipe) e o tempo de entrar.
   // O jogo guardado na conta da equipe: o Jogo 2D do laboratório do Multiplayer ("Coleta da família").
