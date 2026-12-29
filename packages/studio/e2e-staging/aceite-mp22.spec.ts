@@ -514,8 +514,26 @@ test('aceite MP-22 na staging: release Python, salas e objetivos', async ({ brow
         }
         if (room?.roomId) {
           const sala = String(room.roomId)
-          for (const rota of ['jogo', 'jogo-pro']) {
-            const r = await pedir(`/api/multiplayer/salas/${sala}/${rota}`, 'GET')
+          // A equipe toma o lugar de autora (a entrada do painel) e lê o jogo da sala: o Jogo do
+          // Clássico (GET /jogo) e, no Pro, o jogo compilado no studio-runtime (POST /jogo-pro).
+          const geracao = Number(room.generation)
+          const entrada = await pedir(`/api/multiplayer/salas/${sala}/entrada`, 'POST', {
+            generation: geracao,
+          })
+          saida.entrada = {
+            status: entrada.status,
+            ms: entrada.ms,
+            codigo: (entrada.dados?.error as Record<string, unknown> | undefined)?.code ?? null,
+          }
+          for (const [rota, metodo] of [
+            ['jogo', 'GET'],
+            ['jogo-pro', 'POST'],
+          ] as const) {
+            const r = await pedir(
+              `/api/multiplayer/salas/${sala}/${rota}`,
+              metodo,
+              metodo === 'POST' ? { generation: geracao } : undefined,
+            )
             const e = (r.dados?.error ?? null) as Record<string, unknown> | null
             saida[rota] = {
               status: r.status,
@@ -545,10 +563,19 @@ test('aceite MP-22 na staging: release Python, salas e objetivos', async ({ brow
     'a aba "Quatro jogadores" só existe no laboratório da equipe (`multiplayerLab`), que o Kids só liga com catálogo `all`; o perfil da equipe é sessão de estudante (catálogo `earned`)'
   const salaDe = (caso: unknown) =>
     objeto(caso) && objeto(caso.sala) && objeto(caso.sala.criar) ? caso.sala.criar.status : null
-  resultado('mp38-1-mundo3d-cenario-molda', 'nao-provado', {
-    motivo: `${motivoDoLaboratorio}; o "Novo projeto" da equipe não oferece o Mundo 3D; o cenário do Molda pede uma cena do Molda na conta`,
-    salaDoMundo3dSemCenario: objeto(mp38.mundo3d) ? mp38.mundo3d.sala : null,
-  })
+  const classico = objeto(mp38.mundo3d) ? mp38.mundo3d : null
+  const jogoDoClassico =
+    objeto(classico?.sala) && objeto(classico.sala.jogo) ? classico.sala.jogo.status : null
+  resultado(
+    'mp38-1-mundo3d-cenario-molda',
+    salaDe(classico) === null || (salaDe(classico) === 201 && jogoDoClassico === 200)
+      ? 'nao-provado'
+      : 'falhou',
+    {
+      motivo: `${motivoDoLaboratorio}; o "Novo projeto" da equipe não oferece o Mundo 3D; o cenário do Molda pede uma cena do Molda na conta`,
+      salaDoMundo3dSemCenario: classico?.sala ?? null,
+    },
+  )
   resultado('mp38-2-agua-do-cenario', 'nao-provado', {
     motivo: `pede a partida do laboratório com o cenário do Molda; ${motivoDoLaboratorio}`,
   })
