@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+import { comApoiosAmpliados } from './fixtures/medir-apoios.mjs'
 import { conferirBotaoGrande } from './fixtures/medir-atalho.mjs'
 import { depois, esperar, percorrerTelas, tocar } from './fixtures/percorrer-telas.mjs'
 
@@ -416,7 +417,25 @@ const conferirRetorno =
 
 const ROTEIRO = [
   ['agenda', 'proposta', 'OficinasProposta', conferirDestaque],
-  ['agenda', 'cheia', 'Oficinas', esperar('Vamos fazer um robô')],
+  [
+    'agenda',
+    'cheia',
+    'Oficinas',
+    depois(esperar('Vamos fazer um robô'), async (page) => {
+      const faixa = await page.locator('html').getAttribute('data-band')
+      if (faixa === 'faisca' || faixa === 'explorador') return
+      const titulos = page.locator('.kz-agenda-encontros .kz-item__texto')
+      await titulos.first().waitFor()
+      const legiveis = async () => {
+        const estreitos = await titulos.evaluateAll((itens) =>
+          itens.filter((e) => e.clientWidth < 160).map((e) => e.innerText),
+        )
+        assert.deepEqual(estreitos, [], 'O selo comprimiu o título do encontro')
+      }
+      await legiveis()
+      await comApoiosAmpliados(page, legiveis)
+    }),
+  ],
   ['agenda', 'marcada', 'OficinasMarcada', esperar('O robô ganha uma missão')],
   [
     'agenda',
