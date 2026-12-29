@@ -11,6 +11,7 @@ import {
   Inbox,
   Keyboard,
   Landmark,
+  Lightbulb,
   Mail,
   Newspaper,
   PenLine,
@@ -26,10 +27,12 @@ import {
   Volume2,
 } from 'lucide-react'
 
+export const OFICINA = 'Oficina de Ideias'
 export type Programa = ProgramaDoComputador<AppDoComputador>
 type Rosto = [nome: string, icone: Programa['icone'], cor: Programa['cor']]
 
 const ROSTOS: Record<AppDoComputador, Rosto> = {
+  [OFICINA]: [OFICINA, Lightbulb, 'amarelo'],
   Arquivos: ['Arquivos', Folder, 'azul'],
   Navegador: ['Navegador', Globe, 'teal'],
   Digitação: ['Digitação', Keyboard, 'azul'],
@@ -61,6 +64,7 @@ const NA_FAISCA: Partial<Record<AppDoComputador, Rosto>> = {
 
 /** Como o Zappy chama a criança para o programa, da mesa ou de outro programa. */
 const ONDE: Record<AppDoComputador, string> = {
+  [OFICINA]: 'Abra a Oficina de Ideias.',
   Arquivos: 'Abra Arquivos.',
   Navegador: 'Abra o Navegador.',
   Digitação: 'Abra a Digitação.',
@@ -79,6 +83,7 @@ const ONDE: Record<AppDoComputador, string> = {
   Investimentos: 'Abra os Investimentos.',
 }
 const ONDE_NA_FAISCA: Partial<Record<AppDoComputador, string>> = {
+  [OFICINA]: 'Toque na Oficina de Ideias.',
   Digitação: 'Toque na Digitação.',
   Arquivos: 'Toque na Caixa.',
   Lixeira: 'Toque na Lixeira.',
@@ -103,4 +108,16 @@ export function convitePara(faixa: AgeBand, app: AppDoComputador, passo: string)
 export function programaDe(faixa: AgeBand, app: AppDoComputador): Programa {
   const [nome, icone, cor] = (faixa === 'faisca' && NA_FAISCA[app]) || ROSTOS[app]
   return { id: app, nome, icone, cor }
+}
+
+export function programasDoMenu(faixa: AgeBand, programas: readonly Programa[]) {
+  const menu = [...programas]
+  for (const app of ['Digitação', OFICINA] as const) {
+    if (!menu.some((p) => p.id === app)) menu.push(programaDe(faixa, app))
+  }
+  return menu
+}
+
+export function pratica(app: AppDoComputador | null) {
+  return app === 'Digitação' || app === OFICINA
 }

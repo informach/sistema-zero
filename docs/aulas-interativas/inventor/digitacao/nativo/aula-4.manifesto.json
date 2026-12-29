@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir. Comece com “Lote A1”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir. Comece com “Lote A1”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "instructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir."
                 ],
@@ -40,7 +40,7 @@
                   "id": "dg-iv-a-4-1",
                   "band": "inventor",
                   "title": "Nome da amostra",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -51,9 +51,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira o código",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir.",
                       "done": [
                         {
@@ -90,7 +90,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir."
                 ],
@@ -100,7 +100,7 @@
                   "id": "dg-iv-a-4-2",
                   "band": "inventor",
                   "title": "Nome da amostra",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -111,9 +111,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira o código",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir.",
                       "done": [
                         {
@@ -150,7 +150,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir."
                 ],
@@ -160,7 +160,7 @@
                   "id": "dg-iv-a-4-3",
                   "band": "inventor",
                   "title": "Nome da amostra",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -171,9 +171,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira o código",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir.",
                       "done": [
                         {

@@ -6,9 +6,9 @@
   "nome": "Digitação",
   "objetivo": "Ache a tecla igual e ouça o Zappy. Toque nos números no ritmo que quiser. Veja o que se repete e toque na ordem. Repita as três sequências para completar a senha.",
   "metas": [
-    "Passar de uma vogal para outra.",
-    "Seguir uma sequência de três números.",
-    "Repetir um par de vogais.",
+    "Localizar vogais, repetir uma tecla e alternar entre duas letras.",
+    "Reconhecer os números de 1 a 3 e seguir a ordem dos toques.",
+    "Identificar repetições e reproduzir padrões de até quatro toques.",
     "Reproduzir a senha de vogais e números em três partes."
   ],
   "cursos": [

@@ -26,7 +26,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "instructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -39,7 +39,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras."
                 ],
@@ -49,7 +49,7 @@
                   "id": "dg-aq-a-1-1",
                   "band": "arquiteto",
                   "title": "Referência tátil",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -60,9 +60,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Alinhe os punhos",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras.",
                       "done": [
                         {
@@ -99,7 +99,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras."
                 ],
@@ -109,7 +109,7 @@
                   "id": "dg-aq-a-1-2",
                   "band": "arquiteto",
                   "title": "Referência tátil",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -120,9 +120,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Alinhe os punhos",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras.",
                       "done": [
                         {
@@ -159,7 +159,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras."
                 ],
@@ -169,7 +169,7 @@
                   "id": "dg-aq-a-1-3",
                   "band": "arquiteto",
                   "title": "Referência tátil",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -180,9 +180,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Alinhe os punhos",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras.",
                       "done": [
                         {

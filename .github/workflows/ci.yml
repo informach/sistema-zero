@@ -1234,6 +1234,211 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  # MP-49 (simulado, 28/12/2026): o botão "Baixar o código" do editor de verdade no Chromium, no
+  # Firefox e no WebKit, um projeto Python com o Multiplayer de cada motor. O spec recebe o
+  # download, confere o nome, o tamanho, o partida.json, o versao.json, os hashes e a biblioteca, e
+  # guarda os zips; o passo seguinte roda ESSES zips (servidor e quatro computadores, com o quinto
+  # recusado), não um pacote montado à parte. Os zips seguem para a rede de casa (Docker) e o Mac.
+  multiplayer-baixar-fonte:
+    name: multiplayer-baixar-fonte
+    needs: [multiplayer-kernel, ci-sandbox]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+
+      - name: Preparar fontes Ubuntu assinadas antes das instalações
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Instalar Chromium, Firefox e WebKit do Playwright
+        working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium firefox webkit
+
+      # Os pacotes baixados rodam com janela (Turtle e Raylib): tela virtual e OpenGL do Mesa.
+      - name: Tela virtual e OpenGL por software para os jogos baixados
+        run: sudo apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri libglx-mesa0 mesa-utils
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ github.sha }}
+          path: .cache/multiplayer-sim
+      - name: Conferir o kernel recebido para os ensaios
+        run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
+
+      # O CPython exato do compilador das regras (analisador Python) e dos jogos baixados.
+      - uses: actions/setup-python@v5
+        id: python-analisador
+        with:
+          python-version: '3.14.2'
+
+      - name: Reutilizar o Pyodide verificado nesta execução
+        if: needs.ci-sandbox.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: studio-python-vendor-${{ github.sha }}
+          path: .cache/studio-python-runtime/vendor
+
+      - name: Release de QA do Python com o Multiplayer
+        working-directory: packages/studio
+        run: |
+          out=$(bun --no-env-file e2e-runtime/fixtures/multiplayer-python-authoring/release.ts | tail -n 1)
+          node -e '
+            const r = JSON.parse(process.argv[1]); const path = require("node:path")
+            const lines = [
+              "PYTHON_PROBE_DISTRIBUTION_DIRECTORY=" + path.resolve(r.directory),
+              "PYTHON_PROBE_DISTRIBUTION_SHA256=" + r.hash,
+              "PYTHON_PROBE_RELEASE_FILE=" + path.resolve(r.release),
+              "PYTHON_PROBE_RELEASE_MANIFEST_SHA256=" + r.releaseHash,
+            ]
+            require("node:fs").appendFileSync(process.env.GITHUB_ENV, lines.join("\n") + "\n")
+          ' "$out"
+
+      - name: Os jogos dos cinco motores para o editor
+        working-directory: packages/studio
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/.cache/mp49-baixados"
+          bun --no-env-file e2e-runtime/fixtures/multiplayer-python-download/fontes.ts "$GITHUB_WORKSPACE/.cache/mp49-baixados/fontes.json"
+
+      - name: Baixar o código no Chromium, no Firefox e no WebKit
+        working-directory: packages/studio
+        env:
+          STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
+          MP49_FONTES: ${{ github.workspace }}/.cache/mp49-baixados/fontes.json
+          MP49_BAIXADOS: ${{ github.workspace }}/.cache/mp49-baixados/zips
+        run: bunx playwright test --config playwright.python-multiplayer-download.config.ts
+
+      - name: Guardar os zips baixados
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: multiplayer-baixados-${{ github.sha }}
+          path: .cache/mp49-baixados
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Instalar o wasmtime do pacote local (com hashes)
+        run: 'python -m pip install --only-binary=:all: --require-hashes -r packages/multiplayer-python/pacote/requisitos-multiplayer.txt'
+
+      - name: Rodar os zips baixados (servidor e quatro computadores, quinto recusado)
+        env:
+          STUDIO_MULTIPLAYER_PYTHON: python
+        run: |
+          mkdir -p .cache/multiplayer-baixar-fonte
+          xvfb-run -a -s "-screen 0 1280x1024x24" bun --no-env-file scripts/test-local-multiplayer.ts --python python \
+            --baixados .cache/mp49-baixados/zips --pasta "$RUNNER_TEMP/mp49-baixados" \
+            --relatorio .cache/multiplayer-baixar-fonte/ubuntu-24.04.json
+
+      - name: Publicar o diagnóstico e o relatório
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: multiplayer-baixar-fonte-${{ github.sha }}
+          path: |
+            .cache/multiplayer-baixar-fonte
+            .cache/python-multiplayer-download-browser
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # MP-49 (simulado): quatro computadores numa rede de casa sem internet. Quatro contêineres numa
+  # rede Docker interna (sem rota para fora), cada um com a sua cópia do zip que o Chromium baixou
+  # (pygame-ce); o pc1 abre a sala e todos entram pelo IP da rede de casa; a rede do pc3 cai e
+  # volta; o hash público que cada computador recalcula bate com o do kernel em cada tick.
+  multiplayer-rede-de-casa:
+    name: multiplayer-rede-de-casa
+    needs: [multiplayer-baixar-fonte]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile --ignore-scripts
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-baixados-${{ github.sha }}
+          path: .cache/mp49-baixados
+      - name: Quatro computadores numa rede Docker interna, com queda e volta
+        run: >-
+          bun --no-env-file scripts/multiplayer/rede-de-casa.ts
+          --pacote .cache/mp49-baixados/zips/chromium/python-pygame.zip
+          --pasta .cache/multiplayer-rede-de-casa
+          --relatorio .cache/multiplayer-rede-de-casa/relatorio.json
+      - name: Guardar o relatório e os registros
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: multiplayer-rede-de-casa-${{ github.sha }}
+          path: |
+            .cache/multiplayer-rede-de-casa/relatorio.json
+            .cache/multiplayer-rede-de-casa/registros
+            .cache/multiplayer-rede-de-casa/saidas
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # MP-49 (simulado): o Raylib 2D e o 3D com janela num Mac (macos-latest), dos zips que o WebKit (o
+  # motor do Safari) baixou: sala com dois jogadores, cada janela guarda um quadro com o desenho da
+  # criança. O runner não tem placa de vídeo e o GLFW do raylib pede OpenGL acelerado: o ambiente do
+  # jogo recebe o OpenGL por software da Apple (`testes/mac_gl_por_software.py`); janela, contexto,
+  # raylib e GLFW são os de verdade.
+  multiplayer-raylib-mac:
+    name: multiplayer-raylib-mac
+    needs: [multiplayer-baixar-fonte]
+    runs-on: macos-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.2'
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-baixados-${{ github.sha }}
+          path: .cache/mp49-baixados
+      - name: Raylib 2D e 3D com janela, sala com dois jogadores
+        env:
+          STUDIO_MULTIPLAYER_PYTHON: python
+        run: |
+          mkdir -p .cache/multiplayer-raylib-mac
+          bun --no-env-file scripts/test-local-multiplayer.ts --python python \
+            --baixados .cache/mp49-baixados/zips --navegadores webkit \
+            --motores python-raylib-2d,python-raylib-3d --jogadores 2 --gl-por-software-mac \
+            --quadros .cache/multiplayer-raylib-mac/quadros --pasta "$RUNNER_TEMP/mp49-mac" \
+            --relatorio .cache/multiplayer-raylib-mac/macos-latest.json
+      - name: Guardar o relatório e os quadros
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: multiplayer-raylib-mac-${{ github.sha }}
+          path: .cache/multiplayer-raylib-mac
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
+
   studio-storage-macos:
     name: studio-storage-macos
     runs-on: macos-latest
@@ -2561,8 +2766,9 @@ jobs:
   deploy-staging:
     name: deploy-staging
     # MP-60: as provas do Multiplayer que a produção exige (`productionMultiplayerProofs`) também
-    # seguram a staging: navegador, modos, Python e aparelhos entram ao lado do pacote local.
-    needs: [ci, arquipelago, studio-python-extensions, multiplayer-pacote-local, desktop-windows, studio-storage-macos, community-kids-e2e, community-kids-telas, community-kids-scenes, virada-browser, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-firefox-required, studio-e2e-firefox-webgl, studio-e2e-webkit, multiplayer-kernel, members-image, molda-cenarios-e2e, multiplayer-online-browser, multiplayer-online-modos, multiplayer-python-browser, multiplayer-dispositivos]
+    # seguram a staging: navegador, modos, Python e aparelhos entram ao lado do pacote local (e do
+    # botão Baixar, da rede de casa e do Raylib com janela no Mac, MP-49 simulado).
+    needs: [ci, arquipelago, studio-python-extensions, multiplayer-pacote-local, multiplayer-baixar-fonte, multiplayer-rede-de-casa, multiplayer-raylib-mac, desktop-windows, studio-storage-macos, community-kids-e2e, community-kids-telas, community-kids-scenes, virada-browser, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-firefox-required, studio-e2e-firefox-webgl, studio-e2e-webkit, multiplayer-kernel, members-image, molda-cenarios-e2e, multiplayer-online-browser, multiplayer-online-modos, multiplayer-python-browser, multiplayer-dispositivos]
     # Só push na staging (ou dispatch manual) — PR para a main NUNCA deploya.
     if: github.ref == 'refs/heads/staging' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
     runs-on: ubuntu-24.04

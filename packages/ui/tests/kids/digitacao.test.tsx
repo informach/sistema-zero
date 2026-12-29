@@ -1,7 +1,14 @@
 import { expect, test } from 'bun:test'
 import { treinos } from '@sistemazero/core/activity-games/simulador'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { marks, nextKey, rows, TecladoDoPc, virtualKey } from '../../src/kids/computador/teclado'
+import {
+  marks,
+  nextKey,
+  nomeTecla,
+  rows,
+  TecladoDoPc,
+  virtualKey,
+} from '../../src/kids/computador/teclado'
 
 test('as dicas do teclado permitem completar as 84 rodadas, inclusive acentos e símbolos', () => {
   let rodadas = 0
@@ -95,4 +102,13 @@ test('o teclado ocupa uma parada de Tab, inclusive sem dicas', () => {
       }
     }
   }
+})
+
+test('a pista mostra o símbolo da tecla após Shift, inclusive para os acentos', () => {
+  for (const c of ['!', '@', '$', '%', '(', ')', ':', '?', '<', '>', '"', '^', '`']) {
+    const [k] = nextKey(c, '', true, false)
+    expect(nomeTecla(k, true)).toBe(c)
+  }
+  expect(nomeTecla(' ', false)).toBe('Espaço')
+  expect(nomeTecla('a', false)).toBe('A')
 })

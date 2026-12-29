@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses. Comece com “print(4)”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses. Comece com “print(4)”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "instructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -26,13 +26,13 @@
             {
               "key": "rodada-1",
               "title": "Para começar",
-              "rever": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.",
+              "rever": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
-                  "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses."
+                  "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses."
                 ],
                 "config": {
                   "mechanic": "simulador",
@@ -40,8 +40,8 @@
                   "id": "dg-aq-a-9-1",
                   "band": "arquiteto",
                   "title": "Texto na tela",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                  "help": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                   "apps": ["Digitação"],
                   "model": "desktop",
                   "data": [],
@@ -51,10 +51,10 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Feche os parênteses",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "tip": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                       "done": [
                         {
                           "key": "digitou"
@@ -86,13 +86,13 @@
             {
               "key": "rodada-2",
               "title": "Outra sequência",
-              "rever": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.",
+              "rever": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
-                  "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses."
+                  "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses."
                 ],
                 "config": {
                   "mechanic": "simulador",
@@ -100,8 +100,8 @@
                   "id": "dg-aq-a-9-2",
                   "band": "arquiteto",
                   "title": "Texto na tela",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                  "help": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                   "apps": ["Digitação"],
                   "model": "desktop",
                   "data": [],
@@ -111,10 +111,10 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Feche os parênteses",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "tip": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                       "done": [
                         {
                           "key": "digitou"
@@ -146,13 +146,13 @@
             {
               "key": "rodada-3",
               "title": "Última rodada",
-              "rever": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.",
+              "rever": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
-                  "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses."
+                  "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses."
                 ],
                 "config": {
                   "mechanic": "simulador",
@@ -160,8 +160,8 @@
                   "id": "dg-aq-a-9-3",
                   "band": "arquiteto",
                   "title": "Texto na tela",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                  "help": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                   "apps": ["Digitação"],
                   "model": "desktop",
                   "data": [],
@@ -171,10 +171,10 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Feche os parênteses",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "tip": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                       "done": [
                         {
                           "key": "digitou"

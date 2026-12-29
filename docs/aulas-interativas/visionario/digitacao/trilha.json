@@ -6,9 +6,9 @@
   "nome": "Digitação",
   "objetivo": "Prepare os registros da equipe e a agenda do evento. Registre valores, descontos e metas sem trocar os sinais. Digite indicadores e avisos para o público. Divulgue o público, a receita e a meta alcançada.",
   "metas": [
-    "Digitar datas e horários com separadores diferentes.",
-    "Preservar porcentagens e comparações.",
-    "Combinar sinais e números em comunicados curtos.",
+    "Digitar títulos, datas e horários para a agenda de um evento.",
+    "Registrar preços, cálculos de custos e percentuais.",
+    "Revisar quantidades, separadores monetários e pontuação de avisos.",
     "Digitar um boletim com público, receita e percentual da meta."
   ],
   "cursos": [

@@ -348,7 +348,7 @@ function CardUpdateForm({
     <div className="space-y-4">
       <p className="text-sm text-muted-foreground">
         {retryPaymentId
-          ? 'Esta ação atualiza o cartão e paga somente a cobrança informada. O período não recomeça na data do pagamento.'
+          ? 'Ao confirmar, você autoriza uma tentativa de pagamento apenas desta cobrança e atualiza o cartão das próximas renovações. O período não recomeça hoje.'
           : 'Alterar o cartão não paga cobranças em atraso e não muda o preço ou a data da assinatura.'}
       </p>
       {intent?.chargesNow ? (
@@ -374,7 +374,7 @@ function CardUpdateForm({
             {new Date(`${intent.terms.nextExecution}T12:00:00Z`).toLocaleDateString('pt-BR', {
               timeZone: 'America/Sao_Paulo',
             })}
-            . A data da assinatura continua a mesma.
+            . Esta é a previsão da operadora. Ela pode ser diferente do fim do período de acesso.
           </p>
         </div>
       ) : null}

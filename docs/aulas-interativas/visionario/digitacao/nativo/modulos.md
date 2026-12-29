@@ -4,7 +4,7 @@
 
 **Descrição curta:** Prepare os registros da equipe e a agenda do evento. Registre valores, descontos e metas sem trocar os sinais.
 
-**Descrição longa:** Prepare os registros da equipe e a agenda do evento. Registre valores, descontos e metas sem trocar os sinais. Digite indicadores e avisos para o público. Divulgue o público, a receita e a meta alcançada. São nove aulas no computador simulado. Pratique no seu ritmo, com ajuda para encontrar as teclas.
+**Descrição longa:** Prepare os registros da equipe e a agenda do evento. Registre valores, descontos e metas sem trocar os sinais. Digite indicadores e avisos para o público. Divulgue o público, a receita e a meta alcançada. São nove aulas com prática de digitação. Pratique no seu ritmo, com ajuda para encontrar as teclas.
 
 ## Módulo 1 · Produção do festival
 

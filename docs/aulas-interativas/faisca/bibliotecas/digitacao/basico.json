@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.digitacao",
   "key": "digitacao-faisca-basico",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "library": {
     "slug": "digitacao-faisca-basico",
     "title": "Digitação · Faísca · Básico",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "fa.digitacao.1.1",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Ache a vogal",
         "description": "Reconhecer a vogal mostrada.",
@@ -65,15 +65,15 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+        "startingInstructions": "Toque na tecla igual. Volte e confira.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Olhe a forma da letra. Toque na igual."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Olhe a forma da letra. Toque na igual."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Olhe a forma da letra. Toque na igual.",
+          "Observe a ordem dos toques nas três rodadas. Olhe a forma da letra. Toque na igual.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -94,7 +94,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Olhe a forma da letra. Toque na igual."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -108,7 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                    "prompt": "Toque na tecla igual. Volte e confira.",
                     "hints": ["Olhe a forma da letra. Toque na igual."],
                     "config": {
                       "mechanic": "simulador",
@@ -116,7 +116,7 @@
                       "id": "dg-fa-b-1-1-1",
                       "band": "faisca",
                       "title": "Ache a vogal",
-                      "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "goal": "Toque na tecla igual. Volte e confira.",
                       "help": "Olhe a forma da letra. Toque na igual.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -127,9 +127,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Ache a vogal",
                           "app": "Digitação",
-                          "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                          "say": "Toque na tecla igual. Volte e confira.",
                           "tip": "Olhe a forma da letra. Toque na igual.",
                           "done": [
                             {
@@ -178,7 +178,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                    "prompt": "Toque na tecla igual. Volte e confira.",
                     "hints": ["Olhe a forma da letra. Toque na igual."],
                     "config": {
                       "mechanic": "simulador",
@@ -186,7 +186,7 @@
                       "id": "dg-fa-b-1-1-2",
                       "band": "faisca",
                       "title": "Ache a vogal",
-                      "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "goal": "Toque na tecla igual. Volte e confira.",
                       "help": "Olhe a forma da letra. Toque na igual.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -197,9 +197,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Ache a vogal",
                           "app": "Digitação",
-                          "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                          "say": "Toque na tecla igual. Volte e confira.",
                           "tip": "Olhe a forma da letra. Toque na igual.",
                           "done": [
                             {
@@ -248,7 +248,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                    "prompt": "Toque na tecla igual. Volte e confira.",
                     "hints": ["Olhe a forma da letra. Toque na igual."],
                     "config": {
                       "mechanic": "simulador",
@@ -256,7 +256,7 @@
                       "id": "dg-fa-b-1-1-3",
                       "band": "faisca",
                       "title": "Ache a vogal",
-                      "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "goal": "Toque na tecla igual. Volte e confira.",
                       "help": "Olhe a forma da letra. Toque na igual.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -267,9 +267,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Ache a vogal",
                           "app": "Digitação",
-                          "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                          "say": "Toque na tecla igual. Volte e confira.",
                           "tip": "Olhe a forma da letra. Toque na igual.",
                           "done": [
                             {
@@ -337,7 +337,7 @@
               "objective": "Reconhecer a vogal mostrada.",
               "prerequisites": ["Pode começar com as indicações do teclado."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Olhe a forma da letra. Toque na igual."
               ],
               "rubricVersion": 1
@@ -363,7 +363,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "fa.digitacao.1.2",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O eco da letra",
         "description": "Repetir uma tecla e soltar entre os toques.",
@@ -409,15 +409,15 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+        "startingInstructions": "Toque na tecla igual. Volte e confira.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Toque, solte e toque de novo."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Toque, solte e toque de novo."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Toque, solte e toque de novo.",
+          "Observe a ordem dos toques nas três rodadas. Toque, solte e toque de novo.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -438,7 +438,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Toque, solte e toque de novo."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -452,7 +452,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                    "prompt": "Toque na tecla igual. Volte e confira.",
                     "hints": ["Toque, solte e toque de novo."],
                     "config": {
                       "mechanic": "simulador",
@@ -460,7 +460,7 @@
                       "id": "dg-fa-b-1-2-1",
                       "band": "faisca",
                       "title": "O eco da letra",
-                      "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "goal": "Toque na tecla igual. Volte e confira.",
                       "help": "Toque, solte e toque de novo.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -471,9 +471,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Solte e toque de novo",
                           "app": "Digitação",
-                          "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                          "say": "Toque na tecla igual. Volte e confira.",
                           "tip": "Toque, solte e toque de novo.",
                           "done": [
                             {
@@ -522,7 +522,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                    "prompt": "Toque na tecla igual. Volte e confira.",
                     "hints": ["Toque, solte e toque de novo."],
                     "config": {
                       "mechanic": "simulador",
@@ -530,7 +530,7 @@
                       "id": "dg-fa-b-1-2-2",
                       "band": "faisca",
                       "title": "O eco da letra",
-                      "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "goal": "Toque na tecla igual. Volte e confira.",
                       "help": "Toque, solte e toque de novo.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -541,9 +541,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Solte e toque de novo",
                           "app": "Digitação",
-                          "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                          "say": "Toque na tecla igual. Volte e confira.",
                           "tip": "Toque, solte e toque de novo.",
                           "done": [
                             {
@@ -592,7 +592,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                    "prompt": "Toque na tecla igual. Volte e confira.",
                     "hints": ["Toque, solte e toque de novo."],
                     "config": {
                       "mechanic": "simulador",
@@ -600,7 +600,7 @@
                       "id": "dg-fa-b-1-2-3",
                       "band": "faisca",
                       "title": "O eco da letra",
-                      "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "goal": "Toque na tecla igual. Volte e confira.",
                       "help": "Toque, solte e toque de novo.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -611,9 +611,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Solte e toque de novo",
                           "app": "Digitação",
-                          "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                          "say": "Toque na tecla igual. Volte e confira.",
                           "tip": "Toque, solte e toque de novo.",
                           "done": [
                             {
@@ -681,7 +681,7 @@
               "objective": "Repetir uma tecla e soltar entre os toques.",
               "prerequisites": ["Pode começar com as indicações do teclado."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Toque, solte e toque de novo."
               ],
               "rubricVersion": 1
@@ -707,7 +707,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "fa.digitacao.1.3",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Troca de tecla",
         "description": "Passar de uma vogal para outra.",
@@ -753,15 +753,15 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+        "startingInstructions": "Toque na tecla igual. Volte e confira.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Toque na primeira letra. Agora procure a outra."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Toque na primeira letra. Agora procure a outra."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Toque na primeira letra. Agora procure a outra.",
+          "Observe a ordem dos toques nas três rodadas. Toque na primeira letra. Agora procure a outra.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -782,7 +782,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Toque na primeira letra. Agora procure a outra."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -796,7 +796,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                    "prompt": "Toque na tecla igual. Volte e confira.",
                     "hints": ["Toque na primeira letra. Agora procure a outra."],
                     "config": {
                       "mechanic": "simulador",
@@ -804,7 +804,7 @@
                       "id": "dg-fa-b-1-3-1",
                       "band": "faisca",
                       "title": "Troca de tecla",
-                      "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "goal": "Toque na tecla igual. Volte e confira.",
                       "help": "Toque na primeira letra. Agora procure a outra.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -815,9 +815,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Mude de vogal",
                           "app": "Digitação",
-                          "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                          "say": "Toque na tecla igual. Volte e confira.",
                           "tip": "Toque na primeira letra. Agora procure a outra.",
                           "done": [
                             {
@@ -866,7 +866,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                    "prompt": "Toque na tecla igual. Volte e confira.",
                     "hints": ["Toque na primeira letra. Agora procure a outra."],
                     "config": {
                       "mechanic": "simulador",
@@ -874,7 +874,7 @@
                       "id": "dg-fa-b-1-3-2",
                       "band": "faisca",
                       "title": "Troca de tecla",
-                      "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "goal": "Toque na tecla igual. Volte e confira.",
                       "help": "Toque na primeira letra. Agora procure a outra.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -885,9 +885,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Mude de vogal",
                           "app": "Digitação",
-                          "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                          "say": "Toque na tecla igual. Volte e confira.",
                           "tip": "Toque na primeira letra. Agora procure a outra.",
                           "done": [
                             {
@@ -936,7 +936,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                    "prompt": "Toque na tecla igual. Volte e confira.",
                     "hints": ["Toque na primeira letra. Agora procure a outra."],
                     "config": {
                       "mechanic": "simulador",
@@ -944,7 +944,7 @@
                       "id": "dg-fa-b-1-3-3",
                       "band": "faisca",
                       "title": "Troca de tecla",
-                      "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "goal": "Toque na tecla igual. Volte e confira.",
                       "help": "Toque na primeira letra. Agora procure a outra.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -955,9 +955,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Mude de vogal",
                           "app": "Digitação",
-                          "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                          "say": "Toque na tecla igual. Volte e confira.",
                           "tip": "Toque na primeira letra. Agora procure a outra.",
                           "done": [
                             {
@@ -1025,7 +1025,7 @@
               "objective": "Passar de uma vogal para outra.",
               "prerequisites": ["Pode começar com as indicações do teclado."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Toque na primeira letra. Agora procure a outra."
               ],
               "rubricVersion": 1

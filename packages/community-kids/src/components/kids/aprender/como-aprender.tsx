@@ -7,16 +7,16 @@ import Link from 'next/link'
 /** Os três passos que valem para qualquer projeto da faixa. */
 export function TresPassos({ faixa }: { faixa: AgeBand | null }) {
   return (
-    <ol className="m-0 grid list-none gap-[calc(var(--fx-vao)*0.6)] p-0 md:grid-cols-3">
+    <ol className="kz-passos m-0 grid list-none p-0 md:grid-cols-3">
       {kidsLearningGuidance(faixa).steps.map((passo, i) => (
-        <li key={passo} className="flex items-start gap-2.5">
+        <li key={passo} className="flex items-start">
           <b
             aria-hidden
-            className="grid size-(--fx-ladrilho) shrink-0 place-items-center rounded-full bg-(--kz-acao-suave) text-(--sz-action)"
+            className="grid shrink-0 place-items-center rounded-full bg-(--kz-acao-suave) text-(--sz-action)"
           >
             {i + 1}
           </b>
-          <span className="self-center">{passo}</span>
+          <span>{passo}</span>
         </li>
       ))}
     </ol>
@@ -35,11 +35,11 @@ export function ComoAprender({
   aberto?: boolean
 }) {
   return (
-    <details open={aberto} className="kz-carta kz-carta--cheia group">
-      <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-4 gap-y-2 [&::-webkit-details-marker]:hidden">
+    <details open={aberto} className="kz-carta kz-carta--cheia kz-como-aprender group">
+      <summary className="flex cursor-pointer list-none flex-wrap items-center [&::-webkit-details-marker]:hidden">
         <span className="min-w-0 flex-1">
-          <span className="kz-apoio block">Como aprender</span>
-          <b className="kz-nome">{kidsLearningGuidance(faixa).title}</b>
+          <span className="kz-apoio">Como aprender</span>
+          <b className="kz-nome block">{kidsLearningGuidance(faixa).title}</b>
         </span>
         <span className="kz-botao kz-botao--branco">
           <span className="group-open:hidden">Mostrar</span>
@@ -51,7 +51,7 @@ export function ComoAprender({
           />
         </span>
       </summary>
-      <div className="mt-[calc(var(--fx-vao)*0.6)] flex flex-col items-start gap-1.5">
+      <div className="mt-[calc(var(--fx-vao)*0.6)] flex flex-col items-start gap-[calc(var(--fx-vao)*0.6)]">
         <TresPassos faixa={faixa} />
         <VerMais noCartao como={Link} href="/como-fazer" prefetch={false}>
           Ver exemplos e pedir ajuda

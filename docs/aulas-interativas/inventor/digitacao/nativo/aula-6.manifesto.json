@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade. Comece com “5 V”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade. Comece com “5 V”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "instructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade."
                 ],
@@ -40,7 +40,7 @@
                   "id": "dg-iv-a-6-1",
                   "band": "inventor",
                   "title": "Dados com unidade",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -51,9 +51,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Separe a unidade",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade.",
                       "done": [
                         {
@@ -90,7 +90,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade."
                 ],
@@ -100,7 +100,7 @@
                   "id": "dg-iv-a-6-2",
                   "band": "inventor",
                   "title": "Dados com unidade",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -111,9 +111,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Separe a unidade",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade.",
                       "done": [
                         {
@@ -150,7 +150,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade."
                 ],
@@ -160,7 +160,7 @@
                   "id": "dg-iv-a-6-3",
                   "band": "inventor",
                   "title": "Dados com unidade",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -171,9 +171,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Separe a unidade",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade.",
                       "done": [
                         {

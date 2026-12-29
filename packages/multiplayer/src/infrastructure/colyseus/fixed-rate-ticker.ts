@@ -29,7 +29,7 @@ export interface FixedRateTicker {
 
 export function startFixedRateTicker(
   periodMs: number,
-  onTick: () => void,
+  onTick: () => void | Promise<void>,
   timers: TickerTimers = REAL_TIMERS,
 ): FixedRateTicker {
   if (!(periodMs > 0)) throw new RangeError('O período do tick precisa ser positivo.')
@@ -39,7 +39,7 @@ export function startFixedRateTicker(
   const schedule = () => {
     handle = timers.setTimeout(fire, Math.max(0, next - timers.now()))
   }
-  const fire = () => {
+  const fire = async () => {
     handle = null
     if (stopped) return
     const at = timers.now()
@@ -48,7 +48,11 @@ export function startFixedRateTicker(
     if (behind >= periodMs) next += Math.floor(behind / periodMs) * periodMs
     next += periodMs
     try {
-      onTick()
+      // Se o kernel ainda está calculando, disparar agora desperdiçaria o
+      // próximo ponto na guarda de passo em curso. Manter só um timer e usar
+      // a mesma grade ao voltar, sem formar fila durante uma parada longa.
+      const step = onTick()
+      if (step) await step
     } finally {
       if (!stopped) schedule()
     }

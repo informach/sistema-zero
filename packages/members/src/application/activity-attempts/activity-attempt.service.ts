@@ -519,12 +519,18 @@ export class ActivityAttemptService {
       withProgress ? 'map_read' : undefined,
     )
     // Mesmo recurso, perfil e ação de leitura. A chave de início exige uma decisão própria.
-    const [page, progress] = await Promise.all([
+    const [catalogue, progress] = await Promise.all([
       this.deps.catalogue.activities(learner, libraryId, query),
       withProgress ? this.deps.repository.libraryProgress(learner.profileId, libraryId) : undefined,
     ])
     learner.assertCurrent()
-    return withProgress ? { page, progress } : page
+    const { hasAssessments, ...page } = catalogue
+    if (!withProgress) return page
+    return {
+      page,
+      progress,
+      ...(query.withAssessmentHint && hasAssessments !== undefined ? { hasAssessments } : {}),
+    }
   }
 
   async libraryProgress(input: ActivityLearnerInput, libraryId: string) {

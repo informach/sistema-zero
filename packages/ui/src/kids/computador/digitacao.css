@@ -258,6 +258,8 @@
     }
 
     .kz-dt-prompt {
+      text-align: center;
+      text-wrap: balance;
       font-size: clamp(1rem, 1.65cqw, 1.2rem);
       font-weight: 900;
       color: var(--sz-ink-muted);
@@ -1358,7 +1360,7 @@
     }
   }
   .kz-computador[data-band="faisca"] .kz-dt-phrase {
-    font-size: var(--fx-titulo);
+    font-size: clamp(25px, min(7cqh, 10cqw), var(--fx-titulo));
   }
   .kz-computador:is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
     .kz-dt-scene {

@@ -45,7 +45,7 @@ test('contrato contém quatro avisos próprios de cada público e da assinatura 
     expect(result.value.body).toContain('https://example.invalid/conta')
     if (seed.key.includes('-kids-')) expect(result.value.body).toContain('responsável')
     if (seed.key.includes('-adult-')) expect(result.value.body).not.toContain('criança')
-    if (seed.key.endsWith('-initial'))
+    if (seed.key.endsWith('-initial') && !seed.key.includes('-family-'))
       expect(result.value.body).toContain('7 dias a partir deste aviso')
     if (seed.key.endsWith('-initial') && !seed.key.includes('-family-'))
       expect(result.value.body).toContain('não amplia o período de acesso já pago')
@@ -56,7 +56,7 @@ test('contrato contém quatro avisos próprios de cada público e da assinatura 
       if (seed.key.endsWith('-initial') || seed.key.endsWith('-reminder'))
         expect(result.value.body.toLowerCase()).toContain('o acesso da família continua liberado')
     }
-    if (seed.key.endsWith('-reminder'))
+    if (seed.key.endsWith('-reminder') || seed.key === 'recovery-family-initial')
       expect(result.value.body).toContain('31 de outubro de 2026 às 09:00')
     if (seed.key.endsWith('-recovered')) {
       expect(result.value.body).toContain('qual cobrança foi paga')

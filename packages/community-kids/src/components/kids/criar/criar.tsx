@@ -104,6 +104,7 @@ export function Criar({
           <Botao
             como={Link}
             papel={ultima ? 'outro' : 'seguir'}
+            className="kz-novo-projeto"
             icone={Plus}
             href={FERRAMENTA[primeiraAberta.id].href}
             prefetch={false}
@@ -129,8 +130,8 @@ export function Criar({
         semTitulo={faixa === 'explorador' && primeiraVez}
       />
       {comPonte ? (
-        <div className="flex flex-wrap items-center gap-(--fx-vao)">
-          <Balao pose="happy" largo ouvir={[PONTE]} className="flex-[1_1_22rem]">
+        <div className="kz-ponte">
+          <Balao pose="happy" largo ouvir={[PONTE]}>
             {PONTE}
           </Balao>
           <Botao como={Link} papel="outro" icone={Blocks} href="/estudio" prefetch={false}>

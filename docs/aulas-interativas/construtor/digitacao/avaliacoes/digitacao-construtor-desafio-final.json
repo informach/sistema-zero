@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.digitacao",
   "key": "digitacao-construtor-desafio-final",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "library": {
     "slug": "digitacao-construtor-desafio-final",
     "title": "Digitação · Construtor · Desafio final",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "ct.digitacao.4.1",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O anúncio da feira",
         "description": "Montar um anúncio com convite, horário e quantidade.",
@@ -65,15 +65,15 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Confira a inicial, os acentos e o sinal que fecha cada parte."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Confira a inicial, os acentos e o sinal que fecha cada parte."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Confira a inicial, os acentos e o sinal que fecha cada parte.",
+          "Observe a ordem dos toques nas três rodadas. Confira a inicial, os acentos e o sinal que fecha cada parte.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -94,7 +94,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Confira a inicial, os acentos e o sinal que fecha cada parte."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -108,7 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": ["Confira a inicial, os acentos e o sinal que fecha cada parte."],
                     "config": {
                       "mechanic": "simulador",
@@ -116,7 +116,7 @@
                       "id": "dg-ct-b-4-1-1",
                       "band": "construtor",
                       "title": "O anúncio da feira",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Confira a inicial, os acentos e o sinal que fecha cada parte.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -127,9 +127,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Faça o convite",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Confira a inicial, os acentos e o sinal que fecha cada parte.",
                           "done": [
                             {
@@ -178,7 +178,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": ["Confira a inicial, os acentos e o sinal que fecha cada parte."],
                     "config": {
                       "mechanic": "simulador",
@@ -186,7 +186,7 @@
                       "id": "dg-ct-b-4-1-2",
                       "band": "construtor",
                       "title": "O anúncio da feira",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Confira a inicial, os acentos e o sinal que fecha cada parte.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -197,9 +197,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Indique o horário",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Confira a inicial, os acentos e o sinal que fecha cada parte.",
                           "done": [
                             {
@@ -248,7 +248,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": ["Confira a inicial, os acentos e o sinal que fecha cada parte."],
                     "config": {
                       "mechanic": "simulador",
@@ -256,7 +256,7 @@
                       "id": "dg-ct-b-4-1-3",
                       "band": "construtor",
                       "title": "O anúncio da feira",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Confira a inicial, os acentos e o sinal que fecha cada parte.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -267,9 +267,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Informe a quantidade",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Confira a inicial, os acentos e o sinal que fecha cada parte.",
                           "done": [
                             {
@@ -295,7 +295,7 @@
                         }
                       ],
                       "example": [["digitar", "Temos 20 maçãs!"]],
-                      "explanation": "Você digitou “Temos 20 maçãs!” na ordem certa."
+                      "explanation": "Seu anúncio informa a hora da feira e quantas maçãs há para vender!"
                     }
                   }
                 },
@@ -337,7 +337,7 @@
               "objective": "Montar um anúncio com convite, horário e quantidade.",
               "prerequisites": ["Ter praticado o nível Avançado."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Confira a inicial, os acentos e o sinal que fecha cada parte."
               ],
               "rubricVersion": 1

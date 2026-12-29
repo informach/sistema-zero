@@ -17,6 +17,30 @@ const valor = (nome) => process.argv.find((a) => a.startsWith(`--${nome}=`))?.sp
 const so = valor('so')?.split(',')
 const nomes = valor('nome')?.split(',')
 const soFaixa = valor('faixa')?.split(',')
+// A largura das letras varia entre os sistemas. Conferir o ícone, a letra, o
+// espaço e o ajuste ao texto renderizado em vez de fixar a soma em pixels.
+async function conferirAtalho(link, nome, fonte, icone, intervalo, borda) {
+  const medidas = await link.evaluate((a) => {
+    const palavra = a.querySelector('span')
+    const texto = palavra.getBoundingClientRect()
+    const svg = a.querySelector('svg').getBoundingClientRect()
+    return {
+      palavra: palavra.textContent.trim(),
+      fonte: getComputedStyle(palavra).fontSize,
+      icone: svg.width,
+      intervalo: Math.max(texto.left - svg.right, svg.left - texto.right),
+      livre: a.getBoundingClientRect().width - texto.width - svg.width,
+      cortado: palavra.scrollWidth > palavra.clientWidth,
+    }
+  })
+  assert.equal(medidas.palavra, nome)
+  assert.equal(medidas.fonte, fonte)
+  assert.equal(medidas.icone, icone)
+  assert.ok(Math.abs(medidas.intervalo - intervalo) < 0.1, JSON.stringify(medidas))
+  assert.ok(Math.abs(medidas.livre - intervalo - 2 * borda) < 0.1, JSON.stringify(medidas))
+  assert.equal(medidas.cortado, false)
+}
+
 /** [nome, largura, altura]: a altura, sem dizer, é a do celular ou a do computador. */
 const TELAS = (valor('larguras') ?? '1440,768,390').split(',').map((nome) => {
   const [largura, altura = largura < 500 ? 844 : 900] = nome.split('x').map(Number)
@@ -226,11 +250,23 @@ await runKidsComponentBrowser(
             if (nome === 'ParaFazerFalha') {
               const erro = page.locator('.kz-para-fazer-vazio[role="alert"]')
               await erro.waitFor()
-              if (faixa === 'faisca' && largura >= 1024)
-                assert.ok(
-                  (await erro.boundingBox()).height >= altura - 192,
-                  'falha deve ocupar o espaço da página',
-                )
+            }
+            if (
+              faixa === 'faisca' &&
+              largura >= 1024 &&
+              (nome === 'ParaFazerVazio' || nome === 'ParaFazerFalha')
+            ) {
+              const caixa = await page.locator('.kz-para-fazer-vazio').boundingBox()
+              // ParaFazerVazio reserva 40 px acima, 64 de título, 30 de intervalo e 64 abaixo.
+              // A falha sem pedidos usa o mesmo cartão. Em telas baixas, o conteúdo pode crescer.
+              assert.equal(caixa.y, 134, 'início do cartão de Para fazer')
+              assert.ok(
+                caixa.y + caixa.height >= altura - 64,
+                'a área do cartão deve ser preenchida',
+              )
+              if (largura === 1440 && altura === 900) {
+                assert.deepEqual(caixa, { x: 328, y: 134, width: 1060, height: 702 })
+              }
             }
             if (nome === 'ParaFazerNao' && largura >= 1024 && altura >= 480) {
               const alerta = page.locator('.kz-recado[role="alert"]').first()
@@ -255,11 +291,7 @@ await runKidsComponentBrowser(
             if (nome === 'Inicio' && faixa === 'explorador' && largura === 390) {
               const ver = page.getByRole('link', { name: /^Ver o curso / }).first()
               const caixa = await ver.boundingBox()
-              assert.equal(
-                Math.round(caixa.width),
-                192,
-                'Ver o curso preserva o tamanho do ícone e do texto',
-              )
+              await conferirAtalho(ver, 'Ver o curso', '20px', 26, 26 * 0.42, 58 * 0.4)
               assert.equal(caixa.height, 58)
             }
             if (nome === 'Trilha' && faixa === 'faisca' && largura === 390) {
@@ -271,11 +303,7 @@ await runKidsComponentBrowser(
               const ajuda = page.getByRole('link', { name: 'Ver exemplos e pedir ajuda' })
               await ajuda.waitFor()
               const caixa = await ajuda.boundingBox()
-              assert.equal(
-                Math.round(caixa.width),
-                236,
-                'texto, espaço e seta da ajuda de Aprender',
-              )
+              await conferirAtalho(ajuda, 'Ver exemplos e pedir ajuda', '16px', 20, 6, 0)
               assert.equal(caixa.height, 44)
             }
             if (nome === 'Inicio' && (faixa === 'construtor' || faixa === 'inventor')) {
@@ -287,6 +315,20 @@ await runKidsComponentBrowser(
                 ouvir && ouvir.width === ouvir.height,
                 'Ouvir só com ícone deve ser redondo',
               )
+            }
+            if (nome === 'AulaLista' && faixa === 'faisca') {
+              const lista = page.getByRole('dialog', { name: 'Minhas aulas' })
+              const avaliar = lista.getByRole('button', { name: 'Avalie este curso' })
+              const janela = await lista.boundingBox()
+              assert.equal(janela.width, Math.min(880, largura - 28))
+              assert.equal((await avaliar.boundingBox()).height, 56)
+              if (largura >= 640) {
+                const titulo = lista.getByRole('heading', { name: 'Minhas aulas' })
+                assert.equal(await titulo.evaluate((e) => getComputedStyle(e).fontSize), '42px')
+                const foto = await lista.locator('.kz-foto').first().boundingBox()
+                assert.ok(Math.abs(foto.width / foto.height - 1.5) < 0.01)
+                if (largura >= 768) assert.equal(foto.width, 150)
+              }
             }
             if (nome === 'AulaVideo') {
               const pequena = faixa === 'faisca'
@@ -504,8 +546,20 @@ await runKidsComponentBrowser(
                 assert.equal((await imagem.boundingBox()).height, faixa === 'faisca' ? 280 : 260)
               }
             }
-            if (cena === 'material')
-              await page.getByText('Passo a passo do projeto', { exact: true }).first().waitFor()
+            if (cena === 'material') {
+              const pdf = page.locator('[data-material="file"] .sz-lesson-material-action').first()
+              await pdf.getByText('Consultar a apostila ilustrada', { exact: true }).waitFor()
+              await pdf.getByText('PDF · 4,9 MB', { exact: true }).waitFor()
+              await pdf.getByText('Baixar', { exact: true }).waitFor()
+              const nomeInteiro = await pdf
+                .locator('.sz-lesson-material-label')
+                .evaluate(
+                  (el) =>
+                    el.scrollWidth <= el.clientWidth && getComputedStyle(el).overflow === 'visible',
+                )
+              assert.ok(nomeInteiro, 'O título da apostila deve caber mesmo no celular')
+              assert.equal(await pdf.locator('.kz-material-capa').count(), 0)
+            }
             if (abrir) {
               await page.locator(`[data-tela] [aria-label^="${abrir}"]`).first().click()
               await page.locator('[role="dialog"], dialog[open]').first().waitFor()

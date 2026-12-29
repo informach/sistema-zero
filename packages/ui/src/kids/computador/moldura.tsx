@@ -35,6 +35,7 @@ const PAREDE: Record<AgeBand, LugarDoPalco> = {
  */
 export function Computador({
   faixa,
+  rotulo = 'Computador da atividade',
   barra,
   ampliado = false,
   onReduzir,
@@ -44,6 +45,7 @@ export function Computador({
   className,
 }: {
   faixa: AgeBand
+  rotulo?: string
   barra: ReactNode
   /** Por cima de tudo, na tela inteira, com o pedido em cima. */
   ampliado?: boolean
@@ -82,7 +84,7 @@ export function Computador({
       className={clsx('kz-computador', className)}
       data-band={faixa}
       data-ampliado={ampliado || undefined}
-      aria-label="Computador da atividade"
+      aria-label={rotulo}
     >
       {ampliado && pedido ? <div className="kz-computador__pedido">{pedido}</div> : null}
       <div className="kz-computador__moldura">
@@ -130,7 +132,7 @@ export function BarraDoComputador<T extends string>({
   internet?: boolean
   hora?: string
   ampliado: boolean
-  onAmpliar: () => void
+  onAmpliar?: () => void
 }) {
   return (
     <div
@@ -174,14 +176,16 @@ export function BarraDoComputador<T extends string>({
           </span>
         )}
         {hora ? <time>{hora}</time> : null}
-        <button
-          type="button"
-          aria-label={ampliado ? 'Voltar ao tamanho normal' : 'Ampliar o computador'}
-          aria-pressed={ampliado}
-          onClick={onAmpliar}
-        >
-          <Desenho icone={ampliado ? Minimize2 : Maximize2} />
-        </button>
+        {onAmpliar && (
+          <button
+            type="button"
+            aria-label={ampliado ? 'Voltar ao tamanho normal' : 'Ampliar o computador'}
+            aria-pressed={ampliado}
+            onClick={onAmpliar}
+          >
+            <Desenho icone={ampliado ? Minimize2 : Maximize2} />
+          </button>
+        )}
       </span>
     </div>
   )

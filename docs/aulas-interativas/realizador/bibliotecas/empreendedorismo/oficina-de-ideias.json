@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.empreendedorismo",
+  "key": "empreendedorismo-realizador-basico",
+  "contentVersion": 1,
+  "library": {
+    "slug": "empreendedorismo-realizador-basico",
+    "title": "Empreendedorismo · Realizador · Básico",
+    "description": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Proposta de serviço",
+      "invitation": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+      "label": "Oficina de Ideias"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.empreendedorismo",
+      "key": "rl.oficina.1",
+      "contentVersion": 1,
+      "content": {
+        "title": "Proposta de serviço",
+        "description": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+        "objectives": [
+          {
+            "key": "testar",
+            "observableResult": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Cumprir a meta da rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Cumprir a meta da rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Cumprir a meta da rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/BNCC_EM/BNCC_EM_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que a criança mostre como fez a escolha. Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento."
+        ],
+        "professionalGuidance": [
+          "Observe como a pessoa revê a decisão após o teste. Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento."
+        ],
+        "variants": [
+          {
+            "key": "oficina",
+            "title": "Testar uma ideia",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento.",
+              "Ouça a orientação e tente de novo quando precisar."
+            ],
+            "alternatives": ["Ouvir a orientação e usar os botões da tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1 · Proposta de serviço",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+                    "hints": [
+                      "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-rl-1",
+                      "band": "realizador",
+                      "title": "Proposta de serviço",
+                      "goal": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+                      "help": "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Proposta de serviço",
+                          "app": "Oficina de Ideias",
+                          "say": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+                          "tip": "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 1
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-rl-1",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta e volte à atividade."
+                        }
+                      ],
+                      "example": [["oficina", "1,1"]],
+                      "explanation": "Você alcançou a meta da rodada. Pense em qual escolha fez a diferença."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "rl.oficina.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.oficina.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2 · Proposta de serviço",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+                    "hints": [
+                      "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-rl-2",
+                      "band": "realizador",
+                      "title": "Proposta de serviço",
+                      "goal": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+                      "help": "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Proposta de serviço",
+                          "app": "Oficina de Ideias",
+                          "say": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+                          "tip": "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 2
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-rl-2",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta e volte à atividade."
+                        }
+                      ],
+                      "example": [["oficina", "2,2"]],
+                      "explanation": "Você alcançou a meta da rodada. Pense em qual escolha fez a diferença."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "rl.oficina.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.oficina.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3 · Proposta de serviço",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+                    "hints": [
+                      "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-rl-3",
+                      "band": "realizador",
+                      "title": "Proposta de serviço",
+                      "goal": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+                      "help": "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Proposta de serviço",
+                          "app": "Oficina de Ideias",
+                          "say": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+                          "tip": "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 3
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-rl-3",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Alcance a meta e volte à atividade."
+                        }
+                      ],
+                      "example": [["oficina", "2,1"]],
+                      "explanation": "Você alcançou a meta da rodada. Pense em qual escolha fez a diferença."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "rl.oficina.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.oficina.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Proposta de serviço",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três situações de prática com retorno imediato. Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+              "objective": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+              "prerequisites": ["Pode começar com a orientação do Zappy."],
+              "supports": [
+                "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento.",
+                "Ouça a orientação e tente de novo quando precisar."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "empreendedorismo",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.empreendedorismo",
+          "sourceKey": "rl.oficina.1",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 12
+          }
+        }
+      }
+    }
+  ]
+}

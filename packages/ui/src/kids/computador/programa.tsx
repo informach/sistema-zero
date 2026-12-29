@@ -1,15 +1,18 @@
 'use client'
 
 import { clsx } from 'clsx'
-import { Copy, Ellipsis, Minus, Plus, Square, X } from 'lucide-react'
+import { ArrowLeft, Copy, Ellipsis, Minus, Plus, Square, X } from 'lucide-react'
 import {
+  type ComponentProps,
   type KeyboardEventHandler,
   type ReactNode,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
 } from 'react'
+import { Botao } from '../botao'
 import { Desenho } from '../icone'
 import { Ladrilho } from '../ladrilho'
 import { BotaoDeDesenho } from '../quadrado'
@@ -444,5 +447,45 @@ export function ValorDoPc({
         onClick={() => onMudar(valor + 1)}
       />
     </div>
+  )
+}
+
+/** A prática na biblioteca e no curso ocupa a tela sem montar a mesa ou a barra do computador. */
+export function PraticaDireta({
+  programa,
+  titulo,
+  className,
+  onTecla,
+  onSoltarTecla,
+  onFechar,
+  children,
+}: ComponentProps<typeof Programa>) {
+  const tela = useRef<HTMLDialogElement>(null)
+  useLayoutEffect(() => {
+    const el = tela.current
+    el?.showModal()
+    return () => el?.close()
+  }, [])
+  return (
+    <dialog
+      ref={tela}
+      className={clsx('kz-pratica-direta', className)}
+      style={tinta(programa.cor)}
+      aria-label={programa.nome}
+      onKeyDownCapture={onTecla}
+      onKeyUpCapture={onSoltarTecla}
+      onCancel={(e) => {
+        e.preventDefault()
+        if (e.target === e.currentTarget) onFechar?.()
+      }}
+    >
+      <header>
+        <Botao papel="outro" icone={ArrowLeft} onClick={onFechar}>
+          Voltar
+        </Botao>
+        <b>{titulo ?? programa.nome}</b>
+      </header>
+      <div className="kz-programa__dentro">{children}</div>
+    </dialog>
   )
 }

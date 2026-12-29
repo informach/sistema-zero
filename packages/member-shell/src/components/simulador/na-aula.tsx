@@ -46,7 +46,7 @@ export function MissaoNaAula({
       data-band={faixa}
       data-ouvir="sempre"
       className="kz-missao-na-aula"
-      aria-label="Missão no computador"
+      aria-label="Atividade da aula"
     >
       <Balao largo {...fala} />
       {children}

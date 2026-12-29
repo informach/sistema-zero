@@ -1,5 +1,6 @@
 import type { SubscriptionCycleAccess } from '@sistemazero/core/billing'
 import type { PaymentGateway, ProviderSubscription } from '../../domain/ports/payment-gateway.port'
+import type { PaymentRepository } from '../../domain/ports/payment-repository.port'
 import type { SubscriptionOriginReader } from '../../domain/ports/subscription-origin-reader.port'
 import type { SubscriptionRepository } from '../../domain/ports/subscription-repository.port'
 import { ValidationError } from '../../domain/shared/errors'
@@ -29,10 +30,21 @@ export class ResolveSubscriptionPeriodService {
     return (await this.resolveEvidence(subscription, chargeId, observation)).access
   }
 
+  /** Used only after the charge detail confirms identity, payment and amount. */
+  async resolvePaid(
+    subscription: SubscriptionAggregate,
+    chargeId: string,
+    payments: PaymentRepository,
+  ) {
+    return (await this.resolveEvidence(subscription, chargeId, undefined, payments)).access
+  }
+
   async resolveEvidence(
     subscription: SubscriptionAggregate,
     chargeId: string,
     observation?: { source: ProviderSubscription; observedAt: Date },
+    payments?: PaymentRepository,
+    requirePrecedingCycle = false,
   ): Promise<{ access: SubscriptionCycleAccess; subscriptionVersion: number }> {
     let current = await this.current(subscription)
     const result = (access: SubscriptionCycleAccess) => ({
@@ -67,7 +79,13 @@ export class ResolveSubscriptionPeriodService {
       return result(unavailable())
     if (source.providerSubscriptionId !== providerId)
       return result({ version: 1, kind: 'REVIEW_REQUIRED', reason: 'SOURCE_DIVERGENCE' })
+    const paidCycles =
+      payments && current.intervalMonths === 1 && chargeId !== origin.identity.chargeId
+        ? await payments.listVerifiedCycles(current.id, current.consumerId)
+        : undefined
     const resolved = resolveBillingCycle({
+      paidCycles,
+      requirePrecedingCycle,
       origin,
       source: source.billingSource,
       providerPaymentId: chargeId,

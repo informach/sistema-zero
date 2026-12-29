@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual. Comece com “3 + 5 = 8”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual. Comece com “3 + 5 = 8”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "instructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual."
                 ],
@@ -40,7 +40,7 @@
                   "id": "dg-aq-a-5-1",
                   "band": "arquiteto",
                   "title": "Sinais de cálculo",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -51,9 +51,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira a operação",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
                       "done": [
                         {
@@ -90,7 +90,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual."
                 ],
@@ -100,7 +100,7 @@
                   "id": "dg-aq-a-5-2",
                   "band": "arquiteto",
                   "title": "Sinais de cálculo",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -111,9 +111,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira a operação",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
                       "done": [
                         {
@@ -150,7 +150,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual."
                 ],
@@ -160,7 +160,7 @@
                   "id": "dg-aq-a-5-3",
                   "band": "arquiteto",
                   "title": "Sinais de cálculo",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -171,9 +171,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira a operação",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
                       "done": [
                         {

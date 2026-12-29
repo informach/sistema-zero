@@ -48,7 +48,13 @@ describe('o relógio do tick da sala', () => {
   test('com 4 ms de atraso em cada disparo, anda a 30 Hz (o setInterval andava a ~27,7)', () => {
     const fake = lateTimers(() => 4)
     let ticks = 0
-    startFixedRateTicker(PERIOD, () => ticks++, fake.timers)
+    startFixedRateTicker(
+      PERIOD,
+      () => {
+        ticks++
+      },
+      fake.timers,
+    )
     fake.runUntil(60_000)
     // 60 s a 30 Hz: 1.800 ticks (o último ponto da grade pode estar a caminho).
     expect(ticks).toBeGreaterThanOrEqual(1_799)
@@ -58,7 +64,13 @@ describe('o relógio do tick da sala', () => {
   test('atraso variável abaixo de um período: nenhum tick a mais nem a menos', () => {
     const fake = lateTimers((n) => (n * 7) % 30)
     let ticks = 0
-    startFixedRateTicker(PERIOD, () => ticks++, fake.timers)
+    startFixedRateTicker(
+      PERIOD,
+      () => {
+        ticks++
+      },
+      fake.timers,
+    )
     fake.runUntil(10_000)
     expect(ticks).toBeGreaterThanOrEqual(299)
     expect(ticks).toBeLessThanOrEqual(300)
@@ -68,7 +80,13 @@ describe('o relógio do tick da sala', () => {
     // O 10º disparo sai 1 s atrasado (o processo parou); os outros, na hora.
     const fake = lateTimers((n) => (n === 10 ? 1_000 : 0))
     const at: number[] = []
-    startFixedRateTicker(PERIOD, () => at.push(fake.timers.now()), fake.timers)
+    startFixedRateTicker(
+      PERIOD,
+      () => {
+        at.push(fake.timers.now())
+      },
+      fake.timers,
+    )
     fake.runUntil(3_000)
     const gaps = at.slice(1).map((value, index) => value - at[index]!)
     // Depois da parada, o próximo tick espera o ponto seguinte da grade (nunca dois de uma vez).
@@ -82,7 +100,13 @@ describe('o relógio do tick da sala', () => {
   test('parado, não dispara mais', () => {
     const fake = lateTimers(() => 0)
     let ticks = 0
-    const ticker = startFixedRateTicker(PERIOD, () => ticks++, fake.timers)
+    const ticker = startFixedRateTicker(
+      PERIOD,
+      () => {
+        ticks++
+      },
+      fake.timers,
+    )
     fake.runUntil(1_000)
     ticker.stop()
     const before = ticks
@@ -104,4 +128,59 @@ describe('o relógio do tick da sala', () => {
     fake.runUntil(2_000)
     expect(ticks).toBe(3)
   })
+})
+
+for (const { nome, fim, ate, esperados } of [
+  {
+    nome: 'um passo de 38 ms não perde o próximo ponto nem sobrepõe passos',
+    fim: 68,
+    ate: 120,
+    esperados: [30, 68, 90, 120],
+  },
+  {
+    nome: 'uma pausa longa durante o passo não acumula disparos',
+    fim: 1040,
+    ate: 1080,
+    esperados: [30, 1040, 1050, 1080],
+  },
+]) {
+  test(nome, async () => {
+    const fake = lateTimers(() => 0)
+    const step = Promise.withResolvers<void>()
+    const at: number[] = []
+    startFixedRateTicker(
+      30,
+      () => {
+        at.push(fake.timers.now())
+        if (at.length === 1) return step.promise
+      },
+      fake.timers,
+    )
+    fake.runUntil(fim)
+    expect(at).toEqual([30])
+    step.resolve()
+    await step.promise
+    fake.runUntil(ate)
+    expect(at).toEqual(esperados)
+  })
+}
+
+test('parar a sala durante um passo impede que a conclusão rearme o relógio', async () => {
+  const fake = lateTimers(() => 0)
+  const step = Promise.withResolvers<void>()
+  let ticks = 0
+  const ticker = startFixedRateTicker(
+    30,
+    () => {
+      ticks++
+      return step.promise
+    },
+    fake.timers,
+  )
+  fake.runUntil(30)
+  ticker.stop()
+  step.resolve()
+  await step.promise
+  fake.runUntil(300)
+  expect(ticks).toBe(1)
 })

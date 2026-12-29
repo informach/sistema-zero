@@ -342,7 +342,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       }
       this.#stopLost = runtime.onKernelLost((code, culprit) => this.#kernelLost(code, culprit))
       this.onMessage('*', (client, type, payload) => this.#message(client, type, payload))
-      this.#ticker = startFixedRateTicker(TICK_MS, () => void this.#tick())
+      this.#ticker = startFixedRateTicker(TICK_MS, () => this.#tick())
       this.#timers.push(
         setInterval(() => void this.#renew(), limits.processLeaseRenewMs),
         setInterval(() => void this.#housekeeping(), 1_000),

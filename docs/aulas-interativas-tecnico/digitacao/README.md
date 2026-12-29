@@ -1,6 +1,8 @@
-# Digitação no computador das atividades
+# Digitação nas atividades
 
 Cada faixa do Kids tem um curso de três módulos com nove aulas, três bibliotecas com três atividades cada e um desafio final em três partes. O curso ensina o gesto, a biblioteca varia o modelo e a última atividade combina as habilidades. Os três momentos de cada aula e as três rodadas de cada atividade usam o mesmo programa de Digitação. A conclusão exige digitar o modelo completo. A pessoa pode pausar, corrigir e tentar de novo. Ritmo e precisão são informações para quem pratica.
+
+Cada rodada mostra uma pista acima do modelo. Em **Pausar**, a orientação da atividade fica disponível sem apagar o que já foi digitado. **Dicas** controla o destaque da próxima tecla. No Visionário, o destaque começa ligado no primeiro módulo do curso e na biblioteca básica e pode ser ativado nos níveis seguintes.
 
 O progresso da atividade fica com a aula ou com a biblioteca. Os modelos das trilhas não concedem estrelas nas missões do treino livre. O acesso segue o catálogo de trilhas de Aprender. Os cartões usam o ícone de teclado, a cor teal e a lista de atividades do Kids. A última biblioteca abre direto na única atividade.
 

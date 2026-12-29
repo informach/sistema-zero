@@ -32,7 +32,12 @@ export function Orientacao({ faixa }: { faixa: AgeBand | null }) {
             >
               {i + 1}
             </b>
-            <span>{passo}</span>
+            <span>
+              {passo}
+              {faixa === 'realizador' && i === steps.length - 1
+                ? ' Os exemplos e o apoio continuam disponíveis.'
+                : null}
+            </span>
           </li>
         ))}
       </ol>

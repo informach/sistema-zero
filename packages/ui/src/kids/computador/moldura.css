@@ -1576,3 +1576,52 @@
     }
   }
 }
+
+@layer components {
+  .kz-pratica-direta {
+    container: kz-janela / inline-size;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: none;
+    margin: 0;
+    color: var(--sz-ink);
+    background: var(--sz-card);
+    font-size: var(--fx-texto);
+    overflow: hidden;
+    overscroll-behavior: contain;
+    &[open] {
+      display: flex;
+      flex-direction: column;
+    }
+    > header {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      padding: 6px 10px 6px 18px;
+      background: var(--sz-card);
+      border-bottom: 2px solid var(--sz-line);
+      font: 800 1.5rem / 1.1 var(--font-display);
+    }
+  }
+}
+
+@layer components {
+  .kz-pc-livre {
+    .kz-computador__pedido span {
+      font-size: 0.88em;
+      font-weight: 600;
+    }
+    .kz-computador__pedido strong {
+      flex-shrink: 0;
+    }
+    @container kz-pc (max-width: 36rem) {
+      .kz-computador__pedido:has(span:not(:empty)) strong {
+        display: none;
+      }
+    }
+  }
+}

@@ -24,7 +24,7 @@ if str(PASTA) not in sys.path:
 RECOMECAR = 75
 
 
-def _jogar(endereco, chave):
+def _jogar(endereco, chave, registro=None):
     """Roda UMA execução do programa com a partida. Devolve o código de saída."""
     from sistemazero_multiplayer.cliente import Conexao, RecusaDaConexao, separar_endereco
     from sistemazero_multiplayer.jogo import ErroDoJogo, carregar_jogo
@@ -43,6 +43,9 @@ def _jogar(endereco, chave):
         print(f'Falta a biblioteca do jogo ({erro.name}). Siga o LEIA-ME para instalar as dependências.')
         return 2
     conexao = Conexao(alvo, jogo=jogo.regras_hash, kernel=jogo.kernel_hash, chave=chave)
+    if registro is not None:
+        from sistemazero_multiplayer.registro import Registro
+        conexao.registro = Registro(registro)
     try:
         conexao.entrar()
     except RecusaDaConexao as recusa:
@@ -101,13 +104,15 @@ def main(argv=None):
     leitor = argparse.ArgumentParser(description='Entra na sala da partida na rede de casa.')
     leitor.add_argument('endereco', help='o endereço que o servidor da sala mostrou, como 192.168.0.12:47900')
     leitor.add_argument('--chave', help=argparse.SUPPRESS)
+    # Para os ensaios: uma linha JSON por estado recebido, com o hash público recalculado dele.
+    leitor.add_argument('--registro', help=argparse.SUPPRESS)
     argumentos = leitor.parse_args(argv)
     from sistemazero_multiplayer import versao
     if not versao.python_atende():
         print(versao.frase_do_python())
         return 2
     if argumentos.chave is not None:
-        return _jogar(argumentos.endereco, argumentos.chave)
+        return _jogar(argumentos.endereco, argumentos.chave, argumentos.registro)
     # A chave do seu lugar na sala: só existe enquanto este comando roda. Com ela, voltar depois
     # de uma queda ou de uma rodada nova devolve o MESMO lugar (e o mesmo placar).
     chave = secrets.token_urlsafe(24)
@@ -116,8 +121,10 @@ def main(argv=None):
             # O jogo roda num processo filho, com o mesmo modo de texto deste (acentos certos).
             modo = ['-X', 'utf8'] if sys.flags.utf8_mode else []
             # `--chave=...` junto: uma chave pode começar com '-' e não pode virar outra opção.
+            extras = [f'--registro={argumentos.registro}'] if argumentos.registro else []
             processo = subprocess.run([sys.executable, *modo, str(Path(__file__).resolve()),
-                                       argumentos.endereco, f'--chave={chave}'], env=os.environ.copy())
+                                       argumentos.endereco, f'--chave={chave}', *extras],
+                                      env=os.environ.copy())
             if processo.returncode != RECOMECAR:
                 return processo.returncode
             print('A rodada recomeçou. Abrindo o jogo de novo...')

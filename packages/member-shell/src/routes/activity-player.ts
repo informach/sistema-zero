@@ -360,18 +360,34 @@ const mapSchema = (libraryId: string) =>
  * Documento inicial da criança. Autorizar só a leitura do acervo e do progresso, com
  * os mesmos limites e esquemas do BFF. O início tem decisão própria no Members.
  */
-export async function initialLibraryMap(gateway: ActivityGateway, libraryId: string) {
+export async function initialLibraryMap(
+  gateway: ActivityGateway,
+  libraryId: string,
+  withAssessmentHint = false,
+) {
   if (!uuid(libraryId)) return null
   const catalog = await gateway(`/members/activity-libraries/${libraryId}/activities`, {
     method: 'GET',
     signal: AbortSignal.timeout(8000),
     timeoutMs: MAP_READ_MS,
-    query: { limit: String(ACTIVITY_LIBRARY_ITEMS_PAGE_LIMIT), withProgress: 'true' },
+    query: {
+      limit: String(ACTIVITY_LIBRARY_ITEMS_PAGE_LIMIT),
+      withProgress: 'true',
+      ...(withAssessmentHint ? { withAssessmentHint: 'true' } : {}),
+    },
   })
   // O Gateway já tenta de novo. Só a aba pode recuperar uma falha transitória.
   if (catalog.status === 503 && !catalog.retryAfter) return { retryCatalog: true as const }
+  // Na troca de versão, um Members anterior recusa o parâmetro novo. A aba
+  // sabe fazer a leitura comum sem a pista, nunca uma nova tentativa de início.
+  if (withAssessmentHint && catalog.status === 400 && !catalog.retryAfter)
+    return { retryCatalog: true as const }
   if (catalog.status !== 200) return null
-  const parsed = mapSchema(libraryId).safeParse(catalog.body)
+  const parsed = mapSchema(libraryId)
+    .extend({
+      hasAssessments: (withAssessmentHint ? z.boolean() : z.never()).optional(),
+    })
+    .safeParse(catalog.body)
   return parsed.success ? parsed.data : null
 }
 

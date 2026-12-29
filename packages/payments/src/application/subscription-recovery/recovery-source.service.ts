@@ -2,6 +2,7 @@ import type { PaymentGateway } from '../../domain/ports/payment-gateway.port'
 import type { PaymentRepository } from '../../domain/ports/payment-repository.port'
 import type { SubscriptionRepository } from '../../domain/ports/subscription-repository.port'
 import { ValidationError } from '../../domain/shared/errors'
+import { resolveBillingCycle } from '../../domain/subscription/billing-origin'
 import type { SubscriptionOperationRepository } from '../../domain/subscription/subscription-operation'
 import type {
   RecoverySnapshot,
@@ -21,7 +22,13 @@ export class RecoverySourceService {
   async inspect(
     item: RecoverySnapshot,
     ownCancellationExecutionId?: string,
-  ): Promise<RecoverySourceProof & { chargeCreatedAt: Date | null; hasLaterCharge: boolean }> {
+  ): Promise<
+    RecoverySourceProof & {
+      chargeCreatedAt: Date | null
+      hasLaterCharge: boolean
+      paidThrough?: string
+    }
+  > {
     const subscription = await this.subscriptions.findById(item.subscriptionId)
     const payment = await this.payments.findById(item.paymentId)
     if (
@@ -86,10 +93,40 @@ export class RecoverySourceService {
       (currentPayment.status === 'PAID' && charge.status !== 'PAID')
     )
       throw new ValidationError('A origem mudou durante a conferência do provedor')
+    let paidThrough: string | undefined
+    if (
+      item.policy.program === 'family' &&
+      charge.status === 'FAILED' &&
+      providerSubscription.status === 'ACTIVE'
+    ) {
+      const origin = currentSubscription.billingOrigin
+      if (!origin || !cycleCreatedAt || cycle?.status !== 'FAILED')
+        throw new ValidationError('Calendário da renovação não confirmado')
+      const paidCycles = await this.payments.listVerifiedCycles(
+        item.subscriptionId,
+        item.consumerId,
+      )
+      const { access } = resolveBillingCycle({
+        origin,
+        source: providerSubscription.billingSource,
+        providerPaymentId: item.providerPaymentId,
+        observedAt: now,
+        paidCycles,
+        requirePrecedingCycle: true,
+      })
+      if (
+        access.kind !== 'VERIFIED_PERIOD' ||
+        paidCycles.some((c) => c.period.endsAt > access.period.startsAt) ||
+        (item.policy.paidThrough && item.policy.paidThrough !== access.period.startsAt)
+      )
+        throw new ValidationError('Período da regularização divergente')
+      paidThrough = access.period.startsAt
+    }
     const checkedAt = this.clock()
     if (checkedAt < now || checkedAt.getTime() - startedAt.getTime() > 60_000)
       throw new ValidationError('A consulta ao provedor está vencida')
     return {
+      ...(paidThrough ? { paidThrough } : {}),
       checkedAt: startedAt,
       providerSubscriptionId: providerSubscription.providerSubscriptionId,
       providerPaymentId: charge.providerPaymentId,

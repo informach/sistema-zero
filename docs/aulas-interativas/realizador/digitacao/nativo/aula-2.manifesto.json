@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Visualize o nome por grupos. Use Shift apenas na inicial e o polegar na barra de espaço. Comece com “Pedidos”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Visualize o nome por grupos. Use Shift apenas na inicial e o polegar na barra de espaço. Comece com “Pedidos”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "instructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Visualize o nome por grupos. Use Shift apenas na inicial e o polegar na barra de espaço."
                 ],
@@ -40,7 +40,7 @@
                   "id": "dg-rl-a-2-1",
                   "band": "realizador",
                   "title": "Pastas de trabalho",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Visualize o nome por grupos. Use Shift apenas na inicial e o polegar na barra de espaço.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -51,9 +51,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Agrupe as palavras",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Visualize o nome por grupos. Use Shift apenas na inicial e o polegar na barra de espaço.",
                       "done": [
                         {
@@ -90,7 +90,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Visualize o nome por grupos. Use Shift apenas na inicial e o polegar na barra de espaço."
                 ],
@@ -100,7 +100,7 @@
                   "id": "dg-rl-a-2-2",
                   "band": "realizador",
                   "title": "Pastas de trabalho",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Visualize o nome por grupos. Use Shift apenas na inicial e o polegar na barra de espaço.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -111,9 +111,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Agrupe as palavras",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Visualize o nome por grupos. Use Shift apenas na inicial e o polegar na barra de espaço.",
                       "done": [
                         {
@@ -150,7 +150,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Visualize o nome por grupos. Use Shift apenas na inicial e o polegar na barra de espaço."
                 ],
@@ -160,7 +160,7 @@
                   "id": "dg-rl-a-2-3",
                   "band": "realizador",
                   "title": "Pastas de trabalho",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Visualize o nome por grupos. Use Shift apenas na inicial e o polegar na barra de espaço.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -171,9 +171,9 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Agrupe as palavras",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Visualize o nome por grupos. Use Shift apenas na inicial e o polegar na barra de espaço.",
                       "done": [
                         {

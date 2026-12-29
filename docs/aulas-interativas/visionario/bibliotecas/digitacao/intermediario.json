@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.digitacao",
   "key": "digitacao-visionario-intermediario",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "library": {
     "slug": "digitacao-visionario-intermediario",
     "title": "Digitação · Visionário · Intermediário",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "vs.digitacao.2.1",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Custos por item",
         "description": "Digitar valores monetários com centavos.",
@@ -65,15 +65,15 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos.",
+          "Observe a ordem dos toques nas três rodadas. Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -94,7 +94,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -108,7 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos."
                     ],
@@ -118,7 +118,7 @@
                       "id": "dg-vs-b-2-1-1",
                       "band": "visionario",
                       "title": "Custos por item",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -129,9 +129,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira os centavos",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos.",
                           "done": [
                             {
@@ -180,7 +180,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos."
                     ],
@@ -190,7 +190,7 @@
                       "id": "dg-vs-b-2-1-2",
                       "band": "visionario",
                       "title": "Custos por item",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -201,9 +201,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira os centavos",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos.",
                           "done": [
                             {
@@ -252,7 +252,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos."
                     ],
@@ -262,7 +262,7 @@
                       "id": "dg-vs-b-2-1-3",
                       "band": "visionario",
                       "title": "Custos por item",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -273,9 +273,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira os centavos",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos.",
                           "done": [
                             {
@@ -343,7 +343,7 @@
               "objective": "Digitar valores monetários com centavos.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos."
               ],
               "rubricVersion": 1
@@ -369,7 +369,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "vs.digitacao.2.2",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Do preço à soma",
         "description": "Alternar operadores e valores em uma conta.",
@@ -415,15 +415,15 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total.",
+          "Observe a ordem dos toques nas três rodadas. Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -444,7 +444,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -458,7 +458,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total."
                     ],
@@ -468,7 +468,7 @@
                       "id": "dg-vs-b-2-2-1",
                       "band": "visionario",
                       "title": "Do preço à soma",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -479,9 +479,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira os valores",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total.",
                           "done": [
                             {
@@ -530,7 +530,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total."
                     ],
@@ -540,7 +540,7 @@
                       "id": "dg-vs-b-2-2-2",
                       "band": "visionario",
                       "title": "Do preço à soma",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -551,9 +551,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira os valores",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total.",
                           "done": [
                             {
@@ -602,7 +602,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total."
                     ],
@@ -612,7 +612,7 @@
                       "id": "dg-vs-b-2-2-3",
                       "band": "visionario",
                       "title": "Do preço à soma",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -623,9 +623,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira os valores",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total.",
                           "done": [
                             {
@@ -693,7 +693,7 @@
               "objective": "Alternar operadores e valores em uma conta.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total."
               ],
               "rubricVersion": 1
@@ -719,7 +719,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "vs.digitacao.2.3",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Cotas e descontos",
         "description": "Preservar porcentagens e comparações.",
@@ -765,15 +765,15 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Acione Shift com 5 para %. Compare a direção do sinal com a meta informada."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Acione Shift com 5 para %. Compare a direção do sinal com a meta informada."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
+          "Observe a ordem dos toques nas três rodadas. Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -794,7 +794,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -808,7 +808,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada."
                     ],
@@ -818,7 +818,7 @@
                       "id": "dg-vs-b-2-3-1",
                       "band": "visionario",
                       "title": "Cotas e descontos",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -829,9 +829,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Use Shift e 5 para %",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
                           "done": [
                             {
@@ -880,7 +880,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada."
                     ],
@@ -890,7 +890,7 @@
                       "id": "dg-vs-b-2-3-2",
                       "band": "visionario",
                       "title": "Cotas e descontos",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -901,9 +901,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Use Shift e 5 para %",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
                           "done": [
                             {
@@ -952,7 +952,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada."
                     ],
@@ -962,7 +962,7 @@
                       "id": "dg-vs-b-2-3-3",
                       "band": "visionario",
                       "title": "Cotas e descontos",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -973,9 +973,9 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Use Shift e 5 para %",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
                           "done": [
                             {
@@ -1043,7 +1043,7 @@
               "objective": "Preservar porcentagens e comparações.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada."
               ],
               "rubricVersion": 1

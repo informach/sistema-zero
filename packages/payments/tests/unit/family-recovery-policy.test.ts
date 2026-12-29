@@ -101,3 +101,46 @@ test('aviso da família usa os modelos próprios; os outros seguem o público', 
     'recovery-adult-recovered',
   )
 })
+
+test('recusa na véspera e aviso atrasado mantêm a carência do período pago', () => {
+  const start = new Date('2027-04-28T03:00:00Z')
+  const atDay = (days: number) => new Date(start.getTime() + days * DAY_MS)
+  const open = () =>
+    SubscriptionRecoveryCase.open({
+      subscriptionId: 'family',
+      consumerId: 'funnel',
+      providerSubscriptionId: 'efi',
+      paymentId: 'payment',
+      providerPaymentId: 'charge',
+      audience: 'adult',
+      amountInCents: 29700n,
+      firstFailureAt: atDay(-1),
+      now: atDay(-1),
+      policy: {
+        ...familyRecoveryPolicy(INITIAL_RECOVERY_POLICY),
+        paidThrough: start.toISOString(),
+      },
+    })
+  const item = open()
+  expect(item.nextStep(atDay(-1))).toBeNull()
+  expect(item.toSnapshot().nextActionAt).toEqual(start)
+  item.acceptInitialNotice('msg', atDay(1), atDay(1))
+  expect(item.toSnapshot().nextActionAt).toEqual(atDay(3))
+  expect(item.toSnapshot().deadlineAt).toEqual(atDay(7))
+  const loaded = SubscriptionRecoveryCase.restore(item.toSnapshot())
+  expect(loaded.nextStep(atDay(3))).toEqual({ kind: 'REMINDER', day: 3 })
+  loaded.acceptReminder(3, atDay(3))
+  expect(loaded.nextStep(new Date(atDay(7).getTime() - 1))).toBeNull()
+  expect(loaded.nextStep(atDay(7))).toEqual({ kind: 'CHECK_CANCELLATION' })
+  expect(() =>
+    SubscriptionRecoveryCase.restore({ ...loaded.toSnapshot(), deadlineAt: atDay(8) }),
+  ).toThrow()
+  const late = open()
+  late.acceptInitialNotice('msg', atDay(4), atDay(4))
+  expect(late.toSnapshot().nextActionAt).toEqual(atDay(7))
+  expect(late.nextStep(atDay(4))).toBeNull()
+  const missed = open()
+  missed.acceptInitialNotice('msg', atDay(7), atDay(7))
+  expect(missed.state).toBe('MANUAL_REVIEW')
+  expect(missed.nextStep(atDay(8))).toBeNull()
+})
