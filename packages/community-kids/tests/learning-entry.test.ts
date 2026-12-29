@@ -52,6 +52,20 @@ test('navegar já lê a aula uma vez, sem esperar o player e sem aproveitar o re
   expect(entry.lesson(lesson, 'perfil', signal)).toBeUndefined()
   expect(calls).toHaveLength(1)
 })
+test('o desafio vindo da trilha adianta somente a ficha e o histórico e a tela consome o par uma vez', async () => {
+  const entry = setup()
+  entry.navigate(`${activity}&de=trilha-${id}`)
+  const signal = new AbortController().signal
+  const pedido = entry.sheet(sheet, 'perfil', signal)
+  expect(pedido).toBeDefined()
+  expect((await pedido)?.map((res) => res.status)).toEqual([200, 200])
+  expect(calls.map(({ url }) => url)).toEqual([
+    `/api/bibliotecas/fichas/${id}/${revisionId}`,
+    `/api/bibliotecas/tentativas?activityId=${id}&history=true`,
+  ])
+  expect(entry.sheet(sheet, 'perfil', signal)).toBeUndefined()
+})
+
 test('troca de perfil, aula ou aba descarta a resposta em trânsito', () => {
   const entry = setup()
   const { signal } = new AbortController()
@@ -303,4 +317,71 @@ test('a recuperação não insiste na recusa, não entra em ciclo e respeita a s
   const recusa = lerMapa(libraryId, new AbortController().signal, Promise.resolve(null))
   expect((await recusa.data).ok).toBe(false)
   expect(calls).toHaveLength(1)
+})
+
+test('o atalho de simulado usa a leitura atual sem consultar candidatos nem iniciar partida', async () => {
+  const { verificarAvaliacoes } = await import('../src/components/kids/bibliotecas/avaliacoes')
+  setup(403)
+  const page = { items: [], hasMore: false, nextCursor: null }
+  const ctrl = new AbortController()
+  for (const hasAssessments of [true, false]) {
+    const doc = Promise.resolve({ page, progress: [], hasAssessments })
+    expect(
+      await verificarAvaliacoes(
+        libraryId,
+        ctrl.signal,
+        lerMapa(libraryId, ctrl.signal, doc).simulados(),
+      ),
+    ).toBe(hasAssessments)
+  }
+  expect(
+    await verificarAvaliacoes(
+      libraryId,
+      ctrl.signal,
+      lerMapa(libraryId, ctrl.signal, Promise.resolve(null)).simulados(),
+    ),
+  ).toBe(false)
+  expect(calls).toHaveLength(0)
+  expect(
+    await verificarAvaliacoes(
+      libraryId,
+      ctrl.signal,
+      lerMapa(libraryId, ctrl.signal, Promise.resolve({ page, progress: [] })).simulados(),
+    ),
+  ).toBe(false)
+  expect(calls.map((c) => c.url)).toEqual([`/api/bibliotecas/avaliacoes?libraryId=${libraryId}`])
+  ctrl.abort()
+  await expect(verificarAvaliacoes(libraryId, ctrl.signal)).rejects.toThrow()
+  expect(calls).toHaveLength(1)
+})
+
+test('só a rota antiga sem o indicador repete a leitura simples, sem insistir na recusa', async () => {
+  for (const status of [400, 403, 503]) {
+    const urls: string[] = []
+    globalThis.fetch = Object.assign(
+      async (url: RequestInfo | URL) => {
+        urls.push(String(url))
+        return urls.length === 1
+          ? new Response(null, { status })
+          : Response.json({ page: { items: [], hasMore: false, nextCursor: null }, progress: [] })
+      },
+      { preconnect: oldFetch.preconnect },
+    )
+    const mapa = lerMapa(libraryId, new AbortController().signal, undefined, true)
+    const [acervo, historico, provas] = await Promise.all([
+      mapa.data,
+      mapa.history,
+      mapa.simulados(),
+    ])
+    expect(urls[0]).toContain('withProgress=true&withAssessmentHint=true')
+    if (status === 400) {
+      expect(urls).toHaveLength(2)
+      expect(urls[1]).toBe(urls[0]?.replace('&withAssessmentHint=true', ''))
+      expect(provas).toBeUndefined()
+      expect(acervo.ok && historico.ok).toBe(true)
+    } else {
+      expect(urls).toHaveLength(1)
+      expect([acervo.status, historico.status, provas]).toEqual([status, status, false])
+    }
+  }
 })

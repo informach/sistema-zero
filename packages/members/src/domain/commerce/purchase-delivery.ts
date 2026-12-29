@@ -395,7 +395,15 @@ export function stoppedSubscriptionGrants(
   current: readonly AccessGrant[] = [],
 ): AccessGrant[] | null {
   if (periods.length === 0) return null
-  const graced = command.component.duration.kind === 'billing_cycle'
+  // MP-56: a criança extra que acompanha a mensalidade de uma base vigente tem, a cada período
+  // pago, a mesma carência da base (na entrega de sempre, `existingBaseTemplates` dá a ela o fim
+  // pago mais a carência). Sem isso, o ciclo dela entregue depois do encerramento perdia a
+  // carência entre ciclos que a entrega em ordem dava: o resultado dependia da ordem de chegada.
+  const delivery = command.component.delivery
+  const graced =
+    command.component.duration.kind === 'billing_cycle' ||
+    (delivery.kind === 'family_profile_extension' &&
+      delivery.parent.kind === 'existing_family_license')
   const source = { ...plan.source, version }
   const funded = fundedPurchaseGrants({ ...plan, source, grants: [] }, [
     ...current,

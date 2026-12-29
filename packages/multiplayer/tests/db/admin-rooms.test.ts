@@ -2,9 +2,11 @@ import { afterEach, expect } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
   AdminReportsPageSchema,
+  AdminRoomRightsSchema,
   AdminRoomsPageSchema,
   AdminUsageSchema,
 } from '@sistemazero/core/multiplayer/admin-rooms'
+import type { HostingRightsRequest } from '@sistemazero/core/multiplayer/hosting-rights'
 import { eq } from 'drizzle-orm'
 import {
   ADMIN_CLOSE_REASON,
@@ -13,6 +15,10 @@ import {
 import { InvitationService } from '../../src/application/invitations/invitation.service'
 import { RoomRuntimeStore } from '../../src/application/rooms/room-runtime.store'
 import type { MultiplayerActor } from '../../src/domain/actor'
+import {
+  type HostingRightsReader,
+  HostingRightsUnavailable,
+} from '../../src/domain/ports/hosting-rights.port'
 import { reports, rooms } from '../../src/infrastructure/persistence/drizzle/schema'
 import { moderationDecisions } from '../../src/infrastructure/persistence/drizzle/schema-moderation'
 import { ConstructionTeamPolicy } from '../../src/infrastructure/policy/construction-team.policy'
@@ -36,7 +42,7 @@ afterEach(async () => {
   await Promise.all(rigs.splice(0).map((rig) => rig.dispose()))
 })
 
-async function setup() {
+async function setup(options: { rights?: HostingRightsReader } = {}) {
   // Banco próprio: as listas e o uso contam todas as salas do banco.
   const rig = await createMultiplayerRig({ isolatedDatabase: true })
   rigs.push(rig)
@@ -50,6 +56,7 @@ async function setup() {
   const admin = new AdminRoomsService({
     db: rig.db.orm,
     clock: rig.clock.now,
+    ...(options.rights ? { rights: options.rights } : {}),
     notify: {
       locate: async (roomId) => ({
         closed: async () => {
@@ -75,7 +82,7 @@ async function setup() {
 
 const moderator = () => teamActor('admin')
 const reader = () => teamActor('staff')
-const allRooms = { state: 'all', engine: 'all', limit: 50 } as const
+const allRooms = { status: 'open', state: 'all', engine: 'all', origin: 'all', limit: 50 } as const
 const openReports = { status: 'open', reason: 'all', limit: 20 } as const
 
 async function closeReason(rig: MultiplayerRig, roomId: string) {
@@ -358,4 +365,125 @@ dbTest('uso sem as contas de teste: as salas delas não contam', async () => {
   expect(real.playersNow).toBe(all.playersNow - 1)
   expect(real.excludedAccounts).toBe(1)
   expect(real.roomHoursToday).toBeLessThanOrEqual(all.roomHoursToday)
+})
+
+// MP-48 (28/12/2026): as salas encerradas com a causa gravada, a fila das publicações e o direito de
+// quem abriu (o gravado na sala e o resolvido agora pelo Members).
+const closedRooms = { ...allRooms, status: 'closed' } as const
+
+dbTest(
+  'as encerradas: a causa gravada, da mais recente para a mais antiga, só os últimos 30 dias',
+  async () => {
+    const { rig, admin, openRoom } = await setup()
+    const old = await openRoom(teamActor())
+    await admin.closeRoom(moderator(), old.roomId, 'Teste antigo.')
+    rig.clock.set(new Date(rig.clock.now().getTime() + 31 * 86_400_000).toISOString())
+    const first = await openRoom(teamActor())
+    const second = await openRoom(teamActor())
+    const still = await openRoom(teamActor())
+    await admin.closeRoom(moderator(), first.roomId, 'Primeira.')
+    rig.clock.set(new Date(rig.clock.now().getTime() + 1_000).toISOString())
+    await admin.closeRoom(moderator(), second.roomId, 'Segunda.')
+    const page = await admin.listRooms(reader(), { ...closedRooms, limit: 1 })
+    expect(AdminRoomsPageSchema.parse(page)).toEqual(page)
+    // A sala fechada há mais de 30 dias e a aberta não entram.
+    expect(page.total).toBe(2)
+    expect(page.rooms[0]).toMatchObject({
+      roomId: second.roomId,
+      state: 'closed',
+      closeReason: ADMIN_CLOSE_REASON,
+      origin: { kind: 'publication' },
+    })
+    expect(page.rooms[0]?.closedAt).toBe(rig.clock.now().toISOString())
+    const next = await admin.listRooms(reader(), {
+      ...closedRooms,
+      limit: 1,
+      cursor: page.nextCursor ?? undefined,
+    })
+    expect(next.rooms.map((room) => [room.roomId, room.closeReason])).toEqual([
+      [first.roomId, ADMIN_CLOSE_REASON],
+    ])
+    expect(next.nextCursor).toBeNull()
+    // A aberta continua na lista das abertas, sem causa.
+    const open = await admin.listRooms(reader(), allRooms)
+    expect(open.rooms.map((room) => [room.roomId, room.closedAt, room.closeReason])).toEqual([
+      [still.roomId, null, null],
+    ])
+    expect(open.rooms[0]?.state === 'closed').toBe(false)
+  },
+)
+
+dbTest('a fila das publicações: só as salas de publicação, com o post e a revisão', async () => {
+  const { admin, openRoom } = await setup()
+  const room = await openRoom(teamActor())
+  const publications = await admin.listRooms(reader(), { ...allRooms, origin: 'publication' })
+  expect(publications.rooms.map((item) => item.roomId)).toEqual([room.roomId])
+  expect(publications.rooms[0]?.origin.publicationId).not.toBeNull()
+  expect(publications.rooms[0]?.origin.revision.length).toBeGreaterThan(0)
+  expect((await admin.listRooms(reader(), { ...allRooms, origin: 'saved-project' })).total).toBe(0)
+})
+
+dbTest('o direito de quem abriu: o gravado na sala e o que o Members resolve agora', async () => {
+  const asked: HostingRightsRequest[] = []
+  let down = false
+  let invite = false
+  const rights: HostingRightsReader = {
+    async rightsOf(subject) {
+      asked.push(subject)
+      if (down) throw new HostingRightsUnavailable('fora')
+      return invite
+        ? {
+            state: 'covered',
+            accessEnd: '2027-03-31T03:00:00.000Z',
+            sources: ['invite'],
+            inviterFirstName: 'Pedro',
+          }
+        : { state: 'covered', accessEnd: '2027-03-31T03:00:00.000Z', sources: ['family-plan'] }
+    },
+  }
+  const { rig, admin, openRoom } = await setup({ rights })
+  const room = await openRoom(teamActor())
+  const [saved] = await rig.db.orm.select().from(rooms).where(eq(rooms.id, room.roomId))
+  if (!saved) throw new Error('A sala não foi gravada.')
+  const view = await admin.roomRights(reader(), room.roomId)
+  expect(AdminRoomRightsSchema.parse(view)).toEqual(view)
+  expect(view).toMatchObject({
+    roomId: room.roomId,
+    open: true,
+    recorded: {
+      accessEnd: saved.accessEnd?.toISOString() ?? null,
+      recheckAt: saved.rightsRecheckAt?.toISOString() ?? null,
+      policyVersion: saved.policyVersion,
+      rightsEpoch: saved.rightsEpoch,
+      origin: 'publication',
+      school: false,
+    },
+  })
+  // A regra da construção (versão 1) depende da fonte de quem abriu: o Members é perguntado.
+  expect(view.currentSkipped).toBeNull()
+  expect(view.current).toEqual({
+    state: 'covered',
+    accessEnd: '2027-03-31T03:00:00.000Z',
+    sources: ['family-plan'],
+  })
+  expect(asked).toEqual([{ audience: saved.audience, profileId: saved.authorProfileId }])
+  // MP-47 (29/12): o nome de quem convidou é só do responsável; a equipe vê o convite sem ele.
+  invite = true
+  const withInvite = await admin.roomRights(reader(), room.roomId)
+  expect(AdminRoomRightsSchema.parse(withInvite)).toEqual(withInvite)
+  expect(withInvite.current).toEqual({
+    state: 'covered',
+    accessEnd: '2027-03-31T03:00:00.000Z',
+    sources: ['invite'],
+  })
+  expect(JSON.stringify(withInvite).includes('Pedro')).toBe(false)
+  invite = false
+  // O Members fora do ar: só o gravado, nunca um direito inventado.
+  down = true
+  expect((await admin.roomRights(reader(), room.roomId)).current).toBeNull()
+  // A sala encerrada continua com o direito gravado para a consulta.
+  await admin.closeRoom(moderator(), room.roomId, 'Fim do teste.')
+  expect((await admin.roomRights(reader(), room.roomId)).open).toBe(false)
+  expect(await refusalCode(admin.roomRights(reader(), randomUUID()))).toBe('INVITE_INVALID')
+  expect(await refusalCode(admin.roomRights(reader(), 'sala'))).toBe('RULES_INVALID')
 })

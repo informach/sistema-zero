@@ -583,10 +583,14 @@ export function createGatewayClient(opts: GatewayClientOptions) {
      * GET /referrals/internal/codes/:code — resolve o "quem indicou" da landing /bolsa. `offer`:
      * o presente escolhido pelo embaixador (a página da oferta no modo presente).
      */
-    async resolveReferralCode(code: string, offer?: string | null): Promise<GatewayResult> {
+    async resolveReferralCode(
+      code: string,
+      offer?: string | null,
+      purpose?: 'family',
+    ): Promise<GatewayResult> {
       const path = `/referrals/internal/codes/${encodeURIComponent(code)}`
       return requestJson(
-        `${opts.baseUrl}${path}${offer ? `?offer=${encodeURIComponent(offer)}` : ''}`,
+        `${opts.baseUrl}${path}${purpose === 'family' ? '?purpose=family' : offer ? `?offer=${encodeURIComponent(offer)}` : ''}`,
         { method: 'GET', headers: buildHeaders('GET', path, '') },
         timeoutMs,
       )

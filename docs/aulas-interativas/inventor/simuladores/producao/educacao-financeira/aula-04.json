@@ -1,0 +1,311 @@
+{
+  "aula": 4,
+  "titulo": "Partes e mudanças de preço",
+  "manifesto": "cursos/educacao-financeira/aula-4.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "O festival de bandas da escola recebeu duzentos e quarenta reais de verba, e a equipe decidiu que três oitavos vão para o som. Três oitavos é muito ou pouco? Antes de calcular, um palpite: essa parte é maior ou menor que um terço da verba?\n\nPara saber, divida a verba em oito partes iguais: duzentos e quarenta dividido por oito dá trinta, então cada oitavo vale trinta reais, e três oitavos juntam noventa. A mesma parte também pode ser escrita como número decimal: três dividido por oito dá zero vírgula trezentos e setenta e cinco. E em porcentagem, que é o quanto de cada cem, ela vira trinta e sete vírgula cinco por cento.\n\nRepare que a fração, o decimal e a porcentagem continuam iguais se a verba mudar; o valor em reais é que muda. Agora volte ao seu palpite: quanto é um terço dessa mesma verba, e a parte do som é maior ou menor?",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a04-p01",
+        "aula": 4,
+        "duracaoEstimadaS": 76,
+        "elenco": ["helena", "debinha-inventor", "dede-inventor"],
+        "cenario": "quadra-festival",
+        "objetos": [
+          "palco",
+          "faixa-verba",
+          "faixa-oitavos",
+          "faixa-tercos",
+          "cartao-fracao",
+          "cartao-decimal",
+          "cartao-porcento",
+          "caixa-som"
+        ],
+        "planos": [
+          {
+            "ancora": "O festival de bandas da escola recebeu duzentos e quarenta reais",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "três oitavos vão para o som",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "como número decimal",
+            "plano": "detalhe",
+            "alvo": "cartões"
+          },
+          {
+            "ancora": "o valor em reais é que muda",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O festival de bandas da escola recebeu duzentos e quarenta reais",
+            "alvo": "faixa-verba",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadra da escola com o palco montado; Debinha e Dedé seguram uma faixa comprida com 240."
+          },
+          {
+            "ancora": "O festival de bandas da escola recebeu duzentos e quarenta reais",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "três oitavos vão para o som",
+            "alvo": "cartao-fracao",
+            "mecanismo": "aparecer",
+            "detalhe": "O cartão 3/8 aparece ao lado de uma caixa de som desenhada."
+          },
+          {
+            "ancora": "três oitavos vão para o som",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "essa parte é maior ou menor que um terço da verba?",
+            "alvo": "faixa-oitavos",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Duas faixas iguais, uma riscada em oitavos e outra em terços, sem nada pintado. Pausa de 3 s."
+          },
+          {
+            "ancora": "essa parte é maior ou menor que um terço da verba?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "divida a verba em oito partes iguais",
+            "alvo": "faixa-oitavos",
+            "mecanismo": "contar",
+            "detalhe": "Só a faixa dos oitavos fica em destaque; cada parte recebe 30, uma por vez."
+          },
+          {
+            "ancora": "divida a verba em oito partes iguais",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "três oitavos juntam noventa",
+            "alvo": "faixa-oitavos",
+            "mecanismo": "contorno progressivo",
+            "detalhe": "Três partes ganham contorno e o número 90."
+          },
+          {
+            "ancora": "como número decimal",
+            "alvo": "cartao-decimal",
+            "mecanismo": "aparecer",
+            "detalhe": "O cartão 0,375 aparece ligado ao 3/8 por uma seta."
+          },
+          {
+            "ancora": "como número decimal",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "E em porcentagem",
+            "alvo": "cartao-porcento",
+            "mecanismo": "aparecer",
+            "detalhe": "O cartão 37,5% entra ao lado do decimal, ligado pela mesma seta."
+          },
+          {
+            "ancora": "o valor em reais é que muda",
+            "alvo": "faixa-oitavos",
+            "mecanismo": "troca de estado",
+            "detalhe": "Os cartões de fração, decimal e porcentagem ficam parados; só o 90 pisca uma vez, ligado à faixa."
+          },
+          {
+            "ancora": "o valor em reais é que muda",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "a parte do som é maior ou menor?",
+            "alvo": "faixa-tercos",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A faixa dos terços volta ao lado da dos oitavos, sem número em nenhum terço. Pausa de 4 s."
+          },
+          {
+            "ancora": "a parte do som é maior ou menor?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "As duas faixas de 240 lado a lado: três oitavos com 90 marcado e os terços sem número."
+      }
+    },
+    {
+      "voz": "Um fone custava cem reais e subiu dez por cento. Dez por cento de cem são dez, e o fone foi para cento e dez. Semanas depois, a loja anunciou dez por cento de desconto. Subiu dez, desceu dez: o preço volta para cem?\n\nVolta para cem, um desconto cancela o aumento! Não volta, Zappy, porque o desconto é calculado sobre o preço que está na etiqueta agora, cento e dez, e não sobre os cem do começo. Dez por cento de cento e dez são onze, e o fone fica por noventa e nove. A porcentagem é a mesma, mas a base mudou, e por isso o valor em reais também mudou. Antes de calcular uma porcentagem, então, vale perguntar: por cento de quê?\n\nUm quarto é zero vírgula vinte e cinco, ou vinte e cinco por cento. A etiqueta muda depois do aumento. A próxima taxa usa a etiqueta nova como base.\n\nAgora uma mesa de duzentos reais ficou vinte por cento mais cara e, na semana seguinte, ganhou vinte por cento de desconto. As duas taxas parecem se cancelar. O preço final volta a duzentos, fica acima ou fica abaixo?\n\nComece pela verba do som. Depois, acompanhe cada mudança no preço da mesa.",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a04-p02",
+        "aula": 4,
+        "duracaoEstimadaS": 97,
+        "elenco": ["helena", "debinha-inventor", "zappy"],
+        "cenario": "vitrine-etiquetas",
+        "objetos": [
+          "primeiro-desafio-04",
+          "fone",
+          "etiqueta-cem",
+          "seta-aumento",
+          "etiqueta-cento-dez",
+          "seta-desconto",
+          "barra-segmentos",
+          "etiqueta-noventa-nove",
+          "cartao-base",
+          "mesa",
+          "etiquetas-vazias",
+          "computador-iv-1-4-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Um fone custava cem reais e subiu dez por cento",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "por cento de quê?",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Um quarto é zero vírgula vinte e cinco, ou vinte e cinco por cento",
+            "plano": "detalhe",
+            "alvo": "computador-iv-1-4-3"
+          },
+          {
+            "ancora": "Agora uma mesa de duzentos reais",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Comece pela verba do som.",
+            "plano": "médio"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Um fone custava cem reais e subiu dez por cento",
+            "alvo": "etiqueta-cento-dez",
+            "mecanismo": "trajeto",
+            "detalhe": "Vitrine com o fone e a etiqueta 100; uma seta para cima com 10% leva a uma etiqueta 110."
+          },
+          {
+            "ancora": "Um fone custava cem reais e subiu dez por cento",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "a loja anunciou dez por cento de desconto",
+            "alvo": "seta-desconto",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma seta para baixo com 10% sai da etiqueta 110 e termina num lugar vazio."
+          },
+          {
+            "ancora": "a loja anunciou dez por cento de desconto",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "o preço volta para cem?",
+            "alvo": "seta-desconto",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As duas setas iguais em direções opostas e o lugar vazio. Pausa de 3 s."
+          },
+          {
+            "ancora": "o preço volta para cem?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Volta para cem, um desconto cancela o aumento!",
+            "alvo": "seta-desconto",
+            "mecanismo": "separar e juntar",
+            "detalhe": "O Zappy pousa entre as duas setas e as junta com as asas, como se uma apagasse a outra; o lugar vazio continua à vista."
+          },
+          {
+            "ancora": "Volta para cem, um desconto cancela o aumento!",
+            "alvo": "zappy",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Volta para cem, um desconto cancela o aumento!",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "sobre o preço que está na etiqueta agora",
+            "alvo": "cartao-base",
+            "mecanismo": "contorno progressivo",
+            "detalhe": "A etiqueta 100 fica apagada; a 110 ganha contorno e o rótulo base."
+          },
+          {
+            "ancora": "sobre o preço que está na etiqueta agora",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "o fone fica por noventa e nove",
+            "alvo": "barra-segmentos",
+            "mecanismo": "separar e juntar",
+            "detalhe": "A barra de 110 em dez segmentos de 11; um segmento sai e o lugar vazio vira 99."
+          },
+          {
+            "ancora": "o fone fica por noventa e nove",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "por cento de quê?",
+            "alvo": "cartao-base",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena em plano médio; o cartão base fica no canto."
+          },
+          {
+            "ancora": "por cento de quê?",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Um quarto é zero vírgula vinte e cinco, ou vinte e cinco por cento",
+            "alvo": "computador-iv-1-4-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Mercado na mesa do Inventor. Mostrar Desconto sobre qual valor?. Demonstrar com outros dados. Um quarto é zero vírgula vinte e cinco, ou vinte e cinco por cento. A etiqueta muda depois do aumento. A próxima taxa usa a etiqueta nova como base. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora uma mesa de duzentos reais",
+            "alvo": "etiquetas-vazias",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma mesa com a etiqueta 200, uma seta para cima com 20% e outra para baixo com 20%, cada uma levando a uma etiqueta vazia."
+          },
+          {
+            "ancora": "fica acima ou fica abaixo?",
+            "alvo": "etiquetas-vazias",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As duas etiquetas vazias e uma linha tracejada na altura do 200. Pausa de 4 s."
+          },
+          {
+            "ancora": "fica acima ou fica abaixo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Comece pela verba do som.",
+            "alvo": "primeiro-desafio-04",
+            "mecanismo": "aparecer",
+            "detalhe": "Na bancada, mostrar oito partes iguais da verba e os cartões de valor. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+          },
+          {
+            "ancora": "Comece pela verba do som.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "O primeiro pedido da atividade com oito partes iguais da verba e os cartões de valor, sem resposta marcada."
+      }
+    }
+  ]
+}

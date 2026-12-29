@@ -1,0 +1,1730 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica",
+  "key": "matematica-realizador-avancado",
+  "contentVersion": 2,
+  "library": {
+    "slug": "matematica-realizador-avancado",
+    "title": "Matemática · Realizador · Avançado",
+    "description": "25 jogos em cinco áreas. Teste hipóteses, compare estratégias e justifique suas conclusões em três rodadas por jogo e um desafio final.",
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Problemas de Respeito",
+      "invitation": "Garantias, funções e provas para quem gosta de um problema que resiste.",
+      "label": "Matemática · 3 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "rl.lab.1.2.0",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 1 · Piso e rodapé",
+        "description": "Reforma, compra de material, volume e escala da casa e do galpão.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Escolher entre perímetro, área e volume e comprar a quantidade certa.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"A caixa-d’água\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"O concreto da calçada\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"A rampa da entrada\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT309",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Meça um cômodo e calcule o piso e o rodapé dele. Lembre das portas."],
+        "professionalGuidance": [
+          "Rodada 1: A caixa-d’água. A base da caixa tem 3 m por 2 m, e a água chega a 1,5 m de altura. O prédio gasta 450 litros por dia. → São 9 m³, ou 9.000 litros: 20 dias de água. Se todos gastarem um terço a menos, chega a 30 dias.",
+          "Rodada 2: O concreto da calçada. A calçada tem 8 m por 2 m, com 10 cm de espessura. O metro cúbico de concreto custa R$ 400. Quanto vai custar? → São 1,6 m³, por R$ 640. Uma vírgula fora do lugar na espessura multiplicaria o preço por dez.",
+          "Rodada 3: A rampa da entrada. A porta fica 0,5 m acima da rua. Para cada metro que sobe, a rampa precisa de 12 m de comprimento. Ela tem 2 m de largura. → Meio metro de altura pede 6 m de rampa e 3 m³ de concreto. A proporção de 1 para 12 é o que deixa a subida segura para todo mundo."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A caixa-d’água",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A base da caixa tem 3 m por 2 m, e a água chega a 1,5 m de altura. O prédio gasta 450 litros por dia.",
+                    "hints": [
+                      "Volume é a base vezes a altura. Um metro cúbico guarda 1.000 litros."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-2-0-0",
+                      "band": "realizador",
+                      "title": "A caixa-d’água",
+                      "goal": "A base da caixa tem 3 m por 2 m, e a água chega a 1,5 m de altura. O prédio gasta 450 litros por dia.",
+                      "help": "Volume é a base vezes a altura. Um metro cúbico guarda 1.000 litros.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantos litros a caixa guarda?",
+                          "choices": ["900 litros", "6.000 litros", "9.000 litros"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Se a rua ficar sem água, quantos dias ela dura?",
+                          "choices": ["2 dias", "20 dias", "45 dias"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Acertar a largura",
+                          "app": "Laboratório",
+                          "say": "Comece pela largura: 3.",
+                          "tip": "A largura é o lado deitado. Use o mais e o menos.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "3"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Acertar a altura",
+                          "app": "Laboratório",
+                          "say": "Agora a altura: 2.",
+                          "tip": "A altura é o lado em pé. Cada toque no mais põe outra fileira igual.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "3"
+                            },
+                            {
+                              "key": "altura",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia as medidas ao lado da malha e responda embaixo. São duas perguntas.",
+                          "tip": "Ache os metros cúbicos: 3 × 2 × 1,5. Depois, passe para litros.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "canteiro",
+                        "modo": "medir",
+                        "colunas": 10,
+                        "linhas": 8,
+                        "unidade": "m"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-2-0-0",
+                      "rules": [
+                        {
+                          "key": "lado",
+                          "accept": ["3"],
+                          "hint": "A largura precisa ser 3."
+                        },
+                        {
+                          "key": "altura",
+                          "accept": ["2"],
+                          "hint": "A altura precisa ser 2."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["9.000 litros"],
+                          "hint": "Ache os metros cúbicos: 3 × 2 × 1,5. Depois, passe para litros.",
+                          "when": [
+                            {
+                              "is": "900 litros",
+                              "say": "São 9 metros cúbicos. Cada um tem 1.000 litros, e não 100."
+                            },
+                            {
+                              "is": "6.000 litros",
+                              "say": "Você usou 1 m de altura. A água chega a 1,5 m."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["20 dias"],
+                          "hint": "Divida o que a caixa guarda pelo gasto de um dia.",
+                          "when": [
+                            {
+                              "is": "2 dias",
+                              "say": "Dois dias são 900 litros. A caixa guarda dez vezes isso."
+                            },
+                            {
+                              "is": "45 dias",
+                              "say": "Quarenta e cinco dias pediriam 20.250 litros."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["lado", "3"],
+                        ["altura", "2"],
+                        ["campo:fim", "9.000 litros"],
+                        ["campo:p1", "20 dias"]
+                      ],
+                      "explanation": "São 9 m³, ou 9.000 litros: 20 dias de água. Se todos gastarem um terço a menos, chega a 30 dias."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-formas-transformacoes",
+                  "problemFamilyKey": "rl:lab:1-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.1.2.0:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O concreto da calçada",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A calçada tem 8 m por 2 m, com 10 cm de espessura. O metro cúbico de concreto custa R$ 400. Quanto vai custar?",
+                    "hints": ["Para multiplicar, as três medidas precisam estar em metros."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-2-0-1",
+                      "band": "realizador",
+                      "title": "O concreto da calçada",
+                      "goal": "A calçada tem 8 m por 2 m, com 10 cm de espessura. O metro cúbico de concreto custa R$ 400. Quanto vai custar?",
+                      "help": "Para multiplicar, as três medidas precisam estar em metros.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantos metros cúbicos de concreto?",
+                          "choices": ["1,6 m³", "16 m³", "160 m³"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Quanto custa o concreto?",
+                          "choices": ["R$ 640", "R$ 800", "R$ 6.400"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Acertar a largura",
+                          "app": "Laboratório",
+                          "say": "Comece pela largura: 8.",
+                          "tip": "A largura é o lado deitado. Use o mais e o menos.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "8"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Acertar a altura",
+                          "app": "Laboratório",
+                          "say": "Agora a altura: 2.",
+                          "tip": "A altura é o lado em pé. Cada toque no mais põe outra fileira igual.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "8"
+                            },
+                            {
+                              "key": "altura",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia as medidas ao lado da malha e responda embaixo. São duas perguntas.",
+                          "tip": "Dez centímetros são 0,1 metro.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "canteiro",
+                        "modo": "medir",
+                        "colunas": 10,
+                        "linhas": 8,
+                        "unidade": "m"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-2-0-1",
+                      "rules": [
+                        {
+                          "key": "lado",
+                          "accept": ["8"],
+                          "hint": "A largura precisa ser 8."
+                        },
+                        {
+                          "key": "altura",
+                          "accept": ["2"],
+                          "hint": "A altura precisa ser 2."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["1,6 m³"],
+                          "hint": "Dez centímetros são 0,1 metro.",
+                          "when": [
+                            {
+                              "is": "16 m³",
+                              "say": "Dezesseis é a área. Seria uma calçada com 1 metro de espessura."
+                            },
+                            {
+                              "is": "160 m³",
+                              "say": "Você usou 10 metros de espessura. São 10 centímetros."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["R$ 640"],
+                          "hint": "Multiplique os metros cúbicos pelo preço de um.",
+                          "when": [
+                            {
+                              "is": "R$ 800",
+                              "say": "São 2 m³. A calçada pede um pouco menos."
+                            },
+                            {
+                              "is": "R$ 6.400",
+                              "say": "A vírgula andou uma casa. Confira a espessura em metros."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["lado", "8"],
+                        ["altura", "2"],
+                        ["campo:fim", "1,6 m³"],
+                        ["campo:p1", "R$ 640"]
+                      ],
+                      "explanation": "São 1,6 m³, por R$ 640. Uma vírgula fora do lugar na espessura multiplicaria o preço por dez."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-formas-transformacoes",
+                  "problemFamilyKey": "rl:lab:1-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.1.2.0:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "A rampa da entrada",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A porta fica 0,5 m acima da rua. Para cada metro que sobe, a rampa precisa de 12 m de comprimento. Ela tem 2 m de largura.",
+                    "hints": ["É uma proporção: 1 metro de subida está para 12 de comprimento."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-2-0-2",
+                      "band": "realizador",
+                      "title": "A rampa da entrada",
+                      "goal": "A porta fica 0,5 m acima da rua. Para cada metro que sobe, a rampa precisa de 12 m de comprimento. Ela tem 2 m de largura.",
+                      "help": "É uma proporção: 1 metro de subida está para 12 de comprimento.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "De lado, a rampa é um triângulo. Quantos m³ de concreto ela leva?",
+                          "choices": ["3 m³", "6 m³", "12 m³"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "E se a porta ficasse 0,75 m acima da rua?",
+                          "choices": [
+                            "A rampa teria 9 m",
+                            "A rampa teria 6,25 m",
+                            "A rampa teria 6 m"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Acertar a largura",
+                          "app": "Laboratório",
+                          "say": "Descubra o comprimento da rampa e ponha no lado deitado.",
+                          "tip": "Um metro de subida pede 12. E meio metro?",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "6"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Acertar a altura",
+                          "app": "Laboratório",
+                          "say": "Agora ponha a largura da rampa no lado em pé.",
+                          "tip": "A largura está na fala do começo.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "6"
+                            },
+                            {
+                              "key": "altura",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia as medidas ao lado da malha e responda embaixo. São duas perguntas.",
+                          "tip": "Um bloco com essa altura teria 6 × 2 × 0,5. A rampa é que parte dele?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "canteiro",
+                        "modo": "medir",
+                        "colunas": 10,
+                        "linhas": 8,
+                        "unidade": "m"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-2-0-2",
+                      "rules": [
+                        {
+                          "key": "lado",
+                          "accept": ["6"],
+                          "hint": "Com esse comprimento, a rampa não segue a regra. Meio metro pede a metade de 12."
+                        },
+                        {
+                          "key": "altura",
+                          "accept": ["2"],
+                          "hint": "A largura da rampa é a que a fala do começo diz."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["3 m³"],
+                          "hint": "Um bloco com essa altura teria 6 × 2 × 0,5. A rampa é que parte dele?",
+                          "when": [
+                            {
+                              "is": "6 m³",
+                              "say": "Esse é o bloco inteiro. A rampa é a metade, cortada em diagonal."
+                            },
+                            {
+                              "is": "12 m³",
+                              "say": "Doze é a área do chão. Falta a altura."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["A rampa teria 9 m"],
+                          "hint": "Mantenha a mesma proporção: 12 vezes a altura.",
+                          "when": [
+                            {
+                              "is": "A rampa teria 6,25 m",
+                              "say": "Você somou a diferença. A rampa cresce multiplicando."
+                            },
+                            {
+                              "is": "A rampa teria 6 m",
+                              "say": "Com 6 m, ela ficaria inclinada demais para uma cadeira de rodas."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["lado", "6"],
+                        ["altura", "2"],
+                        ["campo:fim", "3 m³"],
+                        ["campo:p1", "A rampa teria 9 m"]
+                      ],
+                      "explanation": "Meio metro de altura pede 6 m de rampa e 3 m³ de concreto. A proporção de 1 para 12 é o que deixa a subida segura para todo mundo."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-formas-transformacoes",
+                  "problemFamilyKey": "rl:lab:1-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.1.2.0:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Piso e rodapé",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Escolher entre perímetro, área e volume e comprar a quantidade certa.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "rl.lab.1.2.0",
+          "skillKeys": ["ma-formas-transformacoes"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "rl.lab.1.2.1",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 2 · O clima da semana",
+        "description": "Variação, média, mediana, moda, quartis e chance de chuva.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Escolher a medida que responde à pergunta e decidir com ela.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"O meio dos dados\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"A chuva do fim de semana\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"A água do telhado\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT407",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Veja a previsão dos próximos dias. Qual varia menos? O que você faria nele?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: O meio dos dados. Sete anos de temperatura no dia da festa. Ordene, ache a mediana e os quartis e diga onde fica a metade do meio. → Os quartis são 18 e 25, com 7 graus entre eles. Essa faixa mostra o comum e não se assusta com o ano de 16 nem com o de 30.",
+          "Rodada 2: A chuva do fim de semana. A feira precisa de pelo menos um dia seco. A chance de chuva é de 70% no sábado e 50% no domingo. Um dia não depende do outro. → Chove nos dois com 35% de chance. Sobram 65% para ter ao menos um dia seco. Contar o que falta para 100% é mais curto que somar os casos.",
+          "Rodada 3: A água do telhado. O telhado da cooperativa tem 60 m². Cada milímetro de chuva deixa 1 litro em cada metro quadrado. Quanto dá para guardar? → Quarenta milímetros em 60 m² são 2.400 litros. Descontada a perda, chegam 1.920 à caixa. Milímetro de chuva é outro nome para litro por metro quadrado."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O meio dos dados",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Sete anos de temperatura no dia da festa. Ordene, ache a mediana e os quartis e diga onde fica a metade do meio.",
+                    "hints": [
+                      "A mediana corta a lista em duas. O quartil é o meio de cada metade."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-2-1-0",
+                      "band": "realizador",
+                      "title": "O meio dos dados",
+                      "goal": "Sete anos de temperatura no dia da festa. Ordene, ache a mediana e os quartis e diga onde fica a metade do meio.",
+                      "help": "A mediana corta a lista em duas. O quartil é o meio de cada metade.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Entre que valores fica a metade do meio?",
+                          "choices": ["Entre 16 e 30", "Entre 18 e 25", "Entre 19 e 22"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Que roupa sugerir no convite?",
+                          "choices": [
+                            "Leve, com um casaco à mão",
+                            "Casaco pesado",
+                            "Não dá para dizer nada"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ordenar",
+                          "app": "Planilha",
+                          "say": "Toque em Maior primeiro para ordenar a tabela.",
+                          "tip": "O botão fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "ordem:usou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Fazer o gráfico",
+                          "app": "Planilha",
+                          "say": "Toque em Gráfico de barras e compare o tamanho delas.",
+                          "tip": "O botão fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "ordem:usou"
+                            },
+                            {
+                              "key": "grafico",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo. São duas perguntas.",
+                          "tip": "A mediana é 21. Ache o meio dos três de baixo e o meio dos três de cima.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "A máxima no dia da festa",
+                        "colunas": ["Ano", "Máxima"],
+                        "linhas": [
+                          {
+                            "nome": "Ano 1",
+                            "valores": [21]
+                          },
+                          {
+                            "nome": "Ano 2",
+                            "valores": [16]
+                          },
+                          {
+                            "nome": "Ano 3",
+                            "valores": [25]
+                          },
+                          {
+                            "nome": "Ano 4",
+                            "valores": [19]
+                          },
+                          {
+                            "nome": "Ano 5",
+                            "valores": [30]
+                          },
+                          {
+                            "nome": "Ano 6",
+                            "valores": [18]
+                          },
+                          {
+                            "nome": "Ano 7",
+                            "valores": [22]
+                          }
+                        ],
+                        "coluna": 1,
+                        "comandos": ["ordem", "grafico"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-2-1-0",
+                      "rules": [
+                        {
+                          "key": "ordem:usou",
+                          "accept": ["sim"],
+                          "hint": "Falta ordenar com Maior primeiro."
+                        },
+                        {
+                          "key": "grafico",
+                          "accept": ["2"],
+                          "hint": "Falta fazer o gráfico de barras."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Entre 18 e 25"],
+                          "hint": "A mediana é 21. Ache o meio dos três de baixo e o meio dos três de cima.",
+                          "when": [
+                            {
+                              "is": "Entre 16 e 30",
+                              "say": "Essa é a lista inteira, do menor ao maior."
+                            },
+                            {
+                              "is": "Entre 19 e 22",
+                              "say": "Esses são os vizinhos da mediana. O quartil é o meio de cada metade."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["Leve, com um casaco à mão"],
+                          "hint": "Pense no que costuma acontecer, e não no ano mais frio.",
+                          "when": [
+                            {
+                              "is": "Casaco pesado",
+                              "say": "O ano de 16 graus foi o mais frio dos sete."
+                            },
+                            {
+                              "is": "Não dá para dizer nada",
+                              "say": "A metade do meio já mostra o que é mais comum."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["ordem", "sim"],
+                        ["grafico", "2"],
+                        ["campo:fim", "Entre 18 e 25"],
+                        ["campo:p1", "Leve, com um casaco à mão"]
+                      ],
+                      "explanation": "Os quartis são 18 e 25, com 7 graus entre eles. Essa faixa mostra o comum e não se assusta com o ano de 16 nem com o de 30."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "rl:lab:1-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.1.2.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "A chuva do fim de semana",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A feira precisa de pelo menos um dia seco. A chance de chuva é de 70% no sábado e 50% no domingo. Um dia não depende do outro.",
+                    "hints": ["Para os dois dias acontecerem juntos, multiplique as chances."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-2-1-1",
+                      "band": "realizador",
+                      "title": "A chuva do fim de semana",
+                      "goal": "A feira precisa de pelo menos um dia seco. A chance de chuva é de 70% no sábado e 50% no domingo. Um dia não depende do outro.",
+                      "help": "Para os dois dias acontecerem juntos, multiplique as chances.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual é a chance de chover nos dois dias?",
+                          "choices": ["35%", "60%", "120%"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "E a de ter pelo menos um dia seco?",
+                          "choices": ["15%", "50%", "65%"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Fazer o gráfico",
+                          "app": "Planilha",
+                          "say": "Toque em Gráfico de barras e compare o tamanho delas.",
+                          "tip": "O botão fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "grafico",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo. São duas perguntas.",
+                          "tip": "É a metade dos 70%: o domingo chove em metade das vezes.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "A chance de chuva",
+                        "colunas": ["Dia", "Chance em %"],
+                        "linhas": [
+                          {
+                            "nome": "Sábado",
+                            "valores": [70]
+                          },
+                          {
+                            "nome": "Domingo",
+                            "valores": [50]
+                          }
+                        ],
+                        "coluna": 1,
+                        "comandos": ["grafico", "soma", "media"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-2-1-1",
+                      "rules": [
+                        {
+                          "key": "grafico",
+                          "accept": ["2"],
+                          "hint": "Falta fazer o gráfico de barras."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["35%"],
+                          "hint": "É a metade dos 70%: o domingo chove em metade das vezes.",
+                          "when": [
+                            {
+                              "is": "60%",
+                              "say": "Essa é a média das duas chances."
+                            },
+                            {
+                              "is": "120%",
+                              "say": "Nenhuma chance passa de 100%. Os dois juntos pedem multiplicação."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["65%"],
+                          "hint": "Só não há dia seco quando chove nos dois.",
+                          "when": [
+                            {
+                              "is": "15%",
+                              "say": "Essa é a chance de os dois dias serem secos."
+                            },
+                            {
+                              "is": "50%",
+                              "say": "Essa é a chance só do domingo. O sábado também pode ser seco."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["grafico", "2"], ["campo:fim", "35%"], ["campo:p1", "65%"]],
+                      "explanation": "Chove nos dois com 35% de chance. Sobram 65% para ter ao menos um dia seco. Contar o que falta para 100% é mais curto que somar os casos."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "rl:lab:1-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.1.2.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "A água do telhado",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O telhado da cooperativa tem 60 m². Cada milímetro de chuva deixa 1 litro em cada metro quadrado. Quanto dá para guardar?",
+                    "hints": ["Some a chuva da semana antes de pensar no telhado."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-2-1-2",
+                      "band": "realizador",
+                      "title": "A água do telhado",
+                      "goal": "O telhado da cooperativa tem 60 m². Cada milímetro de chuva deixa 1 litro em cada metro quadrado. Quanto dá para guardar?",
+                      "help": "Some a chuva da semana antes de pensar no telhado.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantos litros caem no telhado na semana?",
+                          "choices": ["40 litros", "600 litros", "2.400 litros"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Perde-se 1/5 no caminho. Quanto chega à caixa?",
+                          "choices": ["480 litros", "1.920 litros", "2.395 litros"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Somar",
+                          "app": "Planilha",
+                          "say": "Toque em Somar para juntar os números da coluna.",
+                          "tip": "O resultado aparece embaixo da tabela.",
+                          "done": [
+                            {
+                              "key": "soma:usou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo. São duas perguntas.",
+                          "tip": "Cada metro quadrado recebe 1 litro por milímetro. São 60 metros quadrados.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "A chuva da semana",
+                        "colunas": ["Dia", "Milímetros"],
+                        "linhas": [
+                          {
+                            "nome": "Segunda",
+                            "valores": [12]
+                          },
+                          {
+                            "nome": "Terça",
+                            "valores": [0]
+                          },
+                          {
+                            "nome": "Quarta",
+                            "valores": [25]
+                          },
+                          {
+                            "nome": "Quinta",
+                            "valores": [3]
+                          }
+                        ],
+                        "coluna": 1,
+                        "comandos": ["soma", "grafico", "media"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-2-1-2",
+                      "rules": [
+                        {
+                          "key": "soma:usou",
+                          "accept": ["sim"],
+                          "hint": "Falta somar a coluna."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["2.400 litros"],
+                          "hint": "Cada metro quadrado recebe 1 litro por milímetro. São 60 metros quadrados.",
+                          "when": [
+                            {
+                              "is": "40 litros",
+                              "say": "Quarenta litros caem em 1 metro quadrado."
+                            },
+                            {
+                              "is": "600 litros",
+                              "say": "Você usou a média por dia. A pergunta é da semana."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["1.920 litros"],
+                          "hint": "Se um quinto se perde, quantos quintos chegam?",
+                          "when": [
+                            {
+                              "is": "480 litros",
+                              "say": "Esse é o quinto que se perde."
+                            },
+                            {
+                              "is": "2.395 litros",
+                              "say": "Você tirou 5 litros. A perda é uma parte do total."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["soma", "sim"],
+                        ["campo:fim", "2.400 litros"],
+                        ["campo:p1", "1.920 litros"]
+                      ],
+                      "explanation": "Quarenta milímetros em 60 m² são 2.400 litros. Descontada a perda, chegam 1.920 à caixa. Milímetro de chuva é outro nome para litro por metro quadrado."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "rl:lab:1-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.1.2.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "ma-dados-graficos",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "O clima da semana",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Escolher a medida que responde à pergunta e decidir com ela.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "rl.lab.1.2.1",
+          "skillKeys": ["ma-dados-graficos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "rl.lab.1.2.2",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 3 · A votação da assembleia",
+        "description": "Maioria, quórum, contagem, sorteio e chance em decisões de grupo.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Ler um resultado pela regra combinada e dizer sobre que total ele fala.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"O sorteio da comissão\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"A pergunta ao contrário\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"As duas chaves\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT312",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Na próxima votação do seu grupo, pergunte antes: metade de quem?"],
+        "professionalGuidance": [
+          "Rodada 1: O sorteio da comissão. Vão sortear 2 pessoas entre 12: 8 do bloco A e 4 do bloco B. Descubra a chance de as duas saírem do bloco B. → A chance é 4/12 × 3/11 = 1/11. Cada pessoa entrou com a mesma chance. Se a regra fosse um nome por bloco, o sorteio teria de ser outro.",
+          "Rodada 2: A pergunta ao contrário. Das 50 pessoas, algumas têm carro. Compare duas perguntas parecidas sobre a vaga de garagem. → São 24 em 30, 80%, e 24 em 32, 75%. O mesmo 24 sobre totais diferentes. Notícias trocam uma pergunta pela outra o tempo todo.",
+          "Rodada 3: As duas chaves. Duas pessoas têm a chave do salão. Uma vem em 80% das reuniões, a outra, em 90%. Uma não depende da outra. → As duas faltam juntas em 2% das vezes, e o salão abre em 98%. Só com a chave de Débora, ele ficaria fechado em uma reunião a cada cinco."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O sorteio da comissão",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Vão sortear 2 pessoas entre 12: 8 do bloco A e 4 do bloco B. Descubra a chance de as duas saírem do bloco B.",
+                    "hints": ["Depois do primeiro sorteio, há uma pessoa a menos na urna."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-2-2-0",
+                      "band": "realizador",
+                      "title": "O sorteio da comissão",
+                      "goal": "Vão sortear 2 pessoas entre 12: 8 do bloco A e 4 do bloco B. Descubra a chance de as duas saírem do bloco B.",
+                      "help": "Depois do primeiro sorteio, há uma pessoa a menos na urna.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual é a chance de as duas serem do bloco B?",
+                          "choices": ["1/3", "1/9", "1/11"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "O sorteio foi justo com o bloco B?",
+                          "choices": [
+                            "Sim, cada nome teve a mesma chance",
+                            "Não, B quase nunca sai",
+                            "Não, A tem mais nomes"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Somar",
+                          "app": "Planilha",
+                          "say": "Toque em Somar para juntar os números da coluna.",
+                          "tip": "O resultado aparece embaixo da tabela.",
+                          "done": [
+                            {
+                              "key": "soma:usou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo. São duas perguntas.",
+                          "tip": "Na primeira, 4 em 12. Na segunda, restam 3 do bloco B em 11 nomes.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "Os nomes na urna",
+                        "colunas": ["Bloco", "Pessoas"],
+                        "linhas": [
+                          {
+                            "nome": "Bloco A",
+                            "valores": [8]
+                          },
+                          {
+                            "nome": "Bloco B",
+                            "valores": [4]
+                          }
+                        ],
+                        "coluna": 1,
+                        "comandos": ["soma", "grafico"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-2-2-0",
+                      "rules": [
+                        {
+                          "key": "soma:usou",
+                          "accept": ["sim"],
+                          "hint": "Falta somar a coluna."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["1/11"],
+                          "hint": "Na primeira, 4 em 12. Na segunda, restam 3 do bloco B em 11 nomes.",
+                          "when": [
+                            {
+                              "is": "1/3",
+                              "say": "Um terço é a chance da primeira pessoa."
+                            },
+                            {
+                              "is": "1/9",
+                              "say": "Essa conta devolve o primeiro nome à urna. Aqui ele fica fora."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["Sim, cada nome teve a mesma chance"],
+                          "hint": "Pense na chance de cada pessoa, e não na de cada bloco.",
+                          "when": [
+                            {
+                              "is": "Não, B quase nunca sai",
+                              "say": "As duas de B juntas é raro. Cada pessoa tem a mesma chance."
+                            },
+                            {
+                              "is": "Não, A tem mais nomes",
+                              "say": "A tem mais nomes porque tem mais gente."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["soma", "sim"],
+                        ["campo:fim", "1/11"],
+                        ["campo:p1", "Sim, cada nome teve a mesma chance"]
+                      ],
+                      "explanation": "A chance é 4/12 × 3/11 = 1/11. Cada pessoa entrou com a mesma chance. Se a regra fosse um nome por bloco, o sorteio teria de ser outro."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "rl:lab:1-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.1.2.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "A pergunta ao contrário",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Das 50 pessoas, algumas têm carro. Compare duas perguntas parecidas sobre a vaga de garagem.",
+                    "hints": ["O “entre quem” diz qual é o total da conta."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-2-2-1",
+                      "band": "realizador",
+                      "title": "A pergunta ao contrário",
+                      "goal": "Das 50 pessoas, algumas têm carro. Compare duas perguntas parecidas sobre a vaga de garagem.",
+                      "help": "O “entre quem” diz qual é o total da conta.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Entre quem tem carro, quantos por cento disseram sim?",
+                          "choices": ["48%", "75%", "80%"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Entre quem disse sim, quantos por cento têm carro?",
+                          "choices": ["60%", "75%", "80%"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Somar",
+                          "app": "Planilha",
+                          "say": "Toque em Somar para juntar os números da coluna.",
+                          "tip": "O resultado aparece embaixo da tabela.",
+                          "done": [
+                            {
+                              "key": "soma:usou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo. São duas perguntas.",
+                          "tip": "Olhe só a primeira linha. Ela é o total.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "Quer pagar pela garagem?",
+                        "colunas": ["Pessoa", "Sim", "Não"],
+                        "linhas": [
+                          {
+                            "nome": "Com carro",
+                            "valores": [24, 6]
+                          },
+                          {
+                            "nome": "Sem carro",
+                            "valores": [8, 12]
+                          }
+                        ],
+                        "coluna": 1,
+                        "comandos": ["soma", "grafico"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-2-2-1",
+                      "rules": [
+                        {
+                          "key": "soma:usou",
+                          "accept": ["sim"],
+                          "hint": "Falta somar a coluna."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["80%"],
+                          "hint": "Olhe só a primeira linha. Ela é o total.",
+                          "when": [
+                            {
+                              "is": "48%",
+                              "say": "Você dividiu pelas 50 pessoas. O total aqui é quem tem carro."
+                            },
+                            {
+                              "is": "75%",
+                              "say": "Essa é a resposta da outra pergunta, sobre quem disse sim."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["75%"],
+                          "hint": "Agora olhe só a coluna do sim.",
+                          "when": [
+                            {
+                              "is": "60%",
+                              "say": "Sessenta por cento das 50 pessoas têm carro. Olhe só quem disse sim."
+                            },
+                            {
+                              "is": "80%",
+                              "say": "Você usou a linha. Agora o total é a coluna."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["soma", "sim"], ["campo:fim", "80%"], ["campo:p1", "75%"]],
+                      "explanation": "São 24 em 30, 80%, e 24 em 32, 75%. O mesmo 24 sobre totais diferentes. Notícias trocam uma pergunta pela outra o tempo todo."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "rl:lab:1-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.1.2.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "As duas chaves",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Duas pessoas têm a chave do salão. Uma vem em 80% das reuniões, a outra, em 90%. Uma não depende da outra.",
+                    "hints": ["O salão só fica fechado quando as duas faltam."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-2-2-2",
+                      "band": "realizador",
+                      "title": "As duas chaves",
+                      "goal": "Duas pessoas têm a chave do salão. Uma vem em 80% das reuniões, a outra, em 90%. Uma não depende da outra.",
+                      "help": "O salão só fica fechado quando as duas faltam.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual é a chance de o salão abrir?",
+                          "choices": ["72%", "85%", "98%"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Em 50 reuniões, em quantas o salão ficaria fechado?",
+                          "choices": ["1", "5", "15"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Fazer o gráfico",
+                          "app": "Planilha",
+                          "say": "Toque em Gráfico de barras e compare o tamanho delas.",
+                          "tip": "O botão fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "grafico",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo. São duas perguntas.",
+                          "tip": "Uma falta em 20% e a outra em 10%. Ache a chance de faltarem juntas.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "A presença de quem tem a chave",
+                        "colunas": ["Pessoa", "Presença em %"],
+                        "linhas": [
+                          {
+                            "nome": "Débora",
+                            "valores": [80]
+                          },
+                          {
+                            "nome": "André",
+                            "valores": [90]
+                          }
+                        ],
+                        "coluna": 1,
+                        "comandos": ["grafico", "media"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-2-2-2",
+                      "rules": [
+                        {
+                          "key": "grafico",
+                          "accept": ["2"],
+                          "hint": "Falta fazer o gráfico de barras."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["98%"],
+                          "hint": "Uma falta em 20% e a outra em 10%. Ache a chance de faltarem juntas.",
+                          "when": [
+                            {
+                              "is": "72%",
+                              "say": "Essa é a chance de as duas virem. Basta uma."
+                            },
+                            {
+                              "is": "85%",
+                              "say": "Essa é a média das presenças. Com duas chaves, a chance sobe."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["1"],
+                          "hint": "Ache 2% de 50.",
+                          "when": [
+                            {
+                              "is": "5",
+                              "say": "Cinco são as faltas de André. A outra pessoa abriria quase sempre."
+                            },
+                            {
+                              "is": "15",
+                              "say": "Você somou as faltas das duas. O salão só fecha quando elas faltam juntas."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["grafico", "2"], ["campo:fim", "98%"], ["campo:p1", "1"]],
+                      "explanation": "As duas faltam juntas em 2% das vezes, e o salão abre em 98%. Só com a chave de Débora, ele ficaria fechado em uma reunião a cada cinco."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "rl:lab:1-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.1.2.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "ma-dados-graficos",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "A votação da assembleia",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Ler um resultado pela regra combinada e dizer sobre que total ele fala.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "rl.lab.1.2.2",
+          "skillKeys": ["ma-dados-graficos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 12
+          }
+        }
+      }
+    }
+  ]
+}

@@ -109,7 +109,7 @@ export const CENAS: Cena[] = [
   },
   {
     id: 'boas-vindas-acompanhar',
-    titulo: 'Boas-vindas com "Acompanhar uma criança"',
+    titulo: 'Boas-vindas com "Acompanhar no Kids"',
     render: () => <BoasVindas acompanhar />,
   },
   {

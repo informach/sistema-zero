@@ -1,4 +1,5 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
+import { kidsLearningGuidance } from '@sistemazero/core/kids-platform'
 import type { CorDeFuncao } from '@sistemazero/member-shell/components/kids'
 
 /** Uma explicação da própria plataforma, que não vem da lista de tutoriais da equipe. */
@@ -11,6 +12,18 @@ export interface DicaDeUso {
   cor: CorDeFuncao
   icone: 'aprender' | 'criar' | 'dinheiro' | 'conta'
   passos: readonly string[]
+}
+
+function aprenderNaTrilha(faixa: 'construtor' | 'inventor'): DicaDeUso {
+  const guia = kidsLearningGuidance(faixa)
+  return {
+    id: 'aprender-na-trilha',
+    titulo: 'Como aprender nesta trilha',
+    frase: guia.title,
+    cor: 'verde',
+    icone: 'aprender',
+    passos: guia.steps,
+  }
 }
 
 const DICAS: Partial<Record<AgeBand, readonly DicaDeUso[]>> = {
@@ -45,6 +58,8 @@ const DICAS: Partial<Record<AgeBand, readonly DicaDeUso[]>> = {
       ],
     },
   ],
+  construtor: [aprenderNaTrilha('construtor')],
+  inventor: [aprenderNaTrilha('inventor')],
   realizador: [
     {
       id: 'mostra-de-cinema',
@@ -73,6 +88,6 @@ const DICAS: Partial<Record<AgeBand, readonly DicaDeUso[]>> = {
   ],
 }
 
-/** As dicas desta faixa: hoje, a Faísca e o Realizador têm. */
+/** As dicas disponíveis na ajuda desta faixa. */
 export const dicasDaFaixa = (faixa: AgeBand | null): readonly DicaDeUso[] =>
   (faixa && DICAS[faixa]) || []

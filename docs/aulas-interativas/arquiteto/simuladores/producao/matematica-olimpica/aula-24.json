@@ -1,0 +1,351 @@
+{
+  "aula": 24,
+  "titulo": "Códigos e números escondidos",
+  "manifesto": "cursos/matematica-olimpica/24-codigos.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No clube de robótica, o Dedé pesou dois motores iguais junto com um sensor de trinta gramas: a balança marcou cento e dez gramas. [engaging, energetic, conversational voice] O problema é o peso de cada motor. [confident, clear, unhurried voice] Cento e dez dividido por dois: cinquenta e cinco cada motor. [curious] Essa hipótese passa no teste? [short pause] [confident, clear, unhurried voice] Cinquenta e cinco mais cinquenta e cinco mais trinta dá cento e quarenta, e não cento e dez. Dividir por dois repartiu também o sensor. Na equação, dois eme mais trinta é igual a cento e dez. Eme é o peso de um motor, dois eme são os dois motores, e o trinta é o sensor. Tirar o mesmo dos dois lados mantém a balança reta. Sem os trinta gramas, dois eme é igual a oitenta, e cada motor pesa quarenta. [pleased, lively voice] E a conferência é no problema de antes: quarenta mais quarenta mais trinta dá cento e dez. [upbeat, encouraging voice] Explique em voz alta por que tirar o mesmo dos dois lados não desequilibra a balança. [short pause] A diferença continua zero se os dois lados perdem a mesma quantidade.",
+      "cena": {
+        "clipe": "video-24-ideia",
+        "aula": 24,
+        "titulo": "A balança e a equação",
+        "duracaoEstimadaS": 78,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "laboratorio-maker",
+        "objetos": [
+          "balanca-de-pratos",
+          "motor-de-robo",
+          "sensor",
+          "quadro-de-investigacao",
+          "notacao-algebrica",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "No clube de robótica, o Dedé pesou dois motores iguais junto com um sensor de trinta gramas: a balança marcou cento e dez gramas.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O problema é o peso de cada motor.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-investigacao"
+          },
+          {
+            "ancora": "Cento e dez dividido por dois: cinquenta e cinco cada motor.",
+            "plano": "medio",
+            "alvo": "debinha-arquiteto"
+          },
+          {
+            "ancora": "Essa hipótese passa no teste?",
+            "plano": "detalhe",
+            "alvo": "teste"
+          },
+          {
+            "ancora": "Explique em voz alta por que tirar o mesmo dos dois lados não desequilibra a balança.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-investigacao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No clube de robótica, o Dedé pesou dois motores iguais junto com um sensor de trinta gramas: a balança marcou cento e dez gramas.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada do laboratório; uma balança de pratos: num prato, dois motores iguais e um sensor com “30 g”; no outro, pesos que somam 110 g. Dedé e Debinha diante da balança. Helena à esquerda."
+          },
+          {
+            "ancora": "No clube de robótica, o Dedé pesou dois motores iguais junto com um sensor de trinta gramas: a balança marcou cento e dez gramas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No clube de robótica, o Dedé pesou dois motores iguais junto com um sensor de trinta gramas: a balança marcou cento e dez gramas.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No clube de robótica, o Dedé pesou dois motores iguais junto com um sensor de trinta gramas: a balança marcou cento e dez gramas.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O problema é o peso de cada motor.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Problema do quadro de investigação: dois motores + 30 g = 110 g e “um motor = ?”."
+          },
+          {
+            "ancora": "Cento e dez dividido por dois: cinquenta e cinco cada motor.",
+            "alvo": "debinha-arquiteto",
+            "mecanismo": "aparecer",
+            "detalhe": "Debinha fala, diante da balança; na área Hipótese: 110 ÷ 2 = 55; nada mais se mexe."
+          },
+          {
+            "ancora": "Cento e dez dividido por dois: cinquenta e cinco cada motor.",
+            "alvo": "debinha-arquiteto",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Essa hipótese passa no teste?",
+            "alvo": "teste",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Teste, vazia, pulsa."
+          },
+          {
+            "ancora": "Essa hipótese passa no teste?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Cinquenta e cinco mais cinquenta e cinco mais trinta dá cento e quarenta, e não cento e dez.",
+            "alvo": "teste",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Teste: 55 + 55 + 30 = 140, com um x vermelho ao lado do 110; o sensor treme."
+          },
+          {
+            "ancora": "Na equação, dois eme mais trinta é igual a cento e dez.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da balança: 2m + 30 = 110, com “m: um motor”, “2m: os dois motores” e “30: o sensor” escritos embaixo de cada parte."
+          },
+          {
+            "ancora": "Tirar o mesmo dos dois lados mantém a balança reta.",
+            "alvo": "balanca",
+            "mecanismo": "separar-juntar",
+            "detalhe": "O sensor sai de um prato e 30 g saem do outro; a balança continua reta; embaixo, 2m = 80 e m = 40."
+          },
+          {
+            "ancora": "E a conferência é no problema de antes: quarenta mais quarenta mais trinta dá cento e dez.",
+            "alvo": "teste",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na área Teste: 40 + 40 + 30 = 110, com um visto verde."
+          },
+          {
+            "ancora": "Explique em voz alta por que tirar o mesmo dos dois lados não desequilibra a balança.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "contorno",
+            "detalhe": "Volta à balança reta e ao quadro de investigação completo, parados."
+          },
+          {
+            "ancora": "Explique em voz alta por que tirar o mesmo dos dois lados não desequilibra a balança.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique em voz alta por que tirar o mesmo dos dois lados não desequilibra a balança.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta por que tirar o mesmo dos dois lados não desequilibra a balança.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a balança reta com os dois motores de um lado e oitenta gramas do outro, e a equação com cada símbolo nomeado, enquanto quem assiste explica em voz alta"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha está testando o jogo do Dedé, e a porta da fase tem um cadeado de símbolos com duas pistas: triângulo mais triângulo dá trinta, e triângulo mais círculo dá quarenta e um. [engaging, energetic, conversational voice] A Debinha foi tentando: triângulo vinte e círculo vinte e um, porque vinte mais vinte e um dá quarenta e um. O Dedé começou pela pista que tem um símbolo só: dois triângulos dão trinta, então cada triângulo vale quinze. Daí, o círculo vale quarenta e um menos quinze, vinte e seis. A solução da Debinha, escrita em linhas: um, triângulo mais triângulo dá trinta. Dois, triângulo mais círculo dá quarenta e um. Três, testei vinte e vinte e um, e deu quarenta e um. [curious] Pelo critério de servir em todas as pistas, qual linha falha? [short pause] [reassuring, encouraging voice] A linha três. Vinte e vinte e um servem na pista dois, mas na pista um, vinte mais vinte dá quarenta, e não trinta. Confira os valores em todas as pistas. [pleased, lively voice] Tentar pode acertar uma pista só por sorte. A ordem do Dedé funciona com qualquer código desse tipo: comece pela pista que tem um símbolo só. E a conferência em todas as pistas fecha a resposta.\n\n[engaging, energetic, conversational voice] Se uma pessoa demorou muito mais, a média pode mudar bastante. Vou comparar a mediana e agrupar os tempos por faixas.\n\n[upbeat, encouraging voice] Agora é a sua vez, primeiro com a balança. O plano tem três passos: tirar o quatro, repartir e conferir. [engaging, energetic, conversational voice] São duas peças iguais e mais quatro cubinhos, equilibrando dezoito. [curious] Antes de tirar, aposte: cada peça vale mais que quatro ou menos que quatro? [short pause] [upbeat, encouraging voice] Compare sua previsão com o resultado. No desafio de Planilha, registre duas versões e explique o que mudou.",
+      "cena": {
+        "clipe": "video-24-aplicar",
+        "aula": 24,
+        "titulo": "A pista que tem um símbolo só",
+        "duracaoEstimadaS": 123,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "quarto-da-debinha-arquiteto",
+        "objetos": [
+          "notebook",
+          "cadeado-de-simbolos",
+          "solucao-em-linhas",
+          "numeral-grande",
+          "cartao-do-plano",
+          "balanca-do-jogo",
+          "computador-aq-2-24-3"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha está testando o jogo do Dedé, e a porta da fase tem um cadeado de símbolos com duas pistas: triângulo mais triângulo dá trinta, e triângulo mais círculo dá quarenta e um.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha foi tentando: triângulo vinte e círculo vinte e um, porque vinte mais vinte e um dá quarenta e um.",
+            "plano": "comparacao",
+            "alvo": "tentativa-da-debinha"
+          },
+          {
+            "ancora": "A solução da Debinha, escrita em linhas: um, triângulo mais triângulo dá trinta.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Tentar pode acertar uma pista só por sorte.",
+            "plano": "comparacao",
+            "alvo": "duas-estrategias"
+          },
+          {
+            "ancora": "Se uma pessoa demorou muito mais, a média pode mudar bastante",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-24-3"
+          },
+          {
+            "ancora": "Agora é a sua vez, primeiro com a balança.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "São duas peças iguais e mais quatro cubinhos, equilibrando dezoito.",
+            "plano": "conjunto",
+            "alvo": "balanca-do-jogo"
+          },
+          {
+            "ancora": "No desafio de Planilha, registre duas versões e explique o que mudou.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha está testando o jogo do Dedé, e a porta da fase tem um cadeado de símbolos com duas pistas: triângulo mais triângulo dá trinta, e triângulo mais círculo dá quarenta e um.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha; ela com o notebook; na tela, a porta com “▲ + ▲ = 30” e “▲ + ● = 41”; Dedé sentado ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha está testando o jogo do Dedé, e a porta da fase tem um cadeado de símbolos com duas pistas: triângulo mais triângulo dá trinta, e triângulo mais círculo dá quarenta e um.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha está testando o jogo do Dedé, e a porta da fase tem um cadeado de símbolos com duas pistas: triângulo mais triângulo dá trinta, e triângulo mais círculo dá quarenta e um.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha está testando o jogo do Dedé, e a porta da fase tem um cadeado de símbolos com duas pistas: triângulo mais triângulo dá trinta, e triângulo mais círculo dá quarenta e um.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha foi tentando: triângulo vinte e círculo vinte e um, porque vinte mais vinte e um dá quarenta e um.",
+            "alvo": "tentativa-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a tentativa da Debinha: ▲ = 20, ● = 21 e 20 + 21 = 41."
+          },
+          {
+            "ancora": "O Dedé começou pela pista que tem um símbolo só: dois triângulos dão trinta, então cada triângulo vale quinze.",
+            "alvo": "pistas-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: ▲ + ▲ = 30, ▲ = 15; depois ● = 41 − 15 = 26."
+          },
+          {
+            "ancora": "A solução da Debinha, escrita em linhas: um, triângulo mais triângulo dá trinta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A solução da Debinha em três linhas numeradas: “1. ▲ + ▲ = 30.”, “2. ▲ + ● = 41.”, “3. Testei 20 e 21: 20 + 21 = 41.”"
+          },
+          {
+            "ancora": "Pelo critério de servir em todas as pistas, qual linha falha?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as três linhas paradas."
+          },
+          {
+            "ancora": "Pelo critério de servir em todas as pistas, qual linha falha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 3 fica riscada; ao lado, 20 + 20 = 40 ≠ 30 com um x vermelho."
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Tentar pode acertar uma pista só por sorte.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "As duas metades lado a lado; embaixo da do Dedé, “uma pista com um símbolo só” e um visto em cada pista."
+          },
+          {
+            "ancora": "Se uma pessoa demorou muito mais, a média pode mudar bastante",
+            "alvo": "computador-aq-2-24-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Planilha na mesa do Arquiteto. Mostrar Um tempo fora da curva. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Registre os dados. Altere apenas uma célula da planilha. Selecione o censo e frequência por intervalo. Registre e explique a mudança. Registre os dados. Altere apenas uma célula da planilha. Selecione o censo e frequência por intervalo. Registre e explique a mudança. Registrar a versão, mudar um parâmetro e mostrar os resultados lado a lado em Minhas versões. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez, primeiro com a balança.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 24; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tirar o 4”, “Repartir”, “Conferir”."
+          },
+          {
+            "ancora": "Agora é a sua vez, primeiro com a balança.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "São duas peças iguais e mais quatro cubinhos, equilibrando dezoito.",
+            "alvo": "balanca-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a balança com as duas peças e quatro cubinhos num prato e dezoito cubinhos no outro, reta."
+          },
+          {
+            "ancora": "São duas peças iguais e mais quatro cubinhos, equilibrando dezoito.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de tirar, aposte: cada peça vale mais que quatro ou menos que quatro?",
+            "alvo": "balanca-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum cubinho sai."
+          },
+          {
+            "ancora": "Antes de tirar, aposte: cada peça vale mais que quatro ou menos que quatro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "No desafio de Planilha, registre duas versões e explique o que mudou.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

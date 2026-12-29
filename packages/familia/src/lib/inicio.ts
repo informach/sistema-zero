@@ -487,3 +487,12 @@ export function atividadePedida(activity: AtividadeDaEscola, now: Date): string 
   const quando = naDia(activity.receivedAt, now)
   return quando ? `Pedida ${quando}` : null
 }
+
+/** Mantém as compras acessíveis mesmo ao terminar o último curso ou quando há mais de um avulso. */
+export function cursosDaConta(home: Capas, ignorar?: string): CapaDeCurso[] {
+  const { capa } = capasDe(home)
+  return home.myCourses
+    .filter((c) => c.courseId !== ignorar)
+    .sort((a, b) => Number(feito(a)) - Number(feito(b)))
+    .map((c) => capa(c))
+}

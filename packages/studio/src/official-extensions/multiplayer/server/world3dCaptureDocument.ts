@@ -29,6 +29,18 @@ export class World3dCapturePageRefused extends Error {
   }
 }
 
+/**
+ * O Mundo 3D do Pro que a foto do servidor não monta (MP-44): bibliotecas além do `three`, região
+ * do Pinta ou cenário do Molda (a execução leve não os leva; o compilador do servidor ainda não
+ * monta a foto). O motivo vai no detalhe.
+ */
+export class World3dCaptureProHosted extends Error {
+  constructor(readonly reason: string) {
+    super(`O Mundo 3D do Pro precisa do compilador para a foto do mundo: ${reason}.`)
+    this.name = 'World3dCaptureProHosted'
+  }
+}
+
 export interface World3dCaptureDocument {
   /** O hash do compilador do projeto fotografado (o mesmo que as regras usam). */
   readonly projectHash: string
@@ -49,6 +61,26 @@ export async function buildWorld3dCaptureDocument(
   const captured = copyStudioProjectJson(project) as Project & {
     readonly files?: Record<string, unknown>
     readonly extraFiles?: readonly { readonly language?: string; readonly content?: unknown }[]
+  }
+  // MP-44 (29/12/2026): no Pro a foto sai da ÁRVORE do Pro (a cópia do motor com o script da foto
+  // e o `mp` local sem partida), montada pela execução leve sem DOM: o mesmo documento que o
+  // laboratório monta no navegador.
+  if (captured.kind === 'pro') {
+    const { buildProWorldCapture, ProMultiplayerRefusal } = await import(
+      '../../../modes/pro/multiplayerBuild'
+    )
+    let game: Awaited<ReturnType<typeof buildProWorldCapture>>
+    try {
+      game = await buildProWorldCapture(captured, [worldCaptureScript(nonce)], null, signal)
+    } catch (error) {
+      if (error instanceof ProMultiplayerRefusal) {
+        if (error.code === 'pro-page') throw new World3dCapturePageRefused()
+        if (error.code === 'pro-host') throw new World3dCaptureProHosted(error.detail ?? '')
+      }
+      throw error
+    }
+    if (game.kind !== 'document') throw new World3dCaptureProHosted('artefato')
+    return { projectHash: world3dCaptureProjectHash(captured), document: game.html }
   }
   // A mesma recusa das telas e do laboratório: o código da página rodaria antes do motor.
   if (

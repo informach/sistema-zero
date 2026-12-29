@@ -19,9 +19,9 @@
     {
       "sourceNamespace": "informach.computacao",
       "key": "ct.lab.0.0.0",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · A mochila digital",
+        "title": "Laboratório 1 · A mochila digital",
         "description": "Cuidar dos próprios arquivos: dar bons nomes, copiar, mover, recuperar e abrir sem internet.",
         "objectives": [
           {
@@ -568,9 +568,9 @@
     {
       "sourceNamespace": "informach.computacao",
       "key": "ct.lab.0.0.1",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · Notícias da mata",
+        "title": "Laboratório 2 · Notícias da mata",
         "description": "Pesquisar, comparar fontes, escrever sem internet e enviar só o que pode ser enviado.",
         "objectives": [
           {
@@ -1209,9 +1209,9 @@
     {
       "sourceNamespace": "informach.computacao",
       "key": "ct.lab.0.0.2",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · Uma visita à reserva",
+        "title": "Laboratório 3 · Uma visita à reserva",
         "description": "Criar com o computador: desenhar, apresentar em slides e preparar a entrega do trabalho.",
         "objectives": [
           {

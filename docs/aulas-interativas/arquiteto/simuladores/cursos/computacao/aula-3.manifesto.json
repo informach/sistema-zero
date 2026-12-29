@@ -1,0 +1,274 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-3",
+  "title": "O desenho que se repete",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: A regra que chama a si mesma\n\nProgramar um caso de parada e uma chamada menor, observando a ida e a volta da recursão.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a03-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A volta das chamadas\n\nProgramar um caso de parada e uma chamada menor, observando a ida e a volta da recursão.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a03-p02\n\nAntes do Faça você, mostre Fluxograma no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUma função chama outra cópia de si com um problema menor. Guardo o valor atual. Quando chego à parada, volto pela pilha e uso o que guardei."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota. Por fim, abra o computador e siga as etapas da missão.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Na recursão, uma regra chama a si mesma num problema menor até chegar ao caso de parada, como a estampa do Dedé: cada triângulo chama três com o nível menos 1, e no nível zero não desenha nada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Programe a função que desenha a árvore de luz.",
+                "hints": [
+                  "Teste e conte os níveis desenhados. São três?",
+                  "Escreva o nível que cada chamada recebe, a partir do 3. Em qual delas não sobra nada para desenhar?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "ramos",
+                  "historia": "O Dedé está desenhando a estampa da camiseta da feira: um triângulo com triângulos menores nos cantos, e esses com outros ainda menores. Ele escreveu uma regra só: se o nível ainda não chegou a zero, desenha o triângulo e chama a mesma regra três vezes, uma por canto, com o nível menos 1. No nível zero, não desenha nada e para. Uma regra que chama a si mesma num problema menor se chama recursão, e o zero é o caso de parada. Na primeira versão, sem a parada, o notebook ficou desenhando até o limite de segurança cortar. Com nível 2, quantos triângulos aparecem? Mostre com os dedos. Quatro: o grande e os três do nível 1.",
+                  "titulo": "A regra que chama a si mesma",
+                  "quadro": "A árvore tem três níveis de ramos. A função começa no nível 3, e cada ramo chama a função duas vezes.",
+                  "grupos": [
+                    {
+                      "nome": "Parar quando",
+                      "opcoes": ["Nível = 1", "Nível = 0"]
+                    },
+                    {
+                      "nome": "Enviar para cada ponta",
+                      "opcoes": ["Mesmo nível", "Nível menos 1", "Nível menos 2"]
+                    }
+                  ],
+                  "exemplo": [0, 2],
+                  "previsao": {
+                    "nome": "Quantos segmentos vão aparecer?",
+                    "opcoes": ["3", "6", "7"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "ramos",
+                  "planos": [[1, 1]],
+                  "ajuste": "Parar em um corta o último nível.",
+                  "tente": "A parada está certa. Agora siga os níveis a partir do 3: a árvore desenhou os três?",
+                  "explanation": "Um ramo gerou dois, depois quatro. O caso zero encerrou as chamadas. São sete segmentos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Na recursão, a ida só empilha as perguntas até o caso de parada, e a resposta se monta na volta, com cada chamada juntando a sua parte ao que recebeu, como na fila do show em que cada pessoa somava 1 ao número da frente.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Some as quatro fileiras por recursão.",
+                "hints": [
+                  "Que número a próxima chamada deve receber para não pular nenhuma fileira?",
+                  "Execute e confira quanto soma(4) devolveu. Ele conta as cadeiras de todas as fileiras?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "soma",
+                  "historia": "Na fila do show da escola, a Debinha queria saber a posição dela, mas a fila dobrava o corredor. “Ei, você sabe a sua posição na fila?” A pessoa da frente também não sabia e perguntou adiante, até o primeiro da fila, que respondeu: um, não tem ninguém na minha frente. Aí a resposta voltou: cada pessoa pegou o número que recebeu, somou 1 e devolveu para trás. Na ida, as perguntas só se empilham; o cálculo acontece na volta, quando cada chamada devolve a sua parte. A Debinha era a quinta. Que número a pessoa da frente devolveu para ela? Diga em voz alta. Quatro, e ela somou 1.",
+                  "titulo": "A volta das chamadas",
+                  "quadro": "Fileiras de 4, 3, 2 e 1 cadeiras. soma(0) devolve 0: sem fileira, não há cadeira.",
+                  "grupos": [
+                    {
+                      "nome": "Próxima chamada",
+                      "opcoes": ["soma(n − 1)", "soma(n)", "soma(n − 2)"]
+                    },
+                    {
+                      "nome": "Na volta",
+                      "opcoes": ["Devolver só n", "Adicionar n ao subtotal"]
+                    }
+                  ],
+                  "exemplo": [1, 0],
+                  "previsao": {
+                    "nome": "Quanto vale soma(4)?",
+                    "opcoes": ["4", "6", "10"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "soma",
+                  "planos": [[0, 1]],
+                  "ajuste": "A chamada precisa diminuir e visitar todas as fileiras.",
+                  "tente": "A chamada está certa. Agora olhe a volta: soma(4) contou as cadeiras das fileiras de baixo?",
+                  "explanation": "Ao voltar do zero, os subtotais foram um, três, seis e dez."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "A pilha das chamadas",
+              "rever": "Separe o caso zero. Chamar guarda a entrada. Somar e retornar recupera uma parcela e segue para a continuação.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Some de um até a entrada, incluindo a entrada. Para zero devolva zero. Use uma chamada com variação negativa e some ao voltar.",
+                "hints": [
+                  "Separe o caso zero. Chamar guarda a entrada. Somar e retornar recupera uma parcela e segue para a continuação."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-0-3-3",
+                  "band": "arquiteto",
+                  "title": "A pilha das chamadas",
+                  "goal": "Some de um até a entrada, incluindo a entrada. Para zero devolva zero. Use uma chamada com variação negativa e some ao voltar.",
+                  "help": "Separe o caso zero. Chamar guarda a entrada. Somar e retornar recupera uma parcela e segue para a continuação.",
+                  "apps": ["Fluxograma"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Programar",
+                      "app": "Fluxograma",
+                      "say": "Some de um até a entrada, incluindo a entrada. Para zero devolva zero. Use uma chamada com variação negativa e some ao voltar.",
+                      "tip": "Separe o caso zero. Chamar guarda a entrada. Somar e retornar recupera uma parcela e segue para a continuação.",
+                      "done": [
+                        {
+                          "key": "fluxo"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Testar as entradas",
+                      "app": "Fluxograma",
+                      "say": "Selecione cada entrada e use Rodar. Ao editar, repita os testes.",
+                      "tip": "Separe o caso zero. Chamar guarda a entrada. Somar e retornar recupera uma parcela e segue para a continuação.",
+                      "done": [
+                        {
+                          "key": "resultado:0"
+                        },
+                        {
+                          "key": "resultado:1"
+                        },
+                        {
+                          "key": "resultado:2"
+                        },
+                        {
+                          "key": "resultado:3"
+                        }
+                      ]
+                    }
+                  ],
+                  "flow": {
+                    "entradas": [0, 2, 4, 6],
+                    "inicial": [["menor", 1, 0, 2], ["chamar", -1, 1, 0]],
+                    "exige": "chamar"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-0-3-3",
+                  "rules": [
+                    {
+                      "key": "resultado:0",
+                      "accept": ["0"],
+                      "hint": "Com a entrada 0, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:1",
+                      "accept": ["3"],
+                      "hint": "Com a entrada 2, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:2",
+                      "accept": ["10"],
+                      "hint": "Com a entrada 4, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:3",
+                      "accept": ["21"],
+                      "hint": "Com a entrada 6, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "caminhos",
+                      "accept": ["sim"],
+                      "hint": "Use uma pergunta para separar os dois caminhos."
+                    },
+                    {
+                      "key": "estrutura",
+                      "accept": ["sim"],
+                      "hint": "Separe o caso zero. Chamar guarda a entrada. Somar e retornar recupera uma parcela e segue para a continuação."
+                    }
+                  ],
+                  "example": [
+                    ["fluxo", "[[\"menor\",1,3,2],[\"chamar\",-1,1,3],[\"somarRetorno\",0,0,0]]"],
+                    ["rodar", "0"],
+                    ["rodar", "1"],
+                    ["rodar", "2"],
+                    ["rodar", "3"]
+                  ],
+                  "explanation": "Cada chamada reduz o problema. A pilha preserva os termos que ainda faltam."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "A regra que chama a si mesma",
+      "objective": "Programar um caso de parada e uma chamada menor, observando a ida e a volta da recursão.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A volta das chamadas",
+      "objective": "Programar um caso de parada e uma chamada menor, observando a ida e a volta da recursão.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Programar um caso de parada e uma chamada menor, observando a ida e a volta da recursão.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

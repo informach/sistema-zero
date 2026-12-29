@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-1.md). V
 
 ## Clipe computacao-arquiteto-a01-p01 · Uma regra para a lista inteira
 
-Duração estimada: 102 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Zappy · Cenário: `estudio-da-radio`
+Duração estimada: 108 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Zappy · Cenário: `estudio-da-radio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,8 @@ Duração estimada: 102 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Zappy 
 | 13 | “Quais músicas entram na playlist?” | detalhe | A lista inteira com as quatro durações e a caixa de playlist vazia; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | aplicar a regra |
 | 14 | “A de 3 e a de 2,” | detalhe | Os nomes da música de 3 e da de 2 deslizam da lista para a caixa da playlist; o 3 ganha um contorno de limite incluído. | Helena `apontar-d`; Dedé `comemorar` | durações | confirmar o aquecimento |
 | 15 | “E se a regra fosse menos de 3 minutos,” | comparação | Dois cartões lado a lado, "até 3" e "menos de 3", cada um com a mesma lista embaixo e a caixa da playlist vazia; nada se move. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | limite e o que guardar |
-| 16 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano na sala de projetos; ao fundo, na tela grande, uma lista de postos da feira com espaços vazios no lugar dos números. | Helena `apresentar` | tela | passar a vez |
+| 16 | “Sai a de três minutos.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: Sai a de três minutos. Duas músicas podem durar o mesmo tempo, então é o nome que nos ajuda a reconhecer a faixa. | Helena `apresentar` | tela | conferir a hipótese |
+| 17 | “Na feira, você vai” | médio da professora | Helena volta ao primeiro plano na sala de projetos; ao fundo, na tela grande, uma lista de postos da feira com espaços vazios no lugar dos números. | Helena `apresentar` | tela | passar a vez |
 
 **Voz do Zappy:** “Eu testo tudo até quebrar, e depois ajudo a consertar.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -35,7 +36,7 @@ Duração estimada: 102 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Zappy 
 
 ## Clipe computacao-arquiteto-a01-p02 · Mexer em um item só
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quarto-da-debinha`
+Duração estimada: 74 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quarto-da-debinha`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -50,7 +51,8 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha
 | 9 | “Quantas maçãs a mochila devia ter?” | detalhe | A fileira de antes e o baú com 3 maçãs, lado a lado; a casa da maçã de depois fica vazia. **Pausa de 3 s.** | Helena `escuta`; Debinha `pensar`, boca em repouso | tudo | somar ao que tinha |
 | 10 | “Quatro: a de antes mais as 3 do baú.” | detalhe | A casa da maçã passa de 1 para 4; poções e flechas ficam como estavam. | Helena `apresentar`; Debinha `comemorar` | poções e flechas | confirmar o aquecimento |
 | 11 | “Por que olhar só o total de itens da mochila” | comparação | Duas mochilas lado a lado: a certa (2, 10, 4) e uma que somou as 3 maçãs na posição 2 (2, 13, 1), cada uma com o mesmo total embaixo, 16; nenhuma é marcada. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | justificar a conferência |
-| 12 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, a lista dos quatro postos da feira, A, B, C e D, com os números escondidos. | Helena `apresentar` | lista | passar a vez |
+| 12 | “As duas mochilas têm dezesseis itens.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: As duas mochilas têm dezesseis itens. Só ao conferir a posição das maçãs aparece o erro. | Helena `apresentar` | tela | conferir a hipótese |
+| 13 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, a lista dos quatro postos da feira, A, B, C e D, com os números escondidos. | Helena `apresentar` | lista | passar a vez |
 
 **Voz do Dedé:** “Deixa comigo, eu ponho as maçãs na mochila.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

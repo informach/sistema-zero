@@ -134,7 +134,7 @@ test('the reviewed releases pin both environments to the same qualified image an
 })
 
 test('the staging baseline is the state selected now, or the one the committed plan replaces', async () => {
-  // Sem dependÃªncias: roda antes do `bun install` no workflow do deploy.
+  // Sem dependências: roda antes do `bun install` no workflow do deploy.
   const { canonicalJson } = await import('../../packages/core/src/creations/content-fingerprint')
   const descriptor = JSON.parse(
     readFileSync('scripts/release/objectives-python-staging.json', 'utf8'),
@@ -148,8 +148,8 @@ test('the staging baseline is the state selected now, or the one the committed p
   const workerSha256 = sha256(canonicalJson(baseline.worker))
   const policy = policyFile(entry.beforePolicySha256)
   expect(canonicalJson(JSON.parse(policy.toString('utf8')))).toBe(canonicalJson(baseline.members))
-  // Antes de o plano novo entrar, a baseline Ã© o que o descritor atual selecionou; depois,
-  // Ã© o "antes" do descritor novo. Qualquer outra combinaÃ§Ã£o mistura estados.
+  // Antes de o plano novo entrar, a baseline é o que o descritor atual selecionou; depois,
+  // é o "antes" do descritor novo. Qualquer outra combinação mistura estados.
   const pending =
     descriptor.afterSha256 === workerSha256 &&
     descriptor.afterPolicySha256 === entry.beforePolicySha256
@@ -174,4 +174,83 @@ test('the staging baseline is the state selected now, or the one the committed p
     expect(catalog.has(host.runtime.manifestSha256)).toBe(true)
     expect(host.origin).toBe(baseline.previewOrigin)
   }
+})
+
+test('an expired pinned SDK artifact is restored from the bytes already published, never skipped', () => {
+  const { steps } = workflow('deploy-qualified-runtime').jobs.release!
+  const bundle = steps.findIndex((step) =>
+    step.run?.includes(
+      'bun build packages/studio-runtime/scripts/restore-objectives-python-sdk.ts --target=node --external wrangler',
+    ),
+  )
+  expect(bundle).toBeGreaterThan(0)
+  for (const [proofId, directory] of [
+    ['staging_sdk', 'qualified/public'],
+    ['sdk', '.cache/qualified-public-sdk'],
+  ] as const) {
+    const proof = steps.findIndex((step) => step.id === proofId)
+    const download = steps.findIndex(
+      (step) => step.uses?.startsWith('actions/download-artifact') && step.with?.path === directory,
+    )
+    const restore = steps.findIndex(
+      (step) =>
+        step.name?.startsWith('Restaurar do bucket de staging') &&
+        step.env?.PINNED_SDK_DIRECTORY === directory,
+    )
+    const publisher = steps.findIndex(
+      (step, index) =>
+        index > restore &&
+        step.run?.includes('node packages/studio-runtime/.publish-objectives-python-runtime.mjs'),
+    )
+    expect(proof).toBeGreaterThan(bundle)
+    expect(download).toBeGreaterThan(proof)
+    expect(restore).toBeGreaterThan(download)
+    expect(publisher).toBeGreaterThan(restore)
+    // Exactly one source of bytes per run: the unexpired artifact or the published bucket.
+    expect(steps[download]!.if).toContain(`steps.${proofId}.outputs.origin == 'artifact'`)
+    expect(steps[restore]!.if).toContain(`steps.${proofId}.outputs.origin == 'bucket'`)
+    expect(steps[restore]!.run).toBe(
+      'node packages/studio-runtime/.restore-objectives-python-sdk.mjs',
+    )
+    expect(steps[restore]!.env?.QUALIFICATION_RUN).toBe(`\${{ steps.${proofId}.outputs.run }}`)
+    expect(steps[restore]!.env?.QUALIFICATION_SHA).toBe(`\${{ steps.${proofId}.outputs.sha }}`)
+  }
+  const tsconfig = JSON.parse(readFileSync('packages/studio-runtime/tsconfig.release.json', 'utf8'))
+  expect(tsconfig.include).toContain('scripts/restore-objectives-python-sdk.ts')
+})
+
+test('staging prova os tipos e a suíte do studio-runtime antes do provedor; a produção não muda', () => {
+  const job = workflow('deploy-qualified-runtime').jobs.release! as {
+    steps: Step[]
+    'timeout-minutes'?: string | number
+  }
+  const { steps } = job
+  const types = steps.findIndex(
+    (step) => step.run === 'bun run --cwd packages/studio-runtime typecheck',
+  )
+  const suite = steps.findIndex((step) => step.run === 'bun run --cwd packages/studio-runtime test')
+  const browser = steps.findIndex((step) =>
+    step.run?.includes('playwright-core/cli.js install --with-deps chromium --only-shell'),
+  )
+  const apt = steps.findIndex((step) => step.run?.includes('scripts/ci/configure-ubuntu-apt.mjs'))
+  const install = steps.findIndex((step) => step.run === 'bun install --frozen-lockfile')
+  const gate = steps.findIndex((step) => step.run === 'node scripts/ci/staging-runtime-source.mjs')
+  for (const index of [apt, browser, types, suite]) {
+    expect(index).toBeGreaterThan(install)
+    expect(steps[index]!.if).toBe("github.ref != 'refs/heads/main' && inputs.target == 'staging'")
+  }
+  expect(gate).toBeGreaterThan(0)
+  expect(apt).toBeLessThan(browser)
+  expect(browser).toBeLessThan(suite)
+  // Nada que fala com o provedor vem antes da prova.
+  const provider = steps.findIndex(
+    (step) =>
+      step.id === 'staging_sdk' ||
+      step.run?.includes('wrangler') ||
+      step.run?.includes('.restore-objectives-python-sdk.mjs') ||
+      step.run?.includes('.publish-objectives-python-runtime.mjs') ||
+      step.run?.includes('deploy-qualified-runtime.mjs'),
+  )
+  expect(provider).toBeGreaterThan(suite)
+  expect(String(job['timeout-minutes'])).toBe(`${'${{'} inputs.target == 'staging' && 75 || 35 }}`)
 })

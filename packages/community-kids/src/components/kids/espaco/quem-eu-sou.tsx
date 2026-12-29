@@ -2,6 +2,7 @@ import type { AgeBand } from '@sistemazero/core/age-bands'
 import { Botao, Cartao, desde, Estrelas, Selo } from '@sistemazero/member-shell/components/kids'
 import { BedDouble, Coins, Compass, Shirt, Sparkles, Trophy, User } from 'lucide-react'
 import Link from 'next/link'
+import { OuvirTexto } from '../convivio/quem-fez'
 import { KidsAvatar } from '../kids-avatar'
 import { MudarNome } from './mudar-nome'
 
@@ -56,7 +57,10 @@ export function QuemEuSou({
         )}
       </div>
       <div className="kz-eu__nome">
-        <h2 className="kz-titulo">{nome}</h2>
+        <div className="kz-linha kz-eu__apelido">
+          <h2 className="kz-titulo">{nome}</h2>
+          {!desde(faixa, 'arquiteto') ? <OuvirTexto texto={nome} rotulo="Ouvir meu nome" /> : null}
+        </div>
         <p className="kz-acoes">
           <Selo tipo="lembrete" icone={Compass}>
             {nomeDaFaixa}
@@ -114,20 +118,25 @@ export function QuemEuSouNaFaisca({
           />
         </span>
         <div>
-          <h2 className="kz-titulo">{nome}</h2>
+          <div className="kz-eu-faisca__nome">
+            <h2 className="kz-titulo">{nome}</h2>
+            <OuvirTexto texto={nome} rotulo="Ouvir meu nome" />
+          </div>
           <p className="kz-acoes">
             <Selo tipo="lembrete" icone={Sparkles}>
               {nomeDaFaixa}
             </Selo>
             <span className="kz-eu-faisca__conta">
               <Estrelas acesas={Math.min(3, estrelas)} lado="calc(var(--fx-ladrilho) * 0.55)" />
-              {estrelas === 0
-                ? 'Vamos acender?'
-                : estrelas === 1
-                  ? '1 estrela'
-                  : `${estrelas} estrelas`}
+              <span className="kz-eu-faisca__legenda">
+                {estrelas === 0
+                  ? 'Vamos acender?'
+                  : estrelas === 1
+                    ? '1 estrela'
+                    : `${estrelas} estrelas`}
+              </span>
             </span>
-            {moedas ? (
+            {moedas && moedas !== '0' ? (
               <span className="kz-eu-faisca__conta">
                 <Coins strokeWidth={2.6} aria-hidden />
                 {moedas === '1' ? '1 moeda' : `${moedas} moedas`}
@@ -138,7 +147,8 @@ export function QuemEuSouNaFaisca({
       </div>
       <div className="kz-eu-faisca__botoes">
         <Botao como={Link} href="/meu-avatar" prefetch={false} papel="outro" icone={User}>
-          Meu personagem
+          <span className="kz-eu-faisca__personagem">Meu personagem</span>
+          <span className="kz-eu-faisca__curto">Personagem</span>
         </Botao>
         <Botao como={Link} href="/quarto" prefetch={false} papel="outro" icone={BedDouble}>
           Meu quarto

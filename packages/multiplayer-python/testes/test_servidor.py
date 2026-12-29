@@ -8,6 +8,7 @@ import socket
 import struct
 import sys
 import tempfile
+import time
 import unittest
 import uuid
 from pathlib import Path
@@ -15,10 +16,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from apoio import PASTA, SalaDeEnsaio, chave, conectar, esperar, servidor_da_sala  # noqa: E402
 
-from sistemazero_multiplayer import protocolo  # noqa: E402
+from sistemazero_multiplayer import cliente, protocolo  # noqa: E402
 from sistemazero_multiplayer.cliente import Conexao, RecusaDaConexao  # noqa: E402
 from sistemazero_multiplayer.jogo import ErroDoJogo, carregar_jogo  # noqa: E402
 from sistemazero_multiplayer.kernel import ErroDoKernel, Kernel  # noqa: E402
+from sistemazero_multiplayer.registro import Registro, hash_publico, numero_js  # noqa: E402
 
 
 def ultimo(conexao, guardados):
@@ -107,6 +109,96 @@ class ServidorDaSala(unittest.TestCase):
         for outra in self.conexoes[1:]:
             esperar(lambda o=outra: campo(ultimo(o, self.guardados), 'contador') == 2,
                     mensagem='os outros veem o mesmo placar')
+
+    def test_a_conexao_lenta_cai_aparece_no_terminal_e_volta_pela_chave(self):
+        # Ensaio da rede de casa (28/12): a rede de um computador sumiu 30 s, os estados se
+        # acumularam, a sala derrubou a conexão lenta e ele voltou pela chave, mas o terminal da sala
+        # não disse que ele tinha caído (só "Jogador N na sala" na volta).
+        self.entrar_quatro()
+        self.comecar()
+        segunda = self.conexoes[1]
+        vaga = segunda.vaga
+
+        def derrubar(servidor):
+            servidor._cair(servidor.lugares[vaga], 'lenta')
+        self.sala.ler(derrubar)
+        esperado = f'Jogador {vaga} caiu. O lugar fica guardado por 60 segundos.'
+        esperar(lambda: esperado in self.sala.mensagens, mensagem='a queda no terminal')
+        self.assertEqual(self.sala.mensagens.count(esperado), 1)
+        # A biblioteca recebe a recusa "lenta" e volta sozinha com a mesma chave, ao mesmo lugar.
+        entradas = lambda: sum(m.startswith(f'Jogador {vaga} na sala (') for m in self.sala.mensagens)  # noqa: E731
+        esperar(lambda: entradas() >= 2, mensagem='a volta pela chave')
+        esperar(lambda: segunda.conectada, mensagem='a conexão de volta')
+        self.assertEqual(segunda.vaga, vaga)
+        self.assertEqual(self.sala.ler(lambda s: sorted(s.lugares)), [1, 2, 3, 4])
+
+    def entradas_da_vaga(self, vaga):
+        return sum(m.startswith(f'Jogador {vaga} na sala (') for m in self.sala.mensagens)
+
+    def test_a_rede_que_some_sem_fechar_e_percebida_pelo_silencio_e_ele_volta_pela_chave(self):
+        # Ensaio da rede de casa (28/12): o Wi-Fi que cai não fecha a conexão; o computador só
+        # percebia quando a rede voltava e o TCP retransmitia (52 s para voltar de 30 s sem rede).
+        # Aqui a sala segue "mandando" para a conexão antiga, mas nada chega: como a rede que sumiu.
+        self.entrar_quatro()
+        self.comecar()
+        terceira = self.conexoes[2]
+        vaga = terceira.vaga
+
+        def calar(servidor):
+            escritor = servidor.lugares[vaga].escritor
+            escritor.write = lambda dados: None
+        self.sala.ler(calar)
+        calada = time.monotonic()
+        esperar(lambda: self.entradas_da_vaga(vaga) >= 2, tempo=cliente.SILENCIO_MAXIMO + 5,
+                mensagem='a volta pela chave depois do silêncio')
+        self.assertGreaterEqual(time.monotonic() - calada, cliente.SILENCIO_MAXIMO)
+        esperar(lambda: terceira.conectada, mensagem='a conexão de volta')
+        self.assertEqual(terceira.vaga, vaga)
+        self.assertEqual(self.sala.ler(lambda s: sorted(s.lugares)), [1, 2, 3, 4])
+        # Os estados voltam a chegar pela conexão nova.
+        tick = ultimo(terceira, self.guardados)['publicState']['tick']
+        esperar(lambda: ultimo(terceira, self.guardados)['publicState']['tick'] > tick + 10,
+                mensagem='os estados depois da volta')
+
+    def test_no_saguao_e_na_pausa_a_sala_calada_nao_derruba_ninguem(self):
+        # Controle do vigia: sem rodada correndo, a sala não manda estados e ninguém caiu.
+        self.entrar_quatro()
+        time.sleep(cliente.SILENCIO_MAXIMO + 1)
+        self.comecar()
+        self.sala.comando('p')
+        self.assertEqual(self.sala.ler(lambda s: s.sala.status), 'paused')
+        time.sleep(cliente.SILENCIO_MAXIMO + 1)
+        for conexao in self.conexoes:
+            self.assertTrue(conexao.conectada)
+            self.assertEqual(self.entradas_da_vaga(conexao.vaga), 1)
+        self.sala.comando('')
+        tick = ultimo(self.conexoes[0], self.guardados)['publicState']['tick']
+        esperar(lambda: ultimo(self.conexoes[0], self.guardados)['publicState']['tick'] > tick + 10,
+                mensagem='a partida de volta depois da pausa')
+
+    def test_a_volta_acha_a_sala_em_ate_um_segundo_depois_que_a_rede_volta(self):
+        # Antes, as esperas dobravam até 8 s: com a rede fora por 8 s, a volta só vinha 7,75 s depois
+        # de a rede voltar. Agora, até o prazo da sala, uma tentativa a cada segundo.
+        self.entrar_quatro()
+        self.comecar()
+        primeira = self.conexoes[0]
+        vaga = primeira.vaga
+        sem_rede_ate = [float('inf')]
+        conectar_de_verdade = primeira._conectar
+
+        def conectar_pela_rede(endereco, timeout):
+            if time.monotonic() < sem_rede_ate[0]:
+                raise OSError('a rede deste computador está fora')
+            return conectar_de_verdade(endereco, timeout=timeout)
+        primeira._conectar = conectar_pela_rede
+        primeira._sock.shutdown(socket.SHUT_RDWR)
+        esperar(lambda: not primeira.conectada, mensagem='a queda')
+        sem_rede_ate[0] = time.monotonic() + 8
+        esperar(lambda: time.monotonic() >= sem_rede_ate[0], tempo=10, mensagem='a rede de volta')
+        esperar(lambda: primeira.conectada, tempo=2.5,
+                mensagem='a volta logo depois de a rede voltar')
+        self.assertEqual(primeira.vaga, vaga)
+        self.assertEqual(self.entradas_da_vaga(vaga), 2)
 
     def test_quem_caiu_e_nao_voltou_libera_o_lugar_depois_do_prazo(self):
         prazo = servidor_da_sala.PRAZO_PARA_VOLTAR
@@ -266,6 +358,135 @@ class ServidorDaSala(unittest.TestCase):
         enderecos, porta = asyncio.run(abrir_e_fechar())
         esperados = [('127.0.0.1', porta)] if casa == '127.0.0.1' else sorted([(casa, porta), ('127.0.0.1', porta)])
         self.assertEqual(enderecos, esperados)
+
+
+class EnderecoDaCasa(unittest.TestCase):
+    """O endereço que a sala mostra, também numa rede de casa sem saída para a internet."""
+
+    class SemRota:
+        """Um computador sem rota padrão (rede de casa sem internet): a sonda UDP não acha placa."""
+
+        def __init__(self, *_):
+            pass
+
+        def connect(self, _alvo):
+            raise OSError(101, 'Network is unreachable')
+
+        def close(self):
+            pass
+
+    class ComSonda:
+        """A sonda acha a placa com este endereço."""
+
+        endereco = '0.0.0.0'
+
+        def __init__(self, *_):
+            pass
+
+        def connect(self, _alvo):
+            pass
+
+        def getsockname(self):
+            return (self.endereco, 5000)
+
+        def close(self):
+            pass
+
+    def endereco(self, sonda, do_nome):
+        from unittest import mock
+        modulo = servidor_da_sala.socket
+        nomes = [(2, 1, 6, '', (ip, 0)) for ip in do_nome]
+        with mock.patch.object(modulo, 'socket', sonda), \
+                mock.patch.object(modulo, 'gethostname', return_value='pc1'), \
+                mock.patch.object(modulo, 'getaddrinfo', return_value=nomes):
+            return servidor_da_sala.endereco_da_casa()
+
+    def test_sem_rota_padrao_vale_o_endereco_privado_do_nome_do_computador(self):
+        # A rede Docker interna do ensaio dos quatro computadores (sem rota para fora) era assim:
+        # a sala mostrava 127.0.0.1 e ninguém de outro computador conseguia entrar.
+        self.assertEqual(self.endereco(self.SemRota, ['172.30.57.11']), '172.30.57.11')
+        self.assertEqual(self.endereco(self.SemRota, ['127.0.1.1', '192.168.0.12']), '192.168.0.12')
+
+    def test_sem_rede_de_casa_fica_so_neste_computador(self):
+        self.assertEqual(self.endereco(self.SemRota, []), '127.0.0.1')
+        self.assertEqual(self.endereco(self.SemRota, ['127.0.1.1', '169.254.3.4', '8.8.8.8']), '127.0.0.1')
+
+    def test_a_sonda_continua_valendo_quando_acha_a_rede_de_casa(self):
+        class Casa(self.ComSonda):
+            endereco = '10.0.0.7'
+        self.assertEqual(self.endereco(Casa, ['192.168.0.12']), '10.0.0.7')
+
+        class Publico(self.ComSonda):
+            endereco = '200.160.2.3'
+        # Ligado direto na internet: a sala nunca mostra o endereço público.
+        self.assertEqual(self.endereco(Publico, ['192.168.0.12']), '192.168.0.12')
+        self.assertEqual(self.endereco(Publico, []), '127.0.0.1')
+
+
+class RegistroDaPartida(unittest.TestCase):
+    """O `--registro` dos ensaios: o hash que cada computador recalcula é o do kernel."""
+
+    def test_numeros_como_no_javascript(self):
+        casos = {0.0: '0', -0.0: '0', 1.0: '1', 3.5: '3.5', 0.1: '0.1', 1e-7: '1e-7', 1e-6: '0.000001',
+                 1e20: '100000000000000000000', 1e21: '1e+21', 1.5e21: '1.5e+21', -2.25: '-2.25',
+                 0.30000000000000004: '0.30000000000000004', 7: '7', -3: '-3'}
+        for valor, esperado in casos.items():
+            self.assertEqual(numero_js(valor), esperado, repr(valor))
+
+    def test_o_hash_de_cada_computador_e_o_publicHash_do_kernel_em_cada_tick(self):
+        pasta = Path(tempfile.mkdtemp(prefix='sz-registro-'))
+        try:
+            sala = SalaDeEnsaio(registro=Registro(pasta / 'sala.jsonl'))
+            conexoes = []
+            try:
+                for numero in range(1, 5):
+                    conexao = conectar(sala, chave(numero))
+                    conexao.registro = Registro(pasta / f'pc{numero}.jsonl')
+                    conexoes.append(conexao)
+                sala.comando('')
+                guardados = {}
+                primeira = conexoes[0]
+                esperar(lambda: ultimo(primeira, guardados), mensagem='o primeiro estado')
+                # Um ponto no placar no meio: o estado muda de verdade, não só o tick.
+                primeira.enviar('mp.command', comando(ultimo(primeira, guardados), 'marcar'))
+                esperar(lambda: (ultimo(primeira, guardados) or {}).get('publicState', {}).get('tick', 0) > 90,
+                        mensagem='noventa ticks')
+            finally:
+                for conexao in conexoes:
+                    conexao.fechar(avisar=False)
+                sala.fechar()
+
+            def linhas(nome):
+                return [json.loads(linha) for linha in
+                        (pasta / nome).read_text(encoding='utf-8').splitlines()]
+
+            do_kernel = {}
+            entradas = []
+            for linha in linhas('sala.jsonl'):
+                if 'entrou' in linha:
+                    entradas.append((linha['entrou'], linha['de']))
+                else:
+                    self.assertNotIn(linha['tick'], do_kernel)
+                    do_kernel[linha['tick']] = linha['hash']
+            self.assertEqual(sorted(v for v, _ in entradas), [1, 2, 3, 4])
+            self.assertEqual({de for _, de in entradas}, {'127.0.0.1'})
+            self.assertGreater(len(do_kernel), 90)
+            # Controle: dois ticks diferentes têm hashes diferentes (o hash não é constante).
+            self.assertGreater(len(set(do_kernel.values())), 80)
+            for numero in range(1, 5):
+                vistos = linhas(f'pc{numero}.jsonl')
+                self.assertGreater(len(vistos), 80, numero)
+                for linha in vistos:
+                    self.assertNotIn('erro', linha)
+                    self.assertEqual(linha['hash'], do_kernel[linha['tick']], (numero, linha['tick']))
+            # Controle negativo: um estado alterado (um tick a mais) não tem o hash do kernel.
+            estado = dict(ultimo(primeira, guardados)['publicState'])
+            certo = hash_publico(estado)
+            self.assertEqual(certo, do_kernel[estado['tick']])
+            estado['tick'] += 1
+            self.assertNotEqual(hash_publico(estado), certo)
+        finally:
+            shutil.rmtree(pasta, ignore_errors=True)
 
 
 class KernelEJogo(unittest.TestCase):

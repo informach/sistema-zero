@@ -1,0 +1,28 @@
+{
+  "versao": 1,
+  "publico": "kids",
+  "faixa": "realizador",
+  "area": "empreendedorismo",
+  "nome": "Empreendedorismo",
+  "objetivo": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente. Negocie um adiantamento que cubra o início do trabalho. Ajuste preço e entrada aos limites de cada cliente. Feche três propostas com lucro sem ficar sem caixa.",
+  "metas": [
+    "Identificar os limites da negociação. Comparar preços e custos. Calcular o adiantamento.",
+    "Calcular o saldo inicial disponível. Distinguir entrada e pagamento final. Distinguir liquidez de rentabilidade.",
+    "Estimar o resultado do serviço. Estabelecer o preço mínimo viável. Validar os termos da contratação.",
+    "Feche três propostas com lucro sem ficar sem caixa."
+  ],
+  "cursos": [
+    {
+      "slug": "empreendedorismo-realizador",
+      "titulo": "Empreendedorismo · Realizador",
+      "bncc": ["EM13MAT203"],
+      "competencias": ["persistir-diante-do-erro", "rever-uma-decisao"]
+    }
+  ],
+  "bibliotecas": [
+    "empreendedorismo-realizador-basico",
+    "empreendedorismo-realizador-intermediario",
+    "empreendedorismo-realizador-avancado",
+    "empreendedorismo-realizador-desafio-final"
+  ]
+}

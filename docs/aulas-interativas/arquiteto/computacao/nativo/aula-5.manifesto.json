@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "porta",
-                  "historia": "No jogo que a Debinha está programando, o guarda do castelo faz só duas coisas: ou patrulha, ou persegue. Cada situação é um estado. O que faz trocar de estado é um evento: se ele vê o jogador, passa a perseguir; se perde o jogador de vista, volta a patrulhar. No desenho, os estados viram caixas e os eventos viram setas entre elas. Um sistema assim se chama máquina de estados, ou autômato. Na versão antiga, quando o jogador pulava, o guarda saía correndo atrás dele. Começando em patrulha, o guarda vê o jogador, e o jogador pula. Em que estado o guarda termina? Aponte. Perseguindo: o pulo não tem seta. Então que seta a mais fazia o pulo mudar o guarda? Por que ela não deveria existir? Guarde essa ideia, porque daqui a pouco é você quem vai programar a catraca da feira.",
+                  "historia": "No jogo que a Debinha está programando, o guarda do castelo faz só duas coisas: ou patrulha, ou persegue. Cada situação é um estado. O que faz trocar de estado é um evento: se ele vê o jogador, passa a perseguir; se perde o jogador de vista, volta a patrulhar. No desenho, os estados viram caixas e os eventos viram setas entre elas. Um sistema assim se chama máquina de estados, ou autômato. Na versão antiga, quando o jogador pulava, o guarda saía correndo atrás dele. Começando em patrulha, o guarda vê o jogador, e o jogador pula. Em que estado o guarda termina? Aponte. Perseguindo: o pulo não tem seta.",
                   "titulo": "Estados e eventos",
                   "quadro": "Começo • fechada. Teste • ingresso válido, passagem, nova passagem.",
                   "grupos": [
@@ -82,7 +82,7 @@
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "evento",
-                  "historia": "O celular do Dedé tem dois estados: bloqueado e desbloqueado. A digital desbloqueia, e o botão do lado bloqueia. Só que ele tirou o bloqueio por tempo e deixou o celular na mesa do intervalo. “Quem colocou a careta da Debinha no meu papel de parede?” Faltava uma transição: o evento tempo sem uso, saindo de desbloqueado. Para achar uma falha assim, primeiro reproduza a sequência; depois mude só a seta que faltou e teste de novo. Depois da digital e de cinco minutos sem uso, o celular do Dedé continua desbloqueado? Responda com o polegar. Continua, e qualquer pessoa mexe. Por que acrescentar só a seta do tempo, sem mexer na digital? E que teste mostra que a digital ainda funciona? Agora é a sua vez: programe a catraca e, depois, corrija a falha de quem valida o ingresso e desiste.",
+                  "historia": "O celular do Dedé tem dois estados: bloqueado e desbloqueado. A digital desbloqueia, e o botão do lado bloqueia. Só que ele tirou o bloqueio por tempo e deixou o celular na mesa do intervalo. “Quem colocou a careta da Debinha no meu papel de parede?” Faltava uma transição: o evento tempo sem uso, saindo de desbloqueado. Para achar uma falha assim, primeiro reproduza a sequência; depois mude só a seta que faltou e teste de novo. Depois da digital e de cinco minutos sem uso, o celular do Dedé continua desbloqueado? Responda com o polegar. Continua, e qualquer pessoa mexe.",
                   "titulo": "A seta que faltava",
                   "quadro": "Relato da feira • alguém validou o ingresso e desistiu; depois do prazo, outra pessoa passou sem ingresso.",
                   "grupos": [

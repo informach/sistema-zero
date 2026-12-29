@@ -127,3 +127,137 @@ test('production and pull-request refs cannot use the staging source gate', asyn
   for (const ref of ['refs/heads/main', 'refs/pull/12/merge'])
     await assert.rejects(resolveStagingRuntimeSource(sha, ref, fixture().get))
 })
+test('o Worker de staging não espera jobs que não provam o runtime; a produção continua inteira', async () => {
+  const { productionCiJobs } = await import('./production-release.mjs')
+  const { stagingRuntimeExcludedCiJobs } = await import('./staging-runtime-source.mjs')
+  for (const name of [...stagingRuntimeExcludedCiJobs, 'typecheck-1', 'community-kids-telas-1'])
+    assert(!stagingRuntimeCiJobs.includes(name), name)
+  // Sem o agregador, cada parte do `ci` que alcança o runtime é exigida por nome.
+  for (const name of [
+    'ci-estudio',
+    'ci-sandbox',
+    'ci-demais',
+    'ci-banco',
+    'ci-multiplayer',
+    'multiplayer-kernel',
+    'studio-e2e-chromium-1',
+    'studio-e2e-webkit-4',
+    'studio-e2e-firefox-webgl',
+    'multiplayer-python-browser',
+    'multiplayer-rede-de-casa',
+    'studio-python-extensions',
+    'molda-cenarios-e2e',
+  ])
+    assert(stagingRuntimeCiJobs.includes(name), name)
+  // Todo job de produção fica exigido no staging, menos os que só não provam o runtime.
+  for (const name of productionCiJobs)
+    assert(
+      stagingRuntimeCiJobs.includes(name) ||
+        stagingRuntimeExcludedCiJobs.includes(name) ||
+        name.startsWith('community-kids-'),
+      name,
+    )
+  assert(productionCiJobs.includes('ci') && productionCiJobs.includes('ci-pacotes'))
+})
+test('falha só fora do runtime (agregador, tipos gerais, pacotes, Kids) não segura o Worker', async () => {
+  const f = fixture()
+  f.jobs.push(
+    ...['ci', 'ci-pacotes', 'typecheck-1', 'community-kids-telas-1', 'desktop-windows'].map(
+      (name) => ({ name, status: 'completed', conclusion: 'failure' }),
+    ),
+  )
+  const page = f.responses.get('/actions/runs/123/attempts/2/jobs?per_page=100&page=1')
+  page.total_count = f.jobs.length
+  assert.equal((await resolveStagingRuntimeSource(sha, `refs/heads/${branch}`, f.get)).ciRun, 123)
+  for (const name of ['ci-sandbox', 'ci-estudio', 'ci-demais', 'multiplayer-kernel']) {
+    const g = fixture()
+    g.jobs.find((job) => job.name === name).conclusion = 'failure'
+    await assert.rejects(resolveStagingRuntimeSource(sha, `refs/heads/${branch}`, g.get), /CI/)
+  }
+})
+
+const passosDoDemais = (falhou) =>
+  [
+    'Set up job',
+    'Lint (biome ci)',
+    'Conferir cópias dos motores que abrem a partida no Pro',
+    'Testes dos cursos e guardas de vocabulário',
+    'Tutoriais do Como Fazer',
+    'Post Run actions/setup-node@v4',
+    'Complete job',
+  ].map((name) => ({
+    name,
+    conclusion:
+      name === falhou
+        ? 'failure'
+        : name === 'Tutoriais do Como Fazer' || name.startsWith('Post ')
+          ? 'skipped'
+          : 'success',
+  }))
+function demaisReprovado(steps) {
+  const f = fixture()
+  Object.assign(
+    f.jobs.find((job) => job.name === 'ci-demais'),
+    { conclusion: 'failure', steps },
+  )
+  return f
+}
+test('falha só nos testes dos cursos não segura o Worker; qualquer outro passo do ci-demais segura', async () => {
+  const ok = demaisReprovado(passosDoDemais('Testes dos cursos e guardas de vocabulário'))
+  assert.equal((await resolveStagingRuntimeSource(sha, `refs/heads/${branch}`, ok.get)).ciRun, 123)
+  for (const falhou of [
+    'Lint (biome ci)',
+    'Conferir cópias dos motores que abrem a partida no Pro',
+  ])
+    await assert.rejects(
+      resolveStagingRuntimeSource(
+        sha,
+        `refs/heads/${branch}`,
+        demaisReprovado(passosDoDemais(falhou)).get,
+      ),
+      /CI not approved: ci-demais/,
+    )
+  // Passo exigido pulado, job sem passos, cancelado ou estourado no tempo também seguram.
+  const pulado = passosDoDemais('Testes dos cursos e guardas de vocabulário')
+  pulado[1].conclusion = 'skipped'
+  for (const f of [demaisReprovado(pulado), demaisReprovado([])])
+    await assert.rejects(
+      resolveStagingRuntimeSource(sha, `refs/heads/${branch}`, f.get),
+      /ci-demais/,
+    )
+  for (const conclusion of ['cancelled', 'timed_out']) {
+    const f = demaisReprovado(passosDoDemais('Testes dos cursos e guardas de vocabulário'))
+    f.jobs.find((job) => job.name === 'ci-demais').conclusion = conclusion
+    await assert.rejects(
+      resolveStagingRuntimeSource(sha, `refs/heads/${branch}`, f.get),
+      /ci-demais/,
+    )
+  }
+  // A exclusão vale só no ci-demais: o mesmo passo reprovado em outro job segura.
+  const outro = fixture()
+  Object.assign(
+    outro.jobs.find((job) => job.name === 'ci-estudio'),
+    {
+      conclusion: 'failure',
+      steps: passosDoDemais('Testes dos cursos e guardas de vocabulário'),
+    },
+  )
+  await assert.rejects(
+    resolveStagingRuntimeSource(sha, `refs/heads/${branch}`, outro.get),
+    /ci-estudio/,
+  )
+})
+test('os passos excluídos existem no ci-demais e só rodam o conteúdo dos cursos', async () => {
+  const { readFileSync } = await import('node:fs')
+  const { stagingRuntimeExcludedCiSteps } = await import('./staging-runtime-source.mjs')
+  const ci = readFileSync(new URL('../../.github/workflows/ci.yml', import.meta.url), 'utf8')
+  const demais = ci.slice(ci.indexOf('\n  ci-demais:'), ci.indexOf('\n  arquipelago:'))
+  assert(demais.length > 100)
+  const runs = {
+    'Testes dos cursos e guardas de vocabulário': 'bun test docs/aulas-interativas-tecnico/qa',
+    'Tutoriais do Como Fazer': 'bun docs/como-fazer/validar.ts',
+  }
+  assert.deepEqual(Object.keys(stagingRuntimeExcludedCiSteps), ['ci-demais'])
+  for (const name of stagingRuntimeExcludedCiSteps['ci-demais'])
+    assert(demais.includes(`- name: ${name}\n        run: ${runs[name]}\n`), name)
+})

@@ -1,0 +1,231 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-inventor",
+  "lessonSlug": "digitacao-inventor-aula-9",
+  "title": "Ação programada",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Ação programada. Fechar os parênteses de uma chamada. Mostre o bloco Faça você. Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses. Demonstre “ler()” no teclado e mostre que a última letra certa já confere a rodada."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses. Comece com “ler()”. Toque em Dica para ver a próxima tecla. Vá no seu ritmo."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Digitação",
+        "instructions": "Copie o modelo. A última letra já confere sozinha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-iv-a-9-1",
+                  "band": "inventor",
+                  "title": "Ação programada",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Feche os parênteses",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 1,
+                    "phrase": "ler()"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-iv-a-9-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "ler()"]],
+                  "explanation": "Você digitou “ler()” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-iv-a-9-2",
+                  "band": "inventor",
+                  "title": "Ação programada",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Feche os parênteses",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 2,
+                    "phrase": "ligar(1)"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-iv-a-9-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "ligar(1)"]],
+                  "explanation": "Você digitou “ligar(1)” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-iv-a-9-3",
+                  "band": "inventor",
+                  "title": "Ação programada",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Feche os parênteses",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 3,
+                    "phrase": "esperar(10)"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-iv-a-9-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "esperar(10)"]],
+                  "explanation": "Você digitou “esperar(10)” na ordem certa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Digitação",
+      "objective": "Fechar os parênteses de uma chamada.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

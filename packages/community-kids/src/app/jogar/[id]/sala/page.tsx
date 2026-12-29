@@ -18,11 +18,12 @@ export const metadata: Metadata = {
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 /**
- * MP-45: a sala do jogo publicado no Mural, aberta pela criança autora a partir da página do jogo
- * (`/jogar/<id>`, botão "Jogar junto"). A tela é a da aba "Jogar junto" do Estúdio; o convite leva à
+ * MP-45: a sala do jogo publicado no Mural, aberta pela criança a partir da página do jogo
+ * (`/jogar/<id>`, botão "Jogar junto"): a autora ou, desde 28/12/2026, quem joga o jogo de outra
+ * pessoa do Mural (o autor continua com o crédito). A tela é a da aba "Jogar junto" do Estúdio; o convite leva à
  * página do convite deste app (`/sala#<código>`). O tempo de uso do dia continua contando aqui.
- * Sem o Multiplayer aberto para as famílias, a página não existe; quem não é a criança autora (ou
- * não tem a chave dos responsáveis) volta para o jogo.
+ * Sem o Multiplayer aberto para as famílias, a página não existe; sem a chave dos responsáveis,
+ * volta para o jogo.
  */
 export default async function SalaDoJogoPage({ params }: { params: Promise<{ id: string }> }) {
   if (!multiplayerOpenForFamilies()) notFound()
@@ -32,12 +33,13 @@ export default async function SalaDoJogoPage({ params }: { params: Promise<{ id:
   const session = await getSession().catch(() => null)
   if (!session) redirect('/login')
   if (session.kids?.kind !== 'student' || session.act) notFound()
-  if (!(await childMayOpenPublicationRoom(session, playId))) redirect(`/jogar/${playId}`)
+  const quem = await childMayOpenPublicationRoom(session, playId)
+  if (!quem) redirect(`/jogar/${playId}`)
   return (
     <>
       <meta name="sz-session" content={session.kids.sessionId} />
       <SessionBoundary />
-      <SalaDoJogoPublicado playId={playId} />
+      <SalaDoJogoPublicado playId={playId} deOutraPessoa={quem === 'other'} />
       <Suspense fallback={null}>
         <UsageChrome session={session} />
       </Suspense>

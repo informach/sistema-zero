@@ -4,29 +4,59 @@ import {
   type AppDoComputador,
   type Command,
   executar,
+  iniciar,
   passosDaMissao,
   reproduzir,
+  type SimConfig,
+  type SimPlay,
   type VirtualFile,
 } from '@sistemazero/core/activity-games/simulador'
 import { BarraDoComputador, Computador, ProgramasDaMesa } from '@sistemazero/ui/kids/computador'
-import { type ComponentType, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  type ComponentType,
+  type ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { usePedidoDaVez } from '../activity-library/games/explorador/pedido-da-vez'
 import type { ExploradorGameProps } from '../activity-library/games/explorador/tipos'
-import { Botao, desde, Passos } from '../kids'
+import { Botao, Cabecalho, desde, Passos } from '../kids'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { Arquivos, Lixeira } from './arquivos'
 import { Ajustes, Calculadora, Mensagens } from './avulsos'
 import { semInternet, type Tela, useAtalhos } from './comum'
+import { Digitacao, RodadaDaDigitacao } from './digitacao'
 import { Banco, Investimentos, Jornal, Mercado } from './dinheiro'
 import { Desenho, Slides, Texto } from './editores'
+import { Oficina as Experimentos } from './experimentos'
+import { Fluxograma } from './fluxograma'
+import { Laboratorios } from './investigacoes'
 import { Laboratorio } from './laboratorios'
+import { chaveLivre, exemploLivre, naMesa, type Paineis, restaurar } from './livre'
+import { DentroDoBloco } from './na-aula'
 import { Navegador } from './navegador'
+import { Oficina, RodadaDaOficinaNoJogo } from './oficina'
 import { PerguntasDaMissao } from './perguntas'
 import { Planilha } from './planilha'
-import { convitePara, programaDe } from './programas'
+import {
+  convitePara,
+  OFICINA,
+  pratica,
+  praticaDireta,
+  programaDe,
+  programasDoMenu,
+} from './programas'
 import { cabe, comMaisUma, type JogadaDoComputador, pedidoDoPasso, semAUltima } from './registro'
 
 const PROGRAMAS: Record<AppDoComputador, ComponentType<Tela>> = {
+  Geometria: Laboratorios,
+  Fluxograma,
+  [OFICINA]: Oficina,
+  Digitação: Digitacao,
   Arquivos,
   Lixeira,
   Navegador,
@@ -69,13 +99,54 @@ type Props = Pick<
 >
 
 /** O computador das atividades: os programas da missão, com as peças do design system. */
-export default function MesaVirtual({ config: c, play, disabled, marks, onPlay, onSay }: Props) {
+export default function MesaVirtual(props: Props) {
+  const c = props.config
+  const direta = praticaDireta(c)
+  if (direta === 'Digitação') return <RodadaDaDigitacao key={c.id} {...props} />
+  if (direta) return <RodadaDaOficinaNoJogo key={c.id} {...props} />
+  return <Mesa {...props} />
+}
+
+/** O que a página do Meu Computador põe no alto dela: a volta e os Apoios de cada plataforma. */
+export type AltoDoLivre = { voltar?: ReactNode; apoios?: ReactNode }
+
+function Mesa({
+  config: c,
+  play,
+  disabled,
+  marks,
+  onPlay,
+  onSay,
+  livre,
+}: Props & { livre?: { perfil: string; aviso: string; paineis: Paineis } & AltoDoLivre }) {
   const faixa = c.band
   const programas = useMemo(() => c.apps.map((app) => programaDe(faixa, app)), [c.apps, faixa])
-  // Com um programa só, a mesa não teria o que escolher: ele já vem aberto.
-  const [abertos, setAbertos] = useState<AppDoComputador[]>(c.apps.length === 1 ? c.apps : [])
+  // A prática fica sempre no menu. Os ícones da mesa e a abertura automática seguem a missão.
+  const naAula = useContext(DentroDoBloco) !== null
+  const menuProgramas = [...(livre || naAula ? programas : programasDoMenu(faixa, programas))]
+  if (c.treinoLivre && !menuProgramas.some((p) => p.id === 'Digitação'))
+    menuProgramas.push(programaDe(faixa, 'Digitação'))
+  const fluxoLivre = desde(faixa, 'inventor') && !c.flow
+  const geoLivre = !!livre && desde(faixa, 'inventor')
+  if (geoLivre && !c.apps.includes('Geometria')) menuProgramas.push(programaDe(faixa, 'Geometria'))
+  if (fluxoLivre && !c.apps.includes('Fluxograma'))
+    menuProgramas.push(programaDe(faixa, 'Fluxograma'))
+  // Uma prática guiada já registrada volta à mesa para conferir.
+  const iniciarAberto = (): AppDoComputador[] => {
+    if (typeof c.workshop === 'object' && (!c.steps?.[0]?.app || c.steps[0].app === OFICINA)) {
+      return disabled || play.steps.some(([acao]) => acao === 'oficina') ? [] : [OFICINA]
+    }
+    if (c.apps.length !== 1) return []
+    return c.apps
+  }
+  const [abertos, setAbertos] = useState<AppDoComputador[]>(iniciarAberto)
+  const paineis = livre?.paineis
+  const exemplos = useMemo(
+    () => (paineis ? new Map(abertos.map((a) => [a, exemploLivre(c, a, paineis)])) : null),
+    [c, abertos, paineis],
+  )
   /** Os que estão à vista, do mais antigo ao que está em uso. */
-  const [frente, setFrente] = useState<AppDoComputador[]>(c.apps.length === 1 ? c.apps : [])
+  const [frente, setFrente] = useState<AppDoComputador[]>(iniciarAberto)
   const [cheia, encher] = useState<AppDoComputador | null>(null)
   const [menu, abrirMenu] = useState(false)
   const [ampliado, ampliar] = useState(false)
@@ -91,7 +162,7 @@ export default function MesaVirtual({ config: c, play, disabled, marks, onPlay, 
     onSay(texto, tipo)
   }
   const guardar = (nova: JogadaDoComputador) => {
-    if (!cabe(nova)) {
+    if (!livre && !cabe(nova)) {
       dizer('Esta tentativa ficou comprida demais. Toque em Recomeçar.', 'quase')
       return false
     }
@@ -99,12 +170,13 @@ export default function MesaVirtual({ config: c, play, disabled, marks, onPlay, 
     onPlay(nova)
     return true
   }
-  useAtalhos(!disabled && desde(faixa, 'construtor'), (tecla) => {
+  const emUso = (disabled ? frente.filter((app) => !pratica(app)) : frente).at(-1) ?? null
+  const emPratica = pratica(emUso)
+  useAtalhos(!emPratica && !disabled && desde(faixa, 'construtor'), (tecla) => {
     if (tecla !== 'Ctrl Z' || !play.steps.length) return false
     if (guardar(semAUltima(play))) dizer('Última ação desfeita.')
     return true
   })
-  const emUso = frente.at(-1) ?? null
   // Quem usa o teclado continua de dentro da janela que acabou de abrir.
   const focar = useRef(false)
   useEffect(() => {
@@ -118,7 +190,7 @@ export default function MesaVirtual({ config: c, play, disabled, marks, onPlay, 
   // Até o Explorador é uma ação por vez, sem a fila dos passos: fora do programa da vez, o Zappy
   // diz qual abrir, e a barra o mostra.
   const daVez = s && !duasJanelas && !disabled ? passosDaMissao(c, s).passo : undefined
-  const chamar = daVez?.app && daVez.app !== emUso ? daVez.app : undefined
+  const chamar = !emPratica && daVez?.app && daVez.app !== emUso ? daVez.app : undefined
   const convite = chamar && daVez ? convitePara(faixa, chamar, daVez.title) : null
   usePedidoDaVez(convite)
 
@@ -134,10 +206,16 @@ export default function MesaVirtual({ config: c, play, disabled, marks, onPlay, 
 
   const abrir = (app: AppDoComputador) => {
     abrirMenu(false)
-    if (!c.apps.includes(app)) return
+    if (livre) {
+      if (!c.apps.includes(app) && app !== 'Geometria' && app !== 'Fluxograma') return
+      guardarRecado('')
+    }
+    if ((app === 'Geometria' && geoLivre) || pratica(app) || (app === 'Fluxograma' && fluxoLivre)) {
+      if (disabled) return
+    } else if (!c.apps.includes(app)) return
     focar.current = true
     setAbertos((a) => (a.includes(app) ? a : [...a, app]))
-    setFrente((a) => [...a.filter((x) => x !== app), app])
+    setFrente((a) => [...a.filter((x) => x !== app && !pratica(x)), app])
   }
   const esconder = (app: AppDoComputador) => setFrente((a) => a.filter((x) => x !== app))
   const fechar = (app: AppDoComputador) => {
@@ -168,45 +246,75 @@ export default function MesaVirtual({ config: c, play, disabled, marks, onPlay, 
   const { passos, atual, passo } = passosDaMissao(c, s)
   const soltas = desde(faixa, 'arquiteto')
   // Lado a lado na ordem em que abriram: trocar a janela em uso não as muda de lugar.
-  const aVista = duasJanelas ? frente.slice(-2) : frente.slice(-1)
+  // Ao sair de uma prática, as janelas da atividade voltam na ordem anterior.
+  const aVista: AppDoComputador[] =
+    emPratica && emUso ? [emUso] : frente.filter((x) => !pratica(x)).slice(duasJanelas ? -2 : -1)
   const lados = abertos.filter((app) => aVista.includes(app))
   // A calculadora fica encostada ao lado da conta, também onde as janelas são soltas.
   const comCalculadora = aVista.length > 1 && aVista.includes('Calculadora')
   const pedido = convite ?? pedidoDoPasso(c, s)?.pergunta ?? c.goal
   const dito = recado || pedido
+  const orientacao = livre?.aviso || recado || (!emUso ? c.goal : '')
+  // Numa missão, a prática pega a tela inteira. No uso livre ela abre na página, como os outros
+  // programas, e quem aumenta é o botão da barra.
+  const praticaCheia = emPratica && !livre
   return (
     <div className="kz-missao-do-pc" data-band={faixa}>
+      {livre && !ampliado ? (
+        <Cabecalho
+          className="kz-alto-do-pc"
+          titulo={c.title}
+          frase={<span role="status">{orientacao}</span>}
+          ouvir={orientacao ? [c.title, orientacao] : [c.title]}
+          voltar={livre.voltar}
+          apoios={livre.apoios}
+        />
+      ) : null}
       {/* Até o Explorador é uma ação por vez, dita pelo Zappy: a fila dos passos começa no Construtor. */}
       {passos.length > 1 && duasJanelas ? (
         <Passos nomes={passos.map((p) => p.title)} atual={atual} />
       ) : null}
       <Computador
         faixa={faixa}
-        ampliado={ampliado}
-        onReduzir={reduzir}
+        rotulo={livre ? c.title : undefined}
+        className={livre ? 'kz-pc-livre' : undefined}
+        ampliado={!naAula && (ampliado || praticaCheia)}
+        onReduzir={praticaCheia ? undefined : reduzir}
         pedido={
-          <>
-            <p role="status">{dito}</p>
-            <ZappyOuvirButton key={dito} compacto textos={[dito]} />
-            {passos.length && !passo ? (
-              <Botao papel="seguir" onClick={reduzir}>
-                Voltar à missão
-              </Botao>
-            ) : null}
-          </>
+          praticaCheia ? undefined : livre ? (
+            <>
+              <strong>{c.title}</strong>
+              <span role="status">{orientacao}</span>
+              {orientacao && <ZappyOuvirButton key={orientacao} compacto textos={[orientacao]} />}
+            </>
+          ) : (
+            <>
+              <p role="status">{dito}</p>
+              <ZappyOuvirButton key={dito} compacto textos={[dito]} />
+              {passos.length && !passo ? (
+                <Botao papel="seguir" onClick={reduzir}>
+                  Voltar à missão
+                </Botao>
+              ) : null}
+            </>
+          )
         }
         embaixo={
-          <PerguntasDaMissao
-            c={c}
-            s={s}
-            marcas={marks}
-            disabled={disabled}
-            onEscolher={(id, texto) => act(`campo:${id}`, texto)}
-          />
+          emPratica ||
+          (c.lab && !s.values.explicou) ||
+          (typeof c.workshop === 'string' && !s.values.ensaio) ? undefined : (
+            <PerguntasDaMissao
+              c={c}
+              s={s}
+              marcas={marks}
+              disabled={disabled}
+              onEscolher={(id, texto) => act(`campo:${id}`, texto)}
+            />
+          )
         }
         barra={
           <BarraDoComputador
-            programas={programas}
+            programas={menuProgramas}
             abertos={abertos}
             atual={emUso}
             sugerido={emUso ? chamar : undefined}
@@ -215,27 +323,54 @@ export default function MesaVirtual({ config: c, play, disabled, marks, onPlay, 
             onMenu={() => abrirMenu(!menu)}
             internet={faixa === 'faisca' ? undefined : !semInternet(s)}
             hora={duasJanelas ? hora : undefined}
-            ampliado={ampliado}
-            onAmpliar={() => ampliar(!ampliado)}
+            ampliado={ampliado || praticaCheia}
+            onAmpliar={
+              naAula
+                ? undefined
+                : () => {
+                    if (praticaCheia && emUso) {
+                      abrirMenu(false)
+                      esconder(emUso)
+                      reduzir()
+                    } else ampliar(!ampliado)
+                  }
+            }
           />
         }
       >
         <div
           ref={area}
           className="kz-janelas"
-          data-soltas={(soltas && !comCalculadora) || undefined}
+          data-soltas={(!emPratica && soltas && !comCalculadora) || undefined}
           data-parada={disabled || undefined}
           inert={disabled || menu}
         >
           {emUso ? null : (
-            <ProgramasDaMesa programas={programas} onAbrir={abrir} sugerido={passo?.app} />
+            <ProgramasDaMesa
+              programas={livre ? naMesa[faixa].map((a) => programaDe(faixa, a)) : programas}
+              onAbrir={abrir}
+              sugerido={passo?.app}
+            />
           )}
           {abertos.map((app) => {
-            const Aberto = PROGRAMAS[app]
+            const exemplo = exemplos?.get(app)
+            const Aberto =
+              c.lab && c.apps[0] === app && app !== 'Planilha'
+                ? Laboratorios
+                : typeof c.workshop === 'string' && c.apps[0] === app
+                  ? Experimentos
+                  : exemplo
+                    ? Experimento
+                    : PROGRAMAS[app]
             return (
               <Aberto
-                key={app}
-                c={c}
+                key={
+                  app + (app === c.apps[0] ? (s.values.laboratorio ?? s.values.ensaio ?? '') : '')
+                }
+                historico={play.steps}
+                c={exemplo || c}
+                perfilLivre={livre?.perfil}
+                bloqueada={disabled || menu}
                 s={s}
                 faixa={faixa}
                 programa={programaDe(faixa, app)}
@@ -253,16 +388,20 @@ export default function MesaVirtual({ config: c, play, disabled, marks, onPlay, 
                   emUso: app === emUso,
                   escondida: !aVista.includes(app),
                   cheia: cheia === app,
-                  solta: soltas && !comCalculadora,
+                  solta: !emPratica && soltas && !comCalculadora,
                   lado:
                     soltas && !comCalculadora && lados.length > 1 && lados[1] === app
                       ? 'direita'
                       : undefined,
                   onUsar: () => {
-                    if (app !== emUso) setFrente((a) => [...a.filter((x) => x !== app), app])
+                    if (app !== emUso)
+                      setFrente((a) => [...a.filter((x) => x !== app && !pratica(x)), app])
                   },
-                  onMinimizar: soltas ? () => esconder(app) : undefined,
-                  onAumentar: duasJanelas ? () => encher(cheia === app ? null : app) : undefined,
+                  onMinimizar: soltas || emPratica ? () => esconder(app) : undefined,
+                  onAumentar:
+                    duasJanelas && !emPratica
+                      ? () => encher(cheia === app ? null : app)
+                      : undefined,
                   onFechar: () => fechar(app),
                 }}
               />
@@ -270,9 +409,80 @@ export default function MesaVirtual({ config: c, play, disabled, marks, onPlay, 
           })}
         </div>
         {menu ? (
-          <ProgramasDaMesa programas={programas} onAbrir={abrir} sugerido={chamar} naJanela />
+          <ProgramasDaMesa
+            programas={disabled ? programas : menuProgramas}
+            onAbrir={abrir}
+            sugerido={chamar}
+            naJanela
+          />
         ) : null}
       </Computador>
     </div>
+  )
+}
+
+function Experimento(tela: Tela) {
+  const { c, programa, dizer } = tela
+  const Aplicativo = PROGRAMAS[programa.id]
+  const [s, atualizar] = useState(() => iniciar(c))
+  return (
+    <Aplicativo
+      {...tela}
+      s={s}
+      act={(chave, valor) => {
+        const depois = structuredClone(s)
+        const erro = executar(c, depois, [chave, String(valor)])
+        if (erro) {
+          dizer(erro)
+          return false
+        }
+        atualizar(depois)
+        return true
+      }}
+    />
+  )
+}
+
+export function ComputadorPessoal({
+  config: c,
+  perfil,
+  paineis,
+  voltar,
+  apoios,
+}: {
+  config: SimConfig
+  perfil: string
+  paineis: Paineis
+} & AltoDoLivre) {
+  const chave = chaveLivre(perfil, c.band)
+  const [play, jogar] = useState<SimPlay>()
+  const [aviso, avisar] = useState('')
+  useEffect(() => {
+    try {
+      jogar(restaurar(c, localStorage.getItem(chave)))
+    } catch {
+      avisar('Não foi possível abrir seus arquivos. As mudanças ficam só nesta sessão.')
+      jogar(restaurar(c, null))
+    }
+  }, [c, chave])
+  if (!play) return <p role="status">Abrindo Meu Computador…</p>
+  return (
+    <Mesa
+      config={c}
+      livre={{ perfil, aviso, paineis, voltar, apoios }}
+      play={play}
+      disabled={false}
+      marks={new Set()}
+      onSay={() => {}}
+      onPlay={(nova) => {
+        jogar(nova)
+        if (!aviso)
+          try {
+            localStorage.setItem(chave, JSON.stringify(nova.steps))
+          } catch {
+            avisar('Sem espaço para salvar. As mudanças ficam só nesta sessão.')
+          }
+      }}
+    />
   )
 }

@@ -1,0 +1,225 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-faisca",
+  "lessonSlug": "digitacao-faisca-aula-4",
+  "title": "Um toque por vez",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Um toque por vez. Encontrar os números de 1 a 3. Mostre o bloco Faça você. Ache o número igual. Dê um toque só por vez. Demonstre “1” no teclado e mostre que a última letra certa já confere a rodada."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Ache o número igual. Dê um toque só por vez. Vamos começar com 1."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Digitação",
+        "instructions": "Toque na tecla igual à letra.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Ache o número igual. Dê um toque só por vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque na tecla igual à letra.",
+                "hints": ["Ache o número igual. Dê um toque só por vez."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-fa-a-4-1",
+                  "band": "faisca",
+                  "title": "Um toque por vez",
+                  "goal": "Toque na tecla igual à letra.",
+                  "help": "Ache o número igual. Dê um toque só por vez.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Ache o número",
+                      "app": "Digitação",
+                      "say": "Toque na tecla igual à letra.",
+                      "tip": "Ache o número igual. Dê um toque só por vez.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 1,
+                    "phrase": "1"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-fa-a-4-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "1"]],
+                  "explanation": "Você tocou nas teclas na ordem certa!"
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Ache o número igual. Dê um toque só por vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque na tecla igual à letra.",
+                "hints": ["Ache o número igual. Dê um toque só por vez."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-fa-a-4-2",
+                  "band": "faisca",
+                  "title": "Um toque por vez",
+                  "goal": "Toque na tecla igual à letra.",
+                  "help": "Ache o número igual. Dê um toque só por vez.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Ache o número",
+                      "app": "Digitação",
+                      "say": "Toque na tecla igual à letra.",
+                      "tip": "Ache o número igual. Dê um toque só por vez.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 2,
+                    "phrase": "2"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-fa-a-4-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "2"]],
+                  "explanation": "Você tocou nas teclas na ordem certa!"
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Ache o número igual. Dê um toque só por vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque na tecla igual à letra.",
+                "hints": ["Ache o número igual. Dê um toque só por vez."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-fa-a-4-3",
+                  "band": "faisca",
+                  "title": "Um toque por vez",
+                  "goal": "Toque na tecla igual à letra.",
+                  "help": "Ache o número igual. Dê um toque só por vez.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Ache o número",
+                      "app": "Digitação",
+                      "say": "Toque na tecla igual à letra.",
+                      "tip": "Ache o número igual. Dê um toque só por vez.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 3,
+                    "phrase": "3"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-fa-a-4-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "3"]],
+                  "explanation": "Você tocou nas teclas na ordem certa!"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Digitação",
+      "objective": "Encontrar os números de 1 a 3.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

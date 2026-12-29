@@ -29,16 +29,18 @@ test('execution window has at most two seconds and is immutable', () => {
   ).toBe(false)
 })
 
+// A janela também observa o tempo monotônico real. Abrir com folga para o
+// agendador do CI e avançar o relógio de teste até o instante exato de expiração.
 test('adult commercial validity cannot be renewed by a later SQL operation or caller mutation', () => {
   let now = start + 90
   const context = {
       kind: 'adult_account' as const,
       accountId: randomUUID(),
-      executionWindow: { checkedAt: iso(0), validUntil: iso(100) },
+      executionWindow: { checkedAt: iso(0), validUntil: iso(1000) },
     },
     current = captureLearningStorageWindow(context, () => new Date(now))
   context.executionWindow.validUntil = iso(2000)
-  now = start + 100
+  now = start + 1000
   expect(() => current.assertCurrent()).toThrow(LearningIdentityUnavailableError)
   expect(() => captureLearningStorageWindow(current.context, () => new Date(now))).toThrow(
     LearningIdentityUnavailableError,
@@ -66,14 +68,14 @@ test('learner original Auth deadline remains shorter than a newer commercial dea
         },
         authorizationVersion: 3,
         checkedAt: iso(0),
-        validUntil: iso(100),
+        validUntil: iso(1000),
       },
       executionWindow: { checkedAt: iso(50), validUntil: iso(2000) },
     })
   let now = start + 90
   const current = captureLearningStorageWindow(context, () => new Date(now))
-  expect(current.deadline).toBe(start + 100)
-  now = start + 100
+  expect(current.deadline).toBe(start + 1000)
+  now = start + 1000
   expect(() => current.assertCurrent()).toThrow(LearningIdentityUnavailableError)
 })
 

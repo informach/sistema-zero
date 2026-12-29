@@ -4,15 +4,15 @@
 
 **Descrição curta:** Entenda os riscos e descubra como apoiar o pensamento do seu filho quando ele assiste, joga ou cria.
 
-**Descrição longa:** O que proteger na rotina? Como reconhecer uma oportunidade de aprender? Em oito aulas, Helena mostra como conversar sobre um vídeo, acompanhar uma partida e apoiar ideias da criança. Experimente na hora e escolha o que funciona na sua família.
+**Descrição longa:** Seu filho está na tela. O que ele está fazendo ali? Em oito aulas, Helena mostra como conversar sobre um vídeo, acompanhar uma partida e apoiar ideias da criança. Experimente na hora e escolha o que funciona na sua família.
 
 ## Módulo 1 · As telas na nossa rotina
 
-**Resumo:** Escolha limites, observe como seu filho pensa e experimente formas de participar. As práticas e a apostila acompanham o curso.
+**Resumo:** Descubra o que interessa ao seu filho, observe como ele pensa e experimente formas de participar. As práticas e a apostila acompanham o curso.
 
-### Aula 1. O que está ficando pra depois?
+### Aula 1. A tela é mesmo a vilã?
 
-Proteger uma parte da rotina e reconhecer uma decisão que a criança pôde tomar com a tela. [Abrir aula](transformando-o-vilao-em-aliado-aula-1.md)
+Descobrir como um interesse do seu filho pode virar uma oportunidade de conversar, pensar e experimentar com a ajuda da tecnologia. [Abrir aula](transformando-o-vilao-em-aliado-aula-1.md)
 
 ### Aula 2. O que é que ele precisa pensar?
 

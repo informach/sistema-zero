@@ -22,6 +22,17 @@ Admin-Uso). Três abas em rotas: `/admin/conteudo/multiplayer` (Salas), `/denunc
   dizem a ação; nenhum fecha sala.
 - O nome do jogo não viaja até o Admin (a sala guarda só o id do projeto): a coluna mostra
   "Jogo de <autor>" e o motor. A busca filtra a página carregada (até 100 salas, "Carregar mais").
+- **28/12/2026 (fechamento MP-47/48):** abas **Encerradas** (`/encerradas`: as salas fechadas nos
+  últimos 30 dias, com a causa do fim escrita pelo código gravado, `CLOSE_REASON_LABELS` em
+  `lib/multiplayer-admin.ts`, um `Record` sobre `ROOM_CLOSE_REASONS`: código novo no Core sem frase
+  reprova o typecheck) e **Publicações** (`/publicacoes`: as salas de jogos publicados com o estado
+  da revisão do post no Mural, lido no Hub, e as ações Aprovar e Retirar do Mural, com motivo e
+  `operationId`), e a janela **Direito** (o gravado na sala e o que o Members resolve agora). O BFF
+  ganhou `rooms/:id/rights` (GET), `publications` (GET, `origin=publication` sempre) e
+  `publications/:postId/approve|withdraw` (POST, só para `/hub/admin/threads/:id/approve|hide`,
+  rotas explícitas da borda com `audit`). O Axe dessas telas roda no ensaio do Família
+  (`familia/e2e-multiplayer/acessibilidade-admin.spec.ts`, três navegadores) com a folha de
+  estilos de verdade do Admin (`globals.css` compilado pelo Tailwind do Admin no ensaio).
 
 ## "Para quem cria" e o trabalho da faixa nas entregas (18/12/2026, Visionário)
 
@@ -109,6 +120,20 @@ leitura do trabalho junto).
   `tests/activity-manifests-ui.test.ts`; prova de navegador em
   `tests/activity-manifests-browser.mjs` (UI real, fontes canônicas, API simulada). A prova SQL
   real e as verificações de acesso ficam nas suítes Members/BFF; esta UI não as substitui.
+
+## Missões do computador: escolher, testar, conferir e levar para a aula (28/12/2026)
+
+- A página é `membros/cursos/[courseId]/aulas/[lessonId]/missoes`, aberta pelo "Ver missões" do editor de atividades
+  de curso kids (`missoesHref` no `LearningBuilder`). Faixa, missão e aba moram no endereço, por `history.pushState`:
+  o Voltar do navegador anda pelas abas e os filtros ficam. A faixa e a matéria começam pelas marcações do curso.
+- O catálogo é gerado (`src/lib/missoes-do-computador/<faixa>.json`, por
+  `docs/aulas-interativas-tecnico/computador/gerar.ts`) e cada faixa só é baixada quando escolhida. Não edite à mão.
+- `conferir.ts` roda o exemplo da missão no motor do core e diz qual regra ele não cumpre; `em-palavras.ts` escreve
+  regra e ação em frases. `ConferirMissao` serve à página e à missão que já está na aula.
+- `testar-missao.tsx` (carregada sob demanda) mostra a tela da criança com "O que já foi feito" ao lado. Ela depende das
+  cores do Kids: o `globals.css` importa `@sistemazero/ui/palettes.css`. Sem ela, balão, cartões e bordas somem.
+- Testes: `tests/missoes-do-computador.test.ts` (todas as missões, em palavras) e `tests/missoes-browser.mjs` (joga a
+  página num navegador em três tamanhos e grava as fotos em `.cache/missoes-do-admin`).
 
 ## Bibliotecas: autoria e importação de desafios interativos (08/12/2026)
 

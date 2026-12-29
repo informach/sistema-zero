@@ -1,5 +1,5 @@
 import { afterAll, afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
-import { act, cleanup, render } from '@testing-library/react'
+import { act, cleanup, fireEvent, render } from '@testing-library/react'
 
 /**
  * Resolução do vídeo em tela cheia (09/2026).
@@ -20,7 +20,12 @@ let setQualityFalha = false
 
 const realPlayer = { ...(await import('@vimeo/player')) }
 
+let reproducoes = 0
 class PlayerFalso {
+  play() {
+    reproducoes++
+    return Promise.resolve()
+  }
   constructor(_host: unknown, opcoes: Opcoes) {
     construidos.push(opcoes)
   }
@@ -143,3 +148,16 @@ for (const entry of ['bloco de vídeo', 'player da gravação'] as const)
     expect(getByRole('button', { name: 'Tela cheia' })).toBeTruthy()
     expect(construidos).toHaveLength(1)
   })
+
+test('só na aula Kids o botão central inicia o Vimeo uma vez e libera a imagem', async () => {
+  reproducoes = 0
+  const view = render(<VimeoPlayer vimeoId="12" />)
+  const comando = { name: 'Reproduzir vídeo' }
+  expect(view.queryByRole('button', comando)).toBeNull()
+  view.rerender(<VimeoPlayer kidsLesson vimeoId="13" />)
+  fireEvent.click(await view.findByRole('button', comando))
+  expect(reproducoes).toBe(1)
+  expect(view.queryByRole('button', comando)).toBeNull()
+  view.rerender(<VimeoPlayer kidsLesson vimeoId="14" />)
+  expect(await view.findByRole('button', comando)).toBeTruthy()
+})

@@ -51,9 +51,9 @@ export function creationSourceFromServer(value: unknown): CreationSource {
 }
 
 /** As ferramentas livres com o gêmeo canônico (as da aula têm o transporte próprio). */
-type FreeTool = Extract<CreationTool, 'studio' | 'pinta' | 'molda'>
+type FreeTool = Extract<CreationTool, 'studio' | 'pinta' | 'molda' | 'sonora'>
 const isFreeTool = (tool: CreationTool): tool is FreeTool =>
-  tool === 'studio' || tool === 'pinta' || tool === 'molda'
+  tool === 'studio' || tool === 'pinta' || tool === 'molda' || tool === 'sonora'
 
 /** O mesmo texto que o Members guarda (`value === value.trim()`, no teto por caractere). */
 function clip(value: string, max: number): string {
@@ -98,7 +98,7 @@ async function uploadNumberedDocument(
   json: string,
   maxFormatVersion: number | undefined,
 ): Promise<{ revision: number }> {
-  if (io.tool !== 'pinta' && io.tool !== 'molda')
+  if (io.tool !== 'pinta' && io.tool !== 'molda' && io.tool !== 'sonora')
     throw new CanonicalWireError(503, 'CLOUD_FORMAT_UNSUPPORTED')
   const bytes = await gzipText(json)
   const formatVersion = meta.formatVersion ?? 1

@@ -1,0 +1,222 @@
+{
+  "version": 5,
+  "courseSlug": "empreendedorismo-visionario",
+  "lessonSlug": "empreendedorismo-visionario-aula-6",
+  "title": "Vale divulgar?",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Vale divulgar?. Avaliar o retorno da campanha. Mostre o bloco Faça você. Compare o custo de divulgar com o ganho dos aluguéis adicionais. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Compare o custo de divulgar com o ganho dos aluguéis adicionais."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Oficina de Ideias",
+        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Compare o custo de divulgar com o ganho dos aluguéis adicionais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                "hints": ["Compare o custo de divulgar com o ganho dos aluguéis adicionais."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-vs-s6-1",
+                  "band": "visionario",
+                  "title": "Vale divulgar?",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                  "help": "Compare o custo de divulgar com o ganho dos aluguéis adicionais.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Vale divulgar?",
+                      "app": "Oficina de Ideias",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                      "tip": "Compare o custo de divulgar com o ganho dos aluguéis adicionais.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 1,
+                    "scenario": 6
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-vs-s6-1",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Mude uma escolha e toque em Conferir."
+                    }
+                  ],
+                  "example": [["oficina", "50,5,1"]],
+                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outro pedido",
+              "rever": "Compare o custo de divulgar com o ganho dos aluguéis adicionais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                "hints": ["Compare o custo de divulgar com o ganho dos aluguéis adicionais."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-vs-s6-2",
+                  "band": "visionario",
+                  "title": "Vale divulgar?",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                  "help": "Compare o custo de divulgar com o ganho dos aluguéis adicionais.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Vale divulgar?",
+                      "app": "Oficina de Ideias",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                      "tip": "Compare o custo de divulgar com o ganho dos aluguéis adicionais.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 2,
+                    "scenario": 6
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-vs-s6-2",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Mude uma escolha e toque em Conferir."
+                    }
+                  ],
+                  "example": [["oficina", "70,5,1"]],
+                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Compare o custo de divulgar com o ganho dos aluguéis adicionais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                "hints": ["Compare o custo de divulgar com o ganho dos aluguéis adicionais."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-vs-s6-3",
+                  "band": "visionario",
+                  "title": "Vale divulgar?",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                  "help": "Compare o custo de divulgar com o ganho dos aluguéis adicionais.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Vale divulgar?",
+                      "app": "Oficina de Ideias",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                      "tip": "Compare o custo de divulgar com o ganho dos aluguéis adicionais.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 3,
+                    "scenario": 6
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-vs-s6-3",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Mude uma escolha e toque em Conferir."
+                    }
+                  ],
+                  "example": [["oficina", "90,5,1"]],
+                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Oficina de Ideias",
+      "objective": "Avaliar o retorno da campanha.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

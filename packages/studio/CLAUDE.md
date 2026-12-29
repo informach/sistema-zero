@@ -1,5 +1,54 @@
 # @sistemazero/studio
 
+## MP-38 e MP-44: o cenário do Molda no Mundo 3D e o Mundo 3D do Pro (29/12/2026)
+
+Recibo: `docs/qa/multiplayer/MP-38-44-MUNDO-MOLDA-PRO-20261229.md`. O que não pode regredir:
+
+- **O Mundo 3D com cenário do Molda abre a partida.** `MOLDA_SCENE_ENGINES` tem os três motores 3D.
+  O compilador lê o cenário ANTES da foto (cenário ausente ou grande demais não chama o ambiente
+  aprovado) e, no Mundo 3D, as peças do leitor (`moldaScenePieces`) viram o CHÃO DO MAPA
+  (`terreno-<hash>`/`map-chao-…`, `compileSceneMap` em `world-3d/multiplayerSceneMap.ts`, carregado
+  sob demanda pelo `multiplayerMap.ts`: no mesmo grafo, ele e o módulo do cenário passavam o teto do
+  pacote que abre o modo Ponte, `initialBundleBudget.test.ts`), nunca os
+  corpos `cenario-molda-`: a apresentação e a ponte de réplicas só conhecem os prefixos do mapa.
+  Sem as paredes dos limites (com o cenário o motor não prende a pessoa). A foto confere que o
+  mundo abriu O MESMO cenário (`scenes`, os `loadScene` anotados pela medida) e leva o chão do motor
+  no centro, nas fogueiras e nas pontas de cada ponte no instante da chamada (`ground1/ground2`).
+  `terrainCheck` sai das amostras da foto (as telas conferem o mundo por elas).
+- **A água e a queda do cenário** (`world-3d/multiplayerSceneWater.ts`) são a regra do
+  `importedSafety` (`runtimeScene.ts`): 1,2 m abaixo do nível (mar em todo lugar, lago/represa pela
+  paridade das bordas do `pontoNoPoligono` e fora das ilhas, rio pelos triângulos da lâmina) ou
+  100 m abaixo do `limiteInferior`, de volta à última fogueira tocada ou ao último lugar seco e
+  apoiado (campos `agua-seguro-x/y/z`; "apoiado" = encostado no chão do mapa). Os campos são
+  públicos (decidem o `transform`); as bordas vão em pedaços de 8 por expressão (profundidade 16).
+  `lerColisaoDaCena` devolve também `aguas`, `limiteInferior` (com o campo, como o MundoDoTeste do
+  jogo) e as `laminas` dos rios (`prepararConsultaDaAgua(...).superficie`, calculadas no leitor: o
+  Core dos cenários no grafo do Estúdio puxava a consulta da água para o pacote do modo Ponte); o
+  Worker do editor (`moldaScene.worker.ts`) PRECISA repassar os três (sem eles o hash da sala e o do
+  laboratório divergem; `savedProjectRules.test.ts` confere).
+- **Variantes Multiplayer do Mundo 3D:** a sem o cenário e a completa (`''`); o Pro usa
+  `world3DMultiplayerRuntimeWithoutSceneFor` (a tabela das cópias não muda; o carregador da
+  variante completa entra na tabela acumulada dos carregadores do Core).
+- **O Mundo 3D do Pro abre as quatro telas e a sala** (sem `pro-world`). A foto do mundo sai da
+  ÁRVORE do Pro (`buildProWorldCapture`, `modes/pro/multiplayerBuild.ts`): a cópia do Multiplayer
+  vira o `mp` local sem partida (`PRO_WORLD_CAPTURE_SDK`) e os scripts da foto rodam logo depois do
+  módulo do motor conferido: na execução leve, em TEXTO no documento (`afterEngine`; o studio-runtime
+  confere o nonce no texto do documento: nunca os ponha dentro do mapa de módulos em JSON); no
+  compilador do editor, no fim da cópia do motor (`inEngine`). O laboratório pede com
+  `worldCapture: true` e o quadro escondido abre `srcdoc` ou `src`.
+- **Execução leve do Mundo 3D do Pro** (só ele; os outros 3D do Pro seguem no compilador): o
+  `three` e `three/addons/` OFICIAIS da mesma versão do `package.json` (`PRO_WORLD_OFFICIAL_*`,
+  com a origem na CSP), o script.js com `defer` como o mesmo texto num script comum na vez do adiado
+  (`deferredScripts`) e os materiais pelo `sz-assets.js` da plataforma (sem região do Pinta e sem
+  cenário). Sem DOM (o serviço de salas), o `index.html` é lido pelo parse5 (`lightProHtml.ts`) e o
+  documento sai igual ao do navegador (`multiplayerBuildWorld.test.ts`). O que a foto do servidor não
+  monta volta com a dica `pro-host` (estúdio, serviço de salas, BFF e playground).
+- Testes: `adapters/world3dMoldaSceneParity.test.ts` (o runtime REAL do Mundo 3D com o cenário,
+  1 cm), `adapters/world3dSceneWaterKernel.test.ts`, `compiler/moldaScene.test.ts`,
+  `server/savedProjectRules.test.ts`, `runtime/javascript/multiplayerDocument.test.ts`,
+  `modes/pro/multiplayerBuildWorld.test.ts`, `multiplayer/tests/unit/world3d-map.test.ts`; e2e
+  `e2e/multiplayer-editor-lab-pro.spec.ts` (o Mundo 3D do Pro nos três navegadores, `@webgl`).
+
 ## MP-44 e MP-50: a ponte do Pro com o host (28/12/2026)
 
 Recibo: `docs/qa/multiplayer/MP-44-50-PRO-PONTE-20261228.md`. O que não pode regredir:
@@ -29,8 +78,8 @@ Recibo: `docs/qa/multiplayer/MP-44-50-PRO-PONTE-20261228.md`. O que não pode re
 - **Onde entra:** a prévia do Pro registra a fábrica do documento da partida
   (`useProMultiplayerDocument`, a regra do Rodar antes); a gaveta do Pro tem a aba "Quatro jogadores"
   / "Jogar junto" (`ProDock`, a mesma regra de `classicDockTabs.ts`); `labSupport` aceita o Pro com o
-  descritor (`pro` = cópias que não dão o descritor; `pro-world` = Mundo 3D, cuja foto do mundo ainda
-  é do Clássico); o laboratório, o compilador do servidor (`savedProjectRules`) e a sala usam o
+  descritor (`pro` = cópias que não dão o descritor; o Mundo 3D do Pro entra desde a MP-44, acima);
+  o laboratório, o compilador do servidor (`savedProjectRules`) e a sala usam o
   descritor das cópias (`labJavaScriptDescriptor`). A sala online monta o Pro com
   `buildSavedProMultiplayerDocument` (`editorHost/proDocument.ts`): no editor, com o compilador do
   editor; nas páginas da sala (`createRoomPlayer`, `createRoomHost`, `PublicationRoomSection`), com a
@@ -65,8 +114,8 @@ Recibo: `docs/qa/multiplayer/MP-37-MOLDA-20261228.md`. O que não pode regredir:
   (`multiplayer/moldaScene.ts`) tem `game-3d` e `game-3d-advanced`: o compilador lê a colisão do
   `loadScene` (`SZGameKit3D.loadScene("…")`, o primeiro texto da chamada) com o mesmo leitor
   (`readMoldaSceneCollision`; no editor, o Worker) e põe os corpos `cenario-molda-<hash>-<n>`
-  depois das regras da criança. O mesmo cenário dá as MESMAS peças nos dois motores. Só o Mundo 3D
-  continua recusado ("por enquanto, só no Jogo 3D e no Jogo 3D Avançado").
+  depois das regras da criança. O mesmo cenário dá as MESMAS peças nos dois motores. O Mundo 3D entrou na
+  MP-38 (29/12/2026, seção acima), com as peças no chão do mapa.
 - **Duas variantes Multiplayer do runtime** (`game-3d-advanced/multiplayerRuntime.ts`,
   `GAME_KIT_3D_MULTIPLAYER_VARIANTS`): a sem o cenário (a de antes) e a completa (`''`). A aba
   Investigar continua fora. O documento da partida já levava o transporte das cenas para qualquer
@@ -104,7 +153,7 @@ Recibo: `docs/qa/multiplayer/MP-36-38-MOLDA-KERNEL-20261228.md`. O que não pode
   variantes do runtime abrem a partida, `GAME_3D_MULTIPLAYER_VARIANTS`). Um `loadScene` só, com o
   nome fixo; o que não cabe é recusado com o quadro mais carregado e o que mudar no Molda. Mudou o
   caminho da colisão da cena, o kernel ou as peças: rode `adapters/moldaSceneParity.test.ts`
-  (1 cm, decidido antes). No Mundo 3D o cenário continua recusado com o lugar (no Jogo 3D Avançado
+  (1 cm, decidido antes). No Mundo 3D o cenário entra desde a MP-38 (seção do topo; no Jogo 3D Avançado
   ele entra desde a MP-37, acima).
 - **A ponte do Mundo 3D é malha** (`world-3d/multiplayerBridge.ts`): a faixa em 64 trechos e as
   meias-luas das pontas, com as alturas das pontas no chão da foto. Sobre a água ou não, ela entra
@@ -442,7 +491,7 @@ Recibo: `docs/qa/multiplayer/MP-44-PRO-20261224.md`. O que não pode regredir:
   conversão de um projeto com Multiplayer leva esses tipos; o Monaco do Pro aponta método inexistente.
 - **Laboratório e sala:** desde 28/12/2026 abrem o Pro com a projeção das cópias (ver a seção
   "MP-44 e MP-50: a ponte do Pro com o host"). `lab.problem.pro` ficou só para as cópias que não
-  dão o descritor; o Mundo 3D do Pro recusa com `pro-world`.
+  dão o descritor; o Mundo 3D do Pro abre desde a MP-44 (29/12/2026, a foto da árvore do Pro).
 - **Harness `--target=pro`.** `tests/multiplayer/proTarget.ts` converte o projeto da família pela
   conversão real, confere `pro-descriptor`, `pro-altered-copy`, `pro-native-port` e `pro-rules` e
   roda os cenários com o runtime copiado no projeto Pro (as janelas da bancada aceitam `runtime`).

@@ -1,0 +1,222 @@
+{
+  "version": 5,
+  "courseSlug": "empreendedorismo-faisca",
+  "lessonSlug": "empreendedorismo-faisca-aula-6",
+  "title": "Muitas cores",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Muitas cores. Entregar três tipos de fruta. Mostre o bloco Faça você. Procure a maçã, a banana e a uva. Pegue uma de cada. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Procure a maçã, a banana e a uva. Pegue uma de cada."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Oficina de Ideias",
+        "instructions": "Monte a cesta e toque em Conferir.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Procure a maçã, a banana e a uva. Pegue uma de cada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte a cesta e toque em Conferir.",
+                "hints": ["Procure a maçã, a banana e a uva. Pegue uma de cada."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-fa-s6-1",
+                  "band": "faisca",
+                  "title": "Muitas cores",
+                  "goal": "Monte a cesta e toque em Conferir.",
+                  "help": "Procure a maçã, a banana e a uva. Pegue uma de cada.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Muitas cores",
+                      "app": "Oficina de Ideias",
+                      "say": "Monte a cesta e toque em Conferir.",
+                      "tip": "Procure a maçã, a banana e a uva. Pegue uma de cada.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 1,
+                    "scenario": 6
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-fa-s6-1",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Mude uma escolha e toque em Conferir."
+                    }
+                  ],
+                  "example": [["oficina", "maçã,banana,uva"]],
+                  "explanation": "Você montou a cesta certa!"
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outro pedido",
+              "rever": "Procure a maçã, a banana e a uva. Pegue uma de cada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte a cesta e toque em Conferir.",
+                "hints": ["Procure a maçã, a banana e a uva. Pegue uma de cada."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-fa-s6-2",
+                  "band": "faisca",
+                  "title": "Muitas cores",
+                  "goal": "Monte a cesta e toque em Conferir.",
+                  "help": "Procure a maçã, a banana e a uva. Pegue uma de cada.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Muitas cores",
+                      "app": "Oficina de Ideias",
+                      "say": "Monte a cesta e toque em Conferir.",
+                      "tip": "Procure a maçã, a banana e a uva. Pegue uma de cada.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 2,
+                    "scenario": 6
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-fa-s6-2",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Mude uma escolha e toque em Conferir."
+                    }
+                  ],
+                  "example": [["oficina", "maçã,banana,uva"]],
+                  "explanation": "Você montou a cesta certa!"
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Procure a maçã, a banana e a uva. Pegue uma de cada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte a cesta e toque em Conferir.",
+                "hints": ["Procure a maçã, a banana e a uva. Pegue uma de cada."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-fa-s6-3",
+                  "band": "faisca",
+                  "title": "Muitas cores",
+                  "goal": "Monte a cesta e toque em Conferir.",
+                  "help": "Procure a maçã, a banana e a uva. Pegue uma de cada.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Muitas cores",
+                      "app": "Oficina de Ideias",
+                      "say": "Monte a cesta e toque em Conferir.",
+                      "tip": "Procure a maçã, a banana e a uva. Pegue uma de cada.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 3,
+                    "scenario": 6
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-fa-s6-3",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Mude uma escolha e toque em Conferir."
+                    }
+                  ],
+                  "example": [["oficina", "maçã,banana,uva"]],
+                  "explanation": "Você montou a cesta certa!"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Oficina de Ideias",
+      "objective": "Entregar três tipos de fruta.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

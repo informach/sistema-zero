@@ -1,0 +1,499 @@
+{
+  "aula": 6,
+  "titulo": "Dois balcões, um estoque",
+  "manifesto": "cursos/computacao/aula-6.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] Na eleição do grêmio, a Debinha e o Dedé contam os votos de seis urnas, e cada urna leva um minuto. Sozinha, a Debinha levaria seis minutos. Se cada um pega uma parte e os dois contam juntos, o trabalho anda em paralelo. [playful] Deixa que eu conto quatro, sou mais rápido. [curious] Com duas urnas, a Debinha terminou em dois minutos e ficou esperando. Em paralelo, o tempo é o de quem demora mais. No fim, cada um tem um subtotal, e o resultado é a soma dos dois, com cada urna contada uma vez. [interested, animated voice] Como dividir as seis urnas para terminar mais rápido, e em quantos minutos? Mostre com os dedos. [short pause] [pleased, lively voice] Três urnas para cada um, em três minutos. [thoughtful] E se uma mesma urna fosse contada pelos dois, o que aconteceria com o total? [short pause] [pleased, lively voice] A mesma urna entraria duas vezes na soma. Dividir o trabalho exige conferir também se as partes se sobrepõem. [upbeat, encouraging voice] Na Estação Aberta, você vai dividir a contagem de kits entre dois balcões.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a06-p01",
+        "aula": 6,
+        "titulo": "Dividir o trabalho",
+        "duracaoEstimadaS": 75,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "cenario": "sala-de-projetos",
+        "objetos": [
+          "bancada-tres-areas",
+          "urnas-do-gremio",
+          "barra-de-tempo-sozinha",
+          "barras-de-tempo-lado-a-lado",
+          "subtotais",
+          "urna-contada-duas-vezes",
+          "balcoes-da-feira"
+        ],
+        "planos": [
+          {
+            "ancora": "Na eleição do grêmio,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Sozinha, a Debinha levaria seis minutos.",
+            "plano": "detalhe",
+            "alvo": "barra-de-tempo-sozinha"
+          },
+          {
+            "ancora": "o trabalho anda em paralelo.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Deixa que eu conto quatro, sou mais rápido.",
+            "plano": "proximo",
+            "alvo": "dede-arquiteto"
+          },
+          {
+            "ancora": "a Debinha terminou em dois minutos e ficou esperando.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "cada um tem um subtotal,",
+            "plano": "detalhe",
+            "alvo": "subtotais"
+          },
+          {
+            "ancora": "Como dividir as seis urnas para terminar mais rápido,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Três urnas para cada um, em três minutos.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "E se uma mesma urna fosse contada pelos dois,",
+            "plano": "detalhe",
+            "alvo": "urna-contada-duas-vezes"
+          },
+          {
+            "ancora": "A mesma urna entraria duas vezes na soma.",
+            "plano": "detalhe",
+            "alvo": "urna-contada-duas-vezes"
+          },
+          {
+            "ancora": "Na Estação Aberta, você vai",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na eleição do grêmio,",
+            "alvo": "urnas-do-gremio",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de projetos depois da votação: seis urnas de papelão na bancada, a Debinha e o Dedé de cada lado"
+          },
+          {
+            "ancora": "Na eleição do grêmio,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na eleição do grêmio,",
+            "alvo": "debinha-arquiteto",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "Na eleição do grêmio,",
+            "alvo": "dede-arquiteto",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "Sozinha, a Debinha levaria seis minutos.",
+            "alvo": "barra-de-tempo-sozinha",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "No painel de estado, uma barra de tempo em escala fixa de 0 a 6 minutos cresce de minuto em minuto, com uma urna em cada trecho"
+          },
+          {
+            "ancora": "Sozinha, a Debinha levaria seis minutos.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "o trabalho anda em paralelo.",
+            "alvo": "barras-de-tempo-lado-a-lado",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Duas barras na mesma escala, uma em cima da outra, com o nome de cada um; ainda vazias"
+          },
+          {
+            "ancora": "o trabalho anda em paralelo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Deixa que eu conto quatro, sou mais rápido.",
+            "alvo": "dede-arquiteto",
+            "pose": "falando",
+            "expressao": "satisfeita",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Deixa que eu conto quatro, sou mais rápido.",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "a Debinha terminou em dois minutos e ficou esperando.",
+            "alvo": "barras-de-tempo-lado-a-lado",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "As duas barras crescem juntas: a da Debinha para em 2, a do Dedé segue até 4; a Debinha cruza os braços ao lado da barra parada"
+          },
+          {
+            "ancora": "a Debinha terminou em dois minutos e ficou esperando.",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "a Debinha terminou em dois minutos e ficou esperando.",
+            "alvo": "dede-arquiteto",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "cada um tem um subtotal,",
+            "alvo": "subtotais",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "No quadro de hipótese, os subtotais dos dois aparecem em cartões separados e se juntam num total; nenhum número de voto aparece"
+          },
+          {
+            "ancora": "cada um tem um subtotal,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Como dividir as seis urnas para terminar mais rápido,",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Como dividir as seis urnas para terminar mais rápido,",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Três urnas para cada um, em três minutos.",
+            "alvo": "barras-de-tempo-lado-a-lado",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Três urnas vão para cada lado, e as duas barras crescem juntas até 3"
+          },
+          {
+            "ancora": "Três urnas para cada um, em três minutos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Três urnas para cada um, em três minutos.",
+            "alvo": "debinha-arquiteto",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Três urnas para cada um, em três minutos.",
+            "alvo": "dede-arquiteto",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "E se uma mesma urna fosse contada pelos dois,",
+            "alvo": "urna-contada-duas-vezes",
+            "mecanismo": "copiar",
+            "detalhe": "Uma urna aparece duplicada, uma cópia em cada lado, com os dois cartões de subtotal parados ao lado; nenhuma soma acontece"
+          },
+          {
+            "ancora": "E se uma mesma urna fosse contada pelos dois,",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "A mesma urna entraria duas vezes na soma.",
+            "alvo": "urna-contada-duas-vezes",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: A mesma urna entraria duas vezes na soma. Dividir o trabalho exige conferir também se as partes se sobrepõem"
+          },
+          {
+            "ancora": "A mesma urna entraria duas vezes na soma.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Na Estação Aberta, você vai",
+            "alvo": "balcoes-da-feira",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, os dois balcões da feira com caixas de kits fechadas entre eles"
+          },
+          {
+            "ancora": "Na Estação Aberta, você vai",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a urna duplicada com os dois subtotais parados e os balcões da feira ao fundo; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[curious] Na gincana, o placar da sala fica numa planilha que a turma toda edita. Estava em 10. O Dedé abriu, leu 10 e foi somar os 3 pontos da prova de música. Ao mesmo tempo, a Debinha também leu 10 e foi somar os 5 da dança. [interested, animated voice] O Dedé gravou 13. Logo depois, a Debinha gravou 15, feito com o 10 que tinha lido. [engaging, energetic, conversational voice] A última gravação apagou a primeira, e nenhum erro apareceu. Quando dois usam o mesmo valor ao mesmo tempo, a ordem de ler e gravar muda o resultado; isso se chama concorrência, e a pontuação sumida é uma atualização perdida. [curious] Quanto o placar deveria mostrar? Diga em voz alta. [short pause] [pleased, lively voice] 18: 10, mais 3, mais 5. [thoughtful] Por que a planilha não percebeu nada, se cada conta estava certa? [short pause] [pleased, lively voice] Os dois partiram do mesmo dez. A segunda gravação substituiu a primeira em vez de somar ao placar atualizado.\n\n[engaging, energetic, conversational voice] Como autora, preparo a retirada. Como revisora, confiro se os dois atendentes usaram o mesmo saldo antigo. Vou mudar só a ordem de leitura.\n\n[upbeat, encouraging voice] Agora é a sua vez: divida a contagem entre dois balcões e, depois, registre duas retiradas do mesmo estoque sem perder nenhuma. No desafio de Laboratório, registre duas versões e explique o que mudou.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a06-p02",
+        "aula": 6,
+        "titulo": "A última gravação",
+        "duracaoEstimadaS": 93,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "cenario": "sala-de-projetos",
+        "objetos": [
+          "planilha-do-placar",
+          "leitura-do-dede",
+          "leitura-da-debinha",
+          "gravacao-treze",
+          "gravacao-quinze",
+          "linha-do-tempo-das-operacoes",
+          "placar-certo",
+          "estoque-dos-balcoes",
+          "computador-aq-0-6-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Na gincana, o placar da sala fica numa planilha",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "O Dedé abriu, leu 10",
+            "plano": "detalhe",
+            "alvo": "leitura-do-dede"
+          },
+          {
+            "ancora": "também leu 10",
+            "plano": "detalhe",
+            "alvo": "leitura-da-debinha"
+          },
+          {
+            "ancora": "O Dedé gravou 13.",
+            "plano": "detalhe",
+            "alvo": "gravacao-treze"
+          },
+          {
+            "ancora": "a Debinha gravou 15,",
+            "plano": "detalhe",
+            "alvo": "gravacao-quinze"
+          },
+          {
+            "ancora": "a ordem de ler e gravar muda o resultado;",
+            "plano": "detalhe",
+            "alvo": "linha-do-tempo-das-operacoes"
+          },
+          {
+            "ancora": "Quanto o placar deveria mostrar?",
+            "plano": "detalhe",
+            "alvo": "planilha-do-placar"
+          },
+          {
+            "ancora": "18: 10, mais 3, mais 5.",
+            "plano": "detalhe",
+            "alvo": "placar-certo"
+          },
+          {
+            "ancora": "Por que a planilha não percebeu nada,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Os dois partiram do mesmo dez.",
+            "plano": "detalhe",
+            "alvo": "linha-do-tempo-das-operacoes"
+          },
+          {
+            "ancora": "Como autora, preparo a retirada",
+            "plano": "detalhe",
+            "alvo": "computador-aq-0-6-3"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "No desafio de Laboratório, registre duas versões e explique o que mudou.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na gincana, o placar da sala fica numa planilha",
+            "alvo": "planilha-do-placar",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de projetos: o Dedé e a Debinha em notebooks em pontas opostas da bancada; na tela grande, a planilha do placar com a célula 10"
+          },
+          {
+            "ancora": "Na gincana, o placar da sala fica numa planilha",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na gincana, o placar da sala fica numa planilha",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "Na gincana, o placar da sala fica numa planilha",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "O Dedé abriu, leu 10",
+            "alvo": "leitura-do-dede",
+            "mecanismo": "copiar",
+            "detalhe": "Um cartão de leitura com 10 sai da planilha e vai para o lado do Dedé; o original fica na célula"
+          },
+          {
+            "ancora": "O Dedé abriu, leu 10",
+            "alvo": "dede-arquiteto",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "também leu 10",
+            "alvo": "leitura-da-debinha",
+            "mecanismo": "copiar",
+            "detalhe": "Outro cartão de leitura com 10 vai para o lado da Debinha; a célula continua em 10"
+          },
+          {
+            "ancora": "também leu 10",
+            "alvo": "debinha-arquiteto",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "O Dedé gravou 13.",
+            "alvo": "gravacao-treze",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A célula da planilha passa de 10 para 13"
+          },
+          {
+            "ancora": "O Dedé gravou 13.",
+            "alvo": "dede-arquiteto",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "a Debinha gravou 15,",
+            "alvo": "gravacao-quinze",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A célula passa de 13 para 15; o cartão de leitura da Debinha, com 10, continua à vista ao lado"
+          },
+          {
+            "ancora": "a Debinha gravou 15,",
+            "alvo": "debinha-arquiteto",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "a Debinha gravou 15,",
+            "alvo": "dede-arquiteto",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "a ordem de ler e gravar muda o resultado;",
+            "alvo": "linha-do-tempo-das-operacoes",
+            "mecanismo": "aparecer",
+            "detalhe": "No quadro de hipótese, uma linha do tempo com quatro marcas na ordem em que aconteceram: Dedé lê, Debinha lê, Dedé grava, Debinha grava"
+          },
+          {
+            "ancora": "a ordem de ler e gravar muda o resultado;",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Quanto o placar deveria mostrar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Quanto o placar deveria mostrar?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "18: 10, mais 3, mais 5.",
+            "alvo": "placar-certo",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado da célula com 15, um cartão tracejado com 18; a célula não muda"
+          },
+          {
+            "ancora": "18: 10, mais 3, mais 5.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Por que a planilha não percebeu nada,",
+            "alvo": "linha-do-tempo-das-operacoes",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Lado a lado: a linha do tempo das quatro marcas e a célula com 15, sem nenhum alerta; nada se move"
+          },
+          {
+            "ancora": "Por que a planilha não percebeu nada,",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Os dois partiram do mesmo dez.",
+            "alvo": "linha-do-tempo-das-operacoes",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Os dois partiram do mesmo dez. A segunda gravação substituiu a primeira em vez de somar ao placar atualizado"
+          },
+          {
+            "ancora": "Os dois partiram do mesmo dez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Como autora, preparo a retirada",
+            "alvo": "computador-aq-0-6-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Arquiteto. Mostrar Quem atualiza primeiro?. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Escolha duas retiradas que caibam em cinco peças. Registre a sequência zero, simultânea, e depois a um, com atualização entre as leituras. Escolha duas retiradas que caibam em cinco peças. Registre a sequência zero, simultânea, e depois a um, com atualização entre as leituras. Registrar a versão, mudar um parâmetro e mostrar os resultados lado a lado em Minhas versões. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "estoque-dos-balcoes",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, os dois balcões da feira e, entre eles, um painel com o saldo de kits escondido"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "No desafio de Laboratório, registre duas versões e explique o que mudou.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

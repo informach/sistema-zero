@@ -1,0 +1,231 @@
+{
+  "version": 5,
+  "courseSlug": "empreendedorismo-visionario",
+  "lessonSlug": "empreendedorismo-visionario-aula-1",
+  "title": "Copos que voltam",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Copos que voltam. Estimar a adesão ao aluguel. Mostre o bloco Faça você. Consulte a previsão do público a R$ 5 antes de escolher a capacidade. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade."
+      }
+    },
+    {
+      "key": "caderno",
+      "content": {
+        "kind": "materials",
+        "title": "Passo a passo do projeto · Empreendedorismo",
+        "bookPreview": false,
+        "items": []
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Oficina de Ideias",
+        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                "hints": ["Consulte a previsão do público a R$ 5 antes de escolher a capacidade."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-vs-s1-1",
+                  "band": "visionario",
+                  "title": "Copos que voltam",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                  "help": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Copos que voltam",
+                      "app": "Oficina de Ideias",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                      "tip": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 1,
+                    "scenario": 1
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-vs-s1-1",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Mude uma escolha e toque em Conferir."
+                    }
+                  ],
+                  "example": [["oficina", "70,5,0"]],
+                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outro pedido",
+              "rever": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                "hints": ["Consulte a previsão do público a R$ 5 antes de escolher a capacidade."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-vs-s1-2",
+                  "band": "visionario",
+                  "title": "Copos que voltam",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                  "help": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Copos que voltam",
+                      "app": "Oficina de Ideias",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                      "tip": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 2,
+                    "scenario": 1
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-vs-s1-2",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Mude uma escolha e toque em Conferir."
+                    }
+                  ],
+                  "example": [["oficina", "90,5,0"]],
+                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                "hints": ["Consulte a previsão do público a R$ 5 antes de escolher a capacidade."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-vs-s1-3",
+                  "band": "visionario",
+                  "title": "Copos que voltam",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                  "help": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Copos que voltam",
+                      "app": "Oficina de Ideias",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                      "tip": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 3,
+                    "scenario": 1
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-vs-s1-3",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Mude uma escolha e toque em Conferir."
+                    }
+                  ],
+                  "example": [["oficina", "50,5,0"]],
+                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Oficina de Ideias",
+      "objective": "Estimar a adesão ao aluguel.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "caderno", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

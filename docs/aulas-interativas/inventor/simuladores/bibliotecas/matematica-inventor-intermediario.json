@@ -1,0 +1,1730 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica",
+  "key": "matematica-inventor-intermediario",
+  "contentVersion": 2,
+  "library": {
+    "slug": "matematica-inventor-intermediario",
+    "title": "Matemática · Inventor · Intermediário",
+    "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Código Quebrado",
+      "invitation": "Senhas, máquinas inversas e exceções. Refaça o caminho e ache o que não encaixa.",
+      "label": "Matemática · 2 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "iv.lab.1.1.0",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 1 · A base lunar",
+        "description": "Área e perímetro de retângulos: comparar formatos, ampliar, dividir e descobrir medidas.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Separar área de perímetro e prever o que muda em cada um quando os lados mudam.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"A maior base com a mesma cerca\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"As placas de luz\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"O maior azulejo\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido, escolha o programa e siga os passos. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Escolham um tapete ou uma mesa retangular e estimem: o que cresce se um dos lados dobrar?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: A maior base com a mesma cerca. A equipe tem 28 metros de cerca. Teste 10 por 4, 8 por 6 e 7 por 7 e descubra qual base fica maior por dentro. → Com a mesma cerca, 10 por 4 dá 40, 8 por 6 dá 48 e o quadrado de lado 7 dá 49. O quadrado aproveita mais.",
+          "Rodada 2: As placas de luz. O teto da base mede 7 por 5. Em cada quadrado cabem 4 placas de luz, e a equipe já tem 96. Quantas faltam? → São 35 quadrados e 140 placas no total. Com 96 guardadas, faltam 44.",
+          "Rodada 3: O maior azulejo. O piso mede 10 por 6 e só entram azulejos quadrados e iguais, sem cortar. Teste os azulejos de lado 2, 3 e 5. → O 2 divide 10 e 6 sem sobrar. São 5 azulejos em cada fileira e 3 fileiras: 15 ao todo."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Passos à vista, dica em cada passo e o botão de desfazer."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A maior base com a mesma cerca",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A equipe tem 28 metros de cerca. Teste 10 por 4, 8 por 6 e 7 por 7 e descubra qual base fica maior por dentro.",
+                    "hints": [
+                      "Mude uma medida de cada vez e compare os formatos na lista Já testei."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-1-0-0",
+                      "band": "inventor",
+                      "title": "A maior base com a mesma cerca",
+                      "goal": "A equipe tem 28 metros de cerca. Teste 10 por 4, 8 por 6 e 7 por 7 e descubra qual base fica maior por dentro.",
+                      "help": "Mude uma medida de cada vez e compare os formatos na lista Já testei.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantos metros quadrados a maior tem a mais que a menor?",
+                          "choices": ["3", "9", "49"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Testar 10 por 4",
+                          "app": "Laboratório",
+                          "say": "Monte uma base de 10 por 4 e guarde na lista.",
+                          "tip": "Acerte a largura e a altura. Depois, toque em Guardar este teste.",
+                          "done": [
+                            {
+                              "key": "testou:10x4"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Testar 8 por 6",
+                          "app": "Laboratório",
+                          "say": "Agora monte 8 por 6 e guarde também.",
+                          "tip": "Mude os dois lados antes de guardar.",
+                          "done": [
+                            {
+                              "key": "testou:10x4"
+                            },
+                            {
+                              "key": "testou:8x6"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Testar 7 por 7",
+                          "app": "Laboratório",
+                          "say": "Agora monte 7 por 7 e guarde também.",
+                          "tip": "Mude os dois lados antes de guardar.",
+                          "done": [
+                            {
+                              "key": "testou:10x4"
+                            },
+                            {
+                              "key": "testou:8x6"
+                            },
+                            {
+                              "key": "testou:7x7"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Compare os formatos na lista e responda embaixo.",
+                          "tip": "O perímetro é igual nas três. Compare a maior área com a menor.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "canteiro",
+                        "modo": "medir",
+                        "colunas": 10,
+                        "linhas": 8,
+                        "unidade": "m",
+                        "testes": true
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-1-0-0",
+                      "rules": [
+                        {
+                          "key": "testou:10x4",
+                          "accept": ["sim"],
+                          "hint": "Falta guardar 10 por 4 na lista Já testei."
+                        },
+                        {
+                          "key": "testou:8x6",
+                          "accept": ["sim"],
+                          "hint": "Falta guardar 8 por 6 na lista Já testei."
+                        },
+                        {
+                          "key": "testou:7x7",
+                          "accept": ["sim"],
+                          "hint": "Falta guardar 7 por 7 na lista Já testei."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["9"],
+                          "hint": "O perímetro é igual nas três. Compare a maior área com a menor.",
+                          "when": [
+                            {
+                              "is": "3",
+                              "say": "Três é a diferença entre os lados 10 e 7. Compare as áreas."
+                            },
+                            {
+                              "is": "49",
+                              "say": "Quarenta e nove é a área da maior. Quanto ela tem a mais que a menor?"
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["lado", "10"],
+                        ["altura", "4"],
+                        ["teste", "sim"],
+                        ["lado", "8"],
+                        ["altura", "6"],
+                        ["teste", "sim"],
+                        ["lado", "7"],
+                        ["altura", "7"],
+                        ["teste", "sim"],
+                        ["campo:fim", "9"]
+                      ],
+                      "explanation": "Com a mesma cerca, 10 por 4 dá 40, 8 por 6 dá 48 e o quadrado de lado 7 dá 49. O quadrado aproveita mais."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-formas-transformacoes",
+                  "problemFamilyKey": "iv:lab:1-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.1.1.0:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "As placas de luz",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O teto da base mede 7 por 5. Em cada quadrado cabem 4 placas de luz, e a equipe já tem 96. Quantas faltam?",
+                    "hints": ["Perímetro é a volta. Área é o que fica dentro."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-1-0-1",
+                      "band": "inventor",
+                      "title": "As placas de luz",
+                      "goal": "O teto da base mede 7 por 5. Em cada quadrado cabem 4 placas de luz, e a equipe já tem 96. Quantas faltam?",
+                      "help": "Perímetro é a volta. Área é o que fica dentro.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantas placas ainda faltam?",
+                          "choices": ["44", "61", "140"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Acertar a largura",
+                          "app": "Laboratório",
+                          "say": "Comece pela largura: 7.",
+                          "tip": "A largura é o lado deitado. Use o mais e o menos.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "7"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Acertar a altura",
+                          "app": "Laboratório",
+                          "say": "Agora a altura: 5.",
+                          "tip": "A altura é o lado em pé. Cada toque no mais põe outra fileira igual.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "7"
+                            },
+                            {
+                              "key": "altura",
+                              "is": "5"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia as medidas ao lado da malha e responda embaixo.",
+                          "tip": "São três passos: quantos quadrados, quantas placas no total e quantas faltam.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "canteiro",
+                        "modo": "medir",
+                        "colunas": 10,
+                        "linhas": 8
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-1-0-1",
+                      "rules": [
+                        {
+                          "key": "lado",
+                          "accept": ["7"],
+                          "hint": "A largura precisa ser 7."
+                        },
+                        {
+                          "key": "altura",
+                          "accept": ["5"],
+                          "hint": "A altura precisa ser 5."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["44"],
+                          "hint": "São três passos: quantos quadrados, quantas placas no total e quantas faltam.",
+                          "when": [
+                            {
+                              "is": "61",
+                              "say": "Sessenta e um é 96 menos 35, os quadrados. Antes, ponha 4 placas em cada um."
+                            },
+                            {
+                              "is": "140",
+                              "say": "Cento e quarenta é o total que cabe no teto. A equipe já tem 96."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["lado", "7"], ["altura", "5"], ["campo:fim", "44"]],
+                      "explanation": "São 35 quadrados e 140 placas no total. Com 96 guardadas, faltam 44."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-formas-transformacoes",
+                  "problemFamilyKey": "iv:lab:1-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.1.1.0:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O maior azulejo",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O piso mede 10 por 6 e só entram azulejos quadrados e iguais, sem cortar. Teste os azulejos de lado 2, 3 e 5.",
+                    "hints": [
+                      "O lado do azulejo precisa caber um número exato de vezes na largura e na altura."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-1-0-2",
+                      "band": "inventor",
+                      "title": "O maior azulejo",
+                      "goal": "O piso mede 10 por 6 e só entram azulejos quadrados e iguais, sem cortar. Teste os azulejos de lado 2, 3 e 5.",
+                      "help": "O lado do azulejo precisa caber um número exato de vezes na largura e na altura.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual cobre o piso de 10 por 6 sem sobrar nada?",
+                          "choices": ["Lado 2", "Lado 3", "Lado 5"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Quantos desses azulejos cobrem o piso inteiro?",
+                          "choices": ["15", "30", "60"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Testar 2 por 2",
+                          "app": "Laboratório",
+                          "say": "Monte um azulejo de 2 por 2 e guarde na lista.",
+                          "tip": "Acerte a largura e a altura. Depois, toque em Guardar este teste.",
+                          "done": [
+                            {
+                              "key": "testou:2x2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Testar 3 por 3",
+                          "app": "Laboratório",
+                          "say": "Agora monte 3 por 3 e guarde também.",
+                          "tip": "Mude os dois lados antes de guardar.",
+                          "done": [
+                            {
+                              "key": "testou:2x2"
+                            },
+                            {
+                              "key": "testou:3x3"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Testar 5 por 5",
+                          "app": "Laboratório",
+                          "say": "Agora monte 5 por 5 e guarde também.",
+                          "tip": "Mude os dois lados antes de guardar.",
+                          "done": [
+                            {
+                              "key": "testou:2x2"
+                            },
+                            {
+                              "key": "testou:3x3"
+                            },
+                            {
+                              "key": "testou:5x5"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Compare os formatos na lista e responda embaixo. São duas perguntas.",
+                          "tip": "Divida 10 e 6 pelo lado de cada azulejo. As duas contas precisam ser exatas.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "canteiro",
+                        "modo": "medir",
+                        "colunas": 10,
+                        "linhas": 8,
+                        "testes": true
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-1-0-2",
+                      "rules": [
+                        {
+                          "key": "testou:2x2",
+                          "accept": ["sim"],
+                          "hint": "Falta guardar 2 por 2 na lista Já testei."
+                        },
+                        {
+                          "key": "testou:3x3",
+                          "accept": ["sim"],
+                          "hint": "Falta guardar 3 por 3 na lista Já testei."
+                        },
+                        {
+                          "key": "testou:5x5",
+                          "accept": ["sim"],
+                          "hint": "Falta guardar 5 por 5 na lista Já testei."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Lado 2"],
+                          "hint": "Divida 10 e 6 pelo lado de cada azulejo. As duas contas precisam ser exatas.",
+                          "when": [
+                            {
+                              "is": "Lado 3",
+                              "say": "Na altura, 3 cabe duas vezes em 6. Na largura, 10 dividido por 3 sobra 1."
+                            },
+                            {
+                              "is": "Lado 5",
+                              "say": "Na largura, 5 cabe duas vezes em 10. Na altura, 6 dividido por 5 sobra 1."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["15"],
+                          "hint": "Quantos cabem em uma fileira? E quantas fileiras há?",
+                          "when": [
+                            {
+                              "is": "30",
+                              "say": "Trinta seria com 2 quadrados em cada azulejo. Um azulejo de lado 2 cobre 4."
+                            },
+                            {
+                              "is": "60",
+                              "say": "Sessenta é o número de quadrados do piso. Cada azulejo cobre 4 deles."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["lado", "2"],
+                        ["altura", "2"],
+                        ["teste", "sim"],
+                        ["lado", "3"],
+                        ["altura", "3"],
+                        ["teste", "sim"],
+                        ["lado", "5"],
+                        ["altura", "5"],
+                        ["teste", "sim"],
+                        ["campo:fim", "Lado 2"],
+                        ["campo:p1", "15"]
+                      ],
+                      "explanation": "O 2 divide 10 e 6 sem sobrar. São 5 azulejos em cada fileira e 3 fileiras: 15 ao todo."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-formas-transformacoes",
+                  "problemFamilyKey": "iv:lab:1-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.1.1.0:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 5,
+            "to": 8
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "A base lunar",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Separar área de perímetro e prever o que muda em cada um quando os lados mudam.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": ["Passos à vista, dica em cada passo e o botão de desfazer."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "iv.lab.1.1.0",
+          "skillKeys": ["ma-formas-transformacoes"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 5,
+            "to": 8
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "iv.lab.1.1.1",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 2 · Dia e noite na Lua",
+        "description": "Números negativos em temperaturas: comparar, medir a variação, achar a média e prever.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Comparar e calcular com números abaixo de zero e explicar a variação entre dois deles.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"A média das noites\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"De um lugar ao outro\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Onde o sensor funciona\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido, escolha o programa e siga os passos. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Vejam a previsão de uma cidade muito fria. Quantos graus separam a mínima e a máxima?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: A média das noites. A equipe mediu três noites na garagem. Abra cada uma, deixe aberta a mais fria e ache a média das mínimas. → A soma é −24 e, dividida por 3, dá −8. A média conta como seriam as noites se fossem todas iguais.",
+          "Rodada 2: De um lugar ao outro. O rover sai da planície na hora mais quente e entra na cratera na hora mais fria. Quantos graus ele perde? → De 120 até zero são 120, e de zero até −120, mais 120: o rover perde 240 graus.",
+          "Rodada 3: Onde o sensor funciona. O sensor só funciona entre −60 e 40 graus. Abra os lugares e deixe aberto aquele em que ele funciona o dia inteiro. → O lado norte vai de −50 a 30 e cabe inteiro entre −60 e 40. No túnel, −70 é mais frio do que o sensor aguenta."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Passos à vista, dica em cada passo e o botão de desfazer."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A média das noites",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A equipe mediu três noites na garagem. Abra cada uma, deixe aberta a mais fria e ache a média das mínimas.",
+                    "hints": ["Do lado negativo, quanto mais longe do zero, mais frio."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-1-1-0",
+                      "band": "inventor",
+                      "title": "A média das noites",
+                      "goal": "A equipe mediu três noites na garagem. Abra cada uma, deixe aberta a mais fria e ache a média das mínimas.",
+                      "help": "Do lado negativo, quanto mais longe do zero, mais frio.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual é a média das três mínimas?",
+                          "choices": ["−8", "−24", "8"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Abrir cada noite",
+                          "app": "Laboratório",
+                          "say": "Toque em cada nome e leia a mínima, a máxima e a variação.",
+                          "tip": "Os nomes ficam no alto do laboratório. Passe por todos antes de decidir.",
+                          "done": [
+                            {
+                              "key": "linha:0"
+                            },
+                            {
+                              "key": "linha:1"
+                            },
+                            {
+                              "key": "linha:2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Decidir e responder",
+                          "say": "Deixe aberta a noite mais fria. Depois, responda embaixo.",
+                          "tip": "Junte as três mínimas e divida por três. As três estão abaixo de zero.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "clima",
+                        "modo": "faixas",
+                        "dias": [
+                          {
+                            "nome": "Noite 1",
+                            "min": -6,
+                            "max": 3
+                          },
+                          {
+                            "nome": "Noite 2",
+                            "min": -14,
+                            "max": 1
+                          },
+                          {
+                            "nome": "Noite 3",
+                            "min": -4,
+                            "max": 5
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-1-1-0",
+                      "rules": [
+                        {
+                          "key": "linha:0",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Noite 1."
+                        },
+                        {
+                          "key": "linha:1",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Noite 2."
+                        },
+                        {
+                          "key": "linha:2",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Noite 3."
+                        },
+                        {
+                          "key": "linha",
+                          "accept": ["1"],
+                          "hint": "A noite aberta não é a mais fria. Compare as mínimas das três."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["−8"],
+                          "hint": "Junte as três mínimas e divida por três. As três estão abaixo de zero.",
+                          "when": [
+                            {
+                              "is": "8",
+                              "say": "O número está certo, mas falta o sinal: as três noites ficaram abaixo de zero."
+                            },
+                            {
+                              "is": "−24",
+                              "say": "Vinte e quatro negativo é a soma. Divida entre as três noites."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["linha", "0"],
+                        ["linha", "1"],
+                        ["linha", "2"],
+                        ["linha", "1"],
+                        ["campo:fim", "−8"]
+                      ],
+                      "explanation": "A soma é −24 e, dividida por 3, dá −8. A média conta como seriam as noites se fossem todas iguais."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "iv:lab:1-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.1.1.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "De um lugar ao outro",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O rover sai da planície na hora mais quente e entra na cratera na hora mais fria. Quantos graus ele perde?",
+                    "hints": ["Do lado negativo, quanto mais longe do zero, mais frio."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-1-1-1",
+                      "band": "inventor",
+                      "title": "De um lugar ao outro",
+                      "goal": "O rover sai da planície na hora mais quente e entra na cratera na hora mais fria. Quantos graus ele perde?",
+                      "help": "Do lado negativo, quanto mais longe do zero, mais frio.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantos graus separam a saída e a chegada?",
+                          "choices": ["0", "210", "240"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Abrir cada lugar",
+                          "app": "Laboratório",
+                          "say": "Toque em cada nome e leia a mínima, a máxima e a variação.",
+                          "tip": "Os nomes ficam no alto do laboratório. Passe por todos antes de decidir.",
+                          "done": [
+                            {
+                              "key": "linha:0"
+                            },
+                            {
+                              "key": "linha:1"
+                            },
+                            {
+                              "key": "linha:2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Decidir e responder",
+                          "say": "Deixe aberto o lugar em que o rover chega. Depois, responda embaixo.",
+                          "tip": "Saída: a máxima da planície. Chegada: a mínima da cratera. Um está acima do zero e o outro, abaixo.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "clima",
+                        "modo": "faixas",
+                        "dias": [
+                          {
+                            "nome": "Planície",
+                            "min": -130,
+                            "max": 120
+                          },
+                          {
+                            "nome": "Lado norte",
+                            "min": -50,
+                            "max": 30
+                          },
+                          {
+                            "nome": "Cratera",
+                            "min": -120,
+                            "max": -90
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-1-1-1",
+                      "rules": [
+                        {
+                          "key": "linha:0",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Planície."
+                        },
+                        {
+                          "key": "linha:1",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Lado norte."
+                        },
+                        {
+                          "key": "linha:2",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Cratera."
+                        },
+                        {
+                          "key": "linha",
+                          "accept": ["2"],
+                          "hint": "O rover chega na cratera. Deixe a cratera aberta para ler a mínima dela."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["240"],
+                          "hint": "Saída: a máxima da planície. Chegada: a mínima da cratera. Um está acima do zero e o outro, abaixo.",
+                          "when": [
+                            {
+                              "is": "0",
+                              "say": "Cento e vinte aparece nos dois, mas um é positivo e o outro, negativo."
+                            },
+                            {
+                              "is": "210",
+                              "say": "Duzentos e dez usa a máxima da cratera, −90. O rover chega na hora mais fria."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["linha", "0"],
+                        ["linha", "1"],
+                        ["linha", "2"],
+                        ["linha", "2"],
+                        ["campo:fim", "240"]
+                      ],
+                      "explanation": "De 120 até zero são 120, e de zero até −120, mais 120: o rover perde 240 graus."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "iv:lab:1-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.1.1.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Onde o sensor funciona",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O sensor só funciona entre −60 e 40 graus. Abra os lugares e deixe aberto aquele em que ele funciona o dia inteiro.",
+                    "hints": ["A mínima e a máxima precisam estar dentro do limite. As duas."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-1-1-2",
+                      "band": "inventor",
+                      "title": "Onde o sensor funciona",
+                      "goal": "O sensor só funciona entre −60 e 40 graus. Abra os lugares e deixe aberto aquele em que ele funciona o dia inteiro.",
+                      "help": "A mínima e a máxima precisam estar dentro do limite. As duas.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Por que o túnel não serve?",
+                          "choices": [
+                            "A mínima dele é mais fria que −60",
+                            "A máxima dele passa de 40",
+                            "Ele varia mais que o lado norte"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Abrir cada lugar",
+                          "app": "Laboratório",
+                          "say": "Toque em cada nome e leia a mínima, a máxima e a variação.",
+                          "tip": "Os nomes ficam no alto do laboratório. Passe por todos antes de decidir.",
+                          "done": [
+                            {
+                              "key": "linha:0"
+                            },
+                            {
+                              "key": "linha:1"
+                            },
+                            {
+                              "key": "linha:2"
+                            },
+                            {
+                              "key": "linha:3"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Decidir e responder",
+                          "say": "Deixe aberto o lugar em que o sensor funciona o dia inteiro. Depois, responda embaixo.",
+                          "tip": "Compare −70 com −60. Qual está mais longe do zero?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "clima",
+                        "modo": "faixas",
+                        "dias": [
+                          {
+                            "nome": "Cratera",
+                            "min": -120,
+                            "max": -90
+                          },
+                          {
+                            "nome": "Mirante",
+                            "min": -55,
+                            "max": 48
+                          },
+                          {
+                            "nome": "Lado norte",
+                            "min": -50,
+                            "max": 30
+                          },
+                          {
+                            "nome": "Túnel",
+                            "min": -70,
+                            "max": -20
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-1-1-2",
+                      "rules": [
+                        {
+                          "key": "linha:0",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Cratera."
+                        },
+                        {
+                          "key": "linha:1",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Mirante."
+                        },
+                        {
+                          "key": "linha:2",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Lado norte."
+                        },
+                        {
+                          "key": "linha:3",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Túnel."
+                        },
+                        {
+                          "key": "linha",
+                          "accept": ["2"],
+                          "hint": "Nesse lugar a temperatura sai do limite. Confira a mínima e a máxima: entre −60 e 40."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["A mínima dele é mais fria que −60"],
+                          "hint": "Compare −70 com −60. Qual está mais longe do zero?",
+                          "when": [
+                            {
+                              "is": "A máxima dele passa de 40",
+                              "say": "A máxima do túnel é −20, bem abaixo de 40. Olhe a mínima."
+                            },
+                            {
+                              "is": "Ele varia mais que o lado norte",
+                              "say": "O túnel varia 50 e o lado norte, 80. O problema é o limite."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["linha", "0"],
+                        ["linha", "1"],
+                        ["linha", "2"],
+                        ["linha", "3"],
+                        ["linha", "2"],
+                        ["campo:fim", "A mínima dele é mais fria que −60"]
+                      ],
+                      "explanation": "O lado norte vai de −50 a 30 e cabe inteiro entre −60 e 40. No túnel, −70 é mais frio do que o sensor aguenta."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "iv:lab:1-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.1.1.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 5,
+            "to": 8
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "ma-dados-graficos",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Dia e noite na Lua",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Comparar e calcular com números abaixo de zero e explicar a variação entre dois deles.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": ["Passos à vista, dica em cada passo e o botão de desfazer."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "iv.lab.1.1.1",
+          "skillKeys": ["ma-dados-graficos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 5,
+            "to": 8
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "iv.lab.1.1.2",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 3 · O nome do rover",
+        "description": "Votações e tabelas: a parte de cada opção em fração e porcentagem, a média e a amostra.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Comparar partes de totais diferentes com frações e porcentagens e tirar conclusões justas.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"A mesma parte com outros números\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Mais da metade\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Pedras por dia\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido, escolha o programa e siga os passos. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Façam uma votação na família e digam a parte de cada opção de dois jeitos: fração e porcentagem."
+        ],
+        "professionalGuidance": [
+          "Rodada 1: A mesma parte com outros números. Que música toca na largada? Registre os votos e escreva a parte da vencedora com os menores números. → 15 de 24 é o mesmo que 5 de 8: dividimos os dois por 3. A parte é igual, só os números ficaram menores.",
+          "Rodada 2: Mais da metade. Para mudar a rota, uma opção precisa de mais da metade dos votos. Registre os que faltam e veja se alguém conseguiu. → A metade de 25 é 12 e meio, então a maioria começa em 13. Norte teve 11: faltaram 2.",
+          "Rodada 3: Pedras por dia. O rover recolheu pedras em cinco dias. Ache a média e veja o que acontece se o melhor dia sair da conta. → Com o dia 13, a média é 15. Sem ele, é 10, bem parecida com os outros dias. Um dia fora do comum muda a média."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Passos à vista, dica em cada passo e o botão de desfazer."],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A mesma parte com outros números",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Que música toca na largada? Registre os votos e escreva a parte da vencedora com os menores números.",
+                    "hints": ["Dividir em cima e embaixo pelo mesmo número não muda a parte."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-1-2-0",
+                      "band": "inventor",
+                      "title": "A mesma parte com outros números",
+                      "goal": "Que música toca na largada? Registre os votos e escreva a parte da vencedora com os menores números.",
+                      "help": "Dividir em cima e embaixo pelo mesmo número não muda a parte.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Que fração menor é igual à parte de Tambores?",
+                          "choices": ["5/8", "3/5", "15/9"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Registrar os votos",
+                          "app": "Laboratório",
+                          "say": "Faltam 4 votos. Registre cada um na opção certa.",
+                          "tip": "Leia o nome em destaque. Vá um de cada vez até o fim.",
+                          "done": [
+                            {
+                              "key": "contou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Compare as barras e responda embaixo.",
+                          "tip": "Tambores teve 15 de 24. Divida os dois números por 3.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "votos",
+                        "modo": "barras",
+                        "opcoes": [
+                          {
+                            "nome": "Tambores"
+                          },
+                          {
+                            "nome": "Violão"
+                          },
+                          {
+                            "nome": "Coral"
+                          }
+                        ],
+                        "ja": [13, 5, 2],
+                        "fila": [
+                          {
+                            "opcao": 0
+                          },
+                          {
+                            "opcao": 1
+                          },
+                          {
+                            "opcao": 0
+                          },
+                          {
+                            "opcao": 2
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-1-2-0",
+                      "rules": [
+                        {
+                          "key": "contou",
+                          "accept": ["sim"],
+                          "hint": "Ainda há votos para registrar."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["5/8"],
+                          "hint": "Tambores teve 15 de 24. Divida os dois números por 3.",
+                          "when": [
+                            {
+                              "is": "3/5",
+                              "say": "Três quintos de 24 não dá 15. Divida 15 e 24 pelo mesmo número."
+                            },
+                            {
+                              "is": "15/9",
+                              "say": "Nove são os votos dos outros. Embaixo vai o total, 24."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["voto", "0"],
+                        ["voto", "1"],
+                        ["voto", "0"],
+                        ["voto", "2"],
+                        ["campo:fim", "5/8"]
+                      ],
+                      "explanation": "15 de 24 é o mesmo que 5 de 8: dividimos os dois por 3. A parte é igual, só os números ficaram menores."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "iv:lab:1-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.1.1.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Mais da metade",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Para mudar a rota, uma opção precisa de mais da metade dos votos. Registre os que faltam e veja se alguém conseguiu.",
+                    "hints": [
+                      "Ganhar é ter mais votos que os outros. Ter maioria é passar da metade do total."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-1-2-1",
+                      "band": "inventor",
+                      "title": "Mais da metade",
+                      "goal": "Para mudar a rota, uma opção precisa de mais da metade dos votos. Registre os que faltam e veja se alguém conseguiu.",
+                      "help": "Ganhar é ter mais votos que os outros. Ter maioria é passar da metade do total.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantos votos faltaram para Norte ter mais da metade?",
+                          "choices": ["Nenhum", "2", "14"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Registrar os votos",
+                          "app": "Laboratório",
+                          "say": "Faltam 5 votos. Registre cada um na opção certa.",
+                          "tip": "Leia o nome em destaque. Vá um de cada vez até o fim.",
+                          "done": [
+                            {
+                              "key": "contou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Compare as barras e responda embaixo.",
+                          "tip": "São 25 votos. Qual é o menor número que passa da metade?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "votos",
+                        "modo": "barras",
+                        "opcoes": [
+                          {
+                            "nome": "Norte"
+                          },
+                          {
+                            "nome": "Sul"
+                          },
+                          {
+                            "nome": "Leste"
+                          }
+                        ],
+                        "ja": [9, 6, 5],
+                        "fila": [
+                          {
+                            "opcao": 0
+                          },
+                          {
+                            "opcao": 1
+                          },
+                          {
+                            "opcao": 0
+                          },
+                          {
+                            "opcao": 2
+                          },
+                          {
+                            "opcao": 1
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-1-2-1",
+                      "rules": [
+                        {
+                          "key": "contou",
+                          "accept": ["sim"],
+                          "hint": "Ainda há votos para registrar."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["2"],
+                          "hint": "São 25 votos. Qual é o menor número que passa da metade?",
+                          "when": [
+                            {
+                              "is": "14",
+                              "say": "Catorze são os votos dos outros dois juntos. Compare 11 com a metade do total."
+                            },
+                            {
+                              "is": "Nenhum",
+                              "say": "Norte teve mais votos que os outros, mas 11 não passa da metade de 25."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["voto", "0"],
+                        ["voto", "1"],
+                        ["voto", "0"],
+                        ["voto", "2"],
+                        ["voto", "1"],
+                        ["campo:fim", "2"]
+                      ],
+                      "explanation": "A metade de 25 é 12 e meio, então a maioria começa em 13. Norte teve 11: faltaram 2."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "iv:lab:1-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.1.1.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Pedras por dia",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O rover recolheu pedras em cinco dias. Ache a média e veja o que acontece se o melhor dia sair da conta.",
+                    "hints": ["Um número muito alto puxa a média para cima."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-1-2-2",
+                      "band": "inventor",
+                      "title": "Pedras por dia",
+                      "goal": "O rover recolheu pedras em cinco dias. Ache a média e veja o que acontece se o melhor dia sair da conta.",
+                      "help": "Um número muito alto puxa a média para cima.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Sem o dia 13, qual seria a média dos outros quatro?",
+                          "choices": ["10", "15", "40"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Fazer o gráfico",
+                          "app": "Planilha",
+                          "say": "Toque em Gráfico de barras e compare o tamanho delas.",
+                          "tip": "O botão fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "grafico",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Achar a média",
+                          "app": "Planilha",
+                          "say": "Toque em Média.",
+                          "tip": "A média divide o total em partes iguais, uma para cada linha.",
+                          "done": [
+                            {
+                              "key": "grafico",
+                              "is": "2"
+                            },
+                            {
+                              "key": "media:usou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo.",
+                          "tip": "Some os outros quatro dias e divida por quatro.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "Pedras recolhidas",
+                        "colunas": ["Dia", "Pedras"],
+                        "linhas": [
+                          {
+                            "nome": "Dia 10",
+                            "valores": [12]
+                          },
+                          {
+                            "nome": "Dia 11",
+                            "valores": [8]
+                          },
+                          {
+                            "nome": "Dia 12",
+                            "valores": [10]
+                          },
+                          {
+                            "nome": "Dia 13",
+                            "valores": [35]
+                          },
+                          {
+                            "nome": "Dia 14",
+                            "valores": [10]
+                          }
+                        ],
+                        "coluna": 1,
+                        "comandos": ["media", "grafico", "soma"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-1-2-2",
+                      "rules": [
+                        {
+                          "key": "grafico",
+                          "accept": ["2"],
+                          "hint": "Falta fazer o gráfico de barras."
+                        },
+                        {
+                          "key": "media:usou",
+                          "accept": ["sim"],
+                          "hint": "Falta tocar em Média."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["10"],
+                          "hint": "Some os outros quatro dias e divida por quatro.",
+                          "when": [
+                            {
+                              "is": "15",
+                              "say": "Quinze é a média dos cinco dias, com o dia 13. Tire esse dia e refaça."
+                            },
+                            {
+                              "is": "40",
+                              "say": "Quarenta é a soma dos quatro dias. Falta dividir por quatro."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["grafico", "2"], ["media", "sim"], ["campo:fim", "10"]],
+                      "explanation": "Com o dia 13, a média é 15. Sem ele, é 10, bem parecida com os outros dias. Um dia fora do comum muda a média."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "iv:lab:1-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.lab.1.1.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 5,
+            "to": 8
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "ma-dados-graficos",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "O nome do rover",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Comparar partes de totais diferentes com frações e porcentagens e tirar conclusões justas.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": ["Passos à vista, dica em cada passo e o botão de desfazer."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "iv.lab.1.1.2",
+          "skillKeys": ["ma-dados-graficos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 5,
+            "to": 8
+          }
+        }
+      }
+    }
+  ]
+}

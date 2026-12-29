@@ -1,0 +1,1070 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.digitacao",
+  "key": "digitacao-visionario-avancado",
+  "contentVersion": 3,
+  "library": {
+    "slug": "digitacao-visionario-avancado",
+    "title": "Digitação · Visionário · Avançado",
+    "description": "Digite indicadores e avisos para o público.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "O boletim do festival",
+      "invitation": "Digite indicadores e avisos para o público.",
+      "label": "Digitação · 3 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.digitacao",
+      "key": "vs.digitacao.3.1",
+      "contentVersion": 3,
+      "content": {
+        "title": "Público por sessão",
+        "description": "Reproduzir os rótulos e totais de uma sessão.",
+        "objectives": [
+          {
+            "key": "digitar",
+            "observableResult": "Reproduzir os rótulos e totais de uma sessão.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Digitar a sequência 1 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Digitar a sequência 2 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Digitar a sequência 3 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13LP18",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/BNCC_EM/BNCC_EM_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Copie o modelo. A última letra já confere sozinha.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo."
+        ],
+        "professionalGuidance": [
+          "Observe a ordem dos toques nas três rodadas. Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo.",
+          "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
+        ],
+        "variants": [
+          {
+            "key": "digitar",
+            "title": "Praticar no teclado",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Digitar cada sequência, conferir e corrigir quando necessário.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
+              "Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo."
+            ],
+            "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Público por sessão",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": [
+                      "Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-vs-b-3-1-1",
+                      "band": "visionario",
+                      "title": "Público por sessão",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Associe nome e valor",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 1,
+                        "phrase": "Manhã: 65"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-vs-b-3-1-1",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "Manhã: 65"]],
+                      "explanation": "Você digitou “Manhã: 65” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "vs.digitacao.3.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.digitacao.3.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Público por sessão",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": [
+                      "Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-vs-b-3-1-2",
+                      "band": "visionario",
+                      "title": "Público por sessão",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Associe nome e valor",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 2,
+                        "phrase": "Tarde: 110"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-vs-b-3-1-2",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "Tarde: 110"]],
+                      "explanation": "Você digitou “Tarde: 110” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "vs.digitacao.3.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.digitacao.3.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Público por sessão",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": [
+                      "Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-vs-b-3-1-3",
+                      "band": "visionario",
+                      "title": "Público por sessão",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Associe nome e valor",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 3,
+                        "phrase": "Público: 175"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-vs-b-3-1-3",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "Público: 175"]],
+                      "explanation": "Você digitou “Público: 175” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "vs.digitacao.3.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.digitacao.3.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Público por sessão",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com indicação visual e correção por tecla. Reproduzir os rótulos e totais de uma sessão.",
+              "objective": "Reproduzir os rótulos e totais de uma sessão.",
+              "prerequisites": ["Ter praticado o nível Intermediário."],
+              "supports": [
+                "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
+                "Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "digitacao",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.digitacao",
+          "sourceKey": "vs.digitacao.3.1",
+          "skillKeys": ["pc-codigos-maquinas"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["digitacao-visionario"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.digitacao",
+      "key": "vs.digitacao.3.2",
+      "contentVersion": 3,
+      "content": {
+        "title": "Balanço de caixa",
+        "description": "Distinguir milhares e centavos no padrão brasileiro.",
+        "objectives": [
+          {
+            "key": "digitar",
+            "observableResult": "Distinguir milhares e centavos no padrão brasileiro.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Digitar a sequência 1 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Digitar a sequência 2 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Digitar a sequência 3 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13LP18",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/BNCC_EM/BNCC_EM_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Copie o modelo. A última letra já confere sozinha.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Use ponto para separar milhares e vírgula para centavos. Revise da direita para a esquerda."
+        ],
+        "professionalGuidance": [
+          "Observe a ordem dos toques nas três rodadas. Use ponto para separar milhares e vírgula para centavos. Revise da direita para a esquerda.",
+          "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
+        ],
+        "variants": [
+          {
+            "key": "digitar",
+            "title": "Praticar no teclado",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Digitar cada sequência, conferir e corrigir quando necessário.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
+              "Use ponto para separar milhares e vírgula para centavos. Revise da direita para a esquerda."
+            ],
+            "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Balanço de caixa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": [
+                      "Use ponto para separar milhares e vírgula para centavos. Revise da direita para a esquerda."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-vs-b-3-2-1",
+                      "band": "visionario",
+                      "title": "Balanço de caixa",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Use ponto para separar milhares e vírgula para centavos. Revise da direita para a esquerda.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Revise os separadores",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Use ponto para separar milhares e vírgula para centavos. Revise da direita para a esquerda.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 1,
+                        "phrase": "R$ 1.008,50"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-vs-b-3-2-1",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "R$ 1.008,50"]],
+                      "explanation": "Você digitou “R$ 1.008,50” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "vs.digitacao.3.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.digitacao.3.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Balanço de caixa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": [
+                      "Use ponto para separar milhares e vírgula para centavos. Revise da direita para a esquerda."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-vs-b-3-2-2",
+                      "band": "visionario",
+                      "title": "Balanço de caixa",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Use ponto para separar milhares e vírgula para centavos. Revise da direita para a esquerda.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Revise os separadores",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Use ponto para separar milhares e vírgula para centavos. Revise da direita para a esquerda.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 2,
+                        "phrase": "R$ 4.500,00"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-vs-b-3-2-2",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "R$ 4.500,00"]],
+                      "explanation": "Você digitou “R$ 4.500,00” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "vs.digitacao.3.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.digitacao.3.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Balanço de caixa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": [
+                      "Use ponto para separar milhares e vírgula para centavos. Revise da direita para a esquerda."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-vs-b-3-2-3",
+                      "band": "visionario",
+                      "title": "Balanço de caixa",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Use ponto para separar milhares e vírgula para centavos. Revise da direita para a esquerda.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Revise os separadores",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Use ponto para separar milhares e vírgula para centavos. Revise da direita para a esquerda.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 3,
+                        "phrase": "Saldo: R$ 5.508,50"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-vs-b-3-2-3",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "Saldo: R$ 5.508,50"]],
+                      "explanation": "Você digitou “Saldo: R$ 5.508,50” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "vs.digitacao.3.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.digitacao.3.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Balanço de caixa",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com indicação visual e correção por tecla. Distinguir milhares e centavos no padrão brasileiro.",
+              "objective": "Distinguir milhares e centavos no padrão brasileiro.",
+              "prerequisites": ["Ter praticado o nível Intermediário."],
+              "supports": [
+                "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
+                "Use ponto para separar milhares e vírgula para centavos. Revise da direita para a esquerda."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "digitacao",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.digitacao",
+          "sourceKey": "vs.digitacao.3.2",
+          "skillKeys": ["pc-codigos-maquinas"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["digitacao-visionario"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.digitacao",
+      "key": "vs.digitacao.3.3",
+      "contentVersion": 3,
+      "content": {
+        "title": "Avisos de última hora",
+        "description": "Combinar sinais e números em comunicados curtos.",
+        "objectives": [
+          {
+            "key": "digitar",
+            "observableResult": "Combinar sinais e números em comunicados curtos.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Digitar a sequência 1 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Digitar a sequência 2 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Digitar a sequência 3 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13LP18",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/BNCC_EM/BNCC_EM_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Copie o modelo. A última letra já confere sozinha.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido."
+        ],
+        "professionalGuidance": [
+          "Observe a ordem dos toques nas três rodadas. Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
+          "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
+        ],
+        "variants": [
+          {
+            "key": "digitar",
+            "title": "Praticar no teclado",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Digitar cada sequência, conferir e corrigir quando necessário.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
+              "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido."
+            ],
+            "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Avisos de última hora",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": [
+                      "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-vs-b-3-3-1",
+                      "band": "visionario",
+                      "title": "Avisos de última hora",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Confira o sinal final",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 1,
+                        "phrase": "Últimas vagas!"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-vs-b-3-3-1",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "Últimas vagas!"]],
+                      "explanation": "Você digitou “Últimas vagas!” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "vs.digitacao.3.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.digitacao.3.3:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Avisos de última hora",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": [
+                      "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-vs-b-3-3-2",
+                      "band": "visionario",
+                      "title": "Avisos de última hora",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Confira o sinal final",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 2,
+                        "phrase": "Setor 3 lotado."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-vs-b-3-3-2",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "Setor 3 lotado."]],
+                      "explanation": "Você digitou “Setor 3 lotado.” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "vs.digitacao.3.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.digitacao.3.3:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Avisos de última hora",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": [
+                      "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-vs-b-3-3-3",
+                      "band": "visionario",
+                      "title": "Avisos de última hora",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Confira o sinal final",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 3,
+                        "phrase": "Saída às 23:15."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-vs-b-3-3-3",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "Saída às 23:15."]],
+                      "explanation": "Você digitou “Saída às 23:15.” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "vs.digitacao.3.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.digitacao.3.3:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Avisos de última hora",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com indicação visual e correção por tecla. Combinar sinais e números em comunicados curtos.",
+              "objective": "Combinar sinais e números em comunicados curtos.",
+              "prerequisites": ["Ter praticado o nível Intermediário."],
+              "supports": [
+                "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
+                "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "digitacao",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.digitacao",
+          "sourceKey": "vs.digitacao.3.3",
+          "skillKeys": ["pc-codigos-maquinas"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["digitacao-visionario"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    }
+  ]
+}

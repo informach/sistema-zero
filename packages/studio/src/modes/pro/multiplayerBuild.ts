@@ -40,6 +40,7 @@ import {
 } from '../../official-extensions/multiplayer/preview/enginePreludes'
 import type { Game2dMultiplayerPreludeData } from '../../official-extensions/multiplayer/preview/game2dBootstrap'
 import type { StudioProRuntimeAdapter } from '../../studio/pro-runtime'
+import { THREE_ADDONS_CDN, THREE_CDN, THREE_VERSION } from '../../three/threeRuntimeContract'
 import { ProMultiplayerBuildCache } from './multiplayerBuildCache'
 import {
   inspectProMultiplayerCopies,
@@ -323,33 +324,93 @@ export async function buildProMultiplayerGame(
   return build
 }
 
-async function buildProjection(
-  projection: ProMultiplayerProjection,
+/**
+ * MP-44 (29/12/2026): o `three` do Mundo 3D do Pro na execução leve é o módulo OFICIAL da mesma
+ * versão do `package.json` da conversão (o que o Clássico usa em toda prévia 3D e o studio-runtime
+ * serve da imagem na foto do mundo). Só no Mundo 3D: os outros 3D do Pro seguem no compilador.
+ */
+export const PRO_WORLD_OFFICIAL_MODULES: ReadonlyMap<
+  string,
+  { readonly version: string; readonly url: string }
+> = new Map([['three', { version: THREE_VERSION, url: THREE_CDN }]])
+/** Os addons da mesma versão (`three/addons/…`), como no mapa de importação do Clássico. */
+export const PRO_WORLD_OFFICIAL_PREFIXES: ReadonlyMap<string, string> = new Map([
+  ['three/addons/', THREE_ADDONS_CDN],
+])
+
+/** A execução leve da projeção: os scripts trocados do motor clássico e, no Mundo 3D, o `three`. */
+async function planProjection(
+  projection: Pick<ProMultiplayerProjection, 'engineId' | 'project' | 'enginePath' | 'sdkPath'> & {
+    readonly loader?: string
+    /** Os scripts da foto do mundo, logo depois do módulo do motor (só na execução leve). */
+    readonly afterEngine?: readonly string[]
+  },
+  limits: StudioProRuntimeAdapter['limits'] | undefined,
+) {
+  const { planLightProBuild } = await import('./lightProBuild')
+  const world = projection.engineId === 'world-3d'
+  const scripts = new Map<string, string>(
+    MULTIPLAYER_PREVIEW_LOADING[projection.engineId] === 'classic' &&
+      projection.loader !== undefined
+      ? [
+          [projection.enginePath, projection.loader],
+          [projection.sdkPath, ''],
+        ]
+      : [],
+  )
+  // MP-44: os materiais do Mundo 3D do Pro convertido (os modelos do Molda da pessoa e dos amigos)
+  // entram como no compilador: o `sz-assets.js` que a plataforma materializa
+  // (`materializeProAssets` com `legacyRuntime`, o mesmo `buildAssetsRuntime` da prévia). Com
+  // região do Pinta ou cenário do Molda, o projeto vai ao compilador.
+  const assets = projection.project.assets ?? []
+  if (world && assets.length && projection.project.proMeta?.origin) {
+    const { hasRegionalPintaReference } = await import('../../core/pintaRegionalReference')
+    if (!assets.some(hasRegionalPintaReference) && !assets.some((a) => a.kind === 'scene3d')) {
+      const [{ buildAssetsRuntime }, manifests] = await Promise.all([
+        import('../../preview/assetsBridge'),
+        import('../../core/projectAssets'),
+      ])
+      scripts.set(
+        'public/sz-assets.js',
+        buildAssetsRuntime(
+          manifests.assetManifest(assets),
+          manifests.assetMetaManifest(assets),
+          manifests.soundManifest(assets),
+          manifests.asset3DManifest(assets),
+        ),
+      )
+    }
+  }
+  return planLightProBuild(projection.project, limits, {
+    verifiedEnginePath: projection.enginePath,
+    scripts,
+    media: new Map(),
+    ...(world
+      ? {
+          official: PRO_WORLD_OFFICIAL_MODULES,
+          officialPrefixes: PRO_WORLD_OFFICIAL_PREFIXES,
+          deferredScripts: true,
+        }
+      : {}),
+    ...(projection.afterEngine ? { afterEngine: projection.afterEngine } : {}),
+  })
+}
+
+/** Monta a árvore projetada: no navegador quando dá, senão pelo compilador do servidor do editor. */
+async function buildTree(
+  projection: Pick<ProMultiplayerProjection, 'engineId' | 'project' | 'enginePath' | 'sdkPath'> & {
+    readonly loader?: string
+    readonly revision: string
+  },
   runtime: StudioProRuntimeAdapter | null | undefined,
   signal?: AbortSignal,
-): Promise<ProMultiplayerBuild> {
-  const { planLightProBuild } = await import('./lightProBuild')
+): Promise<ProMultiplayerGame> {
+  const plan = await planProjection(projection, runtime?.limits)
   signal?.throwIfAborted()
-  const plan = planLightProBuild(projection.project, runtime?.limits, {
-    verifiedEnginePath: projection.enginePath,
-    scripts: new Map(
-      MULTIPLAYER_PREVIEW_LOADING[projection.engineId] === 'classic'
-        ? [
-            [projection.enginePath, projection.loader],
-            [projection.sdkPath, ''],
-          ]
-        : [],
-    ),
-    media: new Map(),
-  })
-  const base = { engineId: projection.engineId, engine: projection.engine }
   if (plan.kind === 'light') {
     if (plan.html.length > STUDIO_PRO_BUILD_LIMITS.maxOutputChars)
       throw new ProMultiplayerRefusal('pro-build', 'O documento da partida ficou grande demais.')
-    return {
-      ...base,
-      game: { kind: 'document', html: plan.html, revision: projection.revision },
-    }
+    return { kind: 'document', html: plan.html, revision: projection.revision }
   }
   if (!runtime) throw new ProMultiplayerRefusal('pro-host', plan.reason)
   let result: Awaited<ReturnType<StudioProRuntimeAdapter['build']>>
@@ -366,15 +427,125 @@ async function buildProjection(
   signal?.throwIfAborted()
   if (result.artifact)
     return {
-      ...base,
-      game: {
-        kind: 'artifact',
-        url: result.artifact.url,
-        expiresAt: result.artifact.expiresAt,
-        revision: projection.revision,
-      },
+      kind: 'artifact',
+      url: result.artifact.url,
+      expiresAt: result.artifact.expiresAt,
+      revision: projection.revision,
     }
-  return { ...base, game: { kind: 'document', html: result.html, revision: projection.revision } }
+  return { kind: 'document', html: result.html, revision: projection.revision }
+}
+
+async function buildProjection(
+  projection: ProMultiplayerProjection,
+  runtime: StudioProRuntimeAdapter | null | undefined,
+  signal?: AbortSignal,
+): Promise<ProMultiplayerBuild> {
+  signal?.throwIfAborted()
+  const game = await buildTree(projection, runtime, signal)
+  return { engineId: projection.engineId, engine: projection.engine, game }
+}
+
+/**
+ * A cópia do Multiplayer na FOTO do mundo do Pro (MP-44): o `mp` local sem partida (toda chamada
+ * é aceita e não faz nada; o jogador desta foto é o 1), o mesmo do script.js da foto do Clássico
+ * (`world3dCapture.ts`), e o `SZMultiplayer` da declaração do gerador. Nada da criança roda antes
+ * dele (a regra da página).
+ */
+export const PRO_WORLD_CAPTURE_SDK = `(function () {
+  'use strict';
+  var quiet = function () { return undefined; };
+  var rules = new Proxy(Object.freeze({}), { get: function () { return quiet; } });
+  var api = new Proxy(Object.freeze({}), {
+    get: function (_target, key) {
+      if (key === 'rules') return rules;
+      if (key === 'myPlayer') return function () { return 1; };
+      return quiet;
+    }
+  });
+  var companion = Object.freeze({ attachRun: function (context) { return context; } });
+  Object.defineProperty(window, 'SZMultiplayer', { value: companion, writable: false, configurable: false });
+  Object.defineProperty(window, 'mp', { value: api, writable: false, configurable: false });
+})();
+`
+
+/**
+ * A árvore da FOTO do mundo do Mundo 3D do Pro (MP-44, 29/12/2026): a cópia do Multiplayer com o
+ * `mp` local sem partida e, para o compilador do servidor (`inEngine`), os scripts confiáveis da
+ * foto no FIM do módulo da cópia do motor (o `SZWorld3D` já existe e o código da criança ainda não
+ * rodou: o script.js é adiado depois dos módulos). Na execução leve a cópia do motor fica intacta e
+ * os scripts entram em texto logo depois do módulo dela (`afterEngine`). Nunca gravada; a árvore
+ * da criança não muda.
+ */
+export async function projectProWorldCaptureTree(
+  project: Project,
+  trustedScripts: readonly string[],
+  options: ProMultiplayerInspectionOptions & { readonly inEngine?: boolean } = {},
+): Promise<{
+  readonly project: Project
+  readonly enginePath: string
+  readonly sdkPath: string
+  readonly revision: string
+}> {
+  if (project.kind !== 'pro' || !project.tree)
+    throw new ProMultiplayerRefusal('pro', 'Este projeto não está no modo Profissional.')
+  const inspection = inspectProMultiplayerCopies(project.tree, project, options)
+  if (!inspection.ok)
+    throw new ProMultiplayerRefusal(
+      'pro',
+      inspection.diagnostics.map((item) => item.message).join(' '),
+    )
+  if (inspection.descriptor.engineId !== 'world-3d')
+    throw new ProMultiplayerRefusal('pro', 'A foto do mundo é só do Mundo 3D.')
+  const [enginePath, sdkPath] = inspection.platformPaths
+  const copy = fileText(project.tree, enginePath)
+  if (copy === null) throw new ProMultiplayerRefusal('pro', 'O projeto não tem a cópia do motor.')
+  const page = await proMultiplayerPageProblem(project.tree, 'world-3d', enginePath, sdkPath)
+  if (page !== null) throw new ProMultiplayerRefusal('pro-page', page)
+  const tree: ProjectTree = {
+    ...project.tree,
+    ...(options.inEngine
+      ? { [enginePath]: { kind: 'file', content: `${copy}\n;${trustedScripts.join('\n;')}\n` } }
+      : {}),
+    [sdkPath]: { kind: 'file', content: PRO_WORLD_CAPTURE_SDK },
+  }
+  const projected: Project = { ...project, tree }
+  return {
+    project: projected,
+    enginePath,
+    sdkPath,
+    revision: await proMultiplayerRevision(projected),
+  }
+}
+
+/**
+ * O documento (ou o artefato) da foto do mundo do Pro, pelo mesmo caminho do jogo da partida:
+ * a execução leve no navegador ou no servidor (o `three` oficial, os scripts da foto em texto
+ * depois do módulo do motor), senão o compilador do editor (os scripts no fim da cópia do motor).
+ * Um build por foto (os scripts confiáveis levam o token dela).
+ */
+export async function buildProWorldCapture(
+  project: Project,
+  trustedScripts: readonly string[],
+  runtime: StudioProRuntimeAdapter | null | undefined,
+  signal?: AbortSignal,
+): Promise<ProMultiplayerGame> {
+  signal?.throwIfAborted()
+  const light = await projectProWorldCaptureTree(project, trustedScripts)
+  signal?.throwIfAborted()
+  const plan = await planProjection(
+    { ...light, engineId: 'world-3d', afterEngine: trustedScripts },
+    runtime?.limits,
+  )
+  signal?.throwIfAborted()
+  if (plan.kind === 'light') {
+    if (plan.html.length > STUDIO_PRO_BUILD_LIMITS.maxOutputChars)
+      throw new ProMultiplayerRefusal('pro-build', 'O documento da foto ficou grande demais.')
+    return { kind: 'document', html: plan.html, revision: light.revision }
+  }
+  if (!runtime) throw new ProMultiplayerRefusal('pro-host', plan.reason)
+  const hosted = await projectProWorldCaptureTree(project, trustedScripts, { inEngine: true })
+  signal?.throwIfAborted()
+  return buildTree({ ...hosted, engineId: 'world-3d' }, runtime, signal)
 }
 
 /** O nome do quadro de UMA participação: os dados validados do início da partida. */

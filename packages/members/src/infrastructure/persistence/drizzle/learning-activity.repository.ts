@@ -1,5 +1,6 @@
 import type { LearningAttemptView } from '@sistemazero/core/learning'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import { LearningProgressConfirmationExpiredError } from '../../../domain/learning/learning-identity.errors'
 import {
   type LearningLessonPublication,
   LearningLessonPublicationSchema,
@@ -72,6 +73,7 @@ export class DrizzleLearningActivityRepository implements LearningActivityReposi
         await assertLearningLessonPublication(tx, command.lessonId, course, expected)
         return writeLearningProgress(tx, owner, command)
       },
+      () => new LearningProgressConfirmationExpiredError(command.progress.updatedAt),
     )
   }
   async download(

@@ -4,8 +4,11 @@
  * `docs/propostas/computador-das-atividades-2026-12-28`.
  */
 export * from './arquivo'
+export { type BalaoComVoz, DigitacaoDoPc } from './digitacao'
 export * from './folhas'
 export * from './graficos'
 export * from './laboratorio'
 export * from './moldura'
+export { nomeDaOficina, OficinaDoPc, RodadaDaOficina } from './oficina'
 export * from './programa'
+export { RodadaDeDigitacao } from './rodada-de-digitacao'

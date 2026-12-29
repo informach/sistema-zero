@@ -37,7 +37,9 @@ export function Ajustes(tela: Tela) {
       />
     </div>
   )
-  if (!desde(faixa, 'construtor'))
+  const jovem = desde(faixa, 'construtor')
+  // Até o Explorador é um assunto por vez: a internet só entra na missão que começa sem ela.
+  if (!jovem && !c.offline)
     return (
       <Janela tela={tela}>
         <div className="kz-programa__centro">{sons}</div>
@@ -62,10 +64,12 @@ export function Ajustes(tela: Tela) {
             onMudar={(ligar) => act('net', ligar ? 'on' : 'off')}
           />
         </ul>
-        <div>
-          <b className="kz-nome">De onde sai o som?</b>
-          {sons}
-        </div>
+        {jovem ? (
+          <div>
+            <b className="kz-nome">De onde sai o som?</b>
+            {sons}
+          </div>
+        ) : null}
       </div>
     </Janela>
   )

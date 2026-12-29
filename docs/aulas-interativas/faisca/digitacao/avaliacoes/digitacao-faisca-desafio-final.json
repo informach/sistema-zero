@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.digitacao",
+  "key": "digitacao-faisca-desafio-final",
+  "contentVersion": 3,
+  "library": {
+    "slug": "digitacao-faisca-desafio-final",
+    "title": "Digitação · Faísca · Desafio final",
+    "description": "Repita as três sequências para completar a senha.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "A senha do Zappy",
+      "invitation": "Repita as três sequências para completar a senha.",
+      "label": "Digitação · desafio final"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.digitacao",
+      "key": "fa.digitacao.4.1",
+      "contentVersion": 3,
+      "content": {
+        "title": "A senha do Zappy",
+        "description": "Reproduzir a senha de vogais e números em três partes.",
+        "objectives": [
+          {
+            "key": "digitar",
+            "observableResult": "Reproduzir a senha de vogais e números em três partes.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Digitar a sequência 1 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Digitar a sequência 2 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Digitar a sequência 3 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EI03CG05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Toque na tecla igual à letra.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Olhe um sinal por vez. Veja se a tecla muda ou se repete."
+        ],
+        "professionalGuidance": [
+          "Observe a ordem dos toques nas três rodadas. Olhe um sinal por vez. Veja se a tecla muda ou se repete.",
+          "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
+        ],
+        "variants": [
+          {
+            "key": "digitar",
+            "title": "Desafio final",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Digitar cada sequência, conferir e corrigir quando necessário.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
+              "Olhe um sinal por vez. Veja se a tecla muda ou se repete."
+            ],
+            "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · A senha do Zappy",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Toque na tecla igual à letra.",
+                    "hints": ["Olhe um sinal por vez. Veja se a tecla muda ou se repete."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-fa-b-4-1-1",
+                      "band": "faisca",
+                      "title": "A senha do Zappy",
+                      "goal": "Toque na tecla igual à letra.",
+                      "help": "Olhe um sinal por vez. Veja se a tecla muda ou se repete.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Volte ao O",
+                          "app": "Digitação",
+                          "say": "Toque na tecla igual à letra.",
+                          "tip": "Olhe um sinal por vez. Veja se a tecla muda ou se repete.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 4,
+                        "round": 1,
+                        "phrase": "oio"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-fa-b-4-1-1",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "oio"]],
+                      "explanation": "Você tocou nas teclas na ordem certa!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "fa.digitacao.4.1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "fa.digitacao.4.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · A senha do Zappy",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Toque na tecla igual à letra.",
+                    "hints": ["Olhe um sinal por vez. Veja se a tecla muda ou se repete."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-fa-b-4-1-2",
+                      "band": "faisca",
+                      "title": "A senha do Zappy",
+                      "goal": "Toque na tecla igual à letra.",
+                      "help": "Olhe um sinal por vez. Veja se a tecla muda ou se repete.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Dois no meio",
+                          "app": "Digitação",
+                          "say": "Toque na tecla igual à letra.",
+                          "tip": "Olhe um sinal por vez. Veja se a tecla muda ou se repete.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 4,
+                        "round": 2,
+                        "phrase": "1221"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-fa-b-4-1-2",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "1221"]],
+                      "explanation": "Você tocou nas teclas na ordem certa!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "fa.digitacao.4.1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "fa.digitacao.4.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · A senha do Zappy",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Toque na tecla igual à letra.",
+                    "hints": ["Olhe um sinal por vez. Veja se a tecla muda ou se repete."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-fa-b-4-1-3",
+                      "band": "faisca",
+                      "title": "A senha do Zappy",
+                      "goal": "Toque na tecla igual à letra.",
+                      "help": "Olhe um sinal por vez. Veja se a tecla muda ou se repete.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Repita A e E",
+                          "app": "Digitação",
+                          "say": "Toque na tecla igual à letra.",
+                          "tip": "Olhe um sinal por vez. Veja se a tecla muda ou se repete.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 4,
+                        "round": 3,
+                        "phrase": "aeae"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-fa-b-4-1-3",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "aeae"]],
+                      "explanation": "Você encontrou as vogais e os números da senha do Zappy!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "fa.digitacao.4.1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "fa.digitacao.4.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "A senha do Zappy",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com indicação visual e correção por tecla. Reproduzir a senha de vogais e números em três partes.",
+              "objective": "Reproduzir a senha de vogais e números em três partes.",
+              "prerequisites": ["Ter praticado o nível Avançado."],
+              "supports": [
+                "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
+                "Olhe um sinal por vez. Veja se a tecla muda ou se repete."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "digitacao",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.digitacao",
+          "sourceKey": "fa.digitacao.4.1",
+          "skillKeys": ["pc-codigos-maquinas"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["digitacao-faisca"],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    }
+  ]
+}

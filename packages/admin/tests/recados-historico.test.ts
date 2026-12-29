@@ -67,3 +67,12 @@ test('ativação exige a fonte inteira, congelada e com os mesmos totais', () =>
   expect(reconciled({ ...plan, candidates: [] }, source, { ...report, items: [] })).toBe(false)
   expect(reconciled(plan, { ...source, mode: 'canonical' }, report)).toBe(false)
 })
+
+test('a ordem não importa e uma conversa não pode valer por duas', () => {
+  const dupla = { ...plan, candidates: [item, { ...item, id: 'outro' }] }
+  const invertido = { ...report, items: [{ ...row, conversationId: 'outro' }, row] }
+  expect(reconciled(dupla, source, invertido)).toBe(true)
+  expect(reconciled(dupla, source, { ...report, items: [row, row] })).toBe(false)
+  expect(reconciled({ ...plan, candidates: [item, item] }, source, invertido)).toBe(false)
+  expect(reconciled(dupla, source, invertido)).toBe(true)
+})

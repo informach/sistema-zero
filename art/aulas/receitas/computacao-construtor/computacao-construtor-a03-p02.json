@@ -1,0 +1,218 @@
+{
+  "versao": 1,
+  "cenario": "mata-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 217,
+      "y": 154,
+      "escala": 1.12
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1613,
+      "y": 412,
+      "escala": 0.68
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1806,
+      "y": 493,
+      "escala": 0.59
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "mata-03-2-0",
+      "id": "mata-03-2-0",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "ate": "a mesa do som ocupa o último lugar",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-03-2-1",
+      "id": "mata-03-2-1",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "a mesa do som ocupa o último lugar",
+      "ate": "É como pôr livros numa prateleira:",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-03-2-2",
+      "id": "mata-03-2-2",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Ih, a última cadeira vai bater na mesa!",
+      "ate": "antes de cada cadeira, olhar o próximo lugar."
+    },
+    {
+      "arte": "mata-03-2-3",
+      "id": "mata-03-2-3",
+      "x": 560,
+      "y": 603,
+      "escala": 1,
+      "de": "antes de cada cadeira, olhar o próximo lugar.",
+      "ate": "É como pôr livros numa prateleira:",
+      "mover": [
+        {
+          "em": "Se ainda tem espaço, põe a cadeira e anda;",
+          "x": 775,
+          "y": 603,
+          "duracao": 0.6,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Se ainda tem espaço, põe a cadeira e anda;",
+            "offset": 0.8
+          },
+          "x": 990,
+          "y": 603,
+          "duracao": 0.6,
+          "arco": 0
+        },
+        {
+          "em": "se chegou na mesa, para e começa a fileira seguinte.",
+          "x": 1212,
+          "y": 603,
+          "duracao": 0.6,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "mata-03-2-4",
+      "id": "mata-03-2-4",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "É como pôr livros numa prateleira:",
+      "ate": "Quantas cadeiras a regra da Debinha põe? Mostre com os dedos.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-03-2-5",
+      "id": "mata-03-2-5",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Quantas cadeiras a regra da Debinha põe? Mostre com os dedos.",
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-03-2-6",
+      "id": "mata-03-2-6",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Três, e ela para sozinha,",
+        "offset": 0.24
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      }
+    },
+    {
+      "arte": "mata-03-2-7",
+      "id": "mata-03-2-7",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "mata-03-2-1",
+      "plano": "detalhe",
+      "zoom": 1.49,
+      "centroX": 960,
+      "centroY": 523,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Se ainda tem espaço, põe a cadeira e anda;",
+      "ate": "É como pôr livros numa prateleira:",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": "Ih, a última cadeira vai bater na mesa!",
+      "pose": "cara-surpresa",
+      "segundos": 2
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "antes de cada cadeira, olhar o próximo lugar.",
+      "pose": "apresentar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": "Por que essa regra serve para qualquer fileira, curta ou comprida, e a de sempre quatro não serve?",
+      "pose": "pensar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "pose": "apresentar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": "Quantas cadeiras a regra da Debinha põe? Mostre com os dedos.",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Até a mesa do som",
+      "ilustracao": "mata-03-2-0"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Ih, a última cadeira vai bater na mesa!",
+      "tomada": "fala-8b42e0626cbd31939394d0f1"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.21,
+    "efeitos": []
+  }
+}

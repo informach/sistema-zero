@@ -127,6 +127,14 @@ const error = async (response: Response) =>
   ((await response.json()) as { error: { code: string; message?: string } }).error
 
 describe('assinatura pela conta: o BFF', () => {
+  test('repassa a indicação pública e rejeita formatos inválidos', async () => {
+    const { routes, order } = setup()
+    const body = { ...orderBody, indicacao: 'ana-123' }
+    await routes.order.POST(post(body))
+    expect(order.mock.calls[0]?.[0]).toEqual(body)
+    await routes.order.POST(post({ ...body, indicacao: 'x?' }))
+    expect(order).toHaveBeenCalledTimes(1)
+  })
   test('resposta perdida recupera por leitura, sem reenviar o cartão ou criar outro pedido', async () => {
     const { routes, order, status } = setup()
     order.mockResolvedValueOnce({ status: 503, body: null })

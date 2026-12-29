@@ -1,0 +1,1070 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.digitacao",
+  "key": "digitacao-inventor-intermediario",
+  "contentVersion": 3,
+  "library": {
+    "slug": "digitacao-inventor-intermediario",
+    "title": "Digitação · Inventor · Intermediário",
+    "description": "Registre horários, unidades e leituras dos aparelhos.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "O diário dos sensores",
+      "invitation": "Registre horários, unidades e leituras dos aparelhos.",
+      "label": "Digitação · 2 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.digitacao",
+      "key": "iv.digitacao.2.1",
+      "contentVersion": 3,
+      "content": {
+        "title": "Nome da amostra",
+        "description": "Distinguir maiúsculas e dígitos nos códigos.",
+        "objectives": [
+          {
+            "key": "digitar",
+            "observableResult": "Distinguir maiúsculas e dígitos nos códigos.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Digitar a sequência 1 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Digitar a sequência 2 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Digitar a sequência 3 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF69LP56",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Copie o modelo. A última letra já confere sozinha.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir."
+        ],
+        "professionalGuidance": [
+          "Observe a ordem dos toques nas três rodadas. Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir.",
+          "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
+        ],
+        "variants": [
+          {
+            "key": "digitar",
+            "title": "Praticar no teclado",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Digitar cada sequência, conferir e corrigir quando necessário.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": [
+              "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
+              "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir."
+            ],
+            "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Nome da amostra",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": [
+                      "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-iv-b-2-1-1",
+                      "band": "inventor",
+                      "title": "Nome da amostra",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Confira o código",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 1,
+                        "phrase": "Cabo C5"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-iv-b-2-1-1",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "Cabo C5"]],
+                      "explanation": "Você digitou “Cabo C5” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "iv.digitacao.2.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.digitacao.2.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Nome da amostra",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": [
+                      "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-iv-b-2-1-2",
+                      "band": "inventor",
+                      "title": "Nome da amostra",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Confira o código",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 2,
+                        "phrase": "Placa P03"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-iv-b-2-1-2",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "Placa P03"]],
+                      "explanation": "Você digitou “Placa P03” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "iv.digitacao.2.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.digitacao.2.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Nome da amostra",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": [
+                      "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-iv-b-2-1-3",
+                      "band": "inventor",
+                      "title": "Nome da amostra",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Confira o código",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 3,
+                        "phrase": "Amostra S20"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-iv-b-2-1-3",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "Amostra S20"]],
+                      "explanation": "Você digitou “Amostra S20” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "iv.digitacao.2.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.digitacao.2.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Nome da amostra",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com indicação visual e correção por tecla. Distinguir maiúsculas e dígitos nos códigos.",
+              "objective": "Distinguir maiúsculas e dígitos nos códigos.",
+              "prerequisites": ["Ter praticado o nível Básico."],
+              "supports": [
+                "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
+                "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "digitacao",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.digitacao",
+          "sourceKey": "iv.digitacao.2.1",
+          "skillKeys": ["pc-codigos-maquinas"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["digitacao-inventor"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 6,
+            "to": 7
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.digitacao",
+      "key": "iv.digitacao.2.2",
+      "contentVersion": 3,
+      "content": {
+        "title": "Hora da leitura",
+        "description": "Registrar horas e minutos com dois dígitos.",
+        "objectives": [
+          {
+            "key": "digitar",
+            "observableResult": "Registrar horas e minutos com dois dígitos.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Digitar a sequência 1 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Digitar a sequência 2 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Digitar a sequência 3 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF69LP56",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Copie o modelo. A última letra já confere sozinha.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda."
+        ],
+        "professionalGuidance": [
+          "Observe a ordem dos toques nas três rodadas. Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda.",
+          "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
+        ],
+        "variants": [
+          {
+            "key": "digitar",
+            "title": "Praticar no teclado",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Digitar cada sequência, conferir e corrigir quando necessário.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": [
+              "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
+              "Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda."
+            ],
+            "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Hora da leitura",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": [
+                      "Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-iv-b-2-2-1",
+                      "band": "inventor",
+                      "title": "Hora da leitura",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Confira os minutos",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 1,
+                        "phrase": "07:40"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-iv-b-2-2-1",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "07:40"]],
+                      "explanation": "Você digitou “07:40” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "iv.digitacao.2.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.digitacao.2.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Hora da leitura",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": [
+                      "Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-iv-b-2-2-2",
+                      "band": "inventor",
+                      "title": "Hora da leitura",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Confira os minutos",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 2,
+                        "phrase": "Som às 10:03"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-iv-b-2-2-2",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "Som às 10:03"]],
+                      "explanation": "Você digitou “Som às 10:03” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "iv.digitacao.2.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.digitacao.2.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Hora da leitura",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": [
+                      "Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-iv-b-2-2-3",
+                      "band": "inventor",
+                      "title": "Hora da leitura",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Confira os minutos",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 3,
+                        "phrase": "Pausa às 15:05"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-iv-b-2-2-3",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "Pausa às 15:05"]],
+                      "explanation": "Você digitou “Pausa às 15:05” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "iv.digitacao.2.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.digitacao.2.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Hora da leitura",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com indicação visual e correção por tecla. Registrar horas e minutos com dois dígitos.",
+              "objective": "Registrar horas e minutos com dois dígitos.",
+              "prerequisites": ["Ter praticado o nível Básico."],
+              "supports": [
+                "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
+                "Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "digitacao",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.digitacao",
+          "sourceKey": "iv.digitacao.2.2",
+          "skillKeys": ["pc-codigos-maquinas"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["digitacao-inventor"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 6,
+            "to": 7
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.digitacao",
+      "key": "iv.digitacao.2.3",
+      "contentVersion": 3,
+      "content": {
+        "title": "Dados com unidade",
+        "description": "Copiar medidas respeitando vírgula, unidade e caixa.",
+        "objectives": [
+          {
+            "key": "digitar",
+            "observableResult": "Copiar medidas respeitando vírgula, unidade e caixa.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Digitar a sequência 1 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Digitar a sequência 2 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Digitar a sequência 3 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF69LP56",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Copie o modelo. A última letra já confere sozinha.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade."
+        ],
+        "professionalGuidance": [
+          "Observe a ordem dos toques nas três rodadas. Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade.",
+          "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
+        ],
+        "variants": [
+          {
+            "key": "digitar",
+            "title": "Praticar no teclado",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Digitar cada sequência, conferir e corrigir quando necessário.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": [
+              "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
+              "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade."
+            ],
+            "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Dados com unidade",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": [
+                      "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-iv-b-2-3-1",
+                      "band": "inventor",
+                      "title": "Dados com unidade",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Separe a unidade",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 1,
+                        "phrase": "9 V"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-iv-b-2-3-1",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "9 V"]],
+                      "explanation": "Você digitou “9 V” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "iv.digitacao.2.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.digitacao.2.3:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Dados com unidade",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": [
+                      "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-iv-b-2-3-2",
+                      "band": "inventor",
+                      "title": "Dados com unidade",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Separe a unidade",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 2,
+                        "phrase": "0,8 m"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-iv-b-2-3-2",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "0,8 m"]],
+                      "explanation": "Você digitou “0,8 m” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "iv.digitacao.2.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.digitacao.2.3:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Dados com unidade",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": [
+                      "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-iv-b-2-3-3",
+                      "band": "inventor",
+                      "title": "Dados com unidade",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Separe a unidade",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 3,
+                        "phrase": "Massa de 12,5 g"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-iv-b-2-3-3",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "Massa de 12,5 g"]],
+                      "explanation": "Você digitou “Massa de 12,5 g” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "iv.digitacao.2.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "iv.digitacao.2.3:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Dados com unidade",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com indicação visual e correção por tecla. Copiar medidas respeitando vírgula, unidade e caixa.",
+              "objective": "Copiar medidas respeitando vírgula, unidade e caixa.",
+              "prerequisites": ["Ter praticado o nível Básico."],
+              "supports": [
+                "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
+                "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "digitacao",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.digitacao",
+          "sourceKey": "iv.digitacao.2.3",
+          "skillKeys": ["pc-codigos-maquinas"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["digitacao-inventor"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 6,
+            "to": 7
+          }
+        }
+      }
+    }
+  ]
+}

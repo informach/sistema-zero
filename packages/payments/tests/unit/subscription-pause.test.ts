@@ -365,6 +365,7 @@ describe('SendPauseReminderService', () => {
   function sender(input: {
     subscription: SubscriptionAggregate | null
     returned?: boolean
+    receiptStatus?: 'SUPPRESSED' | 'FAILED'
     source?: FamilyPauseReturnSource | null
     send?: (request: RecoveryMessageRequest) => Promise<{ id: string }>
   }) {
@@ -401,10 +402,15 @@ describe('SendPauseReminderService', () => {
         send: async (request) => {
           sent.push(request)
           const receipt = input.send ? await input.send(request) : { id: 'msg-1' }
-          return { ...receipt, status: 'QUEUED', acceptedAt: NOW, deliveredAt: null }
+          return {
+            ...receipt,
+            status: input.receiptStatus ?? 'QUEUED',
+            acceptedAt: NOW,
+            deliveredAt: null,
+          }
         },
       },
-      'https://familia.example.com/conta/compras',
+      'https://familia.example.com/compras',
       logger,
       () => NOW,
     )
@@ -436,6 +442,18 @@ describe('SendPauseReminderService', () => {
       },
     ])
     expect(calls).toEqual(['sent:msg-1'])
+  })
+
+  test.each([
+    'SUPPRESSED',
+    'FAILED',
+  ] as const)('recibo %s não é lembrete enviado', async (receiptStatus) => {
+    const sub = subscription()
+    sub.requestCancellation({ origin: 'CUSTOMER', actorId: ACTOR }, NOW)
+    sub.cancel(NOW)
+    const attempt = sender({ subscription: sub, receiptStatus })
+    expect(await attempt.service.process(lease(sub))).toBe('FAILED')
+    expect(attempt.calls).toEqual(['failed'])
   })
 
   test('a família voltou: não avisa; encerramento ainda na operadora: espera sem contar falha', async () => {

@@ -235,6 +235,20 @@ describe('a etapa biblioteca inteira (Marco B)', () => {
     )
   })
 
+  test('uma única atividade vai direto à ficha, com a revisão publicada e a volta para a trilha', () => {
+    const item = biblioteca(0)
+    item.library.activities = [{ id: A1, revisionId: A2, title: 'Desafio', done: false }]
+    // Uma lista parcial não é prova de atividade única.
+    expect(itemHref(item, fromTrack(TRACK))).toBe(`/trilhas/${TRACK}/biblioteca/${LIB}`)
+    item.library.total = 1
+    expect(itemHref(item, fromTrack(TRACK))).toBe(
+      `/bibliotecas/atividade/${A1}?revisao=${A2}&biblioteca=${LIB}&de=trilha-${TRACK}`,
+    )
+    expect(itemHref(item)).toBeNull()
+    item.library.libraryId = A3
+    expect(itemHref(item, fromTrack(TRACK))).toBe(`/trilhas/${TRACK}/biblioteca/${LIB}`)
+  })
+
   test('a linha "12 atividades · 3 feitas" e o botão', () => {
     expect(itemStatus(biblioteca(0))).toEqual({
       line: 'Biblioteca · 3 atividades',

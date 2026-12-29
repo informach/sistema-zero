@@ -17,6 +17,8 @@ import { useVizinhas } from './vizinhas'
 const NO_ENDERECO: Record<Materia, string> = {
   matematica: 'matematica',
   financas: 'educacao-financeira',
+  digitacao: 'digitacao',
+  empreendedorismo: 'empreendedorismo',
   computacao: 'computacao',
 }
 
@@ -34,6 +36,7 @@ export const nomeDoMapa = (materia: Materia, faixa: AgeBand, nivel: NivelDoMapa)
  */
 export function BibliotecaComMapa({
   libraryId,
+  niveisDaTrilha,
   jogos,
   ultimo = null,
   terminou,
@@ -41,16 +44,23 @@ export function BibliotecaComMapa({
   ...resto
 }: Omit<PropsDoMapaDasBibliotecas, 'titulo' | 'desenho' | 'cena' | 'niveis' | 'jogos'> & {
   libraryId: string
+  niveisDaTrilha?: PropsDoMapaDasBibliotecas['niveis']
   jogos: PropsDoMapaDasBibliotecas['jogos'] | null
 }) {
   const { faixa, materia, nivel, voltar, final } = resto
   const [vez, tentar] = useState(0)
   const [desenho, setDesenho] = useState<Desenho | 'falhou' | null>(null)
-  // O quadro pode remontar a espera até receber as paradas. Os atalhos só
-  // aparecem com os jogos e não devem disputar a rede com o início da partida.
-  const vizinhas = useVizinhas(jogos ? libraryId : null)
+  // O quadro pode desmontar a espera antes de enviar os jogos. Só a montagem
+  // com paradas deve consumir a cópia do histórico reservada para a ilha.
+  const bibliotecaPronta = jogos ? libraryId : null
+  const vizinhas = useVizinhas(niveisDaTrilha ? null : bibliotecaPronta)
   const missoes = useContext(Laboratorios)
-  const doLaboratorio = useEstrelas(missoes.length ? libraryId : null, missoes, undefined, 'daIlha')
+  const doLaboratorio = useEstrelas(
+    missoes.length ? bibliotecaPronta : null,
+    missoes,
+    undefined,
+    'daIlha',
+  )
   const laboratorio = missoes.length ? doLaboratorio : SEM_LABORATORIO
   const quantos = jogos?.length ?? 0
   const lugares = desenho && desenho !== 'falhou' ? desenho.desenho : null
@@ -98,8 +108,13 @@ export function BibliotecaComMapa({
         const missao = missoes[jogo - quantos - 1]
         return missao ? { como: Link, prefetch: false, href: missao.href } : abrir(jogo)
       }}
-      niveis={vizinhas.niveis}
-      final={final ?? vizinhas.final}
+      niveis={niveisDaTrilha ?? vizinhas.niveis}
+      final={
+        final ??
+        ((materia === 'digitacao' || materia === 'empreendedorismo') && vizinhas.final
+          ? { ...vizinhas.final, nome: MATERIAS[materia].final }
+          : vizinhas.final)
+      }
     />
   )
 }

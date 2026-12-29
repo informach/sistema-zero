@@ -2,7 +2,7 @@
   "version": 5,
   "courseSlug": "matematica-olimpica-inventor",
   "lessonSlug": "matematica-olimpica-inventor-04-proporcao",
-  "title": "Razões, proporcionalidade e situações que não são proporcionais",
+  "title": "Da escala do mapa à distância real",
   "blocks": [
     {
       "key": "video-4-ideia",
@@ -45,7 +45,7 @@
                   "plano": ["Medir no mapa", "Cada cm vale 8000", "Passar a metros"],
                   "tema": "#7036a7",
                   "previsao": {
-                    "pergunta": "3 cm no mapa: na rua dá mais ou menos que 100 m?",
+                    "pergunta": "Na escala 1 : 8000, 3 cm no mapa representam mais ou menos de 100 m?",
                     "opcoes": ["Mais de 100 m", "Menos de 100 m"]
                   },
                   "porque": {

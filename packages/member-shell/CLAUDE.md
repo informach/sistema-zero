@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A sala de quem entra, comum ao Kids e ao Família (MP-45/MP-46, 28/12/2026)
+
+- `lib/sala-de-jogo.ts` (`useSalaDeJogo`): a lógica da sala de quem entra pelo convite (o jogador
+  do Estúdio, os lugares a cada 3 s com o `credit` da sala do jogo de outro autor, as reações, o fim
+  pelo `…/como-acabou` com o desfecho `withdrawn` = `retirado`, o tempo do dia e o anúncio de quem
+  entrou e saiu, `anuncioDeChegadas`). A tela é de cada app: `community-kids/.../sala-de-jogo.tsx`
+  (peças do Kids) e `familia/.../sala-de-outra-pessoa.tsx` (peças do Família). A região
+  `[data-sala-chegadas]` (`role="status"`, `aria-live="polite"`) é a que o ensaio dos aparelhos ouve.
+- `lib/convite-da-sala.ts`: o código do convite (lido do `#`, guardado só na aba), a consulta e o
+  pedido, com os motivos (`adulto-de-fora` para `other_family_adult`). As frases ficam em cada app.
+- A sala de um jogo publicado (`routes/multiplayer.ts`, `publicationRoom`) abre também para quem não
+  é o autor: o BFF só confere que o recibo da publicação existe neste público; o serviço de salas
+  confere o post visível no Mural e o direito de hospedar de quem pede. `publicationRoomViewer`
+  (`author` | `other` | `null`) decide só o que a página mostra.
+
 ## O conteúdo do ano do Construtor (27/12/2026)
 
 - `games/explorador/aula-con-ano.tsx` desenha a mecânica `aula_con_ano`: o plano no alto, o material à esquerda
@@ -7209,12 +7224,37 @@ cor feita à mão. O pedido, a dica, a devolutiva e o Ouvir moram só no balão 
 - `index.tsx` junta a mesa, as janelas e a barra; cada programa é um arquivo (`arquivos`, `navegador`, `editores`, `planilha`,
   `dinheiro`, `laboratorios`, `avulsos`) e `desenhos.tsx` tem as figuras citadas em `art`.
 - Só aparecem os comandos do que está escolhido. Com arquivo na mão, Copiar e Recortar viram Colar.
-- **Na aula** (`na-aula.tsx`) os comandos entram no pé da própria aula por portal. O verde é um só: Conferir, depois a próxima
-  missão (`aoAcertar` do `FaiscaGameStage`) e, na última, o botão da aula. A ordem no pé e a missão sem cartão em volta estão em
-  `community-kids/src/app/aula.css`, fora de camada, senão as regras da aula vencem. No Admin e na Família o pé fica embaixo do
-  computador.
+- **Na aula** (`na-aula.tsx`) os comandos ficam no cartão da atividade, numa fileira só, no centro (`.kz-pe-da-missao`,
+  `ui/src/kids/computador/moldura.css`): Dica, Recomeçar (Fazer de novo no fim), Desfazer e Conferir. **O pé da aula é só da
+  aula**, nas sete faixas (pedido dela, 29/12/2026): uma parte pode ter mais de uma atividade, e cada uma recomeça e confere a
+  sua. Com o computador mais alto que a tela, a fileira fica presa logo acima do pé. Nada de levar botão de atividade para lá:
+  `tests/botoes-no-cartao.test.ts` reprova.
+- O selo do cartão e o do pé da aula são o mesmo (`ehFacaVoce`, `lib/passos-da-parte.ts`): basta um momento no computador para a
+  atividade inteira ser "Faça você". O momento que não é no computador mostra o cabeçalho de sempre, sem um segundo selo.
+- **Digitação** (`rodada.tsx` e `digitacao.tsx`, 29/12/2026): a última letra certa grava e confere sozinha (`praticaDireta`,
+  `hasCheckButton` e `decides` do core dizem isso à aula, à biblioteca e ao Admin). O verde aparece na hora, antes de a resposta
+  voltar. Sem internet, a frase continua verde e o cartão oferece o Conferir. As rodadas da aula ficam na linha do selo, e "Próxima
+  rodada" é a do cartão. Na biblioteca da Faísca, os programas do computador não abrem a janela da estrela
+  (`partida-do-jogo.tsx`): o que a criança fez continua à vista. `paraTreinarMais` leva ao fim da atividade as teclas que trocaram.
+  Provas: `tests/digitacao-na-aula.test.ts`, com as sete faixas, o teclado de verdade e a queda da internet.
+- **Oficina de Ideias** (`simulador/oficina.tsx`, 29/12/2026): na aula e na biblioteca, `OficinaStage`
+  (`activity-library/games/faisca-game-stage.tsx`) põe o quadro inicial no estado e calcula o pedido, a dica e a resposta com as
+  funções do core, sem esperar o servidor para escrever a frase. O único Conferir é o da atividade. Do Construtor em diante há
+  Desfazer. Depois de acertar, "Fazer de novo" vira um treino local: a resposta que valeu continua gravada. `comMaisUma` guarda no
+  máximo 60 escolhas por rodada, para o registro não encher.
+- **Conferir a Digitação e a Oficina no navegador:** o fluxo `Práticas no navegador` (`.github/workflows/praticas-no-navegador.yml`) roda sozinho em
+  push nas branches `ensaio/**`. Ele joga as 798 rodadas publicadas errando e acertando (`playground/praticas-jogar.mjs`), procura palavra partida
+  (`palavras.mjs`), fotografa a biblioteca, a aula e o Meu Computador (`praticas-fotos.mjs`, artefatos `fotos-*`) e gera os cadernos em PDF.
 - **Página solta**, com o CSS do Kids e sem servidor: `bun playground/computador.mjs` monta `.cache/computador/index.html`.
   `?m=<arquivo>&a=<chave>&r=<rodada>&n=<ações|tudo>&faixa=<faixa>` abre uma rodada; `?aula=computacao/aula-8&parte=3&feitos=1`, a aula.
 - `node playground/computador-jogar.mjs 1280x800` joga cada rodada com toques de verdade: conferir sem fazer nada, pela metade e
   pelo caminho certo. `node playground/computador-medir.mjs 390x844` procura texto cortado, letra pequena, alvo menor que 44 px e
   peça para fora da janela. Rodar os dois em 1280x800, 820x1180 e 390x844 ao mudar uma tela ou uma missão.
+- `node playground/palavras.mjs 390x844 8 missoes` acusa palavra partida no meio (regra dela de 28/12). Nas peças do
+  computador, use `overflow-wrap: break-word`, nunca `anywhere`: com `anywhere` a largura mínima é uma letra.
+- **Faísca e Explorador**: um programa e uma ação por vez, sem a fila de passos. A mesa convida com `convitePara` ("Vamos guardar
+  o desenho. Toque na Caixa."), e o Conferir antes de começar usa a mesma frase (`ondeAbrir`). No Explorador, preço acima de 5
+  vira número com uma moeda, a loja tem a cor do nome, a Variação não aparece (entregava a conta) e a resposta pode ser a própria
+  página (`PaginasParaEscolher`). Missão com `offline` ganha a chave da internet nos Ajustes.
+- O que a tela manda numa ação composta vai inteiro nela: o Guardar do Texto levava o rascunho do desenho anterior e o primeiro
+  toque não guardava.

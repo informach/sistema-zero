@@ -45,3 +45,26 @@ export function JogoEmAndamento({ criacao, now }: { criacao: HomeCreation; now: 
     </section>
   )
 }
+
+export function ComecarProjeto() {
+  return (
+    <section
+      aria-labelledby="primeira-ideia"
+      className="sz-cartao-parte sz-parte-criar flex flex-col items-start gap-3 p-5"
+    >
+      <span className="sz-ico sz-ico-forte">
+        <Sparkles aria-hidden />
+      </span>
+      <h2 id="primeira-ideia" className="sz-h2">
+        Que tal desenhar uma rotina?
+      </h2>
+      <p className="text-[0.9rem]">
+        No Pinta, desenhe três momentos do dia. Experimente trocar a ordem das cenas e inventar uma
+        história com elas.
+      </p>
+      <Link href={FAMILIA_ROUTES.criar} prefetch={false} className="sz-btn mt-auto max-sm:w-full">
+        Explorar ferramentas
+      </Link>
+    </section>
+  )
+}

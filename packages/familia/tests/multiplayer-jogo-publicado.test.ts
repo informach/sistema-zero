@@ -2,11 +2,13 @@ import { afterAll, afterEach, describe, expect, mock, test } from 'bun:test'
 import type { SessionUser } from '@sistemazero/member-shell/lib/types'
 
 // MP-45: "Jogar junto" na página do jogo publicado no Família e a sala dele (`/jogar/<id>/sala`).
-// Só a conta adulta na própria sessão, AUTORA da publicação, com o Multiplayer aberto para as
-// famílias e o endereço do Kids (o convite leva à página do convite do Kids).
+// Só a conta adulta na própria sessão, com o Multiplayer aberto para as famílias e o endereço do Kids
+// (o convite leva à página do convite do Kids): o autor e, desde 28/12/2026, quem joga o jogo de
+// outra pessoa do Mural (com o recibo da publicação neste público).
 const PLAY = '7c9e6679-7425-40de-944b-e07fc1f90ae7'
 const ADULT = '0f8fad5b-d9cb-469f-a165-70867728950e'
 const authors = new Set<string>()
+const published = new Set<string>()
 const reads: string[] = []
 
 mock.module('server-only', () => ({}))
@@ -14,9 +16,10 @@ const realRoom = {
   ...(await import('@sistemazero/member-shell/server/multiplayer-publication-room')),
 }
 mock.module('@sistemazero/member-shell/server/multiplayer-publication-room', () => ({
-  viewerAuthorsPublication: async (audience: string, playId: string, viewer: string) => {
+  publicationRoomViewer: async (audience: string, playId: string, viewer: string) => {
     reads.push(`owner:${audience}`)
-    return authors.has(`${playId}:${viewer}`)
+    if (authors.has(`${playId}:${viewer}`)) return 'author'
+    return published.has(playId) ? 'other' : null
   },
 }))
 afterAll(() => {
@@ -37,6 +40,7 @@ afterEach(() => {
     else process.env[name] = value
   }
   authors.clear()
+  published.clear()
   reads.length = 0
 })
 
@@ -87,13 +91,23 @@ describe('quem vê "Jogar junto" no jogo publicado (Família)', () => {
     expect(reads).toEqual([])
   })
 
-  test('jogo de outra pessoa: não mostra; o adulto autor vê, com a origem do Kids', async () => {
+  test('sem recibo neste público: não mostra; o adulto autor vê, com a origem do Kids', async () => {
     open()
     expect(await adultMayOpenPublicationRoom(adult(), PLAY)).toBeNull()
     authors.add(`${PLAY}:${ADULT}`)
     expect(await adultMayOpenPublicationRoom(adult(), PLAY)).toEqual({
       conviteOrigem: 'https://kids.exemplo.test',
+      autor: true,
     })
     expect(reads).toEqual(['owner:adult', 'owner:adult'])
+  })
+
+  test('MP-45: o jogo de outra pessoa publicado no Mural também mostra, sem ser o autor', async () => {
+    open()
+    published.add(PLAY)
+    expect(await adultMayOpenPublicationRoom(adult(), PLAY)).toEqual({
+      conviteOrigem: 'https://kids.exemplo.test',
+      autor: false,
+    })
   })
 })

@@ -1,0 +1,231 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-inventor",
+  "lessonSlug": "digitacao-inventor-aula-8",
+  "title": "Limite do sensor",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Limite do sensor. Digitar comparações sem inverter os sinais. Mostre o bloco Faça você. O lado aberto aponta para o maior valor. Use Shift com vírgula para < e com ponto para >. Demonstre “luz < 30” no teclado e mostre que a última letra certa já confere a rodada."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "O lado aberto aponta para o maior valor. Use Shift com vírgula para < e com ponto para >. Comece com “luz < 30”. Toque em Dica para ver a próxima tecla. Vá no seu ritmo."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Digitação",
+        "instructions": "Copie o modelo. A última letra já confere sozinha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "O lado aberto aponta para o maior valor. Use Shift com vírgula para < e com ponto para >.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "O lado aberto aponta para o maior valor. Use Shift com vírgula para < e com ponto para >."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-iv-a-8-1",
+                  "band": "inventor",
+                  "title": "Limite do sensor",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "O lado aberto aponta para o maior valor. Use Shift com vírgula para < e com ponto para >.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Confira a comparação",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "O lado aberto aponta para o maior valor. Use Shift com vírgula para < e com ponto para >.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 1,
+                    "phrase": "luz < 30"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-iv-a-8-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "luz < 30"]],
+                  "explanation": "Você digitou “luz < 30” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "O lado aberto aponta para o maior valor. Use Shift com vírgula para < e com ponto para >.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "O lado aberto aponta para o maior valor. Use Shift com vírgula para < e com ponto para >."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-iv-a-8-2",
+                  "band": "inventor",
+                  "title": "Limite do sensor",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "O lado aberto aponta para o maior valor. Use Shift com vírgula para < e com ponto para >.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Confira a comparação",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "O lado aberto aponta para o maior valor. Use Shift com vírgula para < e com ponto para >.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 2,
+                    "phrase": "solo > 50"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-iv-a-8-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "solo > 50"]],
+                  "explanation": "Você digitou “solo > 50” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "O lado aberto aponta para o maior valor. Use Shift com vírgula para < e com ponto para >.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "O lado aberto aponta para o maior valor. Use Shift com vírgula para < e com ponto para >."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-iv-a-8-3",
+                  "band": "inventor",
+                  "title": "Limite do sensor",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "O lado aberto aponta para o maior valor. Use Shift com vírgula para < e com ponto para >.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Confira a comparação",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "O lado aberto aponta para o maior valor. Use Shift com vírgula para < e com ponto para >.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 3,
+                    "phrase": "se luz < 15"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-iv-a-8-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "se luz < 15"]],
+                  "explanation": "Você digitou “se luz < 15” na ordem certa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Digitação",
+      "objective": "Digitar comparações sem inverter os sinais.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

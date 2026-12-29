@@ -11,6 +11,7 @@ import {
   WORLD_3D_MULTIPLAYER_VARIANTS,
   world3DMultiplayerRuntimeFor,
   world3DMultiplayerRuntimeForVariant,
+  world3DMultiplayerRuntimeWithoutSceneFor,
 } from '../multiplayerRuntime'
 import { WORLD_3D_MULTIPLAYER_MARKERS, world3DRuntime, world3DRuntimeForVariant } from '../runtime'
 import type {
@@ -143,11 +144,21 @@ describe('Mundo 3D · bytes do motor individual', () => {
     )
   })
 
-  test('a prévia Multiplayer reconhece só a variante sem o cenário do Molda e sem Investigar', () => {
+  test('a prévia Multiplayer reconhece as variantes com e sem o cenário do Molda, sem Investigar (MP-38)', () => {
     expect(
       world3DMultiplayerRuntimeFor(world3DRuntimeForVariant(WORLD_3D_WITHOUT_SCENE_VARIANT)),
     ).toBe(world3DMultiplayerRuntimeForVariant(WORLD_3D_WITHOUT_SCENE_VARIANT))
-    expect(world3DMultiplayerRuntimeFor(world3DRuntime)).toBeNull()
+    // Desde a MP-38 o runtime completo (o da criança que usa o cenário) abre a partida.
+    expect(world3DMultiplayerRuntimeFor(world3DRuntime)).toBe(
+      world3DMultiplayerRuntimeForVariant(''),
+    )
+    // O Pro continua com a tabela de antes: só a variante sem o cenário (MP-44).
+    expect(world3DMultiplayerRuntimeWithoutSceneFor(world3DRuntime)).toBeNull()
+    expect(
+      world3DMultiplayerRuntimeWithoutSceneFor(
+        world3DRuntimeForVariant(WORLD_3D_WITHOUT_SCENE_VARIANT),
+      ),
+    ).toBe(world3DMultiplayerRuntimeForVariant(WORLD_3D_WITHOUT_SCENE_VARIANT))
     expect(
       world3DMultiplayerRuntimeFor(
         world3DRuntimeForVariant(`${WORLD_3D_WITHOUT_SCENE_VARIANT}+investigar`),

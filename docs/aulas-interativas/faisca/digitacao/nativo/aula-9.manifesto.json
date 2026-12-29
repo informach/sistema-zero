@@ -1,0 +1,225 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-faisca",
+  "lessonSlug": "digitacao-faisca-aula-9",
+  "title": "Dois de cada vez",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Dois de cada vez. Repetir um par de vogais. Mostre o bloco Faça você. Faça a dupla uma vez. Agora faça de novo. Demonstre “AIAI” no teclado e mostre que a última letra certa já confere a rodada."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Faça a dupla uma vez. Agora faça de novo. Vamos começar com AIAI."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Digitação",
+        "instructions": "Toque na tecla igual à letra.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Faça a dupla uma vez. Agora faça de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque na tecla igual à letra.",
+                "hints": ["Faça a dupla uma vez. Agora faça de novo."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-fa-a-9-1",
+                  "band": "faisca",
+                  "title": "Dois de cada vez",
+                  "goal": "Toque na tecla igual à letra.",
+                  "help": "Faça a dupla uma vez. Agora faça de novo.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Repita a dupla",
+                      "app": "Digitação",
+                      "say": "Toque na tecla igual à letra.",
+                      "tip": "Faça a dupla uma vez. Agora faça de novo.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 1,
+                    "phrase": "aiai"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-fa-a-9-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "aiai"]],
+                  "explanation": "Você tocou nas teclas na ordem certa!"
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Faça a dupla uma vez. Agora faça de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque na tecla igual à letra.",
+                "hints": ["Faça a dupla uma vez. Agora faça de novo."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-fa-a-9-2",
+                  "band": "faisca",
+                  "title": "Dois de cada vez",
+                  "goal": "Toque na tecla igual à letra.",
+                  "help": "Faça a dupla uma vez. Agora faça de novo.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Repita a dupla",
+                      "app": "Digitação",
+                      "say": "Toque na tecla igual à letra.",
+                      "tip": "Faça a dupla uma vez. Agora faça de novo.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 2,
+                    "phrase": "oeoe"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-fa-a-9-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "oeoe"]],
+                  "explanation": "Você tocou nas teclas na ordem certa!"
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Faça a dupla uma vez. Agora faça de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque na tecla igual à letra.",
+                "hints": ["Faça a dupla uma vez. Agora faça de novo."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-fa-a-9-3",
+                  "band": "faisca",
+                  "title": "Dois de cada vez",
+                  "goal": "Toque na tecla igual à letra.",
+                  "help": "Faça a dupla uma vez. Agora faça de novo.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Repita a dupla",
+                      "app": "Digitação",
+                      "say": "Toque na tecla igual à letra.",
+                      "tip": "Faça a dupla uma vez. Agora faça de novo.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 3,
+                    "phrase": "uiui"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-fa-a-9-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "uiui"]],
+                  "explanation": "Você tocou nas teclas na ordem certa!"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Digitação",
+      "objective": "Repetir um par de vogais.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

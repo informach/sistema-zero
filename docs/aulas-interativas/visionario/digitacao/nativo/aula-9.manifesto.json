@@ -1,0 +1,231 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-visionario",
+  "lessonSlug": "digitacao-visionario-aula-9",
+  "title": "Avisos de última hora",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Avisos de última hora. Combinar sinais e números em comunicados curtos. Mostre o bloco Faça você. Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido. Demonstre “Atenção!” no teclado e mostre que a última letra certa já confere a rodada."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido. Comece com “Atenção!”. Toque em Dica para ver a próxima tecla. Vá no seu ritmo."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Digitação",
+        "instructions": "Copie o modelo. A última letra já confere sozinha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-vs-a-9-1",
+                  "band": "visionario",
+                  "title": "Avisos de última hora",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Confira o sinal final",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 1,
+                    "phrase": "Atenção!"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-vs-a-9-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "Atenção!"]],
+                  "explanation": "Você digitou “Atenção!” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-vs-a-9-2",
+                  "band": "visionario",
+                  "title": "Avisos de última hora",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Confira o sinal final",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 2,
+                    "phrase": "Lote 2 aberto."
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-vs-a-9-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "Lote 2 aberto."]],
+                  "explanation": "Você digitou “Lote 2 aberto.” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-vs-a-9-3",
+                  "band": "visionario",
+                  "title": "Avisos de última hora",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Confira o sinal final",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 3,
+                    "phrase": "Show às 21:30!"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-vs-a-9-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "Show às 21:30!"]],
+                  "explanation": "Você digitou “Show às 21:30!” na ordem certa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Digitação",
+      "objective": "Combinar sinais e números em comunicados curtos.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

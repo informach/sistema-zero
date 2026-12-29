@@ -294,6 +294,41 @@ describe('atalhos da biblioteca', () => {
     routes.neighbors.GET(new Request('http://fixture/api/bibliotecas/vizinhas/' + libraryId), {
       params: Promise.resolve({ libraryId }),
     })
+  test('os atalhos repetem só a leitura transitória, com os mesmos filtros e sem usar decisões antigas', async () => {
+    for (const [status, retryAfter, final, expected] of [
+      [503, undefined, 200, 2],
+      [503, undefined, 403, 2],
+      [503, undefined, 503, 2],
+      [503, '3', 503, 1],
+      [403, undefined, 403, 1],
+      [429, undefined, 429, 1],
+    ] as const) {
+      let calls = 0
+      const routes = createActivityPlayerRoutes({
+        session,
+        storage,
+        gateway: async (path, options) => {
+          calls++
+          expect(path).toBe('/members/activity-libraries')
+          expect(options.method).toBe('GET')
+          expect(options.query).toEqual({ relatedTo: library, limit: '20' })
+          const code = calls === 1 ? status : final
+          return {
+            status: code,
+            ...(retryAfter ? { retryAfter } : {}),
+            body:
+              code === 200
+                ? { items: [], hasMore: false, nextCursor: null }
+                : { error: { code: 'UNAVAILABLE', message: 'Indisponível.' } },
+          }
+        },
+      })
+      const response = await get(routes)
+      expect(calls).toBe(expected)
+      expect(response.status).toBe(final)
+      if (final === 200) expect(await response.json()).toEqual({ niveis: [], final: null })
+    }
+  })
   test('a sessão só recebe níveis e prova da mesma matéria e faixa, sem histórico ou licenças', async () => {
     const avancado = randomUUID(),
       prova = randomUUID()
@@ -395,9 +430,23 @@ test('o mapa pede página e histórico juntos, sem misturar respostas parciais o
     'withProgress=true&withProgress=true',
     'withProgress=false',
     'withProgress=true&profileId=x',
+    'withAssessmentHint=true',
+    'withProgress=true&withAssessmentHint=false',
+    'withProgress=true&withAssessmentHint=true&withAssessmentHint=true',
+    'withProgress=true&withAssessmentHint=true&after=x',
   ])
     expect((await read(invalid)).status).toBe(400)
   expect(calls).toHaveLength(1)
+  const combinado = 'limit=100&withProgress=true&withAssessmentHint=true'
+  body = { page: empty, progress: [], hasAssessments: false }
+  expect(await (await read(combinado)).json()).toEqual(body)
+  expect(calls.at(-1)).toEqual([
+    `/members/activity-libraries/${library}/activities`,
+    { limit: '100', withProgress: 'true', withAssessmentHint: 'true' },
+  ])
+  expect((await read('withProgress=true')).status).toBe(503)
+  body = { page: empty, progress: [], hasAssessments: 'false' }
+  expect((await read(combinado)).status).toBe(503)
   body = empty
   expect((await read('withProgress=true')).status).toBe(503)
   expect((await read('limit=100')).status).toBe(200)
@@ -522,5 +571,30 @@ test('o HTML transfere apenas o 503 transitório do acervo para a aba, sem reapr
     }, randomUUID())
     expect(reads).toBe(1)
     expect(result).toEqual(status === 503 && !retryAfter ? { retryCatalog: true } : null)
+  }
+})
+
+test('a pista de simulados é opcional, booleana e só no documento avulso', async () => {
+  const { initialLibraryMap } = await import('../src/routes/activity-player')
+  const base = { page: empty, progress: [] }
+  for (const hint of [true, false, undefined, 'false']) {
+    const body = hint === undefined ? base : { ...base, hasAssessments: hint }
+    const got = await initialLibraryMap(
+      async (_, opts) => {
+        expect(opts.query).toEqual({
+          limit: '100',
+          withProgress: 'true',
+          withAssessmentHint: 'true',
+        })
+        return { status: 200, body }
+      },
+      library,
+      true,
+    )
+    expect(got).toEqual(typeof hint === 'string' ? null : body)
+  }
+  for (const status of [400, 403, 429]) {
+    const got = await initialLibraryMap(async () => ({ status, body: null }), library, true)
+    expect(got).toEqual(status === 400 ? { retryCatalog: true } : null)
   }
 })

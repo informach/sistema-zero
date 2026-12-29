@@ -1,4 +1,4 @@
-import { norm, numero } from './busca'
+import { matches, norm, numero } from './busca'
 import type { PassoDaMissao, RegraDaMissao, SimConfig } from './contrato'
 import {
   coresDaMissao,
@@ -9,6 +9,7 @@ import {
   quantosSlides,
   raizDe,
 } from './maquina'
+import { conferirOficina, diaDaOficina, inicioDaOficina } from './oficina'
 import { contagemDosVotos, painelDe } from './painel'
 
 const RABISCO = /^[0-9]+$/
@@ -81,6 +82,15 @@ export function fatos(c: SimConfig, s: Machine): Record<string, string> {
     v[`em:${f.origin}:${lugar}`] = 'sim'
     v[`tem:${norm(f.name).replaceAll(' ', '-')}:${lugar}`] = 'sim'
     v[`nome:${f.id}`] = f.name
+    if (
+      f.origin !== f.id &&
+      lugar === 'pc' &&
+      v[`reaberta:${f.id}`] === f.name &&
+      s.files.some(
+        (o) => o.id === f.origin && o.body === f.body && o.folder === 'nuvem' && o.name !== f.name,
+      )
+    )
+      v[`revisao:${f.origin}`] = f.name
     if (f.versions) v[`versao:${f.origin}`] ??= f.versions[0]?.id ?? ''
     // As chaves das missões que comparam pelo conteúdo do arquivo.
     const conhecida = pastas.find((p) => p.id === f.folder)
@@ -168,9 +178,19 @@ export function fatos(c: SimConfig, s: Machine): Record<string, string> {
 
 /** Compara o que a criança fez com o que vale. Números valem pelo valor: "-3" não é "3". */
 export function confere(chave: string, vale: string, tem: string | undefined) {
-  if (tem === undefined) return false
+  // "nao": o que o pedido proíbe não aconteceu ("em:senhas:nuvem" só existe quando foi para lá).
+  if (tem === undefined) return vale === 'nao'
   if (chave.startsWith('cel:')) return tem.trim() !== '' && Number(vale) === Number(tem)
-  if (chave.startsWith('campo:') || chave === 'citar') return vale === tem
+  // O desenho é uma fila de algarismos: como número, dois desenhos parecidos virariam o mesmo.
+  if (/^(campo|rascunho):/.test(chave) || chave === 'citar') return vale === tem
+  // "~passarinho|ave": o nome que a criança escreveu tem uma dessas palavras ("Meu pasarinho").
+  if (chave.startsWith('nome:') && vale.startsWith('~')) {
+    const palavras = norm(tem).split(' ')
+    return vale
+      .slice(1)
+      .split('|')
+      .some((pedida) => palavras.some((p) => p.length > 2 && matches(p, norm(pedida))))
+  }
   const [a, b] = [numero(vale), numero(tem)]
   if (a !== null && b !== null) return a === b
   return norm(vale) === norm(tem) && (norm(vale) !== '' || vale === tem)
@@ -185,7 +205,22 @@ export function oQueFalta(
   const v = fatos(c, s)
   if (!c.steps && c.model === 'temperatura' && c.labels.some((_, i) => !v[`linha:${i}`]))
     return { hint: 'Abra todos os dias e compare a diferença entre a mínima e a máxima.' }
+  if (c.flow?.entradas.some((_, i) => v[`resultado:${i}`] === undefined))
+    return { hint: 'Teste o programa com cada entrada e observe os resultados.' }
   const falta = rules.find((r) => !r.accept.some((vale) => confere(r.key, vale, v[r.key])))
+  // A rodada é obrigatória mesmo em uma missão com outras ações e perguntas, e quem diz o que rever
+  // são as escolhas da pessoa.
+  if (
+    typeof c.workshop === 'object' &&
+    v.oficina !== 'sim' &&
+    (!falta || falta.key === 'oficina')
+  ) {
+    const dia = diaDaOficina(c.workshop)
+    const { fala } = conferirOficina(c.band, dia, v.plano ?? inicioDaOficina(c.band, dia))
+    return { key: 'oficina', hint: fala.filter(Boolean).join(' ') }
+  }
+  if (!falta && c.typing && v.digitou !== 'sim')
+    return { key: 'digitou', hint: 'Digite o texto até a última letra.' }
   if (!falta) return undefined
   const tem = v[falta.key]
   const engano = falta.when?.find((w) => confere(falta.key, w.is, tem))

@@ -38,7 +38,8 @@ jobs:
   release:
     if: github.ref == 'refs/heads/main' || inputs.target == 'staging'
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    # Staging soma a prova do studio-runtime (tipos e suíte) antes do provedor; a produção fica igual.
+    timeout-minutes: ${{ inputs.target == 'staging' && 75 || 35 }}
     env:
       EXPECTED_SHA: ${{ inputs.expected_sha }}
       QUALIFICATION_RUN: ${{ inputs.qualification_run }}
@@ -117,11 +118,43 @@ jobs:
       - run: node --test scripts/ci/python-release-source.test.mjs packages/studio-runtime/scripts/operational-failure.test.mjs packages/studio-runtime/scripts/runtime-release-bindings.test.mjs packages/studio-runtime/scripts/runtime-python-release-config.test.mjs packages/studio-runtime/scripts/runtime-qualification.test.mjs
       - run: bun --no-env-file test scripts/ci/staging-sdk-publication.test.ts
       - run: bun install --frozen-lockfile
+      # O Worker de staging não espera o agregador `ci`, os tipos gerais nem os testes gerais dos
+      # pacotes (scripts/ci/staging-runtime-source.mjs). O que esses jobs provavam do runtime roda
+      # aqui, no mesmo SHA e antes de qualquer acesso ao provedor: os tipos e a suíte do
+      # studio-runtime, com o Chromium exato do executor Pro (como no `ci-pacotes`).
+      - name: Preparar fontes Ubuntu assinadas para a prova do runtime
+        if: github.ref != 'refs/heads/main' && inputs.target == 'staging'
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - name: Preparar o compilador confiável e o Chromium do executor para a prova do runtime
+        if: github.ref != 'refs/heads/main' && inputs.target == 'staging'
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
+          node packages/studio-runtime/runtime/node_modules/playwright-core/cli.js install --with-deps chromium --only-shell
+          # Ubuntu 24 restringe user namespaces de binários fora dos perfis do sistema.
+          sudo tee /etc/apparmor.d/sistemazero-playwright >/dev/null <<EOF
+          abi <abi/4.0>,
+          include <tunables/global>
+          profile sistemazero-playwright "$HOME/.cache/ms-playwright/**/chrome" flags=(unconfined) {
+            userns,
+          }
+          profile sistemazero-playwright-headless "$HOME/.cache/ms-playwright/**/chrome-headless-shell" flags=(unconfined) {
+            userns,
+          }
+          EOF
+          sudo apparmor_parser -r /etc/apparmor.d/sistemazero-playwright
+      - name: Conferir os tipos do studio-runtime antes de acessar o provedor
+        if: github.ref != 'refs/heads/main' && inputs.target == 'staging'
+        run: bun run --cwd packages/studio-runtime typecheck
+      - name: Testar o studio-runtime antes de acessar o provedor
+        if: github.ref != 'refs/heads/main' && inputs.target == 'staging'
+        run: bun run --cwd packages/studio-runtime test
       - name: Conferir os tipos dos scripts antes de acessar o provedor
         run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/studio-runtime/tsconfig.release.json
       - name: Empacotar o publicador R2 no runtime Node compatível com Wrangler
         if: inputs.target == 'qualification' || inputs.target == 'staging'
-        run: bun build packages/studio-runtime/scripts/publish-objectives-python-runtime.ts --target=node --external wrangler --outfile packages/studio-runtime/.publish-objectives-python-runtime.mjs
+        run: |
+          bun build packages/studio-runtime/scripts/publish-objectives-python-runtime.ts --target=node --external wrangler --outfile packages/studio-runtime/.publish-objectives-python-runtime.mjs
+          bun build packages/studio-runtime/scripts/restore-objectives-python-sdk.ts --target=node --external wrangler --outfile packages/studio-runtime/.restore-objectives-python-sdk.mjs
       - uses: actions/download-artifact@v4
         with:
           name: ${{ inputs.gameplay_run != '' && 'studio-runtime-image' || 'runtime-performance-image' }}-${{ inputs.qualification_sha }}
@@ -200,12 +233,21 @@ jobs:
           assert.equal(readFileSync(`${process.env.RUNTIME_IMAGE_DIRECTORY}/python-distribution-sha.txt`,'utf8').trim(),d.distributionSha256,'The selected image must have qualified these exact SDK bytes')
           JS
       - uses: actions/download-artifact@v4
-        if: inputs.target == 'qualification'
+        if: inputs.target == 'qualification' && steps.sdk.outputs.origin == 'artifact'
         with:
           github-token: ${{ github.token }}
           run-id: ${{ steps.sdk.outputs.run }}
           name: studio-runtime-image-${{ steps.sdk.outputs.sha }}
           path: .cache/qualified-public-sdk
+      - name: Restaurar do bucket de staging os bytes já publicados do SDK fixado, quando o artefato venceu
+        if: inputs.target == 'qualification' && steps.sdk.outputs.origin == 'bucket'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.SZ_RUNTIME_EPHEMERAL_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: bcc0f2d44140e05b69152cba326132f8
+          QUALIFICATION_RUN: ${{ steps.sdk.outputs.run }}
+          QUALIFICATION_SHA: ${{ steps.sdk.outputs.sha }}
+          PINNED_SDK_DIRECTORY: .cache/qualified-public-sdk
+        run: node packages/studio-runtime/.restore-objectives-python-sdk.mjs
       - name: Disponibilizar somente o SDK qualificado no bucket de staging antes da prova isolada
         if: inputs.target == 'qualification'
         env:
@@ -240,12 +282,21 @@ jobs:
           for(const file of ['source-sha.txt','python-distribution-sha.txt']) copyFileSync(root+'/'+file,'qualified/public/'+file)
           JS
       - uses: actions/download-artifact@v4
-        if: inputs.target == 'staging' && steps.staging_sdk.outputs.sha != inputs.qualification_sha
+        if: inputs.target == 'staging' && steps.staging_sdk.outputs.sha != inputs.qualification_sha && steps.staging_sdk.outputs.origin == 'artifact'
         with:
           github-token: ${{ github.token }}
           run-id: ${{ steps.staging_sdk.outputs.run }}
           name: studio-runtime-image-${{ steps.staging_sdk.outputs.sha }}
           path: qualified/public
+      - name: Restaurar do bucket de staging os bytes já publicados do SDK fixado, quando o artefato venceu
+        if: inputs.target == 'staging' && steps.staging_sdk.outputs.sha != inputs.qualification_sha && steps.staging_sdk.outputs.origin == 'bucket'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.SZ_RUNTIME_EPHEMERAL_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: bcc0f2d44140e05b69152cba326132f8
+          QUALIFICATION_RUN: ${{ steps.staging_sdk.outputs.run }}
+          QUALIFICATION_SHA: ${{ steps.staging_sdk.outputs.sha }}
+          PINNED_SDK_DIRECTORY: qualified/public
+        run: node packages/studio-runtime/.restore-objectives-python-sdk.mjs
       - name: Publicar o SDK, marcador e catálogo imutáveis antes de selecionar a versão de staging
         if: inputs.target == 'staging'
         env:

@@ -1,0 +1,195 @@
+{
+  "versao": 1,
+  "cenario": "mata-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 217,
+      "y": 154,
+      "escala": 1.12
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1673,
+      "y": 299,
+      "escala": 0.98
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "mata-04-1-0",
+      "id": "mata-04-1-0",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "ate": "com colete salva-vidas E com um adulto junto."
+    },
+    {
+      "arte": "mata-04-1-1",
+      "id": "mata-04-1-1",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "com colete salva-vidas E com um adulto junto.",
+      "ate": "ela tirou o colete e deixou no banco. E agora?",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-04-1-2",
+      "id": "mata-04-1-2",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Pode, sim:",
+        "offset": 0.24
+      },
+      "ate": "ela tirou o colete e deixou no banco. E agora?"
+    },
+    {
+      "arte": "mata-04-1-3",
+      "id": "mata-04-1-3",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "ela tirou o colete e deixou no banco. E agora?",
+      "ate": {
+        "fala": "São quatro combinações",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-04-1-4",
+      "id": "mata-04-1-4",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Não pode, porque falta o colete,",
+        "offset": 0.24
+      },
+      "ate": {
+        "fala": "São quatro combinações",
+        "offset": 0.24
+      }
+    },
+    {
+      "arte": "mata-04-1-5",
+      "id": "mata-04-1-5",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "São quatro combinações",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "mata-04-1-5",
+      "plano": "detalhe",
+      "zoom": 1.5,
+      "centroX": 960,
+      "centroY": 523,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "São quatro combinações",
+        "offset": 0.24
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "Joinha para cima",
+      "pose": "joinha-cima",
+      "segundos": 1.25
+    },
+    {
+      "ator": "helena",
+      "em": "joinha para baixo se não pode.",
+      "pose": "joinha-baixo",
+      "segundos": 1.25
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Pode, sim:",
+        "offset": 0.24
+      },
+      "pose": "joinha-cima",
+      "segundos": 1.51
+    },
+    {
+      "ator": "helena",
+      "em": "as duas precisam valer ao mesmo tempo.",
+      "pose": "apresentar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Não pode, porque falta o colete,",
+        "offset": 0.24
+      },
+      "pose": "joinha-baixo",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "de quantos jeitos diferentes dá para combinar colete e adulto, e em quantos a Debinha entra no barco?",
+      "pose": "pensar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": "ela tirou o colete e deixou no banco. E agora?",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O colete e o adulto",
+      "ilustracao": "mata-04-1-0"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Já estou de colete, posso entrar no barco?",
+      "tomada": "fala-8574070038a31aab6c27c5a1"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.21,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "17fd121e9eb72c089c49a12f36a1c2f04b2a1bb3f7014487a63411695382dc80",
+    "tempos": [
+      [13.21, 13.21],
+      [13.45, 13.72],
+      [13.46, 13.91],
+      [13.5, 14.24],
+      [14.09, 14.28],
+      [14.5, 14.5]
+    ]
+  }
+}

@@ -66,6 +66,8 @@ import { z } from 'zod'
 import { documentMatchesParentSession, readParentSession } from '../lib/parent-session'
 import type { SessionUser } from '../lib/types'
 
+import { MAP_READ_MS, readMap } from './activity-map-read'
+
 const logger = createLogger({ level: 'error' })
 type Method = 'GET' | 'POST' | 'PUT' | 'DELETE'
 export type ActivityGateway = (
@@ -175,7 +177,9 @@ const CommitSchema = z.object({
 
 function pageQuery(
   request: Request,
-  schema: typeof ActivityCatalogueQuerySchema = ActivityCatalogueQuerySchema,
+  schema:
+    | typeof ActivityCatalogueQuerySchema
+    | typeof ActivityLibraryItemsQuerySchema = ActivityCatalogueQuerySchema,
 ): Record<string, string> | Response {
   const params = new URL(request.url).searchParams
   let repeated = false
@@ -184,10 +188,13 @@ function pageQuery(
   })
   const parsed = schema.safeParse(Object.fromEntries(params))
   if (repeated || !parsed.success) return failure('INVALID_PAGE', 'Página inválida.', 400)
-  const data = parsed.data
-  if ('withProgress' in data && data.withProgress === 'true') {
-    if (data.after) return failure('INVALID_PAGE', 'Página inválida.', 400)
-    return { limit: String(data.limit), withProgress: 'true' }
+  const data: z.infer<typeof ActivityLibraryItemsQuerySchema> = parsed.data
+  if (data.withProgress === 'true') {
+    return {
+      limit: String(data.limit),
+      withProgress: 'true',
+      ...(data.withAssessmentHint ? { withAssessmentHint: 'true' } : {}),
+    }
   }
   return { limit: String(data.limit), ...(data.after === undefined ? {} : { after: data.after }) }
 }
@@ -346,30 +353,9 @@ const storedProject = {
   },
 }
 
-// Só as leituras do mapa. Se o Members não conseguiu confirmar uma decisão a
-// tempo, repetir do zero dentro dos mesmos 8 s. Não repetir recusas nem gravações.
-const MAP_READ_MS = 5500
-async function readMap(
-  gateway: ActivityGateway,
-  signal: AbortSignal,
-  path: string,
-  query?: Record<string, string>,
-) {
-  const deadline = performance.now() + 8000
-  const read = (timeoutMs: number) =>
-    gateway(path, { method: 'GET', signal, timeoutMs, ...(query ? { query } : {}) })
-  signal.throwIfAborted()
-  const result = await read(MAP_READ_MS)
-  if (result.status !== 503 || result.retryAfter || deadline - performance.now() < 1200)
-    return result
-  await delay(150, undefined, { signal })
-  signal.throwIfAborted()
-  const remaining = Math.floor(deadline - performance.now())
-  return remaining >= 1000 ? read(Math.min(MAP_READ_MS, remaining)) : result
-}
-
-const mapSchema = (libraryId: string) =>
+const mapSchema = (libraryId: string, withAssessmentHint = false) =>
   z.strictObject({
+    hasAssessments: (withAssessmentHint ? z.boolean() : z.never()).optional(),
     page: ActivityCataloguePageSchema,
     progress: z
       .array(ActivityAttemptCardSchema)
@@ -380,18 +366,30 @@ const mapSchema = (libraryId: string) =>
  * Documento inicial da criança. Autorizar só a leitura do acervo e do progresso, com
  * os mesmos limites e esquemas do BFF. O início tem decisão própria no Members.
  */
-export async function initialLibraryMap(gateway: ActivityGateway, libraryId: string) {
+export async function initialLibraryMap(
+  gateway: ActivityGateway,
+  libraryId: string,
+  withAssessmentHint = false,
+) {
   if (!uuid(libraryId)) return null
   const catalog = await gateway(`/members/activity-libraries/${libraryId}/activities`, {
     method: 'GET',
     signal: AbortSignal.timeout(8000),
     timeoutMs: MAP_READ_MS,
-    query: { limit: String(ACTIVITY_LIBRARY_ITEMS_PAGE_LIMIT), withProgress: 'true' },
+    query: {
+      limit: String(ACTIVITY_LIBRARY_ITEMS_PAGE_LIMIT),
+      withProgress: 'true',
+      ...(withAssessmentHint ? { withAssessmentHint: 'true' } : {}),
+    },
   })
   // O Gateway já tenta de novo. Só a aba pode recuperar uma falha transitória.
   if (catalog.status === 503 && !catalog.retryAfter) return { retryCatalog: true as const }
+  // Na troca de versão, um Members anterior recusa o parâmetro novo. A aba
+  // sabe fazer a leitura comum sem a pista, nunca uma nova tentativa de início.
+  if (withAssessmentHint && catalog.status === 400 && !catalog.retryAfter)
+    return { retryCatalog: true as const }
   if (catalog.status !== 200) return null
-  const parsed = mapSchema(libraryId).safeParse(catalog.body)
+  const parsed = mapSchema(libraryId, withAssessmentHint).safeParse(catalog.body)
   return parsed.success ? parsed.data : null
 }
 
@@ -540,11 +538,16 @@ export function createActivityPlayerRoutes(deps: {
             // Só níveis e provas da mesma faixa e matéria. Uma página pode ficar
             // vazia após a conferência das licenças e ainda ter continuação.
             for (let i = 0; i < 10; i++) {
-              const result = await call(request, '/members/activity-libraries', 'GET', undefined, {
-                relatedTo: libraryId,
-                limit: '20',
-                ...(after ? { after } : {}),
-              })
+              const result = await readMap(
+                deps.gateway,
+                request.signal,
+                '/members/activity-libraries',
+                {
+                  relatedTo: libraryId,
+                  limit: '20',
+                  ...(after ? { after } : {}),
+                },
+              )
               if (result.status >= 400) return upstreamError(result)
               const pagina = LearnerLibraryPageSchema.safeParse(result.body)
               if (!pagina.success) return UNAVAILABLE()
@@ -583,7 +586,9 @@ export function createActivityPlayerRoutes(deps: {
               query,
             )
             if (result.status >= 400) return upstreamError(result)
-            const schema = query.withProgress ? mapSchema(libraryId) : ActivityCataloguePageSchema
+            const schema = query.withProgress
+              ? mapSchema(libraryId, query.withAssessmentHint === 'true')
+              : ActivityCataloguePageSchema
             const parsed = schema.safeParse(result.body)
             return parsed.success ? reply(parsed.data) : UNAVAILABLE()
           },

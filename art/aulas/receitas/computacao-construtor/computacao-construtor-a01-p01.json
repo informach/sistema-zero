@@ -1,0 +1,340 @@
+{
+  "versao": 1,
+  "cenario": "mata-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 217,
+      "y": 154,
+      "escala": 1.12
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1722,
+      "y": 420,
+      "escala": 0.84,
+      "de": "Comigo está o Zappy, o vaga-lume."
+    },
+    {
+      "id": "zappy",
+      "x": 1560,
+      "y": 64,
+      "escala": 0.58,
+      "de": "Comigo está o Zappy, o vaga-lume."
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "mata-01-1-0",
+      "id": "mata-01-1-0",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Comigo está o Zappy, o vaga-lume.",
+      "ate": "Sabe o mapa do celular,"
+    },
+    {
+      "arte": "mata-01-1-1",
+      "id": "mata-01-1-1",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Sabe o mapa do celular,",
+      "ate": "Eu quero ajudar a contar as aves da reserva!",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-01-1-2",
+      "id": "mata-01-1-2",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Eu quero ajudar a contar as aves da reserva!",
+      "ate": "você vai marcar lugares num mapa,"
+    },
+    {
+      "arte": "mata-01-1-3",
+      "id": "mata-01-1-3",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "você vai marcar lugares num mapa,",
+      "ate": "cada equipe ganha um escaninho neste armário.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-01-1-4",
+      "id": "mata-01-1-4",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "cada equipe ganha um escaninho neste armário.",
+      "ate": "É como achar a sua poltrona no cinema:",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-01-1-5",
+      "id": "mata-01-1-5",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "as prateleiras têm letras, de cima para baixo,",
+      "ate": "as colunas têm números, da esquerda para a direita.",
+      "seca": true
+    },
+    {
+      "arte": "mata-01-1-6",
+      "id": "mata-01-1-6",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "as colunas têm números, da esquerda para a direita.",
+      "ate": "se chama matriz.",
+      "seca": true
+    },
+    {
+      "arte": "mata-01-1-7",
+      "id": "mata-01-1-7",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "se chama matriz.",
+      "ate": "você desce até a linha B e anda até a coluna 2."
+    },
+    {
+      "arte": "mata-01-1-8",
+      "id": "mata-01-1-8",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "você desce até a linha B e anda até a coluna 2.",
+      "ate": "É como achar a sua poltrona no cinema:"
+    },
+    {
+      "arte": "mata-01-1-9",
+      "id": "mata-01-1-9",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "até a coluna 2",
+      "ate": "É como achar a sua poltrona no cinema:"
+    },
+    {
+      "arte": "mata-01-1-10",
+      "id": "mata-01-1-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "É como achar a sua poltrona no cinema:",
+      "ate": "A Debinha guardou",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-01-1-11",
+      "id": "mata-01-1-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "A Debinha guardou",
+      "ate": "por que o armário usa letra para a linha e número para a coluna, e não número para as duas?",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-01-1-12",
+      "id": "mata-01-1-12",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "A Debinha guardou",
+      "ate": "por que o armário usa letra para a linha e número para a coluna, e não número para as duas?"
+    },
+    {
+      "arte": "mata-01-1-13",
+      "id": "mata-01-1-13",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Isso, linha C, terceira coluna.",
+        "offset": 0.24
+      },
+      "ate": "por que o armário usa letra para a linha e número para a coluna, e não número para as duas?",
+      "seca": true
+    },
+    {
+      "arte": "mata-01-1-14",
+      "id": "mata-01-1-14",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "por que o armário usa letra para a linha e número para a coluna, e não número para as duas?",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-01-1-15",
+      "id": "mata-01-1-15",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "A letra mostra a linha e o número, a coluna",
+        "offset": 0.24
+      },
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.08,
+      "centroX": 960,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "Comigo está o Zappy, o vaga-lume.",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 743,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "mata-01-1-4",
+      "plano": "detalhe",
+      "zoom": 1.51,
+      "centroX": 960,
+      "centroY": 523,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "as prateleiras têm letras, de cima para baixo,",
+      "ate": "se chama matriz.",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "mata-01-1-4",
+      "plano": "detalhe",
+      "zoom": 1.52,
+      "centroX": 960,
+      "centroY": 523,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "você desce até a linha B e anda até a coluna 2.",
+      "ate": "É como achar a sua poltrona no cinema:",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "mata-01-1-11",
+      "plano": "detalhe",
+      "zoom": 1.49,
+      "centroX": 960,
+      "centroY": 523,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Aponte onde ele está.",
+      "ate": "por que o armário usa letra para a linha e número para a coluna, e não número para as duas?",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "aceno",
+      "segundos": 1.5
+    },
+    {
+      "ator": "helena",
+      "em": "Comigo está o Zappy, o vaga-lume.",
+      "pose": "apresentar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": "Vamos começar?",
+      "pose": "bracos-abertos",
+      "segundos": 1
+    },
+    {
+      "ator": "helena",
+      "em": "por que o armário usa letra para a linha e número para a coluna, e não número para as duas?",
+      "pose": "pensar",
+      "segundos": 1.6
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "A letra mostra a linha e o número, a coluna",
+        "offset": 0.24
+      },
+      "pose": "apresentar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": "Aponte onde ele está.",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Linha e coluna",
+      "ilustracao": "mata-01-1-0"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Eu quero ajudar a contar as aves da reserva!",
+      "tomada": "fala-4b993e800b404cc495a061ca"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.21,
+    "efeitos": [
+      {
+        "em": "Eu quero ajudar a contar as aves da reserva!",
+        "efeito": "passarinho",
+        "volume": 0.12
+      },
+      {
+        "em": {
+          "fala": "Isso, linha C, terceira coluna.",
+          "offset": 0.18
+        },
+        "efeito": "madeira",
+        "volume": 0.13
+      }
+    ]
+  }
+}

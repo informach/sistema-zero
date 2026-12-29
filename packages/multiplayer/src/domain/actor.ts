@@ -78,3 +78,23 @@ export function actorDisplayLabel(actor: MultiplayerActor): string {
   }
   return 'Adulto da família'
 }
+
+/**
+ * MP-45/MP-46: o primeiro nome público do adulto de outra família (o que quem abriu a sala vê no
+ * pedido e na lista dos lugares), do nome de exibição que a borda injetou. Sem nome, `null`: o
+ * pedido não nasce (a tela pede para completar o nome na Conta).
+ */
+export function actorFirstName(actor: MultiplayerActor): string | null {
+  const raw = actor.edge?.['x-auth-profile-name']
+  if (!raw) return null
+  let name = raw
+  try {
+    name = decodeURIComponent(raw)
+  } catch {}
+  const first = name
+    .replace(/[\p{Cc}\p{Cf}]/gu, '')
+    .trim()
+    .split(/\s+/u)[0]
+    ?.slice(0, 60)
+  return first ? first : null
+}

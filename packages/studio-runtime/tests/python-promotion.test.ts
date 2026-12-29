@@ -46,7 +46,10 @@ import {
   setPinnedPygameWheelForTests,
   verifyPythonPromotionPlan,
 } from '../scripts/python-promotion-plan'
-import { uploadPythonPromotion } from '../scripts/python-promotion-r2'
+import {
+  restorePublishedPythonDistribution,
+  uploadPythonPromotion,
+} from '../scripts/python-promotion-r2'
 import { sha256 } from '../src/artifacts'
 import { fixturePygameWheel, pythonDistributionFixture } from './python-distribution-fixture'
 
@@ -1387,4 +1390,131 @@ test('a catalog upload failure preserves complete runtime objects and retry publ
   expect(f.storage.counts().puts).toBe(puts + 1)
   expect(f.storage.objects.has(plan.workerCatalog.key)).toBe(true)
   expect(disposed).toBe(2)
+})
+
+test('an expired artifact is restored only by reading the published bytes, reproducing the same plan', async () => {
+  const f = await fixture()
+  const plan = await preparePythonPromotion(f.input)
+  let connections = 0
+  const connect = async (configPath: string) => {
+    connections++
+    const config = JSON.parse(await readFile(configPath, 'utf8'))
+    expect(config.r2_buckets).toEqual([
+      { binding: 'PYTHON_RUNTIME', bucket_name: f.input.target.bucketName, remote: true },
+    ])
+    return { env: { PYTHON_RUNTIME: f.storage.bucket }, dispose: async () => {} }
+  }
+  await uploadPythonPromotion(plan, plan.planSha256, connect)
+  const puts = f.storage.counts().puts
+  const pinned = {
+    environment: 'staging' as const,
+    target: {
+      accountId: f.input.target.accountId,
+      bucketName: 'sistemazero-studio-artifacts-staging' as const,
+    },
+    workerCatalogSha256: plan.workerCatalog.sha256,
+    runtimeManifestSha256: plan.deployment.release.manifestSha256,
+    distributionSha256: f.input.distribution.sha256,
+    markerSha256: plan.markerSha256,
+    directory: f.directory,
+  }
+  // The artifact is gone: the same path is rebuilt from the bucket alone.
+  await rm(f.directory, { recursive: true, force: true })
+  const receipt = await restorePublishedPythonDistribution(pinned, connect)
+  expect(f.storage.counts().puts).toBe(puts)
+  expect(receipt).toMatchObject({
+    environment: 'staging',
+    bucketName: 'sistemazero-studio-artifacts-staging',
+    releaseManifestSha256: plan.deployment.release.manifestSha256,
+    distributionSha256: f.input.distribution.sha256,
+    markerSha256: plan.markerSha256,
+    files: f.distribution.files.length,
+  })
+  // The publisher's own reproduction accepts the restored bytes with the identical plan hash,
+  // and publishing them again writes nothing new.
+  expect((await verifyPythonPromotionPlan(plan, plan.planSha256)).planSha256).toBe(plan.planSha256)
+  await uploadPythonPromotion(plan, plan.planSha256, connect)
+  expect(f.storage.counts().puts).toBe(puts)
+  expect(connections).toBe(3)
+})
+
+test('restoring the published SDK refuses any byte, marker, catalog or destination divergence', async () => {
+  const f = await fixture()
+  const plan = await preparePythonPromotion(f.input)
+  let connections = 0
+  const connect = async () => {
+    connections++
+    return { env: { PYTHON_RUNTIME: f.storage.bucket }, dispose: async () => {} }
+  }
+  await uploadPythonPromotion(plan, plan.planSha256, connect)
+  const puts = f.storage.counts().puts
+  const fresh = async () => {
+    const root = await mkdtemp(join(tmpdir(), 'sz-python-promotion-'))
+    directories.push(root)
+    return join(root, 'python', f.input.distribution.sha256)
+  }
+  const pinned = {
+    environment: 'staging' as const,
+    target: {
+      accountId: f.input.target.accountId,
+      bucketName: 'sistemazero-studio-artifacts-staging' as const,
+    },
+    workerCatalogSha256: plan.workerCatalog.sha256,
+    runtimeManifestSha256: plan.deployment.release.manifestSha256,
+    distributionSha256: f.input.distribution.sha256,
+    markerSha256: plan.markerSha256,
+  }
+  // Destination and bucket checks happen before any connection.
+  await expect(
+    restorePublishedPythonDistribution({ ...pinned, directory: f.directory }, connect),
+  ).rejects.toThrow('já existe')
+  await expect(
+    restorePublishedPythonDistribution(
+      {
+        ...pinned,
+        target: { ...pinned.target, bucketName: 'sistemazero-studio-artifacts' },
+        directory: await fresh(),
+      },
+      connect,
+    ),
+  ).rejects.toThrow('bucket')
+  expect(connections).toBe(1)
+  for (const [field, message] of [
+    ['workerCatalogSha256', 'Catálogo Python indisponível'],
+    ['runtimeManifestSha256', 'release fixada'],
+    ['distributionSha256', 'distribuição fixada'],
+    ['markerSha256', 'distribuição fixada'],
+  ] as const)
+    await expect(
+      restorePublishedPythonDistribution(
+        { ...pinned, [field]: 'e'.repeat(64), directory: await fresh() },
+        connect,
+      ),
+    ).rejects.toThrow(message)
+  // A changed byte under the same metadata checksum is caught by hashing what arrives.
+  const frame = f.storage.objects.get(`${plan.prefix}files/frame.html`)!
+  frame.bytes[0] = frame.bytes[0]! ^ 1
+  await expect(
+    restorePublishedPythonDistribution({ ...pinned, directory: await fresh() }, connect),
+  ).rejects.toThrow()
+  frame.bytes[0] = frame.bytes[0]! ^ 1
+  // Without the completion marker the original upload never finished: nothing is restored.
+  const marker = f.storage.objects.get(`${plan.prefix}complete.json`)!
+  f.storage.objects.delete(`${plan.prefix}complete.json`)
+  await expect(
+    restorePublishedPythonDistribution({ ...pinned, directory: await fresh() }, connect),
+  ).rejects.toThrow('ausente')
+  f.storage.objects.set(`${plan.prefix}complete.json`, marker)
+  // A missing file fails too; restoring only reads.
+  const worker = f.storage.objects.get(`${plan.prefix}files/worker.mjs`)!
+  f.storage.objects.delete(`${plan.prefix}files/worker.mjs`)
+  await expect(
+    restorePublishedPythonDistribution({ ...pinned, directory: await fresh() }, connect),
+  ).rejects.toThrow('ausente')
+  f.storage.objects.set(`${plan.prefix}files/worker.mjs`, worker)
+  expect(
+    (await restorePublishedPythonDistribution({ ...pinned, directory: await fresh() }, connect))
+      .distributionSha256,
+  ).toBe(f.input.distribution.sha256)
+  expect(f.storage.counts().puts).toBe(puts)
 })

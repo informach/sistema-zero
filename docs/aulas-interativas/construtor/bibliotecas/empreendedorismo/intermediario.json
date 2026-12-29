@@ -1,0 +1,1043 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.empreendedorismo",
+  "key": "empreendedorismo-construtor-intermediario",
+  "contentVersion": 2,
+  "library": {
+    "slug": "empreendedorismo-construtor-intermediario",
+    "title": "Empreendedorismo · Construtor · Intermediário",
+    "description": "Ajuste a produção à procura e pague os ingredientes.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "O custo do suco",
+      "invitation": "Ajuste a produção à procura e pague os ingredientes.",
+      "label": "Oficina de Ideias · 2 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.empreendedorismo",
+      "key": "ct.oficina.4",
+      "contentVersion": 2,
+      "content": {
+        "title": "A compra de limões",
+        "description": "Calcular o gasto de produção.",
+        "objectives": [
+          {
+            "key": "oficina",
+            "observableResult": "Calcular o gasto de produção.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA25",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Cada copo preparado usa ingredientes, mesmo quando sobra."
+        ],
+        "professionalGuidance": [
+          "Compare as estratégias usadas nas três rodadas. Cada copo preparado usa ingredientes, mesmo quando sobra.",
+          "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
+        ],
+        "variants": [
+          {
+            "key": "oficina",
+            "title": "Testar uma ideia",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma solução, testar e ajustar conforme o resultado.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": [
+              "Ouça a orientação e teste outra ideia quando precisar.",
+              "Cada copo preparado usa ingredientes, mesmo quando sobra."
+            ],
+            "alternatives": ["Ouvir o pedido e usar os botões da tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · A compra de limões",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                    "hints": ["Cada copo preparado usa ingredientes, mesmo quando sobra."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-ct-s12-1",
+                      "band": "construtor",
+                      "title": "A compra de limões",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                      "help": "Cada copo preparado usa ingredientes, mesmo quando sobra.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "A compra de limões",
+                          "app": "Oficina de Ideias",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                          "tip": "Cada copo preparado usa ingredientes, mesmo quando sobra.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 1,
+                        "scenario": 12
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-ct-s12-1",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Mude uma escolha e toque em Conferir."
+                        }
+                      ],
+                      "example": [["oficina", "14,3,0"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ct.oficina.4",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.oficina.4:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · A compra de limões",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                    "hints": ["Cada copo preparado usa ingredientes, mesmo quando sobra."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-ct-s12-2",
+                      "band": "construtor",
+                      "title": "A compra de limões",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                      "help": "Cada copo preparado usa ingredientes, mesmo quando sobra.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "A compra de limões",
+                          "app": "Oficina de Ideias",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                          "tip": "Cada copo preparado usa ingredientes, mesmo quando sobra.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 2,
+                        "scenario": 12
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-ct-s12-2",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Mude uma escolha e toque em Conferir."
+                        }
+                      ],
+                      "example": [["oficina", "8,3,0"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ct.oficina.4",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.oficina.4:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · A compra de limões",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                    "hints": ["Cada copo preparado usa ingredientes, mesmo quando sobra."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-ct-s12-3",
+                      "band": "construtor",
+                      "title": "A compra de limões",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                      "help": "Cada copo preparado usa ingredientes, mesmo quando sobra.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "A compra de limões",
+                          "app": "Oficina de Ideias",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                          "tip": "Cada copo preparado usa ingredientes, mesmo quando sobra.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 3,
+                        "scenario": 12
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-ct-s12-3",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Mude uma escolha e toque em Conferir."
+                        }
+                      ],
+                      "example": [["oficina", "13,3,0"]],
+                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ct.oficina.4",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.oficina.4:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "A compra de limões",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Calcular o gasto de produção.",
+              "objective": "Calcular o gasto de produção.",
+              "prerequisites": ["Ter praticado o nível Básico."],
+              "supports": [
+                "Ouça a orientação e teste outra ideia quando precisar.",
+                "Cada copo preparado usa ingredientes, mesmo quando sobra."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "empreendedorismo",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.empreendedorismo",
+          "sourceKey": "ct.oficina.4",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["empreendedorismo-construtor"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.empreendedorismo",
+      "key": "ct.oficina.5",
+      "contentVersion": 2,
+      "content": {
+        "title": "Uma nova receita",
+        "description": "Rever o preço diante do custo.",
+        "objectives": [
+          {
+            "key": "oficina",
+            "observableResult": "Rever o preço diante do custo.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA25",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Compare o preço cobrado com o gasto para preparar um copo."
+        ],
+        "professionalGuidance": [
+          "Compare as estratégias usadas nas três rodadas. Compare o preço cobrado com o gasto para preparar um copo.",
+          "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
+        ],
+        "variants": [
+          {
+            "key": "oficina",
+            "title": "Testar uma ideia",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma solução, testar e ajustar conforme o resultado.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": [
+              "Ouça a orientação e teste outra ideia quando precisar.",
+              "Compare o preço cobrado com o gasto para preparar um copo."
+            ],
+            "alternatives": ["Ouvir o pedido e usar os botões da tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Uma nova receita",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                    "hints": ["Compare o preço cobrado com o gasto para preparar um copo."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-ct-s13-1",
+                      "band": "construtor",
+                      "title": "Uma nova receita",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                      "help": "Compare o preço cobrado com o gasto para preparar um copo.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Uma nova receita",
+                          "app": "Oficina de Ideias",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                          "tip": "Compare o preço cobrado com o gasto para preparar um copo.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 1,
+                        "scenario": 13
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-ct-s13-1",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Mude uma escolha e toque em Conferir."
+                        }
+                      ],
+                      "example": [["oficina", "8,3,0"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ct.oficina.5",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.oficina.5:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Uma nova receita",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                    "hints": ["Compare o preço cobrado com o gasto para preparar um copo."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-ct-s13-2",
+                      "band": "construtor",
+                      "title": "Uma nova receita",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                      "help": "Compare o preço cobrado com o gasto para preparar um copo.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Uma nova receita",
+                          "app": "Oficina de Ideias",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                          "tip": "Compare o preço cobrado com o gasto para preparar um copo.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 2,
+                        "scenario": 13
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-ct-s13-2",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Mude uma escolha e toque em Conferir."
+                        }
+                      ],
+                      "example": [["oficina", "13,3,0"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ct.oficina.5",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.oficina.5:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Uma nova receita",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                    "hints": ["Compare o preço cobrado com o gasto para preparar um copo."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-ct-s13-3",
+                      "band": "construtor",
+                      "title": "Uma nova receita",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                      "help": "Compare o preço cobrado com o gasto para preparar um copo.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Uma nova receita",
+                          "app": "Oficina de Ideias",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                          "tip": "Compare o preço cobrado com o gasto para preparar um copo.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 3,
+                        "scenario": 13
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-ct-s13-3",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Mude uma escolha e toque em Conferir."
+                        }
+                      ],
+                      "example": [["oficina", "7,3,0"]],
+                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ct.oficina.5",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.oficina.5:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Uma nova receita",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Rever o preço diante do custo.",
+              "objective": "Rever o preço diante do custo.",
+              "prerequisites": ["Ter praticado o nível Básico."],
+              "supports": [
+                "Ouça a orientação e teste outra ideia quando precisar.",
+                "Compare o preço cobrado com o gasto para preparar um copo."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "empreendedorismo",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.empreendedorismo",
+          "sourceKey": "ct.oficina.5",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["empreendedorismo-construtor"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.empreendedorismo",
+      "key": "ct.oficina.6",
+      "contentVersion": 2,
+      "content": {
+        "title": "Caixa do dia",
+        "description": "Distinguir lucro e receita.",
+        "objectives": [
+          {
+            "key": "oficina",
+            "observableResult": "Distinguir lucro e receita.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA25",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Tire o gasto com todos os copos do dinheiro recebido."
+        ],
+        "professionalGuidance": [
+          "Compare as estratégias usadas nas três rodadas. Tire o gasto com todos os copos do dinheiro recebido.",
+          "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
+        ],
+        "variants": [
+          {
+            "key": "oficina",
+            "title": "Testar uma ideia",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma solução, testar e ajustar conforme o resultado.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": [
+              "Ouça a orientação e teste outra ideia quando precisar.",
+              "Tire o gasto com todos os copos do dinheiro recebido."
+            ],
+            "alternatives": ["Ouvir o pedido e usar os botões da tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Caixa do dia",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                    "hints": ["Tire o gasto com todos os copos do dinheiro recebido."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-ct-s14-1",
+                      "band": "construtor",
+                      "title": "Caixa do dia",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                      "help": "Tire o gasto com todos os copos do dinheiro recebido.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Caixa do dia",
+                          "app": "Oficina de Ideias",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                          "tip": "Tire o gasto com todos os copos do dinheiro recebido.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 1,
+                        "scenario": 14
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-ct-s14-1",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Mude uma escolha e toque em Conferir."
+                        }
+                      ],
+                      "example": [["oficina", "13,3,0"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ct.oficina.6",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.oficina.6:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Caixa do dia",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                    "hints": ["Tire o gasto com todos os copos do dinheiro recebido."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-ct-s14-2",
+                      "band": "construtor",
+                      "title": "Caixa do dia",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                      "help": "Tire o gasto com todos os copos do dinheiro recebido.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Caixa do dia",
+                          "app": "Oficina de Ideias",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                          "tip": "Tire o gasto com todos os copos do dinheiro recebido.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 2,
+                        "scenario": 14
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-ct-s14-2",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Mude uma escolha e toque em Conferir."
+                        }
+                      ],
+                      "example": [["oficina", "7,3,0"]],
+                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ct.oficina.6",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.oficina.6:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Caixa do dia",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                    "hints": ["Tire o gasto com todos os copos do dinheiro recebido."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "of-ct-s14-3",
+                      "band": "construtor",
+                      "title": "Caixa do dia",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                      "help": "Tire o gasto com todos os copos do dinheiro recebido.",
+                      "apps": ["Oficina de Ideias"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Caixa do dia",
+                          "app": "Oficina de Ideias",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                          "tip": "Tire o gasto com todos os copos do dinheiro recebido.",
+                          "done": [
+                            {
+                              "key": "oficina"
+                            }
+                          ]
+                        }
+                      ],
+                      "workshop": {
+                        "round": 3,
+                        "scenario": 14
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "of-ct-s14-3",
+                      "rules": [
+                        {
+                          "key": "oficina",
+                          "accept": ["sim"],
+                          "hint": "Mude uma escolha e toque em Conferir."
+                        }
+                      ],
+                      "example": [["oficina", "12,3,0"]],
+                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ct.oficina.6",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.oficina.6:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Caixa do dia",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Distinguir lucro e receita.",
+              "objective": "Distinguir lucro e receita.",
+              "prerequisites": ["Ter praticado o nível Básico."],
+              "supports": [
+                "Ouça a orientação e teste outra ideia quando precisar.",
+                "Tire o gasto com todos os copos do dinheiro recebido."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "empreendedorismo",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.empreendedorismo",
+          "sourceKey": "ct.oficina.6",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["empreendedorismo-construtor"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    }
+  ]
+}

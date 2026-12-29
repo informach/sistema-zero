@@ -122,7 +122,7 @@ const BNCC =
   'https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf'
 
 /** A versão que o Admin compara: sobe a cada mudança no texto ou nas regras já publicadas. */
-export const VERSAO_DO_CONTEUDO = 4
+export const VERSAO_DO_CONTEUDO = 5
 
 function atividade(faixa: Faixa, p: Parada, k: number, j: number, i: number, origem: string) {
   const f = FAIXA[faixa]
@@ -142,7 +142,7 @@ function atividade(faixa: Faixa, p: Parada, k: number, j: number, i: number, ori
     key: chave,
     contentVersion: VERSAO_DO_CONTEUDO,
     content: {
-      title: `Laboratório · ${p.nome}`,
+      title: `Laboratório ${i + 1} · ${p.nome}`,
       description: p.sobre,
       objectives: [
         {
@@ -212,7 +212,7 @@ function atividade(faixa: Faixa, p: Parada, k: number, j: number, i: number, ori
       ],
       record: {
         levels: f.anos[k],
-        ...(f.idades ? { suggestedAges: f.idades } : {}),
+        suggestedAges: f.idades ?? null,
         primaryArea: area,
         secondaryAreas: [],
         ageBand: faixa,

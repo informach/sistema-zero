@@ -186,43 +186,44 @@ export function Pecas({
         <ZappyOuvirButton textos={[`${convite}.`, ...tiposEmVoz]} compacto />
         {faixa === 'explorador' ? quais : null}
       </div>
-      {!naFaisca && (partes.length > 1 || kinds.length > 1) ? (
-        <div className="kz-linha flex-wrap">
-          {partes.length > 1 ? (
+      <div className="kz-filtros-personagem contents">
+        {!naFaisca && (partes.length > 1 || kinds.length > 1) ? (
+          <div className="kz-linha flex-wrap">
+            {partes.length > 1 ? (
+              <Abas
+                rotulo="Qual parte"
+                className="kz-partes-do-personagem"
+                abas={partes.map((id) => ({ id, nome: PARTES_DO_PERSONAGEM[id].nome }))}
+                aberta={tab.id}
+                onAbrir={editor.chooseTab}
+              />
+            ) : null}
+            {kinds.length > 1 && kind ? (
+              <Filtro
+                rotulo="Tipos"
+                emLista={partes.length > 1}
+                opcoes={kinds.map((k) => ({ id: k.id, nome: k.label }))}
+                aberta={kind.id}
+                onAbrir={editor.chooseKind}
+              />
+            ) : null}
+          </div>
+        ) : null}
+        {desde(faixa, 'construtor') ? (
+          <div className="kz-linha flex-wrap">
+            <span className="kz-apoio" aria-hidden>
+              Peças de
+            </span>
             <Abas
-              rotulo="Qual parte"
-              className="kz-partes-do-personagem"
-              abas={partes.map((id) =>
-                faixa === 'explorador' ? comPeca(id) : { id, nome: PARTES_DO_PERSONAGEM[id].nome },
-              )}
-              aberta={tab.id}
-              onAbrir={editor.chooseTab}
+              rotulo="Peças de"
+              className="kz-abas--naturais"
+              abas={AVATAR_FILTERS.map((f) => ({ id: f.id, nome: f.label }))}
+              aberta={editor.filter ?? 'all'}
+              onAbrir={editor.chooseFilter}
             />
-          ) : null}
-          {kinds.length > 1 && kind ? (
-            <Filtro
-              rotulo="Tipos"
-              emLista={partes.length > 1}
-              opcoes={kinds.map((k) => ({ id: k.id, nome: k.label }))}
-              aberta={kind.id}
-              onAbrir={editor.chooseKind}
-            />
-          ) : null}
-        </div>
-      ) : null}
-      {desde(faixa, 'construtor') ? (
-        <div className="kz-linha flex-wrap">
-          <span className="kz-apoio" aria-hidden>
-            Peças de
-          </span>
-          <Abas
-            rotulo="Peças de"
-            abas={AVATAR_FILTERS.map((f) => ({ id: f.id, nome: f.label }))}
-            aberta={editor.filter ?? 'all'}
-            onAbrir={editor.chooseFilter}
-          />
-        </div>
-      ) : null}
+          </div>
+        ) : null}
+      </div>
       {festa ? <RoupasDaFesta editor={editor} festa={festa} /> : null}
       <div className="kz-rola">
         {itens.length > 0 && itens.every((item) => item.swatch && item.owned) ? (

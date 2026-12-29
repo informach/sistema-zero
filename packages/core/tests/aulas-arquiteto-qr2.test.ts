@@ -287,7 +287,7 @@ const PASSO: Readonly<
   >
 > = {
   '14-1': {
-    prever: 'A reta AB é menor que 12 + 16?',
+    prever: 'São 12 para o lado e 16 para cima. O caminho reto de A a B é menor que 28?',
     previsao: 0,
     titulo: 'A solução de um colega para B = (12, 16)',
     pergunta: 'Como fica a linha 3 certa?',
@@ -377,7 +377,7 @@ const PASSO: Readonly<
     },
   },
   '18-2': {
-    prever: 'Base maior (48), mesma altura. O volume passa de 20?',
+    prever: 'Base de área 48 e altura 2. O volume da pirâmide passa de 20?',
     previsao: 0,
     titulo: 'Outra solução, para base 48 e altura 2',
     pergunta: 'Como fica a linha 3 certa?',
@@ -395,7 +395,7 @@ const PASSO: Readonly<
     },
   },
   '20-1': {
-    prever: 'Tirar duas A seguidas é mais ou menos provável que tirar uma A?',
+    prever: 'Há 2 A e 5 B. Sem devolver, tirar duas A é mais ou menos provável que tirar uma?',
     previsao: 1,
     titulo: 'A solução de um colega para 2 A e 5 B',
     pergunta: 'Como fica a linha 3 certa?',
@@ -413,7 +413,7 @@ const PASSO: Readonly<
     },
   },
   '20-2': {
-    prever: '4 A e 4 B, metade de cada. A chance de duas A é 1/4?',
+    prever: 'Com 4 A e 4 B, sem devolver, a chance de duas A seguidas é 1/4?',
     previsao: 1,
     titulo: 'Outra solução, para 4 A e 4 B',
     pergunta: 'O que está errado na linha 2?',
@@ -539,7 +539,7 @@ const PASSO: Readonly<
     },
   },
   '25-1': {
-    prever: 'A mediana vai ser um dos três números?',
+    prever: 'Os valores são 13, 6 e 8. A mediana vai ser um desses números?',
     previsao: 0,
     titulo: 'A solução de um colega para 6, 8 e 13',
     pergunta: 'Como fica a linha 3 certa?',
@@ -557,7 +557,7 @@ const PASSO: Readonly<
     },
   },
   '25-2': {
-    prever: 'Se o 13 virar 31, o que muda mais?',
+    prever: 'Nos valores 6, 8 e 13, se o 13 virar 31, o que muda mais?',
     previsao: 1,
     titulo: 'Outra solução, quando o 13 vira 31',
     pergunta: 'O que está errado na linha 2?',

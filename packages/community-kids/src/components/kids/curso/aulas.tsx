@@ -168,6 +168,7 @@ export function AsAulas(dados: DadosDasAulas) {
         jovem ? (
           <Abas
             rotulo="Visualização das aulas"
+            className="kz-abas--naturais"
             abas={[
               { id: 'path', nome: 'Caminho', icone: Route },
               { id: 'list', nome: 'Lista', icone: List },

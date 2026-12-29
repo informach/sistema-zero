@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue cada aplicação a quem fica devendo. Uma peça sobra.",
+                "prompt": "Ligue cada aplicação a quem deve o dinheiro. Uma peça sobra.",
                 "hints": [
                   "A empresa oferece duas relações diferentes. Separe a participação.",
                   "Ser credor e ser dono de uma parte são relações diferentes."
@@ -79,7 +79,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Some os depósitos e separe o que fica dentro e acima do limite.",
+                "prompt": "Some os depósitos. Separe o valor coberto no exemplo e o que fica acima do limite. Uma peça sobra.",
                 "hints": [
                   "Confira se os dois bancos são do mesmo grupo antes de aplicar o limite.",
                   "Compare o grupo financeiro, além das marcas comerciais."

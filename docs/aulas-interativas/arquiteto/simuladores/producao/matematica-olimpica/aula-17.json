@@ -1,0 +1,498 @@
+{
+  "aula": 17,
+  "titulo": "Relações geométricas que explicam a figura",
+  "manifesto": "cursos/matematica-olimpica/17-geometria-plana.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O Dedé está montando no Estúdio uma arena de sete lados para o jogo dele, e quer conferir os ângulos que digitou em cada canto. [engaging, energetic, conversational voice] Para isso, ele precisa saber quanto os sete ângulos internos somam, sem medir um por um. [confident, clear, unhurried voice] Cada lado dá um triângulo, então são sete de cento e oitenta. [curious] Como pôr essa hipótese à prova antes de usar no jogo? [short pause] [confident, clear, unhurried voice] Um bom teste é um caso em que a resposta já se sabe: o retângulo. Os quatro cantos retos somam trezentos e sessenta graus; pela hipótese, seriam quatro triângulos, setecentos e vinte. [pleased, lively voice] A hipótese não resistiu. Uma diagonal corta o retângulo em dois triângulos, e dois vezes cento e oitenta dá os trezentos e sessenta. [engaging, energetic, conversational voice] Na arena, de um canto só, as diagonais vão para todos os cantos, menos ele mesmo e os dois vizinhos: quatro diagonais, cinco triângulos. [confident, clear, unhurried voice] Com n lados, saem n menos três diagonais e n menos dois triângulos. A soma é n menos dois, vezes cento e oitenta: o n é o número de lados, o n menos dois conta os triângulos e o cento e oitenta é a soma de cada um. [thoughtful] Um cuidado: o corte por um canto qualquer vale quando nenhum canto aponta para dentro; senão, uma diagonal pode sair da figura. [upbeat, encouraging voice] Explique em voz alta, para o Dedé, o que o n menos dois conta e por que a arena não tem sete triângulos. [short pause] Sete menos dois dá cinco triângulos, partindo de um vértice.",
+      "cena": {
+        "clipe": "video-17-ideia",
+        "aula": 17,
+        "titulo": "Um triângulo por lado?",
+        "duracaoEstimadaS": 108,
+        "elenco": ["helena", "dede-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto"
+        },
+        "cenario": "quarto-do-dede-arquiteto",
+        "objetos": [
+          "notebook",
+          "arena-de-sete-lados",
+          "quadro-de-investigacao",
+          "retangulo-de-teste",
+          "diagonal",
+          "triangulo-pintado",
+          "notacao"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé está montando no Estúdio uma arena de sete lados para o jogo dele, e quer conferir os ângulos que digitou em cada canto.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Para isso, ele precisa saber quanto os sete ângulos internos somam, sem medir um por um.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-investigacao"
+          },
+          {
+            "ancora": "Cada lado dá um triângulo, então são sete de cento e oitenta.",
+            "plano": "medio",
+            "alvo": "dede-arquiteto"
+          },
+          {
+            "ancora": "Como pôr essa hipótese à prova antes de usar no jogo?",
+            "plano": "detalhe",
+            "alvo": "teste"
+          },
+          {
+            "ancora": "Um bom teste é um caso em que a resposta já se sabe: o retângulo.",
+            "plano": "comparacao",
+            "alvo": "teste"
+          },
+          {
+            "ancora": "A hipótese não resistiu.",
+            "plano": "detalhe",
+            "alvo": "teste"
+          },
+          {
+            "ancora": "Explique em voz alta, para o Dedé, o que o n menos dois conta e por que a arena não tem sete triângulos.",
+            "plano": "conjunto",
+            "alvo": "arena"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé está montando no Estúdio uma arena de sete lados para o jogo dele, e quer conferir os ângulos que digitou em cada canto.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; ele sentado à escrivaninha, de frente para o notebook; na tela, a planta de uma arena de 7 lados com um número em cada canto. Helena à esquerda."
+          },
+          {
+            "ancora": "O Dedé está montando no Estúdio uma arena de sete lados para o jogo dele, e quer conferir os ângulos que digitou em cada canto.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé está montando no Estúdio uma arena de sete lados para o jogo dele, e quer conferir os ângulos que digitou em cada canto.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Para isso, ele precisa saber quanto os sete ângulos internos somam, sem medir um por um.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de investigação aparece ao lado do notebook com as três áreas fixas; na área Problema, a arena de 7 lados e “soma dos ângulos internos?”."
+          },
+          {
+            "ancora": "Cada lado dá um triângulo, então são sete de cento e oitenta.",
+            "alvo": "dede-arquiteto",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé fala, sentado de frente para o quadro de investigação; na área Hipótese aparece “7 lados → 7 triângulos → 7 × 180°?”; nada mais se mexe."
+          },
+          {
+            "ancora": "Cada lado dá um triângulo, então são sete de cento e oitenta.",
+            "alvo": "dede-arquiteto",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Como pôr essa hipótese à prova antes de usar no jogo?",
+            "alvo": "teste",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Teste, vazia, pulsa."
+          },
+          {
+            "ancora": "Como pôr essa hipótese à prova antes de usar no jogo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Um bom teste é um caso em que a resposta já se sabe: o retângulo.",
+            "alvo": "teste",
+            "mecanismo": "comparar",
+            "detalhe": "Na área Teste, um retângulo com os 4 cantos retos marcados; ao lado, na mesma escala: 4 × 90° = 360° e 4 × 180° = 720°, este com um traço vermelho."
+          },
+          {
+            "ancora": "A hipótese não resistiu.",
+            "alvo": "teste",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Uma diagonal atravessa o retângulo; os dois triângulos se pintam; 2 × 180° = 360° aparece com contorno verde."
+          },
+          {
+            "ancora": "A hipótese não resistiu.",
+            "alvo": "dede-arquiteto",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "Na arena, de um canto só, as diagonais vão para todos os cantos, menos ele mesmo e os dois vizinhos: quatro diagonais, cinco triângulos.",
+            "alvo": "arena",
+            "mecanismo": "contar",
+            "detalhe": "A arena de 7 lados grande; um canto fica amarelo; as diagonais saem dele uma de cada vez para os cantos não vizinhos, e os triângulos se pintam e se numeram de 1 a 5."
+          },
+          {
+            "ancora": "Com n lados, saem n menos três diagonais e n menos dois triângulos.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da arena, (n − 2) × 180°; sob o n, “lados”; sob o n − 2, “triângulos de um canto”; sob o 180°, “soma de cada triângulo”."
+          },
+          {
+            "ancora": "Um cuidado: o corte por um canto qualquer vale quando nenhum canto aponta para dentro; senão, uma diagonal pode sair da figura.",
+            "alvo": "limite",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado, uma figura em forma de seta, com um canto para dentro; uma diagonal tracejada sai dela e fica vermelha."
+          },
+          {
+            "ancora": "Explique em voz alta, para o Dedé, o que o n menos dois conta e por que a arena não tem sete triângulos.",
+            "alvo": "arena",
+            "mecanismo": "contorno",
+            "detalhe": "Volta à arena com as 4 diagonais e a notação embaixo, parada."
+          },
+          {
+            "ancora": "Explique em voz alta, para o Dedé, o que o n menos dois conta e por que a arena não tem sete triângulos.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique em voz alta, para o Dedé, o que o n menos dois conta e por que a arena não tem sete triângulos.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a arena de sete lados com as quatro diagonais de um canto e a notação (n − 2) × 180° embaixo, parada, enquanto quem assiste explica o que o n menos dois conta"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O grêmio vai montar um painel de mosaico com peças de seis lados, e o Dedé e a Debinha precisam dos ângulos de cada peça para o corte. [engaging, energetic, conversational voice] O Dedé pôs um ponto no centro e ligou aos seis cantos. Ele escreveu a solução em linhas. [curious] A linha três está certa? Que critério confere? [short pause] [reassuring, encouraging voice] O critério: cada ângulo somado tem de ser um ângulo da peça. Os ângulos em volta do centro formam uma volta inteira e não são cantos da peça; por isso saem os trezentos e sessenta. [engaging, energetic, conversational voice] A Debinha partiu de um canto: três diagonais, quatro triângulos, o mesmo resultado. [curious] O que cada estratégia deixa ver que a outra esconde? [short pause] [pleased, lively voice] A do centro mostra que cada lado ganha um triângulo, mas cobra a volta do meio. A da Debinha mostra por que um lado a mais é um triângulo a mais, sem correção. E as duas contas são a mesma: n vezes cento e oitenta, menos trezentos e sessenta, é igual a n menos dois, vezes cento e oitenta.\n\n[engaging, energetic, conversational voice] Num quadrado dou quatro giros de noventa graus para completar uma volta. Esse giro é externo. Vou observar o que muda em outro polígono regular. Agora vamos testar uma segunda ideia. Com o centro em A, abro o compasso até B. Marco essa mesma distância na borda, repito a marcação até fechar e ligo as marcas consecutivas.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: as diagonais de um canto, contar os triângulos e cento e oitenta para cada um. [engaging, energetic, conversational voice] No jogo, o polígono é um decágono, de dez lados, com um canto amarelo. [curious] Antes de traçar, faça a sua aposta: quantos triângulos saem de um canto do decágono? Dez, um por lado, menos ou mais? [short pause] [upbeat, encouraging voice] Experimente e revise seu plano. No desafio de Geometria, registre duas versões e explique o que mudou.",
+      "cena": {
+        "clipe": "video-17-ideia-1",
+        "aula": 17,
+        "titulo": "Do centro ou de um canto",
+        "duracaoEstimadaS": 138,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "sala-do-gremio",
+        "objetos": [
+          "painel-de-mosaico",
+          "peca-de-seis-lados",
+          "solucao-em-linhas",
+          "diagonal",
+          "triangulo-pintado",
+          "cartao-do-plano",
+          "decagono-do-jogo",
+          "computador-aq-2-17-3",
+          "computador-aq-2-17-4"
+        ],
+        "planos": [
+          {
+            "ancora": "O grêmio vai montar um painel de mosaico com peças de seis lados, e o Dedé e a Debinha precisam dos ângulos de cada peça para o corte.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé pôs um ponto no centro e ligou aos seis cantos.",
+            "plano": "comparacao",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Num quadrado dou quatro giros de noventa graus para completar uma volta",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-17-3"
+          },
+          {
+            "ancora": "Com o centro em A, abro o compasso até B",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-17-4"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "No jogo, o polígono é um decágono, de dez lados, com um canto amarelo.",
+            "plano": "conjunto",
+            "alvo": "decagono-do-jogo"
+          },
+          {
+            "ancora": "No desafio de Geometria, registre duas versões e explique o que mudou.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O grêmio vai montar um painel de mosaico com peças de seis lados, e o Dedé e a Debinha precisam dos ângulos de cada peça para o corte.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do grêmio; na mesa, uma peça de mosaico de 6 lados e o esboço do painel; Dedé e Debinha de uniforme, um de cada lado. Helena à esquerda."
+          },
+          {
+            "ancora": "O grêmio vai montar um painel de mosaico com peças de seis lados, e o Dedé e a Debinha precisam dos ângulos de cada peça para o corte.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O grêmio vai montar um painel de mosaico com peças de seis lados, e o Dedé e a Debinha precisam dos ângulos de cada peça para o corte.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O grêmio vai montar um painel de mosaico com peças de seis lados, e o Dedé e a Debinha precisam dos ângulos de cada peça para o corte.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé pôs um ponto no centro e ligou aos seis cantos.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, o hexágono do Dedé com o centro ligado aos 6 cantos e 6 triângulos pintados; embaixo, a solução em linhas: “1. Do centro saem 6 triângulos.” “2. 6 × 180° = 1080°.” “3. Tiro a volta do centro: 1080° − 360° = 720°.”"
+          },
+          {
+            "ancora": "A linha três está certa?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a linha 3 pulsa."
+          },
+          {
+            "ancora": "A linha três está certa?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A linha três está certa?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O critério: cada ângulo somado tem de ser um ângulo da peça.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Os 6 ângulos em volta do centro se acendem e formam um círculo com “360°”; a linha 3 ganha um visto verde."
+          },
+          {
+            "ancora": "A Debinha partiu de um canto: três diagonais, quatro triângulos, o mesmo resultado.",
+            "alvo": "hexagono-da-debinha",
+            "mecanismo": "contar",
+            "detalhe": "Na metade direita, na mesma escala, o hexágono da Debinha com um canto amarelo e 3 diagonais; 4 triângulos pintados; 4 × 180° = 720°."
+          },
+          {
+            "ancora": "O que cada estratégia deixa ver que a outra esconde?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A do centro mostra que cada lado ganha um triângulo, mas cobra a volta do meio.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo das duas metades: n × 180° − 360° = (n − 2) × 180°, com 360° = 2 × 180° destacado; no hexágono da Debinha, um sétimo canto surge e um triângulo novo se pinta."
+          },
+          {
+            "ancora": "Num quadrado dou quatro giros de noventa graus para completar uma volta",
+            "alvo": "computador-aq-2-17-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Arquiteto. Mostrar Giro na esquina. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Use oito lados e giro de 40 graus. Use Testar. Mantenha oito lados e gire 45 graus. Use Testar. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Com o centro em A, abro o compasso até B",
+            "alvo": "computador-aq-2-17-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Geometria na mesa do Arquiteto. Mostrar Seis passos de compasso. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Escolha seis lados. Registre duas aberturas diferentes movendo B. Compare o lado com o raio. Escolha seis lados. Registre duas aberturas diferentes movendo B. Compare o lado com o raio. Registrar a versão, mudar um parâmetro e mostrar os resultados lado a lado em Minhas versões. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 17; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Diagonais de um canto”, “Contar triângulos”, “180 cada”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No jogo, o polígono é um decágono, de dez lados, com um canto amarelo.",
+            "alvo": "decagono-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o decágono com o canto do alto amarelo e nenhuma diagonal."
+          },
+          {
+            "ancora": "No jogo, o polígono é um decágono, de dez lados, com um canto amarelo.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de traçar, faça a sua aposta: quantos triângulos saem de um canto do decágono?",
+            "alvo": "decagono-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma diagonal aparece."
+          },
+          {
+            "ancora": "Antes de traçar, faça a sua aposta: quantos triângulos saem de um canto do decágono?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "No desafio de Geometria, registre duas versões e explique o que mudou.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na horta comunitária, o canteiro do meio tem cinco lados, e o Dedé vai cortar as tábuas da borda. Antes, ele calculou a soma dos ângulos internos e escreveu em linhas. [confident, clear, unhurried voice] Linha um: o canteiro tem cinco lados. Linha dois: do centro aos cinco cantos saem cinco triângulos. Linha três: a soma é cinco vezes cento e oitenta, novecentos graus. Linha quatro: a resposta, novecentos graus. [curious] Em que linha está a falha? [short pause] [reassuring, encouraging voice] Na linha três. Partir do centro vale, e a linha dois está certa. Só que cada ângulo somado precisa ser um ângulo do canteiro, e os cinco ângulos em volta do centro formam uma volta inteira, que não é canto nenhum. [confident, clear, unhurried voice] O Dedé tirou a volta: novecentos menos trezentos e sessenta, quinhentos e quarenta graus. Para conferir, a Debinha partiu de um canto: cinco menos dois, três triângulos, quinhentos e quarenta de novo. [upbeat, encouraging voice] Refaça em voz alta, como se fosse o Dedé: por que tirar os trezentos e sessenta, e por que as duas contas tinham de dar o mesmo? [short pause] A volta no centro não faz parte dos ângulos internos do pentágono.",
+      "cena": {
+        "clipe": "video-17-conferir",
+        "aula": 17,
+        "titulo": "Revisão com critério: a volta do centro",
+        "duracaoEstimadaS": 83,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "horta-comunitaria",
+        "objetos": ["canteiro-de-cinco-lados", "tabua-da-borda", "prancheta", "solucao-em-linhas"],
+        "planos": [
+          {
+            "ancora": "Na horta comunitária, o canteiro do meio tem cinco lados, e o Dedé vai cortar as tábuas da borda.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Linha um: o canteiro tem cinco lados.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O Dedé tirou a volta: novecentos menos trezentos e sessenta, quinhentos e quarenta graus.",
+            "plano": "comparacao",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Refaça em voz alta, como se fosse o Dedé: por que tirar os trezentos e sessenta, e por que as duas contas tinham de dar o mesmo?",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na horta comunitária, o canteiro do meio tem cinco lados, e o Dedé vai cortar as tábuas da borda.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Horta comunitária; no centro, um canteiro de 5 lados com as tábuas da borda soltas no chão; Dedé com uma prancheta, Debinha ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "Na horta comunitária, o canteiro do meio tem cinco lados, e o Dedé vai cortar as tábuas da borda.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na horta comunitária, o canteiro do meio tem cinco lados, e o Dedé vai cortar as tábuas da borda.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na horta comunitária, o canteiro do meio tem cinco lados, e o Dedé vai cortar as tábuas da borda.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Linha um: o canteiro tem cinco lados.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A prancheta do Dedé de perto; a solução em linhas: “1. 5 lados.” “2. Do centro, 5 triângulos.” “3. Soma: 5 × 180° = 900°.” “4. Resposta: 900°.”"
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Na linha três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 3 ganha um contorno laranja; no desenho do canteiro, os 5 ângulos em volta do centro se acendem e formam um círculo com “360°”."
+          },
+          {
+            "ancora": "O Dedé tirou a volta: novecentos menos trezentos e sessenta, quinhentos e quarenta graus.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "comparar",
+            "detalhe": "Ao lado da linha 3 riscada: 900° − 360° = 540°; à direita, o canteiro da Debinha com um canto amarelo, 2 diagonais e 3 triângulos: (5 − 2) × 180° = 540°; os dois 540° com contorno verde."
+          },
+          {
+            "ancora": "O Dedé tirou a volta: novecentos menos trezentos e sessenta, quinhentos e quarenta graus.",
+            "alvo": "dede-arquiteto",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "O Dedé tirou a volta: novecentos menos trezentos e sessenta, quinhentos e quarenta graus.",
+            "alvo": "debinha-arquiteto",
+            "pose": "apontar-e"
+          },
+          {
+            "ancora": "Refaça em voz alta, como se fosse o Dedé: por que tirar os trezentos e sessenta, e por que as duas contas tinham de dar o mesmo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Refaça em voz alta, como se fosse o Dedé: por que tirar os trezentos e sessenta, e por que as duas contas tinham de dar o mesmo?",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Refaça em voz alta, como se fosse o Dedé: por que tirar os trezentos e sessenta, e por que as duas contas tinham de dar o mesmo?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução do Dedé com a linha três riscada e as duas contas certas ao lado, parada enquanto quem assiste refaz em voz alta"
+      }
+    }
+  ]
+}

@@ -108,6 +108,36 @@ const molda =
   })
 
 describe('C3b: o rascunho da aula em casa do perfil assumido da escola', () => {
+  test('sair da aula durante a leitura local do Pinta evita consultar o rascunho depois', async () => {
+    const server = fakeServer()
+    const { cloud } = cloudWith(server)
+    const controller = new AbortController()
+    controller.abort(new Error('aula fechada'))
+    await expect(cloud.pinta?.peek(BLOCK, { signal: controller.signal })).rejects.toThrow(
+      'aula fechada',
+    )
+    expect(server.calls).toEqual([])
+  })
+
+  test('cancelar a consulta em andamento não interrompe a próxima abertura do Pinta', async () => {
+    const controller = new AbortController()
+    const server = fakeServer()
+    const signals: (AbortSignal | null | undefined)[] = []
+    const { cloud } = cloudWith({
+      ...server,
+      fetch: async (input, init) => {
+        signals.push(init?.signal)
+        return server.fetch(input, init)
+      },
+    })
+    const reading = cloud.pinta?.peek(BLOCK, { signal: controller.signal })
+    controller.abort(new Error('mudou de aula'))
+    await expect(reading).rejects.toThrow('mudou de aula')
+    expect(signals[0]).toBe(controller.signal)
+    expect(await cloud.pinta?.peek(BLOCK)).toBeNull()
+    expect(signals[1]).toBeUndefined()
+  })
+
   test('o rascunho guardado no tablet abre em casa: a mesma revisão, baixada pelo BFF do Kids', async () => {
     const scene = JSON.stringify({ kind: 'scene', name: 'do tablet' }),
       server = fakeServer({ revision: 3, document: scene }),

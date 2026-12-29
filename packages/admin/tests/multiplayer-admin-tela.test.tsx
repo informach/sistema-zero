@@ -206,3 +206,170 @@ describe('aba Denúncias', () => {
     await act(async () => root.unmount())
   })
 })
+
+describe('MP-48 (28/12): encerradas, direito e a fila das publicações', () => {
+  const PLAY = '0b6f3c1d-2e4a-4b5c-8d9e-0f1a2b3c4d5e'
+  const POST_ID = '7f8ca8ea-78e5-4e45-9f0d-4c235e82f125'
+  const sala = {
+    roomId: ROOM,
+    code: '5f1c2a90',
+    engineId: 'game-2d' as const,
+    projectId: null,
+    title: 'Coleta na floresta',
+    author: { profileId: ANA, accountId: SOUZA, audience: 'kids' as const },
+    hostProfileId: ANA,
+    players: 0,
+    capacity: 4 as const,
+    state: 'closed' as const,
+    openedAt: new Date(agora.getTime() - 60 * 60_000).toISOString(),
+    openReports: 0,
+    origin: { kind: 'publication' as const, publicationId: PLAY, revision: 'abcdef0123456789' },
+    closedAt: new Date(agora.getTime() - 5 * 60_000).toISOString(),
+    closeReason: 'access-ended',
+  }
+  const direito = {
+    roomId: ROOM,
+    code: '5f1c2a90',
+    author: sala.author,
+    open: false,
+    recorded: {
+      accessEnd: '2027-03-31T15:00:00.000Z',
+      recheckAt: null,
+      policyVersion: 2,
+      rightsEpoch: 0,
+      origin: 'publication',
+      space: 'public',
+      school: false,
+    },
+    current: {
+      state: 'ended',
+      endedAt: '2027-01-10T15:00:00.000Z',
+      saveUntil: '2027-02-09T15:00:00.000Z',
+      openUntil: '2027-04-10T15:00:00.000Z',
+      sources: ['family-plan'],
+    },
+    currentSkipped: null,
+    people,
+  }
+
+  function servir(plays: unknown) {
+    const chamadas: Chamada[] = []
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input)
+      const method = init?.method ?? 'GET'
+      chamadas.push({ url, method, body: init?.body ? JSON.parse(String(init.body)) : null })
+      if (method === 'POST') return Response.json({ ok: true })
+      if (url.includes('/rights')) return Response.json(direito)
+      if (url.includes('/reports'))
+        return Response.json({ reports: [], openCount: 0, nextCursor: null, people })
+      const page = { rooms: [sala], total: 1, nextCursor: null, people }
+      return Response.json(url.includes('/publications') ? { ...page, plays } : page)
+    }) as typeof fetch
+    return chamadas
+  }
+
+  async function abrir(tab: 'encerradas' | 'publicacoes', role = 'admin') {
+    const container = document.createElement('div')
+    document.body.append(container)
+    const root = createRoot(container)
+    await act(async () => {
+      root.render(<MultiplayerClient tab={tab} currentRole={role} />)
+    })
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    })
+    return { container, root }
+  }
+
+  test('a causa do fim vem do código gravado; o direito abre só leitura, com fonte e carências', async () => {
+    const chamadas = servir([])
+    const { container, root } = await abrir('encerradas')
+    expect(chamadas[0]?.url ?? '').toContain('status=closed')
+    expect(container.textContent).toContain(
+      'O direito de quem abriu acabou: o prazo, uma revogação, a chave do responsável ou o tempo do dia',
+    )
+    const botao = container.querySelector(
+      'button[aria-label="Ver o direito de quem abriu a sala 5f1c2a90"]',
+    ) as HTMLButtonElement
+    await act(async () => {
+      botao.click()
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    })
+    const texto = document.body.textContent ?? ''
+    expect(texto).toContain('O que a sala gravou')
+    expect(texto).toContain('Regra do editor (Estúdio Completo)')
+    expect(texto).toContain('Plano da família')
+    expect(texto).toContain('Salvar os jogos até')
+    expect(chamadas.some((chamada) => chamada.url.endsWith(`/rooms/${ROOM}/rights`))).toBe(true)
+    expect(chamadas.some((chamada) => chamada.method === 'POST')).toBe(false)
+    expect(frases.causaDoFim('codigo-novo')).toBe('Outro motivo (codigo-novo)')
+    expect(frases.causaDoFim('publication-withdrawn')).toBe('A publicação saiu do Mural')
+    await act(async () => root.unmount())
+  })
+
+  test('a fila mostra o estado no Mural; retirar pede motivo e leva a mesma operação', async () => {
+    const chamadas = servir([
+      {
+        playId: PLAY,
+        threadId: POST_ID,
+        status: 'visible',
+        audience: 'kids',
+        createdAt: agora.toISOString(),
+      },
+    ])
+    const { container, root } = await abrir('publicacoes')
+    expect(container.textContent).toContain('No Mural (aprovada)')
+    expect(container.textContent).toContain('Encerrada: O direito de quem abriu acabou')
+    const retirar = container.querySelector(
+      'button[aria-label="Retirar do Mural o jogo da sala 5f1c2a90"]',
+    ) as HTMLButtonElement
+    await act(async () => {
+      retirar.click()
+    })
+    const motivo = document.body.querySelector('textarea') as HTMLTextAreaElement
+    await act(async () => {
+      const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')?.set
+      setter?.call(motivo, 'Jogo com conteúdo impróprio.')
+      motivo.dispatchEvent(new Event('input', { bubbles: true }))
+    })
+    // O botão da janela (o da linha tem o mesmo texto).
+    const janela = document.body.querySelector('[role="dialog"]') as HTMLElement
+    const confirmar = [...janela.querySelectorAll('button')].find(
+      (button) => button.textContent === 'Retirar do Mural',
+    ) as HTMLButtonElement
+    await act(async () => {
+      confirmar.click()
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    })
+    const post = chamadas.find((chamada) => chamada.method === 'POST')
+    expect(post?.url).toBe(`/api/admin/multiplayer/publications/${POST_ID}/withdraw`)
+    expect(post?.body).toMatchObject({ reason: 'Jogo com conteúdo impróprio.' })
+    expect(typeof (post?.body as { operationId?: unknown }).operationId).toBe('string')
+    await act(async () => root.unmount())
+  })
+
+  test('a equipe sem moderação vê o post esperando revisão com Aprovar apagado; sem o Mural, avisa', async () => {
+    servir([
+      {
+        playId: PLAY,
+        threadId: POST_ID,
+        status: 'pending',
+        audience: 'kids',
+        createdAt: agora.toISOString(),
+      },
+    ])
+    const { container, root } = await abrir('publicacoes', 'staff')
+    expect(container.textContent).toContain('Esperando revisão')
+    const aprovar = container.querySelector(
+      'button[aria-label="Aprovar no Mural o jogo da sala 5f1c2a90"]',
+    ) as HTMLButtonElement
+    expect(aprovar.disabled).toBe(true)
+    await act(async () => root.unmount())
+    servir(null)
+    const semMural = await abrir('publicacoes')
+    expect(semMural.container.textContent).toContain(
+      'O Mural não respondeu agora: o estado de revisão dos posts não veio.',
+    )
+    await act(async () => semMural.root.unmount())
+  })
+})

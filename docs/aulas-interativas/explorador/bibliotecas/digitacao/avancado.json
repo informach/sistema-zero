@@ -1,0 +1,1058 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.digitacao",
+  "key": "digitacao-explorador-avancado",
+  "contentVersion": 3,
+  "library": {
+    "slug": "digitacao-explorador-avancado",
+    "title": "Digitação · Explorador · Avançado",
+    "description": "Complete os nomes com acentos, til e cedilha.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "A praça dos balões",
+      "invitation": "Complete os nomes com acentos, til e cedilha.",
+      "label": "Digitação · 3 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.digitacao",
+      "key": "ex.digitacao.3.1",
+      "contentVersion": 3,
+      "content": {
+        "title": "O C de laço",
+        "description": "Localizar o Ç no teclado.",
+        "objectives": [
+          {
+            "key": "digitar",
+            "observableResult": "Localizar o Ç no teclado.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Digitar a sequência 1 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Digitar a sequência 2 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Digitar a sequência 3 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF15LP08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Copie o modelo. A última letra já confere sozinha.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C."
+        ],
+        "professionalGuidance": [
+          "Observe a ordem dos toques nas três rodadas. Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
+          "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
+        ],
+        "variants": [
+          {
+            "key": "digitar",
+            "title": "Praticar no teclado",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Digitar cada sequência, conferir e corrigir quando necessário.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
+              "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C."
+            ],
+            "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · O C de laço",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": ["Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-ex-b-3-1-1",
+                      "band": "explorador",
+                      "title": "O C de laço",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Ache o Ç perto do L",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 1,
+                        "phrase": "moça"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-ex-b-3-1-1",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "moça"]],
+                      "explanation": "Você digitou “moça” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "ex.digitacao.3.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.digitacao.3.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · O C de laço",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": ["Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-ex-b-3-1-2",
+                      "band": "explorador",
+                      "title": "O C de laço",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Ache o Ç perto do L",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 2,
+                        "phrase": "a taça"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-ex-b-3-1-2",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "a taça"]],
+                      "explanation": "Você digitou “a taça” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "ex.digitacao.3.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.digitacao.3.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · O C de laço",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": ["Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-ex-b-3-1-3",
+                      "band": "explorador",
+                      "title": "O C de laço",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Ache o Ç perto do L",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 3,
+                        "phrase": "o palhaço"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-ex-b-3-1-3",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "o palhaço"]],
+                      "explanation": "Você digitou “o palhaço” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "ex.digitacao.3.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.digitacao.3.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "O C de laço",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com indicação visual e correção por tecla. Localizar o Ç no teclado.",
+              "objective": "Localizar o Ç no teclado.",
+              "prerequisites": ["Ter praticado o nível Intermediário."],
+              "supports": [
+                "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
+                "Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "digitacao",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.digitacao",
+          "sourceKey": "ex.digitacao.3.1",
+          "skillKeys": ["pc-codigos-maquinas"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["digitacao-explorador"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.digitacao",
+      "key": "ex.digitacao.3.2",
+      "contentVersion": 3,
+      "content": {
+        "title": "A onda do til",
+        "description": "Formar ã e õ com o til.",
+        "objectives": [
+          {
+            "key": "digitar",
+            "observableResult": "Formar ã e õ com o til.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Digitar a sequência 1 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Digitar a sequência 2 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Digitar a sequência 3 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF15LP08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Copie o modelo. A última letra já confere sozinha.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Toque no til e depois na vogal. O sinal aparece junto com a letra."
+        ],
+        "professionalGuidance": [
+          "Observe a ordem dos toques nas três rodadas. Toque no til e depois na vogal. O sinal aparece junto com a letra.",
+          "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
+        ],
+        "variants": [
+          {
+            "key": "digitar",
+            "title": "Praticar no teclado",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Digitar cada sequência, conferir e corrigir quando necessário.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
+              "Toque no til e depois na vogal. O sinal aparece junto com a letra."
+            ],
+            "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · A onda do til",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": ["Toque no til e depois na vogal. O sinal aparece junto com a letra."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-ex-b-3-2-1",
+                      "band": "explorador",
+                      "title": "A onda do til",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Toque no til e depois na vogal. O sinal aparece junto com a letra.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Til antes da vogal",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Toque no til e depois na vogal. O sinal aparece junto com a letra.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 1,
+                        "phrase": "cão"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-ex-b-3-2-1",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "cão"]],
+                      "explanation": "Você digitou “cão” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "ex.digitacao.3.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.digitacao.3.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · A onda do til",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": ["Toque no til e depois na vogal. O sinal aparece junto com a letra."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-ex-b-3-2-2",
+                      "band": "explorador",
+                      "title": "A onda do til",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Toque no til e depois na vogal. O sinal aparece junto com a letra.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Til antes da vogal",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Toque no til e depois na vogal. O sinal aparece junto com a letra.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 2,
+                        "phrase": "irmã"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-ex-b-3-2-2",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "irmã"]],
+                      "explanation": "Você digitou “irmã” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "ex.digitacao.3.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.digitacao.3.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · A onda do til",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": ["Toque no til e depois na vogal. O sinal aparece junto com a letra."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-ex-b-3-2-3",
+                      "band": "explorador",
+                      "title": "A onda do til",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Toque no til e depois na vogal. O sinal aparece junto com a letra.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Til antes da vogal",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Toque no til e depois na vogal. O sinal aparece junto com a letra.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 3,
+                        "phrase": "balões"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-ex-b-3-2-3",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "balões"]],
+                      "explanation": "Você digitou “balões” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "ex.digitacao.3.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.digitacao.3.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "A onda do til",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com indicação visual e correção por tecla. Formar ã e õ com o til.",
+              "objective": "Formar ã e õ com o til.",
+              "prerequisites": ["Ter praticado o nível Intermediário."],
+              "supports": [
+                "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
+                "Toque no til e depois na vogal. O sinal aparece junto com a letra."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "digitacao",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.digitacao",
+          "sourceKey": "ex.digitacao.3.2",
+          "skillKeys": ["pc-codigos-maquinas"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["digitacao-explorador"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.digitacao",
+      "key": "ex.digitacao.3.3",
+      "contentVersion": 3,
+      "content": {
+        "title": "Acento agudo",
+        "description": "Combinar o acento agudo com a vogal.",
+        "objectives": [
+          {
+            "key": "digitar",
+            "observableResult": "Combinar o acento agudo com a vogal.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Digitar a sequência 1 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Digitar a sequência 2 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Digitar a sequência 3 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF15LP08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Copie o modelo. A última letra já confere sozinha.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé."
+        ],
+        "professionalGuidance": [
+          "Observe a ordem dos toques nas três rodadas. Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
+          "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
+        ],
+        "variants": [
+          {
+            "key": "digitar",
+            "title": "Praticar no teclado",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Digitar cada sequência, conferir e corrigir quando necessário.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
+              "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé."
+            ],
+            "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Acento agudo",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": [
+                      "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-ex-b-3-3-1",
+                      "band": "explorador",
+                      "title": "Acento agudo",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Acento antes da vogal",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 1,
+                        "phrase": "pá"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-ex-b-3-3-1",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "pá"]],
+                      "explanation": "Você digitou “pá” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "ex.digitacao.3.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.digitacao.3.3:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Acento agudo",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": [
+                      "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-ex-b-3-3-2",
+                      "band": "explorador",
+                      "title": "Acento agudo",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Acento antes da vogal",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 2,
+                        "phrase": "cipó"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-ex-b-3-3-2",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "cipó"]],
+                      "explanation": "Você digitou “cipó” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "ex.digitacao.3.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.digitacao.3.3:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Acento agudo",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": [
+                      "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-ex-b-3-3-3",
+                      "band": "explorador",
+                      "title": "Acento agudo",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Acento antes da vogal",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 3,
+                        "phrase": "o boné azul"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-ex-b-3-3-3",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "o boné azul"]],
+                      "explanation": "Você digitou “o boné azul” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "ex.digitacao.3.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ex.digitacao.3.3:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Acento agudo",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com indicação visual e correção por tecla. Combinar o acento agudo com a vogal.",
+              "objective": "Combinar o acento agudo com a vogal.",
+              "prerequisites": ["Ter praticado o nível Intermediário."],
+              "supports": [
+                "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
+                "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "digitacao",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.digitacao",
+          "sourceKey": "ex.digitacao.3.3",
+          "skillKeys": ["pc-codigos-maquinas"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["digitacao-explorador"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    }
+  ]
+}

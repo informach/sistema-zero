@@ -175,6 +175,7 @@ const codecs = [
   'studio_parts',
   'studio_sealed',
   'molda',
+  'sonora',
 ] as const
 /** Um objeto do plano de bytes: a chave V1, a canônica, o papel, o codec esperado e os hashes. */
 export const CreationHistoryImportObjectSchema = z.strictObject({

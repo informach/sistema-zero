@@ -177,6 +177,15 @@
   .kz-botao--branco {
     --kz-tinta: var(--sz-action);
   }
+  /* A segunda ação da trilha ganha o tamanho da principal a partir do tablet. */
+  @media (width >= 40rem) {
+    .kz-ver-caminho {
+      min-height: var(--fx-toque-g);
+      padding-inline: calc(var(--fx-toque-g) * 0.45);
+      border-radius: calc(var(--fx-raio) + 3px);
+      font-size: var(--fx-letra-g);
+    }
+  }
   /* No recado de erro ou vazio, a decisão principal e a saída têm o mesmo porte grande. */
   .kz-botao--grande,
   :where(.kz-recado__texto > .kz-acoes) > .kz-botao {
@@ -191,6 +200,9 @@
       --fx-icone: 2rem;
       gap: 0.75rem;
       padding-inline: calc(var(--fx-toque-g) * 0.5);
+    }
+    :where([data-band="faisca"]) .kz-ver-caminho {
+      --fx-icone: 1.875rem;
     }
   }
   .kz-botao--cheio {
@@ -869,6 +881,14 @@
   }
   .kz-porta--cheia > .kz-porta__arte + .kz-ladrilho {
     color: var(--sz-ink);
+  }
+  /* As portas e os blocos de entrada da Faísca têm cantos mais largos que os cartões de leitura. */
+  [data-band="faisca"] {
+    --kz-raio-bloco: calc(var(--fx-raio-carta) + 4px);
+  }
+  [data-band="faisca"] .kz-galeria .kz-comeco,
+  [data-band="faisca"] .kz-porta--mao {
+    border-radius: var(--kz-raio-bloco);
   }
   /* As três portas do Início: a arte em cima, o nome e a mão embaixo. Sem espaço, só o nome. */
   [data-band="faisca"] .kz-porta--mao {
@@ -1711,7 +1731,46 @@
   [data-band="faisca"] .kz-destaque[data-lugar="curso"] .kz-destaque__placas {
     order: -1;
   }
-  @media (width >= 64rem) {
+  @media (width < 40rem) {
+    .kz-destaque[data-lugar="inicio"] .kz-destaque__arte {
+      height: var(--kz-arte-celular-inicio);
+    }
+    [data-band]:not([data-band="faisca"]) .kz-destaque[data-lugar="aprender"] .kz-destaque__arte {
+      height: var(--kz-arte-celular-aprender);
+    }
+    [data-band]:not([data-band="faisca"]) .kz-destaque[data-lugar="curso"] .kz-destaque__arte {
+      height: var(--kz-arte-celular-curso);
+    }
+    [data-band]:not([data-band="faisca"])
+      .kz-destaque:is([data-lugar="curso"], [data-lugar="aprender"])
+      .kz-destaque__texto {
+      padding: calc(var(--fx-vao) * 0.9);
+    }
+  }
+  /* A partir do tablet a capa ocupa a coluna inteira. O quadro de 16 por 9
+     continua disponível nos demais destaques. */
+  @media (40rem <= width < 64rem) {
+    /* No Início o personagem mantém a escala do computador. Em Aprender e Curso
+       a chamada pode descer por inteiro quando o texto não cabe ao lado dele. */
+    :is([data-band="explorador"], [data-band="construtor"], [data-band="inventor"])
+      .kz-destaque[data-lugar] {
+      & .kz-destaque__figura {
+        width: calc(var(--fx-zappy) * 0.62);
+        height: calc(var(--fx-zappy) * 0.62);
+      }
+      &[data-lugar="inicio"] .kz-destaque__figura {
+        width: calc(var(--fx-zappy) * 0.9);
+        height: calc(var(--fx-zappy) * 0.9);
+      }
+      &:is([data-lugar="aprender"], [data-lugar="curso"]) .kz-destaque__sobre {
+        flex-wrap: wrap;
+      }
+    }
+    [data-band]:not([data-band="faisca"]) .kz-destaque[data-lugar] .kz-destaque__arte {
+      container: none;
+    }
+  }
+  @media (width >= 40rem) {
     .kz-destaque[data-lugar="inicio"][data-com-arte] {
       grid-template-columns: var(--kz-colunas-inicio);
       min-height: var(--kz-altura-inicio);
@@ -1731,6 +1790,8 @@
       font-size: calc(var(--fx-secao) * 1.2);
       line-height: 1.12;
     }
+  }
+  @media (width >= 64rem) {
     [data-band="faisca"] .kz-destaque[data-lugar] .kz-destaque__texto {
       padding: 2.5rem 1.25rem 2.75rem 2.75rem;
     }
@@ -1793,6 +1854,20 @@
   }
   .kz-destaque :is(.kz-nota, .kz-progresso) {
     max-width: 32.5rem;
+  }
+  /* No Início a conta é uma legenda. Nas capas de Aprender e Curso ela
+     acompanha o tamanho e a cor do texto corrido da faixa. */
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"]) .kz-destaque {
+    &[data-lugar="inicio"] .kz-progresso {
+      gap: 0.75rem;
+    }
+    &:is([data-lugar="curso"], [data-lugar="aprender"]) .kz-progresso {
+      max-width: 26.25rem;
+      & .kz-progresso__conta {
+        font-size: var(--fx-texto);
+        color: inherit;
+      }
+    }
   }
   .kz-destaque .kz-nota {
     background: var(--sz-card);
@@ -2047,6 +2122,66 @@
     display: none;
   }
 
+  /* Na capa de Aprender, a contagem faz parte do desenho da trilha. */
+  :is([data-band="explorador"], [data-band="construtor"], [data-band="inventor"])
+    .kz-destaque[data-lugar="aprender"] {
+    & .kz-destaque__sobre > p {
+      font-size: calc(var(--fx-texto) * 1.1);
+    }
+    & .kz-etapas-da-capa {
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--fx-vao) * 0.35);
+      min-width: 0;
+      & > p {
+        margin: 0;
+        font-size: var(--fx-apoio);
+      }
+    }
+    & .kz-bolinhas {
+      --kz-escala: 1;
+      --kz-entre: 1.5rem;
+      --kz-lado: calc(var(--fx-ladrilho) * 0.84 * var(--kz-escala));
+      @media (width < 64rem) {
+        --kz-escala: 0.74;
+        --kz-entre: 0.1875rem;
+      }
+      flex-wrap: wrap;
+      row-gap: 0.625rem;
+      & > i {
+        flex: none;
+        font-size: var(--fx-apoio);
+      }
+      & > i[data-estado="feito"] {
+        color: #5c3b00;
+        box-shadow: 0 3px 0 var(--kz-amarelo-degrau);
+      }
+      & > i[data-estado="agora"] {
+        width: calc(var(--fx-ladrilho) * 1.08 * var(--kz-escala));
+        margin-inline: 0.25rem;
+      }
+      & > i[data-estado="depois"] {
+        background: rgb(255 255 255 / 0.2);
+      }
+      & > i[data-estado="feito"]:not(:last-child)::after {
+        background: rgb(255 255 255 / 0.5);
+      }
+      & > i[data-estado="agora"]:not(:last-child)::after {
+        margin-inline-start: 0.25rem;
+      }
+      & > i:not(:last-child)::after {
+        display: block;
+        width: 0.625rem;
+        border-radius: 3px;
+        inset-inline-start: calc(100% + 0.4375rem);
+        background: rgb(255 255 255 / 0.3);
+        @media (width < 64rem) {
+          display: none;
+        }
+      }
+    }
+  }
+
   /* ── A semana dos dias seguidos ── */
   .kz-semana {
     display: grid;
@@ -2085,6 +2220,8 @@
     background: var(--kz-amarelo);
   }
   .kz-semana--fogo {
+    font-size: inherit;
+    gap: 0.5rem;
     width: 100%;
     max-width: 35rem;
   }
@@ -2237,27 +2374,35 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: calc(var(--fx-vao) * 0.25);
+    height: 100%;
+    gap: calc(var(--fx-vao) * 0.3);
     min-width: 0;
     padding: calc(var(--fx-vao) * 0.7) calc(var(--fx-vao) * 0.5);
     text-align: center;
   }
   .kz-conquista > .kz-ladrilho {
     --kz-lado: calc(var(--fx-ladrilho) * 1.7);
-    margin-bottom: calc(var(--fx-vao) * 0.15);
   }
   .kz-conquista > :is(h3, p) {
     margin: 0;
   }
+  .kz-conquista > h3 {
+    margin-top: 0.2em;
+  }
   .kz-conquista--falta {
     border: 2px dashed var(--kz-estrela-vazia);
     border-radius: var(--fx-raio-carta);
-    background: rgb(255 255 255 / 0.45);
+    background: var(--kz-conquista-pendente);
   }
   .kz-conquista--falta > .kz-ladrilho {
+    border-radius: 28%;
     background: var(--sz-ground-alt);
     box-shadow: none;
     color: var(--sz-ink-muted);
+  }
+  .kz-conquista--falta > .kz-ladrilho > svg {
+    width: calc(var(--fx-ladrilho) * 0.9);
+    height: calc(var(--fx-ladrilho) * 0.9);
   }
   /* Quanto falta: a barra em cima e a conta embaixo, sempre no pé do cartão. */
   .kz-conquista > .kz-progresso {
@@ -2280,23 +2425,22 @@
   .kz-ver:not(.kz-botao) {
     display: inline-flex;
     align-items: center;
-    gap: 0.4em;
+    gap: 0.375rem;
     width: fit-content;
     min-height: 2.75rem;
-    border-radius: var(--fx-raio);
     color: var(--sz-action);
     font-weight: 900;
-    font-size: var(--fx-letra);
-    line-height: 1.2;
+    font-size: var(--fx-texto);
+    line-height: 1.35;
     text-decoration: none;
   }
   .kz-ver:focus-visible {
     outline: 3px solid var(--sz-ink);
     outline-offset: 2px;
   }
-  .kz-ver > svg {
-    width: calc(var(--fx-icone) * 0.9);
-    height: calc(var(--fx-icone) * 0.9);
+  .kz-ver:not(.kz-botao) > svg {
+    width: var(--fx-icone);
+    height: var(--fx-icone);
     flex: none;
   }
   /* No celular vira só a palavra, para caber ao lado do título. Até o Explorador continua botão. */
@@ -2304,9 +2448,11 @@
     .kz-ver.kz-botao:not(:is([data-band="faisca"], [data-band="explorador"]) *) {
       min-height: 2.75rem;
       padding: 0;
+      border-radius: 0;
       background: none;
       box-shadow: none;
       font-size: var(--fx-texto);
+      line-height: 1.35;
     }
     .kz-ver.kz-botao:not(:is([data-band="faisca"], [data-band="explorador"]) *) > svg {
       display: none;
@@ -2719,19 +2865,22 @@
   .kz-continuar-na-cor .kz-destaque__titulo {
     font-size: calc(var(--fx-titulo) * 0.86);
   }
-  @media (width >= 64rem) {
+  /* A capa de um projeto ocupa o quadro inteiro, inclusive no tablet. */
+  @media (width < 40rem) {
+    .kz-continuar-na-cor .kz-destaque__arte {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+    }
+  }
+  @media (width >= 40rem) {
     .kz-destaque.kz-continuar-na-cor[data-com-arte] {
-      grid-template-columns: minmax(0, 1fr) min(var(--kz-arte-criar, 35%), 44%);
+      grid-template-columns: minmax(0, 1fr) min(var(--kz-arte-criar, 35%), 52%);
       min-height: var(--kz-altura-criar, auto);
     }
     .kz-continuar-na-cor .kz-destaque__arte {
       min-height: 0;
-    }
-  }
-  /* No bloco da cor, o texto fica com mais espaço do que a arte. */
-  @media (width >= 40rem) {
-    .kz-destaque.kz-continuar-na-cor {
-      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      container: none;
     }
   }
   @media (width < 64rem) {
@@ -3054,7 +3203,7 @@
       display: flex;
       flex-wrap: wrap;
     }
-    .kz-abas button {
+    .kz-abas:where(:not(.kz-abas--naturais)) button {
       flex: 1 1 auto;
       padding: 0 0.7em;
     }
@@ -3394,6 +3543,35 @@
     margin: 0;
     overflow-wrap: break-word;
   }
+  /* O lugar do Conferir quando a rodada confere sozinha: um aviso, sem cara de botão. */
+  .kz-confere-sozinho {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    color: var(--sz-ink-muted);
+    font-size: var(--fx-apoio, 0.95em);
+    font-weight: 800;
+  }
+  .kz-confere-sozinho > svg {
+    flex: none;
+    width: 1.5em;
+    height: 1.5em;
+  }
+  /* No celular ele vai para baixo dos botões, no meio e só com o que importa. */
+  @container kz-jogo (width < 40rem) {
+    .kz-pe-do-jogo > .kz-pe-do-jogo__acao:has(> .kz-confere-sozinho) {
+      flex: 1 1 100%;
+      grid-column: 1 / -1;
+      justify-content: center;
+    }
+    .kz-confere-sozinho__quando {
+      display: none;
+    }
+  }
+  .kz-balao__apoio {
+    font-size: var(--fx-texto);
+    font-weight: 700;
+  }
   .kz-balao__caixa[data-sem-bico]::before {
     display: none;
   }
@@ -3531,8 +3709,19 @@
     flex-shrink: 0;
   }
   /* A ação que só às vezes existe (os avisos da equipe) não deixa uma linha vazia no lugar. */
+  .kz-cabecalho__numeros:empty,
   .kz-cabecalho__lado:empty {
     display: none;
+  }
+  /* Ações e Apoios formam um grupo com 18px entre itens. O vão antes do título
+     e os números, quando visíveis, continuam usando a régua da faixa. */
+  @media (width >= 40rem) {
+    .kz-cabecalho__lado:has(> .kz-abas, > .kz-botao):has(
+        + .kz-cabecalho__apoios,
+        + .kz-cabecalho__numeros:empty
+      ) {
+      margin-inline-end: calc(1.125rem - var(--fx-icone) * 0.6);
+    }
   }
   .kz-cabecalho__numeros,
   .kz-cabecalho__apoios {
@@ -4678,6 +4867,41 @@
   }
   [data-band="faisca"] .kz-comecos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* Na galeria do Explorador o modelo tem as três imagens acima do texto. */
+  @media (width >= 64rem) {
+    .kz-galeria[data-band="explorador"] {
+      & .kz-comeco--claro {
+        justify-content: center;
+        gap: 0.6em;
+        padding: calc(var(--fx-vao) * 0.6);
+        & .kz-comeco__arte {
+          flex: none;
+          padding: 0;
+          gap: 0.625rem;
+        }
+        & .kz-comeco__pe {
+          padding: 0;
+          gap: calc(var(--fx-icone) * 0.6);
+        }
+        & .kz-nome {
+          font-size: calc(var(--fx-cartao) * 1.1);
+        }
+        & .kz-apoio {
+          margin-top: 0;
+          display: inline;
+        }
+      }
+      & .kz-comeco:not(.kz-comeco--claro) .kz-apoio {
+        margin-top: calc(var(--fx-texto) * 0.45);
+      }
+      & .kz-comecos + ul {
+        gap: calc(var(--fx-vao) * 0.6);
+        & .kz-apoio {
+          display: inline;
+        }
+      }
+    }
   }
   /* Nas quatro galerias da Faísca o título tem o nome da criação e o Ouvir por extenso. */
   @media (width < 64rem) {
@@ -6213,8 +6437,10 @@
     .kz-montar[data-montando="quarto"] .kz-familias:not([data-grandes]) > .kz-escolha.kz-em-pe {
       line-height: normal;
     }
-    :is([data-band="explorador"], [data-band="faisca"])
-      .kz-montar:where([data-montando="quarto"])
+    :is(
+        [data-band="explorador"] .kz-montar,
+        [data-band="faisca"] .kz-montar:where([data-montando="quarto"])
+      )
       .kz-editor__fim
       > .kz-botao--figura
       .kz-ladrilho {
@@ -6306,6 +6532,7 @@
       & .kz-montar__painel:has(> .kz-familias[data-grandes]) > .kz-linha > .kz-nome {
         flex: 1;
         font-size: 1.9375rem;
+        line-height: 1.08;
       }
       & .kz-familias[data-grandes] {
         gap: 1rem;
@@ -8668,6 +8895,7 @@
     align-items: center;
     gap: 14px;
     padding-bottom: calc(var(--fx-vao) * 0.6);
+    margin-bottom: calc(var(--fx-vao) * 0.22);
     color: #fff;
   }
   .kz-menu__topo > div {
@@ -8675,6 +8903,15 @@
     min-width: 0;
     font-size: var(--fx-apoio);
     line-height: 1.3;
+  }
+  /* O resumo reserva a segunda linha para a classificação do perfil. */
+  .kz-menu__topo > div:has(> .kz-menu__resumo) {
+    font-size: var(--fx-texto);
+    line-height: 1.35;
+  }
+  .kz-menu__resumo {
+    font-size: var(--fx-apoio);
+    color: var(--sz-menu-text);
   }
   .kz-menu__topo > div > p {
     color: var(--sz-menu-text);
@@ -8740,15 +8977,21 @@
   }
   .kz-menu--lado {
     inset: auto auto 18px calc(var(--fx-menu) + 14px);
-    width: calc(var(--fx-menu) + 122px);
+    width: 20.625rem;
     max-height: calc(100dvh - 36px);
+  }
+  :is([data-band="construtor"], [data-band="inventor"]) .kz-menu--lado {
+    width: 22.5rem;
+  }
+  [data-band="explorador"] .kz-menu--lado {
+    width: 24.375rem;
   }
   .kz-menu--lado::backdrop {
     background: transparent;
   }
   .kz-menu--alto {
     inset: 72px 12px auto auto;
-    width: min(calc(var(--fx-menu) + 122px), 100vw - 24px);
+    width: min(24.375rem, 100vw - 24px);
     max-height: calc(100dvh - 88px);
   }
   /* A gaveta sobe da barra, que continua à vista: o véu começa acima dela. */
@@ -8894,7 +9137,19 @@
     text-align: start;
     text-decoration: none;
   }
+  .kz-recados-acoes .kz-botao--figura {
+    width: 100%;
+    padding-inline: 0.875rem 1.5rem;
+  }
+  .kz-recados-acoes:has(.kz-botao--figura) {
+    gap: 1.25rem;
+  }
+  /* Pedir ajuda e avisar abrem janelas, sem a seta das linhas de navegação. */
+  .kz-recados-acoes .kz-item > svg {
+    display: none;
+  }
   .kz-recados-acoes .kz-item {
+    border-radius: var(--fx-raio-carta);
     padding: calc(var(--fx-vao) * 0.6);
   }
   .kz-recados-acoes .kz-item > .kz-ladrilho {
@@ -10067,6 +10322,12 @@
   .kz-fim__carta > .kz-botao,
   .kz-fim__carta > .kz-ouvir {
     align-self: flex-start;
+  }
+  /* Na tela baixa a turma encolhe um pouco: o próximo passo fica à vista, sem rolar. */
+  @media (height < 52rem) {
+    .kz-fim:not([data-com-carta]) {
+      --kz-cena: 33dvh;
+    }
   }
   @container kz-jogo (width < 56.25rem) {
     .kz-fim[data-com-carta] {

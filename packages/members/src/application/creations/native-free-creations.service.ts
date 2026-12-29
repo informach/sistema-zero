@@ -34,7 +34,7 @@ import type { FreeToolAccessService } from './free-tool-access.service'
 
 type Selection = { tool: ProductCreationTool; catalogAudience: 'kids' | 'adult' }
 type Item = Selection & { itemId: string }
-const productTool = z.enum(['studio', 'pinta', 'molda'])
+const productTool = z.enum(['studio', 'pinta', 'molda', 'sonora'])
 /** Aplicação preparada. O recibo genérico NÃO autoriza arquivo/item; BFF precisa da prova exata. */
 export class NativeFreeCreationsService {
   constructor(
@@ -179,7 +179,7 @@ export class NativeFreeCreationsService {
   numberedIntent(
     actor: LearningDeliveryActor,
     input: {
-      tool: 'pinta' | 'molda'
+      tool: 'pinta' | 'molda' | 'sonora'
       catalogAudience: 'kids' | 'adult'
       itemId: string
       operationId: string

@@ -1,3 +1,17 @@
+## Nome de quem convidou: `referrals/inviter-name` e o direito de abrir salas (MP-47, 29/12/2026)
+
+`inviterFirstNameOf` (`src/referrals/inviter-name.ts`, exportado por `@sistemazero/core/referrals` e
+reexportado com `isInviterFirstName` por `multiplayer/hosting-rights`) é a régua única do primeiro
+nome de quem convidou: a primeira palavra em NFC, nada com caractere de controle, formatação (marcas
+de direção, ZWJ), uso privado ou metade de par, e no máximo `INVITER_FIRST_NAME_MAX` (40) pontos de
+código cortados por grafema (`Intl.Segmenter`). Aceita letras e acentos de outros alfabetos, hífen
+e apóstrofo. Contatos, links e números não viram nomes, mesmo se o @ vier depois do limite.
+Sem nome válido, a página pública usa “Alguém” e a sala mantém “por um convite”. O Referrals aplica ao mandar, o Members ao guardar e
+ao ler, o Família ao mostrar. `HostingRightsSchema` aceita `inviterFirstName` opcional (só na forma
+da régua e só com a fonte `invite`); `StaffHostingRightsSchema` é o mesmo sem o nome e é o `current`
+do `AdminRoomRightsSchema`; `staffHostingRightsOf` tira o nome. A política da remoção adulta do
+Members ganhou a v11 (`peer-destination.ts`, as mesmas disposições da v10 do Sonora).
+
 ## Regras do Multiplayer: o corpo de peças `tile-platformer` (26/12/2026)
 
 Lote C2 do passo 3 (`docs/qa/multiplayer/PASSO3-KERNEL-CONTATO-TURNOS-C2-20261226.md`). O controlador
@@ -3339,8 +3353,24 @@ sete faixas (`config.band`). O estado é um registro de ações (`play.steps: [c
 - `conferencia.ts`: `rules[{key, accept, hint, when}]`. A `hint` diz o que olhar; `when` dá uma frase própria a cada resposta
   errada. As marcas (`campo:<id>`, `arquivo:<id>`, `ajustar`) destacam o lugar na tela.
 - `maquina.ts`: `executar(config, estado, ação)` devolve `''` ou a frase que explica por que não deu.
+- **Programa sozinho** (29/12/2026): com um `apps` só, Digitação ou Oficina de Ideias, `praticaDireta(config)` diz qual, e a
+  atividade abre sem mesa. A frase da rodada vem de `fraseDaDigitacao(faixa, typing)`, nunca da tela. Na Digitação a última
+  letra certa já decide a rodada (`decides`), e `hasCheckButton` é falso.
+- **A Oficina de Ideias** (29/12/2026): `oficina/rodada.ts` é a fonte de tudo o que a tela diz: `inicioDaOficina` (nenhum pedido
+  abre resolvido), `falaDaOficina` (o pedido, e o efeito de cada escolha), `combinadoDaOficina` (as linhas do pedido),
+  `dicaDaOficina` e `conferirOficina`, que devolve `{ certo, fala, rever }`. A conferência do servidor usa a mesma fala. Cada ação
+  `['oficina', valor]` leva o quadro inteiro, então errar, mexer e acertar é só a última ação. O teste
+  `oficina-empreendedorismo.test.ts` percorre toda escolha de todo pedido das sete faixas: pedido novo entra em `cenarios.ts`.
 - Limites: 240 ações, 7400 caracteres no registro, 36 arquivos.
 - **O conteúdo** não se escreve em JSON: as missões ficam em `docs/aulas-interativas/<faixa>/simuladores/missoes/*.ts`, e
   `docs/aulas-interativas-tecnico/computador/README.md` ensina a escrever, gerar e conferir. O título do manifesto é
-  `Laboratório · <nome>` (interno); quem aprende lê só o nome (`activityLearnerTitle`).
+  `Laboratório <1 a 3> · <nome>` (interno; a lista vem do Members na ordem dos ids, e o número põe as paradas
+  na ordem da ilha); quem aprende lê só o nome (`activityLearnerTitle`).
+- **Só para ler** (`soParaLer`): onde a missão pede para escrever em partes (`write.lines`), abrir outro texto não
+  ocupa a folha; o Texto mostra o arquivo em cima dela. Na regra, `nao` vale quando a chave não existe
+  (`em:senhas:nuvem`: o arquivo não foi para lá).
 - Testes: `tests/simulador.test.ts`.
+- **Conferência:** o desenho (`rascunho:`, `campo:`, `citar`) é comparado como texto, nunca como número. Nome escrito pela
+  criança: `~passarinho|ave` aceita um nome com uma dessas palavras, com até uma letra trocada. `offline` na missão começa sem
+  internet. Pergunta `inside` sem painel pede o Navegador e uma resposta por página. Mudou a conferência? Members no ar antes de
+  publicar o conteúdo que depende dela.

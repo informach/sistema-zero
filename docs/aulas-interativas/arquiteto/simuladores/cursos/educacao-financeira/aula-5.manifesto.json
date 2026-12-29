@@ -1,0 +1,401 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-arquiteto",
+  "lessonSlug": "educacao-financeira-arquiteto-aula-5",
+  "title": "O tempo e os juros",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O valor inicial como referência\n\nDistinguir capital, juros e montante e explicar que, nos juros simples, cada período é calculado sobre o capital do começo, com taxa e prazo na mesma unidade.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a05-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Quando os juros entram na base\n\nComparar juros simples e compostos pela base de cada período e explicar a diferença como juros sobre juros.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a05-p02\n\nAntes do Faça você, mostre Banco no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNa tela, dois por cento ao mês sobre seiscentos dão doze reais em um mês de juros simples. Se a taxa for anual, o que significa aquele mesmo dois?\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNos dois planos simulados, o primeiro acréscimo usa o mesmo capital. Agora vou avançar um mês e conferir qual saldo virou a base da conta seguinte."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Registre sua previsão, confira os dados e teste uma mudança. Justifique a conclusão. A previsão inicial é livre. Por fim, abra o computador e siga as etapas da missão.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Uma simulação aplica juros simples sobre R$ 500 por meio ano. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Coloque o juro de um mês, os juros de meio ano e o montante.",
+                "hints": [
+                  "Quantos meses cabem no prazo? Em juros simples, sobre qual valor cada mês é calculado?",
+                  "Com a taxa por trimestre, em que unidade o prazo precisa ser contado?",
+                  "Volte ao capital e à taxa: eles mudaram? Então o que mudou na conta?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 9,
+                  "depois": "Por que o resultado muda?",
+                  "titulo": "Taxa e prazo",
+                  "consulta": "Uma simulação aplica juros simples de 2% ao mês sobre R$ 500 por meio ano, sem custos.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 60", "R$ 10", "R$ 560", "R$ 120"],
+                    "alvos": ["Juro mensal", "Juros de meio ano", "Montante final"]
+                  },
+                  "respostas": [
+                    "O capital passou a R$ 520.",
+                    "O regime virou composto.",
+                    "Os R$ 10 entram duas vezes em vez de seis."
+                  ],
+                  "leituras": [
+                    "Uma simulação aplica juros simples de 2% ao mês sobre R$ 500 por meio ano, sem custos. Destinos. Juro mensal, Juros de meio ano, Montante final. Peças. R$ 60, R$ 10, R$ 560, R$ 120.",
+                    "Opção 1. O capital passou a R$ 520. Opção 2. O regime virou composto. Opção 3. Os R$ 10 entram duas vezes em vez de seis."
+                  ],
+                  "previsao": {
+                    "pergunta": "Quanto rende de juros em meio ano?",
+                    "opcoes": ["R$ 10", "R$ 60", "R$ 560"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se a mesma taxa de 2% fosse por trimestre, ainda por meio ano? Qual seria o montante?",
+                    "opcoes": ["R$ 520", "R$ 560", "R$ 510"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 9,
+                  "inicio": [[1, 0, 2]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "revisao": 0,
+                  "variacao": "Teste a mudança. Com a taxa por trimestre, em que unidade o prazo precisa ser contado?",
+                  "ajuste": "Confira o quadro. Quantos meses cabem no prazo? Em juros simples, sobre qual valor cada mês é calculado?",
+                  "tente": "Volte ao capital e à taxa: eles mudaram? Então o que mudou na conta?",
+                  "explanation": "A taxa incide sobre os mesmos R$ 500. São seis meses ou dois trimestres. Uma taxa sem unidade de tempo não permite comparar os resultados."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Dois planos aplicam R$ 400 a 10% por período, um com juros simples e outro com compostos. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Coloque o saldo de cada plano depois de cada período.",
+                "hints": [
+                  "Em cada caminho, ache a base do segundo período antes de somar.",
+                  "No terceiro período, qual é a base do plano composto?",
+                  "De onde vem cada parte dos juros do terceiro período?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 10,
+                  "depois": "O que explica os R$ 8,40 além dos R$ 40 iniciais?",
+                  "titulo": "Duas trajetórias",
+                  "consulta": "Compare R$ 400 a 10% por período durante dois períodos. Um plano usa juros simples e o outro, compostos. Sem custos ou aportes.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 480", "R$ 484", "R$ 440", "R$ 488"],
+                    "alvos": ["Primeiro saldo de ambos", "Final simples", "Final composto"]
+                  },
+                  "respostas": [
+                    "Juros sobre os R$ 84 já acumulados.",
+                    "A taxa passou a 12,1%.",
+                    "Houve aporte de R$ 84."
+                  ],
+                  "leituras": [
+                    "Compare R$ 400 a 10% por período durante dois períodos. Um plano usa juros simples e o outro, compostos. Sem custos ou aportes. Destinos. Primeiro saldo de ambos, Final simples, Final composto. Peças. R$ 480, R$ 484, R$ 440, R$ 488.",
+                    "Opção 1. Juros sobre os R$ 84 já acumulados. Opção 2. A taxa passou a 12,1%. Opção 3. Houve aporte de R$ 84."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual é a diferença entre os dois planos no fim?",
+                    "opcoes": ["R$ 4", "R$ 40", "Nenhuma"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se houver um terceiro período composto? Quanto rende só esse período?",
+                    "opcoes": ["R$ 40", "R$ 48,40", "R$ 44"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 10,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 0,
+                  "previsao": 0,
+                  "revisao": 1,
+                  "variacao": "Teste a mudança. No terceiro período, qual é a base do plano composto?",
+                  "ajuste": "Confira o quadro. Em cada caminho, ache a base do segundo período antes de somar.",
+                  "tente": "De onde vem cada parte dos juros do terceiro período?",
+                  "explanation": "Os dois primeiros juros foram R$ 40 e R$ 44 no regime composto. O terceiro usa R$ 484 como base. A taxa continua a mesma."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Qual é a unidade da taxa?",
+              "rever": "Use o mesmo capital e o mesmo prazo nas duas linhas. Observe a unidade escrita depois da taxa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha 2% ao mês em juros simples por seis meses. Compare os testes antes de concluir.",
+                "hints": [
+                  "Use o mesmo capital e o mesmo prazo nas duas linhas. Observe a unidade escrita depois da taxa."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-1-5-3",
+                  "band": "arquiteto",
+                  "title": "Qual é a unidade da taxa?",
+                  "goal": "Escolha 2% ao mês em juros simples por seis meses. Compare os testes antes de concluir.",
+                  "help": "Use o mesmo capital e o mesmo prazo nas duas linhas. Observe a unidade escrita depois da taxa.",
+                  "apps": ["Banco"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que os totais diferem?",
+                      "choices": [
+                        "O capital começou maior no primeiro caso",
+                        "A unidade da taxa mudou"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Banco",
+                      "say": "Escolha 2% ao mês em juros simples por seis meses. Use Testar.",
+                      "tip": "Use o mesmo capital e o mesmo prazo nas duas linhas. Observe a unidade escrita depois da taxa.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,6"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Banco",
+                      "say": "Mantenha seis meses e escolha 2% ao ano. Use Testar.",
+                      "tip": "Use o mesmo capital e o mesmo prazo nas duas linhas. Observe a unidade escrita depois da taxa.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,6"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Use o mesmo capital e o mesmo prazo nas duas linhas. Observe a unidade escrita depois da taxa.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "juros"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-1-5-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:0,6",
+                      "accept": ["sim"],
+                      "hint": "Escolha 2% ao mês em juros simples por seis meses."
+                    },
+                    {
+                      "key": "ensaio:1,6",
+                      "accept": ["sim"],
+                      "hint": "Mantenha seis meses e escolha 2% ao ano."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["A unidade da taxa mudou"],
+                      "hint": "Use o mesmo capital e o mesmo prazo nas duas linhas. Observe a unidade escrita depois da taxa."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "0,6"],
+                    ["ensaiar", "1,6"],
+                    ["campo:fim", "A unidade da taxa mudou"]
+                  ],
+                  "explanation": "Seis meses são seis períodos mensais ou meio período anual. Os juros simples aqui são R$ 72 e R$ 6."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Quando os saldos se separam?",
+              "rever": "Nos simples, o acréscimo usa o capital inicial. Nos compostos, confira a linha anterior.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha capital e taxa. Registre um mês. Avance dois ou mais meses sem alterar a taxa nem o capital. Compare as colunas.",
+                "hints": [
+                  "Nos simples, o acréscimo usa o capital inicial. Nos compostos, confira a linha anterior."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-1-5-4",
+                  "band": "arquiteto",
+                  "title": "Quando os saldos se separam?",
+                  "goal": "Escolha capital e taxa. Registre um mês. Avance dois ou mais meses sem alterar a taxa nem o capital. Compare as colunas.",
+                  "help": "Nos simples, o acréscimo usa o capital inicial. Nos compostos, confira a linha anterior.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que os resultados se separam?",
+                      "choices": [
+                        "Os compostos usam o saldo acumulado",
+                        "A taxa mensal mudou entre as colunas"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar a primeira versão",
+                      "app": "Laboratório",
+                      "say": "Escolha capital e taxa. Registre um mês. Avance dois ou mais meses sem alterar a taxa nem o capital. Compare as colunas.",
+                      "tip": "Nos simples, o acréscimo usa o capital inicial. Nos compostos, confira a linha anterior.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Comparar versões",
+                      "app": "Laboratório",
+                      "say": "Escolha capital e taxa. Registre um mês. Avance dois ou mais meses sem alterar a taxa nem o capital. Compare as colunas.",
+                      "tip": "Nos simples, o acréscimo usa o capital inicial. Nos compostos, confira a linha anterior.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar",
+                      "app": "Laboratório",
+                      "say": "Abra Minhas versões. Selecione sua explicação ou escreva o que mudou. Salve a explicação.",
+                      "tip": "Nos simples, o acréscimo usa o capital inicial. Nos compostos, confira a linha anterior.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Use os dados das versões para responder à pergunta abaixo.",
+                      "tip": "Nos simples, o acréscimo usa o capital inicial. Nos compostos, confira a linha anterior.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "jurosDuplos"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-1-5-4",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "Nos simples, o acréscimo usa o capital inicial. Nos compostos, confira a linha anterior."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Abra Minhas versões e salve sua justificativa."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Os compostos usam o saldo acumulado"],
+                      "hint": "Nos simples, o acréscimo usa o capital inicial. Nos compostos, confira a linha anterior."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[500,3,1]"],
+                    ["investigar", "[500,3,6]"],
+                    ["revisarLab", "V1 → V2 · Os compostos usam o saldo acumulado"],
+                    ["campo:fim", "Os compostos usam o saldo acumulado"]
+                  ],
+                  "explanation": "Os compostos usam o saldo acumulado. Nos simples, o acréscimo usa o capital inicial. Nos compostos, confira a linha anterior."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O valor inicial como referência",
+      "objective": "Distinguir capital, juros e montante e explicar que, nos juros simples, cada período é calculado sobre o capital do começo, com taxa e prazo na mesma unidade.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Quando os juros entram na base",
+      "objective": "Comparar juros simples e compostos pela base de cada período e explicar a diferença como juros sobre juros.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar regimes de juros e conferir a unidade da taxa antes de calcular.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

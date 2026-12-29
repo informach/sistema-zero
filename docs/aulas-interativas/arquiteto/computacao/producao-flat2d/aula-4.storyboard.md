@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-4.md). V
 
 ## Clipe computacao-arquiteto-a04-p01 · Perguntas que abrem ramos
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Zappy · Cenário: `sala-de-projetos`
+Duração estimada: 73 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Zappy · Cenário: `sala-de-projetos`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,7 +20,8 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Zappy �
 | 8 | “Para onde ele vai?” | detalhe | A árvore inteira, sem nenhum ramo aceso; ao lado, um cartão do caso do Dedé com três ícones: skin, sem pagamento, sem travamento. Câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | percorrer um caso |
 | 9 | “Para o fórum, depois de duas perguntas.” | detalhe | O caminho do Dedé acende da raiz ao fórum, passando pelas duas perguntas. | Helena `apontar-d`; Dedé `comemorar` | outros ramos | confirmar o aquecimento |
 | 10 | “E o caso do Zappy: por que ele nunca vê a segunda pergunta?” | comparação | A árvore com o ramo do pagamento destacado em contorno, ao lado da segunda pergunta sem ligação acesa; nada se move. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | justificar a ordem |
-| 11 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; ao fundo, o totem de orientação da entrada da feira com a tela apagada. | Helena `apresentar` | totem | passar a vez |
+| 11 | “Pagamento já leva à equipe.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: Pagamento já leva à equipe. A ordem dá prioridade a esse caso, mesmo que o jogo também trave. | Helena `apresentar` | tela | conferir a hipótese |
+| 12 | “Na feira, você vai” | médio da professora | Helena volta ao primeiro plano; ao fundo, o totem de orientação da entrada da feira com a tela apagada. | Helena `apresentar` | totem | passar a vez |
 
 **Voz do Zappy:** “E se for pagamento e o jogo também travar?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -30,7 +31,7 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Zappy �
 
 ## Clipe computacao-arquiteto-a04-p02 · Pontos e ligações
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Debinha Arquiteto · Cenário: `sala-de-casa`
+Duração estimada: 73 s (pela fala) · Elenco: Helena, Debinha Arquiteto · Cenário: `sala-de-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -43,7 +44,8 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Debinha Arquiteto · Cen
 | 7 | “Quantos lugares estão a um trecho da casa?” | superior | O grafo inteiro com a casa destacada; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `pensar`, boca em repouso | tudo | vizinhos diretos |
 | 8 | “Três: terminal, praça e padaria.” | superior | Terminal, praça e padaria acendem um por vez. | Helena `contar-dedos`; Debinha `comemorar` | cinema | confirmar o aquecimento |
 | 9 | “Se a rua entre a praça e o cinema fechar,” | superior | A linha da praça ao cinema ganha uma cerca de obra e fica tracejada; nenhum caminho acende. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | desvio e beco |
-| 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o totem da feira apagado e o mapa da Estação Aberta com os pontos sem ligações. | Helena `apresentar` | mapa | passar a vez |
+| 10 | “Sim, pelo terminal.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: Sim, pelo terminal. A padaria só tem uma ligação com a casa. Por ali, seria preciso voltar. | Helena `apresentar` | tela | conferir a hipótese |
+| 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o totem da feira apagado e o mapa da Estação Aberta com os pontos sem ligações. | Helena `apresentar` | mapa | passar a vez |
 
 **Termina em:** o grafo do bairro com a rua da praça fechada e o mapa da feira sem ligações ao fundo; Helena em escuta.
 

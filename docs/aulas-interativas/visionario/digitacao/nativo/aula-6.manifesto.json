@@ -1,0 +1,231 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-visionario",
+  "lessonSlug": "digitacao-visionario-aula-6",
+  "title": "Cotas e descontos",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Cotas e descontos. Preservar porcentagens e comparações. Mostre o bloco Faça você. Acione Shift com 5 para %. Compare a direção do sinal com a meta informada. Demonstre “Cota: 10%” no teclado e mostre que a última letra certa já confere a rodada."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada. Comece com “Cota: 10%”. Toque em Dica para ver a próxima tecla. Vá no seu ritmo."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Digitação",
+        "instructions": "Copie o modelo. A última letra já confere sozinha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-vs-a-6-1",
+                  "band": "visionario",
+                  "title": "Cotas e descontos",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Use Shift e 5 para %",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 1,
+                    "phrase": "Cota: 10%"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-vs-a-6-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "Cota: 10%"]],
+                  "explanation": "Você digitou “Cota: 10%” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-vs-a-6-2",
+                  "band": "visionario",
+                  "title": "Cotas e descontos",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Use Shift e 5 para %",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 2,
+                    "phrase": "Desconto de 15%"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-vs-a-6-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "Desconto de 15%"]],
+                  "explanation": "Você digitou “Desconto de 15%” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-vs-a-6-3",
+                  "band": "visionario",
+                  "title": "Cotas e descontos",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Use Shift e 5 para %",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 3,
+                    "phrase": "Vendas > 75%"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-vs-a-6-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "Vendas > 75%"]],
+                  "explanation": "Você digitou “Vendas > 75%” na ordem certa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Digitação",
+      "objective": "Preservar porcentagens e comparações.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

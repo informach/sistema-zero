@@ -1,5 +1,7 @@
 # Educação financeira · Arquiteto · produção em flat 2D
 
+> Para gravar, use o [caderno integrado por aula](../../simuladores/producao/educacao-financeira/) e o [manifesto correspondente](../../simuladores/cursos/educacao-financeira/). Este acervo documenta as cenas de base. O caderno inclui as demonstrações adicionais.
+
 Vinte e oito clipes em catorze aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html), na linguagem Laboratório de ideias (11 a 17 anos). Duração estimada pela fala: 2923 s no total, de 83 a 137 s por clipe, já com 4 a 7 s de pausas de participação em cada um (uma ou duas pausas por clipe). O tempo é o que o conteúdo pede: cada clipe tem uma ideia, a situação, o exemplo com números e a pergunta que passa a vez.
 
 | Arquivo | Para que serve |

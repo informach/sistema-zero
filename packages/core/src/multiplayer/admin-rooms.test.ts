@@ -1,9 +1,14 @@
 import { describe, expect, test } from 'bun:test'
 import {
   AdminCapacitySchema,
+  AdminPublicationActionInputSchema,
   AdminReportDecisionInputSchema,
   AdminRoomCloseInputSchema,
+  AdminRoomRightsSchema,
+  AdminRoomSchema,
   AdminRoomsQuerySchema,
+  AdminShowcasePlaysQuerySchema,
+  AdminShowcasePlaysSchema,
   AdminUsageQuerySchema,
   capacityLevelOf,
 } from './admin-rooms'
@@ -31,7 +36,13 @@ describe('contratos do Admin de Multiplayer', () => {
   })
 
   test('a lista tem teto e filtros fechados', () => {
-    expect(AdminRoomsQuerySchema.parse({})).toEqual({ state: 'all', engine: 'all', limit: 50 })
+    expect(AdminRoomsQuerySchema.parse({})).toEqual({
+      status: 'open',
+      state: 'all',
+      engine: 'all',
+      origin: 'all',
+      limit: 50,
+    })
     expect(AdminRoomsQuerySchema.safeParse({ limit: '1000' }).success).toBe(false)
     expect(AdminRoomsQuerySchema.safeParse({ engine: 'qualquer' }).success).toBe(false)
     expect(AdminRoomsQuerySchema.safeParse({ code: "5f1c'--" }).success).toBe(false)
@@ -117,5 +128,117 @@ describe('capacidade e custo (MP-54)', () => {
         refusalsLast24h: [{ cause: 'room-id', count: 1 }],
       }).success,
     ).toBe(false)
+  })
+})
+
+describe('MP-48 (28/12): encerradas, origem, direito e publicações', () => {
+  const ROOM = '5f1c2a90-1111-4222-8333-944455566677'
+  const ANA = '11111111-1111-4111-8111-111111111111'
+  const SOUZA = '33333333-3333-4333-8333-333333333333'
+  const room = {
+    roomId: ROOM,
+    code: '5f1c2a90',
+    engineId: 'game-2d',
+    projectId: 'coleta',
+    title: 'Coleta na floresta',
+    author: { profileId: ANA, accountId: SOUZA, audience: 'kids' },
+    hostProfileId: ANA,
+    players: 0,
+    capacity: 4,
+    state: 'closed',
+    openedAt: '2026-12-28T12:00:00.000Z',
+    openReports: 0,
+    origin: { kind: 'saved-project', publicationId: null, revision: '3' },
+    closedAt: '2026-12-28T13:00:00.000Z',
+    closeReason: 'access-ended',
+  }
+
+  test('a lista das encerradas não aceita o estado de sala aberta; a origem é fechada', () => {
+    expect(AdminRoomsQuerySchema.parse({ status: 'closed' })).toMatchObject({
+      status: 'closed',
+      state: 'all',
+    })
+    expect(AdminRoomsQuerySchema.safeParse({ status: 'closed', state: 'playing' }).success).toBe(
+      false,
+    )
+    expect(AdminRoomsQuerySchema.parse({ origin: 'publication' }).origin).toBe('publication')
+    expect(AdminRoomsQuerySchema.safeParse({ origin: 'qualquer' }).success).toBe(false)
+    expect(AdminRoomsQuerySchema.safeParse({ status: 'todas' }).success).toBe(false)
+  })
+
+  test('a sala encerrada traz o código gravado do fim; código fora da guarda do banco, não', () => {
+    expect(AdminRoomSchema.safeParse(room).success).toBe(true)
+    expect(AdminRoomSchema.safeParse({ ...room, closeReason: 'Prazo acabou' }).success).toBe(false)
+    expect(
+      AdminRoomSchema.safeParse({ ...room, origin: { ...room.origin, kind: 'x' } }).success,
+    ).toBe(false)
+  })
+
+  test('o direito de quem abriu: o gravado na sala e o resolvido agora, só leitura', () => {
+    const rights = {
+      roomId: ROOM,
+      code: '5f1c2a90',
+      author: room.author,
+      open: true,
+      recorded: {
+        accessEnd: '2027-03-31T03:00:00.000Z',
+        recheckAt: '2026-12-28T13:05:00.000Z',
+        policyVersion: 2,
+        rightsEpoch: 0,
+        origin: 'saved-project',
+        space: null,
+        school: false,
+      },
+      current: {
+        state: 'covered',
+        accessEnd: '2027-03-31T03:00:00.000Z',
+        sources: ['family-plan'],
+      },
+      currentSkipped: null,
+    }
+    expect(AdminRoomRightsSchema.safeParse(rights).success).toBe(true)
+    expect(
+      AdminRoomRightsSchema.safeParse({ ...rights, current: null, currentSkipped: 'school' })
+        .success,
+    ).toBe(true)
+    expect(
+      AdminRoomRightsSchema.safeParse({ ...rights, recorded: { ...rights.recorded, token: 'x' } })
+        .success,
+    ).toBe(false)
+    // MP-47 (29/12): o nome de quem convidou nunca chega à equipe.
+    expect(
+      AdminRoomRightsSchema.safeParse({
+        ...rights,
+        current: { ...rights.current, sources: ['invite'], inviterFirstName: 'Pedro' },
+      }).success,
+    ).toBe(false)
+  })
+
+  test('o estado das publicações: ids com teto; aprovar e retirar pedem motivo', () => {
+    expect(AdminShowcasePlaysQuerySchema.parse({ playIds: `${ROOM},${ANA}` }).playIds).toEqual([
+      ROOM,
+      ANA,
+    ])
+    expect(AdminShowcasePlaysQuerySchema.safeParse({ playIds: 'nao-e-id' }).success).toBe(false)
+    expect(
+      AdminShowcasePlaysQuerySchema.safeParse({ playIds: Array(101).fill(ROOM).join(',') }).success,
+    ).toBe(false)
+    expect(
+      AdminShowcasePlaysSchema.safeParse({
+        plays: [
+          {
+            playId: ROOM,
+            threadId: ANA,
+            status: 'visible',
+            audience: 'kids',
+            createdAt: '2026-12-20T12:00:00.000Z',
+          },
+        ],
+      }).success,
+    ).toBe(true)
+    expect(AdminPublicationActionInputSchema.safeParse({}).success).toBe(false)
+    expect(
+      AdminPublicationActionInputSchema.parse({ reason: ' Jogo com conteúdo impróprio. ' }),
+    ).toEqual({ reason: 'Jogo com conteúdo impróprio.' })
   })
 })

@@ -42,7 +42,7 @@ async function mount(item: AulaFaiscaMomento) {
   let marks: ReadonlySet<string> = new Set()
   let passou = false
   let pendente = false
-  const said: string[] = []
+  const said: (string | null)[] = []
   const falas: string[] = []
   const container = document.createElement('div')
   document.body.append(container)
@@ -457,7 +457,7 @@ test('I26 M1: prevê “6”; 5 diagonais; 5 volta; 6 triângulos; 1080', async 
     item,
     'certa',
     2,
-    'Isso usa a resposta para achar a resposta. Conte as diagonais.',
+    'Antes do primeiro corte já há uma região. Cada corte acrescenta mais uma.',
   )
   await game.close()
 })
@@ -559,7 +559,7 @@ test('I31 M1: prevê “Menos”; até as 9h; 60 volta; 30; o resto; 150 volta; 
     item,
     'diferente',
     1,
-    '11h é a hora do fim. A pergunta é quantos minutos passam das 9h.',
+    'O ensaio começa às 8h30. Que parte dos 150 minutos já passou às 9h?',
   )
   await game.close()
 })

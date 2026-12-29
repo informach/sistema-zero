@@ -158,6 +158,26 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       return ActivityAssessmentCandidatesSchema.parse(result.body)
     }
 
+    test('o mapa avulso informa se há simulado sem expor as variantes da avaliação', async () => {
+      for (const mode of ['assessment', 'practice'] as const) {
+        const f = await fixture(mode)
+        const url = `/members/activity-libraries/${f.library.id}/activities?withProgress=true`
+        const get = (path: string) => h.call(h.studentHeaders(f.kid), 'GET', path)
+        const original = await get(url)
+        expect(original.status).toBe(200)
+        const hinted = await get(url + '&withAssessmentHint=true')
+        expect(hinted.status).toBe(200)
+        expect(hinted.body).toEqual({
+          ...(original.body as object),
+          hasAssessments: mode === 'assessment',
+        })
+        expect((await candidates(f.kid, f.library.id)).items.length > 0).toBe(mode === 'assessment')
+        expect(
+          (await get(url.replace('withProgress=true', 'withAssessmentHint=true'))).status,
+        ).toBe(400)
+      }
+    })
+
     test('abrir expõe a família; pontuação e evidência de avaliação só aparecem ao concluir', async () => {
       const f = await fixture('assessment')
       expect((await candidates(f.kid, f.library.id)).items[0]?.novelty).toBe('fresh')

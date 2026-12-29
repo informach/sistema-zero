@@ -52,6 +52,7 @@ describe('rotas do responsável (MP-47)', () => {
       ['/v1/guardian/children/:profileId/rooms/:roomId/:action', 'POST'],
       ['/v1/admin/rooms', 'GET'],
       ['/v1/admin/rooms/:roomId/close', 'POST'],
+      ['/v1/admin/rooms/:roomId/rights', 'GET'],
       ['/v1/admin/reports', 'GET'],
       ['/v1/admin/reports/:reportId/decision', 'POST'],
       ['/v1/admin/usage', 'GET'],
@@ -198,6 +199,26 @@ describe('rotas do Admin (MP-48)', () => {
         calls.push({ op: 'usage', args: query && Object.keys(query).length ? [query] : [] })
         throw new RoomRefusal('SPACE_FORBIDDEN')
       },
+      async roomRights(_actor, roomId) {
+        calls.push({ op: 'roomRights', args: [roomId] })
+        return {
+          roomId,
+          code: roomId.slice(0, 8),
+          author: { profileId: CHILD, accountId: ADULT, audience: 'kids' },
+          open: true,
+          recorded: {
+            accessEnd: null,
+            recheckAt: null,
+            policyVersion: 2,
+            rightsEpoch: 0,
+            origin: 'saved-project',
+            space: null,
+            school: false,
+          },
+          current: null,
+          currentSkipped: null,
+        }
+      },
     }
     return { calls, adminRooms }
   }
@@ -212,6 +233,7 @@ describe('rotas do Admin (MP-48)', () => {
     for (const route of [
       ['/v1/admin/rooms', 'GET'],
       ['/v1/admin/rooms/:roomId/close', 'POST'],
+      ['/v1/admin/rooms/:roomId/rights', 'GET'],
       ['/v1/admin/reports', 'GET'],
       ['/v1/admin/reports/:reportId/decision', 'POST'],
       ['/v1/admin/usage', 'GET'],
@@ -239,7 +261,16 @@ describe('rotas do Admin (MP-48)', () => {
     expect(calls).toEqual([
       {
         op: 'listRooms',
-        args: [{ state: 'playing', engine: 'game-2d', code: '5f1c', limit: 20 }],
+        args: [
+          {
+            status: 'open',
+            state: 'playing',
+            engine: 'game-2d',
+            origin: 'all',
+            code: '5f1c',
+            limit: 20,
+          },
+        ],
       },
       { op: 'listReports', args: [{ status: 'open', reason: 'all', limit: 20 }] },
     ])
@@ -327,6 +358,86 @@ describe('rotas do Admin (MP-48)', () => {
       },
       { op: 'usage', args: [{ excludeAccountIds: [ADULT] }] },
     ])
+  })
+})
+
+describe('MP-48 (28/12): encerradas, a fila das publicações e o direito de quem abriu', () => {
+  const staff = () =>
+    new Headers({
+      'x-internal-token': TOKEN,
+      'x-auth-user-id': ADULT,
+      'x-auth-user-role': 'staff',
+      'x-auth-user-status': 'active',
+    })
+  function fakeAdmin() {
+    const calls: { op: string; args: unknown[] }[] = []
+    const never = async (): Promise<never> => {
+      throw new RoomRefusal('SERVICE_UNAVAILABLE')
+    }
+    const adminRooms: NonNullable<SupervisionApiDeps['adminRooms']> = {
+      async listRooms(_actor, query) {
+        calls.push({ op: 'listRooms', args: [query] })
+        return { rooms: [], total: 0, nextCursor: null }
+      },
+      closeRoom: never,
+      listReports: never,
+      decideReport: never,
+      usage: never,
+      async roomRights(_actor, roomId) {
+        calls.push({ op: 'roomRights', args: [roomId] })
+        throw new RoomRefusal('INVITE_INVALID')
+      },
+    }
+    return { calls, adminRooms }
+  }
+
+  test('as encerradas e a origem chegam conferidas; o estado de sala aberta não filtra encerradas', async () => {
+    const { calls, adminRooms } = fakeAdmin()
+    const handle = createSupervisionApi({ internalToken: TOKEN, adminRooms })
+    expect(
+      (
+        await handle(
+          new Request(at('/v1/admin/rooms?status=closed&origin=publication'), {
+            headers: staff(),
+          }),
+        )
+      )?.status,
+    ).toBe(200)
+    for (const query of ['?status=closed&state=playing', '?status=todas', '?origin=qualquer'])
+      expect(
+        (await handle(new Request(at(`/v1/admin/rooms${query}`), { headers: staff() })))?.status,
+      ).toBe(422)
+    expect(calls).toEqual([
+      {
+        op: 'listRooms',
+        args: [{ status: 'closed', state: 'all', engine: 'all', origin: 'publication', limit: 50 }],
+      },
+    ])
+  })
+
+  test('o direito: só GET, sem consulta, id de sala; a recusa sai com o código', async () => {
+    const { calls, adminRooms } = fakeAdmin()
+    const handle = createSupervisionApi({ internalToken: TOKEN, adminRooms })
+    const gone = await handle(
+      new Request(at(`/v1/admin/rooms/${ROOM}/rights`), { headers: staff() }),
+    )
+    expect(gone?.status).toBe(404)
+    expect(await gone?.json()).toEqual({ error: { code: 'INVITE_INVALID' } })
+    expect(
+      (
+        await handle(
+          new Request(at(`/v1/admin/rooms/${ROOM}/rights`), { method: 'POST', headers: staff() }),
+        )
+      )?.status,
+    ).toBe(405)
+    expect(
+      (await handle(new Request(at(`/v1/admin/rooms/${ROOM}/rights?x=1`), { headers: staff() })))
+        ?.status,
+    ).toBe(422)
+    expect(
+      (await handle(new Request(at('/v1/admin/rooms/sala/rights'), { headers: staff() })))?.status,
+    ).toBe(404)
+    expect(calls).toEqual([{ op: 'roomRights', args: [ROOM] }])
   })
 })
 

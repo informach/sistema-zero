@@ -1,6 +1,7 @@
 import { grantResourceCovers } from '@sistemazero/core/access-rights'
 import { creativeToolAccessRef } from '@sistemazero/core/creations'
 import { DomainError } from '@sistemazero/core/errors'
+import { institutionEntitlementOrigin } from '@sistemazero/core/family-tier'
 import {
   HOSTED_PLAY_ARTIFACT_ACCESS_MS,
   HOSTED_PLAY_CONTRACT_VERSION,
@@ -14,7 +15,9 @@ import {
   type RightsInterval,
   resolveHostedPlayRule,
 } from '@sistemazero/core/multiplayer/hosted-play'
+import type { HostingRightsSource } from '@sistemazero/core/multiplayer/hosting-rights'
 import type { GrantEvidence } from '../../domain/access-rights/access-facts'
+import { TRIAL_POLICY } from '../../domain/access-rights/family-trial'
 import type { EntitlementState } from '../../domain/entitlement/entitlement.aggregate'
 
 /** O Hub ou o registro não responderam: nunca vira "pode jogar" quando a regra decide. */
@@ -217,21 +220,11 @@ export class HostedPlayService {
     accountId: string,
     now: Date,
   ): Promise<RightsInterval[]> {
-    let entitlements: EntitlementState[]
-    let evidence: readonly GrantEvidence[] = []
-    let familyPackage: readonly RightsInterval[] = []
-    try {
-      entitlements = (await this.deps.entitlements.listByUserId(accountId)).map((entry) =>
-        entry.toSnapshot(),
-      )
-      if (audience === 'kids') evidence = await this.deps.profileEvidence(authorId)
-      else if (this.deps.adultFamilyPackage) {
-        const families = await this.deps.adultFamilyPackage.familiesOf(accountId)
-        if (families.length) familyPackage = await this.deps.adultFamilyPackage.intervals(families)
-      }
-    } catch {
-      throw new HostedPlayUnavailableError()
-    }
+    const { entitlements, evidence, familyPackage } = await this.scopedSources(
+      audience,
+      authorId,
+      accountId,
+    )
     return [
       ...entitlements
         .filter((entry) => entitlementInStudioScope(entry, audience))
@@ -240,6 +233,112 @@ export class HostedPlayService {
       ...familyPackage,
     ]
   }
+
+  /**
+   * MP-47/48 (28/12/2026): as mesmas fontes de `intervalsOf`, cada uma com o TIPO de onde vem (o
+   * plano da família, a escola, um convite, a bolsa ou a equipe), para as telas de quem cuida.
+   * Nunca a compra, o valor nem quem pagou. A decisão do jogo hospedado não passa por aqui.
+   */
+  async sourcedIntervalsOf(
+    audience: 'kids' | 'adult',
+    authorId: string,
+    accountId: string,
+    now: Date,
+  ): Promise<SourcedRightsInterval[]> {
+    const { entitlements, evidence, familyPackage } = await this.scopedSources(
+      audience,
+      authorId,
+      accountId,
+    )
+    return [
+      ...entitlements
+        .filter((entry) => entitlementInStudioScope(entry, audience))
+        .flatMap((entry) =>
+          entitlementInterval(entry, now).map((interval) => {
+            const source = entitlementSource(entry)
+            // MP-47 (29/12): a concessão do convite leva a origem dela, para achar o nome de
+            // quem convidou (`invite_gift_inviters`).
+            return source === 'invite'
+              ? { interval, source, inviteSourceId: entry.sourceId }
+              : { interval, source }
+          }),
+        ),
+      ...evidence
+        .filter(evidenceInStudioScope)
+        .flatMap((item) =>
+          evidenceInterval(item).map((interval) => ({ interval, source: evidenceSource(item) })),
+        ),
+      ...familyPackage.map((interval) => ({ interval, source: 'family-plan' as const })),
+    ]
+  }
+
+  /** As leituras das fontes do sujeito; qualquer uma fora do ar é indisponível. */
+  private async scopedSources(
+    audience: 'kids' | 'adult',
+    authorId: string,
+    accountId: string,
+  ): Promise<{
+    entitlements: EntitlementState[]
+    evidence: readonly GrantEvidence[]
+    familyPackage: readonly RightsInterval[]
+  }> {
+    try {
+      const entitlements = (await this.deps.entitlements.listByUserId(accountId)).map((entry) =>
+        entry.toSnapshot(),
+      )
+      let evidence: readonly GrantEvidence[] = []
+      let familyPackage: readonly RightsInterval[] = []
+      if (audience === 'kids') evidence = await this.deps.profileEvidence(authorId)
+      else if (this.deps.adultFamilyPackage) {
+        const families = await this.deps.adultFamilyPackage.familiesOf(accountId)
+        if (families.length) familyPackage = await this.deps.adultFamilyPackage.intervals(families)
+      }
+      return { entitlements, evidence, familyPackage }
+    } catch {
+      throw new HostedPlayUnavailableError()
+    }
+  }
+}
+
+/** Uma fonte do direito com o tipo dela (MP-47/48). */
+export interface SourcedRightsInterval {
+  readonly interval: RightsInterval
+  readonly source: HostingRightsSource
+  /** Só no convite: o `source_id` da matrícula (`scholarship:<resgate>`). */
+  readonly inviteSourceId?: string
+}
+
+/**
+ * De onde vem a matrícula: a escola (a vaga ou a cortesia da instituição), um convite (o presente
+ * do link de convite, `scholarship:`), a equipe (outra concessão manual) ou o plano da família
+ * (compra e assinatura).
+ */
+export function entitlementSource(
+  entry: Pick<EntitlementState, 'sourceId' | 'sourceKind'>,
+): HostingRightsSource {
+  if (institutionEntitlementOrigin(entry.sourceId) !== null) return 'school'
+  if (entry.sourceId.startsWith('scholarship:')) return 'invite'
+  if (entry.sourceKind === 'manual') return 'team'
+  return 'family-plan'
+}
+
+/**
+ * De onde vem a licença do perfil: a escola (contrato, vínculo ou a vaga da instituição), o plano
+ * da família (compra, compra antiga e a experiência gratuita do plano), a bolsa ou a equipe.
+ */
+export function evidenceSource(item: GrantEvidence): HostingRightsSource {
+  const kind = item.grant.source.kind
+  if (
+    kind === 'institution_contract' ||
+    kind === 'institution_link' ||
+    item.grant.beneficiary.kind === 'institution' ||
+    item.allocation?.owner.kind === 'institution'
+  )
+    return 'school'
+  if (kind === 'purchase' || kind === 'legacy') return 'family-plan'
+  if (kind === 'scholarship') return 'scholarship'
+  if (kind === 'manual' && item.grant.policyVersion === TRIAL_POLICY) return 'family-plan'
+  return 'team'
 }
 
 /** A ref do Estúdio Completo de cada público (a mesma que o editor pede). */

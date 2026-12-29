@@ -3,6 +3,80 @@
    O desenho é o mesmo nas sete faixas; o tamanho vem da régua (`--fx-selo`, `--fx-selo-agora`, `--fx-trilha`).
    ============================================================ */
 @layer components {
+  [data-band="faisca"] [aria-labelledby="aprender-outras"] .kz-carta--cor {
+    border-radius: var(--kz-raio-bloco);
+  }
+  .kz-outras-capa {
+    width: calc(var(--fx-selo) * 0.9);
+  }
+  .kz-carta:not(.kz-carta--cor) .kz-outras-capa {
+    width: calc(var(--fx-selo) * 0.95);
+  }
+  [aria-labelledby="aprender-outras"] .kz-bolinhas--menor {
+    --kz-lado: 0.9375rem;
+  }
+  [data-band="faisca"] [aria-labelledby="aprender-outras"] .kz-bolinhas--menor {
+    --kz-lado: 1.125rem;
+    --kz-entre: 0.4375rem;
+  }
+  @media (width >= 64rem) {
+    [data-band="faisca"] [aria-labelledby="aprender-outras"] {
+      & .kz-secao {
+        line-height: 1.08;
+      }
+      & .kz-outras-capa {
+        width: 6.5rem;
+      }
+      & .kz-nome {
+        font-size: var(--fx-letra-g);
+      }
+    }
+  }
+  /* As orientações usam a mesma régua no Aprender, no curso e na trilha. */
+  .kz-passos-aprender {
+    width: 100%;
+    gap: calc(var(--fx-vao) * 0.7);
+  }
+  .kz-passos-aprender > li {
+    gap: calc(var(--fx-icone) * 0.6);
+  }
+  .kz-passos-aprender > li > b {
+    width: calc(var(--fx-ladrilho) * 0.9);
+    height: calc(var(--fx-ladrilho) * 0.9);
+  }
+  .kz-passos-aprender > li > span {
+    padding-top: 0.2em;
+  }
+  .kz-como-aprender > summary {
+    gap: calc(var(--fx-icone) * 0.6);
+  }
+  @media (width < 40rem) {
+    .kz-cabecalho:has(+ .kz-como-aprender, + .kz-destaque) > .kz-linha {
+      row-gap: 0;
+    }
+  }
+
+  .kz-trilha {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: var(--fx-vao);
+  }
+  [data-band="faisca"] .kz-trilha {
+    gap: 1.625rem;
+  }
+  [data-band="faisca"] .kz-trilha [aria-labelledby="trilha-metas"] {
+    padding: 1.625rem min(1.875rem, 8vw);
+    gap: 1.125rem;
+    & > .kz-linha {
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    & #trilha-metas {
+      font-size: 1.875rem;
+      line-height: 1.08;
+    }
+  }
   /* ── O bloco verde ── */
   .kz-trilha-alto {
     display: flex;
@@ -55,6 +129,7 @@
     max-width: 100%;
   }
   .kz-trilha-alto__nome > h1 {
+    line-height: 1.08;
     min-width: 0;
     font-size: calc(var(--fx-titulo) * 0.82);
     overflow-wrap: anywhere;
@@ -72,12 +147,18 @@
     align-items: flex-end;
   }
   .kz-trilha-alto .kz-progresso__trilho {
-    height: calc(var(--fx-ladrilho) * 0.4);
+    height: calc(var(--fx-ladrilho) * 0.34);
     background: var(--kz-vidro-forte);
   }
   @media (width < 40rem) {
     .kz-trilha-alto {
       padding-inline: calc(var(--fx-vao) * 0.8);
+    }
+    .kz-trilha-alto__nome {
+      gap: 0.875rem;
+    }
+    .kz-trilha-alto__nome > h1 {
+      font-size: calc(var(--fx-titulo) * 0.86);
     }
     .kz-trilha-alto__texto,
     .kz-trilha-alto__conta {
@@ -86,6 +167,77 @@
     .kz-trilha-alto__conta[data-estrelas] {
       --kz-estrela-lado: 2rem;
       align-items: flex-start;
+    }
+  }
+
+  /* A linha mantém a altura de Ouvir, inclusive enquanto a voz carrega. */
+  :is([data-band="construtor"], [data-band="inventor"]) .kz-trilha-alto__nome {
+    min-height: var(--fx-ouvir);
+  }
+
+  .kz-trilha-objetivo {
+    max-width: min(100%, 42rem);
+    overflow-wrap: anywhere;
+  }
+  /* O alvo de toque aproveita a folga acima e abaixo da linha de leitura. */
+  .kz-trilha-objetivo > summary {
+    --folga: max(0px, 2.75rem - 1.85em);
+    padding-block: 0.5em var(--folga);
+    margin-block: -0.5em calc(-1 * var(--folga));
+    cursor: pointer;
+    list-style: none;
+  }
+  .kz-trilha-objetivo > summary::-webkit-details-marker {
+    display: none;
+  }
+  .kz-trilha-objetivo > summary::after {
+    display: inline-block;
+    width: 0.45em;
+    height: 0.45em;
+    margin: 0 0.2em 0.22em 0.65em;
+    border-right: 0.13em solid;
+    border-bottom: 0.13em solid;
+    transform: rotate(45deg);
+    content: "";
+  }
+  .kz-trilha-objetivo[open] > summary::after {
+    margin-bottom: 0;
+    transform: rotate(225deg);
+  }
+  .kz-trilha-objetivo > summary:hover {
+    text-decoration: underline;
+  }
+  .kz-trilha-objetivo > p {
+    margin: 0.5em 0 0;
+  }
+  @media (width < 50rem) {
+    :is([data-band="faisca"], [data-band="explorador"]) .kz-trilha-alto__nome .kz-ouvir {
+      width: auto;
+      padding-inline: calc(var(--fx-ouvir) * 0.36);
+    }
+    :is([data-band="faisca"], [data-band="explorador"])
+      .kz-trilha-alto__nome
+      .kz-ouvir
+      > .kz-ouvir__palavra {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+    }
+  }
+  @media (width < 40rem) {
+    [data-band="faisca"] .kz-trilha {
+      gap: 1.25rem;
+    }
+    [data-band="faisca"] .kz-trilha-alto {
+      --fx-vao: 1.875rem;
+    }
+    [data-band="faisca"] .kz-trilha-alto {
+      --fx-titulo: 3.5rem;
+    }
+    [data-band="faisca"] .kz-trilha-alto__conta[data-estrelas] {
+      --kz-estrela-lado: 2.375rem;
     }
   }
 
@@ -107,6 +259,11 @@
     align-items: center;
     gap: calc(var(--fx-vao) * 0.6);
     padding: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.75);
+  }
+  @media (width < 40rem) {
+    [data-band="faisca"] .kz-trilha .kz-unidade {
+      --fx-vao: 1.875rem;
+    }
   }
   .kz-unidade__conta {
     margin: 0;
@@ -554,6 +711,23 @@
     background: var(--kz-noite);
     color: var(--kz-branco);
   }
+  /* A capa do curso e a de Aprender usam a mesma escala em todas as larguras. */
+  .kz-destaque:is([data-lugar="curso"], [data-lugar="aprender"]) {
+    & .kz-progresso {
+      max-width: 26.25rem;
+    }
+    :is([data-band="explorador"], [data-band="construtor"], [data-band="inventor"])
+      &
+      .kz-destaque__titulo {
+      font-size: calc(var(--fx-secao) * 1.2);
+    }
+    :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+      &
+      .kz-destaque__titulo {
+      font-size: calc(var(--fx-secao) * 1.15);
+    }
+  }
+
   /* ── As aulas do curso ── */
   @media (width >= 64rem) {
     [data-band="faisca"] .kz-curso--medio .kz-titulo {
@@ -568,11 +742,6 @@
     }
     [data-band="faisca"] .kz-destaque[data-lugar="curso"] .kz-destaque__titulo {
       line-height: 1.08;
-    }
-    :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
-      .kz-destaque[data-lugar="curso"]
-      .kz-destaque__titulo {
-      font-size: calc(var(--fx-secao) * 1.15);
     }
     /* Na capa sem a saudação, fica o respiro antes do enunciado. */
     .kz-destaque[data-lugar="curso"] .kz-destaque__texto > .kz-destaque__titulo:first-child {
@@ -795,4 +964,28 @@
   .kz-avaliacoes-faisca {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Nas propostas compactas, o selo da matéria acompanha a figura e o texto.
+   O selo não é um botão e não precisa reservar o toque mínimo de Ouvir. */
+@media (width < 64rem) {
+  [data-band]:not([data-band="faisca"])
+    .kz-destaque:is([data-lugar="curso"], [data-lugar="aprender"])
+    .kz-destaque__titulo {
+    line-height: 1.12;
+  }
+  [data-band]:not([data-band="faisca"]) .kz-destaque[data-lugar="curso"] .kz-selo--materia {
+    min-height: 0;
+    padding: 0.3em 1em 0.3em 0.35em;
+    gap: 0.55em;
+    & > .kz-ladrilho {
+      --kz-lado: calc(var(--fx-ladrilho) * 0.7);
+    }
+  }
+}
+
+/* As abas da trilha usam uma escala própria. O curso mantém a escala das abas comuns. */
+.kz-trilha-troca .kz-abas button > svg {
+  width: 1.2em;
+  height: 1.2em;
 }

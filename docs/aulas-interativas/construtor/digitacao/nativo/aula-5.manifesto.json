@@ -1,0 +1,231 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-construtor",
+  "lessonSlug": "digitacao-construtor-aula-5",
+  "title": "Fim da frase",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Fim da frase. Combinar inicial maiúscula e ponto final. Mostre o bloco Faça você. Comece com Shift e uma letra. Toque no ponto logo após a última palavra. Demonstre “A flor abriu.” no teclado e mostre que a última letra certa já confere a rodada."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra. Comece com “A flor abriu.”. Toque em Dica para ver a próxima tecla. Vá no seu ritmo."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Digitação",
+        "instructions": "Copie o modelo. A última letra já confere sozinha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Comece com Shift e uma letra. Toque no ponto logo após a última palavra."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-ct-a-5-1",
+                  "band": "construtor",
+                  "title": "Fim da frase",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Feche com ponto",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 1,
+                    "phrase": "A flor abriu."
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-ct-a-5-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "A flor abriu."]],
+                  "explanation": "Você digitou “A flor abriu.” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Comece com Shift e uma letra. Toque no ponto logo após a última palavra."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-ct-a-5-2",
+                  "band": "construtor",
+                  "title": "Fim da frase",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Feche com ponto",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 2,
+                    "phrase": "O sol saiu."
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-ct-a-5-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "O sol saiu."]],
+                  "explanation": "Você digitou “O sol saiu.” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Comece com Shift e uma letra. Toque no ponto logo após a última palavra."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-ct-a-5-3",
+                  "band": "construtor",
+                  "title": "Fim da frase",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Feche com ponto",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 3,
+                    "phrase": "Ana regou a muda."
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-ct-a-5-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "Ana regou a muda."]],
+                  "explanation": "Você digitou “Ana regou a muda.” na ordem certa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Digitação",
+      "objective": "Combinar inicial maiúscula e ponto final.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

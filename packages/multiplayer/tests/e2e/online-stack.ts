@@ -94,6 +94,7 @@ import {
   type AuthService,
   guardianApproves,
   guestCode,
+  guestNewCode,
   type KidsPlay,
   login,
   startAuth,
@@ -646,7 +647,17 @@ async function seedFamily(service: AuthService) {
     name: 'Lia',
     publicNickname: nickname,
   })
-  return { guardian, childId, nickname, guests: [] as string[] }
+  return {
+    guardian,
+    childId,
+    nickname,
+    guests: [] as string[],
+    /**
+     * MP-45: o convidado de cada número (o responsável tem no máximo três). Pedir o mesmo número de
+     * novo gera só um código novo para ele (o novo cancela o anterior), sem criar outro convidado.
+     */
+    guestsByNumber: new Map<number, { readonly id: string; readonly nickname: string }>(),
+  }
 }
 /**
  * MP-57 (parte 2): a segunda família, de OUTRA conta que a da Lia: o Theo e a Nina, cada um com o
@@ -1054,8 +1065,18 @@ async function kidsRoute(url: URL): Promise<Response> {
       const number = Number(url.searchParams.get('numero') ?? '14')
       if (!Number.isInteger(number) || number < 1 || number > 99)
         return new Response('numero', { status: 400 })
-      const issued = await guestCode(gateway.url, await guardianAccess(), number)
-      family.guests.push(issued.guestId)
+      const known = family.guestsByNumber.get(number)
+      const issued = known
+        ? {
+            guestId: known.id,
+            nickname: known.nickname,
+            code: await guestNewCode(gateway.url, await guardianAccess(), known.id),
+          }
+        : await guestCode(gateway.url, await guardianAccess(), number)
+      if (!known) {
+        family.guests.push(issued.guestId)
+        family.guestsByNumber.set(number, { id: issued.guestId, nickname: issued.nickname })
+      }
       return Response.json({
         origin: kids.origin,
         nickname: issued.nickname,

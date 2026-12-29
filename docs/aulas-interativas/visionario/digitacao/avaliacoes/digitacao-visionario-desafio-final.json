@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.digitacao",
+  "key": "digitacao-visionario-desafio-final",
+  "contentVersion": 3,
+  "library": {
+    "slug": "digitacao-visionario-desafio-final",
+    "title": "Digitação · Visionário · Desafio final",
+    "description": "Divulgue o público, a receita e a meta alcançada.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "O balanço do festival",
+      "invitation": "Divulgue o público, a receita e a meta alcançada.",
+      "label": "Digitação · desafio final"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.digitacao",
+      "key": "vs.digitacao.4.1",
+      "contentVersion": 3,
+      "content": {
+        "title": "O balanço do festival",
+        "description": "Digitar um boletim com público, receita e percentual da meta.",
+        "objectives": [
+          {
+            "key": "digitar",
+            "observableResult": "Digitar um boletim com público, receita e percentual da meta.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Digitar a sequência 1 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Digitar a sequência 2 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Digitar a sequência 3 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13LP18",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/BNCC_EM/BNCC_EM_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Copie o modelo. A última letra já confere sozinha.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Revise os milhares, os dois dígitos dos centavos e a posição do símbolo de porcentagem."
+        ],
+        "professionalGuidance": [
+          "Observe a ordem dos toques nas três rodadas. Revise os milhares, os dois dígitos dos centavos e a posição do símbolo de porcentagem.",
+          "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
+        ],
+        "variants": [
+          {
+            "key": "digitar",
+            "title": "Desafio final",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Digitar cada sequência, conferir e corrigir quando necessário.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
+              "Revise os milhares, os dois dígitos dos centavos e a posição do símbolo de porcentagem."
+            ],
+            "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · O balanço do festival",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": [
+                      "Revise os milhares, os dois dígitos dos centavos e a posição do símbolo de porcentagem."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-vs-b-4-1-1",
+                      "band": "visionario",
+                      "title": "O balanço do festival",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Revise os milhares, os dois dígitos dos centavos e a posição do símbolo de porcentagem.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Informe o público",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Revise os milhares, os dois dígitos dos centavos e a posição do símbolo de porcentagem.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 4,
+                        "round": 1,
+                        "phrase": "Público: 320"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-vs-b-4-1-1",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "Público: 320"]],
+                      "explanation": "Você digitou “Público: 320” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "vs.digitacao.4.1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "vs.digitacao.4.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · O balanço do festival",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": [
+                      "Revise os milhares, os dois dígitos dos centavos e a posição do símbolo de porcentagem."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-vs-b-4-1-2",
+                      "band": "visionario",
+                      "title": "O balanço do festival",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Revise os milhares, os dois dígitos dos centavos e a posição do símbolo de porcentagem.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Registre a receita",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Revise os milhares, os dois dígitos dos centavos e a posição do símbolo de porcentagem.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 4,
+                        "round": 2,
+                        "phrase": "Renda: R$ 6.400,00"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-vs-b-4-1-2",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "Renda: R$ 6.400,00"]],
+                      "explanation": "Você digitou “Renda: R$ 6.400,00” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "vs.digitacao.4.1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "vs.digitacao.4.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · O balanço do festival",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                    "hints": [
+                      "Revise os milhares, os dois dígitos dos centavos e a posição do símbolo de porcentagem."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-vs-b-4-1-3",
+                      "band": "visionario",
+                      "title": "O balanço do festival",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
+                      "help": "Revise os milhares, os dois dígitos dos centavos e a posição do símbolo de porcentagem.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Confira a meta",
+                          "app": "Digitação",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
+                          "tip": "Revise os milhares, os dois dígitos dos centavos e a posição do símbolo de porcentagem.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 4,
+                        "round": 3,
+                        "phrase": "Meta atingida: 100%"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-vs-b-4-1-3",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Digite até a última letra."
+                        }
+                      ],
+                      "example": [["digitar", "Meta atingida: 100%"]],
+                      "explanation": "Boletim completo! Você informou público, receita e o percentual da meta."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "vs.digitacao.4.1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "vs.digitacao.4.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "O balanço do festival",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com indicação visual e correção por tecla. Digitar um boletim com público, receita e percentual da meta.",
+              "objective": "Digitar um boletim com público, receita e percentual da meta.",
+              "prerequisites": ["Ter praticado o nível Avançado."],
+              "supports": [
+                "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
+                "Revise os milhares, os dois dígitos dos centavos e a posição do símbolo de porcentagem."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "digitacao",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.digitacao",
+          "sourceKey": "vs.digitacao.4.1",
+          "skillKeys": ["pc-codigos-maquinas"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["digitacao-visionario"],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    }
+  ]
+}

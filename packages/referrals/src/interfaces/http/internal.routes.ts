@@ -179,6 +179,23 @@ export function internalRoutes(deps: InternalRoutesDeps) {
           set.status = 404
           return envelope('CODE_NOT_FOUND', 'Código não encontrado')
         }
+        // A assinatura do Família independe do catálogo de presentes e de cursos avulsos.
+        if (query.purpose === 'family') {
+          const owner =
+            record.ownerKind === 'ambassador' && record.ambassadorId && record.audience === 'kids'
+              ? await deps.repo.findAmbassadorById(record.ambassadorId)
+              : null
+          if (!owner || owner.status !== 'active' || query.offer) {
+            set.status = 404
+            return envelope('CODE_NOT_FOUND', 'Código não encontrado')
+          }
+          return {
+            code: record.code,
+            ownerKind: 'ambassador',
+            state: 'active',
+            audience: record.audience,
+          }
+        }
         if (record.ownerKind === 'benefit') {
           const benefit = record.benefitId ? await deps.benefits?.findById(record.benefitId) : null
           if (!benefit || benefit.status !== 'active') {
@@ -259,6 +276,7 @@ export function internalRoutes(deps: InternalRoutesDeps) {
       {
         params: t.Object({ code: t.String({ minLength: 1, maxLength: 64 }) }),
         query: t.Object({
+          purpose: t.Optional(t.Literal('family')),
           /** O presente escolhido pelo embaixador (slug da lista do público). */
           offer: t.Optional(t.String({ minLength: 1, maxLength: 80, pattern: SLUG })),
         }),

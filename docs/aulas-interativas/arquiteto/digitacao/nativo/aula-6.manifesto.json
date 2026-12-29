@@ -1,0 +1,231 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-arquiteto",
+  "lessonSlug": "digitacao-arquiteto-aula-6",
+  "title": "Perímetro",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Perímetro. Manter os pares de parênteses e a ordem dos sinais. Mostre o bloco Faça você. Observe onde a soma termina. Feche o parêntese antes de continuar a expressão. Demonstre “(3 + 4)” no teclado e mostre que a última letra certa já confere a rodada."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão. Comece com “(3 + 4)”. Toque em Dica para ver a próxima tecla. Vá no seu ritmo."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Digitação",
+        "instructions": "Copie o modelo. A última letra já confere sozinha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-aq-a-6-1",
+                  "band": "arquiteto",
+                  "title": "Perímetro",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Agrupe a soma",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 1,
+                    "phrase": "(3 + 4)"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-aq-a-6-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "(3 + 4)"]],
+                  "explanation": "Você digitou “(3 + 4)” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-aq-a-6-2",
+                  "band": "arquiteto",
+                  "title": "Perímetro",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Agrupe a soma",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 2,
+                    "phrase": "2 * (3 + 4)"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-aq-a-6-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "2 * (3 + 4)"]],
+                  "explanation": "Você digitou “2 * (3 + 4)” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-aq-a-6-3",
+                  "band": "arquiteto",
+                  "title": "Perímetro",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Agrupe a soma",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 3,
+                    "phrase": "2 * (3 + 4) = 14"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-aq-a-6-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "2 * (3 + 4) = 14"]],
+                  "explanation": "Você digitou “2 * (3 + 4) = 14” na ordem certa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Digitação",
+      "objective": "Manter os pares de parênteses e a ordem dos sinais.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

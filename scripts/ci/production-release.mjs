@@ -44,11 +44,16 @@ export const productionMultiplayerProofs = Object.freeze({
     'multiplayer-python-browser',
     'multiplayer-dispositivos',
   ]),
-  // O pacote local com as wheels reais nos três sistemas (MP-49).
+  // O pacote local com as wheels reais nos três sistemas (MP-49) e, no ambiente simulado, o botão
+  // "Baixar o código" nos três navegadores com os zips baixados rodando, quatro computadores numa
+  // rede Docker sem internet (queda e volta, hash do kernel por tick) e o Raylib com janela no Mac.
   'multiplayer-native-matrix': Object.freeze([
     'multiplayer-pacote-local-ubuntu-24.04',
     'multiplayer-pacote-local-windows-latest',
     'multiplayer-pacote-local-macos-latest',
+    'multiplayer-baixar-fonte',
+    'multiplayer-rede-de-casa',
+    'multiplayer-raylib-mac',
   ]),
   // Artefatos do lançamento iguais ao manifesto, do mesmo lock, com licenças, dependências e a
   // varredura de segredos (MP-53), montados no job do pacote local de cada sistema.

@@ -1,0 +1,231 @@
+{
+  "versao": 1,
+  "cenario": "mata-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 217,
+      "y": 154,
+      "escala": 1.12
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1673,
+      "y": 299,
+      "escala": 0.98
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "mata-07-2-0",
+      "id": "mata-07-2-0",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "ate": "Quem cuida disso é o sistema operacional:",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-07-2-1",
+      "id": "mata-07-2-1",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": 0.87,
+      "ate": "o programa de desenho não sabe nada de impressoras."
+    },
+    {
+      "arte": "mata-07-2-2",
+      "id": "mata-07-2-2",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Quem cuida disso é o sistema operacional:",
+      "ate": "a folha saiu na impressora da secretaria,",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-07-2-3",
+      "id": "mata-07-2-3",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "O programa pede, o sistema operacional escolhe a peça e entrega o pedido.",
+      "ate": "a folha saiu na impressora da secretaria,"
+    },
+    {
+      "arte": "mata-07-2-4",
+      "id": "mata-07-2-4",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "a folha saiu na impressora da secretaria,",
+      "ate": {
+        "fala": "o que precisa mudar é o destino do pedido.",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-07-2-5",
+      "id": "mata-07-2-5",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "o que precisa mudar é o destino do pedido.",
+        "offset": 0.24
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-07-2-6",
+      "id": "mata-07-2-6",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "o que precisa mudar é o destino do pedido.",
+        "offset": 0.24
+      },
+      "ate": "Pense num outro pedido do dia a dia em que o sistema operacional escolhe a peça."
+    },
+    {
+      "arte": "mata-07-2-7",
+      "id": "mata-07-2-7",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "ate": "Em Ajustes, escolha a saída. Em Arquivos, teste o canto.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-07-2-8",
+      "id": "mata-07-2-8",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Em Ajustes, escolha a saída. Em Arquivos, teste o canto.",
+      "ate": "Em Arquivos",
+      "seca": true
+    },
+    {
+      "arte": "mata-07-2-9",
+      "id": "mata-07-2-9",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Em Arquivos",
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "mata-07-2-8",
+      "plano": "detalhe",
+      "zoom": 1.49,
+      "centroX": 960,
+      "centroY": 523,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Em Ajustes, escolha a saída. Em Arquivos, teste o canto.",
+      "ate": "Em Arquivos",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "Ué, cadê o meu cartaz?",
+      "pose": "cara-surpresa",
+      "segundos": 1.7
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "o que precisa mudar é o destino do pedido.",
+        "offset": 0.24
+      },
+      "pose": "joinha-baixo",
+      "segundos": 1.42
+    },
+    {
+      "ator": "helena",
+      "em": "adianta mudar a cor da borboleta? Faça o joinha.",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "Pense num outro pedido do dia a dia em que o sistema operacional escolhe a peça.",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Quem leva o pedido",
+      "ilustracao": "mata-07-2-0"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Ué, cadê o meu cartaz?",
+      "tomada": "fala-ddcd09e3be6c8e87aa1d7805"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.21,
+    "efeitos": [
+      {
+        "em": "o programa de desenho não sabe nada de impressoras.",
+        "efeito": "clique",
+        "volume": 0.13
+      },
+      {
+        "em": "teste o canto",
+        "efeito": "passarinho",
+        "volume": 0.11
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "f7e7c13b13e21d1f98e785713d56d9e5ab7a74f911e7999210c70a3dad0406c2",
+    "tempos": [
+      [24.34, 24.34],
+      [24.8, 24.92],
+      [24.81, 25.12],
+      [24.87, 25.67],
+      [27.56, 25.98],
+      [27.71, 26.42],
+      [27.98, 27.17],
+      [27.99, 27.32],
+      [28.0, 27.54],
+      [28.27, 27.82],
+      [28.33, 28.34],
+      [28.59, 28.59]
+    ]
+  }
+}

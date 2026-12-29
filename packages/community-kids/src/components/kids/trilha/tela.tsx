@@ -2,7 +2,6 @@
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { LearnerTrackView } from '@sistemazero/core/band-tracks'
-import { kidsLearningGuidance } from '@sistemazero/core/kids-platform'
 import {
   Abas,
   AvisoCurto,
@@ -16,7 +15,6 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { nextItem } from '@/lib/band-tracks'
 import { savePlatformPreference } from '@/lib/save-platform-preference'
-import { TresPassos } from '../aprender/como-aprender'
 import { ChamarAdulto } from '../moldura/chamar-adulto'
 import { AltoDaTrilha } from './alto'
 import { type DesafioDaTrilha, IrAlem, Metas, PremioDaTrilha, ProximaSugestao } from './ao-lado'
@@ -34,7 +32,7 @@ export interface DadosDaTrilha {
   /** A faixa da criança, para o nível de cada assunto. */
   readonly nivelPara: AgeBand | null
   readonly viewerId: string
-  /** A escolha guardada; sem ela, a da faixa (a Lista do Arquiteto em diante). */
+  /** A trilha abre em Caminho até o aluno escolher outra vista. */
   readonly vista?: Vista
   readonly readOnly: boolean
   readonly desafio: DesafioDaTrilha | null
@@ -58,7 +56,7 @@ export function Trilha({
   desafio,
   xpDaTrilha,
 }: DadosDaTrilha) {
-  const [vista, setVista] = useState<Vista>(guardada ?? kidsLearningGuidance(faixa).view)
+  const [vista, setVista] = useState<Vista>(guardada ?? 'path')
   const [falhou, setFalhou] = useState(false)
   async function escolher(nova: Vista) {
     setVista(nova)
@@ -88,6 +86,7 @@ export function Trilha({
       <div className="kz-trilha-troca">
         <Abas
           rotulo="Visualização da trilha"
+          className={desde(faixa, 'arquiteto') ? 'kz-abas--naturais' : undefined}
           abas={[
             { id: 'path', nome: 'Caminho', icone: Route },
             { id: 'list', nome: 'Lista', icone: List },
@@ -122,18 +121,8 @@ export function Trilha({
     </>
   )
   return (
-    <>
+    <div className="kz-trilha">
       {alto}
-      {faixa === 'construtor' || faixa === 'inventor' ? (
-        <Cartao
-          como="section"
-          aria-label="Como aprender nesta trilha"
-          className="flex flex-col gap-[calc(var(--fx-vao)*0.45)]"
-        >
-          <p className="kz-apoio m-0">Como aprender nesta trilha</p>
-          <TresPassos faixa={faixa} />
-        </Cartao>
-      ) : null}
       {desde(faixa, 'arquiteto') ? (
         <div className="grid items-start gap-[calc(var(--fx-vao)*1.1)] xl:grid-cols-[minmax(0,1fr)_18.75rem]">
           <div className="flex min-w-0 flex-col gap-(--fx-vao)">{conteudo}</div>
@@ -150,7 +139,7 @@ export function Trilha({
           {acompanha}
         </>
       )}
-    </>
+    </div>
   )
 }
 

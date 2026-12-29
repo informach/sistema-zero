@@ -1,0 +1,231 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-realizador",
+  "lessonSlug": "digitacao-realizador-aula-6",
+  "title": "Recibo",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Recibo. Registrar preço e centavos na moeda brasileira. Mostre o bloco Faça você. Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos. Demonstre “R$ 8,50” no teclado e mostre que a última letra certa já confere a rodada."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos. Comece com “R$ 8,50”. Toque em Dica para ver a próxima tecla. Vá no seu ritmo."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Digitação",
+        "instructions": "Copie o modelo. A última letra já confere sozinha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-rl-a-6-1",
+                  "band": "realizador",
+                  "title": "Recibo",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Revise os centavos",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 1,
+                    "phrase": "R$ 8,50"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-rl-a-6-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "R$ 8,50"]],
+                  "explanation": "Você digitou “R$ 8,50” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-rl-a-6-2",
+                  "band": "realizador",
+                  "title": "Recibo",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Revise os centavos",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 2,
+                    "phrase": "Taxa: R$ 12,00"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-rl-a-6-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "Taxa: R$ 12,00"]],
+                  "explanation": "Você digitou “Taxa: R$ 12,00” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-rl-a-6-3",
+                  "band": "realizador",
+                  "title": "Recibo",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Revise os centavos",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 3,
+                    "phrase": "Total: R$ 20,50"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-rl-a-6-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "Total: R$ 20,50"]],
+                  "explanation": "Você digitou “Total: R$ 20,50” na ordem certa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Digitação",
+      "objective": "Registrar preço e centavos na moeda brasileira.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

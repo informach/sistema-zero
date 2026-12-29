@@ -1,0 +1,1036 @@
+/* A rodada da Oficina de Ideias. As medidas são da própria peça, porque ela mora em lugares de tamanhos
+   diferentes: a biblioteca, o cartão da aula e a janela do programa. */
+@layer components {
+  .kz-ofi {
+    --ofi-vao: calc(var(--fx-vao) * 0.5);
+    --ofi-rever: #e07b00;
+    --ofi-rever-texto: #a34700;
+    --ofi-vago: #7d8cab;
+    /* A largura da barraca que cabe na altura da tela. `--ofi-fora`: tudo o que não é a rodada. O mínimo
+       deixa cada fruta com 44 px de toque: daí em diante, a tela rola. */
+    --ofi-cena: clamp(
+      18.75rem,
+      calc((100dvh - var(--ofi-fora, 21rem) - var(--ofi-janela, 0rem)) * 1.2766),
+      36.75rem
+    );
+    container: kz-ofi / inline-size;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    color: var(--sz-ink);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.3;
+    h3,
+    p,
+    ul,
+    dl,
+    dd {
+      margin: 0;
+      padding: 0;
+    }
+    h3 {
+      font: 800 calc(var(--fx-texto) * 1.08) / 1.2 var(--font-display);
+    }
+    ul {
+      list-style: none;
+    }
+    svg text {
+      font-family: var(--font-display);
+    }
+    button {
+      touch-action: manipulation;
+    }
+  }
+  .kz-ofi[data-faixa="faisca"] {
+    --ofi-fora: 23.5rem;
+  }
+  .kz-ofi[data-faixa="explorador"] {
+    --ofi-fora: 22.25rem;
+  }
+  /* No Meu Computador a barra da janela e a dos programas também ocupam altura. */
+  .kz-programa .kz-ofi {
+    --ofi-janela: calc(7.5rem + var(--pc-extra, 0rem));
+  }
+  /* Na aula, o alto e o pé dela e o cabeçalho do cartão também ocupam altura. */
+  .kz-missao-na-aula:not([data-cheia]) .kz-ofi {
+    --ofi-janela: 4.5rem;
+    &[data-faixa="faisca"] {
+      --ofi-janela: 10.5rem;
+    }
+    &[data-faixa="explorador"] {
+      --ofi-janela: 8rem;
+    }
+    &[data-faixa="construtor"] {
+      --ofi-janela: 5.25rem;
+    }
+    &[data-faixa="visionario"] {
+      --ofi-janela: 8.5rem;
+    }
+  }
+  /* Em tela baixa, o que é de ler aperta; o que é de tocar continua do mesmo tamanho. */
+  @media (height < 56rem) and (width >= 40rem) {
+    :is(.kz-missao-na-aula:not([data-cheia]), .kz-pc-livre:not([data-ampliado])) .kz-ofi {
+      .kz-ofi-dias > [role="img"] {
+        row-gap: 0.25rem;
+        > span {
+          min-height: 2.25rem;
+        }
+      }
+      .kz-ofi-combinado {
+        i {
+          width: 1.5rem;
+          height: 1.5rem;
+        }
+        ul:has(> li:nth-child(4)) {
+          grid-template-rows: auto auto;
+          grid-auto-flow: column;
+          justify-content: start;
+          column-gap: 1.25rem;
+        }
+      }
+    }
+    .kz-missao-na-aula:not([data-cheia]) .kz-ofi {
+      --fx-vao: 1rem;
+      --ofi-ideia: 0.72;
+    }
+    .kz-missao-na-aula:not([data-cheia]):is([data-band="faisca"], [data-band="explorador"]):has(
+        .kz-ofi
+      )
+      .kz-balao
+      > .kz-figura {
+      --kz-vezes: 0.75;
+    }
+    /* O Meu Computador afina a moldura dele: sobra mais para a barraca. */
+    @container kz-janela (width >= 50rem) {
+      .kz-pc-livre:not([data-ampliado]) .kz-ofi {
+        --ofi-janela: 4.5rem;
+        --ofi-ideia: 0.62;
+        &[data-faixa="faisca"] {
+          --ofi-janela: -2.5rem;
+        }
+        &:is([data-faixa="explorador"], [data-faixa="construtor"]) {
+          --ofi-janela: 0rem;
+        }
+        .kz-ofi-mesa {
+          --ofi-barra: 4.25rem;
+          --ofi-cena-baixa: 12rem;
+        }
+      }
+    }
+  }
+  /* O palco dos jogos não aparece em volta: a rodada já tem os próprios cartões. */
+  .kz-palco:has(.kz-ofi) {
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .kz-palco__frente:has(.kz-ofi) > .fg-stage {
+    display: flex;
+    flex: 1;
+  }
+
+  /* ── As duas colunas ── */
+  .kz-ofi-mesa {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ofi-vao);
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+  }
+  .kz-ofi-coluna {
+    display: contents;
+  }
+  /* Numa fila só, a escolha vem logo depois do que ela muda. */
+  .kz-ofi-mesa[data-quadro="laboratorio"] .kz-ofi-combinado,
+  .kz-ofi-mesa[data-quadro="fabrica"] .kz-ofi-conta,
+  .kz-ofi-mesa[data-quadro="proposta"] .kz-ofi-caixa {
+    order: 1;
+  }
+  .kz-ofi-mesa:is([data-quadro="fabrica"], [data-quadro="proposta"], [data-quadro="copos"])
+    .kz-ofi-combinado {
+    order: 2;
+  }
+  .kz-ofi-mesa[data-quadro="feira"] > .kz-ofi-coluna:last-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--ofi-vao);
+  }
+  @container kz-ofi (width >= 48rem) {
+    .kz-ofi-mesa {
+      /* Com altura sobrando os cartões crescem, até um limite. */
+      flex: 0 1 auto;
+      min-height: min(100%, 38rem);
+      display: grid;
+      grid-template-columns: minmax(0, var(--ofi-esquerda, 1.1fr)) minmax(0, 1fr);
+      gap: calc(var(--fx-vao) * 0.6);
+      align-items: stretch;
+    }
+    .kz-ofi-coluna,
+    .kz-ofi-mesa[data-quadro="feira"] > .kz-ofi-coluna:last-child {
+      display: flex;
+      flex-direction: column;
+      gap: var(--ofi-vao);
+      min-width: 0;
+    }
+    .kz-ofi-mesa :is(.kz-ofi-combinado, .kz-ofi-conta, .kz-ofi-caixa) {
+      order: 0;
+    }
+    .kz-ofi-mesa[data-quadro="feira"] {
+      grid-template-columns: minmax(0, var(--ofi-cena)) minmax(0, 1fr);
+      gap: var(--fx-vao);
+      max-width: calc(var(--ofi-cena) + 30rem);
+      min-height: 0;
+      /* O pedido, as moedas e o que está na cesta também cabem na altura da barraca. */
+      --ofi-cesta: calc((100dvh - var(--ofi-fora, 21rem) - var(--ofi-janela, 0rem) - 18rem) * 1.3);
+    }
+    .kz-ofi-mesa[data-quadro="limonada"] {
+      min-height: 0;
+    }
+    .kz-ofi-mesa:is([data-quadro="fabrica"], [data-quadro="laboratorio"]) {
+      --ofi-esquerda: 0.88fr;
+      --ofi-desenho: clamp(11rem, calc(34dvh - var(--ofi-janela, 0rem) * 0.5), 18rem);
+    }
+    .kz-programa .kz-ofi-mesa {
+      --ofi-barra: 5.5rem;
+    }
+    /* Em tela baixa, a cesta fica ao lado do que já está nela. */
+    @media (height < 52rem) {
+      .kz-programa .kz-ofi-na-cesta {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-content: center;
+        justify-items: center;
+        > .kz-ofi-cesta {
+          grid-row: 1 / span 2;
+        }
+        > :only-child {
+          grid-column: 1 / -1;
+        }
+      }
+    }
+    .kz-ofi-mesa[data-quadro="proposta"] {
+      --ofi-esquerda: 0.93fr;
+    }
+    .kz-ofi-mesa
+      :is(
+        .kz-ofi-na-cesta,
+        .kz-ofi-conta,
+        .kz-ofi-caixa,
+        .kz-ofi-procura,
+        .kz-ofi-escolhas,
+        .kz-ofi-prototipo
+      ) {
+      flex: 1;
+    }
+  }
+
+  /* ── Os cartões ── */
+  .kz-ofi-carta {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.3);
+    padding: calc(var(--fx-vao) * 0.55) calc(var(--fx-vao) * 0.6);
+  }
+  .kz-ofi-titulo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    align-items: baseline;
+    justify-content: space-between;
+    span {
+      color: var(--sz-ink-muted);
+      font-size: var(--fx-apoio);
+    }
+  }
+
+  /* ── O combinado ── */
+  .kz-ofi-combinado {
+    ul {
+      display: grid;
+      gap: calc(var(--fx-vao) * 0.24);
+    }
+    li {
+      display: flex;
+      gap: 0.6em;
+      align-items: center;
+      line-height: 1.25;
+    }
+    i {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 999px;
+      box-shadow: inset 0 0 0 3px var(--ofi-vago);
+      > svg {
+        width: 1.1rem;
+        height: 1.1rem;
+      }
+    }
+    b {
+      color: var(--ofi-rever-texto);
+    }
+    [data-estado="certo"] > i {
+      background: var(--kz-verde);
+      box-shadow: none;
+      color: #fff;
+    }
+    [data-estado="rever"] > i {
+      box-shadow: inset 0 0 0 3px var(--ofi-rever);
+      color: var(--ofi-rever-texto);
+    }
+  }
+
+  /* ── As opções ── */
+  .kz-ofi-escolhas {
+    justify-content: space-evenly;
+    gap: calc(var(--fx-vao) * 0.6);
+  }
+  .kz-ofi-grupo {
+    display: grid;
+    gap: calc(var(--fx-vao) * 0.3);
+    > div {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: calc(var(--fx-vao) * 0.4);
+    }
+  }
+  .kz-ofi-opcao.kz-ofi-opcao {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    align-items: center;
+    justify-content: center;
+    min-height: 4rem;
+    padding: 0.625rem 0.375rem;
+    border-radius: var(--fx-raio);
+    font-weight: 800;
+    line-height: 1.18;
+    text-align: center;
+    > b {
+      font-size: var(--fx-texto);
+    }
+    > span:not(.kz-ofi-figura) {
+      color: var(--sz-ink-muted);
+      font-size: var(--fx-apoio);
+    }
+    &[data-rever] {
+      background: var(--kz-quase-suave);
+      box-shadow: 0 0 0 4px var(--ofi-rever);
+    }
+    &:disabled {
+      opacity: 1;
+      cursor: default;
+    }
+  }
+  .kz-ofi-figura {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: clamp(3rem, 9.5dvh, 5rem);
+    color: var(--kz-azul);
+    > svg {
+      width: 100%;
+      height: 100%;
+    }
+    > svg:is(.lucide) {
+      width: 62%;
+      height: 62%;
+    }
+  }
+
+  /* ── Os contadores ── */
+  .kz-ofi-controles {
+    gap: calc(var(--fx-vao) * 0.45);
+    padding: calc(var(--fx-vao) * 0.6);
+  }
+  .kz-ofi-contador {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    > span:nth-child(2) {
+      flex: 1;
+      min-width: 0;
+      > b,
+      > small {
+        display: block;
+      }
+      > small {
+        color: var(--sz-ink-muted);
+        font-size: var(--fx-apoio);
+        font-weight: 800;
+      }
+    }
+    output {
+      min-width: 2.9em;
+      padding-block: 0.3em;
+      border-radius: 0.875rem;
+      font: 800 calc(var(--fx-texto) * 1.4) / 1 var(--font-display);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      white-space: nowrap;
+      &[data-rever] {
+        background: var(--kz-quase-suave);
+        box-shadow: inset 0 0 0 3px var(--ofi-rever);
+      }
+    }
+  }
+  .kz-ofi-divulgar {
+    min-height: 3rem;
+    border-radius: var(--fx-raio);
+    cursor: pointer;
+    &:disabled {
+      cursor: default;
+    }
+  }
+  @container kz-ofi (width < 30rem) {
+    .kz-ofi-contador > .kz-ladrilho {
+      display: none;
+    }
+    .kz-ofi-contador {
+      gap: 0.375rem;
+      output {
+        min-width: 2.4em;
+      }
+    }
+  }
+
+  /* ── A conta ── */
+  .kz-ofi :is(.kz-ofi-conta, .kz-ofi-documento, .kz-ofi-caixa) dl {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-evenly;
+    > div {
+      display: flex;
+      gap: 0.5rem 1rem;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-block: calc(var(--fx-vao) * 0.22);
+    }
+    > div + div {
+      border-top: 2px solid var(--sz-line);
+    }
+    dt {
+      color: var(--sz-ink-muted);
+    }
+    dd {
+      font-weight: 900;
+      text-align: end;
+    }
+    [data-tom] > dd {
+      font: 800 calc(var(--fx-texto) * 1.25) / 1.1 var(--font-display);
+    }
+    [data-tom="bom"] > dd {
+      color: var(--kz-verde);
+    }
+    [data-tom="rever"] > dd {
+      color: var(--ofi-rever-texto);
+    }
+  }
+
+  /* ── A barraca ── */
+  .kz-ofi-cena {
+    position: relative;
+    width: 100%;
+    max-width: var(--ofi-cena);
+    margin-inline: auto;
+    aspect-ratio: 600 / 470;
+    overflow: hidden;
+  }
+  .kz-ofi-feira {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .kz-ofi-fruta {
+    position: absolute;
+    top: 49.4%;
+    height: 21.3%;
+    padding: 0;
+    border: 0;
+    border-radius: 18px;
+    background: rgb(255 255 255 / 0.1);
+    box-shadow: 0 0 0 3px #fff;
+    cursor: pointer;
+    &[data-preco] {
+      top: 42.1%;
+      height: 28.5%;
+    }
+    &[data-luz] {
+      background: rgb(255 194 46 / 0.3);
+      box-shadow: 0 0 0 5px var(--kz-amarelo);
+    }
+    &:hover:not(:disabled) {
+      background: rgb(255 255 255 / 0.3);
+    }
+    &:focus-visible {
+      outline: 4px solid var(--kz-azul);
+      outline-offset: 4px;
+    }
+    &:disabled {
+      cursor: default;
+    }
+    > span {
+      position: absolute;
+      top: -0.625rem;
+      left: 50%;
+      display: flex;
+      gap: 1px;
+      padding: 0.2rem 0.35rem;
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 0 2px 0 #cfd9e8;
+      translate: -50% 0;
+    }
+    > span > svg {
+      width: clamp(0.8rem, 2.9cqi, 1.15rem);
+      height: clamp(0.8rem, 2.9cqi, 1.15rem);
+    }
+  }
+  .kz-ofi-pedido > div:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.875rem;
+    justify-content: center;
+    > svg {
+      width: clamp(2.75rem, 11cqi, 5rem);
+      height: auto;
+    }
+  }
+  .kz-ofi-na-cesta {
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.4);
+    > ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.875rem;
+      justify-content: center;
+    }
+    > ul button {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: clamp(3rem, 8cqi, 4.25rem);
+      height: clamp(3rem, 8cqi, 4.25rem);
+      padding: 0;
+      border: 0;
+      border-radius: 1.125rem;
+      background: var(--sz-card);
+      box-shadow:
+        0 0 0 2px var(--sz-line),
+        0 4px 0 2px var(--sz-card-step);
+      cursor: pointer;
+      > svg {
+        width: 74%;
+        height: auto;
+      }
+      > span {
+        position: absolute;
+        top: -0.5rem;
+        right: -0.45rem;
+        display: grid;
+        place-items: center;
+        width: 1.6rem;
+        height: 1.6rem;
+        border-radius: 999px;
+        background: var(--kz-vermelho);
+        color: #fff;
+        > svg {
+          width: 1rem;
+          height: 1rem;
+        }
+      }
+      &[data-rever] {
+        background: var(--kz-quase-suave);
+        box-shadow: 0 0 0 4px var(--ofi-rever);
+      }
+      &:disabled {
+        cursor: default;
+      }
+      &:focus-visible {
+        outline: 4px solid var(--kz-azul);
+        outline-offset: 4px;
+      }
+    }
+  }
+  .kz-ofi-cesta {
+    width: clamp(7rem, min(24cqi, var(--ofi-cesta, 15rem)), 15rem);
+    max-width: 100%;
+    height: auto;
+  }
+  .kz-ofi-moedas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem 0.6rem;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    > span {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      justify-content: center;
+    }
+    i {
+      display: grid;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 999px;
+    }
+    i > svg {
+      width: 100%;
+      height: 100%;
+    }
+    i[data-vaga] {
+      border: 3px dashed var(--ofi-vago);
+    }
+    i[data-a-mais] {
+      box-shadow: 0 0 0 3px var(--ofi-rever);
+    }
+  }
+
+  /* ── A limonada ── */
+  .kz-ofi-mesa[data-quadro="limonada"] .kz-ofi-cena {
+    max-width: none;
+    aspect-ratio: 7 / 4;
+  }
+  @container kz-ofi (width >= 48rem) {
+    .kz-ofi-mesa[data-quadro="limonada"] .kz-ofi-cena {
+      height: clamp(
+        var(--ofi-cena-baixa, 13.5rem),
+        calc(100dvh - var(--ofi-fora, 28.5rem) - var(--ofi-janela, 0rem)),
+        24.5rem
+      );
+      aspect-ratio: auto;
+    }
+  }
+  .kz-ofi-clima {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: flex;
+    gap: 0.4em;
+    align-items: center;
+    padding: 0.3em 0.8em;
+    border-radius: 999px;
+    background: var(--sz-card);
+    font-size: var(--fx-apoio);
+    font-weight: 900;
+    > svg {
+      width: 1.3em;
+      height: 1.3em;
+    }
+    /* Na barraca estreita, embaixo fica a lousa com o preço e em cima a placa: sobra o canto,
+       que recebe só o desenho do tempo. O nome continua para quem ouve a tela. */
+    @container kz-ofi (width < 30rem) {
+      top: 0.4rem;
+      right: 0.4rem;
+      bottom: auto;
+      padding: 0.35em;
+      > span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+    }
+  }
+  .kz-ofi-placas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(var(--fx-vao) * 0.35);
+    > div {
+      padding: 0.6rem 0.4rem;
+      line-height: 1.2;
+      text-align: center;
+    }
+    dt,
+    dd > span {
+      display: block;
+      color: var(--sz-ink-muted);
+      font-size: var(--fx-apoio);
+    }
+    b {
+      font: 800 calc(var(--fx-texto) * 1.12) / 1.25 var(--font-display);
+    }
+  }
+
+  /* ── O protótipo ── */
+  .kz-ofi-prototipo {
+    display: grid;
+    place-items: center;
+    padding: calc(var(--fx-vao) * 0.6);
+    background: #eaf1ff;
+    > svg {
+      width: auto;
+      max-width: 100%;
+      height: var(--ofi-desenho, clamp(8rem, 20dvh, 11rem));
+    }
+  }
+  .kz-ofi-ideia {
+    display: grid;
+    /* `--ofi-ideia`: em tela baixa, o desenho inteiro encolhe junto. */
+    --lado: calc(6.5rem * var(--ofi-ideia, 1));
+    --braco: calc(3.5rem * var(--ofi-ideia, 1));
+    grid-template-columns: repeat(2, var(--lado));
+    gap: var(--braco) 3rem;
+    place-items: center;
+    position: relative;
+    > span,
+    > b {
+      display: grid;
+      place-items: center;
+      border-radius: calc(1.75rem * var(--ofi-ideia, 1));
+      background: #fff;
+    }
+    /* Os dois braços que ligam cada escolha ao objeto. */
+    > span::after {
+      position: absolute;
+      top: var(--lado);
+      width: 0.75rem;
+      height: calc(var(--braco) + 0.75rem);
+      background: color-mix(in oklab, var(--kz-cor) 45%, #fff);
+      content: "";
+    }
+    > span {
+      z-index: 1;
+      width: var(--lado);
+      height: var(--lado);
+      box-shadow: 0 0 0 4px var(--kz-cor);
+      color: var(--kz-cor);
+    }
+    > span[data-vago] {
+      box-shadow: none;
+      border: 4px dashed var(--ofi-vago);
+    }
+    > b {
+      z-index: 1;
+      grid-column: 1 / -1;
+      width: 100%;
+      height: calc(7.5rem * var(--ofi-ideia, 1));
+      background: var(--kz-cor);
+      color: var(--kz-tinta, #fff);
+    }
+    svg {
+      width: calc(3.75rem * var(--ofi-ideia, 1));
+      height: calc(3.75rem * var(--ofi-ideia, 1));
+    }
+    > b > svg {
+      width: calc(5rem * var(--ofi-ideia, 1));
+      height: calc(5rem * var(--ofi-ideia, 1));
+    }
+  }
+
+  /* ── Os dias da encomenda ── */
+  .kz-ofi-dias > [role="img"] {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--ofi-dias), minmax(0, 1fr));
+    gap: 0.5rem 0.375rem;
+    &::before {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(100% * var(--ofi-prazo) / var(--ofi-dias) - 1.5px);
+      z-index: 1;
+      border-left: 3px dashed var(--ofi-rever-texto);
+      content: "";
+    }
+    > b {
+      grid-row: 1;
+      padding-block: 0.25rem;
+      border-radius: 0.5rem;
+      background: #e2ecff;
+      text-align: center;
+      white-space: nowrap;
+      &[data-fora] {
+        background: #f1f4f9;
+        color: var(--sz-ink-muted);
+      }
+    }
+    > span {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      min-height: 2.75rem;
+      padding-inline: 0.25rem;
+      border-radius: 0.625rem;
+      background: var(--kz-azul);
+      color: #fff;
+      font-size: var(--fx-apoio);
+      white-space: nowrap;
+      /* O prazo tracejado passa por trás do nome. */
+      > * {
+        position: relative;
+        z-index: 2;
+        background: inherit;
+      }
+      > svg {
+        flex: none;
+        width: 1.15rem;
+        height: 1.15rem;
+      }
+      &[data-tipo="espera"] {
+        background: #5d6b8a;
+      }
+      &[data-tipo="entrega"] {
+        background: var(--kz-verde);
+      }
+      &[data-tipo="atrasa"] {
+        background: var(--ofi-rever-texto);
+      }
+    }
+    > p {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-column: 1 / -1;
+      place-items: center;
+      min-height: 5.25rem;
+      padding-inline: 0.75rem;
+      border: 3px dashed var(--ofi-vago);
+      border-radius: 0.75rem;
+      background: var(--sz-card);
+      color: var(--sz-ink-muted);
+      text-align: center;
+    }
+  }
+  /* No celular e nas duas colunas do tablet, a palavra inteira ocupa o dia, sem o desenho. */
+  @container kz-ofi (width < 30rem) or (48rem <= width < 60rem) {
+    .kz-ofi-dias > [role="img"] > span {
+      padding-inline: 0;
+      > svg {
+        display: none;
+      }
+    }
+  }
+  .kz-ofi-dias > [data-apertado] > span:not([data-tipo="producao"]) > span,
+  .kz-ofi-dias > [data-apertado] > b > span {
+    display: none;
+  }
+  .kz-ofi-dias > [data-apertado] > span > svg.lucide {
+    display: block;
+  }
+
+  /* ── A procura em cada preço ── */
+  .kz-ofi-procura {
+    justify-content: space-between;
+    > p {
+      color: var(--sz-ink-muted);
+      font-size: var(--fx-apoio);
+    }
+  }
+  .kz-ofi-barras {
+    --ofi-alto: clamp(
+      var(--ofi-barra, 7rem),
+      calc(100dvh - var(--ofi-fora, 38rem) - var(--ofi-janela, 0rem)),
+      14.5rem
+    );
+    --ofi-rotulo: 1.9rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(0.375rem, 1.6cqi, 0.875rem);
+    grid-template-rows: calc(var(--ofi-alto) + var(--ofi-rotulo));
+    align-items: end;
+    padding-top: 1.75rem;
+    /* A linha tracejada: os copos preparados, na mesma escala das barras. */
+    &::after {
+      position: absolute;
+      right: 0;
+      bottom: calc(var(--ofi-rotulo) + var(--ofi-alto) * var(--ofi-preparados));
+      left: 0;
+      border-top: 3px dashed var(--ofi-rever-texto);
+      content: "";
+      pointer-events: none;
+    }
+    > button {
+      display: grid;
+      grid-template-rows: auto auto var(--ofi-rotulo);
+      gap: 0;
+      justify-items: center;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--sz-ink-muted);
+      font: inherit;
+      cursor: pointer;
+      &:disabled {
+        cursor: default;
+      }
+      &:focus-visible {
+        outline: 4px solid var(--kz-azul);
+        outline-offset: 4px;
+        border-radius: 0.5rem;
+      }
+    }
+    b {
+      position: relative;
+      z-index: 1;
+      padding-inline: 0.3rem;
+      border-radius: 0.375rem;
+      background: var(--sz-card);
+      line-height: 1.2;
+    }
+    i {
+      display: block;
+      width: 100%;
+      max-width: 4.5rem;
+      height: calc(var(--ofi-alto) * var(--ofi-parte));
+      border-radius: 6px 6px 0 0;
+      background: #a9c2f7;
+      transition: height 0.2s;
+    }
+    span {
+      align-self: end;
+      width: 100%;
+      height: 100%;
+      padding-top: 0.2rem;
+      border-top: 2px solid var(--ofi-vago);
+      text-align: center;
+      white-space: nowrap;
+    }
+    > [aria-pressed="true"] {
+      color: var(--sz-ink);
+      font-weight: 900;
+      > b {
+        font-size: calc(var(--fx-texto) * 1.12);
+      }
+      > i {
+        background: var(--kz-azul);
+      }
+    }
+  }
+  .kz-ofi-legenda::before {
+    display: inline-block;
+    width: 1.6rem;
+    margin-inline-end: 0.5rem;
+    border-top: 3px dashed var(--ofi-rever-texto);
+    content: "";
+    vertical-align: middle;
+  }
+
+  /* ── A proposta ── */
+  .kz-ofi-documento {
+    border-top: 0.625rem solid #b55a00;
+    h3 {
+      font-size: calc(var(--fx-texto) * 1.4);
+    }
+    strong {
+      display: flex;
+      gap: 0.4em;
+      align-items: center;
+      color: var(--kz-verde);
+      font-weight: 900;
+      > svg {
+        width: 1.4em;
+        height: 1.4em;
+      }
+    }
+  }
+  .kz-ofi .kz-ofi-caixa dl > div:not(:last-child) {
+    display: grid;
+    grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr);
+    align-items: center;
+    border: 0;
+    dd {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(4.6em, auto);
+      gap: 0.6rem;
+      align-items: center;
+    }
+    i {
+      display: block;
+      height: 1.35rem;
+      border-radius: 0.375rem;
+      background: #eef2f8;
+      overflow: hidden;
+    }
+    i > i {
+      height: 100%;
+      background: var(--kz-azul);
+      transition: width 0.2s;
+      &[data-tipo="entrada"] {
+        background: #6fa0ff;
+      }
+      &[data-tipo="gastos"] {
+        background: #5d6b8a;
+      }
+    }
+  }
+  @container kz-ofi (width < 30rem) {
+    .kz-ofi .kz-ofi-caixa dl > div:not(:last-child) {
+      grid-template-columns: minmax(0, 6.75rem) minmax(0, 1fr);
+    }
+  }
+
+  /* ── As rodadas, no pé da janela ── */
+  /* Na janela do tablet, as estrelas já contam a rodada: o nome dela fica para o leitor de tela. */
+  @container kz-janela (32rem <= width < 45rem) {
+    .kz-ofi-rodadas > span:first-child {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+  .kz-ofi-rodadas {
+    position: relative;
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    margin-inline-start: auto;
+    font-weight: 800;
+    font-size: var(--fx-apoio);
+    white-space: nowrap;
+    + .kz-botao.kz-botao {
+      margin-inline-start: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .kz-ofi-cai {
+      animation: kz-ofi-cai 0.28s ease-out;
+    }
+    .kz-ofi-na-cesta > ul[data-lembrar] button > span {
+      animation: kz-ofi-chama 0.5s ease-in-out;
+    }
+  }
+}
+@keyframes kz-ofi-cai {
+  from {
+    opacity: 0;
+    translate: 0 -46px;
+  }
+}
+@keyframes kz-ofi-chama {
+  30%,
+  70% {
+    scale: 1.35;
+  }
+  50% {
+    scale: 1;
+  }
+}

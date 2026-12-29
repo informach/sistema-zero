@@ -2,7 +2,7 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { FalhaParcial } from '@/components/familia/estados'
-import { primeiroCicloEmConferencia } from '@/lib/compras'
+import { impedimentoParaVoltar, primeiroCicloEmConferencia } from '@/lib/compras'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { useAssinaturaDaFamilia } from '../use-assinatura-da-familia'
 
@@ -34,5 +34,21 @@ export function ConferirPrimeiraCobranca({ children }: { children: ReactNode }) 
       </section>
     )
   }
+  const impedimento = leitura.kind === 'ok' && impedimentoParaVoltar(leitura.view.items, Date.now())
+  if (impedimento)
+    return (
+      <section className="sz-card flex max-w-[44rem] flex-col gap-3 p-6">
+        <h2 className="sz-h3">Antes de assinar novamente</h2>
+        <p>{impedimento}</p>
+        <div className="flex flex-wrap gap-3">
+          <Link className="sz-btn min-h-11" prefetch={false} href={FAMILIA_ROUTES.compras}>
+            Ver minha assinatura
+          </Link>
+          <Link className="sz-btn-outline min-h-11" prefetch={false} href={FAMILIA_ROUTES.ajuda}>
+            Pedir ajuda
+          </Link>
+        </div>
+      </section>
+    )
   return children
 }

@@ -1,0 +1,234 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-faisca",
+  "lessonSlug": "digitacao-faisca-aula-1",
+  "title": "Ache a vogal",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Ache a vogal. Reconhecer a vogal mostrada. Mostre o bloco Faça você. Olhe a forma da letra. Toque na igual. Demonstre “A” no teclado e mostre que a última letra certa já confere a rodada."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Olhe a forma da letra. Toque na igual. Vamos começar com A."
+      }
+    },
+    {
+      "key": "caderno",
+      "content": {
+        "kind": "materials",
+        "title": "Passo a passo do projeto · Digitação",
+        "bookPreview": false,
+        "items": []
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Digitação",
+        "instructions": "Toque na tecla igual à letra.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Olhe a forma da letra. Toque na igual.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque na tecla igual à letra.",
+                "hints": ["Olhe a forma da letra. Toque na igual."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-fa-a-1-1",
+                  "band": "faisca",
+                  "title": "Ache a vogal",
+                  "goal": "Toque na tecla igual à letra.",
+                  "help": "Olhe a forma da letra. Toque na igual.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Ache a vogal",
+                      "app": "Digitação",
+                      "say": "Toque na tecla igual à letra.",
+                      "tip": "Olhe a forma da letra. Toque na igual.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 1,
+                    "round": 1,
+                    "phrase": "a"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-fa-a-1-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "a"]],
+                  "explanation": "Você tocou nas teclas na ordem certa!"
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Olhe a forma da letra. Toque na igual.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque na tecla igual à letra.",
+                "hints": ["Olhe a forma da letra. Toque na igual."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-fa-a-1-2",
+                  "band": "faisca",
+                  "title": "Ache a vogal",
+                  "goal": "Toque na tecla igual à letra.",
+                  "help": "Olhe a forma da letra. Toque na igual.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Ache a vogal",
+                      "app": "Digitação",
+                      "say": "Toque na tecla igual à letra.",
+                      "tip": "Olhe a forma da letra. Toque na igual.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 1,
+                    "round": 2,
+                    "phrase": "e"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-fa-a-1-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "e"]],
+                  "explanation": "Você tocou nas teclas na ordem certa!"
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Olhe a forma da letra. Toque na igual.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque na tecla igual à letra.",
+                "hints": ["Olhe a forma da letra. Toque na igual."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-fa-a-1-3",
+                  "band": "faisca",
+                  "title": "Ache a vogal",
+                  "goal": "Toque na tecla igual à letra.",
+                  "help": "Olhe a forma da letra. Toque na igual.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Ache a vogal",
+                      "app": "Digitação",
+                      "say": "Toque na tecla igual à letra.",
+                      "tip": "Olhe a forma da letra. Toque na igual.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 1,
+                    "round": 3,
+                    "phrase": "i"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-fa-a-1-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "i"]],
+                  "explanation": "Você tocou nas teclas na ordem certa!"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Digitação",
+      "objective": "Reconhecer a vogal mostrada.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "caderno", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

@@ -52,6 +52,7 @@ import { SchoolRoomsService } from './application/school/school-rooms.service'
 import { GuardianRoomsService } from './application/supervision/guardian-rooms.service'
 import { type CheckpointBlobStore, canListBlobs } from './domain/ports/checkpoint-blob-store.port'
 import type { HostingPolicy } from './domain/ports/hosting-policy.port'
+import type { HostingRightsReader } from './domain/ports/hosting-rights.port'
 import type { PlayPeople } from './domain/ports/play-people.port'
 import type { PresenceStore } from './domain/ports/presence-store.port'
 import type { PublicationVisibility } from './domain/ports/publication-visibility.port'
@@ -89,6 +90,7 @@ import {
   HostOrTeamSeats,
   MembersHostingPolicy,
 } from './infrastructure/policy/members-hosting.policy'
+import { MembersHostingRights } from './infrastructure/policy/members-hosting-rights'
 import { MembersPlayPeople } from './infrastructure/policy/members-play-people'
 import { SchoolHostingPolicy } from './infrastructure/policy/school-hosting.policy'
 import { NodeHeartbeat } from './infrastructure/presence/node-heartbeat'
@@ -190,6 +192,8 @@ export interface MultiplayerOverrides {
   presence?: PresenceStore
   /** Só testes: o apelido e a guarda (a de produção pergunta ao Members). */
   people?: PlayPeople
+  /** Só testes: o direito de abrir salas resolvido (o de produção pergunta ao Members). */
+  hostingRights?: HostingRightsReader
   /** Só testes: a turma de agora do aluno da escola (a de produção pergunta ao serviço das escolas). */
   school?: SchoolPlay
   /** Só testes: o lease do pin da revisão (o de produção fala com o studio-runtime). */
@@ -293,6 +297,19 @@ function hostingPolicyOf(
  * Pessoas de outra família (5.3b): o apelido público e a guarda, pelo Members, só com a regra de
  * direitos do Members ligada. Sem ela, outra família não pede (a construção é só a equipe).
  */
+/**
+ * MP-47/48: o direito de abrir salas resolvido pelo Members (prazo, fonte e carências), para o
+ * cartão das salas da criança e o Admin. Sem a regra de direitos do Members, não há direito a ler.
+ */
+function hostingRightsOf(env: Env): MembersHostingRights | undefined {
+  if (env.MP_HOSTING_POLICY !== 'members' || !env.MP_MEMBERS_URL || !env.MP_MEMBERS_HOSTING_TOKEN)
+    return undefined
+  return new MembersHostingRights({
+    membersUrl: new URL(env.MP_MEMBERS_URL),
+    token: env.MP_MEMBERS_HOSTING_TOKEN,
+  })
+}
+
 function playPeopleOf(env: Env): MembersPlayPeople | undefined {
   if (env.MP_HOSTING_POLICY !== 'members' || !env.MP_MEMBERS_URL || !env.MP_MEMBERS_HOSTING_TOKEN)
     return undefined
@@ -753,10 +770,12 @@ export function createApplication(
   }
   // MP-47: as salas da criança para o responsável dela (a guarda pelo Members, como os pedidos de
   // outra família). Encerrar e tirar avisam a sala aberta pelo mesmo caminho de quem hospeda.
+  const hostingRights = overrides.hostingRights ?? hostingRightsOf(env)
   const guardianRooms = new GuardianRoomsService({
     db,
     clock: overrides.clock ?? (() => new Date()),
     ...(people ? { people } : {}),
+    ...(hostingRights ? { rights: hostingRights } : {}),
     notify: {
       locate: async (roomId) => {
         const decision = await routing.owner(roomId)
@@ -774,6 +793,7 @@ export function createApplication(
   const adminRooms = new AdminRoomsService({
     db,
     clock: overrides.clock ?? (() => new Date()),
+    ...(hostingRights ? { rights: hostingRights } : {}),
     notify: {
       locate: async (roomId) => {
         const decision = await routing.owner(roomId)

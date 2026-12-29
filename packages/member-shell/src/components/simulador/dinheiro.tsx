@@ -21,6 +21,7 @@ import {
   Check,
   Eye,
   Landmark,
+  Minus,
   PiggyBank,
   Plus,
   Send,
@@ -69,31 +70,27 @@ function Compra({ tela, p }: { tela: Tela; p: PainelDe<'compra'> }) {
   )
 }
 
+/** Até aqui dá para contar as moedas com os olhos. Depois, o preço vira número. */
+const MOEDAS_A_VISTA = 5
 function Lojas({ tela, p }: { tela: Tela; p: PainelDe<'lojas'> }) {
   const { peca } = perguntaDeDentro(tela)
   return (
     <Janela tela={tela}>
       <div className="kz-lojas-do-pc">
         {p.lojas.map((l, i) => (
-          <PecaDoPc
-            key={l.nome}
-            className="kz-loja-do-pc"
-            nome={
-              <>
-                <Ladrilho
-                  icone={Store}
-                  cor={(['laranja', 'azul', 'verde'] as const)[i] ?? 'roxo'}
-                />
-                {l.nome}
-              </>
-            }
-            {...peca(i)}
-          >
+          <PecaDoPc key={l.nome} className="kz-loja-do-pc" nome={l.nome} {...peca(i)}>
             {l.itens.map((x) => (
               <span key={x.nome}>
                 <Figura nome={x.art} />
                 <b>{x.nome}</b>
-                <Figuras nome="moeda" quantas={x.preco} />
+                {x.preco > MOEDAS_A_VISTA ? (
+                  <span className="kz-preco-do-pc" aria-hidden>
+                    {x.preco}
+                    <Figura nome="moeda" />
+                  </span>
+                ) : (
+                  <Figuras nome="moeda" quantas={x.preco} />
+                )}
                 <span className="kz-so-leitor">{plural(x.preco, 'moeda', 'moedas')}</span>
               </span>
             ))}
@@ -217,8 +214,10 @@ function Cofre({ tela, p }: { tela: Tela; p: PainelDe<'cofre'> }) {
 function Notas({ tela, p }: { tela: Tela; p: PainelDe<'notas'> }) {
   const separadas = marcados(tela.s.values, 'notas')
   const soma = separadas.reduce((t, i) => t + (p.notas[Number(i)] ?? 0), 0)
+  // O pedido nem sempre é o preço: pode ser a metade, o troco ou três ingressos.
+  const pedido = tela.c.steps?.flatMap((x) => x.done).find((x) => x.key === 'separou')?.is
   return (
-    <Janela tela={tela}>
+    <Janela tela={tela} titulo="Caixa da vila">
       <div className="kz-bancada-do-pc">
         <div>
           <b className="kz-nome">Seu dinheiro</b>
@@ -239,7 +238,12 @@ function Notas({ tela, p }: { tela: Tela; p: PainelDe<'notas'> }) {
           <b className="kz-nome">
             {p.nome}, {plural(p.preco, 'real', 'reais')}
           </b>
-          <span role="status">Você separou {plural(soma, 'real', 'reais')}</span>
+          <span
+            role="status"
+            data-certo={String(soma) === (pedido ?? String(p.preco)) || undefined}
+          >
+            Você separou {plural(soma, 'real', 'reais')}
+          </span>
         </div>
       </div>
     </Janela>
@@ -268,16 +272,18 @@ function Faltam({ tela, p }: { tela: Tela; p: PainelDe<'faltam'> }) {
 
 function Semanas({ tela, p }: { tela: Tela; p: PainelDe<'semanas'> }) {
   const n = Number(tela.s.values.periodos ?? 0)
+  // A pilha alta usa moedas menores, em fileiras de cinco, com o número embaixo.
+  const altas = p.inicio + p.porSemana * p.max > 10 || undefined
   return (
     <Janela tela={tela} titulo="Cofrinho">
-      <ol className="kz-pilhas-do-pc">
+      <ol className="kz-pilhas-do-pc" data-altas={altas}>
         {Array.from({ length: n + 1 }, (_, i) =>
           i || p.inicio ? (
             // biome-ignore lint/suspicious/noArrayIndexKey: a posição é a semana.
             <li key={i}>
               <Figuras nome="moeda" quantas={p.inicio + p.porSemana * i} />
               <span>{i ? `Semana ${i}` : 'Já tinha'}</span>
-              <span className="kz-so-leitor">
+              <span className={altas ? 'kz-nome' : 'kz-so-leitor'}>
                 {plural(p.inicio + p.porSemana * i, 'moeda', 'moedas')}
               </span>
             </li>
@@ -290,6 +296,11 @@ function Semanas({ tela, p }: { tela: Tela; p: PainelDe<'semanas'> }) {
         ) : null}
       </ol>
       <div className="kz-linha kz-linha--meio">
+        {n ? (
+          <Comando icone={Minus} onClick={() => tela.act('periodos', n - 1)}>
+            Tirar uma semana
+          </Comando>
+        ) : null}
         <Comando
           icone={Plus}
           destaque={n < p.max}
@@ -361,6 +372,7 @@ export function Periodos({ tela, p }: { tela: Tela; p: PainelDe<'periodos'> }) {
         </div>
         <BarrasDoPc
           titulo={`${p.rotulo} em reais`}
+          centavos
           barras={
             comparar
               ? [
@@ -533,7 +545,7 @@ export function Investimentos(tela: Tela) {
                 {visto ? (
                   <>
                     <output>
-                      {m.valor < 0 ? '- ' : '+ '}
+                      {m.valor < 0 ? '− ' : '+ '}
                       {reais(Math.abs(m.valor))}
                     </output>
                     <small>{m.valor < 0 ? 'Sai do caixa' : 'Entra no caixa'}</small>

@@ -17,6 +17,13 @@ afterEach(() => {
 })
 
 describe('a volta do login', () => {
+  test('preserva só uma indicação pública na assinatura', () => {
+    expect(safeLoginNext('/conta/assinar?porta=kids&indicacao=Ana-123&token=x')).toBe(
+      '/conta/assinar?porta=kids&indicacao=ana-123',
+    )
+    for (const s of ['abc!', 'teste&indicacao=outra', 'abc%2Fx'])
+      expect(safeLoginNext('/conta/assinar?indicacao=' + s)).toBe('/conta/assinar')
+  })
   test('os links antigos do Kids voltam ao destino sem carregar parâmetros privados', () => {
     const id = '11111111-aaaa-4111-8111-111111111111'
     for (const path of [
@@ -52,6 +59,10 @@ describe('a volta do login', () => {
     // A consulta e o fragmento caem: só o caminho volta, nunca o código.
     expect(safeLoginNext('/bilhete?codigo=K7QM4P2X')).toBe('/bilhete')
     expect(safeLoginNext('/bilhete#codigo=K7QM4P2X')).toBe('/bilhete')
+    // MP-45/MP-46: o convite da sala de jogo volta só pelo caminho (o código fica na aba).
+    expect(safeLoginNext('/sala')).toBe('/sala')
+    expect(safeLoginNext(`/sala#${'a'.repeat(43)}`)).toBe('/sala')
+    expect(safeLoginNext('/sala/x')).toBeNull()
     for (const value of [
       undefined,
       null,

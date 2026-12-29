@@ -28,7 +28,7 @@ Duração estimada: 110 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debi
 **Acervo usado:** elenco `helena`, `debinha-arquiteto`; cenário `quarto-debinha`; objetos `tenis-rasgado`, `celular-anuncio`, `relogio-anuncio`, `tres-colunas`, `cartao-necessidade`, `cartao-preferencia`, `cartao-pressao`, `equipes-l-m`, `anuncio-cabo`, `contador-dois-minutos`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-arquiteto-fundamentos-a02-p02 · Entradas, saídas e saldo
-Duração estimada: 109 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Arquiteto, Zappy · Cenário: escrivaninha de Dedé com a folha do mês em duas colunas
+Duração estimada: 119 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Arquiteto, Zappy · Cenário: escrivaninha de Dedé com a folha do mês em duas colunas
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -41,11 +41,12 @@ Duração estimada: 109 s (pela fala, com 7 s de pausas) · Elenco: Helena, Ded�
 | 7 | “isso tem nome: déficit” | detalhe | Um cartão déficit aparece ao lado de uma barra de exemplo que desce abaixo de zero, sem números. | Helena `pensar` | folha | nomear |
 | 8 | “Agora o caixa do festival da turma” | comparação | Uma folha nova do festival: saldo de 80 vindo de março no alto; entradas 260 e 90; saídas 210 e 100; promessa de 50 num bilhete à parte. O resultado e o saldo final ficam vazios. | Helena sai do quadro; câmera parada | folha de Dedé pequena no canto | nova situação |
 | 9 | “abril gerou sobra ou falta?” | comparação | A folha do festival parada, com as duas linhas de conta vazias pulsando. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 10 | “Primeiro, decida qual equipe precisa do cabo agora e explique por quê” | comparação | Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas. | Helena indica cada objeto no momento da fala | os dois exemplos | passar a vez |
 
 **Voz do Zappy:** “Os quarenta da padaria já são praticamente do Dedé!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** A folha do festival com o saldo de março, as entradas, as saídas e o bilhete da promessa; o resultado de abril e o saldo final ficam vazios.
+**Último quadro:** Os dois casos na ordem da atividade, com o primeiro em destaque.
 
 **Acervo usado:** elenco `helena`, `dede-arquiteto`, `zappy`; cenário `escrivaninha-dede`; objetos `folha-colunas`, `barra-saldo-inicial`, `cartoes-entradas`, `cartoes-saidas`, `barra-resultado`, `bilhete-promessa`, `folha-festival`, `figurante-padeira`. O que ainda falta desenhar está no [README](README.md).

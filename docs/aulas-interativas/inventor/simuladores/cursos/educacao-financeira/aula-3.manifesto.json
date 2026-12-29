@@ -1,0 +1,402 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-inventor",
+  "lessonSlug": "educacao-financeira-inventor-aula-3",
+  "title": "Comparar e planejar",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Comparar o que realmente se compra\n\nComparar ofertas pelo preço por unidade e pelo total da mesma quantidade, incluindo a entrega.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a03-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Quanto falta e em quanto tempo?\n\nCalcular quanto falta para uma meta, prever o prazo com aportes iguais e comparar dois ajustes quando um aporte muda.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a03-p02\n\nAntes do Faça você, mostre Mercado no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUma loja cobra menos por unidade e acrescenta um frete por pedido. Em uma compra maior esse frete se divide entre mais itens.\n\nAntes do Faça você, mostre Banco no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUma semana sem guardar dinheiro desloca a chegada à meta. Posso esperar outra semana ou dividir a diferença entre os próximos depósitos."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "O clube compara duas lojas para comprar 60 adesivos com entrega. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare 60 adesivos. Monte os totais de A sem frete, de A com frete e de B com entrega. Uma peça sobra.",
+                "hints": [
+                  "Quantos pacotes de cada loja fazem sessenta adesivos? Veja como cada loja cobra a entrega.",
+                  "Quanto A economiza em produtos? Compare esse valor ao frete único."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 5,
+                  "depois": "Por que A perde, se o adesivo dela é mais barato?",
+                  "titulo": "Adesivos por lote",
+                  "consulta": "O clube precisa de 60 adesivos. A vende 20 por R$ 14 e cobra R$ 6 por pedido. B vende 30 por R$ 23 com entrega incluída.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "alvos": ["A sem frete", "A entregue", "B entregue"],
+                    "itens": ["R$ 46", "R$ 42", "R$ 48", "R$ 60"]
+                  },
+                  "respostas": [
+                    "Cada pacote de A paga frete.",
+                    "O frete supera os R$ 4 de vantagem inicial.",
+                    "Dois pacotes de A bastam."
+                  ],
+                  "leituras": [
+                    "O clube precisa de 60 adesivos. A vende 20 por R$ 14 e cobra R$ 6 por pedido. B vende 30 por R$ 23 com entrega incluída. Destinos. A sem frete, A entregue, B entregue. Peças. R$ 46, R$ 42, R$ 48, R$ 60.",
+                    "Opção 1. Cada pacote de A paga frete. Opção 2. O frete supera os R$ 4 de vantagem inicial. Opção 3. Dois pacotes de A bastam."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual loja tem o menor total entregue?",
+                    "opcoes": ["Loja A", "Loja B", "Empate"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 5,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "ajuste": "Revise o registro. Quantos pacotes de cada loja fazem sessenta adesivos? Veja como cada loja cobra a entrega.",
+                  "tente": "Teste a explicação. Quanto A economiza em produtos? Compare esse valor ao frete único.",
+                  "explanation": "Em A, cada adesivo custa R$ 0,70 antes da entrega. Os R$ 42 viram R$ 48. B entrega os mesmos 60 adesivos por R$ 46."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "A equipe guarda dinheiro toda semana para uma meta, mas numa semana guarda menos. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Complete o saldo no fim das semanas 2, 3 e 5. Uma peça sobra.",
+                "hints": [
+                  "Parta dos R$ 60 e some semana a semana. A terceira semana é diferente.",
+                  "Quanto falta para a meta no fim da quinta semana? Procure o ajuste que cobre exatamente isso."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 6,
+                  "depois": "Que ajuste fecha exatamente a meta na quinta semana?",
+                  "titulo": "Meta de R$ 210",
+                  "consulta": "Meta de R$ 210. A equipe tem R$ 60 e planeja guardar R$ 30 por semana. Na terceira semana, só poderá guardar R$ 10. Não há rendimento.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "alvos": ["Fim da 2ª semana", "Fim da 3ª", "Fim da 5ª"],
+                    "itens": ["R$ 210", "R$ 130", "R$ 120", "R$ 190"]
+                  },
+                  "respostas": [
+                    "Acrescentar R$ 10 na quarta e R$ 10 na quinta.",
+                    "Pular a terceira semana.",
+                    "Contar juros de R$ 30."
+                  ],
+                  "leituras": [
+                    "Meta de R$ 210. A equipe tem R$ 60 e planeja guardar R$ 30 por semana. Na terceira semana, só poderá guardar R$ 10. Não há rendimento. Destinos. Fim da 2ª semana, Fim da 3ª, Fim da 5ª. Peças. R$ 210, R$ 130, R$ 120, R$ 190.",
+                    "Opção 1. Acrescentar R$ 10 na quarta e R$ 10 na quinta. Opção 2. Pular a terceira semana. Opção 3. Contar juros de R$ 30."
+                  ],
+                  "previsao": {
+                    "pergunta": "A meta de R$ 210 será atingida até o fim da quinta semana?",
+                    "opcoes": ["Não", "Sim"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 6,
+                  "inicio": [[2, 1, 3]],
+                  "fim": 0,
+                  "previsao": 0,
+                  "ajuste": "Revise o registro. Parta dos R$ 60 e some semana a semana. A terceira semana é diferente.",
+                  "tente": "Teste a explicação. Quanto falta para a meta no fim da quinta semana? Procure o ajuste que cobre exatamente isso.",
+                  "explanation": "Quatro aportes de R$ 30 e um de R$ 10 somam R$ 130. Com os R$ 60 iniciais são R$ 190. Dois reforços de R$ 10 cobrem a diferença."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Duas entregas",
+              "rever": "Sol cobra R$ 12 por unidade mais R$ 6 por pedido. Lua cobra R$ 14 e entrega grátis.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Sol cobra R$ 12 mais R$ 6 por entrega. Lua cobra R$ 14 sem frete. Teste uma unidade na Sol. Compare os testes antes de concluir.",
+                "hints": [
+                  "Sol cobra R$ 12 por unidade mais R$ 6 por pedido. Lua cobra R$ 14 e entrega grátis."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-1-3-3",
+                  "band": "inventor",
+                  "title": "Duas entregas",
+                  "goal": "Sol cobra R$ 12 mais R$ 6 por entrega. Lua cobra R$ 14 sem frete. Teste uma unidade na Sol. Compare os testes antes de concluir.",
+                  "help": "Sol cobra R$ 12 por unidade mais R$ 6 por pedido. Lua cobra R$ 14 e entrega grátis.",
+                  "apps": ["Mercado"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Quando a Sol ficou mais barata entre os testes?",
+                      "choices": ["Na compra de um item", "Na compra maior"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Mercado",
+                      "say": "Sol cobra R$ 12 mais R$ 6 por entrega. Lua cobra R$ 14 sem frete. Teste uma unidade na Sol. Use Testar.",
+                      "tip": "Sol cobra R$ 12 por unidade mais R$ 6 por pedido. Lua cobra R$ 14 e entrega grátis.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Mercado",
+                      "say": "Troque para Lua com uma unidade. Use Testar.",
+                      "tip": "Sol cobra R$ 12 por unidade mais R$ 6 por pedido. Lua cobra R$ 14 e entrega grátis.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 3",
+                      "app": "Mercado",
+                      "say": "Agora teste quatro unidades na Sol. Use Testar.",
+                      "tip": "Sol cobra R$ 12 por unidade mais R$ 6 por pedido. Lua cobra R$ 14 e entrega grátis.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,4"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 4",
+                      "app": "Mercado",
+                      "say": "Confira quatro na Lua. Use Testar.",
+                      "tip": "Sol cobra R$ 12 por unidade mais R$ 6 por pedido. Lua cobra R$ 14 e entrega grátis.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,4"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Sol cobra R$ 12 por unidade mais R$ 6 por pedido. Lua cobra R$ 14 e entrega grátis.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "oferta"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-1-3-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:0,1",
+                      "accept": ["sim"],
+                      "hint": "Sol cobra R$ 12 mais R$ 6 por entrega. Lua cobra R$ 14 sem frete. Teste uma unidade na Sol."
+                    },
+                    {
+                      "key": "ensaio:1,1",
+                      "accept": ["sim"],
+                      "hint": "Troque para Lua com uma unidade."
+                    },
+                    {
+                      "key": "ensaio:0,4",
+                      "accept": ["sim"],
+                      "hint": "Agora teste quatro unidades na Sol."
+                    },
+                    {
+                      "key": "ensaio:1,4",
+                      "accept": ["sim"],
+                      "hint": "Confira quatro na Lua."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Na compra maior"],
+                      "hint": "Sol cobra R$ 12 por unidade mais R$ 6 por pedido. Lua cobra R$ 14 e entrega grátis."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "0,1"],
+                    ["ensaiar", "1,1"],
+                    ["ensaiar", "0,4"],
+                    ["ensaiar", "1,4"],
+                    ["campo:fim", "Na compra maior"]
+                  ],
+                  "explanation": "A vantagem depende da quantidade e do custo fixo de entrega."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Uma semana sem depósito",
+              "rever": "Avance um de cada vez e veja o que muda de um para o outro.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Com R$ 15 guardados após a semana sem depósito, avance três semanas e compare o saldo com a meta de R$ 55.",
+                "hints": ["Avance um de cada vez e veja o que muda de um para o outro."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-1-3-4",
+                  "band": "inventor",
+                  "title": "Uma semana sem depósito",
+                  "goal": "Com R$ 15 guardados após a semana sem depósito, avance três semanas e compare o saldo com a meta de R$ 55.",
+                  "help": "Avance um de cada vez e veja o que muda de um para o outro.",
+                  "apps": ["Banco", "Calculadora"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Como alcançar a meta sem aumentar o depósito semanal?",
+                      "choices": [
+                        "Esperar mais uma semana de depósito",
+                        "Contar a semana sem depósito duas vezes"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Avançar 3 semanas",
+                      "app": "Banco",
+                      "say": "Em Banco, avance até a semana 3, um passo de cada vez.",
+                      "tip": "Leia o valor a cada avanço. O gráfico mostra o caminho.",
+                      "done": [
+                        {
+                          "key": "periodos",
+                          "is": "3"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Leia o valor e responda embaixo.",
+                      "tip": "Compare a diferença até a meta com cada depósito.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "panel": {
+                    "tipo": "periodos",
+                    "nome": "Semanas",
+                    "max": 5,
+                    "inicio": 15,
+                    "conta": {
+                      "tipo": "soma",
+                      "valor": 10
+                    },
+                    "rotulo": "Guardado",
+                    "linha": {
+                      "valor": 55,
+                      "nome": "Meta"
+                    }
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-1-3-4",
+                  "rules": [
+                    {
+                      "key": "periodos",
+                      "accept": ["3"],
+                      "hint": "Avance pelas três semanas com depósito."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Esperar mais uma semana de depósito"],
+                      "hint": "Compare a diferença até a meta com cada depósito."
+                    }
+                  ],
+                  "example": [
+                    ["periodos", "3"],
+                    ["campo:fim", "Esperar mais uma semana de depósito"]
+                  ],
+                  "explanation": "Adiar a data mantém o valor de cada depósito e permite fechar a diferença."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Comparar o que realmente se compra",
+      "objective": "Comparar ofertas pelo preço por unidade e pelo total da mesma quantidade, incluindo a entrega.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Quanto falta e em quanto tempo?",
+      "objective": "Calcular quanto falta para uma meta, prever o prazo com aportes iguais e comparar dois ajustes quando um aporte muda.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar preço por unidade com frete e testar o prazo de uma meta.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

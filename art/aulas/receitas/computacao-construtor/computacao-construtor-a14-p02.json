@@ -1,0 +1,235 @@
+{
+  "versao": 1,
+  "cenario": "mata-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 217,
+      "y": 154,
+      "escala": 1.12
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1613,
+      "y": 412,
+      "escala": 0.68
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1806,
+      "y": 493,
+      "escala": 0.59
+    },
+    {
+      "id": "zappy",
+      "x": 1560,
+      "y": 64,
+      "escala": 0.58
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "mata-14-2-0",
+      "id": "mata-14-2-0",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "ate": {
+        "fala": "um boletim bom não é só bonito:",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-14-2-1",
+      "id": "mata-14-2-1",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "a manchete diz que a turma achou trinta pegadas,",
+      "ate": {
+        "fala": "um boletim bom não é só bonito:",
+        "offset": 0.24
+      }
+    },
+    {
+      "arte": "mata-14-2-2",
+      "id": "mata-14-2-2",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "a foto mostra o rosto de um visitante",
+      "ate": {
+        "fala": "um boletim bom não é só bonito:",
+        "offset": 0.24
+      }
+    },
+    {
+      "arte": "mata-14-2-3",
+      "id": "mata-14-2-3",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "a ilustração do tatu não diz quem desenhou.",
+      "ate": {
+        "fala": "um boletim bom não é só bonito:",
+        "offset": 0.24
+      }
+    },
+    {
+      "arte": "mata-14-2-4",
+      "id": "mata-14-2-4",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "o número passou pelo filtro?",
+      "ate": "A imagem tem permissão"
+    },
+    {
+      "arte": "mata-14-2-5",
+      "id": "mata-14-2-5",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "A imagem tem permissão",
+      "ate": "O crédito diz"
+    },
+    {
+      "arte": "mata-14-2-6",
+      "id": "mata-14-2-6",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "O crédito diz",
+      "ate": "aponte um problema."
+    },
+    {
+      "arte": "mata-14-2-7",
+      "id": "mata-14-2-7",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "um boletim bom não é só bonito:",
+        "offset": 0.24
+      },
+      "ate": "Agora é a sua vez:",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-14-2-8",
+      "id": "mata-14-2-8",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Agora é a sua vez:",
+      "ate": "Leia os registros. Envie a imagem autorizada e dê o crédito.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-14-2-9",
+      "id": "mata-14-2-9",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Leia os registros. Envie a imagem autorizada e dê o crédito.",
+      "seca": true
+    },
+    {
+      "arte": "mata-14-2-10",
+      "id": "mata-14-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Envie a imagem"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "mata-14-2-0",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 523,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "aponte um problema.",
+      "ate": {
+        "fala": "um boletim bom não é só bonito:",
+        "offset": 0.24
+      },
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "mata-14-2-9",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 523,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Leia os registros. Envie a imagem autorizada e dê o crédito.",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "Ficou lindo, pode publicar!",
+      "pose": "cara-preocupada",
+      "segundos": 1.3
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "o número passou pelo filtro?",
+      "pose": "pensar",
+      "segundos": 1.5
+    },
+    {
+      "ator": "helena",
+      "em": "aponte um problema.",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "qual dos três problemas pode prejudicar uma pessoa de verdade? Por quê?",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Antes de publicar",
+      "ilustracao": "mata-14-2-0"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Ficou lindo, pode publicar!",
+      "tomada": "fala-be241554dea9fd5fe1a95cb4"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.21,
+    "efeitos": []
+  }
+}

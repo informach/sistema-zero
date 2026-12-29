@@ -1,0 +1,225 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-faisca",
+  "lessonSlug": "digitacao-faisca-aula-2",
+  "title": "O eco da letra",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O eco da letra. Repetir uma tecla e soltar entre os toques. Mostre o bloco Faça você. Toque, solte e toque de novo. Demonstre “EE” no teclado e mostre que a última letra certa já confere a rodada."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Toque, solte e toque de novo. Vamos começar com EE."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Digitação",
+        "instructions": "Toque na tecla igual à letra.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Toque, solte e toque de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque na tecla igual à letra.",
+                "hints": ["Toque, solte e toque de novo."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-fa-a-2-1",
+                  "band": "faisca",
+                  "title": "O eco da letra",
+                  "goal": "Toque na tecla igual à letra.",
+                  "help": "Toque, solte e toque de novo.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Solte e toque de novo",
+                      "app": "Digitação",
+                      "say": "Toque na tecla igual à letra.",
+                      "tip": "Toque, solte e toque de novo.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 1,
+                    "round": 1,
+                    "phrase": "ee"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-fa-a-2-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "ee"]],
+                  "explanation": "Você tocou nas teclas na ordem certa!"
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Toque, solte e toque de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque na tecla igual à letra.",
+                "hints": ["Toque, solte e toque de novo."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-fa-a-2-2",
+                  "band": "faisca",
+                  "title": "O eco da letra",
+                  "goal": "Toque na tecla igual à letra.",
+                  "help": "Toque, solte e toque de novo.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Solte e toque de novo",
+                      "app": "Digitação",
+                      "say": "Toque na tecla igual à letra.",
+                      "tip": "Toque, solte e toque de novo.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 1,
+                    "round": 2,
+                    "phrase": "ii"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-fa-a-2-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "ii"]],
+                  "explanation": "Você tocou nas teclas na ordem certa!"
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Toque, solte e toque de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque na tecla igual à letra.",
+                "hints": ["Toque, solte e toque de novo."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-fa-a-2-3",
+                  "band": "faisca",
+                  "title": "O eco da letra",
+                  "goal": "Toque na tecla igual à letra.",
+                  "help": "Toque, solte e toque de novo.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Solte e toque de novo",
+                      "app": "Digitação",
+                      "say": "Toque na tecla igual à letra.",
+                      "tip": "Toque, solte e toque de novo.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 1,
+                    "round": 3,
+                    "phrase": "oo"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-fa-a-2-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "oo"]],
+                  "explanation": "Você tocou nas teclas na ordem certa!"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Digitação",
+      "objective": "Repetir uma tecla e soltar entre os toques.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

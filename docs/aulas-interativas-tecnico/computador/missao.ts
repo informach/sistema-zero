@@ -55,6 +55,7 @@ export interface Pergunta {
 }
 
 export interface Missao {
+  demonstracao?: string
   nome: string
   /** O pedido inteiro, para quem abre a missão. */
   fala: string
@@ -68,8 +69,16 @@ export interface Missao {
   palavras?: { nome: string; art?: string }[]
   /** Explorador: os nomes prontos para o arquivo. */
   nomes?: string[]
+  /** A missão começa com a internet desligada. */
+  semInternet?: boolean
   desenho?: SimConfig['draw']
   escrever?: SimConfig['write']
+  oficina?: SimConfig['workshop']
+  lab?: SimConfig['lab']
+  treinoLivre?: string
+  montagemLivre?: SimConfig['montagemLivre']
+  fluxo?: SimConfig['flow']
+  digitacao?: SimConfig['typing']
   slides?: SimConfig['slides']
   recado?: SimConfig['mail']
   perguntas?: Pergunta[]
@@ -185,10 +194,11 @@ export function contasDe(c: SimConfig, feito: Record<string, string>): Contas {
   }
 }
 
+/** O primeiro número do texto, com o ponto do milhar e a vírgula dos centavos: "R$ 1.000", "665,50". */
 const numeroDe = (texto = '') => {
-  const achou = /\d+(?:,\d+)?/.exec(texto)
+  const achou = /\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?/.exec(texto)
   if (!achou) throw Error(`Sem número em "${texto}".`)
-  return Number(achou[0].replace(',', '.'))
+  return Number(achou[0].replaceAll('.', '').replace(',', '.'))
 }
 
 const dois = (acao: string): [string, string] => {
@@ -258,7 +268,14 @@ export function montar(m: Missao, faixa: Faixa, id: string): Interacao {
     ...(m.painel ? { panel: m.painel } : {}),
     ...(m.palavras ? { words: m.palavras } : {}),
     ...(m.nomes ? { names: m.nomes } : {}),
+    ...(m.semInternet ? { offline: true } : {}),
     ...(m.desenho ? { draw: m.desenho } : {}),
+    ...(m.treinoLivre ? { treinoLivre: m.treinoLivre } : {}),
+    ...(m.montagemLivre ? { montagemLivre: m.montagemLivre } : {}),
+    ...(m.lab ? { lab: m.lab } : {}),
+    ...(m.oficina ? { workshop: m.oficina } : {}),
+    ...(m.fluxo ? { flow: m.fluxo } : {}),
+    ...(m.digitacao ? { typing: m.digitacao } : {}),
     ...(m.escrever ? { write: m.escrever } : {}),
     ...(m.slides ? { slides: m.slides } : {}),
     ...(m.recado ? { mail: m.recado } : {}),
@@ -309,6 +326,13 @@ export const pasta = (id: string, name: string, resto: Partial<Arquivo> = {}): A
   kind: 'pasta',
   ...resto,
 })
+/** A folha do Desenho, uma fileira por linha: 0 é o branco e os outros são as cores, na ordem delas. */
+export const folha = (...linhas: string[]) => linhas.join('')
+/** As ações que levam da folha do começo ao desenho pronto. */
+export const pintar = (comeco: string, pronto: string) =>
+  [...pronto].flatMap((cor, i) =>
+    cor === comeco[i] ? [] : [`traco ${i.toString(16).padStart(2, '0')}${cor}`],
+  )
 /** Os votos na ordem em que chegam, com quem votou quando a faixa mostra. */
 export const fila = (opcoes: readonly number[], quem?: string) => {
   const nomes = quem?.split(' ')

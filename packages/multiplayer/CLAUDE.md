@@ -5,6 +5,13 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
 
 ## Armadilhas
 
+- **Nome de quem convidou (MP-47, 29/12/2026):** o direito que o Members responde pode trazer
+  `inviterFirstName` (só com a fonte `invite`). O cartão do responsável (`GuardianRoomsService`)
+  repassa; o Admin (`AdminRoomsService.roomRights`) passa por `staffHostingRightsOf` e o contrato
+  `AdminRoomRightsSchema.current` é o `StaffHostingRightsSchema`, que recusa o nome. Deploy: o
+  serviço de salas e o Família antes do Members (o contrato estrito antigo recusaria o campo novo e o
+  cartão ficaria sem prazo até o deploy).
+
 - **Os limites moram no banco, não no código.** Três salas por autor TIPADO (`author_room_slots`,
   chave `(author_audience, profile_id, slot)`, slots 1 a 3; MP-09 do Passo 2, migration 0030: o
   adulto `adult` e o perfil infantil `kids` com o mesmo UUID são dois autores; o escopo da
@@ -129,6 +136,23 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   `@sistemazero/core/multiplayer/reactions`): seis prontas, uma a cada 2 s por PESSOA (o mapa
   `#lastReaction` sobrevive à troca de conexão), repassadas a todos com o lugar; não passam pelo
   kernel nem pelo diário. Rotas novas também em `ROOMS_HTTP_ROUTES` (o roteador do Colyseus).
+- **A sala do jogo de outro autor e o adulto de outra família (MP-45/MP-46, 28/12/2026, migrations
+  0032 e 0033).** A origem `publication` também abre para quem NÃO é o autor, no mesmo público, desde
+  que o post esteja visível no Mural (`PublicationOriginSource`; o vínculo continua sendo o do autor:
+  crédito, as três salas DELE e a reconferência da publicação, que fecha a sala com
+  `publication-withdrawn` → desfecho `withdrawn` no Core). `rooms.opener_account_id` +
+  `opener_profile_id` guardam quem abriu (da sessão; os dois nulos quando o próprio autor abriu;
+  `rooms_opener_shape` e a guarda imutável da 0033). A `MembersHostingPolicy` pergunta o `host` pela
+  identidade de QUEM ABRE (a regra do editor, a chave "Abrir salas de jogo" e o tempo do dia dela);
+  o lugar dela entra como o do autor (`HostOrTeamSeats`, `SeatPolicyRoom.opener`) e é reconferido
+  pelo direito de hospedar dela (`RoomRightsService.recheckSeat` → `authorizeContinuation` com
+  `opener`). A família da sala passa a ser a de quem abriu (`roomFamilyAccountOf`). O `roster` da
+  sala de outro autor traz `credit` (o apelido público do autor; `null` sem apelido). O ADULTO de
+  outra família pede pelo convite na própria sessão regular (`assertAdultMayAsk`): na sala de criança,
+  só o responsável (`PlayPeople.isGuardian`) de uma criança com pedido aprovado ou lugar na sala;
+  sem isso, `other_family_adult` como antes. O pedido nasce `pending` (espera quem abriu) com
+  `guardian_via = 'guardian'` dele mesmo e o rótulo é só o primeiro nome (`actorFirstName`; sem nome,
+  `public_nickname_required`). Provas: `tests/db/mp45-46-adulto-e-outro-autor.test.ts`.
 - **Supervisão do responsável (MP-47, `application/supervision/guardian-rooms.service.ts`).** As
   rotas `/v1/guardian/children/:id/rooms[/:roomId/close|remove]` moram em
   `interfaces/http/supervision-api.ts` (montada antes do `createHttpApi`) e entram no roteador do
@@ -142,6 +166,13 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   e as ações com motivo (`moderation_decisions`, só inserção). A busca chega pronta do BFF do
   Admin: `code`, `title` e `people` (ids achados no Auth), em OU; o Uso tira `excludeAccountIds`.
   `rooms.title` é o nome do projeto conferido na criação (`ResolvedRoomOrigin.title`), só exibição.
+  28/12/2026: `status=closed` lista as encerradas dos últimos 30 dias (ordem e cursor pelo
+  `closed_at`) com o `close_reason` cru (a tela escreve a causa); `origin` filtra pela origem do
+  jogo (a fila das publicações); `GET /v1/admin/rooms/:id/rights` devolve o direito gravado na sala
+  e o que o Members resolve agora (`HostingRightsReader` → `MembersHostingRights`, rota privada
+  `HOSTING_RIGHTS_PATH` com o `MP_MEMBERS_HOSTING_TOKEN`). A sala da turma e a prévia da equipe não
+  perguntam. O cartão do responsável (`GuardianRoomsService.view`) leva o mesmo direito
+  (`rights`), perguntado só DEPOIS da guarda conferida; o Members fora dá `null`.
 - **Capacidade global e custo (MP-54, migration 0027).** `CapacityPolicy.admit` decide só se uma
   sala NOVA cabe, na transação da criação, sob a trava `mp.capacity` (sempre DEPOIS das do autor e
   dos anfitriões) e com a contagem no banco (`capacityOpenRooms`: todas as contas, a reservada
@@ -154,6 +185,14 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   painel em `GET /v1/admin/capacity`. Tudo em `docs/operacao/multiplayer/capacidade-e-custos.md`.
   Teste novo de `RoomService` usa `testCapacity()` (`tests/helpers/room-service.ts`); o de
   capacidade usa banco isolado (a contagem é global).
+- ⚠️ **A saída de um jogo pelas regras (MP-58, 29/12/2026).** `projectRoomOutput`
+  (`@sistemazero/core/multiplayer/output-projection`) calcula, das regras, a saída da sala no ritmo
+  normal (15 Hz, quatro pessoas, todas as instâncias vivas) no mesmo JSON que o `RoomOutputBudget`
+  conta; `multiplayer-sim/tests/output-projection.test.ts` prova com o kernel que ela nunca fica
+  abaixo do retrato real. Com o retrato INTEIRO a cada entrega, quase todos os jogos das fixtures
+  passam de 256 KiB/s (a corrida 2D real já manda 251 KiB/s; a 3D, 326): a recusa na publicação
+  ainda não existe e espera a decisão da dona (`docs/qa/multiplayer/MP-58-RECUSA-E-VOLTA-20261229.md`).
+  Não ligue a recusa sem essa decisão: ela recusaria a família, o Turtle, o Pygame Zero e os 3D.
 - ⚠️ **O certificado de carga tem escopo (MP-60).** `CapacityCertificate.scope` guarda o kernel
   (`COMMITTED_KERNEL_HASH`), os processos por nó (`KERNEL_PROCESSES_PER_NODE`, `process-pool.ts`),
   as réplicas e o `limitOverride` de `.railway/staging-services/multiplayer.json`. Mudou um deles
@@ -353,7 +392,10 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   no disjuntor); o editor repete a MESMA criação. Mundo recusado: `RULES_INVALID` + `hint`; runtime
   fora do ar ou mapa recusado: `OWNERSHIP_UNRESOLVED`. O mapa publicado vai às telas no `engineData` do jogo da sala (e na cópia durável).
   Segredo próprio `MP_WORLD_MAP_SECRET` (+ `MP_WORLD_MAP_RUNTIME_URL`); sem os dois, o Mundo 3D é
-  recusado. Desenho: `docs/qa/multiplayer/mundo3d-online-studio-runtime.md`.
+  recusado. Desenho: `docs/qa/multiplayer/mundo3d-online-studio-runtime.md`. Desde a MP-44
+  (29/12/2026) o Mundo 3D do Pro também: o documento é a árvore do Pro montada pela execução leve
+  sem DOM (o mesmo `buildWorld3dCaptureDocument`); o que ela não monta (biblioteca além do `three`,
+  região do Pinta, cenário) volta com a dica `pro-host`, sem chamar o runtime.
 - **Regras na memória só com sala (revisão da 6.4).** O resolvedor só RESERVA o espaço
   (`RoomOriginHold`); o `RoomService.create` confirma depois da transação (também na repetição
   idempotente) e solta em qualquer outro desfecho. Nada sai para dar lugar a outra origem: sem

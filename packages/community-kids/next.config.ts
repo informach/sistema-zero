@@ -145,7 +145,13 @@ const securityHeaders = [
     : [{ key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' }]),
 ]
 
+// A versão já aparece nos arquivos estáticos do Next. Uma aba da versão anterior
+// pode bater no servidor novo. Só marcar como imutável a edição que este servidor gera.
+const revisao = process.env.RAILWAY_GIT_COMMIT_SHA
+const edicaoDosMapas = !isDev && revisao && /^[0-9a-f]{40}$/.test(revisao) ? revisao : ''
+
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_EDICAO_MAPAS: edicaoDosMapas },
   // The same release identity in HTML, RSC and static assets prevents mixed versions.
   deploymentId: process.env.RAILWAY_GIT_COMMIT_SHA || undefined,
   reactStrictMode: true,
@@ -302,6 +308,15 @@ const nextConfig: NextConfig = {
         source: '/_next/static/:path*',
         headers: [{ key: 'Cross-Origin-Embedder-Policy', value: 'credentialless' }],
       },
+      ...(edicaoDosMapas
+        ? [
+            {
+              source: '/computacao-mapas/:versao(v1|v2)/:arquivo([a-z-]+).json',
+              has: [{ type: 'query' as const, key: 'edicao', value: edicaoDosMapas }],
+              headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+            },
+          ]
+        : []),
       {
         // Every generated artwork URL includes its content hash.
         source: '/edisvg/:path*',

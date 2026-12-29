@@ -19,7 +19,7 @@ Duração estimada: 65 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 | 7 | “Quando a letra e o fundo são bem diferentes,” | comparação | Duas tiras de amostra lado a lado: amarelo sobre branco e azul-marinho sobre creme. | Helena `apresentar` | mural | nomear o contraste |
 | 8 | “por que ela atrapalha, mesmo sendo bonita?” | detalhe | O sorvete do primeiro cartaz em close, parado. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar |
 | 9 | “mudou uma coisa de cada vez e comparou.” | comparação | Três miniaturas do cartaz em fila: a primeira, outra só com a cor trocada e a última também com a figura trocada. | Debinha `apresentar` | mural | revisar uma escolha por vez |
-| 10 | “No seu convite, confira se a imagem combina com a mensagem.” | conjunto | Helena aponta a imagem e a mensagem do mesmo cartaz, uma de cada vez. | Helena `apresentar` | mural | conferir a previsão |
+| 10 | “No seu cartaz, confira se a imagem combina com a mensagem.” | conjunto | Helena aponta a imagem e a mensagem do mesmo cartaz, uma de cada vez. | Helena `apresentar` | mural | conferir a previsão |
 
 **Voz da Debinha:** “Eu adoro sorvete, por isso desenhei um!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
@@ -39,7 +39,7 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé criança, Zappy ·
 | 4 | “jogue a tampinha no coletor amarelo.” | detalhe | A segunda miniatura: uma mão jogando uma tampinha num coletor amarelo. | Helena `apontar-d` | primeira tela | a tela do pedido |
 | 5 | “Ele mostrou primeiro o pedido.” | conjunto | O telão mostra o coletor amarelo; a plateia em silhueta ganha pontos de interrogação sobre as cabeças. | Dedé `surpresa` | Dedé | humor e problema |
 | 6 | “Por que eu jogaria a tampinha lá?” | próximo | O Zappy fala, sentado na plateia com uma tampinha na mão; o telão fica parado no pedido. | Zappy `falando` | telão | a reação da plateia |
-| 7 | “Em que ordem você mostraria as duas telas?” | comparação | As duas miniaturas soltas ao lado de duas molduras vazias numeradas 1 e 2, pulsando. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | ordenar |
+| 7 | “Em que ordem você mostraria as duas telas? Pense na resposta.” | comparação | As duas miniaturas soltas ao lado de duas molduras vazias numeradas 1 e 2, pulsando. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | ordenar |
 | 8 | “Começar pela descoberta prende a atenção” | comparação | A tela das tampinhas vai para a moldura 1 e a do coletor para a moldura 2; as interrogações da plateia somem. | Helena `apresentar` | telão | confirmar e explicar |
 | 9 | “o que você faria para conferir se a história funciona?” | médio da professora | O telão apagado ao fundo e o controle parado na mão do Dedé. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | planejar a revisão |
 | 10 | “Agora é a sua vez:” | conjunto | Helena apresenta a primeira tarefa. Enquadre o cartaz vazio com as opções de ilustração, mensagem e fundo. | Helena `apresentar` | painel | situar a primeira tarefa |

@@ -30,7 +30,7 @@ export const numberedCreationIntents = pgSchema('members').table(
       mode: 'string',
     }).notNull(),
     operationId: uuid('operation_id').notNull(),
-    tool: text('tool').$type<'pinta' | 'molda'>().notNull(),
+    tool: text('tool').$type<'pinta' | 'molda' | 'sonora'>().notNull(),
     itemId: varchar('item_id', { length: 64 }).notNull(),
     revision: integer('revision').notNull(),
     request: jsonb('request').notNull(),
@@ -72,7 +72,7 @@ export const numberedCreationIntents = pgSchema('members').table(
     ),
     check(
       'numbered_creation_intents_tool_ck',
-      sql`${t.tool} in ('pinta','molda') and ${t.revision}>0`,
+      sql`${t.tool} in ('pinta','molda','sonora') and ${t.revision}>0`,
     ),
     check(
       'numbered_creation_intents_window_ck',

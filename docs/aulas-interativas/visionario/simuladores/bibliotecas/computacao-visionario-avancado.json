@@ -1,0 +1,2207 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-visionario-avancado",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-visionario-avancado",
+    "title": "Computação · Visionário · Avançado",
+    "description": "Mostra Sustentável para 15 a 17 anos. Programe um robô, avalie limites da automação e defenda uma proposta com dados em uma exposição digital.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Mostra Sustentável",
+      "invitation": "Um robô de irrigação, um modelo que precisa parar e uma proposta para defender.",
+      "label": "Computação · 3 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "vs.lab.0.2.0",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 1 · A versão que volta",
+        "description": "Histórico de versões, cópias de segurança, formatos e proteção de dados pessoais.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Recuperar trabalho perdido, guardar provas e cuidar dos dados de quem confiou em você.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Dados que identificam\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"O prazo dos dados\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"O número que ninguém mediu\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO26",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Abra um documento seu na nuvem e procure o histórico de versões. Até que dia ele vai?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: Dados que identificam. Uma revista pediu as respostas da pesquisa. Mande o que ela precisa sem revelar quem respondeu. → A revista recebeu as 120 respostas, e ninguém foi exposto. Tirar o nome é o começo: hora, idade e bairro juntos também podem apontar alguém.",
+          "Rodada 2: O prazo dos dados. O sorteio acabou, e a lista com telefones já cumpriu o papel. Feche o acesso às respostas e apague a lista. → O acesso fechou e a lista saiu. Mas ela só some quando a Lixeira é esvaziada. Guardar menos dado pessoal é a melhor proteção.",
+          "Rodada 3: O número que ninguém mediu. Um assistente automático escreveu o resumo da fila. Confira o número dele com a tabela e escreva a versão certa. → O texto automático estava bem escrito, com um número que ninguém mediu. Conferir na fonte e contar como foi feito é parte do trabalho."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Dados que identificam",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Uma revista pediu as respostas da pesquisa. Mande o que ela precisa sem revelar quem respondeu.",
+                    "hints": [
+                      "Dado pessoal é o que aponta para alguém: nome, telefone, endereço. A lei protege esses dados."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-0-0",
+                      "band": "visionario",
+                      "title": "Dados que identificam",
+                      "goal": "Uma revista pediu as respostas da pesquisa. Mande o que ela precisa sem revelar quem respondeu.",
+                      "help": "Dado pessoal é o que aponta para alguém: nome, telefone, endereço. A lei protege esses dados.",
+                      "apps": ["Mensagens", "Arquivos", "Planilha"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "completa",
+                          "name": "Respostas completas",
+                          "body": "Nome, telefone, idade, hora e espera.",
+                          "folder": "pc",
+                          "kind": "tabela",
+                          "info": {
+                            "size": "120 linhas",
+                            "when": "hoje, 8:20",
+                            "who": "Dedé",
+                            "status": "Só a equipe"
+                          }
+                        },
+                        {
+                          "id": "semnome",
+                          "name": "Respostas sem nome",
+                          "body": "Faixa de idade, hora e espera.",
+                          "folder": "pc",
+                          "kind": "tabela",
+                          "info": {
+                            "size": "120 linhas",
+                            "when": "hoje, 8:50",
+                            "who": "Debinha"
+                          }
+                        },
+                        {
+                          "id": "telefones",
+                          "name": "Lista do sorteio",
+                          "body": "Nome e telefone de cada pessoa.",
+                          "folder": "pc",
+                          "kind": "tabela",
+                          "info": {
+                            "size": "120 linhas",
+                            "when": "sábado, 18:30",
+                            "who": "Dedé",
+                            "status": "Só a equipe"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Por que a tabela traz a faixa de idade, e não o dia do aniversário?",
+                          "choices": [
+                            "Data exata ajuda a achar a pessoa",
+                            "A faixa ocupa menos espaço",
+                            "Ninguém sabe o aniversário"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Escolher o anexo",
+                          "app": "Mensagens",
+                          "say": "Leia as colunas de cada tabela. Anexe a que tem as respostas e não aponta para ninguém.",
+                          "tip": "Pergunte de cada coluna: com ela, dá para achar a pessoa?",
+                          "done": [
+                            {
+                              "key": "anexoDe",
+                              "is": "semnome"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Escrever e enviar",
+                          "app": "Mensagens",
+                          "say": "Escreva um recado que conte o que foi tirado da tabela e envie.",
+                          "tip": "Dizer o que saiu evita que a revista pense que faltou.",
+                          "done": [
+                            {
+                              "key": "enviadoDe",
+                              "is": "semnome"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Enviado. Pense no que ficou de fora e responda embaixo.",
+                          "tip": "Quantas pessoas na praça fazem aniversário no mesmo dia que você?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "mail": {
+                        "to": "Revista de ciência"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-0-0",
+                      "rules": [
+                        {
+                          "key": "enviadoDe",
+                          "accept": ["semnome"],
+                          "hint": "Falta enviar o recado com Respostas sem nome no anexo.",
+                          "when": [
+                            {
+                              "is": "completa",
+                              "say": "Essa tem nome e telefone. As pessoas responderam para a equipe, e não para a revista."
+                            },
+                            {
+                              "is": "telefones",
+                              "say": "Essa só tem dados pessoais e nenhuma resposta."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Data exata ajuda a achar a pessoa"],
+                          "hint": "Quantas pessoas na praça fazem aniversário no mesmo dia que você?",
+                          "when": [
+                            {
+                              "is": "A faixa ocupa menos espaço",
+                              "say": "A diferença de tamanho é mínima. Pense em quem respondeu."
+                            },
+                            {
+                              "is": "Ninguém sabe o aniversário",
+                              "say": "Amigos e redes sabem. É isso que torna a data uma pista."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["anexo", "semnome"],
+                        ["enviar", "Seguem as respostas, sem nome e sem telefone."],
+                        ["campo:fim", "Data exata ajuda a achar a pessoa"]
+                      ],
+                      "explanation": "A revista recebeu as 120 respostas, e ninguém foi exposto. Tirar o nome é o começo: hora, idade e bairro juntos também podem apontar alguém."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "vs:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.0.2.0:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O prazo dos dados",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O sorteio acabou, e a lista com telefones já cumpriu o papel. Feche o acesso às respostas e apague a lista.",
+                    "hints": [
+                      "A lei pede um motivo para guardar dado pessoal. Quando o motivo acaba, o dado sai."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-0-1",
+                      "band": "visionario",
+                      "title": "O prazo dos dados",
+                      "goal": "O sorteio acabou, e a lista com telefones já cumpriu o papel. Feche o acesso às respostas e apague a lista.",
+                      "help": "A lei pede um motivo para guardar dado pessoal. Quando o motivo acaba, o dado sai.",
+                      "apps": ["Arquivos", "Planilha", "Lixeira"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "telefones",
+                          "name": "Lista do sorteio",
+                          "body": "Nome e telefone de 120 pessoas.",
+                          "folder": "pc",
+                          "kind": "tabela",
+                          "info": {
+                            "size": "120 linhas",
+                            "when": "sábado, 18:30",
+                            "who": "Dedé",
+                            "status": "Sorteio já feito"
+                          }
+                        },
+                        {
+                          "id": "respostas",
+                          "name": "Respostas completas",
+                          "body": "Nome, idade, hora e espera.",
+                          "folder": "nuvem",
+                          "kind": "tabela",
+                          "info": {
+                            "size": "120 linhas",
+                            "when": "hoje, 8:20",
+                            "who": "Você",
+                            "status": "A equipe pode mudar"
+                          }
+                        },
+                        {
+                          "id": "relatorio",
+                          "name": "Relatório da fila",
+                          "body": "Espera média: 18 minutos, sem nomes.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "4 páginas",
+                            "when": "hoje, 11:40",
+                            "who": "Debinha"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "A lista está na Lixeira. Os telefones já sumiram?",
+                          "choices": [
+                            "Não, ainda dá para restaurar",
+                            "Sim, para sempre",
+                            "Sim, menos os da Nuvem"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Fechar o acesso",
+                          "app": "Arquivos",
+                          "say": "Na Nuvem, escolha Respostas completas, toque em Compartilhar e deixe só para você.",
+                          "tip": "A análise acabou. Quem ainda precisa ver os nomes?",
+                          "done": [
+                            {
+                              "key": "acesso:respostas",
+                              "is": "Só eu"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Apagar a lista",
+                          "app": "Arquivos",
+                          "say": "Em Este PC, exclua a Lista do sorteio.",
+                          "tip": "Leia a situação dela: o sorteio já aconteceu.",
+                          "done": [
+                            {
+                              "key": "acesso:respostas",
+                              "is": "Só eu"
+                            },
+                            {
+                              "key": "em:telefones:lixo"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "A lista saiu de Este PC. Responda embaixo.",
+                          "tip": "Abra a Lixeira e veja o que ela ainda deixa fazer.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-0-1",
+                      "rules": [
+                        {
+                          "key": "em:relatorio:lixo",
+                          "accept": ["nao"],
+                          "hint": "O relatório não tem nomes e a equipe usa. Traga da Lixeira."
+                        },
+                        {
+                          "key": "em:respostas:lixo",
+                          "accept": ["nao"],
+                          "hint": "As respostas ainda servem para conferir. O pedido é só fechar o acesso."
+                        },
+                        {
+                          "key": "acesso:respostas",
+                          "accept": ["Só eu"],
+                          "hint": "Respostas completas ainda está aberta para a equipe.",
+                          "when": [
+                            {
+                              "is": "Leitura",
+                              "say": "Quem lê já vê os nomes. Deixe só para você."
+                            },
+                            {
+                              "is": "Edição",
+                              "say": "Assim a equipe lê e ainda muda. Deixe só para você."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "em:telefones:lixo",
+                          "accept": ["sim"],
+                          "hint": "A Lista do sorteio ainda está em Este PC."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Não, ainda dá para restaurar"],
+                          "hint": "O que o botão da Lixeira oferece fazer com um arquivo?",
+                          "when": [
+                            {
+                              "is": "Sim, para sempre",
+                              "say": "Abra a Lixeira: a lista está lá, e dá para restaurar."
+                            },
+                            {
+                              "is": "Sim, menos os da Nuvem",
+                              "say": "A lista não estava na Nuvem. Ela está na Lixeira."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["acesso:respostas", "Só eu"],
+                        ["excluir", "telefones"],
+                        ["campo:fim", "Não, ainda dá para restaurar"]
+                      ],
+                      "explanation": "O acesso fechou e a lista saiu. Mas ela só some quando a Lixeira é esvaziada. Guardar menos dado pessoal é a melhor proteção."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "vs:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.0.2.0:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O número que ninguém mediu",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Um assistente automático escreveu o resumo da fila. Confira o número dele com a tabela e escreva a versão certa.",
+                    "hints": [
+                      "Um texto bem escrito pode trazer um número inventado. Quem assina responde por ele."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-0-2",
+                      "band": "visionario",
+                      "title": "O número que ninguém mediu",
+                      "goal": "Um assistente automático escreveu o resumo da fila. Confira o número dele com a tabela e escreva a versão certa.",
+                      "help": "Um texto bem escrito pode trazer um número inventado. Quem assina responde por ele.",
+                      "apps": ["Texto", "Arquivos", "Planilha"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "automatico",
+                          "name": "Resumo automático",
+                          "body": "O público esperou em média 28 minutos, segundo a pesquisa com 120 pessoas.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "hoje, 13:00",
+                            "who": "Assistente automático"
+                          }
+                        },
+                        {
+                          "id": "dados",
+                          "name": "Dados da fila",
+                          "body": "120 pessoas. Espera média: 18 minutos.",
+                          "folder": "pc",
+                          "kind": "tabela",
+                          "info": {
+                            "size": "120 linhas",
+                            "when": "ontem, 16:30",
+                            "who": "Dedé"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "De onde veio o 28?",
+                          "choices": [
+                            "O assistente errou, e parecia certo",
+                            "A tabela mudou",
+                            "Eram outras pessoas"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Comparar os dois",
+                          "app": "Arquivos",
+                          "say": "Abra Resumo automático e Dados da fila. Compare os números de cada um.",
+                          "tip": "São dois números em cada arquivo. Um par bate e o outro não.",
+                          "done": [
+                            {
+                              "key": "abriu:automatico"
+                            },
+                            {
+                              "key": "abriu:dados"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Resultado",
+                          "app": "Texto",
+                          "say": "Na primeira linha, escreva a espera média que está nos dados.",
+                          "tip": "Use o número da tabela, e diga quantas pessoas responderam.",
+                          "done": [
+                            {
+                              "key": "abriu:automatico"
+                            },
+                            {
+                              "key": "abriu:dados"
+                            },
+                            {
+                              "key": "escreveu:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Como foi feito",
+                          "app": "Texto",
+                          "say": "Na segunda linha, conte que o assistente fez o rascunho e que você conferiu.",
+                          "tip": "Quem lê tem o direito de saber que parte veio de uma máquina.",
+                          "done": [
+                            {
+                              "key": "escreveu:0"
+                            },
+                            {
+                              "key": "escreveu:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Salvar",
+                          "app": "Texto",
+                          "say": "Dê um nome e toque em Salvar. Resumo conferido é um bom nome.",
+                          "tip": "O nome e o botão Salvar ficam no pé da janela.",
+                          "done": [
+                            {
+                              "key": "escreveu:0"
+                            },
+                            {
+                              "key": "escreveu:1"
+                            },
+                            {
+                              "key": "criou:texto"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você escreveu e responda embaixo.",
+                          "tip": "Os dois falam das mesmas 120 pessoas. A tabela é de ontem.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "write": {
+                        "title": "Resumo da fila, conferido",
+                        "lines": ["Resultado: ", "Como foi feito: "],
+                        "name": "Resumo conferido"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-0-2",
+                      "rules": [
+                        {
+                          "key": "abriu:automatico",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir o Resumo automático."
+                        },
+                        {
+                          "key": "abriu:dados",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Dados da fila, que é a medida da equipe."
+                        },
+                        {
+                          "key": "escreveu:0",
+                          "accept": ["sim"],
+                          "hint": "Falta uma frase depois de “Resultado:”, com duas palavras ou mais."
+                        },
+                        {
+                          "key": "escreveu:1",
+                          "accept": ["sim"],
+                          "hint": "Falta uma frase depois de “Como foi feito:”, com duas palavras ou mais."
+                        },
+                        {
+                          "key": "criou:texto",
+                          "accept": ["sim"],
+                          "hint": "O texto ainda não foi salvo em Este PC."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["O assistente errou, e parecia certo"],
+                          "hint": "Os dois falam das mesmas 120 pessoas. A tabela é de ontem.",
+                          "when": [
+                            {
+                              "is": "A tabela mudou",
+                              "say": "A tabela é de ontem, antes do resumo."
+                            },
+                            {
+                              "is": "Eram outras pessoas",
+                              "say": "Os dois arquivos falam da mesma pesquisa, com 120 pessoas."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["abrir", "automatico"],
+                        ["abrir", "dados"],
+                        [
+                          "rascunho:Texto",
+                          "Resultado: espera média de 18 minutos, com 120 pessoas.\nComo foi feito: rascunho de um assistente automático, conferido com a tabela."
+                        ],
+                        [
+                          "salvar:pc",
+                          "texto|Resumo conferido|Resultado: espera média de 18 minutos, com 120 pessoas.\nComo foi feito: rascunho de um assistente automático, conferido com a tabela."
+                        ],
+                        ["campo:fim", "O assistente errou, e parecia certo"]
+                      ],
+                      "explanation": "O texto automático estava bem escrito, com um número que ninguém mediu. Conferir na fonte e contar como foi feito é parte do trabalho."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "vs:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.0.2.0:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "A versão que volta",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Recuperar trabalho perdido, guardar provas e cuidar dos dados de quem confiou em você.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "vs.lab.0.2.0",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "vs.lab.0.2.1",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 2 · Dado ou opinião?",
+        "description": "Medida, opinião, causa, fonte repetida, resumo automático e o que o mural escolhe.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Chegar a uma conclusão que as fontes sustentam e dizer onde ela para de valer.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"O resumo no topo da busca\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Por que isso apareceu para mim?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Duzentos comentários iguais\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO23",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Escolha um número que apareceu para você hoje. Quem mediu, como e com quantas pessoas?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: O resumo no topo da busca. A busca mostra um resumo automático que fala em 45 minutos de fila. Confira nas páginas que ele diz ter lido. → O 45 era a duração do show, e o resumo ligou o número à fila. Resumo automático ajuda a achar a página. Quem confirma é a página.",
+          "Rodada 2: Por que isso apareceu para mim?. O seu mural só mostra reclamações do festival. Descubra se todo mundo reclama ou se o mural escolheu isso para você. → O mural mostra mais do que você já tocou, e parece que todo mundo pensa igual. Para saber a opinião do público, é preciso uma pesquisa.",
+          "Rodada 3: Duzentos comentários iguais. Em três minutos, 200 contas escreveram a mesma reclamação. Investigue se são 200 pessoas. → Hora, texto e idade das contas mostram um envio automático. Muitos comentários podem vir de uma pessoa só. Volume não é opinião pública."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O resumo no topo da busca",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A busca mostra um resumo automático que fala em 45 minutos de fila. Confira nas páginas que ele diz ter lido.",
+                    "hints": [
+                      "O resumo junta pedaços de páginas, e pode juntar errado. A fonte é que vale."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-1-0",
+                      "band": "visionario",
+                      "title": "O resumo no topo da busca",
+                      "goal": "A busca mostra um resumo automático que fala em 45 minutos de fila. Confira nas páginas que ele diz ter lido.",
+                      "help": "O resumo junta pedaços de páginas, e pode juntar errado. A fonte é que vale.",
+                      "apps": ["Navegador", "Arquivos"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "resumo",
+                          "title": "Resumo automático: 45 minutos",
+                          "author": "Assistente da busca",
+                          "date": "Agora",
+                          "body": "A fila do festival dura 45 minutos. Fontes: organização e laboratório.",
+                          "source": "assistente",
+                          "tags": "quanto tempo fila festival resumo",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Agora"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Juntou outras páginas"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "organizacao",
+                          "title": "Tempo de fila no festival",
+                          "author": "Organização do festival",
+                          "date": "Dia 22",
+                          "body": "Espera média de 18 minutos. O show de abertura dura 45 minutos.",
+                          "source": "organizacao",
+                          "tags": "quanto tempo fila festival espera",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 22"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Mediu 120 pessoas"
+                            }
+                          ],
+                          "kind": "relatorio"
+                        },
+                        {
+                          "id": "laboratorio",
+                          "title": "Fila do festival, medida nossa",
+                          "author": "Laboratório de dados",
+                          "date": "Dia 23",
+                          "body": "Achamos 19 minutos, com 90 pessoas.",
+                          "source": "laboratorio",
+                          "tags": "quanto tempo fila festival medida",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 23"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Mediu 90 pessoas"
+                            }
+                          ],
+                          "kind": "relatorio"
+                        },
+                        {
+                          "id": "grupo",
+                          "title": "45 minutos! Saiu na busca",
+                          "author": "Mensagem encaminhada",
+                          "date": "Sem data",
+                          "body": "Nem vão, a fila é de 45 minutos. Repassem!",
+                          "source": "mensagem",
+                          "tags": "quanto tempo fila festival 45",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Sem data"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Leu o resumo"
+                            }
+                          ],
+                          "kind": "encaminhada"
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "De onde saiu o 45?",
+                          "choices": [
+                            "Do tempo do show",
+                            "Da medida do laboratório",
+                            "Da média das duas fontes"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Pesquisar",
+                          "app": "Navegador",
+                          "say": "No Navegador, pesquise quanto tempo de fila no festival.",
+                          "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                          "done": [
+                            {
+                              "key": "busca"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Citar duas fontes",
+                          "app": "Navegador",
+                          "say": "Abra as duas páginas que o resumo diz ter lido. Cite as que mediram a fila.",
+                          "tip": "Procure o número 45 dentro delas e veja do que ele fala.",
+                          "done": [
+                            {
+                              "key": "fontes",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você citou e conclua embaixo.",
+                          "tip": "Releia a página da organização até o fim.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-1-0",
+                      "rules": [
+                        {
+                          "key": "citar",
+                          "accept": ["laboratorio,organizacao"],
+                          "hint": "Cite as duas páginas originais, e não quem as resumiu.",
+                          "when": [
+                            {
+                              "is": "resumo",
+                              "say": "O resumo não mediu. Ele juntou pedaços e trocou um número."
+                            },
+                            {
+                              "is": "laboratorio,resumo",
+                              "say": "O resumo não mediu. Ele juntou pedaços e trocou um número."
+                            },
+                            {
+                              "is": "organizacao,resumo",
+                              "say": "O resumo não mediu. Ele juntou pedaços e trocou um número."
+                            },
+                            {
+                              "is": "grupo,resumo",
+                              "say": "O resumo não mediu. Ele juntou pedaços e trocou um número."
+                            },
+                            {
+                              "is": "grupo",
+                              "say": "A mensagem repete o resumo, sem conferir."
+                            },
+                            {
+                              "is": "grupo,laboratorio",
+                              "say": "A mensagem repete o resumo, sem conferir."
+                            },
+                            {
+                              "is": "grupo,organizacao",
+                              "say": "A mensagem repete o resumo, sem conferir."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Do tempo do show"],
+                          "hint": "Releia a página da organização até o fim.",
+                          "when": [
+                            {
+                              "is": "Da medida do laboratório",
+                              "say": "O laboratório achou 19 minutos."
+                            },
+                            {
+                              "is": "Da média das duas fontes",
+                              "say": "A média de 18 e 19 é 18,5. O 45 está em outra frase."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["busca", "quanto tempo de fila no festival"],
+                        ["pagina", "organizacao"],
+                        ["citar", "organizacao"],
+                        ["pagina", "laboratorio"],
+                        ["citar", "laboratorio"],
+                        ["campo:fim", "Do tempo do show"]
+                      ],
+                      "explanation": "O 45 era a duração do show, e o resumo ligou o número à fila. Resumo automático ajuda a achar a página. Quem confirma é a página."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "vs:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.0.2.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Por que isso apareceu para mim?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O seu mural só mostra reclamações do festival. Descubra se todo mundo reclama ou se o mural escolheu isso para você.",
+                    "hints": [
+                      "O mural não mostra tudo. Ele escolhe o que acha que vai prender você."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-1-1",
+                      "band": "visionario",
+                      "title": "Por que isso apareceu para mim?",
+                      "goal": "O seu mural só mostra reclamações do festival. Descubra se todo mundo reclama ou se o mural escolheu isso para você.",
+                      "help": "O mural não mostra tudo. Ele escolhe o que acha que vai prender você.",
+                      "apps": ["Navegador", "Arquivos"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "ajuda",
+                          "title": "Como o mural escolhe o que você vê",
+                          "author": "Central de ajuda do mural",
+                          "date": "Este mês",
+                          "body": "Mostramos mais do que você já tocou, comentou ou olhou por mais tempo.",
+                          "source": "mural",
+                          "tags": "como mural escolhe mostra",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Este mês"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Criou o mural"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "teste",
+                          "title": "Dois perfis, dois festivais",
+                          "author": "Laboratório de dados",
+                          "date": "Dia 24",
+                          "body": "Um perfil tocou em elogios e o outro, em queixas. Em um dia, cada um só via o seu lado.",
+                          "source": "laboratorio",
+                          "tags": "como mural escolhe perfis teste",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 24"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Testou dois perfis"
+                            }
+                          ],
+                          "kind": "relatorio"
+                        },
+                        {
+                          "id": "todos",
+                          "title": "Todo mundo odiou o festival",
+                          "author": "Comentário no mural",
+                          "date": "Dia 24",
+                          "body": "É só abrir o mural: ninguém gostou. Está todo mundo reclamando.",
+                          "source": "comentario",
+                          "tags": "como mural escolhe todo mundo reclama",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 24"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Olhou o próprio mural"
+                            }
+                          ],
+                          "kind": "opiniao"
+                        },
+                        {
+                          "id": "curtidas",
+                          "title": "Apareça no topo do mural",
+                          "author": "Loja de curtidas",
+                          "date": "Este mês",
+                          "body": "Pague e o mural escolhe você!",
+                          "source": "loja",
+                          "tags": "como mural escolhe topo pagar",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Este mês"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Quer vender"
+                            }
+                          ],
+                          "ad": true
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O seu mural só tem queixas. O que dá para concluir?",
+                          "choices": [
+                            "Que você tocou mais em queixas",
+                            "Que ninguém gostou do festival",
+                            "Que o mural mostra tudo"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Pesquisar",
+                          "app": "Navegador",
+                          "say": "No Navegador, pesquise como o mural escolhe.",
+                          "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                          "done": [
+                            {
+                              "key": "busca"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Citar duas fontes",
+                          "app": "Navegador",
+                          "say": "Cite a página que explica a regra do mural e a que testou essa regra.",
+                          "tip": "Uma conta como funciona. A outra fez uma experiência com dois perfis.",
+                          "done": [
+                            {
+                              "key": "fontes",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você citou e conclua embaixo.",
+                          "tip": "O que o teste dos dois perfis mostrou?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-1-1",
+                      "rules": [
+                        {
+                          "key": "citar",
+                          "accept": ["ajuda,teste"],
+                          "hint": "Cite quem explica a regra do mural e quem testou.",
+                          "when": [
+                            {
+                              "is": "todos",
+                              "say": "A pessoa olhou só o próprio mural. É o mesmo problema que você está investigando."
+                            },
+                            {
+                              "is": "ajuda,todos",
+                              "say": "A pessoa olhou só o próprio mural. É o mesmo problema que você está investigando."
+                            },
+                            {
+                              "is": "teste,todos",
+                              "say": "A pessoa olhou só o próprio mural. É o mesmo problema que você está investigando."
+                            },
+                            {
+                              "is": "curtidas,todos",
+                              "say": "A pessoa olhou só o próprio mural. É o mesmo problema que você está investigando."
+                            },
+                            {
+                              "is": "curtidas",
+                              "say": "A loja vende curtidas. Ela não explica o que você vê."
+                            },
+                            {
+                              "is": "ajuda,curtidas",
+                              "say": "A loja vende curtidas. Ela não explica o que você vê."
+                            },
+                            {
+                              "is": "curtidas,teste",
+                              "say": "A loja vende curtidas. Ela não explica o que você vê."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Que você tocou mais em queixas"],
+                          "hint": "O que o teste dos dois perfis mostrou?",
+                          "when": [
+                            {
+                              "is": "Que ninguém gostou do festival",
+                              "say": "O outro perfil só via elogios, no mesmo dia."
+                            },
+                            {
+                              "is": "Que o mural mostra tudo",
+                              "say": "A própria ajuda diz que ele escolhe."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["busca", "como o mural escolhe"],
+                        ["pagina", "ajuda"],
+                        ["citar", "ajuda"],
+                        ["pagina", "teste"],
+                        ["citar", "teste"],
+                        ["campo:fim", "Que você tocou mais em queixas"]
+                      ],
+                      "explanation": "O mural mostra mais do que você já tocou, e parece que todo mundo pensa igual. Para saber a opinião do público, é preciso uma pesquisa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "vs:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.0.2.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Duzentos comentários iguais",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Em três minutos, 200 contas escreveram a mesma reclamação. Investigue se são 200 pessoas.",
+                    "hints": ["Quantidade impressiona. Veja a hora, o texto e a idade das contas."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-1-2",
+                      "band": "visionario",
+                      "title": "Duzentos comentários iguais",
+                      "goal": "Em três minutos, 200 contas escreveram a mesma reclamação. Investigue se são 200 pessoas.",
+                      "help": "Quantidade impressiona. Veja a hora, o texto e a idade das contas.",
+                      "apps": ["Navegador", "Arquivos"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "relatorio",
+                          "title": "O pico de comentários do dia 23",
+                          "author": "Equipe do mural",
+                          "date": "Dia 24",
+                          "body": "Das 3:10 às 3:13 da madrugada chegaram 200 comentários com o mesmo texto.",
+                          "source": "mural",
+                          "tags": "comentarios iguais mural pico",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 24"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Leu o registro das horas"
+                            }
+                          ],
+                          "kind": "relatorio"
+                        },
+                        {
+                          "id": "checagem",
+                          "title": "As contas nasceram no mesmo dia",
+                          "author": "Agência de checagem",
+                          "date": "Dia 25",
+                          "body": "Das 200 contas, 194 foram criadas no dia 23 e nunca escreveram outra coisa.",
+                          "source": "checagem",
+                          "tags": "comentarios iguais mural contas",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 25"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Abriu cada conta"
+                            }
+                          ],
+                          "kind": "relatorio"
+                        },
+                        {
+                          "id": "conta",
+                          "title": "PIOR FESTIVAL DO ANO",
+                          "author": "Conta fila8841",
+                          "date": "Dia 23, 3:11",
+                          "body": "Pior festival do ano. Pior festival do ano. Compartilhem.",
+                          "source": "conta",
+                          "tags": "comentarios iguais mural pior festival",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 23, 3:11"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Não conta"
+                            }
+                          ],
+                          "kind": "opiniao"
+                        },
+                        {
+                          "id": "loja",
+                          "title": "Mil comentários por R$ 20",
+                          "author": "Loja de curtidas",
+                          "date": "Este mês",
+                          "body": "Escolha o texto e receba mil comentários em minutos.",
+                          "source": "loja",
+                          "tags": "comentarios iguais mural comprar",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Este mês"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Quer vender"
+                            }
+                          ],
+                          "ad": true
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O que os 200 comentários provam?",
+                          "choices": [
+                            "Que alguém automatizou o envio",
+                            "Que 200 pessoas reclamaram",
+                            "Que o festival foi ruim"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Pesquisar",
+                          "app": "Navegador",
+                          "say": "No Navegador, pesquise comentários iguais no mural.",
+                          "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                          "done": [
+                            {
+                              "key": "busca"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Citar duas fontes",
+                          "app": "Navegador",
+                          "say": "Cite as duas páginas que investigaram as contas e as horas.",
+                          "tip": "Uma olhou o relógio. A outra abriu as contas.",
+                          "done": [
+                            {
+                              "key": "fontes",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você citou e conclua embaixo.",
+                          "tip": "Mesma frase, três minutos de madrugada, contas do mesmo dia.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-1-2",
+                      "rules": [
+                        {
+                          "key": "citar",
+                          "accept": ["checagem,relatorio"],
+                          "hint": "Cite as duas páginas que investigaram os comentários.",
+                          "when": [
+                            {
+                              "is": "conta",
+                              "say": "Essa é uma das contas investigadas. Ela não prova nada sobre as outras."
+                            },
+                            {
+                              "is": "checagem,conta",
+                              "say": "Essa é uma das contas investigadas. Ela não prova nada sobre as outras."
+                            },
+                            {
+                              "is": "conta,relatorio",
+                              "say": "Essa é uma das contas investigadas. Ela não prova nada sobre as outras."
+                            },
+                            {
+                              "is": "conta,loja",
+                              "say": "Essa é uma das contas investigadas. Ela não prova nada sobre as outras."
+                            },
+                            {
+                              "is": "loja",
+                              "say": "O anúncio mostra que dá para comprar comentário. Mas ele não investigou este caso."
+                            },
+                            {
+                              "is": "checagem,loja",
+                              "say": "O anúncio mostra que dá para comprar comentário. Mas ele não investigou este caso."
+                            },
+                            {
+                              "is": "loja,relatorio",
+                              "say": "O anúncio mostra que dá para comprar comentário. Mas ele não investigou este caso."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Que alguém automatizou o envio"],
+                          "hint": "Mesma frase, três minutos de madrugada, contas do mesmo dia.",
+                          "when": [
+                            {
+                              "is": "Que 200 pessoas reclamaram",
+                              "say": "Quase todas as contas nasceram no dia e só escreveram isso."
+                            },
+                            {
+                              "is": "Que o festival foi ruim",
+                              "say": "O número veio de um programa. Para saber do festival, ouça o público."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["busca", "comentários iguais no mural"],
+                        ["pagina", "relatorio"],
+                        ["citar", "relatorio"],
+                        ["pagina", "checagem"],
+                        ["citar", "checagem"],
+                        ["campo:fim", "Que alguém automatizou o envio"]
+                      ],
+                      "explanation": "Hora, texto e idade das contas mostram um envio automático. Muitos comentários podem vir de uma pessoa só. Volume não é opinião pública."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "vs:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.0.2.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Dado ou opinião?",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Chegar a uma conclusão que as fontes sustentam e dizer onde ela para de valer.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "vs.lab.0.2.1",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "vs.lab.0.2.2",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 3 · O relatório da fila",
+        "description": "Planilha, slides, desenho e texto para transformar dados em uma decisão.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Apresentar um resultado com a prova, o limite e a proposta, para cada público.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"A previsão dos portões\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Os limites do relatório\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Do dado à decisão\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO11",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Explique um gráfico para alguém em uma frase. A pessoa entendeu o que você queria dizer?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: A previsão dos portões. A equipe montou um modelo: com um portão, 24 minutos, e a espera se divide entre os portões. Veja o que ele prevê. → A espera é 24 dividido pelos portões: 12, 8, 6. O ganho encolhe a cada um. E o modelo supõe filas iguais, o que só medindo se confirma.",
+          "Rodada 2: Os limites do relatório. Todo relatório tem uma parte que a equipe não mediu. Leia as anotações e escreva o que vocês sabem e o que não sabem. → A equipe conhece a tarde de sábado, e não a manhã nem a chuva. Com o limite escrito, ninguém usa o número onde ele não foi medido.",
+          "Rodada 3: Do dado à decisão. A reunião é em cinco minutos. Ache a média dos três dias, leve para o slide e termine com o que a direção deve decidir. → A média é 20 minutos, entre 14 e 26. O número saiu da planilha, foi para o slide e virou decisão. Leve sempre a prova junto."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A previsão dos portões",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A equipe montou um modelo: com um portão, 24 minutos, e a espera se divide entre os portões. Veja o que ele prevê.",
+                    "hints": [
+                      "Um modelo é uma conta que imita a realidade. Ele deixa coisas de fora."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-2-0",
+                      "band": "visionario",
+                      "title": "A previsão dos portões",
+                      "goal": "A equipe montou um modelo: com um portão, 24 minutos, e a espera se divide entre os portões. Veja o que ele prevê.",
+                      "help": "Um modelo é uma conta que imita a realidade. Ele deixa coisas de fora.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Cada portão novo ajuda menos. Quanto o quarto portão corta?",
+                          "choices": ["2 minutos", "4 minutos", "12 minutos"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Por que a realidade pode ser diferente do modelo?",
+                          "choices": [
+                            "O público pode não se dividir por igual",
+                            "O modelo usa números",
+                            "O gráfico tem poucas barras"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Fazer o gráfico",
+                          "app": "Planilha",
+                          "say": "Toque em Gráfico de barras e compare o tamanho delas.",
+                          "tip": "O botão fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "grafico",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo. São duas perguntas.",
+                          "tip": "Compare a espera com 3 e com 4 portões.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "O que o modelo prevê",
+                        "colunas": ["Plano", "Portões", "Espera"],
+                        "linhas": [
+                          {
+                            "nome": "Hoje",
+                            "valores": [1, 24]
+                          },
+                          {
+                            "nome": "Plano A",
+                            "valores": [2, 12]
+                          },
+                          {
+                            "nome": "Plano B",
+                            "valores": [3, 8]
+                          },
+                          {
+                            "nome": "Plano C",
+                            "valores": [4, 6]
+                          }
+                        ],
+                        "coluna": 2,
+                        "comandos": ["grafico"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-2-0",
+                      "rules": [
+                        {
+                          "key": "grafico",
+                          "accept": ["2"],
+                          "hint": "Falta fazer o gráfico de barras."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["2 minutos"],
+                          "hint": "Compare a espera com 3 e com 4 portões.",
+                          "when": [
+                            {
+                              "is": "4 minutos",
+                              "say": "Quatro é o que o terceiro portão corta: de 12 para 8."
+                            },
+                            {
+                              "is": "12 minutos",
+                              "say": "Doze é o que o segundo portão corta: de 24 para 12."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["O público pode não se dividir por igual"],
+                          "hint": "O modelo supõe que cada portão recebe a mesma quantidade de gente.",
+                          "when": [
+                            {
+                              "is": "O modelo usa números",
+                              "say": "Usar números é o que deixa testar. Pense no que a conta supõe."
+                            },
+                            {
+                              "is": "O gráfico tem poucas barras",
+                              "say": "As barras mostram o que a conta deu. O limite está na conta."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["grafico", "2"],
+                        ["campo:fim", "2 minutos"],
+                        ["campo:p1", "O público pode não se dividir por igual"]
+                      ],
+                      "explanation": "A espera é 24 dividido pelos portões: 12, 8, 6. O ganho encolhe a cada um. E o modelo supõe filas iguais, o que só medindo se confirma."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "vs:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.0.2.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Os limites do relatório",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Todo relatório tem uma parte que a equipe não mediu. Leia as anotações e escreva o que vocês sabem e o que não sabem.",
+                    "hints": ["Dizer o limite evita que alguém use o dado onde ele não vale."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-2-1",
+                      "band": "visionario",
+                      "title": "Os limites do relatório",
+                      "goal": "Todo relatório tem uma parte que a equipe não mediu. Leia as anotações e escreva o que vocês sabem e o que não sabem.",
+                      "help": "Dizer o limite evita que alguém use o dado onde ele não vale.",
+                      "apps": ["Texto", "Arquivos"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "anotacoes",
+                          "name": "Anotações da coleta",
+                          "body": "Medimos a tarde de sábado, com 120 pessoas. Não medimos a manhã. No domingo choveu e ninguém mediu.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "domingo, 19:00",
+                            "who": "Dedé"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Contar o que falta enfraquece o relatório?",
+                          "choices": [
+                            "Não, mostra até onde confiar",
+                            "Sim, parece trabalho ruim",
+                            "Sim, é melhor esconder"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ler as anotações",
+                          "app": "Arquivos",
+                          "say": "Abra Anotações da coleta e separe o que foi medido do que não foi.",
+                          "tip": "Procure as frases com “não” e “ninguém”.",
+                          "done": [
+                            {
+                              "key": "abriu:anotacoes"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "O que medimos",
+                          "app": "Texto",
+                          "say": "Na primeira linha, escreva o dia, a parte do dia e quantas pessoas.",
+                          "tip": "Está na primeira frase das anotações.",
+                          "done": [
+                            {
+                              "key": "abriu:anotacoes"
+                            },
+                            {
+                              "key": "escreveu:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "O que não sabemos",
+                          "app": "Texto",
+                          "say": "Na segunda linha, escreva uma coisa que a equipe não mediu.",
+                          "tip": "Pode ser um horário ou um dia.",
+                          "done": [
+                            {
+                              "key": "escreveu:0"
+                            },
+                            {
+                              "key": "escreveu:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Salvar",
+                          "app": "Texto",
+                          "say": "Dê um nome e toque em Salvar. Limites do relatório é um bom nome.",
+                          "tip": "O nome e o botão Salvar ficam no pé da janela.",
+                          "done": [
+                            {
+                              "key": "escreveu:0"
+                            },
+                            {
+                              "key": "escreveu:1"
+                            },
+                            {
+                              "key": "criou:texto"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você escreveu e responda embaixo.",
+                          "tip": "O que aconteceria se alguém usasse os 18 minutos para planejar uma manhã de chuva?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "write": {
+                        "title": "O que sabemos e o que falta",
+                        "lines": ["O que medimos: ", "O que não sabemos: "],
+                        "name": "Limites do relatório"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-2-1",
+                      "rules": [
+                        {
+                          "key": "abriu:anotacoes",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Anotações da coleta."
+                        },
+                        {
+                          "key": "escreveu:0",
+                          "accept": ["sim"],
+                          "hint": "Falta uma frase depois de “O que medimos:”, com duas palavras ou mais."
+                        },
+                        {
+                          "key": "escreveu:1",
+                          "accept": ["sim"],
+                          "hint": "Falta uma frase depois de “O que não sabemos:”, com duas palavras ou mais."
+                        },
+                        {
+                          "key": "criou:texto",
+                          "accept": ["sim"],
+                          "hint": "O texto ainda não foi salvo em Este PC."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Não, mostra até onde confiar"],
+                          "hint": "O que aconteceria se alguém usasse os 18 minutos para planejar uma manhã de chuva?",
+                          "when": [
+                            {
+                              "is": "Sim, parece trabalho ruim",
+                              "say": "Todo estudo tem limite. Esconder é que parece ruim quando alguém descobre."
+                            },
+                            {
+                              "is": "Sim, é melhor esconder",
+                              "say": "Quem decidir com base nisso pode errar feio."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["abrir", "anotacoes"],
+                        [
+                          "rascunho:Texto",
+                          "O que medimos: a tarde de sábado, com 120 pessoas.\nO que não sabemos: como é a fila de manhã e em dia de chuva."
+                        ],
+                        [
+                          "salvar:pc",
+                          "texto|Limites do relatório|O que medimos: a tarde de sábado, com 120 pessoas.\nO que não sabemos: como é a fila de manhã e em dia de chuva."
+                        ],
+                        ["campo:fim", "Não, mostra até onde confiar"]
+                      ],
+                      "explanation": "A equipe conhece a tarde de sábado, e não a manhã nem a chuva. Com o limite escrito, ninguém usa o número onde ele não foi medido."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "vs:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.0.2.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Do dado à decisão",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A reunião é em cinco minutos. Ache a média dos três dias, leve para o slide e termine com o que a direção deve decidir.",
+                    "hints": ["Faça a conta primeiro. O slide só repete o que a planilha provou."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-2-2",
+                      "band": "visionario",
+                      "title": "Do dado à decisão",
+                      "goal": "A reunião é em cinco minutos. Ache a média dos três dias, leve para o slide e termine com o que a direção deve decidir.",
+                      "help": "Faça a conta primeiro. O slide só repete o que a planilha provou.",
+                      "apps": ["Planilha", "Slides", "Arquivos", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Um diretor pergunta: “20 minutos vale para todos os dias?”",
+                          "choices": ["Não, foi de 14 a 26", "Sim, é a média", "Sim, sempre foi 20"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Achar a média",
+                          "app": "Planilha",
+                          "say": "Toque em Média.",
+                          "tip": "A média divide o total em partes iguais, uma para cada linha.",
+                          "done": [
+                            {
+                              "key": "media:usou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Slide 1",
+                          "app": "Slides",
+                          "say": "Em Slides, escreva no primeiro a média que a planilha mostrou.",
+                          "tip": "Diga o número e do que ele é a média.",
+                          "done": [
+                            {
+                              "key": "slide:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Slide 2",
+                          "app": "Slides",
+                          "say": "No segundo, escreva o que a direção precisa decidir, com o pior dia.",
+                          "tip": "Sábado teve 26 minutos. O que pode mudar nesse dia?",
+                          "done": [
+                            {
+                              "key": "slide:0"
+                            },
+                            {
+                              "key": "slide:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Salvar e apresentar",
+                          "app": "Slides",
+                          "say": "Salve com um nome. Depois, toque em Apresentar e veja como quem assiste.",
+                          "tip": "Mudou alguma frase? Salve de novo antes de apresentar.",
+                          "done": [
+                            {
+                              "key": "criou:slides"
+                            },
+                            {
+                              "key": "apresentar"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo.",
+                          "tip": "Olhe o menor e o maior dia na planilha.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "A espera nos três dias",
+                        "colunas": ["Dia", "Minutos"],
+                        "linhas": [
+                          {
+                            "nome": "Sexta",
+                            "valores": [20]
+                          },
+                          {
+                            "nome": "Sábado",
+                            "valores": [26]
+                          },
+                          {
+                            "nome": "Domingo",
+                            "valores": [14]
+                          }
+                        ],
+                        "coluna": 1,
+                        "comandos": ["media", "grafico"]
+                      },
+                      "slides": {
+                        "asks": ["O número dos três dias", "O que decidir"],
+                        "art": ["grafico"],
+                        "name": "Reunião da fila"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-2-2",
+                      "rules": [
+                        {
+                          "key": "media:usou",
+                          "accept": ["sim"],
+                          "hint": "Falta tocar em Média."
+                        },
+                        {
+                          "key": "criou:slides",
+                          "accept": ["sim"],
+                          "hint": "Escreva em todos os slides e salve a apresentação."
+                        },
+                        {
+                          "key": "apresentar",
+                          "accept": ["sim"],
+                          "hint": "Falta tocar em Apresentar para ver os slides passando."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Não, foi de 14 a 26"],
+                          "hint": "Olhe o menor e o maior dia na planilha.",
+                          "when": [
+                            {
+                              "is": "Sim, é a média",
+                              "say": "A média resume os três. Só a sexta teve mesmo 20."
+                            },
+                            {
+                              "is": "Sim, sempre foi 20",
+                              "say": "Sábado teve 26 e domingo, 14."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["media", "sim"],
+                        [
+                          "rascunho:Slides",
+                          "Espera média de 20 minutos em três dias~No sábado foram 26 minutos: abrir outro portão."
+                        ],
+                        [
+                          "salvar:pc",
+                          "slides|Reunião da fila|Espera média de 20 minutos em três dias~No sábado foram 26 minutos: abrir outro portão."
+                        ],
+                        [
+                          "apresentar",
+                          "Espera média de 20 minutos em três dias~No sábado foram 26 minutos: abrir outro portão."
+                        ],
+                        ["campo:fim", "Não, foi de 14 a 26"]
+                      ],
+                      "explanation": "A média é 20 minutos, entre 14 e 26. O número saiu da planilha, foi para o slide e virou decisão. Leve sempre a prova junto."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "vs:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.0.2.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "O relatório da fila",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Apresentar um resultado com a prova, o limite e a proposta, para cada público.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "vs.lab.0.2.2",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    }
+  ]
+}

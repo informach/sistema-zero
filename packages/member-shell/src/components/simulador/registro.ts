@@ -1,4 +1,5 @@
 import type { FaiscaGameConfig, FaiscaGamePlay } from '@sistemazero/core/activity-games'
+import { diaDaOficina, inicioDaOficina } from '@sistemazero/core/activity-games/oficina'
 import {
   type Command,
   type Machine,
@@ -18,12 +19,32 @@ export const cabe = (play: JogadaDoComputador) =>
   play.steps.length <= MAXIMO_DE_ACOES && JSON.stringify(play).length <= MAXIMO_DE_LETRAS
 
 /** Escrever é uma ação só: a letra nova troca a última, em vez de somar mais uma. */
-const TROCA_A_ULTIMA = /^(rascunho:(?!Desenho)|nome$|campo:|cel:|pago$)/
+const TROCA_A_ULTIMA = /^(rascunho:(?!Desenho)|nome$|campo:|cel:|revisarLab$|pago$)/
 
 /** As ações com mais uma no fim. */
 export function comMaisUma(c: SimConfig, antes: readonly Command[], nova: Command): Command[] {
   const [chave, valor] = nova
   const acoes = antes.slice()
+  // Uma edição substitui toda a rede. Guardamos as últimas oito versões para desfazer.
+  if (chave === 'fluxo') {
+    const antigas = acoes.flatMap(([k], i) => (k === 'fluxo' ? [i] : []))
+    if (antigas.length >= 8) {
+      // Conserve a primeira execução de cada entrada junto da versão que a produziu.
+      const vistas = new Set<string>()
+      const manter = new Set<number>()
+      let versao = -1
+      acoes.forEach(([acao, valor], indice) => {
+        if (acao === 'fluxo') versao = indice
+        if (acao === 'rodar' && !vistas.has(valor)) {
+          vistas.add(valor)
+          manter.add(versao)
+          manter.add(indice)
+        }
+      })
+      for (let i = (antigas.at(-7) ?? 0) - 1; i >= 0; i--)
+        if (!manter.has(i) && ['fluxo', 'rodar'].includes(acoes[i]?.[0] ?? '')) acoes.splice(i, 1)
+    }
+  }
   const ultima = acoes.at(-1)
   if (
     TROCA_A_ULTIMA.test(chave) &&
@@ -31,6 +52,11 @@ export function comMaisUma(c: SimConfig, antes: readonly Command[], nova: Comman
     (chave !== 'nome' || ultima[1].split('|')[0] === valor.split('|')[0])
   )
     acoes.pop()
+  // Na Oficina cada ação traz o quadro inteiro: basta guardar as últimas, para o Desfazer.
+  if (chave === 'oficina') {
+    const antigas = acoes.flatMap(([k], i) => (k === 'oficina' ? [i] : []))
+    if (antigas.length >= 60) acoes.splice(antigas[0] ?? 0, 1)
+  }
   // Um desenho longo guarda a folha pronta e só os últimos traços, para ainda poder desfazer.
   if (chave === 'traco' && acoes.length >= 90) {
     let inicio = acoes.length
@@ -48,6 +74,16 @@ export const semAUltima = (play: JogadaDoComputador): JogadaDoComputador => ({
   ...play,
   steps: play.steps.slice(0, -1),
 })
+
+/** O pedido da rodada, na conta da Oficina. `null`: esta missão não tem uma rodada pedida. */
+export const diaDe = (c: SimConfig) =>
+  typeof c.workshop === 'object' ? diaDaOficina(c.workshop) : null
+/** As escolhas de agora; sem nenhuma, as de quando a rodada abre. */
+export function escolhasDe(c: SimConfig, play: Pick<JogadaDoComputador, 'steps'>): string {
+  const ultima = play.steps.filter(([chave]) => chave === 'oficina').at(-1)?.[1]
+  const dia = diaDe(c)
+  return ultima ?? (dia === null ? '' : inicioDaOficina(c.band, dia))
+}
 
 /** O que o Zappy pede agora: o passo da vez ou, com tudo feito, conferir. */
 export function pedidoDoPasso(c: SimConfig, s: Machine) {

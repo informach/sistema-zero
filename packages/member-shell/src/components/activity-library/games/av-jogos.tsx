@@ -23,14 +23,14 @@ import {
   VistaDeCimaGame,
 } from './av-jogos-c'
 import type { FaiscaRound } from './faisca-av-kit'
-import type { FaiscaGameMode } from './faisca-game-kit'
+import type { DizerNoBalao, FaiscaGameMode } from './faisca-game-kit'
 
 type Common = Readonly<{
   id: string
   disabled: boolean
   marks: ReadonlySet<string>
   mode: FaiscaGameMode
-  onSay: (text: string) => void
+  onSay: DizerNoBalao
   onPlay: (play: FaiscaGamePlay) => void
   onDecide: (play: FaiscaGamePlay) => void
   round: FaiscaRound

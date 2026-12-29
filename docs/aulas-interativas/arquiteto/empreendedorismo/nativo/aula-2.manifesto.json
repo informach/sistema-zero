@@ -1,0 +1,222 @@
+{
+  "version": 5,
+  "courseSlug": "empreendedorismo-arquiteto",
+  "lessonSlug": "empreendedorismo-arquiteto-aula-2",
+  "title": "O ritmo da equipe",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O ritmo da equipe. Calcular a capacidade necessária. Mostre o bloco Faça você. Compare a quantidade que a equipe consegue entregar com o pedido. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Compare a quantidade que a equipe consegue entregar com o pedido."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Oficina de Ideias",
+        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                "hints": ["Compare a quantidade que a equipe consegue entregar com o pedido."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-aq-s2-1",
+                  "band": "arquiteto",
+                  "title": "O ritmo da equipe",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                  "help": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "O ritmo da equipe",
+                      "app": "Oficina de Ideias",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                      "tip": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 1,
+                    "scenario": 2
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-aq-s2-1",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Mude uma escolha e toque em Conferir."
+                    }
+                  ],
+                  "example": [["oficina", "1,2"]],
+                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outro pedido",
+              "rever": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                "hints": ["Compare a quantidade que a equipe consegue entregar com o pedido."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-aq-s2-2",
+                  "band": "arquiteto",
+                  "title": "O ritmo da equipe",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                  "help": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "O ritmo da equipe",
+                      "app": "Oficina de Ideias",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                      "tip": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 2,
+                    "scenario": 2
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-aq-s2-2",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Mude uma escolha e toque em Conferir."
+                    }
+                  ],
+                  "example": [["oficina", "0,2"]],
+                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                "hints": ["Compare a quantidade que a equipe consegue entregar com o pedido."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-aq-s2-3",
+                  "band": "arquiteto",
+                  "title": "O ritmo da equipe",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                  "help": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "O ritmo da equipe",
+                      "app": "Oficina de Ideias",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                      "tip": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 3,
+                    "scenario": 2
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-aq-s2-3",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Mude uma escolha e toque em Conferir."
+                    }
+                  ],
+                  "example": [["oficina", "1,1"]],
+                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Oficina de Ideias",
+      "objective": "Calcular a capacidade necessária.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

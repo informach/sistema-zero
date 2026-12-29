@@ -1,0 +1,459 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-23-reais-potencias",
+  "title": "Reais, raízes e potências sem regras inventadas",
+  "blocks": [
+    {
+      "key": "video-23-ideia",
+      "plannedVideo": "Título: O lado do mapa quadrado\n\nFala integral e direção visual no roteiro 23-reais-potencias.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-23-aplicar",
+      "plannedVideo": "Título: Perto não é exato\n\nFala integral e direção visual no roteiro 23-reais-potencias.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNa notação científica, escrevo um fator entre um e dez, sem chegar a dez, vezes uma potência de dez. Expoente negativo indica divisões sucessivas.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUma área de oito quadradinhos tem lado entre dois e três. Uma aproximação na reta não torna o decimal exibido uma igualdade exata."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Por fim, abra o computador e siga as etapas da missão.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a metade não é o lado. A raiz quadrada é o número não negativo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte um quadrado de 144 quadradinhos: toque em + borda, ou arraste o canto.",
+                "hints": ["A raiz de 144 é o lado do quadrado com 144 quadradinhos."],
+                "config": {
+                  "mechanic": "aula_arq_raiz",
+                  "momento": 1,
+                  "area": 144,
+                  "plano": ["Montar 144", "Ler o lado", "Raiz principal"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "Um quadrado com 144 quadradinhos. O lado tem 72?",
+                    "opcoes": ["Tem 72", "Bem menos", "Bem mais"]
+                  },
+                  "revisao": {
+                    "titulo": "A solução de um colega para √144",
+                    "linhas": [
+                      "Quero o lado de um quadrado com 144 quadradinhos.",
+                      "Raiz é a metade: 144 ÷ 2 = 72.",
+                      "Então o lado do quadrado é 72.",
+                      "Resposta: √144 = 72."
+                    ],
+                    "pergunta": "Como fica a linha 2 certa?",
+                    "itens": [
+                      "Raiz é a metade da metade: 144 ÷ 4 = 36.",
+                      "Raiz é o número que vezes ele mesmo dá 144: 12 × 12.",
+                      "Também −12 × −12 = 144, então a raiz é −12."
+                    ]
+                  },
+                  "apoio": {
+                    "estrategias": [
+                      "Ao multiplicar 2³ por 2⁴, reúna os fatores iguais. Para dividir, cancele fatores comuns.",
+                      "Passe 0,00032 para 3,2 × 10⁻⁴. Confira o sentido da vírgula voltando ao número inicial.",
+                      "Liste as unidades das potências de 3 a partir da primeira. O ciclo 3, 9, 7, 1 volta a começar. Use o resto por 4."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_raiz",
+                  "lado": 12,
+                  "registro": [
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 72,
+                          "fala": "144 ÷ 2 = 72 é a metade, não o lado. 72 × 72 = 5.184."
+                        }
+                      ],
+                      "outro": "O lado é quantos quadradinhos tem uma fila. Conte a de cima."
+                    }
+                  ],
+                  "ladoErrado": "Com lado {n} seriam {n} × {n} = {q}, não 144. Conte a fila de cima.",
+                  "negativa": "−12 × −12 também dá 144, mas a raiz principal não é negativa. E um lado não mede −12.",
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "marca": "fila"
+                    }
+                  ],
+                  "explanation": "Isso! 12 × 12 = 144, e 12 não é negativo: √144 = 12.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: a raiz de 144 é o lado desse quadrado.",
+                      "",
+                      "Esta vem do erro de antes. Procure onde ele começou.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 1,
+                    "falas": [
+                      "36 × 36 = 1.296, bem mais que 144. Confira: lado vezes lado.",
+                      "Isso! 12 × 12 = 144, e 12 não é negativo: √144 = 12.",
+                      "A raiz principal não é negativa. E um lado não mede −12."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: perto não basta: lado vezes lado precisa dar a área exata.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 196 quadradinhos. Monte o quadrado e leia o lado.",
+                "hints": ["Cresça o quadrado até 196 e conte o lado."],
+                "config": {
+                  "mechanic": "aula_arq_raiz",
+                  "momento": 2,
+                  "area": 196,
+                  "plano": ["Montar 196", "Ler o lado"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "De 144 para 196 quadradinhos. O lado cresce 52?",
+                    "opcoes": ["Cresce 52", "Cresce pouco"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para √196",
+                    "linhas": [
+                      "Quero o lado de um quadrado com 196 quadradinhos.",
+                      "10 × 10 = 100 e 20 × 20 = 400: fica entre 10 e 20.",
+                      "196 fica perto de 13 × 13 = 169: o lado é 13.",
+                      "Resposta: √196 = 13."
+                    ],
+                    "pergunta": "O que está errado na linha 3?",
+                    "itens": [
+                      "Deveria ser o mais perto de 225: lado 15.",
+                      "Nada: 13 é uma boa aproximação.",
+                      "Perto não basta: 14 × 14 = 196 exato, então o lado é 14."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_raiz",
+                  "lado": 14,
+                  "registro": [
+                    {
+                      "certo": 14,
+                      "erros": [
+                        {
+                          "valor": 98,
+                          "fala": "196 ÷ 2 = 98 é a metade, não o lado. 98 × 98 = 9.604."
+                        }
+                      ],
+                      "outro": "O lado é quantos quadradinhos tem uma fila. Conte a de cima."
+                    }
+                  ],
+                  "ladoErrado": "Com lado {n} seriam {n} × {n} = {q}, não 196. Conte a fila de cima.",
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "marca": "fila"
+                    }
+                  ],
+                  "explanation": "√196 = 14: 14 × 14 = 196, exato.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: a raiz de 196 é o lado desse quadrado.",
+                      "Esta está certa: 100 < 196 < 400, então o lado fica entre 10 e 20.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "15 × 15 = 225, também não é 196. Perto não basta: precisa dar 196.",
+                      "A pergunta pede o valor exato. 13 × 13 = 169: faltam 27 quadradinhos.",
+                      "√196 = 14: 14 × 14 = 196, exato."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Do pixel à escala do mapa",
+              "rever": "Compare a posição da vírgula. Em metros, dez elevado a menos seis representa um micrômetro.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Registre uma medida com expoente negativo. Aumente o expoente em uma unidade, mantenha o fator e registre de novo.",
+                "hints": [
+                  "Compare a posição da vírgula. Em metros, dez elevado a menos seis representa um micrômetro."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-2-23-3",
+                  "band": "arquiteto",
+                  "title": "Do pixel à escala do mapa",
+                  "goal": "Registre uma medida com expoente negativo. Aumente o expoente em uma unidade, mantenha o fator e registre de novo.",
+                  "help": "Compare a posição da vírgula. Em metros, dez elevado a menos seis representa um micrômetro.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Aumentar o expoente em uma unidade faz o quê?",
+                      "choices": ["Soma dez à medida", "Multiplica a medida por dez"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar a primeira versão",
+                      "app": "Laboratório",
+                      "say": "Registre uma medida com expoente negativo. Aumente o expoente em uma unidade, mantenha o fator e registre de novo.",
+                      "tip": "Compare a posição da vírgula. Em metros, dez elevado a menos seis representa um micrômetro.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Comparar versões",
+                      "app": "Laboratório",
+                      "say": "Registre uma medida com expoente negativo. Aumente o expoente em uma unidade, mantenha o fator e registre de novo.",
+                      "tip": "Compare a posição da vírgula. Em metros, dez elevado a menos seis representa um micrômetro.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar",
+                      "app": "Laboratório",
+                      "say": "Abra Minhas versões. Selecione sua explicação ou escreva o que mudou. Salve a explicação.",
+                      "tip": "Compare a posição da vírgula. Em metros, dez elevado a menos seis representa um micrômetro.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Use os dados das versões para responder à pergunta abaixo.",
+                      "tip": "Compare a posição da vírgula. Em metros, dez elevado a menos seis representa um micrômetro.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "notacao"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-2-23-3",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "Compare a posição da vírgula. Em metros, dez elevado a menos seis representa um micrômetro."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Abra Minhas versões e salve sua justificativa."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Multiplica a medida por dez"],
+                      "hint": "Compare a posição da vírgula. Em metros, dez elevado a menos seis representa um micrômetro."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[4,-6]"],
+                    ["investigar", "[4,-5]"],
+                    ["revisarLab", "V1 → V2 · Multiplica a medida por dez"],
+                    ["campo:fim", "Multiplica a medida por dez"]
+                  ],
+                  "explanation": "Multiplica a medida por dez. Compare a posição da vírgula. Em metros, dez elevado a menos seis representa um micrômetro."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Uma raiz entre duas marcas",
+              "rever": "Cem centésimos valem uma unidade. Compare o quadrado do palpite com a área.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Use uma área sem raiz inteira. Registre um palpite fora da marca da raiz. Mantenha a área e refine o lado até o centésimo mais próximo.",
+                "hints": [
+                  "Cem centésimos valem uma unidade. Compare o quadrado do palpite com a área."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-2-23-4",
+                  "band": "arquiteto",
+                  "title": "Uma raiz entre duas marcas",
+                  "goal": "Use uma área sem raiz inteira. Registre um palpite fora da marca da raiz. Mantenha a área e refine o lado até o centésimo mais próximo.",
+                  "help": "Cem centésimos valem uma unidade. Compare o quadrado do palpite com a área.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O decimal arredondado representa o quê?",
+                      "choices": [
+                        "Uma aproximação da raiz irracional",
+                        "A raiz exata em todos os casos"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar a primeira versão",
+                      "app": "Laboratório",
+                      "say": "Use uma área sem raiz inteira. Registre um palpite fora da marca da raiz. Mantenha a área e refine o lado até o centésimo mais próximo.",
+                      "tip": "Cem centésimos valem uma unidade. Compare o quadrado do palpite com a área.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Comparar versões",
+                      "app": "Laboratório",
+                      "say": "Use uma área sem raiz inteira. Registre um palpite fora da marca da raiz. Mantenha a área e refine o lado até o centésimo mais próximo.",
+                      "tip": "Cem centésimos valem uma unidade. Compare o quadrado do palpite com a área.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar",
+                      "app": "Laboratório",
+                      "say": "Abra Minhas versões. Selecione sua explicação ou escreva o que mudou. Salve a explicação.",
+                      "tip": "Cem centésimos valem uma unidade. Compare o quadrado do palpite com a área.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Use os dados das versões para responder à pergunta abaixo.",
+                      "tip": "Cem centésimos valem uma unidade. Compare o quadrado do palpite com a área.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "raizes"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-2-23-4",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "Cem centésimos valem uma unidade. Compare o quadrado do palpite com a área."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Abra Minhas versões e salve sua justificativa."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Uma aproximação da raiz irracional"],
+                      "hint": "Cem centésimos valem uma unidade. Compare o quadrado do palpite com a área."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[2,150]"],
+                    ["investigar", "[2,141]"],
+                    ["revisarLab", "V1 → V2 · Uma aproximação da raiz irracional"],
+                    ["campo:fim", "Uma aproximação da raiz irracional"]
+                  ],
+                  "explanation": "Uma aproximação da raiz irracional. Cem centésimos valem uma unidade. Compare o quadrado do palpite com a área."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O lado do mapa quadrado",
+      "objective": "Montar o quadrado de área dada e ler o lado como a raiz quadrada, conferindo lado vezes lado com a área exata e escolhendo a raiz principal, que não é negativa.",
+      "intent": "explanation",
+      "blockKeys": ["video-23-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-23-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Perto não é exato",
+      "objective": "Montar o quadrado de área dada e ler o lado como a raiz quadrada, conferindo lado vezes lado com a área exata e escolhendo a raiz principal, que não é negativa.",
+      "intent": "explanation",
+      "blockKeys": ["video-23-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-23-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Montar o quadrado de área dada e ler o lado como a raiz quadrada, conferindo lado vezes lado com a área exata e escolhendo a raiz principal, que não é negativa.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

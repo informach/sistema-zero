@@ -33,7 +33,9 @@ import {
 } from 'lucide-react'
 import { type ChangeEvent, Fragment, type ReactNode, useEffect, useRef, useState } from 'react'
 import { Campo, CampoDeLista, desde, Desenho as Icone, Numero } from '../kids'
-import { Janela, semInternet, type Tela, tintasDe, useAtalhos } from './comum'
+import { useLearningEntry } from '../learning-entry'
+import { useLearningExecution } from '../learning-execution-context'
+import { abertoEm, Janela, semInternet, type Tela, tintasDe, useAtalhos } from './comum'
 import { Figura } from './figura'
 
 type NomeDoEditor = 'Texto' | 'Desenho' | 'Slides'
@@ -51,19 +53,20 @@ function useSalvar(tela: Tela, editor: NomeDoEditor, body: string, sugerido = ''
       .map((f) => ({ id: f.id, nome: f.name, icone: Folder })),
   ]
   // Quem abriu um arquivo guarda de volta no lugar dele.
-  const aberto = s.files.find((f) => f.id === s.values.aberto && f.kind === TIPO[editor])
+  const meu = s.values[`aberto:${editor}`] ?? s.values.aberto
+  const aberto = s.files.find((f) => f.id === meu && f.kind === TIPO[editor])
   const lugar =
     lugares.find((l) => l.id === (escolhido || aberto?.folder)) ??
     (lugares[0] as (typeof lugares)[number])
   const nome = s.values[`nomeEditor:${editor}`] ?? sugerido
-  const salvar = (tipo: string = TIPO[editor], como = nome) => {
+  const salvar = (tipo: string = TIPO[editor], como = nome, corpo = body) => {
     if (!como.trim()) {
       tela.dizer('Dê um nome ao arquivo antes de salvar.')
       return false
     }
     // O projeto e a imagem dele têm nomes diferentes: um continua editável, a outra vai para fora.
     const arquivo = tipo === 'imagem' ? `${como.trim().slice(0, 40)}.png` : como.trim()
-    return act(`salvar:${lugar.id}`, [tipo, arquivo, body].join('|'), `Salvo em ${lugar.nome}.`)
+    return act(`salvar:${lugar.id}`, [tipo, arquivo, corpo].join('|'), `Salvo em ${lugar.nome}.`)
   }
   useAtalhos(!!tela.janela.emUso && desde(tela.faixa, 'construtor'), (tecla) => {
     if (tecla !== 'Ctrl S') return false
@@ -137,9 +140,44 @@ function GuardarComNome({ tela, aoGuardar }: { tela: Tela; aoGuardar: (nome: str
 }
 
 /* ══ Texto ══ */
+// O simulador também roda em navegadores ES2022. A ordem dos arquivos é a
+// da máquina do aluno e precisa permanecer intacta ao localizar a última versão.
+export function ultimoAvisoDaFeira(arquivos: Tela['s']['files']) {
+  for (let i = arquivos.length - 1; i >= 0; i--) {
+    const f = arquivos[i]
+    if (f?.kind === 'texto' && f.id !== 'antigo' && f.folder === 'pc') return f.body
+  }
+  return undefined
+}
+
 export function Texto(tela: Tela) {
   const { c, s, act, faixa } = tela
   const comecos = c.write?.lines
+  const pessoa = useLearningEntry()?.viewerId
+  const aula = useLearningExecution()
+  const perfil = tela.perfilLivre ?? pessoa ?? aula?.viewerId
+  const chave = perfil ? `sz:aviso-feira:${perfil}` : null
+  const [publico, divulgar] = useState(0)
+  const [leitura, retomar] = useState<{ chave: string; texto: string } | null>(null)
+  const aviso = leitura?.chave === chave ? leitura.texto : null
+  useEffect(() => {
+    if (!chave || c.id !== 'aq-0-12-4') return
+    const texto = ultimoAvisoDaFeira(s.files)
+    if (!texto) return
+    try {
+      localStorage.setItem(chave, texto)
+    } catch {
+      /* A prévia também funciona sem armazenamento. */
+    }
+  }, [chave, c.id, s.files])
+  useEffect(() => {
+    if (!chave || c.id !== 'aq-0-13-3') return
+    try {
+      retomar({ chave, texto: localStorage.getItem(chave) ?? '' })
+    } catch {
+      retomar(null)
+    }
+  }, [chave, c.id])
   const body = s.values['rascunho:Texto'] ?? ''
   const forte = s.values.formato === 'forte'
   const { pe, salvar } = useSalvar(tela, 'Texto', body, c.write?.name)
@@ -191,7 +229,8 @@ export function Texto(tela: Tela) {
           <GuardarComNome
             tela={tela}
             aoGuardar={(nome) => {
-              if (act('rascunho:Texto', frase)) salvar('texto', nome)
+              // A frase vai junto: o rascunho desta tela só chega no próximo desenho dela.
+              if (act('rascunho:Texto', frase)) salvar('texto', nome, frase)
             }}
           />
         ) : null}
@@ -199,6 +238,7 @@ export function Texto(tela: Tela) {
     )
   }
 
+  const lendo = abertoEm(s, 'lendo:Texto')
   // Um arquivo de outra pessoa pode não ter os começos: aí a folha é uma só.
   const linhas = body.split('\n')
   const emLinhas =
@@ -218,6 +258,61 @@ export function Texto(tela: Tela) {
         </Comando>
       }
     >
+      {lendo ? (
+        <section className="kz-carta kz-carta--cheia" aria-label={lendo.name}>
+          <b className="kz-nome">{lendo.name}</b>
+          <p>{lendo.body}</p>
+        </section>
+      ) : null}
+      {c.id === 'aq-0-13-3' && (
+        <aside className="kz-carta">
+          <strong>Aviso da feira</strong>
+          <p>
+            {aviso ||
+              'Dia 18, portão sul, das 9 às 16 horas. Organização da feira e administração do prédio.'}
+          </p>
+          <small>
+            IBGE · PNAD Contínua TIC · usuários de internet · variação entre 2019 e 2024 · Norte
+            +18,2 p.p. · Nordeste +17,2 p.p.
+          </small>
+        </aside>
+      )}
+      {c.id === 'aq-0-12-4' && (
+        <aside className="kz-carta">
+          <strong>Prévia local · {publico ? 'duas turmas' : 'uma equipe'}</strong>
+          <p>{body || 'Escreva a correção para visualizar.'}</p>
+          <label>
+            Simular alcance
+            <select value={publico} onChange={(e) => divulgar(+e.target.value)}>
+              <option value="0">Equipe · 4 leitores</option>
+              <option value="1">Mural · 48 leitores</option>
+            </select>
+          </label>
+        </aside>
+      )}
+      {emLinhas && c.write?.sugestoes && (
+        <details>
+          <summary>Usar trechos editáveis</summary>
+          {c.write.sugestoes.map((frase, i) => (
+            <button
+              type="button"
+              className="kz-resposta-do-pc"
+              disabled={tela.bloqueada}
+              key={frase}
+              onClick={() =>
+                act(
+                  'rascunho:Texto',
+                  emLinhas
+                    .map((rotulo, j) => (j === i ? `${rotulo} ${frase}` : linhas[j] || rotulo))
+                    .join('\n'),
+                )
+              }
+            >
+              {frase}
+            </button>
+          ))}
+        </details>
+      )}
       <FolhaDoPc titulo={c.write?.title} forte={forte}>
         {emLinhas ? (
           emLinhas.map((comeco, i) => (
@@ -288,7 +383,7 @@ export function Desenho(tela: Tela) {
               lado={lado}
               pequeno
             />
-            <figcaption className="kz-nome">Igual a este</figcaption>
+            <figcaption className="kz-nome">Faça igual</figcaption>
           </figure>
         ) : null}
         <Quadradinhos

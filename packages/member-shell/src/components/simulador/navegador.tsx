@@ -28,6 +28,7 @@ import { type FormEvent, useState } from 'react'
 import { type CorDeFuncao, Desenho, desde, Ladrilho, Numero, tinta } from '../kids'
 import { Janela, semInternet, type Tela } from './comum'
 import { Figura } from './figura'
+import { perguntaDeDentro } from './perguntas'
 
 const TIPOS: Record<
   NonNullable<VirtualPage['kind']>,
@@ -143,6 +144,8 @@ export function Navegador(tela: Tela) {
       </Janela>
     )
 
+  if (c.fields.some((f) => f.inside)) return <PaginasParaEscolher tela={tela} />
+
   if (faixa === 'faisca')
     return (
       <Janela tela={tela}>
@@ -251,7 +254,7 @@ export function Navegador(tela: Tela) {
         <input
           type="search"
           aria-label="Pesquisar no acervo"
-          placeholder="Pesquise com poucas palavras"
+          placeholder="Pesquisar"
           value={aba.texto}
           maxLength={80}
           onFocus={(e) => e.target.select()}
@@ -297,7 +300,7 @@ export function Navegador(tela: Tela) {
           <b className="kz-nome">O que você quer descobrir?</b>
           <p>
             {comTexto
-              ? 'Escreva uma ou duas palavras do pedido. Tudo o que aparece aqui é do acervo da missão.'
+              ? 'Escreva uma ou duas palavras do pedido. A busca mostra apenas páginas do acervo simulado.'
               : 'Toque em uma palavra lá em cima.'}
           </p>
         </div>
@@ -339,6 +342,32 @@ export function Navegador(tela: Tela) {
   )
 }
 
+/**
+ * As páginas lado a lado, e a resposta é tocar em uma delas ("Qual é o anúncio?"). O tipo de cada
+ * uma não aparece: descobrir é a tarefa.
+ */
+function PaginasParaEscolher({ tela }: { tela: Tela }) {
+  const { pergunta, peca } = perguntaDeDentro(tela)
+  return (
+    <Janela tela={tela}>
+      <div className="kz-lojas-do-pc" role="group" aria-label={pergunta?.label}>
+        {tela.c.pages.map((p, i) => (
+          <PecaDoPc
+            key={p.id}
+            className="kz-pagina-para-escolher"
+            figura={p.art ? <Figura nome={p.art} /> : undefined}
+            nome={p.title}
+            {...peca(i)}
+          >
+            <Autoria p={p} />
+            <span>{p.body}</span>
+          </PecaDoPc>
+        ))}
+      </div>
+    </Janela>
+  )
+}
+
 function Pagina({
   tela,
   p,
@@ -352,7 +381,7 @@ function Pagina({
 }) {
   const { s, faixa, act } = tela
   const citada = citadas.includes(p)
-  const comFontes = desde(faixa, 'construtor')
+  const comFontes = desde(faixa, 'construtor') && pedeFontes(tela.c)
   const favorita = !!s.values[`fav:${p.id}`]
   return (
     <div className="kz-pagina-do-pc">
@@ -364,27 +393,32 @@ function Pagina({
         </span>
         {p.art ? <Figura nome={p.art} /> : null}
         <p>{p.body}</p>
+        <DadosDaPagina dados={p.facts?.filter((f) => f.label !== 'Quando')} />
       </article>
       <aside>
-        <Comando
-          icone={Check}
-          ligado={citada}
-          onClick={() => act('citar', p.id, citada ? 'Fonte retirada.' : 'Fonte guardada.')}
-        >
-          {comFontes ? (citada ? 'Fonte citada' : 'Citar esta fonte') : 'Esta página ajuda'}
-        </Comando>
+        {comFontes || !desde(faixa, 'construtor') ? (
+          <Comando
+            icone={Check}
+            ligado={citada}
+            onClick={() => act('citar', p.id, citada ? 'Fonte retirada.' : 'Fonte guardada.')}
+          >
+            {comFontes ? (citada ? 'Fonte citada' : 'Citar esta fonte') : 'Esta página ajuda'}
+          </Comando>
+        ) : null}
         <Comando icone={Bookmark} ligado={favorita} onClick={() => act('favorito', p.id)}>
           {favorita ? 'Nos favoritos' : 'Guardar nos favoritos'}
         </Comando>
+        {desde(faixa, 'construtor') ? (
+          <Comando
+            icone={Download}
+            ligado={!!s.values[`baixou:${p.id}`]}
+            onClick={() => act('baixar', p.id, 'Salvo em Este PC.')}
+          >
+            {s.values[`baixou:${p.id}`] ? 'Já está em Este PC' : 'Baixar para Este PC'}
+          </Comando>
+        ) : null}
         {comFontes ? (
           <>
-            <Comando
-              icone={Download}
-              ligado={!!s.values[`baixou:${p.id}`]}
-              onClick={() => act('baixar', p.id, 'Salvo em Este PC.')}
-            >
-              {s.values[`baixou:${p.id}`] ? 'Já está em Este PC' : 'Baixar para Este PC'}
-            </Comando>
             <b className="kz-nome">Fontes citadas</b>
             <ol className="kz-fontes-do-pc">
               {citadas.map((f, i) => (
@@ -407,6 +441,24 @@ function Pagina({
     </div>
   )
 }
+
+/** A missão que só quer uma página não fala em fontes. Sem os passos, vale o jeito de sempre. */
+const pedeFontes = ({ steps }: Tela['c']) =>
+  !steps ||
+  steps.some(({ done }) => done.some(({ key }) => /^(citar|fontes|independentes)/.test(key)))
+
+/** O que a página diz de si: como a medida foi feita, o endereço dela. */
+const DadosDaPagina = ({ dados }: { dados: VirtualPage['facts'] }) =>
+  dados?.length ? (
+    <dl className="kz-dados-do-pc">
+      {dados.map((f) => (
+        <div key={f.label}>
+          <dt>{f.label}</dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+  ) : null
 
 /** As fontes lado a lado, com o mesmo dado na mesma linha. */
 function Fontes({
@@ -439,19 +491,14 @@ function Fontes({
               </Comando>
             </span>
             <p>{p.body}</p>
-            <dl className="kz-dados-do-pc">
-              {[
+            <DadosDaPagina
+              dados={[
                 ...(p.facts?.some((f) => f.label === 'Quando')
                   ? []
                   : [{ label: 'Quando', value: p.date }]),
                 ...(p.facts ?? []),
-              ].map((f) => (
-                <div key={f.label}>
-                  <dt>{f.label}</dt>
-                  <dd>{f.value}</dd>
-                </div>
-              ))}
-            </dl>
+              ]}
+            />
           </section>
         ))}
         {citadas.length < 2 ? <LugarVazio cheio>Falta mais uma fonte.</LugarVazio> : null}

@@ -101,3 +101,21 @@ test('FAM-12: renovar a licença anual com novo aceite não cria aquisição com
     ),
   ).toEqual({})
 })
+
+test('indicação somente na cobrança base, mensal e anual', () => {
+  const referral = { code: 'ana-123', accountId: randomUUID() }
+  for (const item of [MONTHLY_PLAN, ANNUAL_PLAN]) {
+    const snapshot = build([item, ANNUAL_LIBRARY])
+    const base = snapshot.components[0]
+    if (!base) throw new Error('Faltou a base')
+    for (const c of snapshot.components) {
+      const metadata = familyReferralBasisMetadata(snapshot, [c.id], referral)
+      if (c === base)
+        expect(metadata).toMatchObject({
+          origemCodigo: referral.code,
+          accountUserId: referral.accountId,
+        })
+      else expect(metadata).toEqual({})
+    }
+  }
+})

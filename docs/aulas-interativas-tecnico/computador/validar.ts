@@ -12,8 +12,8 @@ import { ActivityInteractionDefinitionSchema } from '../../../packages/core/src/
 import { ActivityManifestSchema } from '../../../packages/core/src/activity-manifests'
 import { publicFaiscaGameActivity } from '../../../packages/core/src/learning/faisca-game-activity'
 import { isFaiscaGameActivityCompleta } from '../../../packages/core/src/learning/faisca-game-server'
-import { AULAS } from '../../aulas-interativas/construtor/simuladores/missoes/aulas'
-import { AULAS_DA_FAIXA, FAIXAS, RAIZ } from './bibliotecas'
+import { FAIXAS_COM_AULAS } from './aulas'
+import { AULAS_DA_FAIXA, FAIXAS } from './bibliotecas'
 import { missoesDa } from './gerar'
 import { contasDe, type Faixa, type Missao, reais } from './missao'
 import { fatos, passosDaMissao, reproduzir } from './nucleo'
@@ -25,7 +25,10 @@ const diz = (onde: string, oque: string) => problemas.push(`${onde}: ${oque}`)
 /** Uma resposta como número ou como a frase que aparece na opção. */
 const mesmaResposta = (conta: number | string, resposta: string) => {
   if (typeof conta === 'string') return conta === resposta
-  const n = String(Math.round(conta * 100) / 100).replace('.', ',')
+  // O sinal de menos da tela é o tipográfico, como nos termômetros.
+  const n = String(Math.round(conta * 100) / 100)
+    .replace('.', ',')
+    .replace('-', '−')
   return (
     [n, reais(conta), `${n} graus`, `${n}%`, `${n} vezes`].includes(resposta) ||
     new RegExp(`^(R\\$ )?${n}( |$)`).test(resposta)
@@ -92,6 +95,10 @@ function rodada(input: unknown, missao: Missao, materia: number) {
 
   // Os passos: cada um só fica pronto depois do trabalho dele, e no fim estão todos feitos.
   if (!config.steps) return diz(onde, 'sem passos')
+  // Na Faísca e no Explorador o título do passo vira convite: "Vamos guardar o passarinho."
+  if (config.band === 'faisca' || config.band === 'explorador')
+    for (const { title } of config.steps)
+      if (!/^\p{L}+r( |$)/u.test(title)) diz(onde, `o passo "${title}" não começa pela ação`)
   let antes = -1
   for (let n = 0; n <= exemplo.length; n++) {
     const maquina = reproduzir(config, exemplo.slice(0, n))
@@ -113,6 +120,9 @@ function rodada(input: unknown, missao: Missao, materia: number) {
   for (const texto of textos) {
     if (/—|–/.test(texto)) diz(onde, `travessão em "${texto}"`)
     if (/\bpais\b/i.test(texto)) diz(onde, `"pais" em "${texto}"`)
+    // Dedé, Debinha e Zappy vão sem artigo: "Dedé tem 4 moedas", "o presente de Debinha".
+    if (/(^|[\s("])(o|a|do|da|no|na|ao|à|pelo|pela) (Dedé|Debinha|Zappy)\b/i.test(texto))
+      diz(onde, `nome com artigo em "${texto}"`)
     if (/ {2}|\s$|^\s/.test(texto)) diz(onde, `espaço sobrando em "${texto}"`)
   }
   for (const regra of solution.rules)
@@ -154,12 +164,14 @@ for (const faixa of pedidas.length ? pedidas : FAIXAS) {
   })
 }
 
-/* ── as aulas do Construtor e os modelos do Admin ── */
-if (!pedidas.length || pedidas.includes('construtor')) {
-  const pasta = resolve(AULAS_DA_FAIXA('construtor'), 'simuladores/cursos')
+/* ── as aulas com missões ── */
+for (const faixa of ['construtor', 'inventor', 'arquiteto'] as const) {
+  if (pedidas.length && !pedidas.includes(faixa)) continue
+  const { missoes: lista, prefixo, totais } = FAIXAS_COM_AULAS[faixa]
+  const pasta = resolve(AULAS_DA_FAIXA(faixa), 'simuladores/cursos')
   let aulas = 0
   let missoes = 0
-  for (const [k, [curso, delas]] of Object.entries(AULAS).entries()) {
+  for (const [k, [curso, delas]] of Object.entries(lista).entries()) {
     for (const f of existsSync(resolve(pasta, curso)) ? readdirSync(resolve(pasta, curso)) : []) {
       const { content } = lerJson(resolve(pasta, curso, f)).blocks.find(
         (b: { key: string }) => b.key === 'faca-voce',
@@ -169,7 +181,7 @@ if (!pedidas.length || pedidas.includes('construtor')) {
         if ('solution' in m.interaction) diz(f, 'a resposta vai para a tela')
       for (const m of content.activity.momentos) {
         const id: string = m.interaction.config.id ?? ''
-        if (!id.startsWith('ct-')) continue
+        if (!id.startsWith(`${prefixo}-`)) continue
         const missao = delas[id.split('-').slice(2).join('-')]
         if (!missao) diz(id, 'não está em aulas.ts')
         else rodada(m.interaction, missao, k)
@@ -178,11 +190,16 @@ if (!pedidas.length || pedidas.includes('construtor')) {
       aulas++
     }
   }
-  if (aulas !== 16 || missoes !== 19) diz('aulas', `${aulas} aulas e ${missoes} missões`)
+  const total = Object.values(lista).reduce((s, a) => s + Object.keys(a).length, 0)
+  const cobertas =
+    faixa === 'arquiteto'
+      ? Object.values(totais).reduce<number>((a, b) => a + b, 0)
+      : Object.values(lista).reduce(
+          (s, a) => s + new Set(Object.keys(a).map((k) => k.split('-')[0])).size,
+          0,
+        )
+  if (aulas !== cobertas || missoes !== total) diz('aulas', `${aulas} aulas e ${missoes} missões`)
   rodadas += missoes
-  const modelos = lerJson(resolve(RAIZ, 'packages/admin/src/lib/modelos-laboratorio.json'))
-  const nomes = new Set(modelos.map((m: { config: { title: string } }) => m.config.title))
-  if (nomes.size !== modelos.length) diz('Admin', 'dois modelos com o mesmo nome')
 }
 if (problemas.length) {
   console.error(problemas.join('\n'))

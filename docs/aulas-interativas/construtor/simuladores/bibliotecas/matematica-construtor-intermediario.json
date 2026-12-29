@@ -19,9 +19,9 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "ct.lab.1.1.0",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · Horta quadriculada",
+        "title": "Laboratório 1 · Horta quadriculada",
         "description": "Construir canteiros na malha e comparar a volta com a parte de dentro.",
         "objectives": [
           {
@@ -134,7 +134,7 @@
                           "title": "Testar 6 por 2",
                           "app": "Laboratório",
                           "say": "Faça um canteiro de 6 por 2 e guarde na lista.",
-                          "tip": "Acerte a largura e a altura. Depois, toque em Guardar na lista.",
+                          "tip": "Acerte a largura e a altura. Depois, toque em Guardar este teste.",
                           "done": [
                             {
                               "key": "testou:6x2"
@@ -261,7 +261,7 @@
                           "title": "Testar 5 por 3",
                           "app": "Laboratório",
                           "say": "Faça um canteiro de 5 por 3 e guarde na lista.",
-                          "tip": "Acerte a largura e a altura. Depois, toque em Guardar na lista.",
+                          "tip": "Acerte a largura e a altura. Depois, toque em Guardar este teste.",
                           "done": [
                             {
                               "key": "testou:5x3"
@@ -527,9 +527,9 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "ct.lab.1.1.1",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · Diário do clima",
+        "title": "Laboratório 2 · Diário do clima",
         "description": "Ler a temperatura mais baixa e a mais alta e comparar a variação entre dias e lugares.",
         "objectives": [
           {
@@ -1099,9 +1099,9 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "ct.lab.1.1.2",
-      "contentVersion": 4,
+      "contentVersion": 5,
       "content": {
-        "title": "Laboratório · A pesquisa dos sabores",
+        "title": "Laboratório 3 · A pesquisa dos sabores",
         "description": "Registrar respostas, montar tabelas e ler gráficos de barras.",
         "objectives": [
           {

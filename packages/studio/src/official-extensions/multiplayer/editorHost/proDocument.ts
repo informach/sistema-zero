@@ -93,3 +93,34 @@ export async function buildSavedProMultiplayerDocument(
     throw error
   }
 }
+
+/**
+ * A FOTO do mundo do Mundo 3D do Pro para o laboratório (MP-44, 29/12/2026): a árvore do Pro com o
+ * script da foto no fim da cópia do motor e o `mp` local sem partida (`buildProWorldCapture`),
+ * montada como o jogo da partida (execução leve ou o compilador do editor). O quadro escondido abre
+ * o documento (`srcdoc`) ou o artefato (`src`).
+ */
+export async function buildSavedProWorldCaptureDocument(
+  project: Project,
+  request: PreviewDocumentRequest,
+  lifetime: AbortSignal,
+  current: () => boolean,
+  runtime: StudioProRuntimeAdapter | null | undefined,
+): Promise<PreviewDocumentResult> {
+  if (!request.worldCapture) throw new Error('Este pedido não é a foto do mundo.')
+  const signal = runtime?.signal ? AbortSignal.any([lifetime, runtime.signal]) : lifetime
+  const live = () => !signal.aborted && current()
+  if (!live()) return { unavailable: 'loading' }
+  const { buildProWorldCapture } = await import('../../../modes/pro/multiplayerBuild')
+  let game: Awaited<ReturnType<typeof buildProWorldCapture>>
+  try {
+    game = await buildProWorldCapture(project, request.trustedScripts, runtime, signal)
+  } catch (error) {
+    signal.throwIfAborted()
+    throw proLabProblem(error)
+  }
+  if (!live()) return { unavailable: 'loading' }
+  return game.kind === 'document'
+    ? { document: game.html }
+    : { document: '', frame: { name: '', src: game.url } }
+}

@@ -1,0 +1,414 @@
+{
+  "aula": 10,
+  "titulo": "Portas de acesso",
+  "manifesto": "cursos/computacao/aula-10.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[reassuring, encouraging voice] No intervalo, o Dedé recebeu uma mensagem no chat de um jogo, de um perfil que ele não conhece: ganhe uma roupa rara, é só mandar o código que chegou no seu celular. Corre, que a promoção acaba em cinco minutos. [engaging, energetic, conversational voice] Repare nos sinais: quem pede é desconhecido, tem pressa e quer um código. Esse código funciona como a chave da conta: quem tem pode entrar no seu lugar. E a pressa serve para você não parar para pensar. [curious] Mandar o código resolve alguma coisa? Responda com o polegar. [short pause] [confident, clear, unhurried voice] Não resolve: quem pede um código assim quer a sua conta. Na dúvida, você pode parar e chamar um adulto de confiança. [thoughtful] E se a mensagem parecesse vir de um amigo, como você confirmaria sem usar a própria mensagem? [short pause] [upbeat, encouraging voice] Use outro canal que você já conhece. Vale o mesmo cuidado na missão.",
+      "cena": {
+        "clipe": "computacao-inventor-a10-p01",
+        "aula": 10,
+        "titulo": "A mensagem com pressa",
+        "duracaoEstimadaS": 64,
+        "elenco": ["helena", "dede-inventor"],
+        "cenario": "corredor-da-escola",
+        "objetos": [
+          "banco-do-corredor",
+          "celular-do-dede",
+          "mensagem-do-jogo",
+          "sinal-desconhecido",
+          "sinal-pressa",
+          "sinal-codigo",
+          "chave-da-conta",
+          "canal-conhecido",
+          "pedido-da-base"
+        ],
+        "planos": [
+          {
+            "ancora": "No intervalo,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "de um perfil que ele não conhece:",
+            "plano": "detalhe",
+            "alvo": "mensagem-do-jogo"
+          },
+          {
+            "ancora": "Corre, que a promoção acaba em cinco minutos.",
+            "plano": "detalhe",
+            "alvo": "mensagem-do-jogo"
+          },
+          {
+            "ancora": "quem pede é desconhecido, tem pressa e quer um código.",
+            "plano": "detalhe",
+            "alvo": "sinal-desconhecido"
+          },
+          {
+            "ancora": "Esse código funciona como a chave da conta:",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Mandar o código resolve alguma coisa? Responda com o polegar.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Não resolve:",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "como você confirmaria sem usar a própria mensagem?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Use outro canal que você já conhece.",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No intervalo,",
+            "alvo": "banco-do-corredor",
+            "mecanismo": "aparecer",
+            "detalhe": "O Dedé sentado num banco do corredor, olhando o celular; a Helena passa ao fundo"
+          },
+          {
+            "ancora": "No intervalo,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No intervalo,",
+            "alvo": "dede-inventor",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "de um perfil que ele não conhece:",
+            "alvo": "mensagem-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "A tela do chat de um jogo inventado, com um perfil sem foto e a mensagem; nenhum nome de jogo ou marca de verdade"
+          },
+          {
+            "ancora": "de um perfil que ele não conhece:",
+            "alvo": "dede-inventor",
+            "pose": "surpresa",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Corre, que a promoção acaba em cinco minutos.",
+            "alvo": "mensagem-do-jogo",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Um relógio de contagem regressiva aparece na mensagem, parado em 5:00"
+          },
+          {
+            "ancora": "Corre, que a promoção acaba em cinco minutos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "quem pede é desconhecido, tem pressa e quer um código.",
+            "alvo": "sinal-desconhecido",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Três marcas acendem na mensagem, uma a uma: no perfil sem foto, no relógio e na palavra código"
+          },
+          {
+            "ancora": "quem pede é desconhecido, tem pressa e quer um código.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Esse código funciona como a chave da conta:",
+            "alvo": "chave-da-conta",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado de uma chave desenhada com o ícone de cadeado da conta; a mensagem fica ao fundo"
+          },
+          {
+            "ancora": "Esse código funciona como a chave da conta:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Mandar o código resolve alguma coisa? Responda com o polegar.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Mandar o código resolve alguma coisa? Responda com o polegar.",
+            "alvo": "dede-inventor",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Não resolve:",
+            "alvo": "celular-do-dede",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O Dedé vira o celular para baixo no banco"
+          },
+          {
+            "ancora": "Não resolve:",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Não resolve:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Não resolve:",
+            "alvo": "dede-inventor",
+            "pose": "repouso",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "como você confirmaria sem usar a própria mensagem?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 5
+          },
+          {
+            "ancora": "Use outro canal que você já conhece.",
+            "alvo": "pedido-da-base",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, uma notificação parada na tela da base lunar, sem resposta"
+          },
+          {
+            "ancora": "Use outro canal que você já conhece.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a mensagem do perfil ao lado do espaço vazio, sem resposta; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[curious] Para o cartaz da feira, a Debinha instalou um editor de fotos no tablet do laboratório. Ao abrir, ele pediu três acessos: às fotos, aos contatos e à localização. [pleased, lively voice] Eu aceito tudo, que é mais rápido! [engaging, energetic, conversational voice] Calma, Zappy. Uma permissão é a chave que você dá a um aplicativo para mexer numa parte do aparelho. A pergunta que decide é: para fazer a tarefa, ele precisa disso? Num editor de fotos, os seus contatos e onde você está não mudam nada. [curious] Dos três acessos, aponte o único de que o editor precisa. [short pause] [pleased, lively voice] As fotos. Os outros dois ela pode recusar, e o editor continua funcionando. [thoughtful] E depois que o cartaz ficou pronto, por que vale fechar até o acesso às fotos? [short pause] [interested, animated voice] O cartaz já está pronto. Fechar a permissão evita que o aplicativo continue vendo as fotos.\n\n[engaging, energetic, conversational voice] O gravador precisa captar o som. Testo primeiro com tudo bloqueado e depois concedo só o acesso que falta. É uma simulação, sem ligar seu microfone.\n\n[upbeat, encouraging voice] Agora é a sua vez: interrompa um pedido suspeito e confira a origem e, depois, dê ao gravador da equipe só o acesso de que ele precisa. No simulador, teste o que acontece ao fechar o gravador.",
+      "cena": {
+        "clipe": "computacao-inventor-a10-p02",
+        "aula": 10,
+        "titulo": "Só o acesso necessário",
+        "duracaoEstimadaS": 89,
+        "elenco": ["helena", "debinha-inventor", "zappy"],
+        "cenario": "laboratorio-de-projetos",
+        "objetos": [
+          "bancada-tres-areas",
+          "tablet-do-laboratorio",
+          "editor-de-fotos",
+          "pedido-fotos",
+          "pedido-contatos",
+          "pedido-localizacao",
+          "chave-da-permissao",
+          "cartaz-pronto",
+          "gravador-da-equipe",
+          "computador-iv-0-10-3"
+        ],
+        "planos": [
+          {
+            "ancora": "a Debinha instalou um editor de fotos no tablet do laboratório.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "às fotos, aos contatos e à localização.",
+            "plano": "detalhe",
+            "alvo": "pedido-fotos"
+          },
+          {
+            "ancora": "Eu aceito tudo, que é mais rápido!",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Uma permissão é a chave que você dá a um aplicativo",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "para fazer a tarefa, ele precisa disso?",
+            "plano": "detalhe",
+            "alvo": "editor-de-fotos"
+          },
+          {
+            "ancora": "aponte o único de que o editor precisa.",
+            "plano": "detalhe",
+            "alvo": "pedido-fotos"
+          },
+          {
+            "ancora": "As fotos.",
+            "plano": "detalhe",
+            "alvo": "pedido-fotos"
+          },
+          {
+            "ancora": "e o editor continua funcionando.",
+            "plano": "detalhe",
+            "alvo": "cartaz-pronto"
+          },
+          {
+            "ancora": "por que vale fechar até o acesso às fotos?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "O cartaz já está pronto. Fechar a permissão evita que o aplicativo continue vendo as fotos.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "O gravador precisa captar o som",
+            "plano": "detalhe",
+            "alvo": "computador-iv-0-10-3"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "a Debinha instalou um editor de fotos no tablet do laboratório.",
+            "alvo": "tablet-do-laboratorio",
+            "mecanismo": "aparecer",
+            "detalhe": "A Debinha na bancada com o tablet; o cartaz da feira ao lado, ainda sem foto"
+          },
+          {
+            "ancora": "a Debinha instalou um editor de fotos no tablet do laboratório.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "a Debinha instalou um editor de fotos no tablet do laboratório.",
+            "alvo": "debinha-inventor",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "às fotos, aos contatos e à localização.",
+            "alvo": "pedido-fotos",
+            "mecanismo": "contar",
+            "detalhe": "Na tela, três pedidos de acesso aparecem um a um, cada um com um ícone: foto, agenda e alfinete de mapa"
+          },
+          {
+            "ancora": "às fotos, aos contatos e à localização.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Eu aceito tudo, que é mais rápido!",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Uma permissão é a chave que você dá a um aplicativo",
+            "alvo": "chave-da-permissao",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado de três chaves desenhadas, uma para cada ícone, ainda fora do tablet"
+          },
+          {
+            "ancora": "Uma permissão é a chave que você dá a um aplicativo",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "para fazer a tarefa, ele precisa disso?",
+            "alvo": "editor-de-fotos",
+            "mecanismo": "aparecer",
+            "detalhe": "No quadro de hipótese, a pergunta com um ícone de tarefa ao lado do editor; os três pedidos continuam sem resposta"
+          },
+          {
+            "ancora": "para fazer a tarefa, ele precisa disso?",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "aponte o único de que o editor precisa.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "aponte o único de que o editor precisa.",
+            "alvo": "debinha-inventor",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "As fotos.",
+            "alvo": "pedido-fotos",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A chave da foto entra no tablet; as chaves da agenda e do mapa ficam fora, com um x leve"
+          },
+          {
+            "ancora": "As fotos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "e o editor continua funcionando.",
+            "alvo": "cartaz-pronto",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A foto entra no cartaz, que fica pronto"
+          },
+          {
+            "ancora": "e o editor continua funcionando.",
+            "alvo": "debinha-inventor",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "por que vale fechar até o acesso às fotos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 5
+          },
+          {
+            "ancora": "O cartaz já está pronto. Fechar a permissão evita que o aplicativo continue vendo as fotos.",
+            "alvo": "chave-da-permissao",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Fechar o acesso às fotos sem apagar o cartaz. A galeria deixa de aparecer no editor"
+          },
+          {
+            "ancora": "O cartaz já está pronto. Fechar a permissão evita que o aplicativo continue vendo as fotos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O gravador precisa captar o som",
+            "alvo": "computador-iv-0-10-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Ajustes na mesa do Inventor. Mostrar Um aviso sem rastros. Demonstrar com outros dados. O gravador precisa captar o som. Testo primeiro com tudo bloqueado e depois concedo só o acesso que falta. É uma simulação, sem ligar seu microfone. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "gravador-da-equipe",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, o gravador da equipe com três pedidos de acesso e a notificação da base, sem resposta"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "o tablet com a chave da foto ainda dentro e o gravador da equipe com os pedidos sem resposta; Helena em escuta"
+      }
+    }
+  ]
+}

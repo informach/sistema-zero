@@ -35,7 +35,7 @@ function ArteDaFerramenta({ id, className }: { id: CreativeToolId; className?: s
         background: 'color-mix(in oklab, var(--kz-cor) 14%, #fff)',
       }}
     >
-      <ToolArt tool={id} className="size-2/3 max-h-18 max-w-18" />
+      <ToolArt tool={id} className="kz-arte-ferramenta" />
     </span>
   )
 }
@@ -85,10 +85,10 @@ function EscolhaDeProjeto({
         como={Link}
         href={href}
         prefetch={false}
-        className="h-full"
+        className="kz-escolha-projeto h-full"
         figura={<ArteDaFerramenta id={id} className="size-18 rounded-(--fx-raio) sm:size-24" />}
         nome={
-          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span className="kz-ferramenta-nivel flex flex-wrap items-center">
             {nome}
             {selos}
           </span>
@@ -107,16 +107,20 @@ function EscolhaDeProjeto({
       >
         <ArteDaFerramenta
           id={id}
-          className="m-3 size-18 rounded-(--fx-raio) sm:m-0 sm:h-28 sm:w-full sm:rounded-none"
+          className="m-[calc(var(--fx-vao)*0.6)] size-18 rounded-(--fx-raio) sm:m-0 sm:h-23 sm:w-full sm:rounded-none lg:h-28"
         />
-        <span className="flex min-w-0 flex-1 flex-col gap-1.5 p-[calc(var(--fx-vao)*0.6)] max-sm:pl-0">
+        <span className="flex min-w-0 flex-1 flex-col gap-[0.35em] p-[calc(var(--fx-vao)*0.6)] max-sm:pl-0">
           <span className="kz-nome">{nome}</span>
           <span className="kz-apoio">{frase}</span>
           {selos.length ? (
-            <span className="mt-auto flex flex-wrap gap-1.5 pt-1 max-sm:hidden">{selos}</span>
+            <span className="mt-auto flex flex-wrap gap-1.5 pt-[0.4em] max-sm:hidden">{selos}</span>
           ) : null}
         </span>
-        <ChevronRight aria-hidden strokeWidth={3} className="mr-3 size-5 shrink-0 sm:hidden" />
+        <ChevronRight
+          aria-hidden
+          strokeWidth={3}
+          className="mr-[calc(var(--fx-vao)*0.6)] size-5 shrink-0 sm:hidden"
+        />
       </Cartao>
     </li>
   )
@@ -172,15 +176,15 @@ function EscolhaFechada({ escolha }: { escolha: Escolha }) {
   )
 }
 
-/** As quatro ferramentas. `semTitulo`: na primeira vez, quem convida é o Zappy. */
+/** As quatro ferramentas. Na primeira vez a Faísca vê as quatro juntas no desktop. */
 export function Escolhas({
   escolhas,
   comZappy,
-  semTitulo = false,
+  primeiraVez = false,
 }: {
   escolhas: readonly Escolha[]
   comZappy: boolean
-  semTitulo?: boolean
+  primeiraVez?: boolean
 }) {
   const faixa = useFaixa()
   const crianca = faixa === 'faisca' || faixa === 'explorador'
@@ -189,14 +193,20 @@ export function Escolhas({
   const abre = ({ estado }: Escolha) =>
     estado === 'abre' || (estado === 'cursos' && faixa === 'faisca')
   return (
-    <section aria-label={titulo} className="flex flex-col gap-[calc(var(--fx-vao)*0.7)]">
-      {semTitulo || faixa === 'faisca' ? null : (
+    <section aria-label={titulo} className="flex flex-col gap-[calc(var(--fx-vao)*0.6)]">
+      {faixa === 'faisca' ? null : (
         <TituloDaParte ouvir={crianca ? [titulo] : null}>{titulo}</TituloDaParte>
       )}
       <Grade
         colunas={emCartao ? 4 : 2}
         noTablet={2}
-        className={faixa === 'faisca' ? 'max-sm:grid-cols-2' : undefined}
+        className={
+          faixa === 'faisca'
+            ? primeiraVez && escolhas.length === 4 && escolhas.every(abre)
+              ? 'kz-criar-blocos max-sm:grid-cols-2 kz-primeira-criacao'
+              : 'kz-criar-blocos max-sm:grid-cols-2'
+            : undefined
+        }
       >
         {escolhas.map((escolha) =>
           !abre(escolha) ? (

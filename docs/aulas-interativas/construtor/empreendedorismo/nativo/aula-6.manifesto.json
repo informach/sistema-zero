@@ -1,0 +1,222 @@
+{
+  "version": 5,
+  "courseSlug": "empreendedorismo-construtor",
+  "lessonSlug": "empreendedorismo-construtor-aula-6",
+  "title": "O que fica na barraca",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O que fica na barraca. Distinguir lucro e receita. Mostre o bloco Faça você. Tire o gasto com todos os copos do dinheiro recebido. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Tire o gasto com todos os copos do dinheiro recebido."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Oficina de Ideias",
+        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Tire o gasto com todos os copos do dinheiro recebido.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                "hints": ["Tire o gasto com todos os copos do dinheiro recebido."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-ct-s6-1",
+                  "band": "construtor",
+                  "title": "O que fica na barraca",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                  "help": "Tire o gasto com todos os copos do dinheiro recebido.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "O que fica na barraca",
+                      "app": "Oficina de Ideias",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                      "tip": "Tire o gasto com todos os copos do dinheiro recebido.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 1,
+                    "scenario": 6
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-ct-s6-1",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Mude uma escolha e toque em Conferir."
+                    }
+                  ],
+                  "example": [["oficina", "13,3,0"]],
+                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outro pedido",
+              "rever": "Tire o gasto com todos os copos do dinheiro recebido.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                "hints": ["Tire o gasto com todos os copos do dinheiro recebido."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-ct-s6-2",
+                  "band": "construtor",
+                  "title": "O que fica na barraca",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                  "help": "Tire o gasto com todos os copos do dinheiro recebido.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "O que fica na barraca",
+                      "app": "Oficina de Ideias",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                      "tip": "Tire o gasto com todos os copos do dinheiro recebido.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 2,
+                    "scenario": 6
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-ct-s6-2",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Mude uma escolha e toque em Conferir."
+                    }
+                  ],
+                  "example": [["oficina", "7,3,0"]],
+                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Tire o gasto com todos os copos do dinheiro recebido.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                "hints": ["Tire o gasto com todos os copos do dinheiro recebido."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-ct-s6-3",
+                  "band": "construtor",
+                  "title": "O que fica na barraca",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                  "help": "Tire o gasto com todos os copos do dinheiro recebido.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "O que fica na barraca",
+                      "app": "Oficina de Ideias",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                      "tip": "Tire o gasto com todos os copos do dinheiro recebido.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 3,
+                    "scenario": 6
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-ct-s6-3",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Mude uma escolha e toque em Conferir."
+                    }
+                  ],
+                  "example": [["oficina", "12,3,0"]],
+                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Oficina de Ideias",
+      "objective": "Distinguir lucro e receita.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

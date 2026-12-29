@@ -1,6 +1,10 @@
 'use client'
 
 import { invBarras, invBarrasMaximos } from '@sistemazero/core/activity-games/explorador/n1'
+import {
+  PLANO_BARRAS_DIFERENTES,
+  PLANO_BARRAS_IGUAIS,
+} from '@sistemazero/core/activity-games/explorador/plano-barras'
 import { QuadroAula, registroCom, type TemaAula, temaAula, useTeclado } from './kit-aulas'
 import { BALOO, COR, em } from './m1-pecas'
 import {
@@ -84,8 +88,7 @@ export function InvBarrasGame({
   function tirar() {
     if (parado || acertou) return
     if (D === 0) {
-      if (play.pedaco !== 'barra')
-        return onSay('As barras já são iguais. Complete: quanto é o maior?')
+      if (play.pedaco !== 'barra') return onSay('As barras já são iguais. Quanto vale cada uma?')
       tremer('iguais')
       return decide({ ...play, pedaco: 'fora' })
     }
@@ -134,7 +137,11 @@ export function InvBarrasGame({
   const cx = BX + (semPeca ? m : M) * u + 12
   const corChave = semPeca ? '#c2410c' : tema.deep
   const acaoTxt =
-    play.pedaco === 'fora' && m1 && !acertou ? 'Devolver o pedaço' : 'Tirar a diferença'
+    D === 0
+      ? 'Comparar barras'
+      : play.pedaco === 'fora' && m1 && !acertou
+        ? 'Devolver o pedaço'
+        : 'Tirar a diferença'
   const passo = acertou
     ? maximos.length === 3
       ? 2
@@ -170,11 +177,20 @@ export function InvBarrasGame({
           rotulo: 'O maior',
         },
       ]
-    : [{ txt: 'maior =', cor: COR.tinta, caixas: String(M).length, rotulo: 'O maior' }]
+    : [
+        {
+          txt: D === 0 ? 'cada =' : 'maior =',
+          cor: COR.tinta,
+          caixas: String(M).length,
+          rotulo: D === 0 ? 'Cada barra' : 'O maior',
+        },
+      ]
+  // Edições publicadas antes da correção podiam herdar o plano de barras iguais.
+  const plano = D === 0 ? PLANO_BARRAS_IGUAIS : PLANO_BARRAS_DIFERENTES
   const regTop = m1 ? RY : RY + 34
   return (
     <QuadroAula
-      config={config}
+      config={m1 || !config.plano ? config : { ...config, plano }}
       play={play}
       marks={marks}
       disabled={disabled}
@@ -184,10 +200,10 @@ export function InvBarrasGame({
     >
       <N1Estilos />
       <Rotulo top={Y1} tema={tema}>
-        maior
+        {D === 0 ? 'barra A' : 'maior'}
       </Rotulo>
       <Rotulo top={Y2} tema={tema}>
-        menor
+        {D === 0 ? 'barra B' : 'menor'}
       </Rotulo>
       {[Y1, Y2].map((y) => (
         <span

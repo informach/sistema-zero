@@ -371,6 +371,16 @@ describe('rotas da origem por aquisição', () => {
     )
     expect(put.status).toBe(200)
     const internal = { 'x-internal-token': TOKEN }
+    const direct = await app.handle(
+      get('/referrals/internal/codes/mari-x7k2?purpose=family', internal),
+    )
+    expect(direct.status).toBe(200)
+    expect(await direct.json()).toEqual({
+      code: 'mari-x7k2',
+      ownerKind: 'ambassador',
+      state: 'active',
+      audience: 'kids',
+    })
     const chosen = await app.handle(
       get(`/referrals/internal/codes/mari-x7k2?offer=${DESAFIO.offerSlug}`, internal),
     )

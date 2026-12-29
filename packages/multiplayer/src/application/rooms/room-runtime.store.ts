@@ -4,9 +4,14 @@ import type { RoomCloseReason } from '@sistemazero/core/multiplayer/room-close-r
 import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
 import type { SchoolRoomScope } from '@sistemazero/core/multiplayer/school-rooms'
 import { and, asc, desc, eq, gt, inArray, isNull, ne, or } from 'drizzle-orm'
+import type { RoomOpener } from '../../domain/ports/hosting-policy.port'
 import { RoomRefusal } from '../../domain/room-refusal'
 import { RoomRepository } from '../../infrastructure/persistence/drizzle/room.repository'
-import { roomOriginOf, roomSchoolOf } from '../../infrastructure/persistence/drizzle/room-origin'
+import {
+  roomOpenerOf,
+  roomOriginOf,
+  roomSchoolOf,
+} from '../../infrastructure/persistence/drizzle/room-origin'
 import {
   admissionRequests,
   hostRoomLeases,
@@ -132,6 +137,8 @@ export interface OpenedRoom {
   hostlessSince: Date | null
   /** Multiplayer na escola: a turma da sala (`null`/ausente na sala da família). */
   school?: SchoolRoomScope | null
+  /** MP-45: quem abriu a sala do jogo de outro autor (`null`/ausente: o próprio autor). */
+  opener?: RoomOpener | null
 }
 
 export interface ConsumedSeat {
@@ -247,6 +254,7 @@ export class RoomRuntimeStore implements JournalStore {
         recheckAt: room.rightsRecheckAt,
         hostlessSince: room.hostlessSince,
         school: roomSchoolOf(room),
+        opener: roomOpenerOf(room),
       }
     })
   }

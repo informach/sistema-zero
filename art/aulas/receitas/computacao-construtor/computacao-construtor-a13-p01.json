@@ -1,0 +1,182 @@
+{
+  "versao": 1,
+  "cenario": "mata-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 217,
+      "y": 154,
+      "escala": 1.12
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1806,
+      "y": 493,
+      "escala": 0.59
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1613,
+      "y": 412,
+      "escala": 0.68
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "mata-13-1-0",
+      "id": "mata-13-1-0",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "ate": "o caderno com lápis,",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-13-1-1",
+      "id": "mata-13-1-1",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "o caderno com lápis,",
+      "ate": "não existe uma ferramenta melhor para tudo.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-13-1-2",
+      "id": "mata-13-1-2",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Só que ali não tinha sinal.",
+      "ate": "não existe uma ferramenta melhor para tudo."
+    },
+    {
+      "arte": "mata-13-1-3",
+      "id": "mata-13-1-3",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Ah, não, a bateria do tablet acabou!",
+      "ate": "não existe uma ferramenta melhor para tudo."
+    },
+    {
+      "arte": "mata-13-1-4",
+      "id": "mata-13-1-4",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "O caderno:",
+        "offset": 0.24,
+        "vez": 2
+      },
+      "ate": "não existe uma ferramenta melhor para tudo."
+    },
+    {
+      "arte": "mata-13-1-5",
+      "id": "mata-13-1-5",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "não existe uma ferramenta melhor para tudo.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-13-1-6",
+      "id": "mata-13-1-6",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "O formulário envia as notas na hora, se houver conexão.",
+        "offset": 0.24
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "mata-13-1-1",
+      "plano": "detalhe",
+      "zoom": 1.47,
+      "centroX": 960,
+      "centroY": 523,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Qual desses três jeitos ainda funciona? Aponte.",
+      "ate": {
+        "fala": "O caderno:",
+        "offset": 0.24,
+        "vez": 2
+      },
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": "Ah, não, a bateria do tablet acabou!",
+      "pose": "cara-preocupada",
+      "segundos": 1.38
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "O formulário envia as notas na hora, se houver conexão.",
+        "offset": 0.24
+      },
+      "pose": "apresentar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": "Qual desses três jeitos ainda funciona? Aponte.",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "Qual jeito serve melhor? Por quê?",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O acampamento sem tomada",
+      "ilustracao": "mata-13-1-0"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Ah, não, a bateria do tablet acabou!",
+      "tomada": "fala-9d000d251e9251a6e5d2516e"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.21,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "cd8cb86f82a9d3dfe9245007284ec2331e31c954e38f3309b32f88f3ba463804",
+    "tempos": [
+      [20.92, 20.92],
+      [21.57, 21.7],
+      [21.58, 21.94],
+      [21.66, 22.22],
+      [22.09, 22.29],
+      [22.54, 22.54]
+    ]
+  }
+}

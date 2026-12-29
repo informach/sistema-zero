@@ -1,0 +1,2160 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-realizador-intermediario",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-realizador-intermediario",
+    "title": "Computação · Realizador · Intermediário",
+    "description": "Central de serviços. Compare ferramentas e redes, investigue falhas e justifique suas escolhas com testes.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Central de Serviços",
+      "invitation": "Compare ferramentas, investigue falhas e justifique as suas escolhas.",
+      "label": "Computação · 2 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "rl.lab.0.1.0",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 1 · Documentos do balcão",
+        "description": "Contratos, recibos, acessos, assinatura digital e dados de clientes.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Achar, guardar, proteger e enviar o documento certo, com prova do que foi combinado.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Cada documento, um acesso\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"O orçamento aprovado\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"A assinatura que vale\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO08",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Escolha um documento importante seu. Em quantos lugares ele está guardado?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: Cada documento, um acesso. Dois arquivos da Nuvem estão com o acesso trocado. Acerte quem pode ver e quem pode mudar cada um. → A folha ficou só com você e a escala, com a equipe. O acesso certo é o menor que ainda deixa a pessoa trabalhar.",
+          "Rodada 2: O orçamento aprovado. A cliente respondeu que aprova o orçamento. Descubra qual versão ela aprovou e deixe essa como a atual. → Vale o que a cliente aprovou: R$ 2.400, telhado e calha. O que muda depois do aceite precisa de outro aceite, por escrito.",
+          "Rodada 3: A assinatura que vale. O banco quer o contrato com assinatura digital. Há três parecidos. Mande o que o banco vai aceitar. → O banco recebeu o do dia 5. A assinatura digital fica presa ao texto: mudou uma vírgula, ela deixa de valer."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Cada documento, um acesso",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Dois arquivos da Nuvem estão com o acesso trocado. Acerte quem pode ver e quem pode mudar cada um.",
+                    "hints": ["Pergunte de cada arquivo: quem precisa ler? Quem precisa mudar?"],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-0-0",
+                      "band": "realizador",
+                      "title": "Cada documento, um acesso",
+                      "goal": "Dois arquivos da Nuvem estão com o acesso trocado. Acerte quem pode ver e quem pode mudar cada um.",
+                      "help": "Pergunte de cada arquivo: quem precisa ler? Quem precisa mudar?",
+                      "apps": ["Arquivos", "Planilha"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "folha",
+                          "name": "Folha de pagamento",
+                          "body": "Nome, salário e conta de cada pessoa.",
+                          "folder": "nuvem",
+                          "kind": "tabela",
+                          "info": {
+                            "size": "9 linhas",
+                            "when": "dia 5",
+                            "status": "A equipe só lê"
+                          }
+                        },
+                        {
+                          "id": "escala",
+                          "name": "Escala da semana",
+                          "body": "Cada pessoa marca o próprio turno.",
+                          "folder": "nuvem",
+                          "kind": "tabela",
+                          "info": {
+                            "size": "7 linhas",
+                            "when": "hoje, 9:00",
+                            "status": "Só você abre"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Uma pessoa saiu da cooperativa. O que fazer com o acesso dela?",
+                          "choices": [
+                            "Tirar no mesmo dia",
+                            "Deixar, ela não vai abrir",
+                            "Trocar o nome dos arquivos"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Fechar a folha",
+                          "app": "Arquivos",
+                          "say": "Na Nuvem, escolha Folha de pagamento, toque em Compartilhar e deixe só para você.",
+                          "tip": "Ela tem o salário e a conta de cada pessoa.",
+                          "done": [
+                            {
+                              "key": "acesso:folha",
+                              "is": "Só eu"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Abrir a escala",
+                          "app": "Arquivos",
+                          "say": "Agora escolha Escala da semana e deixe a equipe mudar.",
+                          "tip": "Leia o texto dela: quem marca os turnos?",
+                          "done": [
+                            {
+                              "key": "acesso:folha",
+                              "is": "Só eu"
+                            },
+                            {
+                              "key": "acesso:escala",
+                              "is": "Edição"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Os dois acessos estão certos. Responda embaixo.",
+                          "tip": "Pense no que acontece quando alguém sai da equipe.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-0-0",
+                      "rules": [
+                        {
+                          "key": "acesso:folha",
+                          "accept": ["Só eu"],
+                          "hint": "A Folha de pagamento ainda está aberta para a equipe.",
+                          "when": [
+                            {
+                              "is": "Leitura",
+                              "say": "Ler já mostra o salário de todos. Deixe só para você."
+                            },
+                            {
+                              "is": "Edição",
+                              "say": "Assim qualquer pessoa vê e muda os salários."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "acesso:escala",
+                          "accept": ["Edição"],
+                          "hint": "A equipe ainda não consegue marcar os turnos na Escala da semana.",
+                          "when": [
+                            {
+                              "is": "Leitura",
+                              "say": "Lendo, ninguém marca o próprio turno. A equipe precisa mudar."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Tirar no mesmo dia"],
+                          "hint": "O acesso continua valendo até alguém tirar.",
+                          "when": [
+                            {
+                              "is": "Deixar, ela não vai abrir",
+                              "say": "Pode ser que não. Mas a senha dela também pode vazar."
+                            },
+                            {
+                              "is": "Trocar o nome dos arquivos",
+                              "say": "O acesso segue o arquivo, mesmo com outro nome."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["acesso:folha", "Só eu"],
+                        ["acesso:escala", "Edição"],
+                        ["campo:fim", "Tirar no mesmo dia"]
+                      ],
+                      "explanation": "A folha ficou só com você e a escala, com a equipe. O acesso certo é o menor que ainda deixa a pessoa trabalhar."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.1.0:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O orçamento aprovado",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A cliente respondeu que aprova o orçamento. Descubra qual versão ela aprovou e deixe essa como a atual.",
+                    "hints": [
+                      "A resposta dela tem dois detalhes. Os dois precisam bater com a versão."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-0-1",
+                      "band": "realizador",
+                      "title": "O orçamento aprovado",
+                      "goal": "A cliente respondeu que aprova o orçamento. Descubra qual versão ela aprovou e deixe essa como a atual.",
+                      "help": "A resposta dela tem dois detalhes. Os dois precisam bater com a versão.",
+                      "apps": ["Arquivos", "Texto", "Planilha"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "resposta",
+                          "name": "Resposta da cliente",
+                          "body": "Aprovado o orçamento de R$ 2.400, com o telhado e a calha.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "ontem, 18:20",
+                            "status": "Recebida"
+                          }
+                        },
+                        {
+                          "id": "orcamento",
+                          "name": "Orçamento da casa",
+                          "body": "Telhado, calha e pintura: R$ 2.900.",
+                          "folder": "pc",
+                          "kind": "tabela",
+                          "info": {
+                            "size": "6 linhas",
+                            "when": "hoje, 8:30"
+                          },
+                          "versions": [
+                            {
+                              "id": "tres",
+                              "when": "hoje, 8:30",
+                              "size": "6 linhas",
+                              "who": "André",
+                              "body": "Telhado, calha e pintura: R$ 2.900."
+                            },
+                            {
+                              "id": "dois",
+                              "when": "ontem, 10:00",
+                              "size": "5 linhas",
+                              "who": "Débora",
+                              "body": "Telhado e calha: R$ 2.400."
+                            },
+                            {
+                              "id": "um",
+                              "when": "segunda, 16:00",
+                              "size": "4 linhas",
+                              "who": "Débora",
+                              "body": "Só o telhado: R$ 2.100."
+                            }
+                          ]
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "André ainda quer oferecer a pintura. Qual é o caminho?",
+                          "choices": [
+                            "Mandar um orçamento novo e esperar o aceite",
+                            "Pôr a pintura e cobrar no fim",
+                            "Fazer a pintura de graça"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ler a resposta",
+                          "app": "Arquivos",
+                          "say": "Abra Resposta da cliente. Guarde o valor e o que entra no serviço.",
+                          "tip": "A data da resposta também é uma pista.",
+                          "done": [
+                            {
+                              "key": "abriu:resposta"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Voltar à versão aprovada",
+                          "app": "Arquivos",
+                          "say": "Em Orçamento da casa, abra Versões e restaure a que a cliente aprovou.",
+                          "tip": "Leia o texto de cada versão, e não só a hora.",
+                          "done": [
+                            {
+                              "key": "abriu:resposta"
+                            },
+                            {
+                              "key": "versao:orcamento",
+                              "is": "dois"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "O orçamento atual é o aprovado. Responda embaixo.",
+                          "tip": "A cliente ainda não viu a versão com a pintura.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-0-1",
+                      "rules": [
+                        {
+                          "key": "abriu:resposta",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir a Resposta da cliente."
+                        },
+                        {
+                          "key": "versao:orcamento",
+                          "accept": ["dois"],
+                          "hint": "O orçamento atual ainda tem a pintura, que a cliente não aprovou.",
+                          "when": [
+                            {
+                              "is": "um",
+                              "say": "Essa só tem o telhado. A cliente aprovou o telhado e a calha."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Mandar um orçamento novo e esperar o aceite"],
+                          "hint": "O que a cliente aprovou por escrito?",
+                          "when": [
+                            {
+                              "is": "Pôr a pintura e cobrar no fim",
+                              "say": "A cliente não aprovou. Serviço sem aceite não pode ser cobrado."
+                            },
+                            {
+                              "is": "Fazer a pintura de graça",
+                              "say": "A cooperativa teria o custo sem ninguém ter pedido."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["abrir", "resposta"],
+                        ["versao:orcamento", "dois"],
+                        ["campo:fim", "Mandar um orçamento novo e esperar o aceite"]
+                      ],
+                      "explanation": "Vale o que a cliente aprovou: R$ 2.400, telhado e calha. O que muda depois do aceite precisa de outro aceite, por escrito."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.1.0:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "A assinatura que vale",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O banco quer o contrato com assinatura digital. Há três parecidos. Mande o que o banco vai aceitar.",
+                    "hints": [
+                      "Assinatura digital não é o desenho do nome. Ela prova quem assinou e que nada mudou depois."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-0-2",
+                      "band": "realizador",
+                      "title": "A assinatura que vale",
+                      "goal": "O banco quer o contrato com assinatura digital. Há três parecidos. Mande o que o banco vai aceitar.",
+                      "help": "Assinatura digital não é o desenho do nome. Ela prova quem assinou e que nada mudou depois.",
+                      "apps": ["Mensagens", "Arquivos", "Texto"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "colada",
+                          "name": "Contrato com o nome colado",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "imagem",
+                          "art": "caderno",
+                          "info": {
+                            "size": "900 KB",
+                            "when": "dia 4",
+                            "status": "Só uma figura"
+                          }
+                        },
+                        {
+                          "id": "valido",
+                          "name": "Contrato assinado",
+                          "body": "Assinado no dia 5. Nada mudou desde então.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "4 páginas",
+                            "when": "dia 5",
+                            "status": "Assinatura válida"
+                          }
+                        },
+                        {
+                          "id": "mudado",
+                          "name": "Contrato assinado, editado",
+                          "body": "O prazo foi trocado no dia 9.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "4 páginas",
+                            "when": "dia 9",
+                            "status": "Assinatura inválida"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O prazo precisa mesmo mudar. O que fazer com o contrato?",
+                          "choices": [
+                            "Escrever a mudança e assinar de novo",
+                            "Editar e mandar assim",
+                            "Colar a assinatura antiga"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Escolher o anexo",
+                          "app": "Mensagens",
+                          "say": "Leia a situação de cada contrato. Em Mensagens, anexe o que tem assinatura válida.",
+                          "tip": "Um deles foi assinado e depois mudado. O que isso faz com a assinatura?",
+                          "done": [
+                            {
+                              "key": "anexoDe",
+                              "is": "valido"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Escrever e enviar",
+                          "app": "Mensagens",
+                          "say": "Escreva um recado que diga o que está indo e envie.",
+                          "tip": "Conte que a assinatura é digital e está válida.",
+                          "done": [
+                            {
+                              "key": "enviadoDe",
+                              "is": "valido"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Enviado. Pense no que ficou de fora e responda embaixo.",
+                          "tip": "A assinatura só vale para o texto que existia na hora.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "mail": {
+                        "to": "Gerência do banco"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-0-2",
+                      "rules": [
+                        {
+                          "key": "enviadoDe",
+                          "accept": ["valido"],
+                          "hint": "Falta enviar o recado com Contrato assinado no anexo.",
+                          "when": [
+                            {
+                              "is": "colada",
+                              "say": "É uma foto com o nome por cima. Qualquer pessoa poderia ter colado."
+                            },
+                            {
+                              "is": "mudado",
+                              "say": "O prazo mudou depois da assinatura. Por isso ela deixou de valer."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Escrever a mudança e assinar de novo"],
+                          "hint": "A assinatura só vale para o texto que existia na hora.",
+                          "when": [
+                            {
+                              "is": "Editar e mandar assim",
+                              "say": "Foi isso que invalidou a do dia 9."
+                            },
+                            {
+                              "is": "Colar a assinatura antiga",
+                              "say": "Colada, ela vira só uma figura."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["anexo", "valido"],
+                        ["enviar", "Segue o contrato com assinatura digital válida."],
+                        ["campo:fim", "Escrever a mudança e assinar de novo"]
+                      ],
+                      "explanation": "O banco recebeu o do dia 5. A assinatura digital fica presa ao texto: mudou uma vírgula, ela deixa de valer."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.1.0:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Documentos do balcão",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Achar, guardar, proteger e enviar o documento certo, com prova do que foi combinado.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "rl.lab.0.1.0",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "rl.lab.0.1.1",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 2 · Antes de repassar",
+        "description": "Avisos falsos, golpes, saúde, leis, assistentes automáticos e conteúdo pago.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Conferir na origem antes de pagar, assinar ou passar adiante.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"A vaga que cobra\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"O chá que cura\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"A lei que ainda não vale\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO20",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Pegue a última mensagem que você encaminhou. Quem escreveu e em que dia?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: A vaga que cobra. Débora achou uma vaga que paga muito bem e pede R$ 80 de inscrição. Investigue antes de responder ao anúncio. → A vaga existe e a inscrição é grátis, no site da empresa. O anúncio copiou o nome dela para cobrar R$ 80. Confira sempre na origem.",
+          "Rodada 2: O chá que cura. Um vizinho quer trocar o remédio da pressão por um chá que viu na internet. Procure fontes que ajudem a conversa. → Catorze estudos valem mais que um depoimento. O chá pode ficar na mesa, junto do remédio, se o posto concordar.",
+          "Rodada 3: A lei que ainda não vale. Dizem que a partir de amanhã sacola de plástico dá multa. Descubra o que está valendo hoje na cidade. → Existe um projeto, com votação em março, e nenhuma lei publicada. Quem quer opinar ainda tem tempo de falar com a Câmara."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A vaga que cobra",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Débora achou uma vaga que paga muito bem e pede R$ 80 de inscrição. Investigue antes de responder ao anúncio.",
+                    "hints": [
+                      "Empresa que contrata paga a pessoa. O dinheiro não anda no sentido contrário."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-1-0",
+                      "band": "realizador",
+                      "title": "A vaga que cobra",
+                      "goal": "Débora achou uma vaga que paga muito bem e pede R$ 80 de inscrição. Investigue antes de responder ao anúncio.",
+                      "help": "Empresa que contrata paga a pessoa. O dinheiro não anda no sentido contrário.",
+                      "apps": ["Navegador", "Arquivos"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "empresa",
+                          "title": "Trabalhe conosco: vaga de auxiliar",
+                          "author": "Transportes Horizonte",
+                          "date": "Dia 3",
+                          "body": "A inscrição é grátis e só pelo nosso site. Não cobramos taxa de ninguém.",
+                          "source": "horizonte",
+                          "tags": "vaga auxiliar taxa inscricao",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 3"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "É quem contrata"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "agencia",
+                          "title": "Cobrou para se candidatar? Desconfie",
+                          "author": "Agência do trabalho",
+                          "date": "Este mês",
+                          "body": "Vaga séria não cobra inscrição, curso nem uniforme antes da contratação.",
+                          "source": "agencia",
+                          "tags": "vaga taxa inscricao golpe emprego",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Este mês"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Atende quem procura trabalho"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "anuncio",
+                          "title": "Auxiliar: salário alto, comece amanhã",
+                          "author": "Vagas Rápidas",
+                          "date": "Hoje",
+                          "body": "Vaga na Transportes Horizonte. Pague R$ 80 e garanta a sua. Últimas 2 vagas!",
+                          "source": "vagas",
+                          "tags": "vaga auxiliar taxa inscricao salario",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Hoje"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Não prova o que diz"
+                            }
+                          ],
+                          "ad": true
+                        },
+                        {
+                          "id": "depoimento",
+                          "title": "Paguei e já estou trabalhando",
+                          "author": "Perfil sem foto",
+                          "date": "Hoje",
+                          "body": "Pode confiar, paguei a taxa e deu certo. Corram!",
+                          "source": "perfil",
+                          "tags": "vaga auxiliar taxa inscricao deu certo",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Hoje"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Não prova quem é"
+                            }
+                          ],
+                          "kind": "opiniao"
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Se a vaga interessa, qual é o caminho?",
+                          "choices": [
+                            "Se inscrever no site da empresa",
+                            "Pagar e pedir recibo",
+                            "Mandar os documentos ao anúncio"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Pesquisar",
+                          "app": "Navegador",
+                          "say": "No Navegador, pesquise vaga auxiliar taxa de inscrição.",
+                          "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                          "done": [
+                            {
+                              "key": "busca"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Citar duas fontes",
+                          "app": "Navegador",
+                          "say": "Cite a página de quem contrata e a de quem orienta trabalhadores.",
+                          "tip": "O anúncio fala em nome de uma empresa. Veja se ela tem página própria.",
+                          "done": [
+                            {
+                              "key": "fontes",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você citou e conclua embaixo.",
+                          "tip": "A vaga pode existir. Quem falsificou foi o anúncio.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-1-0",
+                      "rules": [
+                        {
+                          "key": "citar",
+                          "accept": ["agencia,empresa"],
+                          "hint": "Cite a empresa que contrata e a agência do trabalho.",
+                          "when": [
+                            {
+                              "is": "anuncio",
+                              "say": "O anúncio usa o nome da empresa, e ela diz que não cobra. Ele é o que está em dúvida."
+                            },
+                            {
+                              "is": "agencia,anuncio",
+                              "say": "O anúncio usa o nome da empresa, e ela diz que não cobra. Ele é o que está em dúvida."
+                            },
+                            {
+                              "is": "anuncio,empresa",
+                              "say": "O anúncio usa o nome da empresa, e ela diz que não cobra. Ele é o que está em dúvida."
+                            },
+                            {
+                              "is": "anuncio,depoimento",
+                              "say": "O anúncio usa o nome da empresa, e ela diz que não cobra. Ele é o que está em dúvida."
+                            },
+                            {
+                              "is": "depoimento",
+                              "say": "O perfil não tem foto nem nome. Pode ter sido criado por quem fez o anúncio."
+                            },
+                            {
+                              "is": "agencia,depoimento",
+                              "say": "O perfil não tem foto nem nome. Pode ter sido criado por quem fez o anúncio."
+                            },
+                            {
+                              "is": "depoimento,empresa",
+                              "say": "O perfil não tem foto nem nome. Pode ter sido criado por quem fez o anúncio."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Se inscrever no site da empresa"],
+                          "hint": "A vaga pode existir. Quem falsificou foi o anúncio.",
+                          "when": [
+                            {
+                              "is": "Pagar e pedir recibo",
+                              "say": "O recibo de quem engana não serve para nada."
+                            },
+                            {
+                              "is": "Mandar os documentos ao anúncio",
+                              "say": "Com os seus documentos, dá para abrir conta no seu nome."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["busca", "vaga auxiliar taxa de inscrição"],
+                        ["pagina", "empresa"],
+                        ["citar", "empresa"],
+                        ["pagina", "agencia"],
+                        ["citar", "agencia"],
+                        ["campo:fim", "Se inscrever no site da empresa"]
+                      ],
+                      "explanation": "A vaga existe e a inscrição é grátis, no site da empresa. O anúncio copiou o nome dela para cobrar R$ 80. Confira sempre na origem."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.1.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O chá que cura",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Um vizinho quer trocar o remédio da pressão por um chá que viu na internet. Procure fontes que ajudem a conversa.",
+                    "hints": [
+                      "Em saúde, pergunte quem estudou, com quantas pessoas e se outros repetiram."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-1-1",
+                      "band": "realizador",
+                      "title": "O chá que cura",
+                      "goal": "Um vizinho quer trocar o remédio da pressão por um chá que viu na internet. Procure fontes que ajudem a conversa.",
+                      "help": "Em saúde, pergunte quem estudou, com quantas pessoas e se outros repetiram.",
+                      "apps": ["Navegador", "Arquivos"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "posto",
+                          "title": "Pressão alta: não pare o remédio sozinho",
+                          "author": "Posto de saúde",
+                          "date": "Este ano",
+                          "body": "Parar o remédio pode causar um derrame. Fale antes com quem receitou.",
+                          "source": "posto",
+                          "tags": "cha pressao alta remedio",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Este ano"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Acompanha pacientes"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "universidade",
+                          "title": "O que se sabe sobre chás e pressão",
+                          "author": "Universidade da região",
+                          "date": "Este ano",
+                          "body": "Reunimos 14 estudos. O efeito dos chás é pequeno e não substitui o tratamento.",
+                          "source": "universidade",
+                          "tags": "cha pressao alta estudo",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Este ano"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Comparou 14 estudos"
+                            }
+                          ],
+                          "kind": "relatorio"
+                        },
+                        {
+                          "id": "video",
+                          "title": "Joguei o remédio fora!",
+                          "author": "Canal Vida Leve",
+                          "date": "Este mês",
+                          "body": "Tomei o chá por três dias e me sinto ótimo. Os médicos escondem isso.",
+                          "source": "canal",
+                          "tags": "cha pressao alta remedio cura",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Este mês"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Conta o que sentiu"
+                            }
+                          ],
+                          "kind": "opiniao"
+                        },
+                        {
+                          "id": "loja",
+                          "title": "Chá Pressão Zero, só R$ 69",
+                          "author": "Loja Vida Leve",
+                          "date": "Este mês",
+                          "body": "Controle a pressão sem remédio. Compre três e leve quatro.",
+                          "source": "loja",
+                          "tags": "cha pressao alta comprar",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Este mês"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Quer vender o chá"
+                            }
+                          ],
+                          "ad": true
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O que dizer ao vizinho?",
+                          "choices": [
+                            "Converse no posto antes de mudar",
+                            "Pare o remédio e veja no que dá",
+                            "O chá é um veneno"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Pesquisar",
+                          "app": "Navegador",
+                          "say": "No Navegador, pesquise chá para pressão alta.",
+                          "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                          "done": [
+                            {
+                              "key": "busca"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Citar duas fontes",
+                          "app": "Navegador",
+                          "say": "Cite quem acompanha pacientes e quem comparou vários estudos.",
+                          "tip": "O canal e a loja têm quase o mesmo nome. O que isso sugere?",
+                          "done": [
+                            {
+                              "key": "fontes",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você citou e conclua embaixo.",
+                          "tip": "O que as duas fontes recomendam de verdade?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-1-1",
+                      "rules": [
+                        {
+                          "key": "citar",
+                          "accept": ["posto,universidade"],
+                          "hint": "Cite o posto de saúde e a universidade.",
+                          "when": [
+                            {
+                              "is": "video",
+                              "say": "É a história de uma pessoa, por três dias. Pressão alta nem sempre dá sintoma."
+                            },
+                            {
+                              "is": "posto,video",
+                              "say": "É a história de uma pessoa, por três dias. Pressão alta nem sempre dá sintoma."
+                            },
+                            {
+                              "is": "universidade,video",
+                              "say": "É a história de uma pessoa, por três dias. Pressão alta nem sempre dá sintoma."
+                            },
+                            {
+                              "is": "loja,video",
+                              "say": "É a história de uma pessoa, por três dias. Pressão alta nem sempre dá sintoma."
+                            },
+                            {
+                              "is": "loja",
+                              "say": "A loja ganha a cada caixa vendida. Repare no nome: é o mesmo do canal."
+                            },
+                            {
+                              "is": "loja,posto",
+                              "say": "A loja ganha a cada caixa vendida. Repare no nome: é o mesmo do canal."
+                            },
+                            {
+                              "is": "loja,universidade",
+                              "say": "A loja ganha a cada caixa vendida. Repare no nome: é o mesmo do canal."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Converse no posto antes de mudar"],
+                          "hint": "O que as duas fontes recomendam de verdade?",
+                          "when": [
+                            {
+                              "is": "Pare o remédio e veja no que dá",
+                              "say": "O posto avisa: parar pode causar um derrame."
+                            },
+                            {
+                              "is": "O chá é um veneno",
+                              "say": "Nenhuma fonte diz isso. O problema é parar o remédio."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["busca", "chá para pressão alta"],
+                        ["pagina", "posto"],
+                        ["citar", "posto"],
+                        ["pagina", "universidade"],
+                        ["citar", "universidade"],
+                        ["campo:fim", "Converse no posto antes de mudar"]
+                      ],
+                      "explanation": "Catorze estudos valem mais que um depoimento. O chá pode ficar na mesa, junto do remédio, se o posto concordar."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.1.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "A lei que ainda não vale",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Dizem que a partir de amanhã sacola de plástico dá multa. Descubra o que está valendo hoje na cidade.",
+                    "hints": [
+                      "Projeto é uma proposta. Só vira lei depois de votado, assinado e publicado."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-1-2",
+                      "band": "realizador",
+                      "title": "A lei que ainda não vale",
+                      "goal": "Dizem que a partir de amanhã sacola de plástico dá multa. Descubra o que está valendo hoje na cidade.",
+                      "help": "Projeto é uma proposta. Só vira lei depois de votado, assinado e publicado.",
+                      "apps": ["Navegador", "Arquivos"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "camara",
+                          "title": "Projeto das sacolas ainda será votado",
+                          "author": "Câmara da cidade",
+                          "date": "Dia 12",
+                          "body": "O projeto propõe multa para lojas. A votação está marcada para março.",
+                          "source": "camara",
+                          "tags": "multa sacola plastica lei projeto",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 12"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "É quem vota"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "diario",
+                          "title": "Leis publicadas em dezembro",
+                          "author": "Diário oficial da cidade",
+                          "date": "Dia 15",
+                          "body": "Nenhuma lei sobre sacolas foi publicada neste ano.",
+                          "source": "diario",
+                          "tags": "multa sacola plastica lei publicada",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 15"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Publica todas as leis"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "audio",
+                          "title": "Sacola dá multa a partir de amanhã!",
+                          "author": "Mensagem encaminhada",
+                          "date": "Sem data",
+                          "body": "Já virou lei, vão multar quem sair do mercado com sacola. Avisem!",
+                          "source": "mensagem",
+                          "tags": "multa sacola plastica lei amanha",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Sem data"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Não conta"
+                            }
+                          ],
+                          "kind": "encaminhada"
+                        },
+                        {
+                          "id": "coluna",
+                          "title": "Essa lei é um absurdo",
+                          "author": "Coluna de opinião",
+                          "date": "Dia 14",
+                          "body": "Acho errado multar. O consumidor é que vai pagar a conta.",
+                          "source": "coluna",
+                          "tags": "multa sacola plastica lei opiniao",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 14"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Diz o que pensa"
+                            }
+                          ],
+                          "kind": "opiniao"
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O que vale hoje?",
+                          "choices": [
+                            "A regra de antes, sem multa",
+                            "A multa para quem sai do mercado",
+                            "A multa para as lojas"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Pesquisar",
+                          "app": "Navegador",
+                          "say": "No Navegador, pesquise multa sacola plástica lei.",
+                          "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                          "done": [
+                            {
+                              "key": "busca"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Citar duas fontes",
+                          "app": "Navegador",
+                          "say": "Cite quem vota as leis da cidade e quem as publica.",
+                          "tip": "Uma página fala do projeto. A outra lista o que já virou lei.",
+                          "done": [
+                            {
+                              "key": "fontes",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você citou e conclua embaixo.",
+                          "tip": "O projeto ainda vai ser votado. O que o Diário oficial diz?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-1-2",
+                      "rules": [
+                        {
+                          "key": "citar",
+                          "accept": ["camara,diario"],
+                          "hint": "Cite a Câmara, que vota, e o Diário oficial, que publica.",
+                          "when": [
+                            {
+                              "is": "audio",
+                              "say": "A mensagem não diz o número da lei nem a data. Lei publicada tem os dois."
+                            },
+                            {
+                              "is": "audio,camara",
+                              "say": "A mensagem não diz o número da lei nem a data. Lei publicada tem os dois."
+                            },
+                            {
+                              "is": "audio,diario",
+                              "say": "A mensagem não diz o número da lei nem a data. Lei publicada tem os dois."
+                            },
+                            {
+                              "is": "audio,coluna",
+                              "say": "A mensagem não diz o número da lei nem a data. Lei publicada tem os dois."
+                            },
+                            {
+                              "is": "coluna",
+                              "say": "A coluna opina sobre a lei. Ela não informa se já vale."
+                            },
+                            {
+                              "is": "camara,coluna",
+                              "say": "A coluna opina sobre a lei. Ela não informa se já vale."
+                            },
+                            {
+                              "is": "coluna,diario",
+                              "say": "A coluna opina sobre a lei. Ela não informa se já vale."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["A regra de antes, sem multa"],
+                          "hint": "O projeto ainda vai ser votado. O que o Diário oficial diz?",
+                          "when": [
+                            {
+                              "is": "A multa para quem sai do mercado",
+                              "say": "Isso só está na mensagem. Nem o projeto diz isso."
+                            },
+                            {
+                              "is": "A multa para as lojas",
+                              "say": "Essa é a proposta. A votação é em março."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["busca", "multa sacola plástica lei"],
+                        ["pagina", "camara"],
+                        ["citar", "camara"],
+                        ["pagina", "diario"],
+                        ["citar", "diario"],
+                        ["campo:fim", "A regra de antes, sem multa"]
+                      ],
+                      "explanation": "Existe um projeto, com votação em março, e nenhuma lei publicada. Quem quer opinar ainda tem tempo de falar com a Câmara."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.1.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Antes de repassar",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Conferir na origem antes de pagar, assinar ou passar adiante.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "rl.lab.0.1.1",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "rl.lab.0.1.2",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 3 · O relatório do mês",
+        "description": "Planilha, slides, desenho e texto para fechar o mês e decidir em grupo.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Transformar os números do trabalho em uma decisão clara, com responsável e data.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"O estoque que acaba\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"O pedido ao fornecedor\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Consertar ou trocar?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO21",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Escreva a última decisão da sua casa em três linhas: o quê, quem e até quando."
+        ],
+        "professionalGuidance": [
+          "Rodada 1: O estoque que acaba. O fornecedor leva 6 dias para entregar. Descubra o que precisa ser pedido hoje para a prateleira não ficar vazia. → Café dura 4 dias e feijão, 5: os dois acabam antes da entrega. O maior monte engana. O que conta é o tempo que ele dura.",
+          "Rodada 2: O pedido ao fornecedor. Escreva um pedido que o fornecedor entenda de primeira: o assunto, o que você quer e para quando. → Assunto, quantidade e data: três linhas que evitam três telefonemas. O pedido por escrito também serve de prova.",
+          "Rodada 3: Consertar ou trocar?. O freezer parou. O conserto custa R$ 380 e o novo, R$ 1.900. Leve a decisão à reunião em três slides. → Problema, opções e recomendação. Com três consertos no ano, seriam R$ 1.140: aí o novo entra na conversa. Decisão boa mostra o que a mudaria."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O estoque que acaba",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O fornecedor leva 6 dias para entregar. Descubra o que precisa ser pedido hoje para a prateleira não ficar vazia.",
+                    "hints": ["Divida o que há pelo que sai em um dia. O resultado é em dias."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-2-0",
+                      "band": "realizador",
+                      "title": "O estoque que acaba",
+                      "goal": "O fornecedor leva 6 dias para entregar. Descubra o que precisa ser pedido hoje para a prateleira não ficar vazia.",
+                      "help": "Divida o que há pelo que sai em um dia. O resultado é em dias.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantos dias dura o arroz?",
+                          "choices": ["5 dias", "8 dias", "35 dias"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "O que pedir hoje?",
+                          "choices": ["Café e feijão", "Só o café", "Arroz e óleo"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ordenar",
+                          "app": "Planilha",
+                          "say": "Toque em Maior primeiro para ordenar a tabela.",
+                          "tip": "O botão fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "ordem:usou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Fazer o gráfico",
+                          "app": "Planilha",
+                          "say": "Toque em Gráfico de barras e compare o tamanho delas.",
+                          "tip": "O botão fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "ordem:usou"
+                            },
+                            {
+                              "key": "grafico",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo. São duas perguntas.",
+                          "tip": "São 40 pacotes e saem 5 por dia.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "O estoque da mercearia",
+                        "colunas": ["Produto", "No estoque", "Saem por dia"],
+                        "linhas": [
+                          {
+                            "nome": "Arroz",
+                            "valores": [40, 5]
+                          },
+                          {
+                            "nome": "Feijão",
+                            "valores": [15, 3]
+                          },
+                          {
+                            "nome": "Óleo",
+                            "valores": [24, 2]
+                          },
+                          {
+                            "nome": "Café",
+                            "valores": [8, 2]
+                          }
+                        ],
+                        "coluna": 1,
+                        "comandos": ["ordem", "grafico"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-2-0",
+                      "rules": [
+                        {
+                          "key": "ordem:usou",
+                          "accept": ["sim"],
+                          "hint": "Falta ordenar com Maior primeiro."
+                        },
+                        {
+                          "key": "grafico",
+                          "accept": ["2"],
+                          "hint": "Falta fazer o gráfico de barras."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["8 dias"],
+                          "hint": "São 40 pacotes e saem 5 por dia.",
+                          "when": [
+                            {
+                              "is": "5 dias",
+                              "say": "Cinco é o que sai em um dia."
+                            },
+                            {
+                              "is": "35 dias",
+                              "say": "Você tirou 5 uma vez só. Eles saem todos os dias."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["Café e feijão"],
+                          "hint": "Procure o que acaba antes de o pedido chegar.",
+                          "when": [
+                            {
+                              "is": "Só o café",
+                              "say": "O café dura 4 dias. O feijão dura 5, e também acaba antes."
+                            },
+                            {
+                              "is": "Arroz e óleo",
+                              "say": "O arroz dura 8 dias e o óleo, 12. Eles esperam."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["ordem", "sim"],
+                        ["grafico", "2"],
+                        ["campo:fim", "8 dias"],
+                        ["campo:p1", "Café e feijão"]
+                      ],
+                      "explanation": "Café dura 4 dias e feijão, 5: os dois acabam antes da entrega. O maior monte engana. O que conta é o tempo que ele dura."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.1.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O pedido ao fornecedor",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Escreva um pedido que o fornecedor entenda de primeira: o assunto, o que você quer e para quando.",
+                    "hints": [
+                      "Quem recebe lê dezenas de mensagens. Ponha o número e a data na frase."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-2-1",
+                      "band": "realizador",
+                      "title": "O pedido ao fornecedor",
+                      "goal": "Escreva um pedido que o fornecedor entenda de primeira: o assunto, o que você quer e para quando.",
+                      "help": "Quem recebe lê dezenas de mensagens. Ponha o número e a data na frase.",
+                      "apps": ["Texto", "Arquivos"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "lista",
+                          "name": "Lista de compras",
+                          "body": "Café: 20 pacotes. Feijão: 30 pacotes. Para o dia 22.",
+                          "folder": "pc",
+                          "kind": "tabela",
+                          "info": {
+                            "size": "2 linhas",
+                            "when": "hoje, 10:15"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O fornecedor respondeu “ok”. O que ainda vale confirmar?",
+                          "choices": ["O preço e o dia", "Se ele está bem", "A cor da caixa"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ler a lista",
+                          "app": "Arquivos",
+                          "say": "Abra Lista de compras. Guarde as quantidades e o dia.",
+                          "tip": "São dois produtos, dois números e uma data.",
+                          "done": [
+                            {
+                              "key": "abriu:lista"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Assunto",
+                          "app": "Texto",
+                          "say": "Escreva um assunto que diga o que é a mensagem.",
+                          "tip": "Só “Oi” não ajuda quem procura a mensagem depois.",
+                          "done": [
+                            {
+                              "key": "abriu:lista"
+                            },
+                            {
+                              "key": "escreveu:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Pedido",
+                          "app": "Texto",
+                          "say": "Escreva cada produto com a quantidade.",
+                          "tip": "Copie os números da lista com calma.",
+                          "done": [
+                            {
+                              "key": "escreveu:0"
+                            },
+                            {
+                              "key": "escreveu:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Prazo",
+                          "app": "Texto",
+                          "say": "Escreva o dia da entrega e peça a confirmação.",
+                          "tip": "“O quanto antes” quer dizer um dia diferente para cada pessoa.",
+                          "done": [
+                            {
+                              "key": "escreveu:0"
+                            },
+                            {
+                              "key": "escreveu:1"
+                            },
+                            {
+                              "key": "escreveu:2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Salvar",
+                          "app": "Texto",
+                          "say": "Dê um nome e toque em Salvar. Pedido de café e feijão é um bom nome.",
+                          "tip": "O nome e o botão Salvar ficam no pé da janela.",
+                          "done": [
+                            {
+                              "key": "escreveu:0"
+                            },
+                            {
+                              "key": "escreveu:1"
+                            },
+                            {
+                              "key": "escreveu:2"
+                            },
+                            {
+                              "key": "criou:texto"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você escreveu e responda embaixo.",
+                          "tip": "“Ok” não diz quanto custa nem quando chega.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "write": {
+                        "title": "Pedido ao fornecedor",
+                        "lines": ["Assunto: ", "Pedido: ", "Prazo: "],
+                        "name": "Pedido de café e feijão"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-2-1",
+                      "rules": [
+                        {
+                          "key": "abriu:lista",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir a Lista de compras antes de escrever."
+                        },
+                        {
+                          "key": "escreveu:0",
+                          "accept": ["sim"],
+                          "hint": "Falta uma frase depois de “Assunto:”, com duas palavras ou mais."
+                        },
+                        {
+                          "key": "escreveu:1",
+                          "accept": ["sim"],
+                          "hint": "Falta uma frase depois de “Pedido:”, com duas palavras ou mais."
+                        },
+                        {
+                          "key": "escreveu:2",
+                          "accept": ["sim"],
+                          "hint": "Falta uma frase depois de “Prazo:”, com duas palavras ou mais."
+                        },
+                        {
+                          "key": "criou:texto",
+                          "accept": ["sim"],
+                          "hint": "O texto ainda não foi salvo em Este PC."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["O preço e o dia"],
+                          "hint": "“Ok” não diz quanto custa nem quando chega.",
+                          "when": [
+                            {
+                              "is": "Se ele está bem",
+                              "say": "É gentil, mas não resolve o pedido."
+                            },
+                            {
+                              "is": "A cor da caixa",
+                              "say": "A caixa não muda o que você comprou."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["abrir", "lista"],
+                        [
+                          "rascunho:Texto",
+                          "Assunto: pedido de café e feijão.\nPedido: 20 pacotes de café e 30 de feijão.\nPrazo: entregar até o dia 22 e confirmar hoje."
+                        ],
+                        [
+                          "salvar:pc",
+                          "texto|Pedido de café e feijão|Assunto: pedido de café e feijão.\nPedido: 20 pacotes de café e 30 de feijão.\nPrazo: entregar até o dia 22 e confirmar hoje."
+                        ],
+                        ["campo:fim", "O preço e o dia"]
+                      ],
+                      "explanation": "Assunto, quantidade e data: três linhas que evitam três telefonemas. O pedido por escrito também serve de prova."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.1.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Consertar ou trocar?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O freezer parou. O conserto custa R$ 380 e o novo, R$ 1.900. Leve a decisão à reunião em três slides.",
+                    "hints": ["Quem decide precisa do problema, das opções e da sua recomendação."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-1-2-2",
+                      "band": "realizador",
+                      "title": "Consertar ou trocar?",
+                      "goal": "O freezer parou. O conserto custa R$ 380 e o novo, R$ 1.900. Leve a decisão à reunião em três slides.",
+                      "help": "Quem decide precisa do problema, das opções e da sua recomendação.",
+                      "apps": ["Slides", "Arquivos"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Que informação mudaria a sua recomendação?",
+                          "choices": [
+                            "Ele já quebrou três vezes no ano",
+                            "Ele é branco",
+                            "A reunião é de tarde"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Slide 1",
+                          "app": "Slides",
+                          "say": "No primeiro slide, diga o que aconteceu e o que isso causa.",
+                          "tip": "Sem o freezer, o que a mercearia deixa de vender?",
+                          "done": [
+                            {
+                              "key": "slide:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Slide 2",
+                          "app": "Slides",
+                          "say": "No segundo, mostre os dois caminhos com o preço.",
+                          "tip": "Use os dois valores do pedido, na mesma frase.",
+                          "done": [
+                            {
+                              "key": "slide:0"
+                            },
+                            {
+                              "key": "slide:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Slide 3",
+                          "app": "Slides",
+                          "say": "No terceiro, diga o que você faria e o motivo.",
+                          "tip": "Uma escolha e um porquê. A reunião pode discordar.",
+                          "done": [
+                            {
+                              "key": "slide:0"
+                            },
+                            {
+                              "key": "slide:1"
+                            },
+                            {
+                              "key": "slide:2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Salvar e apresentar",
+                          "app": "Slides",
+                          "say": "Salve com um nome. Depois, toque em Apresentar e veja como quem assiste.",
+                          "tip": "Mudou alguma frase? Salve de novo antes de apresentar.",
+                          "done": [
+                            {
+                              "key": "criou:slides"
+                            },
+                            {
+                              "key": "apresentar"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Pense em quem assiste e responda embaixo.",
+                          "tip": "Quanto a cooperativa já gastou com o mesmo freezer?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "slides": {
+                        "asks": ["O problema", "As opções", "A recomendação"],
+                        "art": ["leite"],
+                        "name": "Decisão do freezer"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-1-2-2",
+                      "rules": [
+                        {
+                          "key": "criou:slides",
+                          "accept": ["sim"],
+                          "hint": "Escreva em todos os slides e salve a apresentação."
+                        },
+                        {
+                          "key": "apresentar",
+                          "accept": ["sim"],
+                          "hint": "Falta tocar em Apresentar para ver os slides passando."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Ele já quebrou três vezes no ano"],
+                          "hint": "Quanto a cooperativa já gastou com o mesmo freezer?",
+                          "when": [
+                            {
+                              "is": "Ele é branco",
+                              "say": "A cor não muda o custo."
+                            },
+                            {
+                              "is": "A reunião é de tarde",
+                              "say": "A hora não muda a conta."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        [
+                          "rascunho:Slides",
+                          "O freezer parou e não vendemos congelados.~Consertar por R$ 380 ou comprar por R$ 1.900.~Consertar agora e guardar para um novo."
+                        ],
+                        [
+                          "salvar:pc",
+                          "slides|Decisão do freezer|O freezer parou e não vendemos congelados.~Consertar por R$ 380 ou comprar por R$ 1.900.~Consertar agora e guardar para um novo."
+                        ],
+                        [
+                          "apresentar",
+                          "O freezer parou e não vendemos congelados.~Consertar por R$ 380 ou comprar por R$ 1.900.~Consertar agora e guardar para um novo."
+                        ],
+                        ["campo:fim", "Ele já quebrou três vezes no ano"]
+                      ],
+                      "explanation": "Problema, opções e recomendação. Com três consertos no ano, seriam R$ 1.140: aí o novo entra na conversa. Decisão boa mostra o que a mudaria."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.1.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "O relatório do mês",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Transformar os números do trabalho em uma decisão clara, com responsável e data.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "rl.lab.0.1.2",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 12
+          }
+        }
+      }
+    }
+  ]
+}

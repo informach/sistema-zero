@@ -241,6 +241,24 @@ describe('a partição da parte', () => {
     })
   })
 
+  test('o PDF das primeiras aulas de Digitação continua na coluna de download', () => {
+    const projeto = {
+      id: 'pdf',
+      kind: 'materials',
+      content: {
+        kind: 'materials',
+        title: 'Passo a passo do projeto · Digitação',
+        bookPreview: true,
+        items: [],
+      },
+    }
+    expect(partirSecao({ blocks: [projeto] })).toEqual({
+      contentIds: ['pdf'],
+      toolIds: [],
+      podeDividir: false,
+    })
+  })
+
   test('caderno com leitura em livro usa a esquerda para baixar e a direita para folhear', () => {
     const caderno = {
       id: 'caderno',

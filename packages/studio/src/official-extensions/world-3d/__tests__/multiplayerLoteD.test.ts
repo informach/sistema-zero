@@ -203,9 +203,10 @@ describe('a água e o cenário do Molda', () => {
     const molda = await compileWorld3dMap(photoOf(120, 100, hills, { scene: 'molda' }), {
       firstEntityId: 1,
     })
-    if (molda.ok) throw new Error('deveria recusar o cenário')
+    // MP-38: a foto com o cenário só vale com o cenário que o compilador leu do código.
+    if (molda.ok) throw new Error('deveria recusar o cenário que o compilador não leu')
     expect(molda.issues[0]?.code).toBe('MAP_SCENE_UNSUPPORTED')
-    expect(molda.issues[0]?.suggestion).toContain('troque o cenário pelo terreno')
+    expect(molda.issues[0]?.suggestion).toContain('bloco de cenário')
   })
 
   it('o nome reservado da água (agua-) nas regras da criança é recusado', async () => {

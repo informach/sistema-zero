@@ -1,0 +1,222 @@
+{
+  "version": 5,
+  "courseSlug": "empreendedorismo-realizador",
+  "lessonSlug": "empreendedorismo-realizador-aula-7",
+  "title": "Custo completo",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Custo completo. Estimar o resultado do serviço. Mostre o bloco Faça você. Subtraia do preço os gastos do início e da entrega. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Subtraia do preço os gastos do início e da entrega."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Oficina de Ideias",
+        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Subtraia do preço os gastos do início e da entrega.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                "hints": ["Subtraia do preço os gastos do início e da entrega."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-rl-s7-1",
+                  "band": "realizador",
+                  "title": "Custo completo",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                  "help": "Subtraia do preço os gastos do início e da entrega.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Custo completo",
+                      "app": "Oficina de Ideias",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                      "tip": "Subtraia do preço os gastos do início e da entrega.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 1,
+                    "scenario": 7
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-rl-s7-1",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Mude uma escolha e toque em Conferir."
+                    }
+                  ],
+                  "example": [["oficina", "1,2"]],
+                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outro pedido",
+              "rever": "Subtraia do preço os gastos do início e da entrega.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                "hints": ["Subtraia do preço os gastos do início e da entrega."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-rl-s7-2",
+                  "band": "realizador",
+                  "title": "Custo completo",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                  "help": "Subtraia do preço os gastos do início e da entrega.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Custo completo",
+                      "app": "Oficina de Ideias",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                      "tip": "Subtraia do preço os gastos do início e da entrega.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 2,
+                    "scenario": 7
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-rl-s7-2",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Mude uma escolha e toque em Conferir."
+                    }
+                  ],
+                  "example": [["oficina", "2,0"]],
+                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Subtraia do preço os gastos do início e da entrega.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                "hints": ["Subtraia do preço os gastos do início e da entrega."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-rl-s7-3",
+                  "band": "realizador",
+                  "title": "Custo completo",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                  "help": "Subtraia do preço os gastos do início e da entrega.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Custo completo",
+                      "app": "Oficina de Ideias",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                      "tip": "Subtraia do preço os gastos do início e da entrega.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 3,
+                    "scenario": 7
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-rl-s7-3",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Mude uma escolha e toque em Conferir."
+                    }
+                  ],
+                  "example": [["oficina", "0,1"]],
+                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Oficina de Ideias",
+      "objective": "Estimar o resultado do serviço.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

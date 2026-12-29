@@ -19,7 +19,7 @@ Duração estimada: 62 s (pela fala) · Elenco: Helena, Dedé criança, Debinha 
 | 7 | “Mostre com os dedos.” | detalhe | A lista de três, parada; a capinha da estrela sem nenhum destaque. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | nova posição |
 | 8 | “Isso, agora ela é a segunda.” | detalhe | Depois da resposta, a capinha da estrela ganha um contorno. Dedé mostra dois dedos juntos, com a palma de frente, ao lado do número 2. | Helena `apresentar` | resto da lista | confirmar o aquecimento |
 | 9 | “a Debinha quer pôr a música dela bem no começo da lista.” | próximo | A Debinha segura um cartão de música novo, com a capinha de um passarinho, acima da lista; ele ainda não entrou. | Debinha `apresentar` | lista | mudar o caso |
-| 10 | “O que acontece com a posição de todas as outras,” | comparação | Um espaço vazio pulsa no alto da lista, acima da primeira música; nada se move. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | prever |
+| 10 | “O que acontece com a posição de todas as outras, e com o tamanho da lista?” | comparação | Um espaço vazio pulsa no alto da lista, acima da primeira música; nada se move. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | prever |
 | 11 | “Entra uma música” | conjunto | A nova capa entra no alto. As três capas descem juntas e a contagem passa de três para quatro. | Helena `apresentar` | lista | conferir a previsão |
 
 **Voz do Dedé:** “Tira essa, que eu já enjoei dela!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.

@@ -1,0 +1,231 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-inventor",
+  "lessonSlug": "digitacao-inventor-aula-2",
+  "title": "De mão em mão",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: De mão em mão. Alternar os lados do teclado mantendo o ritmo. Mostre o bloco Faça você. Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira. Demonstre “pilha” no teclado e mostre que a última letra certa já confere a rodada."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira. Comece com “pilha”. Toque em Dica para ver a próxima tecla. Vá no seu ritmo."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Digitação",
+        "instructions": "Copie o modelo. A última letra já confere sozinha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-iv-a-2-1",
+                  "band": "inventor",
+                  "title": "De mão em mão",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Alterne as mãos",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 1,
+                    "round": 1,
+                    "phrase": "pilha"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-iv-a-2-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "pilha"]],
+                  "explanation": "Você digitou “pilha” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-iv-a-2-2",
+                  "band": "inventor",
+                  "title": "De mão em mão",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Alterne as mãos",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 1,
+                    "round": 2,
+                    "phrase": "motor"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-iv-a-2-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "motor"]],
+                  "explanation": "Você digitou “motor” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-iv-a-2-3",
+                  "band": "inventor",
+                  "title": "De mão em mão",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Alterne as mãos",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 1,
+                    "round": 3,
+                    "phrase": "sensor"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-iv-a-2-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "sensor"]],
+                  "explanation": "Você digitou “sensor” na ordem certa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Digitação",
+      "objective": "Alternar os lados do teclado mantendo o ritmo.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

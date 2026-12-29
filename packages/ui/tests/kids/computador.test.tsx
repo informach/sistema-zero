@@ -1,6 +1,14 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import {
+  cestaPedida,
+  combinadoDaOficina,
+  inicioDaOficina,
+  prototipo,
+  resolveuNoDia,
+} from '@sistemazero/core/activity-games/oficina'
+import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import { Folder, Table2 } from 'lucide-react'
 import { renderToStaticMarkup as html } from 'react-dom/server'
 import {
@@ -14,6 +22,9 @@ import {
   Programa,
   ProgramasDaMesa,
 } from '../../src/kids/computador'
+import { retomarPartida } from '../../src/kids/computador/oficina'
+import { FiguraDaOpcao, temFigura } from '../../src/kids/computador/oficina/produtos'
+import { RodadaDaOficina } from '../../src/kids/computador/oficina/rodada'
 
 const PROGRAMAS = [
   { id: 'arquivos', nome: 'Arquivos', icone: Folder, cor: 'azul' as const },
@@ -126,4 +137,75 @@ test('o visual do computador sai da régua: letra, canto e altura vêm das vari�
       }
     expect([...css.matchAll(/font-family:(?!\s*var\()/g)].map(([m]) => m)).toEqual([])
   }
+})
+
+const daOficina = (faixa: AgeBand, dia: number, valor: string, resultado?: 'certa' | 'quase') =>
+  html(
+    <RodadaDaOficina
+      faixa={faixa}
+      dia={dia}
+      valor={valor}
+      resultado={resultado}
+      imagens={{ happy: '/feliz', celebrating: '/festa' }}
+      onEscolher={nada}
+    />,
+  )
+/** Uma resposta certa da primeira rodada de cada faixa. */
+const certaDe = (faixa: AgeBand) =>
+  [
+    cestaPedida(0).join(','),
+    'maçã,banana',
+    '10,3,0',
+    '60,5,0',
+    ...Array.from({ length: 9 }, (_, i) => `${Math.floor(i / 3)},${i % 3}`),
+  ].find((valor) => resolveuNoDia(faixa, 0, valor)) ?? ''
+
+test('a rodada da Oficina só marca o combinado depois do Conferir, com tudo ainda na tela', () => {
+  for (const faixa of AGE_BANDS) {
+    const valor = certaDe(faixa)
+    expect(valor, faixa).not.toBe('')
+    const aberta = daOficina(faixa, 0, valor)
+    expect(aberta, faixa).not.toContain('data-estado')
+    const certa = daOficina(faixa, 0, valor, 'certa')
+    expect(certa, faixa).not.toContain('data-estado="rever"')
+    expect(certa, faixa).not.toContain('Reveja')
+    for (const { texto } of combinadoDaOficina(faixa, 0, valor)) {
+      // No Construtor, a previsão, a meta e o caixa ocupam o lugar do combinado até o Conferir.
+      if (faixa !== 'construtor') expect(aberta, faixa).toContain(texto)
+      expect(certa, faixa).toContain(texto)
+    }
+    const errada = daOficina(faixa, 0, inicioDaOficina(faixa, 0), 'quase')
+    if (faixa !== 'faisca') expect(errada, faixa).toContain('Reveja')
+    for (const tela of [aberta, certa, errada])
+      expect(tela, faixa).not.toMatch(/NaN|undefined|\[object/)
+  }
+})
+
+test('cada opção do Inventor tem figura, e cada protótipo tem desenho', () => {
+  for (let dia = 0; dia < 57; dia++) {
+    const { titulo, opcoes } = prototipo(dia)
+    if (dia >= 3) expect(temFigura(titulo, opcoes.flat()), titulo).toBe(true)
+    opcoes.forEach((nomes, grupo) => {
+      nomes.forEach((nome, i) => {
+        const figura = html(
+          <FiguraDaOpcao dia={dia} grupo={grupo === 0 ? 0 : 1} i={i} nome={nome} />,
+        )
+        expect(figura, `${titulo}: ${nome}`).toContain('<svg')
+      })
+    })
+  }
+})
+
+test('a Oficina do Meu Computador retoma as três rodadas e ignora o que não é desta faixa', () => {
+  const guardado = JSON.stringify({
+    rodada: 2,
+    escolhas: ['10,3,0', 'maçã', '4,3,0'],
+    certas: [true, 'sim', false],
+  })
+  const partida = retomarPartida('construtor', guardado)
+  expect(partida.rodada).toBe(2)
+  expect(partida.escolhas).toEqual([['10,3,0'], [inicioDaOficina('construtor', 1)], ['4,3,0']])
+  expect(partida.certas).toEqual([true, false, false])
+  for (const ruim of [null, '', '{', 'null', '[]', '{"rodada":9}'])
+    expect(retomarPartida('faisca', ruim).rodada).toBe(0)
 })

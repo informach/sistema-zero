@@ -1,0 +1,121 @@
+{
+ "faisca": [
+  [
+   "Ache a vogal",
+   "O eco da letra",
+   "Troca de tecla"
+  ],
+  [
+   "Um toque por vez",
+   "Dois sons",
+   "Três batidas"
+  ],
+  [
+   "Volte ao começo",
+   "Batida dupla",
+   "Dois de cada vez"
+  ]
+ ],
+ "explorador": [
+  [
+   "Perto de F e J",
+   "Olhe para cima",
+   "Perto do espaço"
+  ],
+  [
+   "A barra comprida",
+   "Dois nomes juntos",
+   "Um passo a mais"
+  ],
+  [
+   "O C de laço",
+   "A onda do til",
+   "Acento agudo"
+  ]
+ ],
+ "construtor": [
+  [
+   "Mãos na base",
+   "Folha por folha",
+   "Canteiros separados"
+  ],
+  [
+   "Nomes na placa",
+   "Fim da frase",
+   "Pergunta ou aviso"
+  ],
+  [
+   "Frutas com sinais",
+   "Quantos cestos?",
+   "Hora da venda"
+  ]
+ ],
+ "inventor": [
+  [
+   "Ponto de partida",
+   "De mão em mão",
+   "Kit de montagem"
+  ],
+  [
+   "Nome da amostra",
+   "Hora da leitura",
+   "Dados com unidade"
+  ],
+  [
+   "Leituras no painel",
+   "Limite do sensor",
+   "Ação programada"
+  ]
+ ],
+ "arquiteto": [
+  [
+   "Referência tátil",
+   "Legenda da planta",
+   "Escala e medida"
+  ],
+  [
+   "Cotas da planta",
+   "Sinais de cálculo",
+   "Perímetro"
+  ],
+  [
+   "Variáveis",
+   "Teste de espaço",
+   "Texto na tela"
+  ]
+ ],
+ "visionario": [
+  [
+   "Ritmo de trabalho",
+   "Títulos da agenda",
+   "Data e hora"
+  ],
+  [
+   "Custos por item",
+   "Do preço à soma",
+   "Cotas e descontos"
+  ],
+  [
+   "Público por sessão",
+   "Balanço de caixa",
+   "Avisos de última hora"
+  ]
+ ],
+ "realizador": [
+  [
+   "Posição e conforto",
+   "Pastas de trabalho",
+   "Ficha do pedido"
+  ],
+  [
+   "Agenda do mês",
+   "Hora marcada",
+   "Recibo"
+  ],
+  [
+   "Abertura da mensagem",
+   "Canal de contato",
+   "Confirmação escrita"
+  ]
+ ]
+}

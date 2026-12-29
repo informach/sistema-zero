@@ -165,6 +165,7 @@ export function navMatch(item: NavItem): string[] {
 
 /** O endereço do Mural dos Criadores no menu (sai só com `creators === 'not-in-plan'`). */
 export const CREATORS_WALL_HREF = '/mural-dos-criadores'
+export const FRASE_DO_MURAL = 'Jogue, comente e mostre o que você criou.'
 
 /**
  * O Mural dos Criadores no menu (Famílias e Escolas, lote 17, regra adotada 70), lido uma vez por

@@ -5,7 +5,7 @@ import { commercialLinks } from '../../server/commercial'
 import CommercialLayout from './CommercialLayout.astro'
 import css from './kids.css?url'
 
-const links = commercialLinks(Astro.url, 'kids')
+const links = commercialLinks(Astro.url, 'kids', Astro.request)
 ---
 
 <CommercialLayout page="kids" title="Seu filho aprende a pensar | Sistema Zero Kids" css={css}>

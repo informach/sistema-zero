@@ -8,6 +8,10 @@ import {
 } from '@/components/kids/moldura/estados-do-app'
 import { reportClientError } from '@/lib/report-error'
 
+// A proteção da sessão já aparece no HTML do Kids. Entregar as duas barreiras
+// juntas evita uma ida extra à rede para hidratar até as páginas sem erro.
+export { SessionBoundary } from '@/components/kids/session-boundary'
+
 /**
  * Error boundary da área do aluno (grupo `(app)`): um throw em RENDER (RSC ou client) que escaparia
  * para a tela branca crua do Next cai aqui, com o menu ao lado. A página de uma publicação antiga

@@ -37,15 +37,11 @@ export function Percurso({ dias, xp, moedas, trilhas }: NumerosDoPercurso) {
       Route,
       'verde',
       contar(trilhas.length, 'trilha completa', 'trilhas completas'),
-      trilhas.length === 1
-        ? (trilhas[0] ?? '')
-        : trilhas.length
-          ? 'Até agora'
-          : 'A primeira está a caminho',
+      trilhas.length === 1 ? (trilhas[0] ?? '') : 'Até agora',
     ])
   return (
     <Parte id="meu-percurso" titulo="Meu percurso">
-      <Cartao como="ul" className="kz-numeros-grandes">
+      <Cartao como="ul" className="kz-numeros-grandes kz-percurso">
         {numeros.map(([icone, cor, nome, frase]) => (
           <li key={frase}>
             <Ladrilho icone={icone} cor={cor} />

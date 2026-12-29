@@ -108,6 +108,7 @@ describe('as contas', () => {
       areaSlug,
     }))
     expect(new Set(coresDasTrilhas(areas)).size).toBe(areas.length)
+    expect(areaDaTrilha('digitacao').cor).toBe('teal')
     expect(areaDaTrilha('materia-nova').cor).toBe('azul')
   })
 
@@ -181,14 +182,16 @@ describe('Aprender', () => {
     ).toBe(`/trilhas/desafio?trilha=${ID(110)}`)
   })
 
-  test('até o Explorador o cartão inteiro abre a trilha; depois, o nome abre e o botão segue', () => {
+  test('até o Explorador o cartão abre a trilha e depois o resumo e o botão têm destinos próprios', () => {
     const crianca = aprender('explorador', 'cheia')
     expect(crianca.container.querySelectorAll(`a[href="/trilhas/${ID(101)}"]`)).toHaveLength(1)
     crianca.unmount()
     const inventor = aprender('inventor', 'cheia')
-    expect(inventor.getByRole('link', { name: 'Matemática' }).getAttribute('href')).toBe(
-      `/trilhas/${ID(101)}`,
-    )
+    const resumo = inventor.getByRole('link', { name: 'Matemática' })
+    expect(resumo.getAttribute('href')).toBe(`/trilhas/${ID(101)}`)
+    expect(resumo.querySelector('h3')?.textContent).toBe('Matemática')
+    expect(resumo.querySelector('.kz-apoio')).toBeTruthy()
+    expect(resumo.querySelector('a, button')).toBeNull()
     expect(
       inventor.getByRole('link', { name: 'Continuar: Matemática' }).getAttribute('href'),
     ).toContain('/cursos/')

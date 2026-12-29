@@ -1,3 +1,5 @@
+import { sanitizeReferralCode } from '@sistemazero/core/referrals'
+
 /**
  * O retorno depois de entrar (ou de criar a conta): só a entrada das portas do funil
  * (`/conta/assinar`, com `plano` e `porta` conhecidos), remontada aqui. Qualquer outro destino,
@@ -30,6 +32,9 @@ const FAMILY_RETURNS: readonly string[] = [
   // Revisão do lote F: o bilhete da escola, aberto pelo QR antes de entrar. Só o caminho: o código
   // fica depois do `#` e nunca vai no endereço da volta.
   '/bilhete',
+  // MP-45/MP-46 (28/12/2026): o convite da sala de jogo de outra pessoa. Só o caminho: o código
+  // fica depois do `#`, guardado na aba, e nunca vai no endereço da volta.
+  '/sala',
 ]
 /**
  * Mesa da família, lote 6 (16/12/2026): os recados das crianças moram nos Recados. O e-mail antigo
@@ -84,6 +89,9 @@ export function safeLoginNext(raw: unknown): string | null {
   if (plano === 'mensal' || plano === 'anual') query.set('plano', plano)
   const porta = url.searchParams.get('porta')
   if (porta === 'pais' || porta === 'kids') query.set('porta', porta)
+  const codes = url.searchParams.getAll('indicacao')
+  const code = codes.length === 1 ? sanitizeReferralCode(codes[0]) : null
+  if (code) query.set('indicacao', code)
   const search = query.toString()
   return search ? `${SUBSCRIBE}?${search}` : SUBSCRIBE
 }

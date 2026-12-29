@@ -169,6 +169,12 @@ export const K_REVISAO_PEDIDO = 'Agora revise a solução de um colega: toque na
 
 /** Os campos do kit que toda config de aula pode ter. Espalhe no `strictObject` da mecânica. */
 export const KIT_CONFIG = {
+  apoio: z
+    .strictObject({
+      estrategias: z.array(z.string().max(300)).min(1).max(4),
+      sondagem: z.tuple([z.string().max(200), z.string().max(200)]).optional(),
+    })
+    .optional(),
   plano: kplano.optional(),
   tema: ktema.optional(),
   previsao: kprevisao.optional(),
@@ -179,6 +185,7 @@ export const KIT_CONFIG = {
 } as const
 /** Os campos do kit na solução. */
 export const KIT_SOLUCAO = {
+  direta: xint(0, 999999).optional(),
   previsao: kprevisaoCerta.optional(),
   porque: xporqueSolucao.optional(),
   revisao: krevisaoSolucao.optional(),
@@ -187,6 +194,7 @@ export const KIT_SOLUCAO = {
 } as const
 /** Os campos do kit na jogada. */
 export const KIT_JOGADA = {
+  direta: xint(0, 999999).nullable().optional(),
   previsao: kprevisaoEscolha.optional(),
   porque: xporqueEscolha.optional(),
   revisaoLinha: xint(0, 3).nullable().optional(),
@@ -198,6 +206,7 @@ export const KIT_JOGADA = {
 } as const
 
 export type KitConfig = Readonly<{
+  apoio?: z.infer<typeof KIT_CONFIG.apoio>
   plano?: readonly string[]
   tema?: string
   previsao?: z.infer<typeof kprevisao>
@@ -207,6 +216,7 @@ export type KitConfig = Readonly<{
   situacao?: z.infer<typeof ksituacao>
 }>
 export type KitSolucao = Readonly<{
+  direta?: number
   previsao?: number
   porque?: z.infer<typeof xporqueSolucao>
   revisao?: z.infer<typeof krevisaoSolucao>
@@ -214,6 +224,7 @@ export type KitSolucao = Readonly<{
   situacao?: z.infer<typeof ksituacaoSolucao>
 }>
 export type KitJogada = Readonly<{
+  direta?: number | null
   previsao?: number | null
   porque?: number | null
   revisaoLinha?: number | null
@@ -235,6 +246,8 @@ export const kitJogadaInicial = (config: KitConfig): KitJogada => ({
 
 /** Erros editoriais do kit, entre a config e a solução (use no `solutionIssue`). */
 export function kitIssue(config: KitConfig, solution: KitSolucao): string | null {
+  if (Boolean(config.apoio?.sondagem) !== (solution.direta !== undefined))
+    return 'A sondagem precisa de uma resposta no servidor.'
   if (Boolean(config.porque) !== Boolean(solution.porque))
     return 'O porquê precisa estar na config e na solução.'
   if (Boolean(config.previsao) !== (solution.previsao !== undefined))
@@ -269,6 +282,7 @@ export function kitIssue(config: KitConfig, solution: KitSolucao): string | null
 
 /** A jogada tem campos do kit que a config não pede. */
 export function kitPlayIssue(config: KitConfig, play: KitJogada): string | null {
+  if (play.direta != null && !config.apoio?.sondagem) return 'Esta aula não tem sondagem.'
   if (!config.previsao && play.previsao != null) return 'Esta aula não tem previsão.'
   if (config.previsao && play.previsao != null && play.previsao >= config.previsao.opcoes.length)
     return 'Previsão fora das opções.'
@@ -309,6 +323,7 @@ export const kEscolheuSituacao = (before: KitJogada, after: KitJogada) =>
  * porquê, como antes.
  */
 export const kEscolheuPorque = (before: KitJogada, after: KitJogada) =>
+  (after.direta != null && after.direta !== before.direta) ||
   (after.porque != null && after.porque !== before.porque) ||
   kEscolheuRevisao(before, after) ||
   kEscolheuFronteira(before, after) ||
@@ -336,6 +351,16 @@ export function kAvalia(
 ): FaiscaGameEvaluation {
   if (config.previsao && play.previsao == null)
     return xnotYet(config.previsao.pergunta, 'Falta a previsão.', ['previsao'])
+  if (config.apoio?.sondagem && play.direta != null) {
+    if (play.direta !== solution.direta)
+      return xnotYet(config.apoio.sondagem[1], 'Reveja a estratégia ou use a prática guiada.', [
+        'direta',
+      ])
+    jogo = xok(
+      'Você resolveu o desafio de entrada. Agora revise o raciocínio.',
+      'Solução direta conferida.',
+    )
+  }
   if (jogo.result !== 'passed') return jogo
   if (config.revisao && solution.revisao) return kAvaliaRevisao(config, solution, play, jogo)
   if (config.fronteira && solution.fronteira) return kAvaliaFronteira(config, solution, play, jogo)

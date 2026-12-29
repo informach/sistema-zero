@@ -127,6 +127,11 @@ export class PaymentRefundedEvent extends DomainEvent {
       consumerId: string
       subscriptionId: string | null
       refundedAt: string
+      /**
+       * MP-13: `chargeback` = contestação no cartão (o dinheiro saiu sem operação nossa);
+       * `refund` = o estorno pedido pelo Admin. O consumidor revoga do mesmo jeito.
+       */
+      cause: 'refund' | 'chargeback'
       cycleAccess?: SubscriptionCycleAccess
     },
   ) {

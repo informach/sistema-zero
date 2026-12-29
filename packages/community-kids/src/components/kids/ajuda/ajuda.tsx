@@ -3,6 +3,7 @@
 import {
   type HelpCollectionView,
   type HelpTutorialEntry,
+  normalizeHelpText,
   searchHelpTutorials,
 } from '@sistemazero/core/help'
 import {
@@ -84,7 +85,7 @@ export function Ajuda({
 
   // A chave conserva a caixa, e o foco de quem escreve, quando ela sobe do fim para o alto.
   const procurar =
-    faixa !== 'faisca' && tutorials.length ? (
+    faixa !== 'faisca' && (tutorials.length || dicas.length) ? (
       <Procurar
         key="procurar"
         className="kz-ajuda__busca"
@@ -109,6 +110,7 @@ export function Ajuda({
           key="encontrados"
           ref={resultados}
           busca={busca}
+          dicas={dicas}
           collections={collections}
           tutorials={tutorials}
           onLimpar={() => setBusca('')}
@@ -124,15 +126,7 @@ export function Ajuda({
             <Parte id="ajuda-dicas" titulo="Dicas para o que você está fazendo">
               <Lista juntas>
                 {dicas.map((dica) => (
-                  <Linha
-                    key={dica.id}
-                    como={Link}
-                    href={enderecoDaDica(dica.id)}
-                    icone={ICONE_DA_DICA[dica.icone]}
-                    cor={dica.cor}
-                    nome={dica.titulo}
-                    frase={dica.frase}
-                  />
+                  <LinhaDaDica key={dica.id} dica={dica} />
                 ))}
               </Lista>
             </Parte>
@@ -152,6 +146,19 @@ export function Ajuda({
       {crianca && !procurando ? procurar : null}
       {crianca ? null : <NaoAchou key="nao-achou" />}
     </>
+  )
+}
+
+function LinhaDaDica({ dica }: { dica: DicaDeUso }) {
+  return (
+    <Linha
+      como={Link}
+      href={enderecoDaDica(dica.id)}
+      icone={ICONE_DA_DICA[dica.icone]}
+      cor={dica.cor}
+      nome={dica.titulo}
+      frase={dica.frase}
+    />
   )
 }
 
@@ -255,21 +262,29 @@ function SemAssuntos() {
 function Encontrados({
   ref,
   busca,
+  dicas,
   collections,
   tutorials,
   onLimpar,
 }: {
   ref: Ref<HTMLDivElement>
   busca: string
+  dicas: readonly DicaDeUso[]
   collections: HelpCollectionView[]
   tutorials: HelpTutorialEntry[]
   onLimpar: () => void
 }) {
   const crianca = useCrianca()
-  const achados = useMemo(
-    () => searchHelpTutorials(tutorials, busca, 9).map(({ entry }) => entry),
-    [tutorials, busca],
-  )
+  const achados = useMemo(() => {
+    const locais = dicas.map((dica) => ({
+      dica,
+      title: dica.titulo,
+      summary: dica.frase,
+      keywords: [],
+      searchText: normalizeHelpText(dica.passos.join(' ')),
+    }))
+    return searchHelpTutorials([...tutorials, ...locais], busca, 9).map(({ entry }) => entry)
+  }, [tutorials, dicas, busca])
   const colecoes = useMemo(() => new Map(collections.map((c) => [c.id, c])), [collections])
   return (
     <div ref={ref} className="flex flex-col gap-(--fx-vao)">
@@ -279,10 +294,13 @@ function Encontrados({
       {achados.length ? (
         <Parte id="ajuda-encontrados" titulo="O que encontramos">
           {crianca ? (
-            <Explicacoes itens={achados} />
+            <Explicacoes
+              itens={achados.filter((item): item is HelpTutorialEntry => 'collectionId' in item)}
+            />
           ) : (
             <Lista juntas>
               {achados.map((item) => {
+                if ('dica' in item) return <LinhaDaDica key={item.dica.id} dica={item.dica} />
                 const colecao = colecoes.get(item.collectionId)
                 return (
                   <Linha

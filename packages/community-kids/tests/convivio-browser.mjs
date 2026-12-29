@@ -1,4 +1,6 @@
+import assert from 'node:assert/strict'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+import { conferirBotaoGrande } from './fixtures/medir-atalho.mjs'
 import { depois, esperar, percorrerTelas, tocar } from './fixtures/percorrer-telas.mjs'
 
 /**
@@ -31,10 +33,36 @@ const marcarTudo = async (p) => {
   }
 }
 
+const muralVazio = (titulo) =>
+  depois(esperar(titulo), async (p) => {
+    const tela = p.viewportSize()
+    if (tela.width < 1024 || tela.height < 900) return
+    const medidas = await p.locator('.kz-mural-vazio').evaluate((el) => ({
+      faixa: el.closest('[data-band]').dataset.band,
+      altura: el.getBoundingClientRect().height,
+      foto: el.querySelector('img').getBoundingClientRect().width,
+      texto: el.querySelector('.kz-recado__texto').getBoundingClientRect().width,
+    }))
+    const minimo = { faisca: 520, explorador: 600, construtor: 560, inventor: 560 }
+    assert.ok(medidas.altura >= (minimo[medidas.faixa] ?? 460))
+    assert.ok(medidas.foto > 0 && medidas.texto > 0)
+  })
+
 /** Cada roteiro: [tela, cena, nome da foto, toques]. O Mural das duas faixas menores. */
 const MURAL = ({ convite, vazio, falha, motivo, avisar, obrigado }) => [
-  ['mural', 'cheia', 'Mural', esperar('O sapo feliz')],
-  ['mural', 'vazia', 'MuralVazio', esperar(vazio)],
+  [
+    'mural',
+    'cheia',
+    'Mural',
+    depois(esperar('O sapo feliz'), async (p) => {
+      if (convite !== 'Mostrar o meu' || p.viewportSize()?.width !== 1440) return
+      const alvo = p.getByRole('button', { name: convite, exact: true })
+      await p.evaluate(() => document.fonts.ready)
+      assert.equal((await alvo.boundingBox()).height, 84)
+      await conferirBotaoGrande(alvo, convite, '28px', 30, 12, 42)
+    }),
+  ],
+  ['mural', 'vazia', 'MuralVazio', muralVazio(vazio)],
   ['mural', 'falha', 'MuralNao', esperar(falha)],
   ['mural-fechado', 'cheia', 'MuralFechado'],
   ['mural', 'cheia', 'MuralJogo', depois(abrirJogo('O sapo feliz'), esperar('Algo me incomodou'))],
@@ -97,7 +125,7 @@ const DAS_MAIORES = ({ comPedido, turma = false }) => [
     comPedido ? 'mural' : 'mural-direto',
     'vazia',
     'MuralVazio',
-    esperar('Os projetos dos criadores vão aparecer aqui!'),
+    muralVazio('Os projetos dos criadores vão aparecer aqui!'),
   ],
   ['mural', 'falha', 'MuralNao', esperar('Os jogos não vieram agora')],
   ['mural-fechado', 'cheia', 'MuralFechado'],
@@ -181,7 +209,26 @@ const RECADOS = ({ assunto, campo, contar, obrigado }) => {
   const relatar = depois(tocar(/^Algo me incomodou/), contar)
   return [
     ['recados', 'cheia', 'Recados'],
-    ['recados', 'vazia', 'RecadosVazio'],
+    [
+      'recados',
+      'vazia',
+      'RecadosVazio',
+      async (p) => {
+        const dicas = p.locator('.kz-recados-acoes .kz-item__texto > .kz-apoio')
+        const faixa = await p.locator('html').getAttribute('data-band')
+        if (faixa === 'faisca' || faixa === 'explorador') return
+        const estilos = await dicas.evaluateAll((itens) =>
+          itens.map((dica) => {
+            const estilo = getComputedStyle(dica)
+            return [estilo.fontWeight, estilo.lineHeight]
+          }),
+        )
+        assert.deepEqual(estilos, [
+          ['400', 'normal'],
+          ['400', 'normal'],
+        ])
+      },
+    ],
     ['recados', 'sem-lista', 'RecadosNao'],
     ['recados', 'guardado', 'RecadosGuardado', esperar(/O som do meu jogo sumiu/)],
     ['recados', 'cheia', 'PedirAjuda', pedir],

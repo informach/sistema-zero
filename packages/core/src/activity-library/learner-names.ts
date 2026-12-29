@@ -320,10 +320,132 @@ const nomes: Record<string, LibraryLearnerPresentation> = {}
 const por = (slug: string, [title, invitation]: Nome, label: string) => {
   nomes[slug] = { title, invitation, label }
 }
+const OFICINA: Record<string, Nome> = {
+  faisca: ['A feirinha do Zappy', 'Monte a cesta com as frutas que o Zappy pediu.'],
+  explorador: ['Minha quitanda', 'Atenda cada pedido pelo valor combinado.'],
+  construtor: ['Barraca de limonada', 'Venda a quantidade pedida sem sobras e com lucro.'],
+  inventor: [
+    'Laboratório de ideias',
+    'Teste um protótipo que resolva as duas necessidades da pessoa.',
+  ],
+  arquiteto: [
+    'Fábrica de cadernos',
+    'Escolha material e equipe para entregar no prazo com o lucro pedido.',
+  ],
+  visionario: [
+    'Copo Circular',
+    'Planeje aluguéis para atingir a meta de reutilização com lucro e sem sobras.',
+  ],
+  realizador: [
+    'Proposta de serviço',
+    'Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.',
+  ],
+}
+for (const [faixa, nome] of Object.entries(OFICINA))
+  por(`empreendedorismo-${faixa}-basico`, nome, 'Oficina de Ideias')
+
+const EMPREENDEDORISMO: Record<string, Tres> = {
+  faisca: [
+    ['Festa das frutas', 'Conte três frutas e confira o que o cliente pediu.'],
+    ['Cestas de presente', 'Descubra qual fruta aparece duas vezes e complete a cesta.'],
+    ['A feira do bairro', 'Atenda três clientes e confira cada cesta antes de entregar.'],
+  ],
+  explorador: [
+    ['O preço da cesta', 'Some os preços de três frutas e use o valor combinado.'],
+    ['Clientes diferentes', 'Respeite o gosto de cada pessoa e o limite de moedas.'],
+    ['A última encomenda', 'Prepare três cestas com pedidos e orçamentos diferentes.'],
+  ],
+  construtor: [
+    ['O custo do suco', 'Ajuste a produção à procura e pague os ingredientes.'],
+    ['Limonada sem sobras', 'Mude o preço para alcançar a meta de vendas com lucro.'],
+    ['O festival de limonada', 'Planeje três vendas com custos e públicos diferentes.'],
+  ],
+  inventor: [
+    ['Ideias para a escola', 'Crie soluções acessíveis e teste como funcionam.'],
+    ['Testes com a comunidade', 'Ouça as pessoas e melhore um serviço de cada vez.'],
+    ['Um quiosque para todos', 'Adapte o atendimento e a entrega às necessidades de três pessoas.'],
+  ],
+  arquiteto: [
+    ['Da compra à entrega', 'Combine o prazo do fornecedor com o ritmo da equipe.'],
+    ['Produção sob medida', 'Atenda lotes diferentes preservando a margem de cada encomenda.'],
+    ['A gráfica do bairro', 'Entregue três lotes no prazo e garanta o lucro de cada contrato.'],
+  ],
+  visionario: [
+    ['O público do evento', 'Compare a demanda a diferentes preços e calcule os custos.'],
+    ['Impacto sem desperdício', 'Decida quando a divulgação compensa e evite capacidade ociosa.'],
+    [
+      'O circuito sustentável',
+      'Substitua descartáveis em três eventos e mantenha a operação viável.',
+    ],
+  ],
+  realizador: [
+    ['Caixa antes da entrega', 'Negocie um adiantamento que cubra o início do trabalho.'],
+    ['Contratos com margem', 'Ajuste preço e entrada aos limites de cada cliente.'],
+    ['A carteira de clientes', 'Feche três propostas com lucro sem ficar sem caixa.'],
+  ],
+}
+for (const [faixa, [meio, fim, desafio]] of Object.entries(EMPREENDEDORISMO)) {
+  por(`empreendedorismo-${faixa}-intermediario`, meio, 'Oficina de Ideias · 2 de 3')
+  por(`empreendedorismo-${faixa}-avancado`, fim, 'Oficina de Ideias · 3 de 3')
+  por(`empreendedorismo-${faixa}-desafio-final`, desafio, 'Oficina de Ideias · desafio final')
+}
+
+const DIGITACAO: Record<string, Tres> = {
+  faisca: [
+    ['O som das vogais', 'Ache a tecla igual e ouça o Zappy.'],
+    ['Os passos do tambor', 'Toque nos números no ritmo que quiser.'],
+    ['O jogo dos ecos', 'Veja o que se repete e toque na ordem.'],
+  ],
+  explorador: [
+    ['Palavras no parque', 'Encontre no teclado as letras das coisas do parque.'],
+    ['Uma pausa no passeio', 'Use o espaço para separar as palavras.'],
+    ['A praça dos balões', 'Complete os nomes com acentos, til e cedilha.'],
+  ],
+  construtor: [
+    ['Sementes e teclas', 'Escreva os nomes das plantas e os lugares da horta.'],
+    ['Recados do jardim', 'Use maiúsculas e sinais para perguntar e avisar.'],
+    ['A lista da colheita', 'Confira acentos e quantidades nas etiquetas da feira.'],
+  ],
+  inventor: [
+    ['Bancada de testes', 'Alterne as mãos para registrar o material do laboratório.'],
+    ['O diário dos sensores', 'Registre horários, unidades e leituras dos aparelhos.'],
+    ['Comandos da estufa', 'Digite as condições que controlam a rega e a luz.'],
+  ],
+  arquiteto: [
+    ['A planta do pátio', 'Registre espaços da escola e suas medidas.'],
+    ['Uma reforma no papel', 'Digite as expressões que ajudam a dimensionar o projeto.'],
+    ['O painel do projeto', 'Passe os dados da planta para pequenas linhas de código.'],
+  ],
+  visionario: [
+    ['A equipe do festival', 'Prepare os registros da equipe e a agenda do evento.'],
+    ['As contas do festival', 'Registre valores, descontos e metas sem trocar os sinais.'],
+    ['O boletim do festival', 'Digite indicadores e avisos para o público.'],
+  ],
+  realizador: [
+    ['A mesa de atendimento', 'Pratique a digitação de nomes de setores, arquivos e pedidos.'],
+    ['Compromissos em dia', 'Registre datas, horários e valores de serviços.'],
+    ['Respostas ao cliente', 'Digite mensagens profissionais curtas e confira cada detalhe.'],
+  ],
+}
+const FINAIS_DIGITACAO: Record<string, Nome> = {
+  faisca: ['A senha do Zappy', 'Repita as três sequências para completar a senha.'],
+  explorador: ['Um convite no parque', 'Escreva o convite para a turma brincar.'],
+  construtor: [
+    'O anúncio da feira',
+    'Convide a turma e informe a hora e a quantidade da colheita.',
+  ],
+  inventor: ['Alerta na estufa', 'Registre a leitura, a condição de alerta e o comando de rega.'],
+  arquiteto: ['A entrega do pátio', 'Confira a medida, o cálculo e o código do painel.'],
+  visionario: ['O balanço do festival', 'Divulgue o público, a receita e a meta alcançada.'],
+  realizador: ['Pedido confirmado', 'Confirme o serviço, o horário e o valor em uma mensagem.'],
+}
+for (const [faixa, nome] of Object.entries(FINAIS_DIGITACAO))
+  por(`digitacao-${faixa}-desafio-final`, nome, 'Digitação · desafio final')
 for (const [materia, nome, faixas] of [
   ['matematica', 'Matemática', MATEMATICA],
   ['educacao-financeira', 'Educação financeira', FINANCAS],
   ['computacao', 'Computação', COMPUTACAO],
+  ['digitacao', 'Digitação', DIGITACAO],
 ] as const)
   for (const [faixa, tres] of Object.entries(faixas))
     tres.forEach((each, i) => {
@@ -423,11 +545,13 @@ export function relatedLibraryScope(slug: string) {
   if (!familia || !faixa) return null
   const revisao = materia === 'educacao-financeira'
   const prova =
-    materia === 'computacao'
-      ? { slug: `${familia}-simulado-final` }
-      : revisao
-        ? { slug: `${familia}-avaliacao` }
-        : { prefix: 'avaliacao-', suffix: `-${faixa}` }
+    materia === 'digitacao' || materia === 'empreendedorismo'
+      ? { slug: `${familia}-desafio-final` }
+      : materia === 'computacao'
+        ? { slug: `${familia}-simulado-final` }
+        : revisao
+          ? { slug: `${familia}-avaliacao` }
+          : { prefix: 'avaliacao-', suffix: `-${faixa}` }
   return {
     niveis: LIBRARY_LEVELS.map((id) => ({ id, slug: `${familia}-${id}` })),
     prova,

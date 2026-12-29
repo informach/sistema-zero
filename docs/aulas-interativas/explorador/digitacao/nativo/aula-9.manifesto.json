@@ -1,0 +1,231 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-explorador",
+  "lessonSlug": "digitacao-explorador-aula-9",
+  "title": "Acento agudo",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Acento agudo. Combinar o acento agudo com a vogal. Mostre o bloco Faça você. Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé. Demonstre “pé” no teclado e mostre que a última letra certa já confere a rodada."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé. Comece com “pé”. Toque em Dica para ver a próxima tecla. Vá no seu ritmo."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Digitação",
+        "instructions": "Copie o modelo. A última letra já confere sozinha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-ex-a-9-1",
+                  "band": "explorador",
+                  "title": "Acento agudo",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Acento antes da vogal",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 1,
+                    "phrase": "pé"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-ex-a-9-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "pé"]],
+                  "explanation": "Você digitou “pé” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-ex-a-9-2",
+                  "band": "explorador",
+                  "title": "Acento agudo",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Acento antes da vogal",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 2,
+                    "phrase": "céu"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-ex-a-9-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "céu"]],
+                  "explanation": "Você digitou “céu” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-ex-a-9-3",
+                  "band": "explorador",
+                  "title": "Acento agudo",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Acento antes da vogal",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 3,
+                    "phrase": "café"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-ex-a-9-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "café"]],
+                  "explanation": "Você digitou “café” na ordem certa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Digitação",
+      "objective": "Combinar o acento agudo com a vogal.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

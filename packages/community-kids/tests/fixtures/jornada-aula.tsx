@@ -350,7 +350,14 @@ function aulaDa(cena: string): LessonDetailView {
       : {
           kind: 'materials',
           items: [
-            { id: 'passos', kind: 'file', attachmentId: 'guia', label: 'Passo a passo do projeto' },
+            {
+              id: 'passos',
+              kind: 'file',
+              attachmentId: 'guia',
+              label: 'Consultar a apostila ilustrada',
+              fileType: 'application/pdf',
+              sizeBytes: 5138022,
+            },
             {
               id: 'livro',
               kind: 'link',

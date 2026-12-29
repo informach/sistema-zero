@@ -27,7 +27,7 @@ async function mount(item: AulaFaiscaMomento) {
   let state: ActivityFaiscaGameState = createFaiscaGameState(item.config)
   let marks: ReadonlySet<string> = new Set()
   let decided = 0
-  const said: string[] = []
+  const said: (string | null)[] = []
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
@@ -155,7 +155,9 @@ async function porque(
 test('I10 M1: a previsão; passar de 12; o par trocado volta para A; 28 acende a malha; 400; 19; 20; o porquê', async () => {
   const item = momento(10, 1)
   const game = await mount(item)
-  expect(game.container.textContent).toContain('A reta AB é menor que 12 + 16?')
+  expect(game.container.textContent).toContain(
+    'São 12 para o lado e 16 para cima. O caminho reto de A a B é menor que 28?',
+  )
   expect(await game.check()).toMatchObject({ marks: ['previsao'] })
   await game.tapText('Igual')
   expect(game.play()).toMatchObject({ previsao: 1 })

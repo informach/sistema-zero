@@ -1,0 +1,231 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-realizador",
+  "lessonSlug": "digitacao-realizador-aula-8",
+  "title": "Canal de contato",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Canal de contato. Transcrever endereços fictícios com arroba e ponto. Mostre o bloco Faça você. Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal. Demonstre “loja@site.test” no teclado e mostre que a última letra certa já confere a rodada."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal. Comece com “loja@site.test”. Toque em Dica para ver a próxima tecla. Vá no seu ritmo."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Digitação",
+        "instructions": "Copie o modelo. A última letra já confere sozinha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-rl-a-8-1",
+                  "band": "realizador",
+                  "title": "Canal de contato",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Digite sem espaços",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 1,
+                    "phrase": "loja@site.test"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-rl-a-8-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "loja@site.test"]],
+                  "explanation": "Você digitou “loja@site.test” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-rl-a-8-2",
+                  "band": "realizador",
+                  "title": "Canal de contato",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Digite sem espaços",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 2,
+                    "phrase": "sac@loja.test"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-rl-a-8-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "sac@loja.test"]],
+                  "explanation": "Você digitou “sac@loja.test” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-rl-a-8-3",
+                  "band": "realizador",
+                  "title": "Canal de contato",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Digite sem espaços",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 3,
+                    "phrase": "oi@equipe.test"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-rl-a-8-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "oi@equipe.test"]],
+                  "explanation": "Você digitou “oi@equipe.test” na ordem certa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Digitação",
+      "objective": "Transcrever endereços fictícios com arroba e ponto.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

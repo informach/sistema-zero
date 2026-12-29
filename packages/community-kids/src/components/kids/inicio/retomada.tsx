@@ -10,7 +10,7 @@ import {
   Recolhivel,
   Selo,
 } from '@sistemazero/member-shell/components/kids'
-import { Eye, Sparkles, Target } from 'lucide-react'
+import { Sparkles, Target } from 'lucide-react'
 import Link from '@/components/kids/learning-link'
 import { estrelasDoCurso } from '@/lib/faisca-stars'
 import type { HomeAction } from '@/lib/home-model'
@@ -100,9 +100,19 @@ export function Retomada(props: DaRetomada & { acao: HomeAction }) {
     <Destaque
       lugar="inicio"
       id="inicio-retomar"
+      className={crianca && retomando ? 'kz-retomar-faisca' : undefined}
       pose="speaking"
       sobre={sobre}
-      ouvir={desde(faixa, 'construtor') ? null : [sobre ?? '', nome, agora ? agora.titulo : '']}
+      ouvir={
+        desde(faixa, 'construtor')
+          ? null
+          : [
+              sobre ?? '',
+              nome,
+              agora ? agora.titulo : '',
+              estrelas === null ? '' : textoDasEstrelas(estrelas),
+            ]
+      }
       placas={
         faixa === 'explorador' ? (
           <Selo>{sobreO(acao, faixa)}</Selo>
@@ -125,13 +135,21 @@ export function Retomada(props: DaRetomada & { acao: HomeAction }) {
           {faixa === 'arquiteto' && acao.kind === 'course' ? (
             <Botao
               papel="outro"
-              icone={Eye}
+              icone={null}
               como={Link}
               href={acao.href.replace(/\/aulas\/.*$/, '')}
               prefetch={false}
             >
               Ver o curso
             </Botao>
+          ) : null}
+          {adulto && retomando ? (
+            <Recolhivel titulo="Relembrar por onde continuar">
+              <p>
+                Reabra {acao.title}. Consulte o exemplo ou o registro da etapa e escolha uma próxima
+                ação. Você pode pedir ajuda.
+              </p>
+            </Recolhivel>
           ) : null}
           {estrelas !== null ? (
             <span className="kz-linha">
@@ -173,14 +191,6 @@ export function Retomada(props: DaRetomada & { acao: HomeAction }) {
           {acao.description ?? (adulto ? kidsPlatformPresentation(faixa).startDescription : null)}
         </p>
       )}
-      {adulto && retomando ? (
-        <Recolhivel titulo="Relembrar por onde continuar" className="order-last">
-          <p>
-            Reabra {acao.title}. Consulte o exemplo ou o registro da etapa e escolha uma próxima
-            ação. Você pode pedir ajuda.
-          </p>
-        </Recolhivel>
-      ) : null}
     </Destaque>
   )
 }

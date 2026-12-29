@@ -21,7 +21,7 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
-from cenas_dados import AULAS as CENAS  # noqa: E402
+from cenas_dados import AULAS as CENAS, PONTES  # noqa: E402
 
 PASTA = AQUI.parent / 'roteiros'
 
@@ -74,7 +74,7 @@ Agora duas equipes da turma recebem o mesmo anúncio de cabo, com um contador de
 P['a02-p02'] = dict(
     objective='Calcular o resultado de um mês com as entradas e saídas do mesmo período, somar o saldo inicial para achar o saldo final e deixar fora o dinheiro prometido.',
     voiceTags=['[upbeat, welcoming voice]', '[confident, clear, unhurried voice]', '[curious]'],
-    script='''Com o dinheiro da padaria entrando, Dedé resolveu descobrir para onde vai o que ele ganha. Ele começou maio com vinte e cinco reais guardados. No mês, entraram sessenta das edições de vídeo e trinta de mesada. Saíram quarenta e cinco em lanches e saídas com os amigos e vinte e seis num fone novo. E a padaria já prometeu mais quarenta para junho.
+    script='''Dedé resolveu descobrir para onde vai o que ele ganha editando vídeos para a padaria do bairro. Ele começou maio com vinte e cinco reais guardados. No mês, entraram sessenta das edições de vídeo e trinta de mesada. Saíram quarenta e cinco em lanches e saídas com os amigos e vinte e seis num fone novo. E a padaria já prometeu mais quarenta para junho.
 
 Para entender o mês, ele separa duas contas. A primeira é o resultado de maio: as entradas menos as saídas do mesmo período. Noventa menos setenta e um dá dezenove, e esse é o quanto maio acrescentou. A segunda é o saldo final: o mês não começou do zero, então os vinte e cinco do começo entram agora, e o caixa de Dedé termina com quarenta e quatro. Os quarenta da padaria já são praticamente do Dedé! Calma, Zappy: e os quarenta prometidos? Ficam fora, porque são de junho e ainda não chegaram. Quando as saídas de um mês passam das entradas, o resultado fica negativo, e isso tem nome: déficit.
 
@@ -544,6 +544,9 @@ if __name__ == '__main__':
         for parte in aula['parts']:
             chave = parte['key'].split('fundamentos-')[1]
             novo = dict(P[chave])
+            if parte is aula['parts'][1]:
+                novo['script'] += '\n\n' + PONTES[n-1]
+                novo['voiceTags'] = [*novo['voiceTags'], '[upbeat, encouraging voice]']
             novo['screenDirection'] = na_tela(cenas[chave]['linhas'])
             paragrafos = novo['script'].split('\n\n')
             assert len(paragrafos) == len(novo['voiceTags']), chave

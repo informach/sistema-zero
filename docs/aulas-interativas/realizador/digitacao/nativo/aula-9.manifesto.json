@@ -1,0 +1,231 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-realizador",
+  "lessonSlug": "digitacao-realizador-aula-9",
+  "title": "Confirmação escrita",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Confirmação escrita. Distinguir perguntas e confirmações ao concluir uma mensagem. Mostre o bloco Faça você. Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado. Demonstre “Pode confirmar?” no teclado e mostre que a última letra certa já confere a rodada."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado. Comece com “Pode confirmar?”. Toque em Dica para ver a próxima tecla. Vá no seu ritmo."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Digitação",
+        "instructions": "Copie o modelo. A última letra já confere sozinha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-rl-a-9-1",
+                  "band": "realizador",
+                  "title": "Confirmação escrita",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Confira o sinal final",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 1,
+                    "phrase": "Pode confirmar?"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-rl-a-9-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "Pode confirmar?"]],
+                  "explanation": "Você digitou “Pode confirmar?” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-rl-a-9-2",
+                  "band": "realizador",
+                  "title": "Confirmação escrita",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Confira o sinal final",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 2,
+                    "phrase": "Está agendado."
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-rl-a-9-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "Está agendado."]],
+                  "explanation": "Você digitou “Está agendado.” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-rl-a-9-3",
+                  "band": "realizador",
+                  "title": "Confirmação escrita",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Confira o sinal final",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 3,
+                    "phrase": "Obrigado, Ana!"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-rl-a-9-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "Obrigado, Ana!"]],
+                  "explanation": "Você digitou “Obrigado, Ana!” na ordem certa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Digitação",
+      "objective": "Distinguir perguntas e confirmações ao concluir uma mensagem.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

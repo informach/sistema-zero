@@ -25,7 +25,7 @@ function actor(role: string, extra: Partial<MultiplayerActor> = {}): Multiplayer
   return { subjectId: id, accountId: id, role, delegatedSession: false, ...extra }
 }
 
-const query = { state: 'all', engine: 'all', limit: 50 } as const
+const query = { status: 'open', state: 'all', engine: 'all', origin: 'all', limit: 50 } as const
 const reportsQuery = { status: 'open', reason: 'all', limit: 20 } as const
 const decision = { decision: 'resolve', reason: 'Tudo certo.' } as const
 
@@ -34,6 +34,8 @@ describe('Admin de Multiplayer: papéis no serviço', () => {
     for (const role of ['customer', 'professor', 'student', ''])
       for (const operation of [
         service.listRooms(actor(role), query),
+        service.listRooms(actor(role), { ...query, status: 'closed' }),
+        service.roomRights(actor(role), room),
         service.listReports(actor(role), reportsQuery),
         service.usage(actor(role)),
         service.closeRoom(actor(role), room, 'Motivo.'),
@@ -54,6 +56,7 @@ describe('Admin de Multiplayer: papéis no serviço', () => {
   test('sessão em nome de outro (suporte, perfil) não age como a equipe', async () => {
     const support = actor('admin', { delegatedSession: true })
     expect(await refusalCode(service.listRooms(support, query))).toBe('SPACE_FORBIDDEN')
+    expect(await refusalCode(service.roomRights(support, room))).toBe('SPACE_FORBIDDEN')
     const profile = actor('admin', { accountId: randomUUID() })
     expect(await refusalCode(service.closeRoom(profile, room, 'Motivo.'))).toBe('SPACE_FORBIDDEN')
   })

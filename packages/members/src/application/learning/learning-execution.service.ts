@@ -30,7 +30,10 @@ import type { QuizAnswers } from '../../domain/course/quiz'
 import { deterministicSourceId } from '../../domain/gamification/source-id'
 import type { LearningProgressInput } from '../../domain/learning/activity-preparation'
 import { captureLearningEventLifecycle } from '../../domain/learning/learning-event-lifecycle'
-import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
+import {
+  LearningIdentityUnavailableError,
+  LearningProgressConfirmationExpiredError,
+} from '../../domain/learning/learning-identity.errors'
 import {
   legacyLessonFactKind,
   lessonFactAudience,
@@ -992,6 +995,34 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     return result
   }
 
+  private canRecheckProgress(request: LearningExecutionRequest) {
+    return (
+      !isSchoolLearningExecutionRequest(request) &&
+      !request.actor.privileged &&
+      !request.actor.contentPreview &&
+      request.actor.session?.app === 'kids' &&
+      request.actor.session.subjectKind === 'learner_profile'
+    )
+  }
+
+  /** A prova do perfil pode vencer enquanto o banco confirma a auditoria. Antes de
+   * gravar, uma única reconferência completa pelo mesmo provider (que fixa a identidade).
+   * Não renovar decisões, repetir o salvamento ou tentar de novo após um commit incerto. */
+  private async authorizeProgress(request: LearningExecutionRequest, lessonId: string) {
+    const check = () => this.writable(request, lessonId, 'execute')
+    if (!this.canRecheckProgress(request)) return check()
+    const start = this.deps.clock().getTime()
+    try {
+      return await check()
+    } catch (error) {
+      if (!(error instanceof LearningIdentityUnavailableError)) throw error
+      const elapsed = this.deps.clock().getTime() - start
+      // Janela de autoridade de 2 s. Evitar amplificar falhas imediatas ou uma indisponibilidade longa.
+      if (!(elapsed >= 2_000 && elapsed < 5_000)) throw error
+      return check()
+    }
+  }
+
   async save(
     request: LearningExecutionRequest,
     lessonId: string,
@@ -999,12 +1030,50 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     command: LearningProgressInput,
   ) {
     const captured = structuredClone(command)
-    const scope = await this.writable(request, lessonId, 'execute')
+    const scope = await this.authorizeProgress(request, lessonId)
     if (scope.privileged)
       throw new ForbiddenError('A prévia da equipe não grava progresso do aluno.')
-    const result = await this.deps.activities.save(scope.context, scope.lesson, blockId, captured)
-    scope.assertCurrent()
-    return result
+    try {
+      const result = await this.deps.activities.save(scope.context, scope.lesson, blockId, captured)
+      scope.assertCurrent()
+      return result
+    } catch (error) {
+      // Não repetir a gravação. Se o COMMIT foi confirmado, só uma nova leitura
+      // autorizada pode dizer se aquela mesma edição continua disponível.
+      const original = scope.context
+      if (
+        !(error instanceof LearningProgressConfirmationExpiredError) ||
+        original.kind !== 'learner_profile' ||
+        !('actor' in original.scope) ||
+        !this.canRecheckProgress(request)
+      )
+        throw error
+      const fresh = await this.writable(request, lessonId, 'execute')
+      const context = fresh.context
+      if (
+        fresh.privileged ||
+        context.kind !== 'learner_profile' ||
+        !('actor' in context.scope) ||
+        canonicalJson(original.scope.actor) !== canonicalJson(context.scope.actor) ||
+        canonicalJson(original.scope.identity) !== canonicalJson(context.scope.identity) ||
+        original.scope.authorizationVersion !== context.scope.authorizationVersion ||
+        original.scope.verifiedActor.familyId !== context.scope.verifiedActor.familyId
+      )
+        throw error
+      const { facts } = await this.deps.sections.assertBlockReadOnly(context, fresh.lesson, blockId)
+      const saved = facts.learning.blocks.find((b) => b.blockId === blockId)
+      if (
+        !saved ||
+        saved.revision !== captured.revision ||
+        saved.updatedAt !== error.updatedAt ||
+        saved.positionSeconds !== captured.positionSeconds ||
+        saved.hintsUsed < captured.hintsUsed ||
+        canonicalJson(saved.answers) !== canonicalJson(captured.answers)
+      )
+        throw error
+      fresh.assertCurrent()
+      return saved
+    }
   }
 
   async attempt(

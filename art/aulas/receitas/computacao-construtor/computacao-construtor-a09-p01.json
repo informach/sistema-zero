@@ -1,0 +1,181 @@
+{
+  "versao": 1,
+  "cenario": "mata-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 217,
+      "y": 154,
+      "escala": 1.12
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1673,
+      "y": 299,
+      "escala": 0.98
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "mata-09-1-0",
+      "id": "mata-09-1-0",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "ate": "as letras amarelas ficaram em cima de um fundo branco,",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-09-1-1",
+      "id": "mata-09-1-1",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "as letras amarelas ficaram em cima de um fundo branco,",
+      "ate": {
+        "fala": "mudou uma coisa de cada vez e comparou.",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-09-1-2",
+      "id": "mata-09-1-2",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "as letras são escuras num fundo claro,",
+      "ate": {
+        "fala": "mudou uma coisa de cada vez e comparou.",
+        "offset": 0.24
+      }
+    },
+    {
+      "arte": "mata-09-1-3",
+      "id": "mata-09-1-3",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "O segundo.",
+        "offset": 0.24
+      },
+      "ate": {
+        "fala": "mudou uma coisa de cada vez e comparou.",
+        "offset": 0.24
+      }
+    },
+    {
+      "arte": "mata-09-1-4",
+      "id": "mata-09-1-4",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Quando a letra e o fundo são bem diferentes,",
+      "ate": "por que ela atrapalha, mesmo sendo bonita?"
+    },
+    {
+      "arte": "mata-09-1-5",
+      "id": "mata-09-1-5",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "por que ela atrapalha, mesmo sendo bonita?",
+      "ate": {
+        "fala": "mudou uma coisa de cada vez e comparou.",
+        "offset": 0.24
+      }
+    },
+    {
+      "arte": "mata-09-1-6",
+      "id": "mata-09-1-6",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "mudou uma coisa de cada vez e comparou.",
+        "offset": 0.24
+      },
+      "ate": "No seu cartaz, confira se a imagem combina com a mensagem.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-09-1-7",
+      "id": "mata-09-1-7",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "No seu cartaz, confira se a imagem combina com a mensagem.",
+      "entrada": "fixa",
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "mata-09-1-1",
+      "plano": "detalhe",
+      "zoom": 1.49,
+      "centroX": 960,
+      "centroY": 523,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "aponte o cartaz que você consegue ler de longe.",
+      "ate": "Quando a letra e o fundo são bem diferentes,",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "Eu adoro sorvete, por isso desenhei um!",
+      "pose": "bracos-abertos",
+      "segundos": 1.44
+    },
+    {
+      "ator": "helena",
+      "em": "No seu cartaz, confira se a imagem combina com a mensagem.",
+      "pose": "apresentar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": "aponte o cartaz que você consegue ler de longe.",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "por que ela atrapalha, mesmo sendo bonita?",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Um cartaz que se lê de longe",
+      "ilustracao": "mata-09-1-0"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Eu adoro sorvete, por isso desenhei um!",
+      "tomada": "fala-d37fc3bcb0741d0abb4328fd"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.21,
+    "efeitos": []
+  }
+}

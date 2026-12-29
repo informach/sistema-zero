@@ -37,6 +37,7 @@ import {
   type SchoolTeacherNote,
 } from '@/lib/home-data'
 import { cursoEmAndamento } from '@/lib/inicio'
+import { soCompras } from '@/lib/inicio-adulto'
 import {
   type LearnCourse,
   learnCoursesOf,
@@ -448,6 +449,7 @@ export async function readHome(
   )
   const [
     continuation,
+    semPlanoConfirmado,
     escola,
     children,
     reportPrefs,
@@ -458,6 +460,12 @@ export async function readHome(
     [threads, unread, adultCatalog, saved, rhythm, community, decisions, parentCatalog],
   ] = await Promise.all([
     continuationRead,
+    !temCrianca && directory !== null && parents !== null && soCompras(myCourses)
+      ? shell.familyPlans
+          .readFamilyPlan()
+          .then((plan) => plan.state === 'none')
+          .catch(() => false)
+      : false,
     temCrianca && parents !== null && myCourses.length === 0
       ? readSchoolOnly(request, profiles)
       : Promise.resolve(null),
@@ -551,6 +559,7 @@ export async function readHome(
     rhythm,
     community,
     vagaParaCrianca,
+    semPlanoConfirmado,
     cursosParaPaisFalharam: parents === null,
     diretorioFalhou: directory === null,
     propositos: semCrianca?.propositos,
@@ -588,7 +597,13 @@ async function readContinuation(
   tracks: Parameters<typeof nextTrackCourse>[0],
   parentIds: ReadonlySet<string>,
 ) {
-  const nextCourse = nextTrackCourse(tracks, myCourses)
+  // No Início, retomar tem prioridade sobre uma trilha ainda não iniciada. A ordem em Aprender permanece a da trilha.
+  const emAndamento = myCourses.filter(
+    (item) =>
+      item.progress.completedLessons < item.progress.totalLessons &&
+      (item.progress.completedLessons > 0 || item.continueLessonId != null),
+  )
+  const nextCourse = nextTrackCourse(tracks, emAndamento.length ? emAndamento : myCourses)
   const detail = nextCourse
     ? await getMyCourse(
         nextCourse.courseSlug,

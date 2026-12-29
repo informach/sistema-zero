@@ -1,0 +1,231 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-arquiteto",
+  "lessonSlug": "digitacao-arquiteto-aula-7",
+  "title": "Variáveis",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Variáveis. Distinguir um identificador de seu valor. Mostre o bloco Faça você. Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual. Demonstre “lado = 4” no teclado e mostre que a última letra certa já confere a rodada."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual. Comece com “lado = 4”. Toque em Dica para ver a próxima tecla. Vá no seu ritmo."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Digitação",
+        "instructions": "Copie o modelo. A última letra já confere sozinha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-aq-a-7-1",
+                  "band": "arquiteto",
+                  "title": "Variáveis",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Isole o sinal de igual",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 1,
+                    "phrase": "lado = 4"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-aq-a-7-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "lado = 4"]],
+                  "explanation": "Você digitou “lado = 4” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-aq-a-7-2",
+                  "band": "arquiteto",
+                  "title": "Variáveis",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Isole o sinal de igual",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 2,
+                    "phrase": "base = 10"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-aq-a-7-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "base = 10"]],
+                  "explanation": "Você digitou “base = 10” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-aq-a-7-3",
+                  "band": "arquiteto",
+                  "title": "Variáveis",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Isole o sinal de igual",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 3,
+                    "phrase": "areaTotal = 40"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-aq-a-7-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "areaTotal = 40"]],
+                  "explanation": "Você digitou “areaTotal = 40” na ordem certa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Digitação",
+      "objective": "Distinguir um identificador de seu valor.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

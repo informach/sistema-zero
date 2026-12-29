@@ -29,13 +29,15 @@ import {
   learningCreationInventoryFloors as floors,
   learningMoldaObjects as molda,
   learningPintaCausalObjects as pinta,
+  learningSonoraObjects as sonora,
   learningStudioSealedObjects as studio,
 } from './schema'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Tool = CanonicalObjectRetirementJob['tool']
 const LEASE_MS = 600_000
-const queue = (tool: Tool) => (tool === 'pinta' ? pinta : tool === 'studio' ? studio : molda)
+const queue = (tool: Tool) =>
+  tool === 'pinta' ? pinta : tool === 'studio' ? studio : tool === 'sonora' ? sonora : molda
 
 function eligible(tx: Tx, tool: Tool, now: Date, leaseExpiredBefore: Date) {
   const o = queue(tool)
@@ -180,7 +182,7 @@ export class DrizzleCanonicalCreationRetirementRepository
           accountId: string | null
           notBefore: Date
         }[] = []
-        for (const tool of ['pinta', 'studio', 'molda'] as const) {
+        for (const tool of ['pinta', 'studio', 'molda', 'sonora'] as const) {
           const o = queue(tool)
           const [candidate] = await tx
             .select({

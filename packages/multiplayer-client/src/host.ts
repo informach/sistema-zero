@@ -577,12 +577,23 @@ export async function createHostSession(config: HostSessionConfig): Promise<Host
     }
   }
 
-  async function close() {
-    if (done || closing) return
+  /**
+   * MP-45 (28/12/2026): quem pede para fechar enquanto a saída já está a caminho (o sinal da página
+   * abortou e a tela também chamou `close`) espera a MESMA saída. Antes, o segundo pedido voltava na
+   * hora e a página navegava com a saída consentida ainda na fila: o lugar ficava guardado 1 min
+   * como numa queda (o ensaio dos aparelhos viu isso no Firefox, na rede móvel fraca).
+   */
+  let leaving: Promise<void> | null = null
+  function close(): Promise<void> {
+    if (leaving) return leaving
+    if (done) return Promise.resolve()
     closing = true
-    const current = connection
-    if (current) await leaveWithin(current, true)
-    finish('left')
+    leaving = (async () => {
+      const current = connection
+      if (current) await leaveWithin(current, true)
+      finish('left')
+    })()
+    return leaving
   }
 
   attach(await connect())

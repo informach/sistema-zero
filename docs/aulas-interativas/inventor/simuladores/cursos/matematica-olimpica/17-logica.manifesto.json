@@ -1,0 +1,344 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-17-logica",
+  "title": "Pistas, certezas e contraexemplos",
+  "blocks": [
+    {
+      "key": "video-17-ideia",
+      "plannedVideo": "Título: O que a placa garante\n\nFala integral e direção visual no roteiro 17-logica.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-17-ideia-1",
+      "plannedVideo": "Título: Três testes ou um contraexemplo\n\nFala integral e direção visual no roteiro 17-logica.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nEm uma lista de ordens possíveis, retiro primeiro as que contradizem uma pista. Depois verifico se cada sobrevivente respeita também a outra."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: uma regra com todo vale para cada um daquele tipo e não diz nada dos outros.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Comece pelo plano: toque na placa e leia a regra.",
+                "hints": [
+                  "Leia a regra: ela fala de todo quadrado.",
+                  "O cartão é um quadrado. O que a regra diz dele?"
+                ],
+                "config": {
+                  "mechanic": "aula_con_pistas",
+                  "momento": 1,
+                  "regra": {
+                    "forma": "quadrado",
+                    "pintura": "liso"
+                  },
+                  "cartao": "quadrado",
+                  "plano": ["Ler a regra", "Olhar o cartão", "Concluir"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "A regra diz que todo quadrado é liso. Ela diz algo dos círculos?",
+                    "opcoes": ["Diz", "Não diz"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que ele tem que ser liso?",
+                    "itens": [
+                      "A regra vale para todo quadrado, e este é quadrado.",
+                      "A maioria dos cartões é lisa.",
+                      "Porque eu vi que era liso."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_pistas",
+                  "falas": [
+                    "Comece pelo plano: toque na placa e leia a regra.",
+                    "A regra: todo quadrado é liso. Agora toque no cartão.",
+                    "O cartão é um quadrado. Como ele é por dentro?",
+                    "Isso! Agora complete o registro: leve o desenho certo para a lacuna."
+                  ],
+                  "conclusao": {
+                    "certa": "liso",
+                    "erros": [
+                      {
+                        "valor": "listrado",
+                        "fala": "Listrado não pode: a regra vale para todo quadrado."
+                      },
+                      {
+                        "valor": "nao",
+                        "fala": "Dá para saber, sim. Releia a regra: ela vale para todo quadrado."
+                      }
+                    ]
+                  },
+                  "desenho": {
+                    "certa": "liso",
+                    "erros": [
+                      {
+                        "valor": "listrado",
+                        "fala": "Listrado não pode: o cartão é quadrado, e todo quadrado é liso."
+                      }
+                    ]
+                  },
+                  "explanation": "Isso! A regra vale para todo quadrado: esse cartão é liso.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Isso! A regra vale para todo quadrado: esse cartão é liso.",
+                      "Maioria não garante. A regra sobre todo quadrado garante.",
+                      "O cartão estava virado: quem garante é a regra."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: para derrubar uma conclusão, basta um contraexemplo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Um cartão é listrado. Precisa ser círculo? Monte cartões e teste a regra.",
+                "hints": [
+                  "Monte cartões listrados de várias formas e veja a tabela.",
+                  "Monte um cartão listrado de outra forma. Ele quebra a regra?"
+                ],
+                "config": {
+                  "mechanic": "aula_con_pistas",
+                  "momento": 2,
+                  "regra": {
+                    "forma": "circulo",
+                    "pintura": "listrado"
+                  },
+                  "respostaPorRazao": true,
+                  "plano": ["Montar cartões", "Conferir a regra", "Por quê?"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "Todo círculo é listrado. Isso obriga todo cartão listrado a ser círculo?",
+                    "opcoes": ["Precisa", "Não precisa"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que não precisa?",
+                    "itens": [
+                      "A regra diz que todo listrado é círculo.",
+                      "Fiz três cartões e nenhum quebrou a regra.",
+                      "Um triângulo listrado respeita a regra e não é círculo."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_pistas",
+                  "falas": [
+                    "Um cartão é listrado. Precisa ser círculo? Monte cartões e teste a regra."
+                  ],
+                  "dica": "Teste outras formas listradas.",
+                  "explanation": "Não precisa! Um triângulo listrado respeita a regra e não é círculo.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 2,
+                    "falas": [
+                      "A regra é ao contrário: todo círculo é listrado.",
+                      "Testes não bastam. Um contraexemplo basta: o triângulo listrado.",
+                      "Não precisa! Um triângulo listrado respeita a regra e não é círculo."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "A tabela de suspeitos",
+              "rever": "Leia cada sequência da esquerda para a direita.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Filtre as ordens em que A vem antes de B. Compare os testes antes de concluir.",
+                "hints": ["Leia cada sequência da esquerda para a direita."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-2-17-3",
+                  "band": "inventor",
+                  "title": "A tabela de suspeitos",
+                  "goal": "Filtre as ordens em que A vem antes de B. Compare os testes antes de concluir.",
+                  "help": "Leia cada sequência da esquerda para a direita.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que uma ordem sobreviveu?",
+                      "choices": ["Era comum às duas listas", "Apareceu em apenas uma lista"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Laboratório",
+                      "say": "Filtre as ordens em que A vem antes de B. Use Testar.",
+                      "tip": "Leia cada sequência da esquerda para a direita.",
+                      "done": [
+                        {
+                          "key": "ensaio:0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Laboratório",
+                      "say": "Confira B antes de C separadamente. Use Testar.",
+                      "tip": "Leia cada sequência da esquerda para a direita.",
+                      "done": [
+                        {
+                          "key": "ensaio:1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 3",
+                      "app": "Laboratório",
+                      "say": "Aplique as duas pistas ao mesmo tempo. Use Testar.",
+                      "tip": "Leia cada sequência da esquerda para a direita.",
+                      "done": [
+                        {
+                          "key": "ensaio:2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Leia cada sequência da esquerda para a direita.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "pistas"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-2-17-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:0",
+                      "accept": ["sim"],
+                      "hint": "Filtre as ordens em que A vem antes de B."
+                    },
+                    {
+                      "key": "ensaio:1",
+                      "accept": ["sim"],
+                      "hint": "Confira B antes de C separadamente."
+                    },
+                    {
+                      "key": "ensaio:2",
+                      "accept": ["sim"],
+                      "hint": "Aplique as duas pistas ao mesmo tempo."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Era comum às duas listas"],
+                      "hint": "Leia cada sequência da esquerda para a direita."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "0"],
+                    ["ensaiar", "1"],
+                    ["ensaiar", "2"],
+                    ["campo:fim", "Era comum às duas listas"]
+                  ],
+                  "explanation": "A interseção dos filtros identifica o que satisfaz todas as pistas."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-17-conferir",
+      "plannedVideo": "Título: Olho no raciocínio: a seta ao contrário\n\nFala integral e direção visual no roteiro 17-logica.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O que a placa garante",
+      "objective": "Tirar de uma regra com todo só o que ela garante, sem usá-la ao contrário, e derrubar uma conclusão com um contraexemplo, sabendo que vários testes favoráveis não bastam.",
+      "intent": "explanation",
+      "blockKeys": ["video-17-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-17-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Três testes ou um contraexemplo",
+      "objective": "Tirar de uma regra com todo só o que ela garante, sem usá-la ao contrário, e derrubar uma conclusão com um contraexemplo, sabendo que vários testes favoráveis não bastam.",
+      "intent": "explanation",
+      "blockKeys": ["video-17-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-17-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Tirar de uma regra com todo só o que ela garante, sem usá-la ao contrário, e derrubar uma conclusão com um contraexemplo, sabendo que vários testes favoráveis não bastam.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no raciocínio: a seta ao contrário",
+      "objective": "Tirar de uma regra com todo só o que ela garante, sem usá-la ao contrário, e derrubar uma conclusão com um contraexemplo, sabendo que vários testes favoráveis não bastam.",
+      "intent": "explanation",
+      "blockKeys": ["video-17-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-17-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "video-17-ideia-2",
+    "video-17-ideia-3",
+    "video-17-ideia-4",
+    "video-17-ideia-5"
+  ]
+}

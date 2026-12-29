@@ -1,0 +1,231 @@
+{
+  "versao": 1,
+  "cenario": "mata-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 217,
+      "y": 154,
+      "escala": 1.12
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1722,
+      "y": 420,
+      "escala": 0.84
+    },
+    {
+      "id": "zappy",
+      "x": 1560,
+      "y": 64,
+      "escala": 0.58
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "mata-08-2-0",
+      "id": "mata-08-2-0",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "ate": "cada coisa é uma parte separada:",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-08-2-1",
+      "id": "mata-08-2-1",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "cada coisa é uma parte separada:",
+      "ate": "na imagem tudo vira uma camada só,",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-08-2-2",
+      "id": "mata-08-2-2",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "na imagem tudo vira uma camada só,",
+      "ate": "É como um bolo pronto:",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-08-2-3",
+      "id": "mata-08-2-3",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "a borracha apagou o número e um pedaço do sapo junto!",
+      "ate": "É como um bolo pronto:"
+    },
+    {
+      "arte": "mata-08-2-4",
+      "id": "mata-08-2-4",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "É como um bolo pronto:",
+      "ate": "quem é a receita e quem é o bolo? Aponte.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-08-2-5",
+      "id": "mata-08-2-5",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "quem é a receita e quem é o bolo? Aponte.",
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-08-2-6",
+      "id": "mata-08-2-6",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "o projeto é a receita, e a imagem é o bolo.",
+        "offset": 0.24
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      }
+    },
+    {
+      "arte": "mata-08-2-7",
+      "id": "mata-08-2-7",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "ate": "Desenhe a seta da placa, salve o projeto e exporte a imagem.",
+      "seca": true
+    },
+    {
+      "arte": "mata-08-2-8",
+      "id": "mata-08-2-8",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Desenhe a seta da placa, salve o projeto e exporte a imagem.",
+      "seca": true
+    },
+    {
+      "arte": "mata-08-2-9",
+      "id": "mata-08-2-9",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "salve o projeto",
+      "ate": "exporte a imagem"
+    },
+    {
+      "arte": "mata-08-2-10",
+      "id": "mata-08-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "exporte a imagem"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "mata-08-2-1",
+      "plano": "detalhe",
+      "zoom": 1.5,
+      "centroX": 960,
+      "centroY": 523,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "cada coisa é uma parte separada:",
+      "ate": "na imagem tudo vira uma camada só,",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "mata-08-2-8",
+      "plano": "detalhe",
+      "zoom": 1.49,
+      "centroX": 960,
+      "centroY": 523,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Desenhe a seta da placa, salve o projeto e exporte a imagem.",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": "a borracha apagou o número e um pedaço do sapo junto!",
+      "pose": "cara-preocupada",
+      "segundos": 1.45
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "o projeto é a receita, e a imagem é o bolo.",
+        "offset": 0.24
+      },
+      "pose": "apresentar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": "por que vale guardar os dois arquivos, e não só um?",
+      "pose": "pensar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": "quem é a receita e quem é o bolo? Aponte.",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A receita e o bolo",
+      "ilustracao": "mata-08-2-0"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "É só apagar a data da imagem com a borracha!",
+      "tomada": "fala-f18748b992b051fdd779aad3"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.21,
+    "efeitos": []
+  }
+}

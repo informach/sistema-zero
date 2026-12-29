@@ -1,5 +1,8 @@
 import { z } from 'zod'
 import { card, cardSolution } from '../../comum'
+import { tipoOficina } from './experimentos'
+import { contratoFluxo } from './fluxograma'
+import { contratoLab } from './laboratorios'
 
 /** O contrato do computador das atividades: o que a missão traz, o que a criança fez e a resposta. */
 export const apps = [
@@ -18,6 +21,10 @@ export const apps = [
   'Banco',
   'Jornal',
   'Investimentos',
+  'Digitação',
+  'Geometria',
+  'Fluxograma',
+  'Oficina de Ideias',
 ] as const
 /** As cores do Desenho. O número pintado é a posição na lista da missão, a partir do 1. */
 export const CORES_DO_DESENHO = [
@@ -110,7 +117,7 @@ const field = z.object({
   choices: z.array(text).min(2).max(12),
   /** A figura de cada resposta, na mesma ordem. */
   art: z.array(arte).optional(),
-  /** Quem desenha as respostas é o programa aberto (o termômetro, a loja), e não a faixa de baixo. */
+  /** Quem desenha as respostas é o programa aberto (o termômetro, a loja, as páginas), e não a faixa de baixo. */
   inside: z.boolean().optional(),
 })
 
@@ -334,7 +341,7 @@ const schema = z.strictObject({
   title: text,
   goal: text,
   help: text,
-  apps: z.array(app).min(1).max(15),
+  apps: z.array(app).min(1).max(apps.length),
   files: z.array(file).max(18),
   pages: z.array(page).max(16),
   fields: z.array(field).max(8),
@@ -358,10 +365,41 @@ const schema = z.strictObject({
   /** Os passos da missão, com a fala e a dica de cada um. Sem eles, vale o pedido inteiro. */
   steps: z.array(passo).min(1).max(6).optional(),
   panel: painel.optional(),
+  /** Nível e rodada da prática avaliada, ambos contados a partir de 1. */
+  lab: contratoLab.optional(),
+  workshop: z
+    .union([
+      tipoOficina,
+      z
+        .strictObject({
+          round: z.number().int().min(1).max(5),
+          scenario: z.number().int().min(1).max(18).optional(),
+        })
+        .refine((v) => !v.scenario || v.round <= 3),
+    ])
+    .optional(),
+  flow: contratoFluxo.optional(),
+  treinoLivre: z.string().min(1).max(20).optional(),
+  montagemLivre: z.literal('arquiteto-basico').optional(),
+  typing: z
+    .strictObject({
+      level: z.number().int().min(1).max(4),
+      round: z.number().int().min(1).max(3),
+      /** Alvo da atividade. Sem ele, a rodada usa o treino livre da faixa. */
+      phrase: z
+        .string()
+        .min(1)
+        .max(20)
+        .regex(/^(?! |.* {2}|.* $)[a-záéíóúàãõâêôç0-9 .,;:!?$%()=+*<>/"'@]+$/i)
+        .optional(),
+    })
+    .optional(),
   /** As palavras prontas da busca. Na Faísca, com a figura no lugar da palavra. */
   words: z.array(item).max(6).optional(),
   /** Os nomes prontos para um arquivo, onde a criança ainda digita pouco. */
   names: z.array(curto).max(4).optional(),
+  /** A missão começa com a internet desligada. */
+  offline: z.boolean().optional(),
   draw: z
     .strictObject({
       colors: z.array(z.enum(CORES_DO_DESENHO)).min(2).max(5),
@@ -378,6 +416,7 @@ const schema = z.strictObject({
       title: curto.optional(),
       /** O começo de cada linha: "Vantagem:", "Cuidado:". */
       lines: z.array(curto).max(4).optional(),
+      sugestoes: z.array(text).max(4).optional(),
       /** Os pedaços da frase, fora de ordem, onde a criança monta em vez de digitar. */
       blocks: z.array(curto).min(2).max(5).optional(),
       /** O nome sugerido para o arquivo. */
@@ -410,6 +449,8 @@ export type AppDoComputador = (typeof apps)[number]
 
 const command = z.tuple([z.string().min(1).max(44), z.string().max(480)])
 export type Command = z.infer<typeof command>
+/** O limite de uma tentativa não se aplica aos arquivos pessoais da ferramenta. */
+export const acoesLivres = z.array(command)
 export const simPlay = z.strictObject({ mechanic, id, steps: z.array(command).max(240) }).readonly()
 export type SimPlay = z.infer<typeof simPlay>
 

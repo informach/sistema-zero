@@ -15,6 +15,7 @@ import {
   type TintaDoPc,
 } from '@sistemazero/ui/kids/computador'
 import { type ComponentProps, type ReactNode, useEffect, useRef } from 'react'
+import { desde } from '../kids'
 import { Figura } from './figura'
 import type { Programa } from './programas'
 
@@ -22,6 +23,9 @@ type PropsDaJanela = ComponentProps<typeof JanelaDoPrograma>
 
 /** O que cada programa recebe do computador. */
 export interface Tela {
+  historico?: readonly import('@sistemazero/core/activity-games/simulador').Command[]
+  perfilLivre?: string
+  bloqueada?: boolean
   c: SimConfig
   s: Machine
   faixa: AgeBand
@@ -56,18 +60,31 @@ export const Janela = ({
   ...resto
 }: { tela: Tela } & Pick<PropsDaJanela, 'children'> &
   Partial<Omit<PropsDaJanela, 'programa' | 'children'>>) => (
-  <JanelaDoPrograma programa={tela.programa} {...tela.janela} {...resto} />
+  <JanelaDoPrograma programa={tela.programa} {...tela.janela} {...resto}>
+    {tela.c.treinoLivre && tela.programa.id === tela.c.apps[0] && (
+      <button
+        type="button"
+        disabled={tela.bloqueada}
+        className="kz-resposta-do-pc"
+        onClick={() => tela.abrir('Digitação')}
+      >
+        Treino opcional · {tela.c.treinoLivre}
+      </button>
+    )}
+    {resto.children}
+  </JanelaDoPrograma>
 )
 
 export const semInternet = (s: Machine) => s.values.net === 'off'
 
 /* ── dinheiro e números ── */
 export const reais = (n: number) =>
-  `${n < 0 ? '- ' : ''}R$ ${Math.abs(n).toLocaleString('pt-BR', {
+  `${n < 0 ? '− ' : ''}R$ ${Math.abs(n).toLocaleString('pt-BR', {
     minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
     maximumFractionDigits: 2,
   })}`
-export const escrito = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 2 })
+export const escrito = (n: number) =>
+  n.toLocaleString('pt-BR', { maximumFractionDigits: 2 }).replace('-', '−')
 export const plural = (n: number, um: string, muitos: string) => `${n} ${n === 1 ? um : muitos}`
 
 /* ── o desenho em quadradinhos ── */
@@ -104,21 +121,31 @@ export const nomeDoLugar = (s: Machine, k: string) =>
         ? 'Lixeira'
         : (s.files.find((f) => f.id === k)?.name ?? 'Este PC')
 
+/** O arquivo que um programa mostra. O que foi para a Lixeira some dele também. */
+export const abertoEm = (s: Machine, onde: string) =>
+  s.files.find((f) => f.id === s.values[onde] && f.folder !== 'lixo')
+
 export function naTela(tela: Tela, f: MachineFile, escolhidos: readonly string[]): ArquivoNaTela {
   const { s, faixa, marcas } = tela
-  const itens = s.files.filter((x) => x.folder === f.id).length
+  const dentro = (arquivos: readonly { folder: string }[]) =>
+    arquivos.filter((x) => x.folder === f.id).length
+  const itens = dentro(s.files)
+  // A nota da pasta ("1 arquivo", "vazia") conta o começo: mexeu na pasta, quem conta é a tela.
+  const mexeu = f.kind === 'pasta' && itens !== dentro(tela.c.files ?? [])
   return {
     id: f.id,
     nome: f.name,
     tipo: f.kind,
     imagem: imagemDe(f, tintasDe(tela.c.draw?.colors ?? ['verde', 'azul', 'amarelo'])),
     nota:
-      f.note ??
-      (faixa === 'construtor' && f.folder !== 'lixo'
-        ? f.kind === 'pasta'
-          ? plural(itens, 'item', 'itens')
-          : NOME_DO_TIPO[f.kind]
-        : undefined),
+      (mexeu ? undefined : f.note) ??
+      (f.kind === 'pasta' && desde(faixa, 'construtor') && f.folder !== 'lixo'
+        ? itens
+          ? plural(itens, 'arquivo', 'arquivos')
+          : 'vazia'
+        : faixa === 'construtor' && f.folder !== 'lixo'
+          ? NOME_DO_TIPO[f.kind]
+          : undefined),
     escolhido: escolhidos.includes(f.id),
     novo: s.values.chegou === f.id && f.folder !== 'lixo',
     naNuvem: f.folder === 'nuvem',
@@ -168,3 +195,8 @@ export function useFocoAoNascer<T extends HTMLElement>() {
   }, [])
   return ref
 }
+
+export type TelaDaPratica = Pick<
+  Tela,
+  'c' | 's' | 'act' | 'faixa' | 'programa' | 'janela' | 'bloqueada' | 'perfilLivre'
+>

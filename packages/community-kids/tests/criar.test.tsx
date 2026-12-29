@@ -209,6 +209,12 @@ describe('a página', () => {
     }
   })
 
+  test('o Explorador encontra a pergunta e pode ouvi-la na primeira visita', () => {
+    criar('explorador')
+    expect(screen.getByRole('heading', { name: 'O que você quer fazer?' })).toBeTruthy()
+    expect(falaDoCriar('Frase.', abertas, 'explorador', true)).toContain('O que você quer fazer?')
+  })
+
   test('a leitura que falhou não vira primeira vez', () => {
     for (const props of [
       { criacoes: null, completo: false },
@@ -246,6 +252,22 @@ describe('a página', () => {
     expect(motivo({ id: 'pensa', estado: 'faixa', chega: 'Inventor' }, 'arquiteto')).toBe(
       'Chega na faixa Inventor.',
     )
+  })
+
+  test('o aviso da próxima faixa vem depois das criações, em uma linha da lista', () => {
+    criar('construtor', {
+      proximaFaixa: {
+        faixa: 'inventor',
+        titulo: 'Na faixa Inventor chegam mais coisas',
+        frase: 'A Ponte, que leva os blocos para o código.',
+      },
+    })
+    const aviso = screen.getByText(
+      'Na faixa Inventor chegam mais coisas: a Ponte, que leva os blocos para o código.',
+    )
+    const acervo = screen.getByRole('heading', { name: 'Minhas criações' })
+    expect(aviso.closest('li')).toBeTruthy()
+    expect(acervo.compareDocumentPosition(aviso) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
   test('a Ponte só aparece para quem a tem', () => {

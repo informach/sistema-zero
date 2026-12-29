@@ -1,4 +1,4 @@
-import { Upload } from 'lucide-react'
+import { Music, Upload } from 'lucide-react'
 import type { JSX } from 'react'
 import type { ProjectAsset } from '#core'
 import { Button } from '#ui'
@@ -20,6 +20,7 @@ export interface SoundsTabProps extends AssetsTabCommon {
   pgzero?: boolean
   /** Raylib too (sounds/ and music/), and the code opens them by path. */
   raylib?: boolean
+  onOpenSonora?: () => void
   onUpload: (role?: PgzeroAudioRole) => void
 }
 
@@ -34,6 +35,7 @@ export function SoundsTab({
   busy,
   pgzero = false,
   raylib = false,
+  onOpenSonora,
   onUpload,
   onRename,
   onDelete,
@@ -41,6 +43,18 @@ export function SoundsTab({
 }: SoundsTabProps): JSX.Element {
   return (
     <div className="flex flex-col gap-4">
+      {onOpenSonora ? (
+        <Button
+          variant="primary"
+          papel="projeto"
+          icone={Music}
+          size="sm"
+          disabled={busy}
+          onClick={onOpenSonora}
+        >
+          Trazer do Sonora
+        </Button>
+      ) : null}
       {allowUpload && (pgzero || raylib) ? (
         <div className="flex flex-col items-start gap-2">
           <div className="flex flex-wrap gap-2">

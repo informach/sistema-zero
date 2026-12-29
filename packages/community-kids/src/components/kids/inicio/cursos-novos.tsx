@@ -24,7 +24,7 @@ function Novidade({ faixa, course }: { faixa: AgeBand; course: MyCourseView }) {
   return (
     <section
       aria-labelledby="inicio-novidade"
-      className="kz-carta flex flex-wrap items-center gap-[calc(var(--fx-vao)*0.7)] p-[calc(var(--fx-vao)*0.5)]"
+      className="kz-novidade-inicio kz-carta flex flex-wrap items-center gap-[calc(var(--fx-vao)*0.7)] p-[calc(var(--fx-vao)*0.5)]"
     >
       <Foto
         src={course.coverImageUrl}
@@ -38,22 +38,24 @@ function Novidade({ faixa, course }: { faixa: AgeBand; course: MyCourseView }) {
         </h2>
         {!crianca && course.subtitle ? <p className="kz-apoio">{course.subtitle}</p> : null}
       </div>
-      <ZappyOuvirButton
-        textos={['Novidade!', course.title, crianca ? '' : (course.subtitle ?? '')]}
-        rotulo="Ouvir a novidade"
-        compacto
-      />
-      <Botao
-        papel="outro"
-        icone={Eye}
-        como={Link}
-        href={doInicio(course)}
-        prefetch={false}
-        aria-label={`Ver o curso ${course.title}`}
-        className="max-sm:flex-1"
-      >
-        {crianca ? 'Ver' : 'Ver o curso'}
-      </Botao>
+      <div className="kz-novidade-acoes contents">
+        <ZappyOuvirButton
+          textos={['Novidade!', course.title, crianca ? '' : (course.subtitle ?? '')]}
+          rotulo="Ouvir a novidade"
+          compacto
+        />
+        <Botao
+          papel="outro"
+          icone={Eye}
+          como={Link}
+          href={doInicio(course)}
+          prefetch={false}
+          aria-label={`Ver o curso ${course.title}`}
+          className={crianca ? 'max-sm:flex-1' : 'flex-none'}
+        >
+          {crianca ? 'Ver' : 'Ver o curso'}
+        </Botao>
+      </div>
     </section>
   )
 }

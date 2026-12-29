@@ -263,6 +263,8 @@ export const ESTADOS = {
   progresso: '#2fbf71',
   estrela: '#ffc02e',
   'estrela-vazia': '#74829b',
+  'conquista-pendente': '#f3f6fb',
+  'chave-desligada': '#8592ab',
   veu: '#5d6880',
   'acao-suave': '#eef3ff',
 } as const
@@ -306,6 +308,17 @@ export const DESTAQUES = {
   visionario: capas([230, 1.05, 0.8], [246, 1.15, 0.8]),
   realizador: capas([230, 1.05, 0.8], [246, 1.15, 0.8]),
 } satisfies Record<AgeBand, Capas>
+
+/** No celular a arte fica acima do texto, com a altura indicada nas pranchas de cada faixa. */
+export const ALTURA_DA_ARTE = {
+  faisca: { inicio: 190 },
+  explorador: { inicio: 200, aprender: 170, curso: 170 },
+  construtor: { inicio: 170, aprender: 170, curso: 170 },
+  inventor: { inicio: 170, aprender: 170, curso: 170 },
+  arquiteto: { inicio: 170, aprender: 170, curso: 170 },
+  visionario: { inicio: 170, aprender: 170, curso: 170 },
+  realizador: { inicio: 170, aprender: 170, curso: 170 },
+} satisfies Record<AgeBand, Partial<Record<keyof Capas, number>>>
 
 /** Em Criar, só estas três faixas têm a retomada colorida. As demais usam a linha compacta. */
 export const CAPA_CRIAR: Partial<Record<AgeBand, readonly [altura: number, largura: number]>> = {

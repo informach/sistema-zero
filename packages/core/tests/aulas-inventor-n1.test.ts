@@ -152,7 +152,7 @@ const PASSO: Readonly<
     festa: 'Não dá: 25 casas, de 2 em 2, sempre sobra 1.',
   },
   '7-1': {
-    prever: 'Os sinais voltam a tocar juntos antes de 1 minuto?',
+    prever: 'Um sinal toca a cada 12 s e o outro a cada 18 s. Coincidem de novo antes de 1 minuto?',
     previsao: 0,
     porque: 'Por que 36?',
     certo: 1,
@@ -187,13 +187,13 @@ const PASSO: Readonly<
   '8-2': {
     prever: 'Diferença 0: os dois números são iguais?',
     previsao: 0,
-    porque: 'Por que o maior é 4?',
+    porque: 'Por que cada barra vale 4?',
     certo: 1,
     errados: {
       0: 'Só com diferença 0. Com soma 7 e diferença 3, deu 5.',
       2: '8 é a soma dos dois juntos.',
     },
-    festa: 'O maior é 4: com diferença 0, os dois são iguais.',
+    festa: 'Cada barra vale 4. Juntas somam 8 e a diferença é 0.',
   },
   '21-1': {
     prever: 'Soma 11, diferença 1: os dois números são quase iguais?',
@@ -213,7 +213,7 @@ const PASSO: Readonly<
     certo: 1,
     errados: {
       0: '10 são as duas barras iguais; cada uma tem 5.',
-      2: 'O maior tem 4 a mais que o menor, não 2 a mais que a metade.',
+      2: 'A metade é 7. Se um ganha 2 e o outro perde 2, a diferença já é 4.',
     },
     festa: 'O maior é 9: 9 + 5 = 14 e 9 − 5 = 4.',
   },
@@ -770,8 +770,14 @@ describe('I08 e I21 · Duas barras', () => {
   })
 
   test('I08 M2: diferença 0, as barras já são iguais; 8 e 0 têm o seu porquê', () => {
-    erro(8, 2, {}, 'Agora somam 8 e a diferença é 0. Comece tirando a diferença.', ['etapa-1'])
-    erro(8, 2, { pedaco: 'fora' }, 'A diferença é 0: as barras já são iguais. Quanto é o maior?', [
+    erro(
+      8,
+      2,
+      {},
+      'Agora somam 8 e a diferença é 0. Toque em “Comparar barras” e descubra quanto vale cada uma.',
+      ['etapa-1'],
+    )
+    erro(8, 2, { pedaco: 'fora' }, 'A diferença é 0. As barras são iguais. Quanto vale cada uma?', [
       'etapa-2',
     ])
     erro(8, 2, { pedaco: 'fora', registro: [8] }, '8 é a soma dos dois.', ['lacuna-0'])

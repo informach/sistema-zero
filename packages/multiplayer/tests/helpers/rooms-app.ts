@@ -30,6 +30,7 @@ import {
 import type { MultiplayerActor } from '../../src/domain/actor'
 import type { CheckpointBlobStore } from '../../src/domain/ports/checkpoint-blob-store.port'
 import type { HostingPolicy } from '../../src/domain/ports/hosting-policy.port'
+import type { HostingRightsReader } from '../../src/domain/ports/hosting-rights.port'
 import type { PlayPeople } from '../../src/domain/ports/play-people.port'
 import type {
   PublicationVisibility,
@@ -265,6 +266,8 @@ export async function startRooms(
     members?: { readonly url: string; readonly token: string }
     /** MP-47: o apelido e a guarda (o Members de mentira dos testes do responsável). */
     people?: PlayPeople
+    /** MP-47/48 (28/12): o direito de abrir salas resolvido (o Members de mentira dos ensaios). */
+    hostingRights?: HostingRightsReader
     /** MP-54: o nó como a admissão por capacidade o vê (só para provar as defesas de baixo). */
     capacityNode?: MultiplayerOverrides['capacityNode']
     /**
@@ -347,6 +350,7 @@ export async function startRooms(
       kernel: options.kernel,
       checkpoints: options.checkpoints,
       ...(options.people ? { people: options.people } : {}),
+      ...(options.hostingRights ? { hostingRights: options.hostingRights } : {}),
       ...(options.budgets !== undefined ? { budgets: options.budgets } : {}),
       ...(options.capacityNode ? { capacityNode: options.capacityNode } : {}),
       ...(options.policy ? { policy: options.policy } : {}),

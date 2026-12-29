@@ -1,17 +1,26 @@
 import { defineExplorador, xnotYet, xok } from '../base'
 import { fatos, oQueFalta, passosDaMissao } from './conferencia'
 import { marcaDe, type SimConfig, simConfig, simPlay, simSolution } from './contrato'
+import { estatistico, geometrico } from './laboratorios'
 import { casasDoDesenho, coresDaMissao, iniciar, quantosSlides, reproduzir } from './maquina'
 import { painelDe } from './painel'
 
 export * from './busca'
 export * from './conferencia'
 export * from './contrato'
+export * from './digitacao'
+export * from './experimentos'
+export * from './fluxograma'
+export * from './laboratorios'
 export * from './maquina'
 export * from './painel'
 
 /** O Zappy, quando todos os passos já foram feitos. */
 export const PRONTO_PARA_CONFERIR = 'Pronto! Agora toque em Conferir.'
+
+/** A missão inteira é uma rodada de digitação. */
+const soDigitar = (c: SimConfig) =>
+  c.apps.length === 1 && c.apps[0] === 'Digitação' && c.typing !== undefined
 
 type Falha = [string[], string]
 const LUGARES = ['pc', 'lixo', 'nuvem']
@@ -32,12 +41,13 @@ function programaDoPainel(c: SimConfig): SimConfig['apps'][number] | null {
 
 function problemaDoPainel(c: SimConfig): Falha | null {
   const p = c.panel
-  if (!p) return null
   const pergunta = c.fields.find((f) => f.inside)
   const respostas = (n: number): Falha | null =>
     pergunta && pergunta.choices.length !== n
       ? [['fields'], 'A pergunta de dentro do programa precisa de uma resposta por desenho.']
       : null
+  // Sem painel, quem responde são as páginas, lado a lado no Navegador.
+  if (!p) return respostas(c.apps.includes('Navegador') ? c.pages.length : 0)
   switch (p.tipo) {
     case 'clima':
       if (p.modo === 'faixas' && p.dias.some((d) => d.min === undefined || d.max === undefined))
@@ -92,6 +102,29 @@ export const simLogica = defineExplorador(
     configIssue(c) {
       if (new Set(c.apps).size !== c.apps.length || c.data.some((x) => !Number.isFinite(x)))
         return [['apps'], 'Revise os aplicativos.']
+      if (
+        c.lab &&
+        c.apps[0] !==
+          (geometrico(c.lab) ? 'Geometria' : estatistico(c.lab) ? 'Planilha' : 'Laboratório')
+      )
+        return [['apps'], 'Selecione o aplicativo correspondente ao laboratório.']
+      if (c.treinoLivre && c.typing)
+        return [['typing'], 'O treino livre e a digitação avaliada usam modos diferentes.']
+      if (c.apps.includes('Fluxograma') !== Boolean(c.flow))
+        return [['flow'], 'Inclua o programa e as entradas do fluxograma juntos.']
+      if (typeof c.workshop === 'object' && c.workshop.round > 3 && c.band !== 'arquiteto')
+        return [['workshop'], 'Pedido exclusivo do Arquiteto.']
+      if (c.lab && (c.flow || c.workshop))
+        return [['lab'], 'Escolha apenas um ambiente por missão.']
+      if (c.typing && !c.apps.includes('Digitação'))
+        return [['apps'], 'Inclua o aplicativo Digitação.']
+      if (typeof c.workshop === 'object' && !c.apps.includes('Oficina de Ideias'))
+        return [['apps'], 'Inclua a Oficina de Ideias.']
+      const alvo = c.typing?.phrase
+      if (alvo && c.band === 'faisca' && !/^(?:[aeiou]+|[123]+)$/.test(alvo))
+        return [['typing', 'phrase'], 'Use apenas vogais ou apenas os números de 1 a 3.']
+      if (alvo && c.band === 'explorador' && alvo !== alvo.toLowerCase())
+        return [['typing', 'phrase'], 'Use letras minúsculas.']
       if (!c.panel) {
         if (
           c.model === 'temperatura' &&
@@ -173,7 +206,9 @@ export const simLogica = defineExplorador(
       p.id !== c.id || JSON.stringify(p).length > 7400 || !reproduzir(c, p.steps)
         ? 'A tentativa não pertence a este cenário.'
         : null,
-    hasCheckButton: () => true,
+    // Só uma frase para digitar: a última letra certa já confere.
+    hasCheckButton: (c) => !soDigitar(c),
+    decides: (c, antes, agora) => soDigitar(c) && agora.steps.length > antes.steps.length,
     answered: (_, p) => p.steps.length > 0,
     evaluate(c, s, p) {
       const estado = reproduzir(c, p.steps)

@@ -66,7 +66,7 @@ export class ConfirmSubscriptionPeriodService {
         charge.amountInCents !== payment.amount.amountInCents
       )
         throw new Error('Divergent source')
-      proof = await this.periods.resolve(subscription, payment.providerPaymentId)
+      proof = await this.periods.resolvePaid(subscription, payment.providerPaymentId, this.payments)
     } catch {
       throw new ValidationError(
         'Não foi possível confirmar o período na operadora. Nenhuma concessão foi realizada.',

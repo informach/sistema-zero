@@ -44,7 +44,17 @@ export interface CreatePixChargeOutput {
   expiresAt?: Date
 }
 
-export type ProviderChargeStatus = 'PENDING' | 'PAID' | 'FAILED' | 'EXPIRED' | 'REFUNDED'
+/**
+ * `CONTESTED` (MP-13): a contestação no cartão (chargeback). Na Efí é um status FINAL da
+ * cobrança paga: o dinheiro saiu. Não é recusa (`FAILED`) nem o estorno nosso (`REFUNDED`).
+ */
+export type ProviderChargeStatus =
+  | 'PENDING'
+  | 'PAID'
+  | 'FAILED'
+  | 'EXPIRED'
+  | 'REFUNDED'
+  | 'CONTESTED'
 
 export interface ProviderCharge {
   providerPaymentId: string

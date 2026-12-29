@@ -38,7 +38,7 @@ export const N2_AULAS: AulasFaiscaDoGrupo = {
         plano: ['Andar até B', 'Os dois lados', 'A reta AB'],
         tema: TEMA_C,
         previsao: {
-          pergunta: 'A reta AB é menor que 12 + 16?',
+          pergunta: 'São 12 para o lado e 16 para cima. O caminho reto de A a B é menor que 28?',
           opcoes: ['Menor', 'Igual', 'Maior'],
         },
         porque: {
@@ -227,7 +227,7 @@ export const N2_AULAS: AulasFaiscaDoGrupo = {
         plano: ['O prisma', 'Encher', 'O volume'],
         tema: TEMA_D,
         previsao: {
-          pergunta: 'Base maior (48), mesma altura. O volume passa de 20?',
+          pergunta: 'Base de área 48 e altura 2. O volume da pirâmide passa de 20?',
           opcoes: ['Passa', 'Não passa'],
         },
         porque: {
@@ -286,7 +286,8 @@ export const N2_AULAS: AulasFaiscaDoGrupo = {
         plano: ['A 1ª retirada', 'A 2ª retirada', 'As duas'],
         tema: TEMA_D,
         previsao: {
-          pergunta: 'Tirar duas A seguidas é mais ou menos provável que tirar uma A?',
+          pergunta:
+            'Há 2 A e 5 B. Sem devolver, tirar duas A é mais ou menos provável que tirar uma?',
           opcoes: ['Mais', 'Menos'],
         },
         porque: {
@@ -352,7 +353,7 @@ export const N2_AULAS: AulasFaiscaDoGrupo = {
         plano: ['Tirar uma A', 'A 2ª retirada', 'As duas'],
         tema: TEMA_D,
         previsao: {
-          pergunta: '4 A e 4 B, metade de cada. A chance de duas A é 1/4?',
+          pergunta: 'Com 4 A e 4 B, sem devolver, a chance de duas A seguidas é 1/4?',
           opcoes: ['É 1/4', 'Menos que 1/4'],
         },
         porque: {

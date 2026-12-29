@@ -1,0 +1,1976 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica",
+  "key": "matematica-visionario-basico",
+  "contentVersion": 2,
+  "library": {
+    "slug": "matematica-visionario-basico",
+    "title": "Matemática · Visionário · Básico",
+    "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Padrões Invisíveis",
+      "invitation": "Funções, progressões e chances escondem uma regra. Encontre antes de calcular.",
+      "label": "Matemática · 1 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "vs.lab.1.0.0",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 1 · A maior área",
+        "description": "Formatos com a mesma grade, escala, densidade e contagem em uma malha.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Usar a área como função dos lados, achar o máximo e contar com método, sem listar tudo.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"A maior área\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Com uma divisória\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Mais de um, menos do outro\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT503",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Com 20 passos de volta, que retângulo da sala tem mais espaço? Meça dois e compare."
+        ],
+        "professionalGuidance": [
+          "Rodada 1: A maior área. Com 28 metros de grade, teste quatro formatos e descreva o que acontece com a área. → A área é 49 menos o quadrado do quanto você se afasta do 7: tira 1, 4, 9, 16. Por isso o quadrado dá o máximo.",
+          "Rodada 2: Com uma divisória. São 36 m de grade para a volta e para uma divisória de cima a baixo, no meio. Monte a planta de 9 m por 6 m. → Com a divisória, o melhor não é o quadrado: 9 por 6 dá 54 m². No máximo, a grade se divide ao meio: 18 na largura, 18 na altura.",
+          "Rodada 3: Mais de um, menos do outro. O estande de 5 m por 5 m vai mudar: um lado cresce 20% e o outro diminui 20%. Teste 5 por 5 e 6 por 4. → De 25 para 24 m²: 1 em 25, ou 4%. Na conta, 1,2 × 0,8 = 0,96. Subir e descer 20% não volta ao mesmo lugar."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A maior área",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Com 28 metros de grade, teste quatro formatos e descreva o que acontece com a área.",
+                    "hints": [
+                      "A volta não muda. Compare a área de cada linha com a da linha de cima."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-0-0",
+                      "band": "visionario",
+                      "title": "A maior área",
+                      "goal": "Com 28 metros de grade, teste quatro formatos e descreva o que acontece com a área.",
+                      "help": "A volta não muda. Compare a área de cada linha com a da linha de cima.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quando a área fica maior?",
+                          "choices": [
+                            "Quando os lados são iguais",
+                            "Quando um lado é bem comprido",
+                            "Tanto faz o formato"
+                          ]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "As áreas são 49, 48, 45 e 40. Seguindo o padrão, qual é a de 11 m por 3 m?",
+                          "choices": ["33 m²", "35 m²", "39 m²"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Testar 10 por 4",
+                          "app": "Laboratório",
+                          "say": "Monte uma área de 10 por 4 e guarde na lista.",
+                          "tip": "Acerte a largura e a altura. Depois, toque em Guardar este teste.",
+                          "done": [
+                            {
+                              "key": "testou:10x4"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Testar 9 por 5",
+                          "app": "Laboratório",
+                          "say": "Agora monte 9 por 5 e guarde também.",
+                          "tip": "Mude os dois lados antes de guardar.",
+                          "done": [
+                            {
+                              "key": "testou:10x4"
+                            },
+                            {
+                              "key": "testou:9x5"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Testar 8 por 6",
+                          "app": "Laboratório",
+                          "say": "Agora monte 8 por 6 e guarde também.",
+                          "tip": "Mude os dois lados antes de guardar.",
+                          "done": [
+                            {
+                              "key": "testou:10x4"
+                            },
+                            {
+                              "key": "testou:9x5"
+                            },
+                            {
+                              "key": "testou:8x6"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Testar 7 por 7",
+                          "app": "Laboratório",
+                          "say": "Agora monte 7 por 7 e guarde também.",
+                          "tip": "Mude os dois lados antes de guardar.",
+                          "done": [
+                            {
+                              "key": "testou:10x4"
+                            },
+                            {
+                              "key": "testou:9x5"
+                            },
+                            {
+                              "key": "testou:8x6"
+                            },
+                            {
+                              "key": "testou:7x7"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Compare os formatos na lista e responda embaixo. São duas perguntas.",
+                          "tip": "Na lista, compare o formato mais comprido com o último que você guardou.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "canteiro",
+                        "modo": "medir",
+                        "colunas": 10,
+                        "linhas": 8,
+                        "unidade": "m",
+                        "testes": true
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-0-0",
+                      "rules": [
+                        {
+                          "key": "testou:10x4",
+                          "accept": ["sim"],
+                          "hint": "Falta guardar 10 por 4 na lista Já testei."
+                        },
+                        {
+                          "key": "testou:9x5",
+                          "accept": ["sim"],
+                          "hint": "Falta guardar 9 por 5 na lista Já testei."
+                        },
+                        {
+                          "key": "testou:8x6",
+                          "accept": ["sim"],
+                          "hint": "Falta guardar 8 por 6 na lista Já testei."
+                        },
+                        {
+                          "key": "testou:7x7",
+                          "accept": ["sim"],
+                          "hint": "Falta guardar 7 por 7 na lista Já testei."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Quando os lados são iguais"],
+                          "hint": "Na lista, compare o formato mais comprido com o último que você guardou.",
+                          "when": [
+                            {
+                              "is": "Quando um lado é bem comprido",
+                              "say": "O de 10 por 4 é o mais comprido. Veja a área dele na lista."
+                            },
+                            {
+                              "is": "Tanto faz o formato",
+                              "say": "A volta é a mesma nos quatro. As áreas são?"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["33 m²"],
+                          "hint": "De 49 para 48 cai 1. De 48 para 45 cai 3. De 45 para 40 cai 5.",
+                          "when": [
+                            {
+                              "is": "35 m²",
+                              "say": "Você tirou 5 de novo. A queda também cresce: 1, 3, 5…"
+                            },
+                            {
+                              "is": "39 m²",
+                              "say": "Você tirou 1. Essa foi só a primeira queda."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["lado", "10"],
+                        ["altura", "4"],
+                        ["teste", "sim"],
+                        ["lado", "9"],
+                        ["altura", "5"],
+                        ["teste", "sim"],
+                        ["lado", "8"],
+                        ["altura", "6"],
+                        ["teste", "sim"],
+                        ["lado", "7"],
+                        ["altura", "7"],
+                        ["teste", "sim"],
+                        ["campo:fim", "Quando os lados são iguais"],
+                        ["campo:p1", "33 m²"]
+                      ],
+                      "explanation": "A área é 49 menos o quadrado do quanto você se afasta do 7: tira 1, 4, 9, 16. Por isso o quadrado dá o máximo."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-formas-transformacoes",
+                  "problemFamilyKey": "vs:lab:1-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.1.0.0:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Com uma divisória",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "São 36 m de grade para a volta e para uma divisória de cima a baixo, no meio. Monte a planta de 9 m por 6 m.",
+                    "hints": ["A altura aparece três vezes na grade: dois lados e a divisória."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-0-1",
+                      "band": "visionario",
+                      "title": "Com uma divisória",
+                      "goal": "São 36 m de grade para a volta e para uma divisória de cima a baixo, no meio. Monte a planta de 9 m por 6 m.",
+                      "help": "A altura aparece três vezes na grade: dois lados e a divisória.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantos metros de grade essa planta usa, com a divisória?",
+                          "choices": ["30 m", "36 m", "54 m"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "A planta de 6 m por 8 m usa os mesmos 36 m. Qual tem mais espaço, e quanto a mais?",
+                          "choices": [
+                            "9 por 6, com 6 m² a mais",
+                            "6 por 8, com 6 m² a mais",
+                            "As duas são iguais"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Acertar a largura",
+                          "app": "Laboratório",
+                          "say": "Comece pela largura: 9.",
+                          "tip": "A largura é o lado deitado. Use o mais e o menos.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "9"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Acertar a altura",
+                          "app": "Laboratório",
+                          "say": "Agora a altura: 6.",
+                          "tip": "A altura é o lado em pé. Cada toque no mais põe outra fileira igual.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "9"
+                            },
+                            {
+                              "key": "altura",
+                              "is": "6"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia as medidas ao lado da malha e responda embaixo. São duas perguntas.",
+                          "tip": "O perímetro da tela conta só a volta. O que falta somar?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "canteiro",
+                        "modo": "medir",
+                        "colunas": 10,
+                        "linhas": 8,
+                        "unidade": "m"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-0-1",
+                      "rules": [
+                        {
+                          "key": "lado",
+                          "accept": ["9"],
+                          "hint": "A largura precisa ser 9."
+                        },
+                        {
+                          "key": "altura",
+                          "accept": ["6"],
+                          "hint": "A altura precisa ser 6."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["36 m"],
+                          "hint": "O perímetro da tela conta só a volta. O que falta somar?",
+                          "when": [
+                            {
+                              "is": "30 m",
+                              "say": "Trinta é só a volta. A divisória mede o mesmo que a altura."
+                            },
+                            {
+                              "is": "54 m",
+                              "say": "Cinquenta e quatro é a área, em metros quadrados."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["9 por 6, com 6 m² a mais"],
+                          "hint": "Calcule a área de 6 por 8 e compare com a que está na tela.",
+                          "when": [
+                            {
+                              "is": "6 por 8, com 6 m² a mais",
+                              "say": "Confira as duas áreas. A de 6 por 8 dá 48."
+                            },
+                            {
+                              "is": "As duas são iguais",
+                              "say": "A grade é igual. A área, não: compare 9 × 6 com 6 × 8."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["lado", "9"],
+                        ["altura", "6"],
+                        ["campo:fim", "36 m"],
+                        ["campo:p1", "9 por 6, com 6 m² a mais"]
+                      ],
+                      "explanation": "Com a divisória, o melhor não é o quadrado: 9 por 6 dá 54 m². No máximo, a grade se divide ao meio: 18 na largura, 18 na altura."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-formas-transformacoes",
+                  "problemFamilyKey": "vs:lab:1-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.1.0.0:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Mais de um, menos do outro",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O estande de 5 m por 5 m vai mudar: um lado cresce 20% e o outro diminui 20%. Teste 5 por 5 e 6 por 4.",
+                    "hints": [
+                      "Os 20% que entram e os 20% que saem não contam sobre a mesma coisa."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-0-2",
+                      "band": "visionario",
+                      "title": "Mais de um, menos do outro",
+                      "goal": "O estande de 5 m por 5 m vai mudar: um lado cresce 20% e o outro diminui 20%. Teste 5 por 5 e 6 por 4.",
+                      "help": "Os 20% que entram e os 20% que saem não contam sobre a mesma coisa.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O que acontece com a área?",
+                          "choices": ["Fica igual", "Diminui 4%", "Diminui 20%"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Testar 5 por 5",
+                          "app": "Laboratório",
+                          "say": "Monte o estande de 5 por 5 e guarde na lista.",
+                          "tip": "Acerte a largura e a altura. Depois, toque em Guardar este teste.",
+                          "done": [
+                            {
+                              "key": "testou:5x5"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Testar 6 por 4",
+                          "app": "Laboratório",
+                          "say": "Agora monte 6 por 4 e guarde também.",
+                          "tip": "Mude os dois lados antes de guardar.",
+                          "done": [
+                            {
+                              "key": "testou:5x5"
+                            },
+                            {
+                              "key": "testou:6x4"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Compare os formatos na lista e responda embaixo.",
+                          "tip": "Quantos metros quadrados a área perdeu? Compare com a área de antes.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "canteiro",
+                        "modo": "medir",
+                        "colunas": 10,
+                        "linhas": 8,
+                        "unidade": "m",
+                        "testes": true
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-0-2",
+                      "rules": [
+                        {
+                          "key": "testou:5x5",
+                          "accept": ["sim"],
+                          "hint": "Falta guardar 5 por 5 na lista Já testei."
+                        },
+                        {
+                          "key": "testou:6x4",
+                          "accept": ["sim"],
+                          "hint": "Falta guardar 6 por 4 na lista Já testei."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Diminui 4%"],
+                          "hint": "Quantos metros quadrados a área perdeu? Compare com a área de antes.",
+                          "when": [
+                            {
+                              "is": "Fica igual",
+                              "say": "A volta fica igual. Olhe a coluna da área."
+                            },
+                            {
+                              "is": "Diminui 20%",
+                              "say": "Vinte por cento de 25 seriam 5 m². A área perdeu menos."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["lado", "5"],
+                        ["altura", "5"],
+                        ["teste", "sim"],
+                        ["lado", "6"],
+                        ["altura", "4"],
+                        ["teste", "sim"],
+                        ["campo:fim", "Diminui 4%"]
+                      ],
+                      "explanation": "De 25 para 24 m²: 1 em 25, ou 4%. Na conta, 1,2 × 0,8 = 0,96. Subir e descer 20% não volta ao mesmo lugar."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-formas-transformacoes",
+                  "problemFamilyKey": "vs:lab:1-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.1.0.0:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 12,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "A maior área",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Usar a área como função dos lados, achar o máximo e contar com método, sem listar tudo.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "vs.lab.1.0.0",
+          "skillKeys": ["ma-formas-transformacoes"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 12,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "vs.lab.1.0.1",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 2 · Temperatura em série",
+        "description": "Média, variação, taxa por hora, tendência e desvio padrão nos dados do tempo.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Escolher a medida que responde à pergunta e saber até onde uma previsão pode ir.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Temperatura em série\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Quanto esfria por hora?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"A distância da média\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT316",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Anote a máxima prevista de cinco dias. A que distância da média fica cada um?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: Temperatura em série. Compare a variação e a média dos cinco dias. As duas medidas contam a mesma história? → Os cinco dias têm média 21, mas a variação vai de 2 a 14 graus. Uma média sozinha esconde o quanto os dados se espalham.",
+          "Rodada 2: Quanto esfria por hora?. A máxima foi às 14 h e a mínima, às 20 h. Descubra em que dia o calor caiu mais rápido e use essa queda para prever. → Domingo perdeu 15 graus em 6 horas: 2,5 por hora. Às 22 h seriam 4. A previsão vale por perto: a queda não segue reta a noite toda.",
+          "Rodada 3: A distância da média. As máximas de cinco dias têm média 24. Descubra a que distância dessa média os dias ficam, em geral. → As distâncias somam 12 em 5 dias: 2,4 graus. É o desvio médio: diz o quanto um dia comum se afasta da média."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Temperatura em série",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Compare a variação e a média dos cinco dias. As duas medidas contam a mesma história?",
+                    "hints": [
+                      "A média fica no meio da mínima e da máxima. A variação é a distância entre elas."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-1-0",
+                      "band": "visionario",
+                      "title": "Temperatura em série",
+                      "goal": "Compare a variação e a média dos cinco dias. As duas medidas contam a mesma história?",
+                      "help": "A média fica no meio da mínima e da máxima. A variação é a distância entre elas.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O que os dados mostram?",
+                          "choices": [
+                            "A média é igual, a variação não",
+                            "Os dias foram iguais",
+                            "A variação é igual, a média não"
+                          ]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Que dia pede só uma roupa, da manhã à noite?",
+                          "choices": ["Segunda", "Quarta", "Sexta"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Abrir cada dia",
+                          "app": "Laboratório",
+                          "say": "Toque em cada nome e leia a mínima, a máxima e a variação.",
+                          "tip": "Os nomes ficam no alto do laboratório. Passe por todos antes de decidir.",
+                          "done": [
+                            {
+                              "key": "linha:0"
+                            },
+                            {
+                              "key": "linha:1"
+                            },
+                            {
+                              "key": "linha:2"
+                            },
+                            {
+                              "key": "linha:3"
+                            },
+                            {
+                              "key": "linha:4"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Decidir e responder",
+                          "say": "Deixe aberto o dia que mais variou. Depois, responda embaixo.",
+                          "tip": "Abra a quarta e a sexta. Compare as duas medidas de cada uma.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "clima",
+                        "modo": "faixas",
+                        "dias": [
+                          {
+                            "nome": "Segunda",
+                            "min": 16,
+                            "max": 26
+                          },
+                          {
+                            "nome": "Terça",
+                            "min": 19,
+                            "max": 23
+                          },
+                          {
+                            "nome": "Quarta",
+                            "min": 14,
+                            "max": 28
+                          },
+                          {
+                            "nome": "Quinta",
+                            "min": 18,
+                            "max": 24
+                          },
+                          {
+                            "nome": "Sexta",
+                            "min": 20,
+                            "max": 22
+                          }
+                        ],
+                        "media": true
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-1-0",
+                      "rules": [
+                        {
+                          "key": "linha:0",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Segunda."
+                        },
+                        {
+                          "key": "linha:1",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Terça."
+                        },
+                        {
+                          "key": "linha:2",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Quarta."
+                        },
+                        {
+                          "key": "linha:3",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Quinta."
+                        },
+                        {
+                          "key": "linha:4",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Sexta."
+                        },
+                        {
+                          "key": "linha",
+                          "accept": ["2"],
+                          "hint": "Há um dia com uma distância maior entre a mínima e a máxima."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["A média é igual, a variação não"],
+                          "hint": "Abra a quarta e a sexta. Compare as duas medidas de cada uma.",
+                          "when": [
+                            {
+                              "is": "Os dias foram iguais",
+                              "say": "A média foi. Olhe a mínima e a máxima de quarta e de sexta."
+                            },
+                            {
+                              "is": "A variação é igual, a média não",
+                              "say": "Está trocado. Veja qual das duas medidas se repete."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["Sexta"],
+                          "hint": "Procure o dia em que a temperatura quase não sai do lugar.",
+                          "when": [
+                            {
+                              "is": "Segunda",
+                              "say": "Segunda foi de 16 a 26. Há um dia bem mais parado."
+                            },
+                            {
+                              "is": "Quarta",
+                              "say": "Quarta foi o dia que mais mudou."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["linha", "0"],
+                        ["linha", "1"],
+                        ["linha", "2"],
+                        ["linha", "3"],
+                        ["linha", "4"],
+                        ["linha", "2"],
+                        ["campo:fim", "A média é igual, a variação não"],
+                        ["campo:p1", "Sexta"]
+                      ],
+                      "explanation": "Os cinco dias têm média 21, mas a variação vai de 2 a 14 graus. Uma média sozinha esconde o quanto os dados se espalham."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "vs:lab:1-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.1.0.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Quanto esfria por hora?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A máxima foi às 14 h e a mínima, às 20 h. Descubra em que dia o calor caiu mais rápido e use essa queda para prever.",
+                    "hints": ["Taxa de variação é o quanto mudou dividido pelo tempo que levou."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-1-1",
+                      "band": "visionario",
+                      "title": "Quanto esfria por hora?",
+                      "goal": "A máxima foi às 14 h e a mínima, às 20 h. Descubra em que dia o calor caiu mais rápido e use essa queda para prever.",
+                      "help": "Taxa de variação é o quanto mudou dividido pelo tempo que levou.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Em média, quantos graus o domingo perdeu por hora?",
+                          "choices": ["1,5 grau", "2,5 graus", "15 graus"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Se continuar no mesmo ritmo, quanto fará às 22 h de domingo?",
+                          "choices": ["4 graus", "6,5 graus", "11,5 graus"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Abrir cada dia",
+                          "app": "Laboratório",
+                          "say": "Toque em cada nome e leia a mínima, a máxima e a variação.",
+                          "tip": "Os nomes ficam no alto do laboratório. Passe por todos antes de decidir.",
+                          "done": [
+                            {
+                              "key": "linha:0"
+                            },
+                            {
+                              "key": "linha:1"
+                            },
+                            {
+                              "key": "linha:2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Decidir e responder",
+                          "say": "Deixe aberto o dia que esfriou mais. Depois, responda embaixo.",
+                          "tip": "Das 14 às 20 h são 6 horas. Divida a queda por elas.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "clima",
+                        "modo": "faixas",
+                        "dias": [
+                          {
+                            "nome": "Sexta",
+                            "min": 13,
+                            "max": 25
+                          },
+                          {
+                            "nome": "Sábado",
+                            "min": 17,
+                            "max": 26
+                          },
+                          {
+                            "nome": "Domingo",
+                            "min": 9,
+                            "max": 24
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-1-1",
+                      "rules": [
+                        {
+                          "key": "linha:0",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Sexta."
+                        },
+                        {
+                          "key": "linha:1",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Sábado."
+                        },
+                        {
+                          "key": "linha:2",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Domingo."
+                        },
+                        {
+                          "key": "linha",
+                          "accept": ["2"],
+                          "hint": "Compare a variação dos três. A maior queda ainda não está aberta."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["2,5 graus"],
+                          "hint": "Das 14 às 20 h são 6 horas. Divida a queda por elas.",
+                          "when": [
+                            {
+                              "is": "1,5 grau",
+                              "say": "Essa é a taxa do sábado, que caiu 9 graus."
+                            },
+                            {
+                              "is": "15 graus",
+                              "say": "Quinze é a queda inteira, em 6 horas."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["4 graus"],
+                          "hint": "São mais 2 horas depois das 20 h. Quanto cai em 2 horas?",
+                          "when": [
+                            {
+                              "is": "6,5 graus",
+                              "say": "Você tirou só uma hora. Das 20 às 22 são duas."
+                            },
+                            {
+                              "is": "11,5 graus",
+                              "say": "Você somou. A temperatura está caindo."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["linha", "0"],
+                        ["linha", "1"],
+                        ["linha", "2"],
+                        ["linha", "2"],
+                        ["campo:fim", "2,5 graus"],
+                        ["campo:p1", "4 graus"]
+                      ],
+                      "explanation": "Domingo perdeu 15 graus em 6 horas: 2,5 por hora. Às 22 h seriam 4. A previsão vale por perto: a queda não segue reta a noite toda."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "vs:lab:1-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.1.0.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "A distância da média",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "As máximas de cinco dias têm média 24. Descubra a que distância dessa média os dias ficam, em geral.",
+                    "hints": [
+                      "Para cada dia, veja quantos graus faltam ou passam da média. Distância nunca é negativa."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-1-2",
+                      "band": "visionario",
+                      "title": "A distância da média",
+                      "goal": "As máximas de cinco dias têm média 24. Descubra a que distância dessa média os dias ficam, em geral.",
+                      "help": "Para cada dia, veja quantos graus faltam ou passam da média. Distância nunca é negativa.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Em média, a quantos graus de 24 ficam as máximas?",
+                          "choices": ["0 grau", "2,4 graus", "8 graus"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Abrir cada dia",
+                          "app": "Laboratório",
+                          "say": "Toque em cada nome e leia a mínima, a máxima e a variação.",
+                          "tip": "Os nomes ficam no alto do laboratório. Passe por todos antes de decidir.",
+                          "done": [
+                            {
+                              "key": "linha:0"
+                            },
+                            {
+                              "key": "linha:1"
+                            },
+                            {
+                              "key": "linha:2"
+                            },
+                            {
+                              "key": "linha:3"
+                            },
+                            {
+                              "key": "linha:4"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Decidir e responder",
+                          "say": "Deixe aberto o dia de máxima igual à média. Depois, responda embaixo.",
+                          "tip": "As distâncias são 4, 2, 0, 2 e 4. Some e divida pelos 5 dias.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "clima",
+                        "modo": "faixas",
+                        "dias": [
+                          {
+                            "nome": "Segunda",
+                            "min": 12,
+                            "max": 20
+                          },
+                          {
+                            "nome": "Terça",
+                            "min": 13,
+                            "max": 22
+                          },
+                          {
+                            "nome": "Quarta",
+                            "min": 15,
+                            "max": 24
+                          },
+                          {
+                            "nome": "Quinta",
+                            "min": 16,
+                            "max": 26
+                          },
+                          {
+                            "nome": "Sexta",
+                            "min": 17,
+                            "max": 28
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-1-2",
+                      "rules": [
+                        {
+                          "key": "linha:0",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Segunda."
+                        },
+                        {
+                          "key": "linha:1",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Terça."
+                        },
+                        {
+                          "key": "linha:2",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Quarta."
+                        },
+                        {
+                          "key": "linha:3",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Quinta."
+                        },
+                        {
+                          "key": "linha:4",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Sexta."
+                        },
+                        {
+                          "key": "linha",
+                          "accept": ["2"],
+                          "hint": "A média é 24. Procure o dia com essa máxima."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["2,4 graus"],
+                          "hint": "As distâncias são 4, 2, 0, 2 e 4. Some e divida pelos 5 dias.",
+                          "when": [
+                            {
+                              "is": "0 grau",
+                              "say": "Você deixou os dias frios cancelarem os quentes. Use a distância, sem sinal."
+                            },
+                            {
+                              "is": "8 graus",
+                              "say": "Oito é da mais baixa até a mais alta. A pergunta olha todos os dias."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["linha", "0"],
+                        ["linha", "1"],
+                        ["linha", "2"],
+                        ["linha", "3"],
+                        ["linha", "4"],
+                        ["linha", "2"],
+                        ["campo:fim", "2,4 graus"]
+                      ],
+                      "explanation": "As distâncias somam 12 em 5 dias: 2,4 graus. É o desvio médio: diz o quanto um dia comum se afasta da média."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "vs:lab:1-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.1.0.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 12,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "ma-dados-graficos",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Temperatura em série",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Escolher a medida que responde à pergunta e saber até onde uma previsão pode ir.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "vs.lab.1.0.1",
+          "skillKeys": ["ma-dados-graficos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 12,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "vs.lab.1.0.2",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 3 · A amostra do público",
+        "description": "Amostra, viés, margem de erro, chance e o que um total pode esconder.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Dizer o que uma pesquisa permite afirmar e o que ela não permite.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"A amostra do público\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Quantos de cada grupo?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"A pesquisa na saída do Lago\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT202",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Ache uma pesquisa em uma notícia. Quantas pessoas responderam, e quem ficou de fora?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: A amostra do público. Só 40 das 400 pessoas responderam. Estime o resultado e diga o que essa amostra permite afirmar. → Foram 18 de 40, ou 45%. Em 400 pessoas, cerca de 180. “Cerca de” faz diferença: outra amostra daria um número um pouco diferente.",
+          "Rodada 2: Quantos de cada grupo?. A equipe vai ouvir 60 pessoas e quer que a amostra tenha a mesma mistura do público. Some o público e divida a amostra. → São 600 pessoas e 60 entrevistas, 1 em cada 10: 30, 20 e 10. É a amostra estratificada: cada grupo pesa o que pesa no público.",
+          "Rodada 3: A pesquisa na saída do Lago. As 30 entrevistas foram feitas na saída do Palco Lago. Registre as últimas e decida se o resultado vale para o festival. → Foram 21 de 30, 70%, mas todos saíam do Lago. É uma amostra com viés: aumentar o número de respostas ali não resolve."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A amostra do público",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Só 40 das 400 pessoas responderam. Estime o resultado e diga o que essa amostra permite afirmar.",
+                    "hints": [
+                      "Uma amostra sorteada mostra uma ideia do total. Ela não conta o voto de quem não respondeu."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-2-0",
+                      "band": "visionario",
+                      "title": "A amostra do público",
+                      "goal": "Só 40 das 400 pessoas responderam. Estime o resultado e diga o que essa amostra permite afirmar.",
+                      "help": "Uma amostra sorteada mostra uma ideia do total. Ela não conta o voto de quem não respondeu.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O que dá para afirmar?",
+                          "choices": [
+                            "Cerca de 180 preferem o Principal",
+                            "180 pessoas votaram no Principal",
+                            "18 pessoas preferem o Principal"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Registrar os votos",
+                          "app": "Laboratório",
+                          "say": "Faltam 8 votos. Registre cada um na opção certa.",
+                          "tip": "Leia o nome em destaque. Vá um de cada vez até o fim.",
+                          "done": [
+                            {
+                              "key": "contou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Ver em porcentagem",
+                          "app": "Laboratório",
+                          "say": "Com todos os votos lá dentro, toque em Ver em porcentagem.",
+                          "tip": "O botão aparece embaixo das opções quando acabam os votos.",
+                          "done": [
+                            {
+                              "key": "contou"
+                            },
+                            {
+                              "key": "porcento"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Compare as barras e responda embaixo.",
+                          "tip": "Leve a porcentagem do Principal para as 400 pessoas. Depois, veja se é conta ou estimativa.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "votos",
+                        "modo": "barras",
+                        "opcoes": [
+                          {
+                            "nome": "Principal"
+                          },
+                          {
+                            "nome": "Lago"
+                          },
+                          {
+                            "nome": "Jardim"
+                          }
+                        ],
+                        "ja": [15, 11, 6],
+                        "fila": [
+                          {
+                            "opcao": 0
+                          },
+                          {
+                            "opcao": 1
+                          },
+                          {
+                            "opcao": 0
+                          },
+                          {
+                            "opcao": 2
+                          },
+                          {
+                            "opcao": 1
+                          },
+                          {
+                            "opcao": 0
+                          },
+                          {
+                            "opcao": 2
+                          },
+                          {
+                            "opcao": 1
+                          }
+                        ],
+                        "porcento": true
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-2-0",
+                      "rules": [
+                        {
+                          "key": "contou",
+                          "accept": ["sim"],
+                          "hint": "Ainda há votos para registrar."
+                        },
+                        {
+                          "key": "porcento",
+                          "accept": ["sim"],
+                          "hint": "Falta ver os votos em porcentagem."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Cerca de 180 preferem o Principal"],
+                          "hint": "Leve a porcentagem do Principal para as 400 pessoas. Depois, veja se é conta ou estimativa.",
+                          "when": [
+                            {
+                              "is": "180 pessoas votaram no Principal",
+                              "say": "Só 40 responderam. O número para as 400 é uma estimativa."
+                            },
+                            {
+                              "is": "18 pessoas preferem o Principal",
+                              "say": "Dezoito é na amostra. O público tem 400 pessoas."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["voto", "0"],
+                        ["voto", "1"],
+                        ["voto", "0"],
+                        ["voto", "2"],
+                        ["voto", "1"],
+                        ["voto", "0"],
+                        ["voto", "2"],
+                        ["voto", "1"],
+                        ["porcento", "sim"],
+                        ["campo:fim", "Cerca de 180 preferem o Principal"]
+                      ],
+                      "explanation": "Foram 18 de 40, ou 45%. Em 400 pessoas, cerca de 180. “Cerca de” faz diferença: outra amostra daria um número um pouco diferente."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "vs:lab:1-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.1.0.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Quantos de cada grupo?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A equipe vai ouvir 60 pessoas e quer que a amostra tenha a mesma mistura do público. Some o público e divida a amostra.",
+                    "hints": ["Cada grupo entra na amostra com a mesma parte que tem no público."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-2-1",
+                      "band": "visionario",
+                      "title": "Quantos de cada grupo?",
+                      "goal": "A equipe vai ouvir 60 pessoas e quer que a amostra tenha a mesma mistura do público. Some o público e divida a amostra.",
+                      "help": "Cada grupo entra na amostra com a mesma parte que tem no público.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantas pessoas de 18 a 59 anos ouvir, entre as 60?",
+                          "choices": ["10", "20", "30"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Por que não ouvir 20 de cada grupo?",
+                          "choices": [
+                            "O menor grupo pesaria demais",
+                            "Sairia mais caro",
+                            "Faltaria gente nos grupos"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Somar",
+                          "app": "Planilha",
+                          "say": "Toque em Somar para juntar os números da coluna.",
+                          "tip": "O resultado aparece embaixo da tabela.",
+                          "done": [
+                            {
+                              "key": "soma:usou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Fazer o gráfico",
+                          "app": "Planilha",
+                          "say": "Toque em Gráfico de barras e compare o tamanho delas.",
+                          "tip": "O botão fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "soma:usou"
+                            },
+                            {
+                              "key": "grafico",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo. São duas perguntas.",
+                          "tip": "Que parte do total é esse grupo? Ache a mesma parte de 60.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "O público do festival",
+                        "colunas": ["Grupo", "Pessoas"],
+                        "linhas": [
+                          {
+                            "nome": "Até 17 anos",
+                            "valores": [300]
+                          },
+                          {
+                            "nome": "18 a 59 anos",
+                            "valores": [200]
+                          },
+                          {
+                            "nome": "60 ou mais",
+                            "valores": [100]
+                          }
+                        ],
+                        "coluna": 1,
+                        "comandos": ["soma", "grafico"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-2-1",
+                      "rules": [
+                        {
+                          "key": "soma:usou",
+                          "accept": ["sim"],
+                          "hint": "Falta somar a coluna."
+                        },
+                        {
+                          "key": "grafico",
+                          "accept": ["2"],
+                          "hint": "Falta fazer o gráfico de barras."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["20"],
+                          "hint": "Que parte do total é esse grupo? Ache a mesma parte de 60.",
+                          "when": [
+                            {
+                              "is": "10",
+                              "say": "Dez é a parte de quem tem 60 ou mais."
+                            },
+                            {
+                              "is": "30",
+                              "say": "Trinta é a parte de quem tem até 17 anos."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["O menor grupo pesaria demais"],
+                          "hint": "Com 20 de cada, os três valem igual. No público, eles são iguais?",
+                          "when": [
+                            {
+                              "is": "Sairia mais caro",
+                              "say": "Nos dois jeitos são 60 entrevistas. Compare a mistura."
+                            },
+                            {
+                              "is": "Faltaria gente nos grupos",
+                              "say": "O menor grupo tem 100 pessoas. Compare a mistura."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["soma", "sim"],
+                        ["grafico", "2"],
+                        ["campo:fim", "20"],
+                        ["campo:p1", "O menor grupo pesaria demais"]
+                      ],
+                      "explanation": "São 600 pessoas e 60 entrevistas, 1 em cada 10: 30, 20 e 10. É a amostra estratificada: cada grupo pesa o que pesa no público."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "vs:lab:1-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.1.0.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "A pesquisa na saída do Lago",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "As 30 entrevistas foram feitas na saída do Palco Lago. Registre as últimas e decida se o resultado vale para o festival.",
+                    "hints": ["Antes de olhar o número, pergunte quem teve chance de responder."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-0-2-2",
+                      "band": "visionario",
+                      "title": "A pesquisa na saída do Lago",
+                      "goal": "As 30 entrevistas foram feitas na saída do Palco Lago. Registre as últimas e decida se o resultado vale para o festival.",
+                      "help": "Antes de olhar o número, pergunte quem teve chance de responder.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantos por cento escolheram o Lago?",
+                          "choices": ["21%", "60%", "70%"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Por que esse número não vale para o festival inteiro?",
+                          "choices": [
+                            "Só ouviu quem já estava no Lago",
+                            "São poucas opções",
+                            "A porcentagem está errada"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Registrar os votos",
+                          "app": "Laboratório",
+                          "say": "Faltam 5 votos. Registre cada um na opção certa.",
+                          "tip": "Leia o nome em destaque. Vá um de cada vez até o fim.",
+                          "done": [
+                            {
+                              "key": "contou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Ver em porcentagem",
+                          "app": "Laboratório",
+                          "say": "Com todos os votos lá dentro, toque em Ver em porcentagem.",
+                          "tip": "O botão aparece embaixo das opções quando acabam os votos.",
+                          "done": [
+                            {
+                              "key": "contou"
+                            },
+                            {
+                              "key": "porcento"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Compare as barras e responda embaixo. São duas perguntas.",
+                          "tip": "Foram 30 respostas. Que parte delas é do Lago?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "votos",
+                        "modo": "barras",
+                        "opcoes": [
+                          {
+                            "nome": "Principal"
+                          },
+                          {
+                            "nome": "Lago"
+                          },
+                          {
+                            "nome": "Jardim"
+                          }
+                        ],
+                        "ja": [5, 18, 2],
+                        "fila": [
+                          {
+                            "opcao": 1
+                          },
+                          {
+                            "opcao": 0
+                          },
+                          {
+                            "opcao": 1
+                          },
+                          {
+                            "opcao": 2
+                          },
+                          {
+                            "opcao": 1
+                          }
+                        ],
+                        "porcento": true
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-0-2-2",
+                      "rules": [
+                        {
+                          "key": "contou",
+                          "accept": ["sim"],
+                          "hint": "Ainda há votos para registrar."
+                        },
+                        {
+                          "key": "porcento",
+                          "accept": ["sim"],
+                          "hint": "Falta ver os votos em porcentagem."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["70%"],
+                          "hint": "Foram 30 respostas. Que parte delas é do Lago?",
+                          "when": [
+                            {
+                              "is": "21%",
+                              "say": "Vinte e um é o número de votos. O total é 30."
+                            },
+                            {
+                              "is": "60%",
+                              "say": "Isso conta só os 18 votos do começo. Você registrou mais."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["Só ouviu quem já estava no Lago"],
+                          "hint": "Onde os entrevistadores estavam? Quem não passou por ali?",
+                          "when": [
+                            {
+                              "is": "São poucas opções",
+                              "say": "Os três palcos estão lá. O problema é quem respondeu."
+                            },
+                            {
+                              "is": "A porcentagem está errada",
+                              "say": "A conta está certa. O problema vem antes dela."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["voto", "1"],
+                        ["voto", "0"],
+                        ["voto", "1"],
+                        ["voto", "2"],
+                        ["voto", "1"],
+                        ["porcento", "sim"],
+                        ["campo:fim", "70%"],
+                        ["campo:p1", "Só ouviu quem já estava no Lago"]
+                      ],
+                      "explanation": "Foram 21 de 30, 70%, mas todos saíam do Lago. É uma amostra com viés: aumentar o número de respostas ali não resolve."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "vs:lab:1-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.1.0.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 12,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "ma-dados-graficos",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "A amostra do público",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Dizer o que uma pesquisa permite afirmar e o que ela não permite.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "vs.lab.1.0.2",
+          "skillKeys": ["ma-dados-graficos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 12,
+            "to": 12
+          }
+        }
+      }
+    }
+  ]
+}

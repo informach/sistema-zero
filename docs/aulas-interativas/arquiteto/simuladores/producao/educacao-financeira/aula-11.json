@@ -1,0 +1,322 @@
+{
+  "aula": 11,
+  "titulo": "Emissores e proteções",
+  "manifesto": "cursos/educacao-financeira/aula-11.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[curious] A avó de Debinha abriu o aplicativo do banco e se assustou com tanta sigla: CDB, LCI, debênture, ação. E fez a pergunta que importa: afinal, com quem fica o meu dinheiro? É a pergunta certa. O aplicativo é só a vitrine, e ele pode mostrar produtos de empresas diferentes. O que decide é seguir a seta do dinheiro até quem emitiu o papel, o emissor.\n\n[confident, clear, unhurried voice] Quando a avó compra um CDB, ela empresta dinheiro ao banco que o emitiu, e o banco fica devendo a ela: ela é credora. Quando compra uma debênture de uma fábrica de bicicletas, empresta à fábrica, e de novo é credora, agora de uma empresa. Já quando compra uma ação dessa mesma fábrica, ela não empresta nada: vira dona de um pedacinho da empresa, como uma fatia de pizza. É sócia, participa do resultado, bom ou ruim, e ninguém promete devolver o valor. Credor recebe o que foi combinado, se o devedor pagar; sócio divide o que acontecer com a empresa.\n\n[curious] Agora quatro papéis no mesmo aplicativo: um banco emite uma LCI, uma cooperativa capta dinheiro com um RDC, e uma empresa emite debêntures e ações. Antes de ligar cada papel a quem o emitiu, um palpite: em quantos desses papéis o titular é credor do emissor?",
+      "cena": {
+        "clipe": "olitef-arquiteto-fundamentos-a11-p01",
+        "aula": 11,
+        "duracaoEstimadaS": 100,
+        "elenco": ["helena", "debinha-arquiteto"],
+        "cenario": "sala-avo-app",
+        "objetos": [
+          "figurante-avo",
+          "celular-banco",
+          "cartoes-siglas",
+          "seta-emissor",
+          "predio-banco",
+          "fabrica-bicicletas",
+          "cartao-credor",
+          "meme-pizza",
+          "cartao-socio",
+          "cartoes-quatro-papeis"
+        ],
+        "planos": [
+          {
+            "ancora": "A avó de Debinha abriu o aplicativo do banco e se assustou com tanta sigla",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "afinal, com quem fica o meu dinheiro?",
+            "plano": "médio"
+          },
+          {
+            "ancora": "O aplicativo é só a vitrine",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "vira dona de um pedacinho da empresa, como uma fatia de pizza",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Credor recebe o que foi combinado, se o devedor pagar",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A avó de Debinha abriu o aplicativo do banco e se assustou com tanta sigla",
+            "alvo": "cartoes-siglas",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala da avó: ela, figurante, segura o celular; siglas desenhadas saltam da tela como pipoca. Debinha senta ao lado."
+          },
+          {
+            "ancora": "A avó de Debinha abriu o aplicativo do banco e se assustou com tanta sigla",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "afinal, com quem fica o meu dinheiro?",
+            "alvo": "celular-banco",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A avó segurando o celular, as siglas paradas no ar. Pausa de 3 s."
+          },
+          {
+            "ancora": "afinal, com quem fica o meu dinheiro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O aplicativo é só a vitrine",
+            "alvo": "celular-banco",
+            "mecanismo": "troca de estado",
+            "detalhe": "O celular vira uma vitrine; atrás dela, três prédios diferentes ligados a cartões da vitrine por linhas finas."
+          },
+          {
+            "ancora": "O aplicativo é só a vitrine",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Quando a avó compra um CDB",
+            "alvo": "seta-emissor",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma seta de dinheiro vai da avó ao prédio do banco; o cartão credora aparece com a avó."
+          },
+          {
+            "ancora": "Quando a avó compra um CDB",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Quando compra uma debênture de uma fábrica de bicicletas",
+            "alvo": "fabrica-bicicletas",
+            "mecanismo": "trajeto",
+            "detalhe": "Outra seta vai da avó à fábrica de bicicletas, que ganha um papel de dívida; o cartão credora se repete."
+          },
+          {
+            "ancora": "Quando compra uma debênture de uma fábrica de bicicletas",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "vira dona de um pedacinho da empresa, como uma fatia de pizza",
+            "alvo": "meme-pizza",
+            "mecanismo": "separar e juntar",
+            "detalhe": "Meme vetorial de 2 a 3 s: o telhado da fábrica vira uma pizza, e uma fatia vai para a avó, com o cartão sócia."
+          },
+          {
+            "ancora": "Credor recebe o que foi combinado, se o devedor pagar",
+            "alvo": "cartao-socio",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Dois cartões lado a lado: credor, com um recibo combinado, e sócio, com uma balança que sobe e desce."
+          },
+          {
+            "ancora": "Credor recebe o que foi combinado, se o devedor pagar",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Agora quatro papéis no mesmo aplicativo",
+            "alvo": "cartoes-quatro-papeis",
+            "mecanismo": "aparecer",
+            "detalhe": "Quatro cartões, LCI, RDC, debênture e ação, saem da mesma vitrine; à direita, três prédios, banco, cooperativa e empresa, com as setas paradas no meio do caminho."
+          },
+          {
+            "ancora": "em quantos desses papéis o titular é credor do emissor?",
+            "alvo": "cartoes-quatro-papeis",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As setas paradas no meio do caminho, sem destino. Pausa de 4 s."
+          },
+          {
+            "ancora": "em quantos desses papéis o titular é credor do emissor?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "Os quatro cartões saindo da vitrine e os três prédios à direita, com as setas paradas no meio do caminho."
+      }
+    },
+    {
+      "voz": "[thoughtful] Muita gente acha que, se o banco quebrar, todo dinheiro aplicado ali está protegido. Eu também acho, o banco devolve tudo! Não é bem assim, Zappy. Existe uma proteção chamada FGC, o Fundo Garantidor de Créditos, que funciona como um escudo, mas um escudo com régua: ele cobre alguns produtos, como poupança, CDB e RDB, e só até um limite. Ações, cotas de fundos e debêntures ficam fora, mesmo quando aparecem no aplicativo do banco.\n\n[confident, clear, unhurried voice] O limite, no caso que a gente vai usar, é de duzentos e cinquenta mil reais por pessoa em cada instituição ou grupo de bancos, o chamado conglomerado, já contando os juros. Grupo é o detalhe que mais engana. Na garantia ordinária do FGC há também um teto total de um milhão de reais a cada quatro anos. Vamos supor que a pessoa ainda não usou essa cobertura. Imagine que os bancos Aurora e Brisa são do mesmo grupo. Uma pessoa com duzentos mil no Aurora e cem mil no Brisa tem trezentos mil no grupo, e só duzentos e cinquenta mil cabem embaixo do escudo: cinquenta mil ficam fora. Se o Brisa fosse de outro grupo, cada depósito teria o seu próprio limite. Ou seja, o escudo é medido por pessoa e por grupo.\n\n[engaging, energetic, conversational voice] No painel, a quebra de um emissor e uma queda de preço são eventos diferentes. Vou conferir o que acontece com uma cota de fundo quando o preço cai.\n\n[curious] Agora um titular com um CDB de cento e oitenta e cinco mil reais e um RDB de noventa e cinco mil, já com juros, em dois bancos do mesmo conglomerado, os dois elegíveis. Antes de montar a conta, um palpite: quanto passa desse limite?\n\n[upbeat, encouraging voice] Identifique antes quem deve o dinheiro em cada aplicação. Depois, confira quais depósitos entram juntos no cálculo do limite. No último desafio, varie os controles no simulador e compare os testes.",
+      "cena": {
+        "clipe": "olitef-arquiteto-fundamentos-a11-p02",
+        "aula": 11,
+        "duracaoEstimadaS": 142,
+        "elenco": ["helena", "zappy"],
+        "cenario": "painel-escudo",
+        "objetos": [
+          "escudo-fgc",
+          "regua-limite",
+          "cartoes-cobertos",
+          "cartoes-fora",
+          "faixa-grupo",
+          "predios-aurora-brisa",
+          "barra-grupo",
+          "predios-mesmo-grupo",
+          "computador-aq-1-11-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Muita gente acha que, se o banco quebrar",
+            "plano": "médio"
+          },
+          {
+            "ancora": "funciona como um escudo, mas um escudo com régua",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "por pessoa em cada instituição ou grupo de bancos, o chamado conglomerado",
+            "plano": "detalhe",
+            "alvo": "faixa"
+          },
+          {
+            "ancora": "Imagine que os bancos Aurora e Brisa são do mesmo grupo",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "No painel, a quebra de um emissor e uma queda de preço são eventos diferentes",
+            "plano": "detalhe",
+            "alvo": "computador-aq-1-11-3"
+          },
+          {
+            "ancora": "Agora um titular com um CDB de cento e oitenta e cinco mil reais e um RDB de noventa e cinco mil, já com juros, em dois bancos do mesmo conglomerado, os dois elegíveis",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Muita gente acha que, se o banco quebrar",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Um banco desenhado com uma rachadura; notas de vários produtos voando em volta, sem marca."
+          },
+          {
+            "ancora": "Muita gente acha que, se o banco quebrar",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Eu também acho, o banco devolve tudo!",
+            "alvo": "zappy",
+            "mecanismo": "mover",
+            "detalhe": "O Zappy pousa ao lado do banco rachado, longe das notas, e fala."
+          },
+          {
+            "ancora": "Eu também acho, o banco devolve tudo!",
+            "alvo": "zappy",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "funciona como um escudo, mas um escudo com régua",
+            "alvo": "escudo-fgc",
+            "mecanismo": "aparecer",
+            "detalhe": "Um escudo com o rótulo FGC aparece, e uma régua se prende a ele, marcando um limite."
+          },
+          {
+            "ancora": "funciona como um escudo, mas um escudo com régua",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Ações, cotas de fundos e debêntures ficam fora",
+            "alvo": "cartoes-fora",
+            "mecanismo": "separar e juntar",
+            "detalhe": "Cartões de poupança, CDB e RDB entram atrás do escudo; ação, fundo e debênture ficam do lado de fora, mesmo dentro da moldura do aplicativo."
+          },
+          {
+            "ancora": "Ações, cotas de fundos e debêntures ficam fora",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "por pessoa em cada instituição ou grupo de bancos, o chamado conglomerado",
+            "alvo": "faixa-grupo",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma faixa com o rótulo grupo abraça dois prédios; a régua do escudo mostra 250 mil."
+          },
+          {
+            "ancora": "por pessoa em cada instituição ou grupo de bancos, o chamado conglomerado",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Imagine que os bancos Aurora e Brisa são do mesmo grupo",
+            "alvo": "predios-aurora-brisa",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Os prédios Aurora e Brisa dentro da mesma faixa; 200 mil e 100 mil se empilham numa barra só, de 300 mil, encostada na régua."
+          },
+          {
+            "ancora": "cinquenta mil ficam fora",
+            "alvo": "barra-grupo",
+            "mecanismo": "contorno progressivo",
+            "detalhe": "A barra passa da régua: até 250 mil fica atrás do escudo, e o pedaço de 50 mil fica do lado de fora."
+          },
+          {
+            "ancora": "Se o Brisa fosse de outro grupo",
+            "alvo": "regua-limite",
+            "mecanismo": "separar e juntar",
+            "detalhe": "A faixa se abre e o Brisa sai dela; cada prédio ganha a sua própria régua."
+          },
+          {
+            "ancora": "Se o Brisa fosse de outro grupo",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "No painel, a quebra de um emissor e uma queda de preço são eventos diferentes",
+            "alvo": "computador-aq-1-11-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Investimentos na mesa do Arquiteto. Mostrar Qual risco está coberto?. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Selecione CDB elegível e Preço cai. Use Testar. Mantenha o CDB elegível e escolha Emissor quebra. Use Testar. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora um titular com um CDB de cento e oitenta e cinco mil reais",
+            "alvo": "predios-mesmo-grupo",
+            "mecanismo": "aparecer",
+            "detalhe": "Dois prédios novos dentro da mesma faixa, com os cartões CDB 185 mil e RDB 95 mil; a régua do escudo ao lado, sem barra montada."
+          },
+          {
+            "ancora": "quanto passa desse limite?",
+            "alvo": "predios-mesmo-grupo",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os dois cartões parados ao lado da régua, sem soma. Pausa de 4 s."
+          },
+          {
+            "ancora": "quanto passa desse limite?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Identifique antes quem deve o dinheiro em cada aplicação",
+            "alvo": "ordem-dos-casos",
+            "mecanismo": "aparecer",
+            "detalhe": "Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas."
+          },
+          {
+            "ancora": "Identifique antes quem deve o dinheiro em cada aplicação",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

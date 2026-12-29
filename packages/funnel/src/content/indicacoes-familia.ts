@@ -1,3 +1,4 @@
+import { sanitizeReferralCode } from '@sistemazero/core/referrals'
 import { type OfertaDoEmbaixador, type OpcaoDoEmbaixador, opcaoDeOferta } from './embaixador'
 
 const cursos = new Map([
@@ -55,4 +56,65 @@ export function cursosParaIndicar(offers: OfertaDoEmbaixador[] = []): OpcaoDoEmb
       },
     ]
   })
+}
+
+const paginas = [
+  {
+    slug: 'inicio',
+    titulo: 'Sistema Zero',
+    chip: 'Para toda a família',
+    arte: 'f93fd3e1586893b8.webp',
+    texto:
+      'Mostre como adultos e filhos podem aprender em espaços próprios, com uma só assinatura.',
+    convite:
+      'Lembrei de vocês porque no Sistema Zero cada um pode aprender no seu ritmo. Tem formação para os adultos e um espaço para os filhos exercitarem o raciocínio enquanto criam.',
+  },
+  {
+    slug: 'familia',
+    titulo: 'Família',
+    chip: 'Para quem cuida',
+    arte: '71001c507c76fc2c.svg',
+    texto:
+      'Para pais e cuidadores que querem estudar, trocar experiências e criar, mesmo sem usar o Kids.',
+    convite:
+      'Sabe aquela nossa conversa sobre os desafios de educar? No Família dá para estudar, trocar ideias com outras famílias e criar atividades para a rotina de casa. Dá para começar só por você.',
+  },
+  {
+    slug: 'kids',
+    titulo: 'Kids',
+    chip: 'Dos 5 aos 24 anos',
+    arte: '40a17f65ba556395.svg',
+    texto:
+      'Mostre como criar jogos ajuda a exercitar atenção, planejamento e raciocínio em cada faixa etária.',
+    convite:
+      'Já imaginou aproveitar o interesse pelos jogos para criar um também? No Kids, cada desafio é uma oportunidade de planejar, testar ideias e resolver problemas. As atividades mudam conforme a idade.',
+  },
+]
+
+export function assinaturaParaIndicar(
+  code: string | undefined,
+  shareUrl: string,
+): OpcaoDoEmbaixador[] {
+  const clean = sanitizeReferralCode(code)
+  if (!clean || !/^https?:\/\//i.test(shareUrl) || !URL.canParse(shareUrl)) return []
+  const { origin } = new URL(shareUrl)
+  return paginas.map((p) => ({
+    id: 'assinatura-' + p.slug,
+    modo: 'oferta',
+    estilo: 'pais',
+    audience: 'kids',
+    chip: p.chip,
+    titulo: p.titulo,
+    texto: p.texto,
+    imagem: { src: '/comercial/' + p.arte, width: 960, height: 540, alt: '' },
+    convite: 'a assinatura do Sistema Zero',
+    mensagem:
+      'Oi! ' +
+      p.convite +
+      ' A assinatura inclui o Família e o Kids. Este é meu link de indicação: {{link}}',
+    bonus: false,
+    link: origin + '/i/' + clean + '/' + p.slug,
+    checkoutLink: null,
+    conviteOferta: null,
+  }))
 }

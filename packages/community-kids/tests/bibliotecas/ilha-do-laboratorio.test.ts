@@ -74,7 +74,7 @@ test('depois do último jogo vem a primeira missão, e depois da última, o mapa
   if (!ultima) throw new Error('sem jogos')
   const missoes = ['Horta quadriculada', 'Diário do clima'].map((nome, i) => ({
     activityId: `m${i}`,
-    title: `Laboratório · ${nome}`,
+    title: `Laboratório ${i + 1} · ${nome}`,
     revisionId: `rm${i}`,
   }))
   const depois = (titulo: string, mecanica = ultima.mechanic, lista = missoes) =>
@@ -88,7 +88,7 @@ test('depois do último jogo vem a primeira missão, e depois da última, o mapa
 test('na Faísca, as missões ficam entre o último jogo e o baú, que só abre no fim', () => {
   const missoes = ['A lojinha', 'O cofrinho'].map((nome, i) => ({
     activityId: `m${i}`,
-    title: `Laboratório · ${nome}`,
+    title: `Laboratório ${i + 1} · ${nome}`,
     revisionId: `rm${i}`,
   }))
   for (const nivel of ['financas-basico', 'financas-intermediario', 'financas-avancado']) {

@@ -106,8 +106,22 @@ function canRefund(p: PaymentRow): boolean {
   return (
     p.status === 'PAID' &&
     (p.method === 'PIX' || p.method === 'CREDIT_CARD') &&
-    (!operation || operation.state === 'REJECTED')
+    (!operation || operation.state === 'REJECTED') &&
+    // A operadora já devolveu o valor da contestação: estornar de novo devolveria duas vezes.
+    !p.chargebackReview
   )
+}
+
+/** MP-13: o que a equipe precisa saber da contestação no cartão. */
+function chargebackText(p: PaymentRow): string | null {
+  if (p.chargeback)
+    return `A operadora devolveu o valor em ${formatDate(p.chargeback.observedAt)}. O acesso que esta venda concedeu foi revogado.`
+  const review = p.chargebackReview
+  if (!review) return null
+  const when = formatDate(review.observedAt)
+  return review.reason === 'REFUND_IN_FLIGHT'
+    ? `Contestada em ${when} com um estorno ainda em acompanhamento. Confira o estorno antes de mexer no acesso.`
+    : `Contestada em ${when}. Esta venda financia um crédito que ainda não foi devolvido; confira o crédito e o acesso.`
 }
 
 /** "DD/MM" curto p/ o fim da garantia (formatDate completo fica longo na linha). */
@@ -564,6 +578,10 @@ function TransactionsContent({
                       !['SUCCEEDED', 'REJECTED'].includes(p.refundOperation.state) ? (
                         <Badge variant="muted">Estorno em acompanhamento</Badge>
                       ) : null}
+                      {p.chargeback ? <Badge variant="muted">Contestada no cartão</Badge> : null}
+                      {p.chargebackReview ? (
+                        <Badge variant="muted">Contestação a conferir</Badge>
+                      ) : null}
                       {p.guarantee && !p.guarantee.expired ? (
                         <ShieldCheck
                           className="size-3.5 text-success-foreground"
@@ -811,6 +829,7 @@ function PaymentDetail({ payment: p, invoice }: { payment: PaymentRow; invoice: 
           <Row label="Nota fiscal" value={<InvoiceFact lookup={invoice} />} />
         ) : null}
         {p.refundedAt ? <Row label="Estornado em" value={formatDate(p.refundedAt)} /> : null}
+        {chargebackText(p) ? <Row label="Contestação no cartão" value={chargebackText(p)} /> : null}
       </div>
       <div className="rounded-lg border border-border p-3">
         <Row label="Quem comprou" value={p.customer?.name ?? '—'} />

@@ -90,7 +90,7 @@
           "alvo": "binoculo"
         },
         {
-          "ancora": "por que o armário usa letra para a linha e número para a coluna,",
+          "ancora": "por que o armário usa letra para a linha e número para a coluna, e não número para as duas?",
           "plano": "comparacao"
         },
         {
@@ -299,13 +299,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "por que o armário usa letra para a linha e número para a coluna,",
+          "ancora": "por que o armário usa letra para a linha e número para a coluna, e não número para as duas?",
           "alvo": "armario-so-numeros",
           "mecanismo": "comparar-lado-a-lado",
           "detalhe": "O armário de letras e números ao lado de um armário igual, só com números nas duas bordas; nada se abre"
         },
         {
-          "ancora": "por que o armário usa letra para a linha e número para a coluna,",
+          "ancora": "por que o armário usa letra para a linha e número para a coluna, e não número para as duas?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -382,7 +382,7 @@
           "alvo": "campo-situacao"
         },
         {
-          "ancora": "E se alguém trocasse o código do binóculo por engano,",
+          "ancora": "E se alguém trocasse o código do binóculo por engano, o que aconteceria com quem procura a ficha dele?",
           "plano": "comparacao"
         },
         {
@@ -477,7 +477,7 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "E se alguém trocasse o código do binóculo por engano,",
+          "ancora": "E se alguém trocasse o código do binóculo por engano, o que aconteceria com quem procura a ficha dele?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -559,7 +559,7 @@
           "alvo": "debinha-crianca"
         },
         {
-          "ancora": "O que acontece com a posição de todas as outras,",
+          "ancora": "O que acontece com a posição de todas as outras, e com o tamanho da lista?",
           "plano": "comparacao"
         },
         {
@@ -679,13 +679,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "O que acontece com a posição de todas as outras,",
+          "ancora": "O que acontece com a posição de todas as outras, e com o tamanho da lista?",
           "alvo": "lista-de-musicas",
           "mecanismo": "lugar-vazio-pulsando",
           "detalhe": "Um espaço vazio pulsa no alto da lista, acima da primeira música; nada se move"
         },
         {
-          "ancora": "O que acontece com a posição de todas as outras,",
+          "ancora": "O que acontece com a posição de todas as outras, e com o tamanho da lista?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -939,7 +939,7 @@
           "plano": "superior"
         },
         {
-          "ancora": "Conte comigo:",
+          "ancora": "Conte comigo: quantas fileiras ele fez, e quantas cadeiras em cada uma?",
           "plano": "superior"
         },
         {
@@ -947,7 +947,7 @@
           "plano": "superior"
         },
         {
-          "ancora": "se ele fizesse quatro fileiras de três,",
+          "ancora": "se ele fizesse quatro fileiras de três, ainda seriam doze cadeiras? E a plateia ficaria com o mesmo desenho?",
           "plano": "comparacao"
         },
         {
@@ -1023,7 +1023,7 @@
           "expressao": "descoberta"
         },
         {
-          "ancora": "Conte comigo:",
+          "ancora": "Conte comigo: quantas fileiras ele fez, e quantas cadeiras em cada uma?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -1042,13 +1042,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "se ele fizesse quatro fileiras de três,",
+          "ancora": "se ele fizesse quatro fileiras de três, ainda seriam doze cadeiras? E a plateia ficaria com o mesmo desenho?",
           "alvo": "plateias-lado-a-lado",
           "mecanismo": "comparar-lado-a-lado",
           "detalhe": "Ao lado da plateia larga, o contorno vazio de uma plateia comprida, de quatro fileiras de três, só com os lugares tracejados"
         },
         {
-          "ancora": "se ele fizesse quatro fileiras de três,",
+          "ancora": "se ele fizesse quatro fileiras de três, ainda seriam doze cadeiras? E a plateia ficaria com o mesmo desenho?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -1114,7 +1114,7 @@
           "alvo": "prateleira-de-livros"
         },
         {
-          "ancora": "Quantas cadeiras a regra da Debinha põe?",
+          "ancora": "Quantas cadeiras a regra da Debinha põe? Mostre com os dedos.",
           "plano": "superior"
         },
         {
@@ -1122,7 +1122,7 @@
           "plano": "superior"
         },
         {
-          "ancora": "Por que essa regra serve para qualquer fileira,",
+          "ancora": "Por que essa regra serve para qualquer fileira, curta ou comprida, e a de sempre quatro não serve?",
           "plano": "comparacao"
         },
         {
@@ -1204,7 +1204,7 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Quantas cadeiras a regra da Debinha põe?",
+          "ancora": "Quantas cadeiras a regra da Debinha põe? Mostre com os dedos.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -1223,13 +1223,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Por que essa regra serve para qualquer fileira,",
+          "ancora": "Por que essa regra serve para qualquer fileira, curta ou comprida, e a de sempre quatro não serve?",
           "alvo": "fileiras-de-tamanhos",
           "mecanismo": "comparar-lado-a-lado",
           "detalhe": "Duas fileiras vazias de tamanhos diferentes, uma curta e uma comprida, lado a lado, com a placa de pare no fim de cada uma"
         },
         {
-          "ancora": "Por que essa regra serve para qualquer fileira,",
+          "ancora": "Por que essa regra serve para qualquer fileira, curta ou comprida, e a de sempre quatro não serve?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -1310,7 +1310,7 @@
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "de quantos jeitos diferentes dá para combinar colete e adulto,",
+          "ancora": "de quantos jeitos diferentes dá para combinar colete e adulto, e em quantos a Debinha entra no barco?",
           "plano": "comparacao"
         },
         {
@@ -1448,7 +1448,7 @@
           "expressao": "descoberta"
         },
         {
-          "ancora": "de quantos jeitos diferentes dá para combinar colete e adulto,",
+          "ancora": "de quantos jeitos diferentes dá para combinar colete e adulto, e em quantos a Debinha entra no barco?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -1540,7 +1540,7 @@
           "alvo": "cartao-vento"
         },
         {
-          "ancora": "E num dia nublado e com muito vento, ele leva?",
+          "ancora": "E num dia nublado e com muito vento, ele leva? Explique com as suas palavras.",
           "plano": "comparacao"
         },
         {
@@ -1683,13 +1683,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "E num dia nublado e com muito vento, ele leva?",
+          "ancora": "E num dia nublado e com muito vento, ele leva? Explique com as suas palavras.",
           "alvo": "ceu-com-vento",
           "mecanismo": "troca-de-estado",
           "detalhe": "O céu continua cinza e as árvores passam a balançar com o vento; o Dedé segura o boné na mão, parado, e nenhum cartão ganha visto ou x"
         },
         {
-          "ancora": "E num dia nublado e com muito vento, ele leva?",
+          "ancora": "E num dia nublado e com muito vento, ele leva? Explique com as suas palavras.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -1977,7 +1977,7 @@
           "alvo": "etiqueta-da-origem"
         },
         {
-          "ancora": "E por que vale testar até a última lanterna,",
+          "ancora": "E por que vale testar até a última lanterna, e não só as primeiras?",
           "plano": "superior"
         },
         {
@@ -2090,7 +2090,7 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "E por que vale testar até a última lanterna,",
+          "ancora": "E por que vale testar até a última lanterna, e não só as primeiras?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -2152,7 +2152,7 @@
           "alvo": "grade-tres-por-tres"
         },
         {
-          "ancora": "Leia comigo a segunda linha,",
+          "ancora": "Leia comigo a segunda linha, número por número.",
           "plano": "detalhe",
           "alvo": "grade-tres-por-tres"
         },
@@ -2170,7 +2170,7 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "Por que os dois precisam combinar a legenda",
+          "ancora": "Por que os dois precisam combinar a legenda e também por onde começar a ler?",
           "plano": "comparacao"
         },
         {
@@ -2246,7 +2246,7 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Leia comigo a segunda linha,",
+          "ancora": "Leia comigo a segunda linha, número por número.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -2283,7 +2283,7 @@
           "expressao": "duvida"
         },
         {
-          "ancora": "Por que os dois precisam combinar a legenda",
+          "ancora": "Por que os dois precisam combinar a legenda e também por onde começar a ler?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -2361,7 +2361,7 @@
           "alvo": "recado-em-numeros"
         },
         {
-          "ancora": "zero um e um zero têm os mesmos números.",
+          "ancora": "zero um e um zero têm os mesmos números. São a mesma cor? Por quê?",
           "plano": "comparacao"
         },
         {
@@ -2456,13 +2456,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "zero um e um zero têm os mesmos números.",
+          "ancora": "zero um e um zero têm os mesmos números. São a mesma cor? Por quê?",
           "alvo": "tampa-dos-cartoes",
           "mecanismo": "comparar-lado-a-lado",
           "detalhe": "Os cartões 01 e 10 lado a lado, com a cor coberta por uma tampa, e um ponto de interrogação entre eles"
         },
         {
-          "ancora": "zero um e um zero têm os mesmos números.",
+          "ancora": "zero um e um zero têm os mesmos números. São a mesma cor? Por quê?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -2545,7 +2545,7 @@
           "alvo": "tela-do-tablet"
         },
         {
-          "ancora": "A foto da borboleta ainda pode estar guardada?",
+          "ancora": "A foto da borboleta ainda pode estar guardada? Por quê?",
           "plano": "comparacao"
         },
         {
@@ -2652,7 +2652,7 @@
           "expressao": "duvida"
         },
         {
-          "ancora": "A foto da borboleta ainda pode estar guardada?",
+          "ancora": "A foto da borboleta ainda pode estar guardada? Por quê?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -2731,7 +2731,7 @@
           "plano": "superior"
         },
         {
-          "ancora": "Pense num outro pedido do dia a dia",
+          "ancora": "Pense num outro pedido do dia a dia em que o sistema operacional escolhe a peça.",
           "plano": "medio-da-professora"
         },
         {
@@ -2849,13 +2849,13 @@
           "expressao": "descoberta"
         },
         {
-          "ancora": "Pense num outro pedido do dia a dia",
+          "ancora": "Pense num outro pedido do dia a dia em que o sistema operacional escolhe a peça.",
           "alvo": "camada-do-sistema",
           "mecanismo": "lugar-vazio-pulsando",
           "detalhe": "O diagrama ao fundo com um espaço vazio pulsando na fila dos programas e outro na fila das peças"
         },
         {
-          "ancora": "Pense num outro pedido do dia a dia",
+          "ancora": "Pense num outro pedido do dia a dia em que o sistema operacional escolhe a peça.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -2953,7 +2953,7 @@
           "alvo": "musica-nova"
         },
         {
-          "ancora": "O que a Debinha teria que fazer antes de sair,",
+          "ancora": "O que a Debinha teria que fazer antes de sair, para ouvir essa música na serra?",
           "plano": "comparacao"
         },
         {
@@ -3090,13 +3090,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "O que a Debinha teria que fazer antes de sair,",
+          "ancora": "O que a Debinha teria que fazer antes de sair, para ouvir essa música na serra?",
           "alvo": "gaveta-do-celular",
           "mecanismo": "lugar-vazio-pulsando",
           "detalhe": "A música nova ao lado de um lugar vazio na gaveta do celular, pulsando de leve"
         },
         {
-          "ancora": "O que a Debinha teria que fazer antes de sair,",
+          "ancora": "O que a Debinha teria que fazer antes de sair, para ouvir essa música na serra?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -3173,7 +3173,7 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "por que vale guardar os dois arquivos,",
+          "ancora": "por que vale guardar os dois arquivos, e não só um?",
           "plano": "comparacao"
         },
         {
@@ -3279,7 +3279,7 @@
           "expressao": "descoberta"
         },
         {
-          "ancora": "por que vale guardar os dois arquivos,",
+          "ancora": "por que vale guardar os dois arquivos, e não só um?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -3371,7 +3371,7 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "No seu convite, confira se a imagem combina com a mensagem.",
+          "ancora": "No seu cartaz, confira se a imagem combina com a mensagem.",
           "plano": "conjunto"
         }
       ],
@@ -3475,13 +3475,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "No seu convite, confira se a imagem combina com a mensagem.",
+          "ancora": "No seu cartaz, confira se a imagem combina com a mensagem.",
           "alvo": "cartaz-contraste",
           "mecanismo": "aparecer",
           "detalhe": "Helena aponta a imagem e a mensagem do mesmo cartaz, uma de cada vez"
         },
         {
-          "ancora": "No seu convite, confira se a imagem combina com a mensagem.",
+          "ancora": "No seu cartaz, confira se a imagem combina com a mensagem.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -3536,7 +3536,7 @@
           "alvo": "zappy"
         },
         {
-          "ancora": "Em que ordem você mostraria as duas telas?",
+          "ancora": "Em que ordem você mostraria as duas telas? Pense na resposta.",
           "plano": "comparacao"
         },
         {
@@ -3625,13 +3625,13 @@
           "expressao": "duvida"
         },
         {
-          "ancora": "Em que ordem você mostraria as duas telas?",
+          "ancora": "Em que ordem você mostraria as duas telas? Pense na resposta.",
           "alvo": "molduras-numeradas",
           "mecanismo": "lugar-vazio-pulsando",
           "detalhe": "As duas miniaturas soltas ao lado de duas molduras vazias numeradas 1 e 2, pulsando"
         },
         {
-          "ancora": "Em que ordem você mostraria as duas telas?",
+          "ancora": "Em que ordem você mostraria as duas telas? Pense na resposta.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -3730,7 +3730,7 @@
           "alvo": "aviso-da-guarda"
         },
         {
-          "ancora": "Qual dessas fontes responde às três perguntas?",
+          "ancora": "Qual dessas fontes responde às três perguntas? Aponte.",
           "plano": "comparacao"
         },
         {
@@ -3739,7 +3739,7 @@
           "alvo": "aviso-da-guarda"
         },
         {
-          "ancora": "Elas contam como três confirmações, ou como uma só?",
+          "ancora": "Elas contam como três confirmações, ou como uma só? Por quê?",
           "plano": "detalhe",
           "alvo": "mensagens-encaminhadas"
         },
@@ -3816,7 +3816,7 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Qual dessas fontes responde às três perguntas?",
+          "ancora": "Qual dessas fontes responde às três perguntas? Aponte.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -3835,7 +3835,7 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Elas contam como três confirmações, ou como uma só?",
+          "ancora": "Elas contam como três confirmações, ou como uma só? Por quê?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -3906,7 +3906,7 @@
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "como você diria uma frase verdadeira sobre a foto?",
+          "ancora": "como você diria uma frase verdadeira sobre a foto? Pense na resposta.",
           "plano": "conjunto"
         },
         {
@@ -4005,13 +4005,13 @@
           "expressao": "descoberta"
         },
         {
-          "ancora": "como você diria uma frase verdadeira sobre a foto?",
+          "ancora": "como você diria uma frase verdadeira sobre a foto? Pense na resposta.",
           "alvo": "balao-vazio",
           "mecanismo": "lugar-vazio-pulsando",
           "detalhe": "A foto ao lado de um balão vazio, pulsando"
         },
         {
-          "ancora": "como você diria uma frase verdadeira sobre a foto?",
+          "ancora": "como você diria uma frase verdadeira sobre a foto? Pense na resposta.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -4470,7 +4470,7 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "Identifique uma coisa que o caixa faz sozinho agora",
+          "ancora": "Identifique uma coisa que o caixa faz sozinho agora e uma que ainda é trabalho da pessoa.",
           "plano": "comparacao"
         },
         {
@@ -4565,13 +4565,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Identifique uma coisa que o caixa faz sozinho agora",
+          "ancora": "Identifique uma coisa que o caixa faz sozinho agora e uma que ainda é trabalho da pessoa.",
           "alvo": "quadro-maquina-e-pessoa",
           "mecanismo": "lugar-vazio-pulsando",
           "detalhe": "Os espaços vazios das duas colunas pulsam de leve"
         },
         {
-          "ancora": "Identifique uma coisa que o caixa faz sozinho agora",
+          "ancora": "Identifique uma coisa que o caixa faz sozinho agora e uma que ainda é trabalho da pessoa.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -4636,7 +4636,7 @@
           "alvo": "casinha-com-quintal"
         },
         {
-          "ancora": "Diga uma vantagem do drone e um cuidado",
+          "ancora": "Diga uma vantagem do drone e um cuidado que a brigada precisa ter com as imagens.",
           "plano": "comparacao"
         },
         {
@@ -4719,13 +4719,13 @@
           "expressao": "duvida"
         },
         {
-          "ancora": "Diga uma vantagem do drone e um cuidado",
+          "ancora": "Diga uma vantagem do drone e um cuidado que a brigada precisa ter com as imagens.",
           "alvo": "cartoes-vantagem-e-cuidado",
           "mecanismo": "lugar-vazio-pulsando",
           "detalhe": "Dois cartões vazios lado a lado, um com um polegar para cima e outro com um escudo, pulsando"
         },
         {
-          "ancora": "Diga uma vantagem do drone e um cuidado",
+          "ancora": "Diga uma vantagem do drone e um cuidado que a brigada precisa ter com as imagens.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -5018,7 +5018,7 @@
           "alvo": "icones-de-permissao"
         },
         {
-          "ancora": "E para quem não faz parte da peça,",
+          "ancora": "E para quem não faz parte da peça, o roteiro deveria ficar aberto? Por quê?",
           "plano": "superior"
         },
         {
@@ -5130,7 +5130,7 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "E para quem não faz parte da peça,",
+          "ancora": "E para quem não faz parte da peça, o roteiro deveria ficar aberto? Por quê?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -5211,7 +5211,7 @@
           "plano": "superior"
         },
         {
-          "ancora": "o jogador e os tucanos ficaram de fora,",
+          "ancora": "o jogador e os tucanos ficaram de fora, mas por motivos diferentes. Qual é o motivo de cada um?",
           "plano": "comparacao"
         },
         {
@@ -5294,13 +5294,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "o jogador e os tucanos ficaram de fora,",
+          "ancora": "o jogador e os tucanos ficaram de fora, mas por motivos diferentes. Qual é o motivo de cada um?",
           "alvo": "fila-de-figurinhas",
           "mecanismo": "comparar-lado-a-lado",
           "detalhe": "O jogador e os dois tucanos parados num canto da mesa, em dois grupinhos separados, sem nenhuma explicação"
         },
         {
-          "ancora": "o jogador e os tucanos ficaram de fora,",
+          "ancora": "o jogador e os tucanos ficaram de fora, mas por motivos diferentes. Qual é o motivo de cada um?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -5374,7 +5374,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "qual dos três problemas pode prejudicar uma pessoa de verdade?",
+          "ancora": "qual dos três problemas pode prejudicar uma pessoa de verdade? Por quê?",
           "plano": "comparacao"
         },
         {
@@ -5478,7 +5478,7 @@
           "pausaS": 3
         },
         {
-          "ancora": "qual dos três problemas pode prejudicar uma pessoa de verdade?",
+          "ancora": "qual dos três problemas pode prejudicar uma pessoa de verdade? Por quê?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",

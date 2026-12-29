@@ -1,0 +1,496 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-inventor",
+  "lessonSlug": "computacao-inventor-aula-13",
+  "title": "O laboratório de luz",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: A chuva no modelo\n\nModelar a produção de energia com uma lista de medições simuladas e explicitar os limites do modelo.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a13-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O que o modelo não mostra\n\nModelar a produção de energia com uma lista de medições simuladas e explicitar os limites do modelo.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a13-p02\n\nAntes do Faça você, mostre Navegador no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUma previsão é diferente de uma medição. No navegador da missão, procuro a origem dos dados e confiro como cada equipe mediu a luz antes de citar.\n\nAntes do Faça você, mostre Planilha no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUma hora iluminada produz duas unidades. Se o sensor passar a hora seguinte na sombra, registro zero nessa linha. A soma e o gráfico contam a mesma história."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Um modelo percorre a lista e decide em cada item se soma, como o modelo da horta, que soma 5 litros só nos dias de chuva.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Calcule a energia dos quatro períodos do modelo.",
+                "hints": [
+                  "Conte os períodos com luz.",
+                  "O último período também entra no cálculo."
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "medir",
+                  "historia": "A turma quer saber quanta água de chuva a horta da escola consegue guardar em cinco dias. Medir de verdade demora, então a equipe montou um modelo: uma versão simplificada, com números inventados para testar a ideia. No modelo, cada dia de chuva junta 5 litros no tambor, e dia seco junta zero. Os cinco dias viraram uma lista: chuva, seco, seco, chuva, chuva. O programa percorre a lista, olha cada dia e, se for de chuva, soma 5 no total. Quantos dias de chuva tem na lista? Mostre com os dedos. Três, então o modelo prevê 15 litros. “E se eu somar 5 todo dia, sem nem olhar a lista?” Boa pergunta, Zappy! Que resultado essa versão daria, e por que ele não serve para a pergunta da turma? Daria 25 litros em cinco dias, contando até os secos. No painel, confira quando somar.",
+                  "titulo": "A chuva no modelo",
+                  "quadro": "Luz, sombra, luz, luz. Cada período iluminado rende 2.",
+                  "previsao": {
+                    "nome": "Qual é a energia ao final?",
+                    "opcoes": ["4", "6", "8"]
+                  },
+                  "grupos": [
+                    {
+                      "nome": "Somar quando",
+                      "opcoes": ["Sempre", "Há luz", "Há sombra"]
+                    },
+                    {
+                      "nome": "Valor por período",
+                      "opcoes": ["1 unidade", "2 unidades", "4 unidades"]
+                    }
+                  ],
+                  "exemplo": [0, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "medir",
+                  "planos": [[1, 1]],
+                  "ajuste": "Depois do teste, olhe o período de sombra: ele rendeu energia?",
+                  "tente": "A condição está certa. Agora o valor: quanto rende cada período com luz?",
+                  "explanation": "Três períodos iluminados renderam seis unidades no modelo simulado."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Com a mesma regra, outros dados dão outro resultado. Diga sempre que os números vieram do modelo e o que ele deixa de fora, como no cartaz da horta da Debinha.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare a nova série e assine a fonte dos dados.",
+                "hints": [
+                  "Use o mesmo valor por período.",
+                  "Como os números foram obtidos nesta aula?"
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "modelo",
+                  "historia": "Na horta, o modelo soma 5 litros por dia de chuva. Na primeira simulação, choveu três dias. Agora choveu um dia só. Quantos litros a menos que na primeira simulação? Diga em voz alta. Dez a menos: 5 litros contra 15. “Vou pôr no cartaz: a horta junta 5 litros por dia de chuva.” Só que essa frase parece uma medição de verdade, e não é. Os números foram inventados, e o modelo deixa coisas de fora: uma chuva forte e uma garoa contam igual, e a água que evapora nem aparece. Quem lê precisa saber de onde vieram os dados. Que outra coisa do mundo real o modelo deixa de fora? E como a Debinha poderia reescrever a frase? O modelo também ignora vazamentos. No cartaz, eu escreveria que são 5 litros por dia de chuva nessa simulação.",
+                  "titulo": "O que o modelo não mostra",
+                  "quadro": "Série A • 3 períodos de luz. Série B • 2. Cada período rende 2.",
+                  "grupos": [
+                    {
+                      "nome": "Produção de B",
+                      "opcoes": ["2 unidades", "4 unidades", "6 unidades"]
+                    },
+                    {
+                      "nome": "Comparação com A",
+                      "opcoes": ["2 a menos", "2 a mais"]
+                    },
+                    {
+                      "nome": "Fonte",
+                      "opcoes": ["Medição real na Lua", "Simulação escolar"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "modelo",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "Quantos períodos de luz tem a série B? E quanto rende cada um?",
+                  "tente": "A produção de B está certa. Agora compare com A e veja de onde vieram os números.",
+                  "explanation": "A segunda série produziu duas unidades a menos. A conclusão vale para este modelo escolar."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "De onde veio a medição?",
+              "rever": "Antes de citar, veja quem escreveu, quando e como essa pessoa sabe.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Procure luz lunar e cite os dois relatórios que trazem medições da base. Compare a sombra com o tempo de iluminação.",
+                "hints": ["Antes de citar, veja quem escreveu, quando e como essa pessoa sabe."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-0-13-3",
+                  "band": "inventor",
+                  "title": "De onde veio a medição?",
+                  "goal": "Procure luz lunar e cite os dois relatórios que trazem medições da base. Compare a sombra com o tempo de iluminação.",
+                  "help": "Antes de citar, veja quem escreveu, quando e como essa pessoa sabe.",
+                  "apps": ["Navegador", "Arquivos"],
+                  "model": "pesquisa",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [
+                    {
+                      "id": "posto",
+                      "title": "Boletim da base",
+                      "author": "Posto Norte",
+                      "date": "Dia 8",
+                      "body": "Série A. Três horas de luz direta e uma de sombra.",
+                      "source": "posto",
+                      "tags": "luz lunar",
+                      "facts": [
+                        {
+                          "label": "Quando",
+                          "value": "Dia 8"
+                        },
+                        {
+                          "label": "Como sabe?",
+                          "value": "Sensor no telhado"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "rover",
+                      "title": "Relatório móvel",
+                      "author": "Equipe Sul",
+                      "date": "Dia 8",
+                      "body": "Série B. Duas horas de luz direta e duas de sombra.",
+                      "source": "rover",
+                      "tags": "luz lunar",
+                      "facts": [
+                        {
+                          "label": "Quando",
+                          "value": "Dia 8"
+                        },
+                        {
+                          "label": "Como sabe?",
+                          "value": "Sensor do veículo"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "blog",
+                      "title": "Um dia perfeito",
+                      "author": "Clube espacial",
+                      "date": "Dia 8",
+                      "body": "Acho que amanhã teremos luz durante o dia inteiro.",
+                      "source": "blog",
+                      "tags": "luz lunar",
+                      "facts": [
+                        {
+                          "label": "Quando",
+                          "value": "Dia 8"
+                        },
+                        {
+                          "label": "Como sabe?",
+                          "value": "Palpite do clube"
+                        }
+                      ]
+                    }
+                  ],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Qual série usar para modelar um local que fica metade do tempo na sombra?",
+                      "choices": ["A do posto", "A do veículo"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Pesquisar",
+                      "app": "Navegador",
+                      "say": "No Navegador, pesquise luz lunar.",
+                      "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                      "done": [
+                        {
+                          "key": "busca"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Citar duas fontes",
+                      "app": "Navegador",
+                      "say": "Cite as duas equipes que mediram a luz.",
+                      "tip": "Leia como os dados foram obtidos.",
+                      "done": [
+                        {
+                          "key": "fontes",
+                          "is": "2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Releia o que você citou e conclua embaixo.",
+                      "tip": "Compare o tempo com luz e sem luz em cada relatório.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-0-13-3",
+                  "rules": [
+                    {
+                      "key": "citar",
+                      "accept": ["posto,rover"],
+                      "hint": "Confira as medições de duas fontes independentes.",
+                      "when": [
+                        {
+                          "is": "blog",
+                          "say": "É uma opinião sem registro do sensor."
+                        },
+                        {
+                          "is": "blog,posto",
+                          "say": "É uma opinião sem registro do sensor."
+                        },
+                        {
+                          "is": "blog,rover",
+                          "say": "É uma opinião sem registro do sensor."
+                        }
+                      ]
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["A do veículo"],
+                      "hint": "Compare o tempo com luz e sem luz em cada relatório."
+                    }
+                  ],
+                  "example": [
+                    ["busca", "luz lunar"],
+                    ["pagina", "posto"],
+                    ["citar", "posto"],
+                    ["pagina", "rover"],
+                    ["citar", "rover"],
+                    ["campo:fim", "A do veículo"]
+                  ],
+                  "explanation": "Os sensores descrevem locais diferentes. A fonte da série escolhida faz parte do resultado."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Energia por período",
+              "rever": "Leia o nome de cada coluna antes dos números.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Passe os períodos iluminados para a planilha, some a produção e faça um gráfico.",
+                "hints": ["Leia o nome de cada coluna antes dos números."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-0-13-4",
+                  "band": "inventor",
+                  "title": "Energia por período",
+                  "goal": "Passe os períodos iluminados para a planilha, some a produção e faça um gráfico.",
+                  "help": "Leia o nome de cada coluna antes dos números.",
+                  "apps": ["Planilha", "Calculadora"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Se uma hora de sombra virar luz, o que muda?",
+                      "choices": [
+                        "Entra a produção de mais uma hora",
+                        "Nada, pois há quatro períodos"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Preencher a tabela",
+                      "app": "Planilha",
+                      "say": "Passe o número de cada ficha para a linha com o mesmo nome.",
+                      "tip": "Toque na célula vazia e escreva só o número.",
+                      "done": [
+                        {
+                          "key": "tabela"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Somar",
+                      "app": "Planilha",
+                      "say": "Toque em Somar para juntar os números da coluna.",
+                      "tip": "O resultado aparece embaixo da tabela.",
+                      "done": [
+                        {
+                          "key": "tabela"
+                        },
+                        {
+                          "key": "soma:usou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Fazer o gráfico",
+                      "app": "Planilha",
+                      "say": "Toque em Gráfico de barras e compare o tamanho delas.",
+                      "tip": "O botão fica no alto da planilha.",
+                      "done": [
+                        {
+                          "key": "tabela"
+                        },
+                        {
+                          "key": "soma:usou"
+                        },
+                        {
+                          "key": "grafico",
+                          "is": "2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Leia a planilha e responda embaixo.",
+                      "tip": "Compare o valor da luz com o da sombra.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "panel": {
+                    "tipo": "tabela",
+                    "titulo": "Sensor do veículo · duas unidades por hora de luz",
+                    "colunas": ["Período", "Energia"],
+                    "linhas": [
+                      {
+                        "nome": "Luz",
+                        "valores": [2]
+                      },
+                      {
+                        "nome": "Sombra",
+                        "valores": [0]
+                      },
+                      {
+                        "nome": "Sombra outra vez",
+                        "valores": [0]
+                      },
+                      {
+                        "nome": "Luz no final",
+                        "valores": [2]
+                      }
+                    ],
+                    "preencher": "escrever",
+                    "coluna": 1,
+                    "comandos": ["soma", "grafico"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-0-13-4",
+                  "rules": [
+                    {
+                      "key": "cel:0",
+                      "accept": ["2"],
+                      "hint": "Confira a linha Luz: o número não é o da ficha."
+                    },
+                    {
+                      "key": "cel:1",
+                      "accept": ["0"],
+                      "hint": "Confira a linha Sombra: o número não é o da ficha."
+                    },
+                    {
+                      "key": "cel:2",
+                      "accept": ["0"],
+                      "hint": "Confira a linha Sombra outra vez: o número não é o da ficha."
+                    },
+                    {
+                      "key": "cel:3",
+                      "accept": ["2"],
+                      "hint": "Confira a linha Luz no final: o número não é o da ficha."
+                    },
+                    {
+                      "key": "soma:usou",
+                      "accept": ["sim"],
+                      "hint": "Falta somar a coluna."
+                    },
+                    {
+                      "key": "grafico",
+                      "accept": ["2"],
+                      "hint": "Falta fazer o gráfico de barras."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Entra a produção de mais uma hora"],
+                      "hint": "Compare o valor da luz com o da sombra."
+                    }
+                  ],
+                  "example": [
+                    ["cel:0", "2"],
+                    ["cel:1", "0"],
+                    ["cel:2", "0"],
+                    ["cel:3", "2"],
+                    ["soma", "sim"],
+                    ["grafico", "2"],
+                    ["campo:fim", "Entra a produção de mais uma hora"]
+                  ],
+                  "explanation": "O modelo separa a taxa de produção do tempo em que o sensor recebe luz."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "A chuva no modelo",
+      "objective": "Modelar a produção de energia com uma lista de medições simuladas e explicitar os limites do modelo.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O que o modelo não mostra",
+      "objective": "Modelar a produção de energia com uma lista de medições simuladas e explicitar os limites do modelo.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Modelar a produção de energia com uma lista de medições simuladas e explicitar os limites do modelo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

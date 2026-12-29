@@ -5,10 +5,25 @@
 O evento do estorno TOTAL leva, além de `paymentId` e `consumerId`, `subscriptionId` (ou `null`),
 `refundedAt` e, quando o pagamento tem, o `cycleAccess` conferido do ciclo. O funil usa isso para
 revogar só o que aquele pagamento concedeu (`tests/application/refund-event-payload.test.ts`).
-Chargeback: a Efí manda `contested` (contestação em andamento) e o mapeador trata como `FAILED`,
-que num pagamento já `PAID` não muda nada (`cobrancas.notification.no_op`); o estorno feito direto
-no painel da Efí (status `refunded` num pagamento `PAID` sem operação nossa) também é só registrado.
-Nenhum dos dois gera `payment.refunded` hoje: o estorno que revoga é o feito pelo Admin.
+O evento leva também `cause`: `refund` (o estorno do Admin) ou `chargeback` (abaixo).
+
+**Chargeback (MP-13, 28/12/2026).** Na Efí, `contested` é um status FINAL da cobrança paga ("não sai
+mais desse status a não ser para outro status também final"): o dinheiro saiu. O mapeador devolve
+`CONTESTED` (antes, `FAILED`, que num pagamento `PAID` não mudava nada). A notificação de cobrança
+avulsa e a de ciclo de assinatura chamam `RecordChargebackService`, que relê a prova ESTRITA
+(`getCardRefund`: mesmo `charge_id`, total inteiro igual ao pago, status `CONTESTED`) e chama
+`PaymentAggregate.recordChargeback`: PAID → REFUNDED com `metadata.chargeback` e `refundedAt`, e o
+mesmo `payment.refunded` (`cause: 'chargeback'`, com o `cycleAccess` do ciclo) no mesmo CAS/outbox. O
+funil revoga pelo caminho do estorno e o fiscal trata a nota como no estorno. Idempotente (já
+REFUNDED: `unchanged`). Vai para a conferência, SEM mudar o status (`metadata.chargebackReview`,
+log `payment.chargeback.review`), quando há estorno nosso sem desfecho (`REFUND_IN_FLIGHT`) ou
+crédito financiado pelo pagamento não devolvido (`CREDIT_LINKED`). Pendente/nunca visto pago e
+contestado: `FAILED`, sem aviso de estorno. A cobrança contestada não entra na regularização
+(`recovery-source`). `chargeback`/`chargebackReview` são reservados ao sistema e saem da leitura
+pública; o Admin vê os dois. Prova: `tests/application/chargeback.test.ts` e os casos MP-13 de
+`subscription.test.ts`; o contrato até o funil em `funnel/tests/integration/chargeback-gateway-contract.test.ts`.
+O estorno feito direto no painel da Efí (status `refunded` num pagamento `PAID` sem operação nossa)
+continua só registrado (`no_op`).
 
 ## A cobrança da família (16/12/2026, Mesa da família, lote 6)
 

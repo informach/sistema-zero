@@ -6,6 +6,7 @@ import {
   type Command,
   confere,
   executar,
+  FAIXAS_DO_COMPUTADOR,
   fatos,
   iniciar,
   linhasDoCarrinho,
@@ -19,6 +20,7 @@ import {
   simLogica,
   simSolution,
   totalDoCarrinho,
+  treinos,
   valorNoPeriodo,
 } from '../src/activity-games/explorador/simulador'
 import { evaluateActivityInteraction } from '../src/activity-interactions/evaluate'
@@ -493,4 +495,164 @@ describe('missões do Construtor', () => {
           expect(conferir(missao, solution, []).result).toBe('not_yet')
         }
     })
+})
+
+describe('o que o Explorador precisa', () => {
+  test('o desenho pela metade não conta como o pedido, mesmo valendo o mesmo número', () => {
+    const inteiro = `0011${'0'.repeat(60)}`
+    expect(confere('rascunho:Desenho', inteiro, inteiro)).toBe(true)
+    expect(confere('rascunho:Desenho', '0011', '11')).toBe(false)
+  })
+
+  test('com "~", vale o nome que a criança escreveu com a palavra pedida', () => {
+    for (const nome of ['Passarinho', 'Meu passarinho', 'PASARINHO azul', 'Ave'])
+      expect(confere('nome:desenho', '~passarinho|ave', nome)).toBe(true)
+    for (const nome of ['Azul', 'Coisa', 'a', ''])
+      expect(confere('nome:desenho', '~passarinho|ave', nome)).toBe(false)
+    // Sem o "~", o nome continua inteiro.
+    expect(confere('nome:desenho', 'Passarinho', 'Meu passarinho')).toBe(false)
+  })
+
+  test('a missão pode começar sem internet, e ligar de novo traz a Nuvem', () => {
+    const c = config({ offline: true })
+    const sem = fim(c, ['abrir', 'mapa'], ['abrir', 'velho'])
+    expect(sem.recusas).toEqual(['Este arquivo precisa de internet.', ''])
+    expect(sem.v['semRede:velho']).toBe('sim')
+    const com = fim(c, ['net', 'on'], ['abrir', 'mapa'])
+    expect(com.recusas).toEqual(['', ''])
+    expect(com.v['semRede:mapa']).toBeUndefined()
+    expect(iniciar(config()).values).toEqual({})
+  })
+
+  test('o texto aberto só para ler não ocupa a folha de quem escreve em partes', () => {
+    const c = config({ write: { title: 'Diário', lines: ['O que vimos:', 'Como sabemos:'] } })
+    const meu = 'O que vimos: uma pegada nova\nComo sabemos:'
+    const lendo = fim(c, ['rascunho:Texto', meu], ['abrir', 'velho'])
+    expect(lendo.recusas).toEqual(['', ''])
+    expect(lendo.v['abriu:velho']).toBe('sim')
+    expect(lendo.v['rascunho:Texto']).toBe(meu)
+    expect([lendo.v['escreveu:0'], lendo.v['escreveu:1']]).toEqual(['sim', undefined])
+    // Sem começos para completar, abrir é editar, como sempre foi.
+    expect(fim(config(), ['abrir', 'velho']).v['rascunho:Texto']).toBeDefined()
+  })
+
+  test('cada programa lembra o arquivo que abriu, para a criança comparar dois', () => {
+    const c = config({
+      write: { title: 'Diário', lines: ['O que vimos:', 'Como sabemos:'] },
+      files: [
+        ...config().files,
+        { id: 'dados', name: 'Dados', folder: 'pc', kind: 'tabela', body: 'Norte 85 g. Sul 30 g.' },
+      ],
+    })
+    const dois = fim(c, ['abrir', 'velho'], ['abrir', 'dados'])
+    expect(dois.recusas).toEqual(['', ''])
+    expect([dois.v['lendo:Texto'], dois.v['aberto:Planilha'], dois.v.aberto]).toEqual([
+      'velho',
+      'dados',
+      'dados',
+    ])
+  })
+
+  test('"nao" vale quando o que o pedido proíbe não aconteceu', () => {
+    expect(confere('em:senhas:nuvem', 'nao', undefined)).toBe(true)
+    expect(confere('em:senhas:nuvem', 'nao', 'sim')).toBe(false)
+  })
+
+  test('a pergunta de dentro responde com as páginas lado a lado, uma por resposta', () => {
+    const paginas = ['festa', 'baloes'].map((id) => ({
+      id,
+      title: id,
+      author: 'Escola da vila',
+      date: 'Dia 12',
+      body: 'A festa é hoje.',
+      tags: id,
+      source: id,
+    }))
+    const pergunta = { id: 'fim', label: 'Qual delas é um anúncio?', inside: true }
+    const missao = (choices: string[], apps = ['Navegador']) =>
+      simConfig.safeParse({
+        ...base,
+        files: [],
+        model: 'pesquisa',
+        apps,
+        pages: paginas,
+        fields: [{ ...pergunta, choices }],
+      })
+    const queixa = (choices: string[], apps?: string[]) => {
+      const lido = missao(choices, apps)
+      return lido.success ? simLogica.configIssue?.(lido.data as SimConfig) : 'fora do contrato'
+    }
+    expect(queixa(['A primeira', 'A segunda'])).toBeNull()
+    expect(queixa(['A primeira', 'A segunda', 'As duas'])).toEqual([
+      ['fields'],
+      'A pergunta de dentro do programa precisa de uma resposta por desenho.',
+    ])
+  })
+})
+
+describe('digitação no computador', () => {
+  test('só a frase da rodada pedida cumpre a missão de cada faixa', () => {
+    for (const band of FAIXAS_DO_COMPUTADOR) {
+      for (const [i, treino] of treinos[band].entries()) {
+        for (const [j, frase] of treino.lines.entries()) {
+          const typing = { level: i + 1, round: j + 1 }
+          const c = config({ band, typing, apps: ['Digitação'] })
+          const example: Command[] = [['digitar', frase]]
+          const sol = solucao(
+            [{ key: 'digitou', accept: ['sim'], hint: 'Complete a frase.' }],
+            example,
+          )
+          expect(simLogica.configIssue?.(c)).toBeNull()
+          expect(simLogica.solutionIssue?.(c, sol)).toBeNull()
+          expect(conferir(c, sol, []).result).toBe('not_yet')
+          expect(reproduzir(c, [['digitar', frase.slice(1)]])).toBeNull()
+          expect(conferir(c, sol, example).result).toBe('passed')
+        }
+      }
+    }
+  })
+  test('um alvo do curso respeita o teclado da faixa e substitui a frase livre', () => {
+    const apps = ['Digitação']
+    const typing = { level: 1, round: 1, phrase: 'Ação!' }
+    const c = config({ apps, typing })
+    expect(simLogica.configIssue?.(c)).toBeNull()
+    expect(reproduzir(c, [['digitar', 'fui ver a horta']])).toBeNull()
+    expect(reproduzir(c, [['digitar', 'Ação!']])?.values.digitou).toBe('sim')
+    for (const phrase of ['', ' a', 'a ', 'a  b', 'a\nb', '😃', 'a'.repeat(21)])
+      expect(simConfig.safeParse({ ...base, apps, typing: { ...typing, phrase } }).success).toBe(
+        false,
+      )
+    for (const [band, phrase] of [
+      ['faisca', 'b'],
+      ['faisca', 'a2'],
+      ['explorador', 'Lua'],
+    ])
+      expect(
+        simLogica.configIssue?.(config({ band, apps, typing: { ...typing, phrase } }))?.[0],
+      ).toEqual(['typing', 'phrase'])
+  })
+  test('o treino livre não resolve outra atividade ou aceita uma rodada inexistente', () => {
+    const typing = { level: 1, round: 1 }
+    const apps = ['Digitação']
+    expect(simLogica.configIssue?.(config({ typing }))?.[0]).toEqual(['apps'])
+    expect(reproduzir(config({ apps }), [['digitar', 'fui ver a horta']])).toBeNull()
+    expect(simConfig.safeParse({ ...base, apps, typing: { level: 5, round: 1 } }).success).toBe(
+      false,
+    )
+    expect(simConfig.safeParse({ ...base, apps, typing: { level: 4, round: 0 } }).success).toBe(
+      false,
+    )
+  })
+})
+
+test('uma missão mista não passa sem a digitação mesmo se o autor só conferir o arquivo', () => {
+  const c = config({ apps: ['Arquivos', 'Digitação'], typing: { level: 1, round: 1 } })
+  const abrir: Command = ['abrir', 'velho']
+  const digitar: Command = ['digitar', 'fui ver a horta']
+  const regras = [{ key: 'abriu:velho', accept: ['sim'], hint: 'Abra o mapa.' }]
+  const resposta = solucao(regras, [abrir, digitar])
+  expect(simLogica.solutionIssue?.(c, solucao(regras, [abrir]))).toBeTruthy()
+  expect(simLogica.solutionIssue?.(c, resposta)).toBeNull()
+  expect(conferir(c, resposta, [abrir]).result).toBe('not_yet')
+  expect(conferir(c, resposta, [abrir, digitar]).result).toBe('passed')
 })

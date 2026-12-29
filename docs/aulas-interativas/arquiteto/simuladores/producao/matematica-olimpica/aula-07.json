@@ -1,0 +1,477 @@
+{
+  "aula": 7,
+  "titulo": "Divisibilidade e o que sobra",
+  "manifesto": "cursos/matematica-olimpica/07-restos.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] A equipe de robótica tem cinquenta e três parafusos, e cada kit de montagem leva oito. [confident, clear, unhurried voice] Pronto: cinco kits fechados, e sobram treze parafusos. [curious] A conta do Dedé está terminada? [short pause] [thoughtful] Não está: com treze soltos ainda cabe mais um kit de oito. O resto precisa ser menor que o divisor. Com seis kits, sobram cinco, e cinco é menor que oito. [confident, clear, unhurried voice] Dá para escrever isso: cinquenta e três é igual a oito vezes seis, mais cinco. Em geral, n é igual a d vezes q mais r. O n é o total, o d é o tamanho de cada grupo, o q conta os grupos, e o r é o que sobra, de zero até d menos um. [thoughtful] E é essa condição que deixa o resto único: com cinco kits, a sobra treze também fecha a conta, mas passa do divisor. [upbeat, encouraging voice] Agora explique cinquenta dividido por sete na forma n igual a d vezes q mais r, e diga o que cada letra conta. [short pause] Cinquenta é sete vezes sete mais um. Um é menor que sete.",
+      "cena": {
+        "clipe": "video-7-ideia",
+        "aula": 7,
+        "titulo": "O resto é menor que o divisor",
+        "duracaoEstimadaS": 79,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "laboratorio-maker",
+        "objetos": [
+          "caixa-de-parafusos",
+          "kit-de-robotica",
+          "quadro-de-investigacao",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "A equipe de robótica tem cinquenta e três parafusos, e cada kit de montagem leva oito.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Pronto: cinco kits fechados, e sobram treze parafusos.",
+            "plano": "detalhe",
+            "alvo": "dede-arquiteto"
+          },
+          {
+            "ancora": "A conta do Dedé está terminada?",
+            "plano": "conjunto",
+            "alvo": "hipotese"
+          },
+          {
+            "ancora": "Não está: com treze soltos ainda cabe mais um kit de oito.",
+            "plano": "detalhe",
+            "alvo": "teste"
+          },
+          {
+            "ancora": "Agora explique cinquenta dividido por sete na forma n igual a d vezes q mais r, e diga o que cada letra conta.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-investigacao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A equipe de robótica tem cinquenta e três parafusos, e cada kit de montagem leva oito.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada do laboratório; uma caixa aberta de parafusos e saquinhos de kit vazios; Dedé conta os parafusos, Debinha segura uma ficha. Helena à esquerda."
+          },
+          {
+            "ancora": "A equipe de robótica tem cinquenta e três parafusos, e cada kit de montagem leva oito.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A equipe de robótica tem cinquenta e três parafusos, e cada kit de montagem leva oito.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A equipe de robótica tem cinquenta e três parafusos, e cada kit de montagem leva oito.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Pronto: cinco kits fechados, e sobram treze parafusos.",
+            "alvo": "dede-arquiteto",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé fala, apontando os parafusos soltos; o quadro de investigação aparece ao lado com as três áreas fixas e, na área Hipótese, “5 kits, sobram 13”."
+          },
+          {
+            "ancora": "Pronto: cinco kits fechados, e sobram treze parafusos.",
+            "alvo": "dede-arquiteto",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Pronto: cinco kits fechados, e sobram treze parafusos.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A conta do Dedé está terminada?",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; os treze parafusos soltos pulsam."
+          },
+          {
+            "ancora": "A conta do Dedé está terminada?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A conta do Dedé está terminada?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A conta do Dedé está terminada?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Não está: com treze soltos ainda cabe mais um kit de oito.",
+            "alvo": "teste",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Na área Teste, oito dos treze parafusos formam o sexto kit; sobram cinco soltos, com o rótulo “5 < 8”."
+          },
+          {
+            "ancora": "Dá para escrever isso: cinquenta e três é igual a oito vezes seis, mais cinco.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "53 = 8 × 6 + 5 aparece embaixo dos kits; embaixo, n = d × q + r, com “n: o total”, “d: cada grupo”, “q: os grupos” e “r: a sobra, de 0 a d − 1” sob as letras."
+          },
+          {
+            "ancora": "E é essa condição que deixa o resto único: com cinco kits, a sobra treze também fecha a conta, mas passa do divisor.",
+            "alvo": "notacao",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado, 53 = 8 × 5 + 13 aparece riscado, com o 13 em contorno e o rótulo “13 > 8”."
+          },
+          {
+            "ancora": "Agora explique cinquenta dividido por sete na forma n igual a d vezes q mais r, e diga o que cada letra conta.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao quadro de investigação completo, parado."
+          },
+          {
+            "ancora": "Agora explique cinquenta dividido por sete na forma n igual a d vezes q mais r, e diga o que cada letra conta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Agora explique cinquenta dividido por sete na forma n igual a d vezes q mais r, e diga o que cada letra conta.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora explique cinquenta dividido por sete na forma n igual a d vezes q mais r, e diga o que cada letra conta.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de investigação com os seis kits, os cinco parafusos soltos e a notação n igual a d vezes q mais r, parados, enquanto quem assiste escreve cinquenta dividido por sete"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Para a feira de ciências, a Debinha preparou um truque: pense num número que deixa resto dois na divisão por cinco, triplique e some quatro. O resultado sempre é divisível por cinco. [engaging, energetic, conversational voice] O Dedé testou. Sete vira vinte e cinco; doze vira quarenta; dezessete vira cinquenta e cinco. Três testes, três múltiplos de cinco. A Debinha escreveu o número de um jeito que serve para todos: n é igual a cinco q mais dois. [curious] O que acontece com cinco q mais dois dentro da máquina? [short pause] [confident, clear, unhurried voice] Ela escreveu em linhas. Um: n é igual a cinco q mais dois. Dois: três n mais quatro é igual a quinze q mais dez. Três: isso é cinco vezes três q mais dois, um múltiplo de cinco. Para conferir a linha dois, ponha q igual a um: dá vinte e cinco dos dois lados. [pleased, lively voice] Os testes do Dedé dão confiança, mas cobrem três números. A conta da Debinha vale para todos, e mostra um atalho: só o resto importa. Troque o número pelo resto e faça a conta: três vezes dois mais quatro dá dez, resto zero.\n\n[engaging, energetic, conversational voice] Quando somo um múltiplo de cinco, consigo retirar grupos completos de cinco. Vou acompanhar o resto antes e depois com entradas diferentes.\n\n[upbeat, encouraging voice] Agora é a sua vez, com peças. O plano tem três passos: grupos de quatro, ver a sobra e registrar. [curious] São dezenove peças. Antes de agrupar, aposte: em grupos de quatro, vão sobrar mais de duas peças? [short pause] [upbeat, encouraging voice] Teste seu palpite nos dois casos. Por fim, monte a regra no fluxograma e confira todas as entradas.",
+      "cena": {
+        "clipe": "video-7-ideia-1",
+        "aula": 7,
+        "titulo": "Três testes ou uma conta com o resto",
+        "duracaoEstimadaS": 115,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "sala-de-aula-9-ano",
+        "objetos": [
+          "cartao-de-numero",
+          "maquina-de-conta",
+          "folha-de-contas",
+          "solucao-em-linhas",
+          "cartao-do-plano",
+          "pecas-do-jogo",
+          "computador-aq-2-7-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Para a feira de ciências, a Debinha preparou um truque: pense num número que deixa resto dois na divisão por cinco, triplique e some quatro.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé testou.",
+            "plano": "comparacao",
+            "alvo": "testes-do-dede"
+          },
+          {
+            "ancora": "Ela escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Os testes do Dedé dão confiança, mas cobrem três números.",
+            "plano": "comparacao",
+            "alvo": "duas-estrategias"
+          },
+          {
+            "ancora": "Quando somo um múltiplo de cinco, consigo retirar grupos completos de cinco",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-7-3"
+          },
+          {
+            "ancora": "Agora é a sua vez, com peças.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "São dezenove peças.",
+            "plano": "conjunto",
+            "alvo": "pecas-do-jogo"
+          },
+          {
+            "ancora": "Por fim, monte a regra no fluxograma e confira todas as entradas.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Para a feira de ciências, a Debinha preparou um truque: pense num número que deixa resto dois na divisão por cinco, triplique e some quatro.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do 9º ano; na carteira, uma máquina de papelão com a placa “× 3 + 4”; Dedé com três cartões na mão. Helena à esquerda."
+          },
+          {
+            "ancora": "Para a feira de ciências, a Debinha preparou um truque: pense num número que deixa resto dois na divisão por cinco, triplique e some quatro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Para a feira de ciências, a Debinha preparou um truque: pense num número que deixa resto dois na divisão por cinco, triplique e some quatro.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Para a feira de ciências, a Debinha preparou um truque: pense num número que deixa resto dois na divisão por cinco, triplique e some quatro.",
+            "alvo": "debinha-arquiteto",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "O Dedé testou.",
+            "alvo": "testes-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a folha do Dedé: 7 → 25, 12 → 40, 17 → 55, cada resultado com um visto."
+          },
+          {
+            "ancora": "A Debinha escreveu o número de um jeito que serve para todos: n é igual a cinco q mais dois.",
+            "alvo": "conta-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura, n = 5q + 2, com “5q: os grupos de cinco” e “2: o resto” sob os termos."
+          },
+          {
+            "ancora": "O que acontece com cinco q mais dois dentro da máquina?",
+            "alvo": "conta-da-debinha",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; a máquina com um lugar vazio na saída."
+          },
+          {
+            "ancora": "O que acontece com cinco q mais dois dentro da máquina?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que acontece com cinco q mais dois dentro da máquina?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O que acontece com cinco q mais dois dentro da máquina?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ela escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A solução da Debinha em linhas numeradas: “1. n = 5q + 2.” “2. 3n + 4 = 15q + 10.” “3. 15q + 10 = 5 × (3q + 2).” A linha 2 ganha contorno, e ao lado aparece q = 1: 3 × 7 + 4 = 25 e 15 + 10 = 25."
+          },
+          {
+            "ancora": "Os testes do Dedé dão confiança, mas cobrem três números.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo dos testes, “Dá confiança”; embaixo da conta, “Vale para todos”; ao lado, 3 × 2 + 4 = 10 com o 2 marcado como “o resto”."
+          },
+          {
+            "ancora": "Os testes do Dedé dão confiança, mas cobrem três números.",
+            "alvo": "dede-arquiteto",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "Os testes do Dedé dão confiança, mas cobrem três números.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quando somo um múltiplo de cinco, consigo retirar grupos completos de cinco",
+            "alvo": "computador-aq-2-7-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Fluxograma na mesa do Arquiteto. Mostrar O resto sobrevive?. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Some quatorze à entrada e devolva o resto da divisão da soma por sete. Teste inclusive um múltiplo de sete. Selecione cada entrada e use Rodar. Ao editar, repita os testes. Mostrar a entrada, seguir as setas com Um passo e manter a saída e o estado visíveis. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez, com peças.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 7; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Grupos de 4”, “Ver a sobra”, “Registrar”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com peças.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "São dezenove peças.",
+            "alvo": "pecas-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Visual do jogo: as 19 peças soltas e as bandejas vazias; nenhum grupo feito."
+          },
+          {
+            "ancora": "São dezenove peças.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Por fim, monte a regra no fluxograma e confira todas as entradas.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No interclasse, os quarenta e quatro alunos do nono ano vão ser divididos em times de seis para o vôlei. [engaging, energetic, conversational voice] O Dedé escreveu em linhas. Um: faço times de seis com os quarenta e quatro alunos. Dois: fecho seis times, seis vezes seis, trinta e seis, e sobram oito. Três: então quarenta e quatro é seis vezes seis mais oito. [curious] Em que linha está a falha? [short pause] [reassuring, encouraging voice] Na linha dois. A conta seis vezes seis está certa, mas o Dedé parou cedo: com oito sobrando, ainda cabe mais um time de seis. [confident, clear, unhurried voice] O critério que pega essa falha: o resto precisa ser menor que o divisor. Oito não é menor que seis. Com sete times, sobram dois, e quarenta e quatro é seis vezes sete mais dois. [pleased, lively voice] O Dedé corrigiu as linhas dois e três, e os dois que sobraram vão ser os juízes da partida. [upbeat, encouraging voice] Agora refaça em voz alta, conferindo o resto: trinta e oito alunos em times de cinco. [short pause] Sete times completos. Sobram três alunos, menos que um time.",
+      "cena": {
+        "clipe": "video-7-conferir",
+        "aula": 7,
+        "titulo": "Revisão com critério: a sobra maior que o grupo",
+        "duracaoEstimadaS": 77,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-esporte",
+          "debinha-arquiteto": "debinha-arquiteto-esporte"
+        },
+        "cenario": "quadra-da-escola",
+        "objetos": ["placar-eletronico", "colete", "solucao-em-linhas", "numeral-grande"],
+        "planos": [
+          {
+            "ancora": "No interclasse, os quarenta e quatro alunos do nono ano vão ser divididos em times de seis para o vôlei.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Agora refaça em voz alta, conferindo o resto: trinta e oito alunos em times de cinco.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No interclasse, os quarenta e quatro alunos do nono ano vão ser divididos em times de seis para o vôlei.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadra da escola; uma pilha de coletes e a lista dos 44 alunos no placar eletrônico; Dedé de camiseta de time com a prancheta, Debinha ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "No interclasse, os quarenta e quatro alunos do nono ano vão ser divididos em times de seis para o vôlei.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No interclasse, os quarenta e quatro alunos do nono ano vão ser divididos em times de seis para o vôlei.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No interclasse, os quarenta e quatro alunos do nono ano vão ser divididos em times de seis para o vôlei.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A solução do Dedé na prancheta, em linhas numeradas: “1. Times de 6 com 44 alunos.” “2. Fecho 6 times: 6 × 6 = 36, sobram 8.” “3. 44 = 6 × 6 + 8.”"
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Na linha dois.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "separar-juntar",
+            "detalhe": "A linha 2 ganha contorno; os oito alunos soltos pulsam, e seis deles formam um time a mais."
+          },
+          {
+            "ancora": "O critério que pega essa falha: o resto precisa ser menor que o divisor.",
+            "alvo": "notacao",
+            "mecanismo": "contorno",
+            "detalhe": "Embaixo, r < d com “8 < 6?” riscado; depois 44 = 6 × 7 + 2, com o 2 em contorno e o rótulo “2 < 6”."
+          },
+          {
+            "ancora": "O Dedé corrigiu as linhas dois e três, e os dois que sobraram vão ser os juízes da partida.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "As linhas 2 e 3 são reescritas: “2. Fecho 7 times: 6 × 7 = 42, sobram 2.” “3. 44 = 6 × 7 + 2.”; dois apitos aparecem ao lado."
+          },
+          {
+            "ancora": "O Dedé corrigiu as linhas dois e três, e os dois que sobraram vão ser os juízes da partida.",
+            "alvo": "dede-arquiteto",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé corrigiu as linhas dois e três, e os dois que sobraram vão ser os juízes da partida.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora refaça em voz alta, conferindo o resto: trinta e oito alunos em times de cinco.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Agora refaça em voz alta, conferindo o resto: trinta e oito alunos em times de cinco.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora refaça em voz alta, conferindo o resto: trinta e oito alunos em times de cinco.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução do Dedé corrigida, com os sete times e os dois alunos de fora, parada, enquanto quem assiste refaz em voz alta"
+      }
+    }
+  ]
+}

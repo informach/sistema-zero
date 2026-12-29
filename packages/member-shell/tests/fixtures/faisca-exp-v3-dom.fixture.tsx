@@ -12,6 +12,7 @@ import { exploradorCardFigure } from '../../src/components/activity-library/game
 import {
   PedidoDaVez,
   type PedidosDoJogo,
+  SEM_PEDIDOS,
 } from '../../src/components/activity-library/games/explorador/pedido-da-vez'
 import { FaiscaGameFields } from '../../src/components/activity-library/games/faisca-game-fields'
 import type { FaiscaGameMode } from '../../src/components/activity-library/games/faisca-game-kit'
@@ -34,12 +35,12 @@ const espera = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   let state: ActivityFaiscaGameState = createFaiscaGameState(item.config)
   let marks: ReadonlySet<string> = new Set()
-  const said: string[] = []
+  const said: (string | null)[] = []
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
   // A pergunta da vez vai para o balão do Zappy; aqui ela fica guardada para conferir.
-  const pedidos: Record<keyof PedidosDoJogo, string | null> = { parte: null, porque: null }
+  const pedidos: Record<keyof PedidosDoJogo, string | null> = { ...SEM_PEDIDOS }
   const dizer = (qual: keyof PedidosDoJogo, pergunta: string | null) => {
     pedidos[qual] = pergunta
   }

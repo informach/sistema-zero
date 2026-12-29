@@ -1,0 +1,231 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-visionario",
+  "lessonSlug": "digitacao-visionario-aula-3",
+  "title": "Data e hora",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Data e hora. Digitar datas e horários com separadores diferentes. Mostre o bloco Faça você. Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora. Demonstre “08/05” no teclado e mostre que a última letra certa já confere a rodada."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora. Comece com “08/05”. Toque em Dica para ver a próxima tecla. Vá no seu ritmo."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Digitação",
+        "instructions": "Copie o modelo. A última letra já confere sozinha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-vs-a-3-1",
+                  "band": "visionario",
+                  "title": "Data e hora",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Leia em pares",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 1,
+                    "round": 1,
+                    "phrase": "08/05"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-vs-a-3-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "08/05"]],
+                  "explanation": "Você digitou “08/05” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-vs-a-3-2",
+                  "band": "visionario",
+                  "title": "Data e hora",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Leia em pares",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 1,
+                    "round": 2,
+                    "phrase": "Início às 18:30"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-vs-a-3-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "Início às 18:30"]],
+                  "explanation": "Você digitou “Início às 18:30” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-vs-a-3-3",
+                  "band": "visionario",
+                  "title": "Data e hora",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Leia em pares",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 1,
+                    "round": 3,
+                    "phrase": "09/05 às 20:00"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-vs-a-3-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "09/05 às 20:00"]],
+                  "explanation": "Você digitou “09/05 às 20:00” na ordem certa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Digitação",
+      "objective": "Digitar datas e horários com separadores diferentes.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

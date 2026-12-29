@@ -1,0 +1,2241 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-realizador-avancado",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-realizador-avancado",
+    "title": "Computação · Realizador · Avançado",
+    "description": "Oficina de automação. Crie regras, teste limites e decida quando é necessário interromper uma automação.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Oficina de Automação",
+      "invitation": "Crie regras, teste os limites e decida quando a máquina precisa parar.",
+      "label": "Computação · 3 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "rl.lab.0.2.0",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 1 · Documentos do balcão",
+        "description": "Contratos, recibos, acessos, assinatura digital e dados de clientes.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Achar, guardar, proteger e enviar o documento certo, com prova do que foi combinado.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Um pedido para apagar\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Os arquivos trancados\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"As provas da reclamação\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO26",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Escolha um documento importante seu. Em quantos lugares ele está guardado?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: Um pedido para apagar. Uma cliente pediu que a cooperativa apague os dados dela. Apague o que pode sair e guarde o que a lei manda. → Ficha e foto saíram. A nota fiscal fica pelo prazo da lei. Quem responde com clareza cuida do dado e da confiança.",
+          "Rodada 2: Os arquivos trancados. O computador do balcão amanheceu com um aviso: pague para abrir os arquivos. Recupere o trabalho sem pagar. → Com a cópia de domingo, a cooperativa perdeu um dia, e não o ano. Depois, chame alguém para limpar o computador e registre a ocorrência.",
+          "Rodada 3: As provas da reclamação. O freezer novo parou e a loja não responde. Crie a pasta Reclamação e junte uma cópia do que prova a compra e o defeito. → Compra, defeito e promessa, cada um com data. Com as provas em ordem, a reclamação anda na loja ou no órgão de defesa do consumidor."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Um pedido para apagar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Uma cliente pediu que a cooperativa apague os dados dela. Apague o que pode sair e guarde o que a lei manda.",
+                    "hints": [
+                      "A pessoa pode pedir para apagar. Alguns documentos têm prazo para ser guardados."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-0-0",
+                      "band": "realizador",
+                      "title": "Um pedido para apagar",
+                      "goal": "Uma cliente pediu que a cooperativa apague os dados dela. Apague o que pode sair e guarde o que a lei manda.",
+                      "help": "A pessoa pode pedir para apagar. Alguns documentos têm prazo para ser guardados.",
+                      "apps": ["Arquivos", "Texto", "Lixeira"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "pedido",
+                          "name": "Pedido da cliente",
+                          "body": "Peço que apaguem meus dados e as fotos da casa.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "hoje, 9:10",
+                            "status": "Recebido"
+                          }
+                        },
+                        {
+                          "id": "ficha",
+                          "name": "Ficha da cliente",
+                          "body": "Telefone, aniversário e nome dos filhos.",
+                          "folder": "pc",
+                          "kind": "tabela",
+                          "info": {
+                            "size": "5 linhas",
+                            "when": "em março",
+                            "status": "Uso da equipe"
+                          }
+                        },
+                        {
+                          "id": "casa",
+                          "name": "Foto da casa",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "imagem",
+                          "art": "casa",
+                          "info": {
+                            "size": "3 MB",
+                            "when": "em março",
+                            "status": "Uso da equipe"
+                          }
+                        },
+                        {
+                          "id": "nota",
+                          "name": "Nota fiscal do serviço",
+                          "body": "Serviço de março: R$ 850.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "em março",
+                            "status": "Guardar 5 anos"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O que responder à cliente?",
+                          "choices": [
+                            "O que foi apagado, o que ficou e por quê",
+                            "Que apagamos tudo",
+                            "Que não dá para apagar nada"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ler o pedido",
+                          "app": "Arquivos",
+                          "say": "Abra Pedido da cliente. Depois, leia a situação de cada arquivo.",
+                          "tip": "Um deles tem um prazo escrito na situação.",
+                          "done": [
+                            {
+                              "key": "abriu:pedido"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Apagar o que pode sair",
+                          "app": "Arquivos",
+                          "say": "Exclua os dois arquivos que a cooperativa não tem motivo para guardar.",
+                          "tip": "O serviço acabou em março. O que ainda precisa ficar?",
+                          "done": [
+                            {
+                              "key": "abriu:pedido"
+                            },
+                            {
+                              "key": "em:ficha:lixo"
+                            },
+                            {
+                              "key": "em:casa:lixo"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "A ficha e a foto saíram. Responda embaixo.",
+                          "tip": "A cliente vai querer saber por que um documento ficou.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-0-0",
+                      "rules": [
+                        {
+                          "key": "abriu:pedido",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir o Pedido da cliente."
+                        },
+                        {
+                          "key": "em:nota:lixo",
+                          "accept": ["nao"],
+                          "hint": "A nota fiscal tem prazo para ser guardada. Traga da Lixeira."
+                        },
+                        {
+                          "key": "em:pedido:lixo",
+                          "accept": ["nao"],
+                          "hint": "O pedido é a prova do que a cliente quis. Traga da Lixeira."
+                        },
+                        {
+                          "key": "em:ficha:lixo",
+                          "accept": ["sim"],
+                          "hint": "A ficha com telefone e nome dos filhos ainda está aqui."
+                        },
+                        {
+                          "key": "em:casa:lixo",
+                          "accept": ["sim"],
+                          "hint": "A foto da casa ainda está aqui."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["O que foi apagado, o que ficou e por quê"],
+                          "hint": "A resposta precisa ser verdadeira até o último arquivo.",
+                          "when": [
+                            {
+                              "is": "Que apagamos tudo",
+                              "say": "A nota fiscal ficou. Dizer que saiu seria mentira."
+                            },
+                            {
+                              "is": "Que não dá para apagar nada",
+                              "say": "A ficha e a foto podiam sair, e saíram."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["abrir", "pedido"],
+                        ["excluir", "ficha,casa"],
+                        ["campo:fim", "O que foi apagado, o que ficou e por quê"]
+                      ],
+                      "explanation": "Ficha e foto saíram. A nota fiscal fica pelo prazo da lei. Quem responde com clareza cuida do dado e da confiança."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.2.0:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Os arquivos trancados",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O computador do balcão amanheceu com um aviso: pague para abrir os arquivos. Recupere o trabalho sem pagar.",
+                    "hints": [
+                      "A cooperativa faz uma cópia todo domingo. Ela não estava ligada ao computador."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-0-1",
+                      "band": "realizador",
+                      "title": "Os arquivos trancados",
+                      "goal": "O computador do balcão amanheceu com um aviso: pague para abrir os arquivos. Recupere o trabalho sem pagar.",
+                      "help": "A cooperativa faz uma cópia todo domingo. Ela não estava ligada ao computador.",
+                      "apps": ["Arquivos", "Texto", "Planilha", "Lixeira"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "aviso",
+                          "name": "LEIA AGORA",
+                          "body": "Seus arquivos foram trancados. Pague em 24 horas para abrir.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "hoje, 3:12",
+                            "status": "Autor desconhecido"
+                          }
+                        },
+                        {
+                          "id": "clientes-x",
+                          "name": "Clientes, trancado",
+                          "body": "Não abre.",
+                          "folder": "pc",
+                          "kind": "tabela",
+                          "info": {
+                            "size": "0 linhas",
+                            "when": "hoje, 3:12",
+                            "status": "Não abre"
+                          }
+                        },
+                        {
+                          "id": "caixa-x",
+                          "name": "Caixa, trancado",
+                          "body": "Não abre.",
+                          "folder": "pc",
+                          "kind": "tabela",
+                          "info": {
+                            "size": "0 linhas",
+                            "when": "hoje, 3:12",
+                            "status": "Não abre"
+                          }
+                        },
+                        {
+                          "id": "copia",
+                          "name": "Cópia de domingo",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "pasta",
+                          "info": {
+                            "when": "domingo, 20:00"
+                          }
+                        },
+                        {
+                          "id": "clientes",
+                          "name": "Clientes",
+                          "body": "Lista com 140 nomes.",
+                          "folder": "copia",
+                          "kind": "tabela",
+                          "info": {
+                            "size": "140 linhas",
+                            "when": "domingo, 20:00",
+                            "status": "Conferido"
+                          }
+                        },
+                        {
+                          "id": "caixa",
+                          "name": "Caixa",
+                          "body": "Entradas e saídas até domingo.",
+                          "folder": "copia",
+                          "kind": "tabela",
+                          "info": {
+                            "size": "38 linhas",
+                            "when": "domingo, 20:00",
+                            "status": "Conferido"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Por que não pagar?",
+                          "choices": [
+                            "Pagar não garante que os arquivos abram",
+                            "O valor é baixo demais",
+                            "O prazo já passou"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ler o aviso",
+                          "app": "Arquivos",
+                          "say": "Abra LEIA AGORA. Veja quem escreveu e o que pede.",
+                          "tip": "Pressa e autor desconhecido aparecem juntos em muitos golpes.",
+                          "done": [
+                            {
+                              "key": "abriu:aviso"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Recuperar da cópia",
+                          "app": "Arquivos",
+                          "say": "Abra a pasta Cópia de domingo. Copie Clientes e Caixa e cole em Este PC.",
+                          "tip": "Copie, e não recorte: a pasta precisa continuar completa.",
+                          "done": [
+                            {
+                              "key": "abriu:aviso"
+                            },
+                            {
+                              "key": "em:clientes:pc"
+                            },
+                            {
+                              "key": "em:caixa:pc"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Clientes e Caixa voltaram. Responda embaixo.",
+                          "tip": "Pense em quem está pedindo o dinheiro.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-0-1",
+                      "rules": [
+                        {
+                          "key": "abriu:aviso",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir o aviso para entender o que aconteceu."
+                        },
+                        {
+                          "key": "em:clientes:pc",
+                          "accept": ["sim"],
+                          "hint": "Clientes ainda não voltou para Este PC."
+                        },
+                        {
+                          "key": "em:caixa:pc",
+                          "accept": ["sim"],
+                          "hint": "Caixa ainda não voltou para Este PC."
+                        },
+                        {
+                          "key": "em:clientes:copia",
+                          "accept": ["sim"],
+                          "hint": "A Cópia de domingo ficou sem Clientes. Use Copiar."
+                        },
+                        {
+                          "key": "em:caixa:copia",
+                          "accept": ["sim"],
+                          "hint": "A Cópia de domingo ficou sem Caixa. Use Copiar."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Pagar não garante que os arquivos abram"],
+                          "hint": "Quem tranca arquivos dos outros cumpre o que promete?",
+                          "when": [
+                            {
+                              "is": "O valor é baixo demais",
+                              "say": "O aviso nem diz o valor. O problema é confiar em quem invadiu."
+                            },
+                            {
+                              "is": "O prazo já passou",
+                              "say": "O prazo é uma forma de apressar. Ele não muda a resposta."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["abrir", "aviso"],
+                        ["copiar", "clientes,caixa"],
+                        ["colar", "pc"],
+                        ["campo:fim", "Pagar não garante que os arquivos abram"]
+                      ],
+                      "explanation": "Com a cópia de domingo, a cooperativa perdeu um dia, e não o ano. Depois, chame alguém para limpar o computador e registre a ocorrência."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.2.0:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "As provas da reclamação",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O freezer novo parou e a loja não responde. Crie a pasta Reclamação e junte uma cópia do que prova a compra e o defeito.",
+                    "hints": ["Prova é o que outra pessoa pode conferir. O resto é a sua opinião."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-0-2",
+                      "band": "realizador",
+                      "title": "As provas da reclamação",
+                      "goal": "O freezer novo parou e a loja não responde. Crie a pasta Reclamação e junte uma cópia do que prova a compra e o defeito.",
+                      "help": "Prova é o que outra pessoa pode conferir. O resto é a sua opinião.",
+                      "apps": ["Arquivos", "Texto", "Lixeira"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "nota",
+                          "name": "Nota fiscal do freezer",
+                          "body": "Compra no dia 20 de novembro: R$ 1.850.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "20 de novembro",
+                            "status": "Com garantia"
+                          }
+                        },
+                        {
+                          "id": "defeito",
+                          "name": "Foto do visor apagado",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "imagem",
+                          "art": "camera",
+                          "info": {
+                            "size": "3 MB",
+                            "when": "10 de dezembro"
+                          }
+                        },
+                        {
+                          "id": "conversa",
+                          "name": "Conversa com a loja",
+                          "body": "Dia 11: a loja promete responder em 5 dias.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "2 páginas",
+                            "when": "11 de dezembro"
+                          }
+                        },
+                        {
+                          "id": "desabafo",
+                          "name": "O que eu penso da loja",
+                          "body": "Nunca mais compro lá!",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "18 de dezembro"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Como contar o caso para quem vai decidir?",
+                          "choices": [
+                            "Na ordem das datas",
+                            "Do pior para o melhor",
+                            "Só com o que deu raiva"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Criar a pasta",
+                          "app": "Arquivos",
+                          "say": "Em Este PC, crie uma pasta com o nome Reclamação.",
+                          "tip": "Com nenhum arquivo escolhido, aparece o botão Nova pasta.",
+                          "done": [
+                            {
+                              "key": "tem:reclamacao:pc"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Juntar as provas",
+                          "app": "Arquivos",
+                          "say": "Copie os três arquivos que provam a compra, o defeito e a promessa. Cole em Reclamação.",
+                          "tip": "Leia cada um: tem data? Outra pessoa consegue conferir?",
+                          "done": [
+                            {
+                              "key": "em:nota:reclamacao"
+                            },
+                            {
+                              "key": "em:defeito:reclamacao"
+                            },
+                            {
+                              "key": "em:conversa:reclamacao"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "As provas estão juntas. Responda embaixo.",
+                          "tip": "Quem recebe a reclamação não conhece a história.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-0-2",
+                      "rules": [
+                        {
+                          "key": "tem:reclamacao:pc",
+                          "accept": ["sim"],
+                          "hint": "A pasta Reclamação ainda não existe em Este PC."
+                        },
+                        {
+                          "key": "em:desabafo:reclamacao",
+                          "accept": ["nao"],
+                          "hint": "O desabafo é opinião. Ele enfraquece as provas."
+                        },
+                        {
+                          "key": "em:nota:reclamacao",
+                          "accept": ["sim"],
+                          "hint": "Falta a nota fiscal, que prova a compra."
+                        },
+                        {
+                          "key": "em:defeito:reclamacao",
+                          "accept": ["sim"],
+                          "hint": "Falta a foto, que mostra o defeito."
+                        },
+                        {
+                          "key": "em:conversa:reclamacao",
+                          "accept": ["sim"],
+                          "hint": "Falta a conversa, que mostra a promessa da loja."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Na ordem das datas"],
+                          "hint": "20 de novembro, 10 de dezembro, 11 de dezembro. O que essa ordem mostra?",
+                          "when": [
+                            {
+                              "is": "Do pior para o melhor",
+                              "say": "Fora da ordem, fica difícil ver o que causou o quê."
+                            },
+                            {
+                              "is": "Só com o que deu raiva",
+                              "say": "A raiva é justa, mas quem decide precisa de fatos."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["nova:pc", "Reclamação"],
+                        ["copiar", "nota,defeito,conversa"],
+                        ["colar", "novo-1"],
+                        ["campo:fim", "Na ordem das datas"]
+                      ],
+                      "explanation": "Compra, defeito e promessa, cada um com data. Com as provas em ordem, a reclamação anda na loja ou no órgão de defesa do consumidor."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.2.0:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Documentos do balcão",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Achar, guardar, proteger e enviar o documento certo, com prova do que foi combinado.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "rl.lab.0.2.0",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "rl.lab.0.2.1",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 2 · Antes de repassar",
+        "description": "Avisos falsos, golpes, saúde, leis, assistentes automáticos e conteúdo pago.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Conferir na origem antes de pagar, assinar ou passar adiante.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"O artigo que não existe\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"O primeiro da busca\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"A reportagem paga\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO10",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Pegue a última mensagem que você encaminhou. Quem escreveu e em que dia?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: O artigo que não existe. Um assistente automático escreveu uma carta citando o “artigo 58” da lei do condomínio da cidade. Confira antes de assinar. → A lei tem 40 artigos, e o 58 foi inventado. O assistente ajuda a escrever a carta. Conferir a lei e assinar é com você.",
+          "Rodada 2: O primeiro da busca. Você perdeu a conta de água e buscou a segunda via. O primeiro resultado parece certo. Investigue antes de pagar. → O anúncio mandava o dinheiro para outra empresa. O banco mostra quem recebe antes de confirmar: três segundos que valem a conta.",
+          "Rodada 3: A reportagem paga. Uma “reportagem especial” diz que a energia solar zera a conta de luz. Descubra o que ela deixou de fora. → A conta cai, mas não zera, e o painel se paga em 4 a 7 anos. Com o quadro inteiro, dá para decidir se vale para a sua casa."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O artigo que não existe",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Um assistente automático escreveu uma carta citando o “artigo 58” da lei do condomínio da cidade. Confira antes de assinar.",
+                    "hints": [
+                      "O assistente escreve o que parece provável. Citação precisa ser conferida na fonte."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-1-0",
+                      "band": "realizador",
+                      "title": "O artigo que não existe",
+                      "goal": "Um assistente automático escreveu uma carta citando o “artigo 58” da lei do condomínio da cidade. Confira antes de assinar.",
+                      "help": "O assistente escreve o que parece provável. Citação precisa ser conferida na fonte.",
+                      "apps": ["Navegador", "Arquivos"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "lei",
+                          "title": "Lei do condomínio, texto completo",
+                          "author": "Portal das leis da cidade",
+                          "date": "Atualizado este ano",
+                          "body": "A lei tem 40 artigos. O barulho está no artigo 12: silêncio das 22 às 7 horas.",
+                          "source": "leis",
+                          "tags": "lei condominio artigo texto",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Atualizado este ano"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Guarda o texto oficial"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "defensoria",
+                          "title": "Barulho no prédio: o que diz a lei",
+                          "author": "Defensoria pública",
+                          "date": "Este ano",
+                          "body": "Use o artigo 12. Mande um aviso por escrito e guarde uma cópia.",
+                          "source": "defensoria",
+                          "tags": "lei condominio artigo barulho",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Este ano"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Trabalha com essa lei"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "assistente",
+                          "title": "Resposta: o artigo 58 garante multa em dobro",
+                          "author": "Assistente automático",
+                          "date": "Agora",
+                          "body": "Conforme o artigo 58, a multa por barulho é em dobro. Posso escrever a carta.",
+                          "source": "assistente",
+                          "tags": "lei condominio artigo 58 multa",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Agora"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Não mostra a fonte"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "forum",
+                          "title": "Alguém já usou o artigo 58?",
+                          "author": "Fórum de moradores",
+                          "date": "Este mês",
+                          "body": "O assistente me falou dele também. Deve existir, né?",
+                          "source": "forum",
+                          "tags": "lei condominio artigo 58",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Este mês"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Repete o assistente"
+                            }
+                          ],
+                          "kind": "opiniao"
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Como corrigir a carta?",
+                          "choices": [
+                            "Citar o artigo 12",
+                            "Manter o artigo 58",
+                            "Pedir outro ao assistente"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Pesquisar",
+                          "app": "Navegador",
+                          "say": "No Navegador, pesquise lei do condomínio artigo 58.",
+                          "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                          "done": [
+                            {
+                              "key": "busca"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Citar duas fontes",
+                          "app": "Navegador",
+                          "say": "Cite quem guarda o texto da lei e quem trabalha com ela todos os dias.",
+                          "tip": "Veja quantos artigos a lei tem.",
+                          "done": [
+                            {
+                              "key": "fontes",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você citou e conclua embaixo.",
+                          "tip": "Qual artigo fala de barulho, no texto oficial?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-1-0",
+                      "rules": [
+                        {
+                          "key": "citar",
+                          "accept": ["defensoria,lei"],
+                          "hint": "Cite o texto oficial da lei e a Defensoria.",
+                          "when": [
+                            {
+                              "is": "assistente",
+                              "say": "É a resposta em dúvida, e não mostra de onde tirou o artigo."
+                            },
+                            {
+                              "is": "assistente,defensoria",
+                              "say": "É a resposta em dúvida, e não mostra de onde tirou o artigo."
+                            },
+                            {
+                              "is": "assistente,lei",
+                              "say": "É a resposta em dúvida, e não mostra de onde tirou o artigo."
+                            },
+                            {
+                              "is": "assistente,forum",
+                              "say": "É a resposta em dúvida, e não mostra de onde tirou o artigo."
+                            },
+                            {
+                              "is": "forum",
+                              "say": "O fórum repete o que o assistente disse. É o mesmo erro duas vezes."
+                            },
+                            {
+                              "is": "defensoria,forum",
+                              "say": "O fórum repete o que o assistente disse. É o mesmo erro duas vezes."
+                            },
+                            {
+                              "is": "forum,lei",
+                              "say": "O fórum repete o que o assistente disse. É o mesmo erro duas vezes."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Citar o artigo 12"],
+                          "hint": "Qual artigo fala de barulho, no texto oficial?",
+                          "when": [
+                            {
+                              "is": "Manter o artigo 58",
+                              "say": "A lei só vai até o artigo 40."
+                            },
+                            {
+                              "is": "Pedir outro ao assistente",
+                              "say": "Ele pode inventar de novo. O texto da lei está aberto."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["busca", "lei do condomínio artigo 58"],
+                        ["pagina", "lei"],
+                        ["citar", "lei"],
+                        ["pagina", "defensoria"],
+                        ["citar", "defensoria"],
+                        ["campo:fim", "Citar o artigo 12"]
+                      ],
+                      "explanation": "A lei tem 40 artigos, e o 58 foi inventado. O assistente ajuda a escrever a carta. Conferir a lei e assinar é com você."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.2.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O primeiro da busca",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Você perdeu a conta de água e buscou a segunda via. O primeiro resultado parece certo. Investigue antes de pagar.",
+                    "hints": ["O topo da busca pode ser um espaço comprado."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-1-1",
+                      "band": "realizador",
+                      "title": "O primeiro da busca",
+                      "goal": "Você perdeu a conta de água e buscou a segunda via. O primeiro resultado parece certo. Investigue antes de pagar.",
+                      "help": "O topo da busca pode ser um espaço comprado.",
+                      "apps": ["Navegador", "Arquivos"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "rapida",
+                          "title": "Segunda via de água, na hora",
+                          "author": "Boleto Rápido",
+                          "date": "Hoje",
+                          "body": "Digite o seu documento e pague. Quem recebe: BR Serviços Ltda.",
+                          "source": "boleto",
+                          "tags": "segunda via conta agua boleto",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Hoje"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Comprou o lugar no topo"
+                            }
+                          ],
+                          "ad": true
+                        },
+                        {
+                          "id": "companhia",
+                          "title": "Companhia de Água: segunda via",
+                          "author": "Companhia de Água",
+                          "date": "Este mês",
+                          "body": "Só no nosso site ou no balcão. No boleto, quem recebe é a Companhia de Água.",
+                          "source": "companhia",
+                          "tags": "segunda via conta agua",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Este mês"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "É quem manda a conta"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "consumidor",
+                          "title": "Boleto falso de água: como reconhecer",
+                          "author": "Defesa do consumidor",
+                          "date": "Este mês",
+                          "body": "Antes de confirmar, leia o nome de quem recebe. Ele precisa ser o da companhia.",
+                          "source": "consumidor",
+                          "tags": "segunda via conta agua boleto falso",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Este mês"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Recebe as reclamações"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "dica",
+                          "title": "Usei o Boleto Rápido e foi ótimo",
+                          "author": "Página de dicas",
+                          "date": "Hoje",
+                          "body": "É só clicar no primeiro da busca. Super prático!",
+                          "source": "dicas",
+                          "tags": "segunda via conta agua dica",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Hoje"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Não conta"
+                            }
+                          ],
+                          "kind": "opiniao"
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O que conferir no boleto antes de confirmar?",
+                          "choices": [
+                            "O nome de quem recebe",
+                            "A cor do desenho",
+                            "A posição na busca"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Pesquisar",
+                          "app": "Navegador",
+                          "say": "No Navegador, pesquise segunda via conta de água.",
+                          "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                          "done": [
+                            {
+                              "key": "busca"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Citar duas fontes",
+                          "app": "Navegador",
+                          "say": "Cite quem manda a conta e quem recebe as reclamações.",
+                          "tip": "Compare quem recebe o pagamento em cada página.",
+                          "done": [
+                            {
+                              "key": "fontes",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você citou e conclua embaixo.",
+                          "tip": "O banco mostra esse dado na última tela.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-1-1",
+                      "rules": [
+                        {
+                          "key": "citar",
+                          "accept": ["companhia,consumidor"],
+                          "hint": "Cite a Companhia de Água e a Defesa do consumidor.",
+                          "when": [
+                            {
+                              "is": "rapida",
+                              "say": "O boleto vai para BR Serviços, e não para a Companhia de Água."
+                            },
+                            {
+                              "is": "companhia,rapida",
+                              "say": "O boleto vai para BR Serviços, e não para a Companhia de Água."
+                            },
+                            {
+                              "is": "consumidor,rapida",
+                              "say": "O boleto vai para BR Serviços, e não para a Companhia de Água."
+                            },
+                            {
+                              "is": "dica,rapida",
+                              "say": "O boleto vai para BR Serviços, e não para a Companhia de Água."
+                            },
+                            {
+                              "is": "dica",
+                              "say": "A página só repete o anúncio. Ela não mostra quem recebe."
+                            },
+                            {
+                              "is": "companhia,dica",
+                              "say": "A página só repete o anúncio. Ela não mostra quem recebe."
+                            },
+                            {
+                              "is": "consumidor,dica",
+                              "say": "A página só repete o anúncio. Ela não mostra quem recebe."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["O nome de quem recebe"],
+                          "hint": "O banco mostra esse dado na última tela.",
+                          "when": [
+                            {
+                              "is": "A cor do desenho",
+                              "say": "Cor e marca se copiam em um minuto."
+                            },
+                            {
+                              "is": "A posição na busca",
+                              "say": "O primeiro lugar pode ter sido comprado."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["busca", "segunda via conta de água"],
+                        ["pagina", "companhia"],
+                        ["citar", "companhia"],
+                        ["pagina", "consumidor"],
+                        ["citar", "consumidor"],
+                        ["campo:fim", "O nome de quem recebe"]
+                      ],
+                      "explanation": "O anúncio mandava o dinheiro para outra empresa. O banco mostra quem recebe antes de confirmar: três segundos que valem a conta."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.2.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "A reportagem paga",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Uma “reportagem especial” diz que a energia solar zera a conta de luz. Descubra o que ela deixou de fora.",
+                    "hints": [
+                      "Conteúdo pago pode dizer a verdade, mas escolhe quais verdades contar."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-1-2",
+                      "band": "realizador",
+                      "title": "A reportagem paga",
+                      "goal": "Uma “reportagem especial” diz que a energia solar zera a conta de luz. Descubra o que ela deixou de fora.",
+                      "help": "Conteúdo pago pode dizer a verdade, mas escolhe quais verdades contar.",
+                      "apps": ["Navegador", "Arquivos"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "especial",
+                          "title": "Reportagem especial: conta de luz zero",
+                          "author": "Jornal da região",
+                          "date": "Dia 8",
+                          "body": "Famílias contam como a conta sumiu. Conteúdo pago por Sol Forte Painéis.",
+                          "source": "solforte",
+                          "tags": "energia solar conta luz zero",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Dia 8"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Pago por quem vende"
+                            }
+                          ],
+                          "kind": "noticia"
+                        },
+                        {
+                          "id": "agencia",
+                          "title": "Quanto a energia solar reduz a conta",
+                          "author": "Agência de energia",
+                          "date": "Este ano",
+                          "body": "A conta cai bastante, mas a taxa mínima da rede continua todo mês.",
+                          "source": "agencia",
+                          "tags": "energia solar conta luz reduz",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Este ano"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Define as regras da rede"
+                            }
+                          ],
+                          "kind": "relatorio"
+                        },
+                        {
+                          "id": "instituto",
+                          "title": "Painel solar: em quantos anos se paga",
+                          "author": "Instituto do consumidor",
+                          "date": "Este ano",
+                          "body": "Comparamos 60 casas. O gasto voltou entre 4 e 7 anos.",
+                          "source": "instituto",
+                          "tags": "energia solar conta luz painel",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Este ano"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Comparou 60 casas"
+                            }
+                          ],
+                          "kind": "relatorio"
+                        },
+                        {
+                          "id": "oferta",
+                          "title": "Painel sem entrada, só hoje",
+                          "author": "Sol Forte Painéis",
+                          "date": "Hoje",
+                          "body": "Assine agora e diga adeus à conta de luz.",
+                          "source": "solforte",
+                          "tags": "energia solar conta luz painel oferta",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Hoje"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Quer vender"
+                            }
+                          ],
+                          "ad": true
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O que a reportagem deixou de fora?",
+                          "choices": [
+                            "A taxa mínima e o tempo para se pagar",
+                            "Que a energia solar não funciona",
+                            "O nome das famílias"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Pesquisar",
+                          "app": "Navegador",
+                          "say": "No Navegador, pesquise energia solar conta de luz.",
+                          "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                          "done": [
+                            {
+                              "key": "busca"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Citar duas fontes",
+                          "app": "Navegador",
+                          "say": "Cite as duas páginas que não ganham nada se você comprar o painel.",
+                          "tip": "Leia o texto da reportagem até o fim. Quem pagou por ela?",
+                          "done": [
+                            {
+                              "key": "fontes",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você citou e conclua embaixo.",
+                          "tip": "Veja o que as duas fontes contam e a reportagem não.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-1-2",
+                      "rules": [
+                        {
+                          "key": "citar",
+                          "accept": ["agencia,instituto"],
+                          "hint": "Cite a Agência de energia e o Instituto do consumidor.",
+                          "when": [
+                            {
+                              "is": "especial",
+                              "say": "Está no jornal, mas foi paga por quem vende o painel. Leia a última frase."
+                            },
+                            {
+                              "is": "agencia,especial",
+                              "say": "Está no jornal, mas foi paga por quem vende o painel. Leia a última frase."
+                            },
+                            {
+                              "is": "especial,instituto",
+                              "say": "Está no jornal, mas foi paga por quem vende o painel. Leia a última frase."
+                            },
+                            {
+                              "is": "especial,oferta",
+                              "say": "Está no jornal, mas foi paga por quem vende o painel. Leia a última frase."
+                            },
+                            {
+                              "is": "oferta",
+                              "say": "É a mesma empresa que pagou a reportagem."
+                            },
+                            {
+                              "is": "agencia,oferta",
+                              "say": "É a mesma empresa que pagou a reportagem."
+                            },
+                            {
+                              "is": "instituto,oferta",
+                              "say": "É a mesma empresa que pagou a reportagem."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["A taxa mínima e o tempo para se pagar"],
+                          "hint": "Veja o que as duas fontes contam e a reportagem não.",
+                          "when": [
+                            {
+                              "is": "Que a energia solar não funciona",
+                              "say": "Nenhuma fonte diz isso. A conta cai de verdade."
+                            },
+                            {
+                              "is": "O nome das famílias",
+                              "say": "As famílias aparecem. Falta o que atrapalha a venda."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["busca", "energia solar conta de luz"],
+                        ["pagina", "agencia"],
+                        ["citar", "agencia"],
+                        ["pagina", "instituto"],
+                        ["citar", "instituto"],
+                        ["campo:fim", "A taxa mínima e o tempo para se pagar"]
+                      ],
+                      "explanation": "A conta cai, mas não zera, e o painel se paga em 4 a 7 anos. Com o quadro inteiro, dá para decidir se vale para a sua casa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.2.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Antes de repassar",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Conferir na origem antes de pagar, assinar ou passar adiante.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "rl.lab.0.2.1",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "rl.lab.0.2.2",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 3 · O relatório do mês",
+        "description": "Planilha, slides, desenho e texto para fechar o mês e decidir em grupo.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Transformar os números do trabalho em uma decisão clara, com responsável e data.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"O previsto e o gasto\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"A ata da reunião\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Do caixa ao recado\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO22",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Escreva a última decisão da sua casa em três linhas: o quê, quem e até quando."
+        ],
+        "professionalGuidance": [
+          "Rodada 1: O previsto e o gasto. O orçamento da festa estourou. Compare o previsto com o gasto e ache o item que mais saiu do plano. → A festa passou 12%. Em reais, o transporte pesou mais; em porcentagem, o som, com 28%. Um mostra o tamanho do gasto, o outro, a falha do plano.",
+          "Rodada 2: A ata da reunião. A reunião durou uma hora e rendeu uma decisão. Ache a decisão nas anotações e escreva a ata em três linhas. → Uma hora virou três linhas: decisão, responsável e prazo. O calor e o bolo ficaram na conversa, onde é o lugar deles.",
+          "Rodada 3: Do caixa ao recado. Feche os três meses, ache a média da sobra e escreva o recado para os cooperados: o resultado e a decisão. → A média é R$ 500, com um mês fraco de R$ 310. O recado saiu com o número e a decisão. Quem não estava na reunião entende tudo."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O previsto e o gasto",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O orçamento da festa estourou. Compare o previsto com o gasto e ache o item que mais saiu do plano.",
+                    "hints": [
+                      "Cem reais a mais pesam diferente em um item de R$ 250 e em um de R$ 600."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-2-0",
+                      "band": "realizador",
+                      "title": "O previsto e o gasto",
+                      "goal": "O orçamento da festa estourou. Compare o previsto com o gasto e ache o item que mais saiu do plano.",
+                      "help": "Cem reais a mais pesam diferente em um item de R$ 250 e em um de R$ 600.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O previsto era R$ 1.250. Quanto a festa passou dele?",
+                          "choices": ["12%", "15%", "20%"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Que item mais saiu do plano, em porcentagem?",
+                          "choices": ["Transporte", "Embalagem", "Som"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Somar",
+                          "app": "Planilha",
+                          "say": "Toque em Somar para juntar os números da coluna.",
+                          "tip": "O resultado aparece embaixo da tabela.",
+                          "done": [
+                            {
+                              "key": "soma:usou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo. São duas perguntas.",
+                          "tip": "Ache a diferença e compare com o previsto, e não com o gasto.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "O orçamento da festa",
+                        "colunas": ["Item", "Previsto", "Gasto"],
+                        "linhas": [
+                          {
+                            "nome": "Transporte",
+                            "valores": [600, 720]
+                          },
+                          {
+                            "nome": "Embalagem",
+                            "valores": [400, 360]
+                          },
+                          {
+                            "nome": "Som",
+                            "valores": [250, 320]
+                          }
+                        ],
+                        "coluna": 2,
+                        "comandos": ["soma", "grafico"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-2-0",
+                      "rules": [
+                        {
+                          "key": "soma:usou",
+                          "accept": ["sim"],
+                          "hint": "Falta somar a coluna."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["12%"],
+                          "hint": "Ache a diferença e compare com o previsto, e não com o gasto.",
+                          "when": [
+                            {
+                              "is": "15%",
+                              "say": "Passou R$ 150, mas a base é R$ 1.250."
+                            },
+                            {
+                              "is": "20%",
+                              "say": "Vinte por cento é só o transporte."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["Som"],
+                          "hint": "Divida o que passou pelo previsto de cada item.",
+                          "when": [
+                            {
+                              "is": "Transporte",
+                              "say": "O transporte passou R$ 120 em R$ 600: 20%."
+                            },
+                            {
+                              "is": "Embalagem",
+                              "say": "A embalagem gastou menos que o previsto."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["soma", "sim"], ["campo:fim", "12%"], ["campo:p1", "Som"]],
+                      "explanation": "A festa passou 12%. Em reais, o transporte pesou mais; em porcentagem, o som, com 28%. Um mostra o tamanho do gasto, o outro, a falha do plano."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.2.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "A ata da reunião",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A reunião durou uma hora e rendeu uma decisão. Ache a decisão nas anotações e escreva a ata em três linhas.",
+                    "hints": [
+                      "Ata não conta a conversa. Ela diz o que foi decidido, quem faz e quando."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-2-1",
+                      "band": "realizador",
+                      "title": "A ata da reunião",
+                      "goal": "A reunião durou uma hora e rendeu uma decisão. Ache a decisão nas anotações e escreva a ata em três linhas.",
+                      "help": "Ata não conta a conversa. Ela diz o que foi decidido, quem faz e quando.",
+                      "apps": ["Texto", "Arquivos"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "anotacoes",
+                          "name": "Anotações da reunião",
+                          "body": "Falamos do calor. André acha caro. Débora mostrou três preços. Votamos: consertar o freezer. Débora chama o técnico até sexta. O bolo estava bom.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "14 de dezembro"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Por que mandar a ata a todos no mesmo dia?",
+                          "choices": [
+                            "Quem discordar corrige enquanto lembra",
+                            "Para encher a caixa de mensagens",
+                            "Porque a ata vence"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ler as anotações",
+                          "app": "Arquivos",
+                          "say": "Abra Anotações da reunião e separe a decisão do resto da conversa.",
+                          "tip": "Procure a frase que começa com “Votamos”.",
+                          "done": [
+                            {
+                              "key": "abriu:anotacoes"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Decisão",
+                          "app": "Texto",
+                          "say": "Escreva o que foi votado.",
+                          "tip": "Uma frase, sem as opiniões de cada pessoa.",
+                          "done": [
+                            {
+                              "key": "abriu:anotacoes"
+                            },
+                            {
+                              "key": "escreveu:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responsável",
+                          "app": "Texto",
+                          "say": "Escreva quem vai fazer e o quê.",
+                          "tip": "As anotações dizem quem chama o técnico.",
+                          "done": [
+                            {
+                              "key": "escreveu:0"
+                            },
+                            {
+                              "key": "escreveu:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Prazo",
+                          "app": "Texto",
+                          "say": "Escreva até quando.",
+                          "tip": "O dia está na mesma frase do técnico.",
+                          "done": [
+                            {
+                              "key": "escreveu:0"
+                            },
+                            {
+                              "key": "escreveu:1"
+                            },
+                            {
+                              "key": "escreveu:2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Salvar",
+                          "app": "Texto",
+                          "say": "Dê um nome e toque em Salvar. Ata de 14 de dezembro é um bom nome.",
+                          "tip": "O nome e o botão Salvar ficam no pé da janela.",
+                          "done": [
+                            {
+                              "key": "escreveu:0"
+                            },
+                            {
+                              "key": "escreveu:1"
+                            },
+                            {
+                              "key": "escreveu:2"
+                            },
+                            {
+                              "key": "criou:texto"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você escreveu e responda embaixo.",
+                          "tip": "Daqui a um mês, cada pessoa vai lembrar de um jeito.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "write": {
+                        "title": "Ata da reunião de 14 de dezembro",
+                        "lines": ["Decisão: ", "Responsável: ", "Prazo: "],
+                        "name": "Ata de 14 de dezembro"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-2-1",
+                      "rules": [
+                        {
+                          "key": "abriu:anotacoes",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir as Anotações da reunião."
+                        },
+                        {
+                          "key": "escreveu:0",
+                          "accept": ["sim"],
+                          "hint": "Falta uma frase depois de “Decisão:”, com duas palavras ou mais."
+                        },
+                        {
+                          "key": "escreveu:1",
+                          "accept": ["sim"],
+                          "hint": "Falta uma frase depois de “Responsável:”, com duas palavras ou mais."
+                        },
+                        {
+                          "key": "escreveu:2",
+                          "accept": ["sim"],
+                          "hint": "Falta uma frase depois de “Prazo:”, com duas palavras ou mais."
+                        },
+                        {
+                          "key": "criou:texto",
+                          "accept": ["sim"],
+                          "hint": "O texto ainda não foi salvo em Este PC."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Quem discordar corrige enquanto lembra"],
+                          "hint": "Daqui a um mês, cada pessoa vai lembrar de um jeito.",
+                          "when": [
+                            {
+                              "is": "Para encher a caixa de mensagens",
+                              "say": "Uma ata de três linhas poupa mensagens."
+                            },
+                            {
+                              "is": "Porque a ata vence",
+                              "say": "Ela não vence. A memória é que falha."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["abrir", "anotacoes"],
+                        [
+                          "rascunho:Texto",
+                          "Decisão: consertar o freezer da mercearia.\nResponsável: Débora chama o técnico.\nPrazo: até sexta, 18 de dezembro."
+                        ],
+                        [
+                          "salvar:pc",
+                          "texto|Ata de 14 de dezembro|Decisão: consertar o freezer da mercearia.\nResponsável: Débora chama o técnico.\nPrazo: até sexta, 18 de dezembro."
+                        ],
+                        ["campo:fim", "Quem discordar corrige enquanto lembra"]
+                      ],
+                      "explanation": "Uma hora virou três linhas: decisão, responsável e prazo. O calor e o bolo ficaram na conversa, onde é o lugar deles."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.2.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Do caixa ao recado",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Feche os três meses, ache a média da sobra e escreva o recado para os cooperados: o resultado e a decisão.",
+                    "hints": ["O recado só pode dizer o que a planilha mostra."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-2-2-2",
+                      "band": "realizador",
+                      "title": "Do caixa ao recado",
+                      "goal": "Feche os três meses, ache a média da sobra e escreva o recado para os cooperados: o resultado e a decisão.",
+                      "help": "O recado só pode dizer o que a planilha mostra.",
+                      "apps": ["Planilha", "Texto", "Arquivos", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Alguém propõe gastar R$ 600 por mês. Os números deixam?",
+                          "choices": [
+                            "Não, a média é R$ 500",
+                            "Sim, dezembro deu R$ 670",
+                            "Sim, a soma passa de R$ 600"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Achar a média",
+                          "app": "Planilha",
+                          "say": "Toque em Média.",
+                          "tip": "A média divide o total em partes iguais, uma para cada linha.",
+                          "done": [
+                            {
+                              "key": "media:usou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Resultado",
+                          "app": "Texto",
+                          "say": "Em Texto, escreva a média que a planilha mostrou.",
+                          "tip": "Diga o número e de quantos meses ele é.",
+                          "done": [
+                            {
+                              "key": "escreveu:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Decisão",
+                          "app": "Texto",
+                          "say": "Agora escreva o que a cooperativa faz com essa sobra.",
+                          "tip": "Uma ação que caiba no valor, com data.",
+                          "done": [
+                            {
+                              "key": "escreveu:0"
+                            },
+                            {
+                              "key": "escreveu:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Salvar",
+                          "app": "Texto",
+                          "say": "Dê um nome e toque em Salvar. Recado aos cooperados é um bom nome.",
+                          "tip": "O nome e o botão Salvar ficam no pé da janela.",
+                          "done": [
+                            {
+                              "key": "escreveu:0"
+                            },
+                            {
+                              "key": "escreveu:1"
+                            },
+                            {
+                              "key": "criou:texto"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo.",
+                          "tip": "Compare o gasto de todo mês com a sobra de um mês comum.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "A sobra de cada mês",
+                        "colunas": ["Mês", "Sobra"],
+                        "linhas": [
+                          {
+                            "nome": "Outubro",
+                            "valores": [520]
+                          },
+                          {
+                            "nome": "Novembro",
+                            "valores": [310]
+                          },
+                          {
+                            "nome": "Dezembro",
+                            "valores": [670]
+                          }
+                        ],
+                        "coluna": 1,
+                        "comandos": ["media", "soma", "grafico"]
+                      },
+                      "write": {
+                        "title": "Aos cooperados",
+                        "lines": ["Resultado: ", "Decisão: "],
+                        "name": "Recado aos cooperados"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-2-2-2",
+                      "rules": [
+                        {
+                          "key": "media:usou",
+                          "accept": ["sim"],
+                          "hint": "Falta tocar em Média."
+                        },
+                        {
+                          "key": "escreveu:0",
+                          "accept": ["sim"],
+                          "hint": "Falta uma frase depois de “Resultado:”, com duas palavras ou mais."
+                        },
+                        {
+                          "key": "escreveu:1",
+                          "accept": ["sim"],
+                          "hint": "Falta uma frase depois de “Decisão:”, com duas palavras ou mais."
+                        },
+                        {
+                          "key": "criou:texto",
+                          "accept": ["sim"],
+                          "hint": "O texto ainda não foi salvo em Este PC."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Não, a média é R$ 500"],
+                          "hint": "Compare o gasto de todo mês com a sobra de um mês comum.",
+                          "when": [
+                            {
+                              "is": "Sim, dezembro deu R$ 670",
+                              "say": "Dezembro foi o melhor mês. Em novembro faltariam R$ 290."
+                            },
+                            {
+                              "is": "Sim, a soma passa de R$ 600",
+                              "say": "A soma é de três meses. O gasto é de cada um."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["media", "sim"],
+                        [
+                          "rascunho:Texto",
+                          "Resultado: sobra média de R$ 500 por mês, em três meses.\nDecisão: guardar R$ 300 por mês a partir de janeiro."
+                        ],
+                        [
+                          "salvar:pc",
+                          "texto|Recado aos cooperados|Resultado: sobra média de R$ 500 por mês, em três meses.\nDecisão: guardar R$ 300 por mês a partir de janeiro."
+                        ],
+                        ["campo:fim", "Não, a média é R$ 500"]
+                      ],
+                      "explanation": "A média é R$ 500, com um mês fraco de R$ 310. O recado saiu com o número e a decisão. Quem não estava na reunião entende tudo."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.2.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "O relatório do mês",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Transformar os números do trabalho em uma decisão clara, com responsável e data.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "rl.lab.0.2.2",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 12
+          }
+        }
+      }
+    }
+  ]
+}

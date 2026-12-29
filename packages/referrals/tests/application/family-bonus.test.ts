@@ -235,6 +235,60 @@ describe('proposta Família: bônus do embaixador proporcional ao dinheiro eleg�
     expect(ctx.repo.conversions).toHaveLength(0)
   })
 
+  for (const cycle of [1, 12] as const) {
+    test(
+      'primeira assinatura direta, sem presente ou avulso, gera um único bônus mesmo com reentrega do evento, ciclo ' +
+        cycle,
+      async () => {
+        const ctx = setup()
+        const seller = await ctx.repo.createAmbassadorWithCode({
+          name: 'Ana',
+          email: 'ana@example.com',
+          pageToken: 'a'.repeat(43),
+          code: 'ana-direta',
+        })
+        if (seller.kind !== 'created') throw new Error('seed')
+        const cents = cycle === 1 ? 29700 : 319000
+        const id = 'pay-direta'
+        ctx.seedFamilyPayment(id, {
+          listPriceCents: cents,
+          eligiblePaidCents: cents,
+          cycleMonths: cycle,
+        })
+        const initial = ctx.payments.get(id)
+        if (!initial) throw new Error('Pagamento ausente')
+        ctx.payments.set(id, {
+          ...initial,
+          subscriptionId: cycle === 1 ? initial.subscriptionId : null,
+          metadata: {
+            ...initial.metadata,
+            origemCodigo: seller.code.code,
+            accountUserId: '0ffe0000-0000-4000-8000-000000003333',
+          },
+        })
+        for (const deliveryId of ['one', 'retry']) {
+          expect(
+            (
+              await ctx.service.execute({
+                deliveryId,
+                eventName: 'payment.paid',
+                payload: { paymentId: id },
+              })
+            ).kind,
+          ).toBe('ok')
+        }
+        expect(ctx.repo.redemptions).toHaveLength(0)
+        expect(ctx.acquisitions.items).toHaveLength(1)
+        expect(ctx.repo.conversions).toHaveLength(1)
+        expect(ctx.repo.conversions[0]).toMatchObject({
+          ambassadorId: seller.ambassador.id,
+          acquisitionId: ctx.acquisitions.items[0]?.id,
+          status: 'pending',
+          bonusCents: cycle === 1 ? 9000 : 26000,
+        })
+      },
+    )
+  }
   test('base mensal paga inteira rende o bônus revisto da tabela familiar', async () => {
     const ctx = setup()
     const seller = await ambassadorGift(ctx.repo)

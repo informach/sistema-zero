@@ -796,11 +796,12 @@ const PROTO: Readonly<Record<string, Proto>> = {
     },
   },
   '25-2': {
-    prompt: 'Agora somam 8 e a diferença é 0. Comece tirando a diferença.',
+    prompt:
+      'Agora somam 8 e a diferença é 0. Toque em “Comparar barras” e descubra quanto vale cada uma.',
     dica: 'Sem diferença, as duas barras são iguais: reparta a soma.',
     rever: 'No vídeo: tire a diferença, reparta e devolva o pedaço ao maior.',
-    plano: ['Tirar a diferença', 'Achar o maior'],
-    festa: 'O maior é 4: com diferença 0, os dois são iguais.',
+    plano: ['Comparar barras', 'Repartir a soma'],
+    festa: 'Cada barra vale 4. Juntas somam 8 e a diferença é 0.',
     prever: 'Diferença 0: os dois números são iguais?',
     opcoes: ['Iguais', 'Diferentes'],
     previsao: 0,

@@ -77,6 +77,7 @@ import { DrizzleReactionRepository } from './infrastructure/persistence/drizzle/
 import { DrizzleReadStateRepository } from './infrastructure/persistence/drizzle/read-state.repository'
 import { DrizzleSchoolWallRepository } from './infrastructure/persistence/drizzle/school-wall.repository'
 import { DrizzleShowcaseDeliveryRepository } from './infrastructure/persistence/drizzle/showcase-delivery.repository'
+import { DrizzleShowcasePlayStates } from './infrastructure/persistence/drizzle/showcase-play-states.repository'
 import { DrizzleStudioCleanupRepository } from './infrastructure/persistence/drizzle/studio-cleanup.repository'
 import { DrizzleStudioEventRepository } from './infrastructure/persistence/drizzle/studio-event.repository'
 import { DrizzleStudioReservationCleanupRepository } from './infrastructure/persistence/drizzle/studio-reservation-cleanup.repository'
@@ -453,6 +454,8 @@ export async function createApplication(env: Env): Promise<Application> {
       requireAdminEnabled: env.REQUIRE_ADMIN,
       internalToken: env.INTERNAL_API_TOKEN,
       moderation: moderationService,
+      // MP-48: o estado das publicações do Mural para a fila do Multiplayer no Admin.
+      showcasePlays: new DrizzleShowcasePlayStates(db),
     },
     // S2S direto members→hub (HMAC — report dos pais). NUNCA expor no gateway.
     internal: {

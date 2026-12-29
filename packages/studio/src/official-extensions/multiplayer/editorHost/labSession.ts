@@ -121,7 +121,10 @@ export interface LabSessionDeps {
    * Um quadro escondido para a foto do mundo do Mundo 3D, numa origem opaca como as telas.
    * Sem ele, o Mundo 3D não abre no laboratório.
    */
-  readonly captureFrame?: (document: string) => { readonly window: Window | null; remove(): void }
+  readonly captureFrame?: (
+    document: string,
+    src?: string,
+  ) => { readonly window: Window | null; remove(): void }
   /** As telas dos motores Python (Etapa 4.1). Sem isto, os projetos Python não abrem. */
   readonly python?: LabPythonHost
   readonly parentOrigin: string
@@ -425,6 +428,8 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
           parentOrigin: deps.parentOrigin,
           transformScript: worldCaptureTransform,
           trustedScripts: [worldCaptureScript(token)],
+          // MP-44: no Pro, a fábrica monta a árvore da foto (o Clássico ignora).
+          worldCapture: true,
         }),
         signal,
       )
@@ -436,6 +441,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
     if (!built) throw new LabProblem('changed')
     const photo = await captureWorldPhoto({
       document: built.document,
+      ...(built.frame?.src === undefined ? {} : { src: built.frame.src }),
       token,
       createFrame: deps.captureFrame,
       signal,

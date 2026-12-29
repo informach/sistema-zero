@@ -2,7 +2,7 @@
   "version": 5,
   "courseSlug": "matematica-olimpica-inventor",
   "lessonSlug": "matematica-olimpica-inventor-01-contar-e-comparar",
-  "title": "Contar, comparar e transformar quantidades",
+  "title": "Como formar o maior número?",
   "blocks": [
     {
       "key": "video-1-ideia",
@@ -122,7 +122,7 @@
                   "plano": ["Maior na centena", "Depois a dezena", "Ler o número"],
                   "tema": "#7036a7",
                   "previsao": {
-                    "pergunta": "Agora o 4 vira 7. O maior número muda?",
+                    "pergunta": "Com 0, 7 e 8 no lugar de 0, 4 e 8, o maior número muda?",
                     "opcoes": ["Fica maior", "Fica igual", "Fica menor"]
                   },
                   "porque": {

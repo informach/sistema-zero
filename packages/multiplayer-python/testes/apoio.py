@@ -38,13 +38,14 @@ def esperar(condicao, tempo=20, passo=0.02, mensagem='a condição não acontece
 class SalaDeEnsaio:
     """O servidor de verdade numa thread com o próprio laço asyncio."""
 
-    def __init__(self, comecar_com=None, jogo=None):
+    def __init__(self, comecar_com=None, jogo=None, registro=None):
         self.jogo = jogo or carregar_jogo(PASTA, conferir_fontes=False)
         self.laco = asyncio.new_event_loop()
         self.mensagens = []
         self.servidor = servidor_da_sala.Servidor(self.jogo, endereco='127.0.0.1', porta=0,
                                                   comecar_com=comecar_com,
-                                                  mostrar=self.mensagens.append)
+                                                  mostrar=self.mensagens.append,
+                                                  registro=registro)
         self._thread = threading.Thread(target=self.laco.run_forever, daemon=True)
         self._thread.start()
         asyncio.run_coroutine_threadsafe(self.servidor.abrir(), self.laco).result(20)

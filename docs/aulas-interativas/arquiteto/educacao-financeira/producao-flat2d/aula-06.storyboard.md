@@ -25,7 +25,7 @@ Duração estimada: 94 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 **Acervo usado:** elenco `helena`, `dede-arquiteto`; cenário `oficina-tio`; objetos `figurante-tio`, `ferramentas`, `barra-divida`, `cartao-taxa`, `faixa-prestacao`, `conta-rapida`, `parte-juros`, `parte-amortizacao`, `marca-quatrocentos-setenta`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-arquiteto-fundamentos-a06-p02 · O mesmo dinheiro compra a mesma coisa?
-Duração estimada: 109 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha Arquiteto · Cenário: ponto de ônibus da escola com a cantina ao fundo e as barras da semana
+Duração estimada: 118 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha Arquiteto · Cenário: ponto de ônibus da escola com a cantina ao fundo e as barras da semana
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,11 +39,12 @@ Duração estimada: 109 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debi
 | 8 | “o IPCA é um índice que acompanha uma cesta bem ampla” | comparação | Uma cesta grande com muitos itens de pesos diferentes (comida, luz, transporte, remédio), com o cartão IPCA; a cesta de Debinha aparece pequena ao lado. | Helena `apresentar` | pilhas pequenas no canto | índice |
 | 9 | “Agora a cesta da equipe” | comparação | Barras da equipe em escala fixa: transporte 80 e alimentação 120, somando 200; ao lado, a barra da verba de 200, com as setas +25% e +5% sem resultado. | Helena sai do quadro; câmera parada | cesta ampla pequena | nova situação |
 | 10 | “a verba nova cobre a mesma cesta?” | comparação | As duas pilhas com os trechos novos pontilhados, sem valores. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 11 | “Primeiro, veja quanto da prestação reduz a dívida” | comparação | Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas. | Helena indica cada objeto no momento da fala | os dois exemplos | passar a vez |
 
 **Voz da Debinha:** “Mesada maior, agora vai sobrar dinheiro toda semana!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** A cesta da equipe e a verba lado a lado, com as setas de +25% e +5% e os trechos novos pontilhados, sem valores.
+**Último quadro:** Os dois casos na ordem da atividade, com o primeiro em destaque.
 
 **Acervo usado:** elenco `helena`, `debinha-arquiteto`; cenário `ponto-onibus`; objetos `barra-onibus`, `barra-lanche`, `barra-mesada`, `seta-aumento`, `cartao-poder-de-compra`, `cartao-inflacao`, `cartao-ipca`, `cesta-ampla`, `barras-cesta-equipe`. O que ainda falta desenhar está no [README](README.md).

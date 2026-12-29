@@ -95,13 +95,14 @@ function adiada() {
 }
 
 /** A rede do Mural: as rotas que o teste não adia respondem na hora. */
-function rede(rotas: Record<string, () => Promise<Response> | Response>) {
+function rede(rotas: Record<string, () => Promise<Response> | Response>, hasUnread = false) {
   globalThis.fetch = Object.assign(
     mock(async (input: RequestInfo | URL, init?: RequestInit) => {
       const path = String(input)
-      if (init?.method === 'POST') return Response.json({ ok: true })
+      if (init?.method === 'POST') return rotas[path]?.() ?? Response.json({ ok: true })
       if (path === '/api/hub/spaces/mural') return Response.json(espaco)
-      if (path === '/api/hub/spaces/mural/channels') return Response.json({ items: [parede] })
+      if (path === '/api/hub/spaces/mural/channels')
+        return Response.json({ items: [{ ...parede, hasUnread }] })
       const rota = rotas[path]
       if (rota) return rota()
       throw new Error(`fetch de teste não previsto: ${path}`)
@@ -116,6 +117,58 @@ const primeiraPagina = () =>
 afterEach(() => {
   cleanup()
   globalThis.fetch = originalFetch
+})
+
+describe('a leitura do canal do Mural', () => {
+  const recentes = '/api/hub/channels/ch-parede/threads'
+  const visto = '/api/hub/channels/ch-parede/seen'
+  const jogados = () => Response.json({ items: [jogo('p1', 'Pong do Caio')], hasMore: false })
+  const abrir = async (marcar: () => Promise<Response> | Response, hasUnread = true) => {
+    rede(
+      { [recentes]: primeiraPagina, [`${recentes}?sort=plays`]: jogados, [visto]: marcar },
+      hasUnread,
+    )
+    render(<Mural />, { wrapper: naFaixa('arquiteto') })
+    await screen.findByText('Nave da Bia')
+  }
+  const mudarOrdem = async () => {
+    fireEvent.click(screen.getByRole('tab', { name: 'Mais jogados' }))
+    await screen.findByText('Pong do Caio')
+  }
+
+  test('sem novidades não grava a visita, nem ao mudar a ordem', async () => {
+    const marcar = mock(() => Response.json({ ok: true }))
+    await abrir(marcar, false)
+    await mudarOrdem()
+    expect(marcar).not.toHaveBeenCalled()
+  })
+
+  test('ordenações da mesma lista compartilham a confirmação em andamento', async () => {
+    const resposta = adiada()
+    const marcar = mock(() => resposta.promessa)
+    await abrir(marcar)
+    expect(marcar).toHaveBeenCalledTimes(1)
+    await mudarOrdem()
+    expect(marcar).toHaveBeenCalledTimes(1)
+    await act(async () => {
+      resposta.soltar(Response.json({ ok: true }))
+    })
+  })
+
+  test('a visita confirmada não é gravada outra vez ao reordenar', async () => {
+    const marcar = mock(() => Response.json({ ok: true }))
+    await abrir(marcar)
+    await mudarOrdem()
+    expect(marcar).toHaveBeenCalledTimes(1)
+  })
+
+  test('um 503 preserva a lista e permite confirmar na próxima leitura', async () => {
+    const marcar = mock(() => Response.json({ error: { code: 'UNAVAILABLE' } }, { status: 503 }))
+    await abrir(marcar)
+    expect(marcar).toHaveBeenCalledTimes(1)
+    await mudarOrdem()
+    expect(marcar).toHaveBeenCalledTimes(2)
+  })
 })
 
 describe('os filtros do Mural e o "Ver mais"', () => {

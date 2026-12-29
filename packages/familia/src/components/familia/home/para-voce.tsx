@@ -2,8 +2,10 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { CapaCheia } from '@/components/familia/capa-cheia'
 import { cn } from '@/lib/cn'
+import { entradaCurso } from '@/lib/entrada-curso'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import type { CapaDeCurso } from '@/lib/inicio'
+import { CursoFamilia } from './curso-familia'
 import { MarcadorDaCapa } from './marcador-da-capa'
 
 /** O tom de cada capa, na ordem (as pranchas alternam as cores das partes). */
@@ -46,7 +48,7 @@ export function CapasDeCurso({
           <CapaCheia
             href={capa.href}
             titulo={capa.title}
-            capaUrl={capa.coverImageUrl}
+            capaUrl={capa.coverImageUrl ?? entradaCurso(capa.courseSlug)?.cover ?? null}
             aulas={capa.aulas ? `${capa.aulas} ${capa.aulas === 1 ? 'aula' : 'aulas'}` : null}
             linha={nota?.(capa, index) ?? null}
             tom={tons[index % tons.length] ?? TONS[0]}
@@ -103,7 +105,11 @@ export function ParaVoce({ capas }: { capas: readonly CapaDeCurso[] }) {
           </Link>
         }
       />
-      <CapasDeCurso capas={capas} faixa />
+      {capas.length === 1 && capas[0] && entradaCurso(capas[0].courseSlug) ? (
+        <CursoFamilia capa={capas[0]} unico sugestao />
+      ) : (
+        <CapasDeCurso capas={capas} faixa />
+      )}
     </section>
   )
 }

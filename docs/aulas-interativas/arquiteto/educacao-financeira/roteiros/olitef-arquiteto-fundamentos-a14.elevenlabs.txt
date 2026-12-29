@@ -11,3 +11,5 @@
 [engaging, energetic, conversational voice] Um jeito seguro é reescrever a pergunta com a unidade da resposta: quero reais, por semestre. Semestre são seis meses, então seis vezes vinte e um, cento e vinte e seis. Vinte e um é a conta certa de um mês, e duzentos e cinquenta e dois, a de um ano: contas certas na unidade errada. Por isso, vale seguir quatro passos: ler a pergunta com calma, achar a palavra que decide e a unidade, separar só os dados que ela pede e, no fim, conferir por outro caminho. Aqui, por exemplo, dá para conferir ao contrário: cento e vinte e seis dividido por seis volta aos vinte e um de cada mês.
 
 [curious] Agora uma questão de prova: uma equipe recebeu setecentos e cinquenta reais emprestados e devolveu oitocentos e quarenta, num pagamento único, quatro meses depois, em juros simples e sem outras cobranças. A questão pede a taxa total do período. Antes de calcular, estime: essa taxa passa de dez por cento?
+
+[upbeat, encouraging voice] Primeiro, confira quanto cada loja cobra nas condições da oferta. Depois, volte à questão e destaque o período pedido antes de calcular a taxa.

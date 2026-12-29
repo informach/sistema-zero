@@ -1,0 +1,336 @@
+{
+  "aula": 7,
+  "titulo": "Notícias da economia",
+  "manifesto": "cursos/educacao-financeira/aula-7.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "Dedé estava rolando o celular quando apareceu a manchete: Copom sobe a Selic. Que siglas são essas? A Selic é a taxa básica de juros do país, uma referência que outros juros acompanham, como um ponteiro grande que puxa os pequenos. Quando ela sobe, pegar dinheiro emprestado tende a ficar mais caro. E quem decide a Selic é o Copom, um comitê do Banco Central que olha principalmente a inflação.\n\nAgora repare na unidade: a Selic vem em por cento ao ano. Se ela passa de dez para treze por cento ao ano, ela não subiu treze por cento. Então subiu três por cento, simples assim! Quase, Zappy: na escala, foram três passos, e cada passo se chama ponto percentual: subiu três pontos percentuais. Perto dela, os boletins costumam trazer a taxa DI, o juro dos empréstimos entre os bancos, que anda perto da Selic, e o IPCA, que mede os preços.\n\nAgora um boletim de exemplo: a meta da Selic foi de nove para onze por cento ao ano, a taxa DI acumulou dez por cento, e o IPCA, quatro. Qual deles fala dos preços, e quanto a meta mudou?",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a07-p01",
+        "aula": 7,
+        "duracaoEstimadaS": 90,
+        "elenco": ["helena", "dede-inventor", "zappy"],
+        "cenario": "manchete-copom",
+        "objetos": [
+          "celular-manchete",
+          "mostrador-ponteiro",
+          "mesa-copom",
+          "predio-colunas",
+          "cartao-unidade",
+          "escala-taxa",
+          "cartao-di",
+          "cartao-ipca",
+          "boletim-exemplo",
+          "figurantes-copom"
+        ],
+        "planos": [
+          {
+            "ancora": "Dedé estava rolando o celular quando apareceu a manchete",
+            "plano": "próximo",
+            "alvo": "celular"
+          },
+          {
+            "ancora": "como um ponteiro grande que puxa os pequenos",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "quem decide a Selic é o Copom",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "repare na unidade",
+            "plano": "detalhe",
+            "alvo": "cartão"
+          },
+          {
+            "ancora": "foram três passos",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Agora um boletim de exemplo",
+            "plano": "superior",
+            "alvo": "boletim"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Dedé estava rolando o celular quando apareceu a manchete",
+            "alvo": "celular-manchete",
+            "mecanismo": "aparecer",
+            "detalhe": "Celular desenhado com a manchete Copom sobe a Selic, com selo de exemplo; Dedé franze a testa."
+          },
+          {
+            "ancora": "Dedé estava rolando o celular quando apareceu a manchete",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Que siglas são essas?",
+            "alvo": "celular-manchete",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A manchete parada, com as duas siglas em destaque. Pausa de 3 s."
+          },
+          {
+            "ancora": "Que siglas são essas?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "como um ponteiro grande que puxa os pequenos",
+            "alvo": "mostrador-ponteiro",
+            "mecanismo": "troca de estado",
+            "detalhe": "Um mostrador com um ponteiro grande; mostradores menores ao redor acompanham o movimento."
+          },
+          {
+            "ancora": "como um ponteiro grande que puxa os pequenos",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "quem decide a Selic é o Copom",
+            "alvo": "mesa-copom",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma mesa com figurantes de terno e blazer diante de um prédio de colunas sem bandeira, brasão nem texto."
+          },
+          {
+            "ancora": "quem decide a Selic é o Copom",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "repare na unidade",
+            "alvo": "cartao-unidade",
+            "mecanismo": "contorno progressivo",
+            "detalhe": "O cartão por cento ao ano em destaque."
+          },
+          {
+            "ancora": "repare na unidade",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Então subiu três por cento, simples assim!",
+            "alvo": "zappy",
+            "mecanismo": "aparecer",
+            "detalhe": "O Zappy pousa ao lado do cartão por cento ao ano e escreve 3% num papelzinho, longe da escala."
+          },
+          {
+            "ancora": "Então subiu três por cento, simples assim!",
+            "alvo": "zappy",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "foram três passos",
+            "alvo": "escala-taxa",
+            "mecanismo": "contar",
+            "detalhe": "Uma escala vertical de 10 a 13; um marcador sobe três passos e cada passo acende com o rótulo ponto percentual. Câmera parada."
+          },
+          {
+            "ancora": "foram três passos",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "a taxa DI",
+            "alvo": "cartao-di",
+            "mecanismo": "aparecer",
+            "detalhe": "Os cartões taxa DI, com dois bancos trocando uma seta, e IPCA, com uma cesta, aparecem ao lado da escala."
+          },
+          {
+            "ancora": "a taxa DI",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Agora um boletim de exemplo",
+            "alvo": "boletim-exemplo",
+            "mecanismo": "aparecer",
+            "detalhe": "Um boletim com selo de exemplo e três linhas: meta da Selic de 9% para 11% ao ano, taxa DI 10% e IPCA 4%, cada uma com a sua unidade e o seu período."
+          },
+          {
+            "ancora": "Qual deles fala dos preços, e quanto a meta mudou?",
+            "alvo": "boletim-exemplo",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As três linhas do boletim sem nenhuma ligação nem destaque. Pausa de 4 s."
+          },
+          {
+            "ancora": "Qual deles fala dos preços, e quanto a meta mudou?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "O boletim de exemplo com as três linhas, sem ligação nem destaque e sem a diferença da meta."
+      }
+    },
+    {
+      "voz": "Numa cidade de exemplo, a fábrica vendeu trinta reais de tecido para uma costureira, que fez camisetas e vendeu todas por cem. Um cabeleireiro fez vinte reais de cortes, e alguém revendeu uma bicicleta usada por quarenta. Se a gente quiser medir o que essa cidade produziu, soma tudo isso?\n\nNão, porque o tecido já está dentro das camisetas: o preço delas já pagou o tecido, e somar de novo seria contar duas vezes. A bicicleta usada também fica de fora, porque foi produzida em outro ano; revender não cria nada novo. Entram as camisetas, que chegam prontas para quem vai usar, e o serviço do cabeleireiro: cem mais vinte, cento e vinte. Somar o valor de tudo o que foi produzido de novo num lugar, durante um período, dá o PIB, o Produto Interno Bruto.\n\nUma manchete pode prever o futuro. Para conferir uma mudança já ocorrida, procuro a mesma cesta e duas datas. Dois lugares podem produzir o mesmo valor e distribuir a renda de jeitos diferentes. Para falar de qualidade de vida, ainda preciso investigar o acesso aos serviços e o impacto ambiental.\n\nAgora outra cidade: sessenta reais de farinha viraram pães vendidos por cento e cinquenta, houve noventa reais de consertos e um celular usado foi revendido por oitenta. Quanto essa cidade produziu? E esse total, sozinho, conta como vive cada pessoa de lá?\n\nVolte ao boletim e identifique cada indicador. Depois, monte o total da cidade.",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a07-p02",
+        "aula": 7,
+        "duracaoEstimadaS": 112,
+        "elenco": ["helena"],
+        "cenario": "cidade-exemplo",
+        "objetos": [
+          "primeiro-desafio-07",
+          "barra-tecido",
+          "barra-camisetas",
+          "barra-cortes",
+          "bicicleta-usada",
+          "caixa-pib",
+          "cidade-dois",
+          "casas-interrogacao",
+          "figurante-costureira",
+          "figurante-cabeleireiro",
+          "computador-iv-1-7-3",
+          "computador-iv-1-7-4"
+        ],
+        "planos": [
+          {
+            "ancora": "Numa cidade de exemplo, a fábrica vendeu trinta reais de tecido",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "soma tudo isso?",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Uma manchete pode prever o futuro",
+            "plano": "detalhe",
+            "alvo": "computador-iv-1-7-3"
+          },
+          {
+            "ancora": "Dois lugares podem produzir o mesmo valor e distribuir a renda de jeitos diferentes",
+            "plano": "detalhe",
+            "alvo": "computador-iv-1-7-4"
+          },
+          {
+            "ancora": "Volte ao boletim e identifique cada indicador.",
+            "plano": "médio"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Numa cidade de exemplo, a fábrica vendeu trinta reais de tecido",
+            "alvo": "barra-camisetas",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Rua da cidade de exemplo: a fábrica entrega um rolo de tecido à costureira, que costura camisetas; uma barra de 30 sobre o tecido e uma de 100 sobre as camisetas."
+          },
+          {
+            "ancora": "Numa cidade de exemplo, a fábrica vendeu trinta reais de tecido",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "alguém revendeu uma bicicleta usada por quarenta",
+            "alvo": "bicicleta-usada",
+            "mecanismo": "aparecer",
+            "detalhe": "O cabeleireiro, figurante, corta um cabelo com uma barra de 20; na calçada, uma bicicleta com etiqueta de usada e uma barra de 40."
+          },
+          {
+            "ancora": "soma tudo isso?",
+            "alvo": "barra-tecido",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As quatro barras soltas lado a lado, na mesma escala. Pausa de 3 s."
+          },
+          {
+            "ancora": "soma tudo isso?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "o tecido já está dentro das camisetas",
+            "alvo": "barra-tecido",
+            "mecanismo": "separar e juntar",
+            "detalhe": "A barra do tecido encaixa dentro da barra das camisetas, sem aumentar o tamanho dela."
+          },
+          {
+            "ancora": "o tecido já está dentro das camisetas",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "A bicicleta usada também fica de fora",
+            "alvo": "bicicleta-usada",
+            "mecanismo": "mover",
+            "detalhe": "A barra da bicicleta usada vai para fora do quadro, com um calendário de outro ano ao lado."
+          },
+          {
+            "ancora": "A bicicleta usada também fica de fora",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "cem mais vinte, cento e vinte",
+            "alvo": "barra-cortes",
+            "mecanismo": "separar e juntar",
+            "detalhe": "As barras das camisetas e dos cortes juntas, com 120 embaixo. Câmera parada."
+          },
+          {
+            "ancora": "cem mais vinte, cento e vinte",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "dá o PIB",
+            "alvo": "caixa-pib",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma caixa com o rótulo PIB recebe as duas barras."
+          },
+          {
+            "ancora": "dá o PIB",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Uma manchete pode prever o futuro",
+            "alvo": "computador-iv-1-7-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Jornal na mesa do Inventor. Mostrar O boletim e o palpite. Demonstrar com outros dados. Uma manchete pode prever o futuro. Para conferir uma mudança já ocorrida, procuro a mesma cesta e duas datas. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Dois lugares podem produzir o mesmo valor e distribuir a renda de jeitos diferentes",
+            "alvo": "computador-iv-1-7-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Planilha na mesa do Inventor. Mostrar Uma média, duas realidades. Demonstrar com outros dados. Dois lugares podem produzir o mesmo valor e distribuir a renda de jeitos diferentes. Para falar de qualidade de vida, ainda preciso investigar o acesso aos serviços e o impacto ambiental. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora outra cidade",
+            "alvo": "cidade-dois",
+            "mecanismo": "aparecer",
+            "detalhe": "Quatro barras soltas da outra cidade: farinha 60, pães 150, consertos 90 e celular usado 80; uma caixa do PIB vazia ao lado."
+          },
+          {
+            "ancora": "conta como vive cada pessoa de lá?",
+            "alvo": "casas-interrogacao",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As quatro barras soltas, a caixa vazia e casinhas com pontos de interrogação. Pausa de 4 s."
+          },
+          {
+            "ancora": "conta como vive cada pessoa de lá?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Volte ao boletim e identifique cada indicador.",
+            "alvo": "primeiro-desafio-07",
+            "mecanismo": "aparecer",
+            "detalhe": "Na bancada, mostrar as três linhas do boletim e as taxas disponíveis. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+          },
+          {
+            "ancora": "Volte ao boletim e identifique cada indicador.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "O primeiro pedido da atividade com as três linhas do boletim e as taxas disponíveis, sem resposta marcada."
+      }
+    }
+  ]
+}

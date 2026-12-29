@@ -8,6 +8,127 @@ import { botao, depois, esperar, percorrerTelas, tocar } from './fixtures/percor
  * diário, os certificados, o ranking, o personagem e o quarto. Confere o de sempre (`fixtures/percorrer-telas.mjs`) e, com
  * `--fotos`, guarda tudo em `.cache/fase1-familias/espaco/`.
  */
+async function conferirCartaoDaFaisca(page) {
+  const cartao = page.locator('.kz-eu-faisca')
+  const opcao = page.locator('.kz-jeito__bloco .kz-escolha').first()
+  assert.equal(await opcao.evaluate((el) => getComputedStyle(el).borderRadius), '24px')
+  const porta = page.locator('.kz-porta--mao').first()
+  const desenho = porta.locator('[data-tool-art="pinta"]')
+  assert.equal((await desenho.boundingBox()).width, 74)
+  assert.equal(await porta.evaluate((el) => getComputedStyle(el).borderRadius), '32px')
+  await cartao.getByRole('button', { name: 'Ouvir meu nome' }).waitFor()
+  await page.evaluate(() => document.fonts.ready)
+  const largura = page.viewportSize().width
+  if (largura === 390 && (await page.locator('#vou-viajar').count())) {
+    const pergunta = page.locator('#vou-viajar-pergunta')
+    assert.equal(await pergunta.evaluate((el) => getComputedStyle(el).fontSize), '23px')
+    const dias = page.locator('.kz-quantos button')
+    assert.equal(await dias.count(), 6)
+    assert.equal((await dias.first().boundingBox()).height, 72)
+  }
+  if (largura >= 1280) {
+    const portas = cartao.locator('.kz-eu-faisca__botoes > .kz-botao')
+    assert.equal((await portas.first().boundingBox()).height, 84)
+    const chamada = page.locator('[aria-labelledby="primeiro-adesivo"]')
+    if (await chamada.count()) {
+      assert.equal((await chamada.locator('.kz-figura').boundingBox()).width, 170)
+      assert.equal((await chamada.locator('.kz-botao').boundingBox()).height, 84)
+    }
+    return
+  }
+  if (largura < 640) {
+    const cartoes = page.locator('.kz-porta--mao')
+    assert.ok((await cartoes.count()) >= 2)
+    for (const porta of await cartoes.all()) {
+      const texto = await porta.locator('.kz-porta__texto').boundingBox()
+      const arte = await porta.locator('.kz-porta__arte').boundingBox()
+      assert.ok(texto.y >= arte.y + arte.height, 'o nome deve ficar abaixo da arte')
+    }
+  }
+  const rosto = await cartao.locator('.kz-eu-faisca__rosto').boundingBox()
+  assert.equal(rosto.width, 140)
+  assert.equal(rosto.height, 140)
+  const botoes = await cartao
+    .locator('.kz-eu-faisca__botoes > .kz-botao')
+    .evaluateAll((lista) => lista.map((el) => el.getBoundingClientRect().toJSON()))
+  assert.equal(botoes.length, 3)
+  if (largura < 736) {
+    const faixaDeBotoes = await cartao.locator('.kz-eu-faisca__botoes').boundingBox()
+    for (const botao of botoes) assert.equal(botao.width, faixaDeBotoes.width)
+    if (largura >= 640) return
+    const mais = page.getByRole('button', { name: 'Ver mais', exact: true }).first()
+    if (await mais.isVisible()) {
+      const medalhas = await page.locator('.kz-medalhas').boundingBox()
+      assert.ok((await mais.boundingBox()).y >= medalhas.y + medalhas.height)
+    }
+  } else {
+    assert.ok(botoes.every(({ y }) => y === botoes[0].y))
+  }
+}
+
+async function conferirApelido(page) {
+  await page.evaluate(() => document.fonts.ready)
+  const { searchParams } = new URL(page.url())
+  // A largura depende das métricas da fonte e da coluna. Verifique as medidas do
+  // estilo também em 1280, a largura de computador usada pelo CI.
+  const medidas = {
+    explorador: { inicial: [58, 20, 23.2], principal: [70, 24, 31.5] },
+    construtor: { inicial: [52, 18, 20.8], principal: [62, 21, 27.9] },
+    inventor: { inicial: [50, 17, 20], principal: [58, 19, 26.1] },
+  }[searchParams.get('faixa')]
+  if (medidas && page.viewportSize().width >= 1280) {
+    const mudar = page.getByRole('link', { name: 'Mudar meu personagem' })
+    const dadosDoBotao = await mudar.evaluate((el) => {
+      const estilo = getComputedStyle(el)
+      return {
+        medidas: [
+          Math.round(el.getBoundingClientRect().height),
+          Number.parseFloat(estilo.fontSize),
+          Number.parseFloat(estilo.paddingInlineStart),
+        ],
+        cabe: el.scrollWidth <= el.clientWidth + 1,
+      }
+    })
+    assert.ok(dadosDoBotao.cabe, 'o nome da ação cabe no botão')
+    assert.deepEqual(
+      dadosDoBotao.medidas,
+      searchParams.get('cena') === 'vazia' ? medidas.inicial : medidas.principal,
+      'Mudar meu personagem só assume o tamanho principal após a primeira conquista',
+    )
+  }
+  const dados = await page.locator('.kz-eu__apelido').evaluate((linha) => {
+    const titulo = linha.querySelector('h2').getBoundingClientRect()
+    const caixa = linha.getBoundingClientRect()
+    return {
+      altura: titulo.height,
+      texto: Number.parseFloat(getComputedStyle(linha.querySelector('h2')).lineHeight),
+      centro: titulo.y + titulo.height / 2 - (caixa.y + caixa.height / 2),
+    }
+  })
+  assert.ok(Math.abs(dados.altura - dados.texto) < 0.1, 'o apelido conserva a altura da fonte')
+  assert.ok(Math.abs(dados.centro) < 0.1, 'o apelido fica centralizado na linha de Ouvir')
+}
+
+async function conferirPreferencias(page) {
+  await page.evaluate(() => document.fonts.ready)
+  const opcoes = page.locator('.kz-jeito .kz-escolhas--linha > button')
+  assert.equal(await opcoes.count(), 2)
+  const faixa = new URL(page.url()).searchParams.get('faixa')
+  const raio = { explorador: 20, construtor: 18, inventor: 17 }[faixa] ?? 16
+  const cantos = await opcoes.evaluateAll((itens) =>
+    itens.map((el) => getComputedStyle(el).borderRadius),
+  )
+  assert.deepEqual(cantos, [`${raio}px`, `${raio}px`])
+  const [a, b] = await Promise.all([opcoes.first().boundingBox(), opcoes.last().boundingBox()])
+  if (page.viewportSize().width === 1440) {
+    assert.equal(a.y, b.y, 'as duas opções de Início ficam lado a lado')
+    assert.ok(Math.abs(a.width - b.width) < 1)
+  }
+  if (page.viewportSize().width <= 390) {
+    assert.ok(b.y >= a.y + a.height, 'no celular as opções ocupam uma linha cada')
+  }
+}
+
 const mudarNome = depois(tocar(/^(mudar )?meu nome$/i), (p) => p.getByRole('dialog').waitFor())
 
 const nomeInvalido = depois(mudarNome, async (p) => {
@@ -43,7 +164,21 @@ const RANKING = [
   ],
   ['ranking', 'vazia', 'RankingVazio'],
   ['ranking', 'falha', 'RankingPausa'],
-  ['ranking', 'desligado', 'RankingDesligado'],
+  [
+    'ranking',
+    'desligado',
+    'RankingDesligado',
+    async (page) => {
+      if (new URL(page.url()).searchParams.get('faixa') !== 'faisca') return
+      const { width, height } = page.viewportSize()
+      if (width !== 1440 || height !== 900) return
+      await page.evaluate(() => document.fonts.ready)
+      const titulo = page.getByText('Aqui você brinca no seu ritmo', { exact: true })
+      const voltar = page.getByRole('link', { name: 'Ir para o Início', exact: true })
+      assert.equal(Math.round((await titulo.boundingBox()).y), 486)
+      assert.equal(Math.round((await voltar.boundingBox()).y), 621)
+    },
+  ],
   ['ranking', 'fora', 'RankingFora'],
   ['ranking', 'conferir', 'RankingConferir'],
 ]
@@ -51,8 +186,35 @@ const RANKING = [
 const montado = depois(esperar('Me surpreenda'), (p) => p.waitForTimeout(900))
 async function conferirMesaDoPersonagem(page) {
   const { width, height } = page.viewportSize()
+  if (
+    new URL(page.url()).searchParams.get('faixa') === 'explorador' &&
+    [390, 834, 1440].includes(width)
+  ) {
+    const prateleira = page.locator('[data-montando="personagem"] .kz-prateleira').first()
+    const medidas = await prateleira.evaluate((grade) => {
+      const arte = grade.querySelector('.kz-peca__figura:has(> img)')
+      return {
+        colunas: getComputedStyle(grade).gridTemplateColumns.split(' ').length,
+        altura: arte?.getBoundingClientRect().height,
+      }
+    })
+    assert.equal(medidas.colunas, width === 834 ? 4 : 3)
+    assert.equal(medidas.altura, 84)
+  }
   if ((width === 390 && height === 844) || (width === 834 && height === 1112)) {
     if (new URL(page.url()).searchParams.get('faixa') === 'faisca') return
+    const pe = page.locator('[data-montando="personagem"] .kz-montar__pe')
+    const medidas = await pe.evaluate((barra) => {
+      const botoes = [...barra.querySelectorAll('button')].map((b) => b.getBoundingClientRect())
+      const caixa = barra.getBoundingClientRect()
+      return {
+        posicao: getComputedStyle(barra).position,
+        antes: botoes[0].top - caixa.top,
+        depois: caixa.bottom - botoes.at(-1).bottom,
+        ladoALado: botoes[0].top === botoes[1].top,
+      }
+    })
+    assert.deepEqual(medidas, { posicao: 'static', antes: 0, depois: 0, ladoALado: width === 834 })
     const palco = await page.locator('[data-montando="personagem"] .kz-montar__palco').boundingBox()
     assert.equal(palco.height, width === 390 ? 340 : 520)
     const botoes = page.locator('.kz-partes-do-personagem button')
@@ -62,6 +224,15 @@ async function conferirMesaDoPersonagem(page) {
       )
       assert.equal(primeiro.y, segundo.y)
       assert.ok(terceiro.y >= primeiro.y + primeiro.height)
+      const tipos = page.locator('.kz-filtros-personagem .kz-filtro--lista')
+      if (await tipos.count()) {
+        const grupo = await tipos.boundingBox()
+        const campo = await tipos.locator('select').boundingBox()
+        assert.ok(
+          Math.abs(grupo.height - campo.height) < 1,
+          'o seletor de tipos só ocupa uma linha',
+        )
+      }
     }
     return
   }
@@ -75,6 +246,12 @@ async function conferirMesaDoPersonagem(page) {
   const foto = await botao(page, 'Tirar foto').first().boundingBox()
   assert.equal(Math.round(surpresa.y), Math.round(foto.y))
   assert.ok(foto.y + foto.height <= caixa.y + caixa.height)
+  if (faixa === 'explorador') {
+    const desfazer = botao(page, 'Desfazer').first()
+    const figura = await desfazer.locator('.kz-ladrilho').boundingBox()
+    assert.ok(Math.abs(figura.width - 58 * 0.64) < 0.02)
+    assert.equal(figura.height, figura.width)
+  }
   if (faixa === 'faisca') {
     assert.equal(caixa.width, 640)
     assert.equal(pronto.height, 84)
@@ -211,6 +388,7 @@ async function conferirMesaDoQuarto(page) {
       painel: painel.width,
       pronto: caixa('.kz-editor__fim > .kz-botao--terminar').height,
       desfazer: caixa(seletor)?.width,
+      seta: caixa(`${seletor} .kz-ladrilho > svg`)?.width,
       espacos: estilo && [estilo.paddingInlineStart, estilo.columnGap, estilo.paddingInlineEnd],
       figura: caixa(`${seletor} .kz-ladrilho`)?.width,
       cartao: cartao && [cartao.width, cartao.height],
@@ -247,6 +425,12 @@ async function conferirMesaDoQuarto(page) {
       assert.ok(Math.abs(botao.x + botao.width / 2 - 195) < 1, 'Grade deve ficar centralizada')
       assert.ok(await grade.evaluate((e) => parseFloat(getComputedStyle(e).fontSize) > 0))
     }
+  }
+  if (!mesa.faisca && [390, 834].includes(mesa.largura)) {
+    assert.ok(
+      Math.abs(mesa.seta - mesa.desfazer * 0.46) < 0.02,
+      'A seta de Desfazer acompanha o tamanho do botão compacto',
+    )
   }
   if (!mesa.faisca && mesa.largura === 834 && page.viewportSize().height >= 1024) {
     const selo = page.locator('.kz-montar .kz-editor__guardado .kz-selo--feito')
@@ -344,15 +528,15 @@ const QUARTO = [
   ['quarto', 'falha', 'QuartoNaoAbriu', esperar('O quarto não abriu')],
 ]
 const DO_EXPLORADOR = [
-  ['espaco', 'cheia', 'Espaco'],
-  ['espaco', 'vazia', 'EspacoNovo'],
+  ['espaco', 'cheia', 'Espaco', conferirApelido],
+  ['espaco', 'vazia', 'EspacoNovo', conferirApelido],
   ['espaco', 'cheia', 'MeuNome', mudarNome],
   ['espaco', 'cheia', 'MeuNomeErro', nomeInvalido],
   ['conquistas', 'cheia', 'Conquistas'],
   ['conquistas', 'vazia', 'ConquistasVazio'],
   ['dias', 'cheia', 'Dias'],
   ['dias', 'ferias', 'Ferias'],
-  ['jeito', 'cheia', 'Jeito'],
+  ['jeito', 'cheia', 'Jeito', conferirPreferencias],
   ...CERTIFICADOS,
   ...RANKING,
   ...PERSONAGEM,
@@ -367,8 +551,8 @@ const COM_DIARIO = [
 ]
 const ROTEIROS = {
   faisca: [
-    ['espaco', 'cheia', 'Espaco'],
-    ['espaco', 'vazia', 'EspacoNovo'],
+    ['espaco', 'cheia', 'Espaco', conferirCartaoDaFaisca],
+    ['espaco', 'vazia', 'EspacoNovo', conferirCartaoDaFaisca],
     ['espaco', 'ferias', 'Ferias'],
     ['espaco', 'cheia', 'MeuNome', mudarNome],
     ['espaco', 'cheia', 'MeuNomeErro', nomeInvalido],

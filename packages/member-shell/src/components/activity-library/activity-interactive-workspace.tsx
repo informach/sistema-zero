@@ -360,6 +360,7 @@ export function ActivityInteractiveWorkspace({
       <>
         <FaiscaGameStage
           stepId={stepId}
+          diario={`${attemptId}:${stepId}`}
           prompt={interaction.prompt}
           hints={interaction.hints}
           config={interaction.config}

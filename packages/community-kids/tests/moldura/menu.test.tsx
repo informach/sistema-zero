@@ -265,6 +265,22 @@ describe('onde o menu fica do lado', () => {
     }
   })
 
+  test('o HTML das galerias já recolhe o menu só para a Faísca, antes de a página carregar', () => {
+    const lugar = document.createElement('div')
+    for (const rota of ['/estudio', '/pinta', '/molda', '/pensa', '/sonora']) {
+      for (const faixa of AGE_BANDS) {
+        lugar.innerHTML = renderToString(
+          <Moldura rota={rota}>
+            <MenuLateral conta={contaDe(faixa)} />
+          </Moldura>,
+        )
+        const menu = lugar.querySelector('#kids-app-sidebar')
+        expect(menu?.classList.contains('kz-lateral--recolhido')).toBe(faixa === 'faisca')
+        expect(menu?.getAttribute('aria-hidden')).toBe(String(faixa === 'faisca'))
+      }
+    }
+  })
+
   test('o menu que chega depois da página hidrata igual ao HTML e só então acompanha a criação', async () => {
     // A criação abriu ANTES de o menu chegar pelo `<Suspense>`: o HTML ainda é o da galeria.
     const lugar = document.createElement('div')

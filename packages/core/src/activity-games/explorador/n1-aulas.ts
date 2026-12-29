@@ -1,4 +1,5 @@
 import type { AulasFaiscaDoGrupo } from './aulas-tipos'
+import { PLANO_BARRAS_DIFERENTES, PLANO_BARRAS_IGUAIS } from './plano-barras'
 
 /**
  * Os dois momentos das aulas do Inventor com as mecânicas novas do grupo 1 (I05 restos, I06
@@ -17,12 +18,11 @@ const FIM_06 = 'Não dá: 25 casas, de 2 em 2, sempre sobra 1.'
 const OK_07 = 'Isso! 36 está nas duas listas: o primeiro encontro é aos 36 s.'
 const FIM_07 = '48 s! É o primeiro número que está nas duas listas.'
 const OK_08 = 'Isso! O maior é 5: 5 + 2 = 7 e 5 − 2 = 3.'
-const FIM_08 = 'O maior é 4: com diferença 0, os dois são iguais.'
+const FIM_08 = 'Cada barra vale 4. Juntas somam 8 e a diferença é 0.'
 const OK_21 = 'Isso! O maior é 6: 6 + 5 = 11 e 6 − 5 = 1.'
 const FIM_21 = 'O maior é 9: 9 + 5 = 14 e 9 − 5 = 4.'
 
 const PLANO_BARRAS_1 = ['Tirar a diferença', 'Repartir', 'Achar o maior']
-const PLANO_BARRAS_2 = ['Tirar a diferença', 'Achar o maior']
 
 export const N1_AULAS: AulasFaiscaDoGrupo = {
   // I05 · O que sobra (nova)
@@ -267,7 +267,8 @@ export const N1_AULAS: AulasFaiscaDoGrupo = {
         plano: ['Toques de A', 'Toques de B', 'O primeiro encontro'],
         tema: TEMA_B,
         previsao: {
-          pergunta: 'Os sinais voltam a tocar juntos antes de 1 minuto?',
+          pergunta:
+            'Um sinal toca a cada 12 s e o outro a cada 18 s. Coincidem de novo antes de 1 minuto?',
           opcoes: ['Antes', 'Depois'],
         },
         porque: {
@@ -452,7 +453,8 @@ export const N1_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt: 'Agora somam 8 e a diferença é 0. Comece tirando a diferença.',
+      prompt:
+        'Agora somam 8 e a diferença é 0. Toque em “Comparar barras” e descubra quanto vale cada uma.',
       hints: ['Sem diferença, as duas barras são iguais: reparta a soma.'],
       rever: 'No vídeo: confira as duas condições, a soma e a diferença.',
       config: {
@@ -460,18 +462,18 @@ export const N1_AULAS: AulasFaiscaDoGrupo = {
         momento: 2,
         soma: 8,
         diferenca: 0,
-        plano: PLANO_BARRAS_2,
+        plano: PLANO_BARRAS_IGUAIS,
         tema: TEMA_B,
         previsao: {
           pergunta: 'Diferença 0: os dois números são iguais?',
           opcoes: ['Iguais', 'Diferentes'],
         },
         porque: {
-          pergunta: 'Por que o maior é 4?',
+          pergunta: 'Por que cada barra vale 4?',
           itens: [
             'O maior é sempre a metade da soma.',
             'Diferença 0 quer dizer números iguais: 8 ÷ 2 = 4.',
-            'Porque 8 − 0 = 8 é o maior.',
+            'Porque cada barra vale a soma inteira.',
           ],
         },
       },
@@ -578,7 +580,7 @@ export const N1_AULAS: AulasFaiscaDoGrupo = {
         momento: 2,
         soma: 14,
         diferenca: 4,
-        plano: PLANO_BARRAS_2,
+        plano: PLANO_BARRAS_DIFERENTES,
         tema: TEMA_F,
         previsao: {
           pergunta: 'Soma 14, diferença 4. O maior passa de 7?',
@@ -589,7 +591,7 @@ export const N1_AULAS: AulasFaiscaDoGrupo = {
           itens: [
             'Porque 14 − 4 = 10, quase 9.',
             '14 − 4 = 10, 5 em cada; o maior é 5 + 4 = 9.',
-            'Porque 14 ÷ 2 = 7, mais 2.',
+            'Porque basta somar a diferença inteira à metade de 14.',
           ],
         },
       },
@@ -626,7 +628,7 @@ export const N1_AULAS: AulasFaiscaDoGrupo = {
           falas: [
             '10 são as duas barras iguais; cada uma tem 5.',
             FIM_21,
-            'O maior tem 4 a mais que o menor, não 2 a mais que a metade.',
+            'A metade é 7. Se um ganha 2 e o outro perde 2, a diferença já é 4.',
           ],
         },
       },

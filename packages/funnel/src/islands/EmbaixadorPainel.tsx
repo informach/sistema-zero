@@ -9,7 +9,7 @@ import {
   opcoesPadrao,
   PAINEL_EMBAIXADOR,
 } from '../content/embaixador'
-import { cursosParaIndicar } from '../content/indicacoes-familia'
+import { assinaturaParaIndicar, cursosParaIndicar } from '../content/indicacoes-familia'
 import { ApiError, apiPost } from '../lib/api-fetch'
 
 /**
@@ -41,6 +41,7 @@ export interface EmbaixadorPainelProps {
   offers?: OfertaDoEmbaixador[]
   /** Quantas assinaturas viraram bônus (os itens visíveis da seção Bônus). */
   bonusCount?: number
+  codigo?: string
   familia?: boolean
 }
 
@@ -118,6 +119,7 @@ export default function EmbaixadorPainel({
   stats,
   offers,
   bonusCount = 0,
+  codigo,
   familia = false,
 }: EmbaixadorPainelProps) {
   const uid = useId()
@@ -142,8 +144,12 @@ export default function EmbaixadorPainel({
   const [inviteMsg, setInviteMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null)
   const [invitesSent, setInvitesSent] = useState(stats.invitesSent)
 
-  const lista = opcoes[modo]
-  const sel = lista.find((o) => o.id === escolha[modo]) ?? lista[0]
+  const paginas = familia ? assinaturaParaIndicar(codigo, shareUrl) : []
+  const [direta, setDireta] = useState(paginas.length > 0)
+  const [pagina, setPagina] = useState(paginas[0]?.id)
+  const assinatura = direta && paginas.length > 0
+  const lista = assinatura ? paginas : opcoes[modo]
+  const sel = lista.find((o) => o.id === (assinatura ? pagina : escolha[modo])) ?? lista[0]
   const link = linkDaEscolha(sel, destino)
   const chaveMensagem = sel ? `${sel.id}:${modo === 'oferta' ? destino : 'pagina'}` : ''
   const modelo =
@@ -295,16 +301,58 @@ export default function EmbaixadorPainel({
           <span className="emb-passo__numero" aria-hidden="true">
             {familia ? 1 : 2}
           </span>
-          {familia ? 'Escolha o curso para indicar' : T.passo2.titulo[modo]}
+          {paginas.length
+            ? 'O que você quer indicar?'
+            : familia
+              ? 'Escolha o curso para indicar'
+              : T.passo2.titulo[modo]}
         </h2>
+        {paginas.length > 0 && (
+          <>
+            {temOfertas && (
+              <fieldset className="emb-segmento">
+                <legend className="emb-sr">Tipo de indicação</legend>
+                {[true, false].map((tipo) => (
+                  <label
+                    key={String(tipo)}
+                    className={'emb-segmento__opcao' + (tipo === assinatura ? ' is-marcado' : '')}
+                  >
+                    <input
+                      type="radio"
+                      name={uid + '-tipo'}
+                      className="emb-segmento__radio"
+                      disabled={sending}
+                      checked={tipo === assinatura}
+                      onChange={() => {
+                        setDireta(tipo)
+                        setDestino('pagina')
+                        limpar()
+                      }}
+                    />
+                    {tipo ? 'Assinatura' : 'Curso avulso'}
+                  </label>
+                ))}
+              </fieldset>
+            )}
+            <p className="emb-p">
+              {assinatura
+                ? 'Uma assinatura, três maneiras de apresentar o Sistema Zero. Escolha a página que combina com a conversa de vocês.'
+                : 'Escolha o curso que pode ajudar essa família agora.'}
+            </p>
+          </>
+        )}
         {lista.length === 0 ? (
           <p className="emb-aviso-link" role="status">
             {T.passo2.vazio}
           </p>
         ) : (
-          <fieldset className="emb-opcoes">
+          <fieldset className={assinatura ? 'emb-opcoes emb-portas' : 'emb-opcoes'}>
             <legend className="emb-sr">
-              {familia ? 'Escolha o curso para indicar' : T.passo2.titulo[modo]}
+              {assinatura
+                ? 'Escolha a página de apresentação'
+                : familia
+                  ? 'Escolha o curso para indicar'
+                  : T.passo2.titulo[modo]}
             </legend>
             {lista.map((opcao) => {
               const marcada = opcao.id === sel?.id
@@ -321,7 +369,8 @@ export default function EmbaixadorPainel({
                     disabled={sending}
                     onChange={() => {
                       setDestino('pagina')
-                      setEscolha((atual) => ({ ...atual, [modo]: opcao.id }))
+                      if (assinatura) setPagina(opcao.id)
+                      else setEscolha((atual) => ({ ...atual, [modo]: opcao.id }))
                       limpar()
                     }}
                     className="emb-opcao__radio"
@@ -510,73 +559,92 @@ export default function EmbaixadorPainel({
               )}
             </section>
 
-            <form
-              noValidate
-              onSubmit={(e) => {
-                e.preventDefault()
-                void convidar()
-              }}
-              className="emb-cartao emb-form emb-coluna"
-              aria-labelledby={`${uid}-convite-titulo`}
-            >
-              <h3 id={`${uid}-convite-titulo`} className="emb-h3">
-                {T.convite.titulo}
-              </h3>
-              <p className="emb-ajuda">
-                {T.convite.antes}
-                <strong>{sel.convite}</strong>
-                {familia
-                  ? ', com seu nome e o link da página do curso. Envie apenas para quem aceitou receber. O texto que você edita é exclusivo do WhatsApp.'
-                  : T.convite.depois}
-              </p>
-              <label className="emb-rotulo" htmlFor={`${uid}-nome`}>
-                {T.convite.nome}
-              </label>
-              <input
-                id={`${uid}-nome`}
-                type="text"
-                autoComplete="off"
-                placeholder={T.convite.nomePlaceholder}
-                value={nome}
-                disabled={sending}
-                maxLength={120}
-                onChange={(e) => {
-                  setNome(e.target.value)
-                  setInviteMsg(null)
-                }}
-                className="emb-input"
-              />
-              <label className="emb-rotulo" htmlFor={`${uid}-email`}>
-                {T.convite.email}
-              </label>
-              <input
-                id={`${uid}-email`}
-                type="email"
-                inputMode="email"
-                autoComplete="off"
-                placeholder={T.convite.emailPlaceholder}
-                value={email}
-                disabled={sending}
-                maxLength={254}
-                onChange={(e) => {
-                  setEmail(e.target.value)
-                  setInviteMsg(null)
-                }}
-                className="emb-input"
-              />
-              {!link && <p className="emb-ajuda">{T.convite.semLink}</p>}
-              {inviteMsg && (
-                <p
-                  role={inviteMsg.kind === 'err' ? 'alert' : 'status'}
-                  className={inviteMsg.kind === 'ok' ? 'emb-ok' : 'emb-erro'}
-                >
-                  {inviteMsg.text}
+            {assinatura ? (
+              <aside className="emb-cartao emb-coluna">
+                <img className="emb-previa" src={sel.imagem.src} alt="" />
+                <h3 className="emb-h3">E depois que a pessoa abrir o link?</h3>
+                <p className="emb-p">
+                  Ela pode conhecer o Família e o Kids e escolher o plano mensal ou anual. A
+                  indicação acompanha a pessoa até o pagamento, mesmo que ela precise criar uma
+                  conta.
                 </p>
-              )}
-              <button type="submit" disabled={sending || !link} className="emb-btn">
-                {sending ? T.convite.enviando : T.convite.enviar}
-              </button>
-            </form>
+                <p className="emb-ajuda">
+                  A primeira assinatura elegível pode gerar um bônus. Acompanhe a confirmação no seu
+                  extrato. Nenhuma compra avulsa é necessária.
+                </p>
+                <a className="emb-link" href="#bonus">
+                  Ver regras e bônus
+                </a>
+              </aside>
+            ) : (
+              <form
+                noValidate
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  void convidar()
+                }}
+                className="emb-cartao emb-form emb-coluna"
+                aria-labelledby={`${uid}-convite-titulo`}
+              >
+                <h3 id={`${uid}-convite-titulo`} className="emb-h3">
+                  {T.convite.titulo}
+                </h3>
+                <p className="emb-ajuda">
+                  {T.convite.antes}
+                  <strong>{sel.convite}</strong>
+                  {familia
+                    ? ', com seu nome e o link da página do curso. Envie apenas para quem aceitou receber. O texto que você edita é exclusivo do WhatsApp.'
+                    : T.convite.depois}
+                </p>
+                <label className="emb-rotulo" htmlFor={`${uid}-nome`}>
+                  {T.convite.nome}
+                </label>
+                <input
+                  id={`${uid}-nome`}
+                  type="text"
+                  autoComplete="off"
+                  placeholder={T.convite.nomePlaceholder}
+                  value={nome}
+                  disabled={sending}
+                  maxLength={120}
+                  onChange={(e) => {
+                    setNome(e.target.value)
+                    setInviteMsg(null)
+                  }}
+                  className="emb-input"
+                />
+                <label className="emb-rotulo" htmlFor={`${uid}-email`}>
+                  {T.convite.email}
+                </label>
+                <input
+                  id={`${uid}-email`}
+                  type="email"
+                  inputMode="email"
+                  autoComplete="off"
+                  placeholder={T.convite.emailPlaceholder}
+                  value={email}
+                  disabled={sending}
+                  maxLength={254}
+                  onChange={(e) => {
+                    setEmail(e.target.value)
+                    setInviteMsg(null)
+                  }}
+                  className="emb-input"
+                />
+                {!link && <p className="emb-ajuda">{T.convite.semLink}</p>}
+                {inviteMsg && (
+                  <p
+                    role={inviteMsg.kind === 'err' ? 'alert' : 'status'}
+                    className={inviteMsg.kind === 'ok' ? 'emb-ok' : 'emb-erro'}
+                  >
+                    {inviteMsg.text}
+                  </p>
+                )}
+                <button type="submit" disabled={sending || !link} className="emb-btn">
+                  {sending ? T.convite.enviando : T.convite.enviar}
+                </button>
+              </form>
+            )}
           </div>
         </section>
       )}

@@ -8,6 +8,7 @@ import type { SubscriptionAggregate } from '../../domain/subscription/subscripti
 import { Money } from '../../domain/value-objects/money'
 import type { Logger } from '../../infrastructure/logging/logger'
 import { ConcurrencyConflictError } from '../../infrastructure/persistence/drizzle/concurrency.error'
+import { RecordChargebackService } from '../chargeback/record-chargeback.service'
 import { buildCyclePayment } from '../subscription/cycle-payment'
 import { ResolveSubscriptionPeriodService } from '../subscription-recovery/resolve-subscription-period.service'
 
@@ -23,6 +24,8 @@ import { ResolveSubscriptionPeriodService } from '../subscription-recovery/resol
  *  5. sincroniza a assinatura-pai (ativa na 1ª paga; contabiliza o ciclo).
  */
 export class HandleSubscriptionNotificationService {
+  private readonly chargebacks: RecordChargebackService
+
   constructor(
     private readonly subscriptions: SubscriptionRepository,
     private readonly payments: PaymentRepository,
@@ -36,7 +39,9 @@ export class HandleSubscriptionNotificationService {
       undefined,
       clock,
     ),
-  ) {}
+  ) {
+    this.chargebacks = new RecordChargebackService(payments, gateway, logger, clock)
+  }
 
   async handleCycle(input: { subscriptionId: string; chargeId: string }): Promise<void> {
     await this.reconcileCycle(input)
@@ -123,7 +128,7 @@ export class HandleSubscriptionNotificationService {
     }
     if (charge.status === 'PAID' && charge.amountInCents === chargeAmount.amountInCents) {
       try {
-        access = await this.periods.resolve(subscription, chargeId)
+        access = await this.periods.resolvePaid(subscription, chargeId, this.payments)
         const checkedAt = this.clock()
         if (checkedAt < observedAt || checkedAt.getTime() - observedAt.getTime() > 60_000)
           access = { version: 1, kind: 'REVIEW_REQUIRED', reason: 'PERIOD_UNAVAILABLE' }
@@ -198,6 +203,20 @@ export class HandleSubscriptionNotificationService {
         existing.markFailed(
           charge.failureReason ?? 'Cobrança recorrente cancelada/não paga no provedor',
         )
+      } else if (charge.status === 'CONTESTED' && existing.status === 'PENDING') {
+        // Nunca vimos o ciclo pago: nada foi concedido, a cobrança só não vale.
+        existing.markFailed('Cobrança recorrente contestada no provedor')
+      } else if (charge.status === 'CONTESTED' && existing.status === 'PAID') {
+        // MP-13: contestação de um ciclo pago. O serviço relê a prova estrita e grava; o
+        // `payment.refunded` leva o período do ciclo, e o funil revoga só ele.
+        const outcome = await this.chargebacks.execute(existing.id)
+        await this.inbox.markProcessed(this.gateway.provider, eventId)
+        this.logger.info('subscription.notification.chargeback', {
+          subscriptionId: subscription.id,
+          chargeId,
+          outcome,
+        })
+        return observation
       } else {
         this.logger.info('subscription.notification.no_op', {
           chargeId,

@@ -1,0 +1,231 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-realizador",
+  "lessonSlug": "digitacao-realizador-aula-5",
+  "title": "Hora marcada",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Hora marcada. Escrever um horário com crase e dois pontos. Mostre o bloco Faça você. Para escrever às, use o acento grave antes do A. Na tela, toque em Shift e na tecla de acento agudo para obter o grave. Demonstre “08:30” no teclado e mostre que a última letra certa já confere a rodada."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Para escrever às, use o acento grave antes do A. Na tela, toque em Shift e na tecla de acento agudo para obter o grave. Comece com “08:30”. Toque em Dica para ver a próxima tecla. Vá no seu ritmo."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Digitação",
+        "instructions": "Copie o modelo. A última letra já confere sozinha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Para escrever às, use o acento grave antes do A. Na tela, toque em Shift e na tecla de acento agudo para obter o grave.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Para escrever às, use o acento grave antes do A. Na tela, toque em Shift e na tecla de acento agudo para obter o grave."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-rl-a-5-1",
+                  "band": "realizador",
+                  "title": "Hora marcada",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Para escrever às, use o acento grave antes do A. Na tela, toque em Shift e na tecla de acento agudo para obter o grave.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Confira os minutos",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Para escrever às, use o acento grave antes do A. Na tela, toque em Shift e na tecla de acento agudo para obter o grave.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 1,
+                    "phrase": "08:30"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-rl-a-5-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "08:30"]],
+                  "explanation": "Você digitou “08:30” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Para escrever às, use o acento grave antes do A. Na tela, toque em Shift e na tecla de acento agudo para obter o grave.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Para escrever às, use o acento grave antes do A. Na tela, toque em Shift e na tecla de acento agudo para obter o grave."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-rl-a-5-2",
+                  "band": "realizador",
+                  "title": "Hora marcada",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Para escrever às, use o acento grave antes do A. Na tela, toque em Shift e na tecla de acento agudo para obter o grave.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Confira os minutos",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Para escrever às, use o acento grave antes do A. Na tela, toque em Shift e na tecla de acento agudo para obter o grave.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 2,
+                    "phrase": "Hoje às 14:00"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-rl-a-5-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "Hoje às 14:00"]],
+                  "explanation": "Você digitou “Hoje às 14:00” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Para escrever às, use o acento grave antes do A. Na tela, toque em Shift e na tecla de acento agudo para obter o grave.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
+                "hints": [
+                  "Para escrever às, use o acento grave antes do A. Na tela, toque em Shift e na tecla de acento agudo para obter o grave."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-rl-a-5-3",
+                  "band": "realizador",
+                  "title": "Hora marcada",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
+                  "help": "Para escrever às, use o acento grave antes do A. Na tela, toque em Shift e na tecla de acento agudo para obter o grave.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Confira os minutos",
+                      "app": "Digitação",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
+                      "tip": "Para escrever às, use o acento grave antes do A. Na tela, toque em Shift e na tecla de acento agudo para obter o grave.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 3,
+                    "phrase": "Retorno às 16:05"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-rl-a-5-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Digite até a última letra."
+                    }
+                  ],
+                  "example": [["digitar", "Retorno às 16:05"]],
+                  "explanation": "Você digitou “Retorno às 16:05” na ordem certa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Digitação",
+      "objective": "Escrever um horário com crase e dois pontos.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

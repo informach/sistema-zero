@@ -473,6 +473,11 @@ body:has(.kz-internet--aula) .kz-internet:not(.kz-internet--aula) {
     & .sz-lesson-nav-next {
       padding-inline: var(--fx-icone);
     }
+    & .sz-lesson-nav-prev > .lucide-arrow-left {
+      width: 1.625rem;
+      height: 1.625rem;
+      margin-inline: 1px;
+    }
     & .sz-lesson-nav-next > .lucide-arrow-right {
       width: calc(var(--fx-icone) * 27 / 28);
       height: calc(var(--fx-icone) * 27 / 28);
@@ -510,61 +515,6 @@ body:has(.kz-internet--aula) .kz-internet:not(.kz-internet--aula) {
   }
   .sz-lesson-nav-inner:has(.kz-botao) > div:last-child {
     min-width: 0;
-  }
-}
-
-/* ── A missão do computador no pé da aula ──
-   O pé é o da aula, com os comandos da missão: Anterior, Dica, Recomeçar, Desfazer, a ajuda e o
-   Conferir. O verde é um só. A "Próxima parte" espera a missão passar; na parte que já estava feita ela
-   fica branca, para a criança seguir sem refazer. */
-.sz-lesson-nav-inner:has(> .kz-pe-da-missao) {
-  & > .kz-pe-da-missao,
-  & > div:nth-child(2) {
-    display: contents;
-  }
-  & > .kz-pe-da-missao > div {
-    order: 1;
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-  }
-  & .sz-lesson-nav-help {
-    order: 2;
-    margin-inline-start: auto;
-  }
-  & > div:nth-child(2) > :not(.sz-lesson-nav-help) {
-    order: 3;
-  }
-  & > .kz-pe-da-missao > .kz-botao {
-    order: 4;
-  }
-  & .kz-falta,
-  & > div:first-child > .kz-apoio {
-    display: none;
-  }
-}
-.sz-lesson-nav-inner:has(> .kz-pe-da-missao > .kz-botao) {
-  & > div:nth-child(2) > :disabled {
-    display: none;
-  }
-  & .kz-botao--terminar.sz-lesson-nav-next {
-    background: var(--sz-card);
-    box-shadow:
-      0 0 0 var(--fx-contorno) var(--sz-line),
-      0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
-    color: var(--sz-action);
-  }
-}
-@media (width < 40rem) {
-  .sz-lesson-nav-inner.sz-lesson-nav-inner:has(> .kz-pe-da-missao) {
-    flex-wrap: wrap;
-    gap: 0.5rem;
-
-    /* Uma linha de comandos e, embaixo, a ação da vez. */
-    & > .kz-pe-da-missao > .kz-botao,
-    & > div:nth-child(2) > :not(.sz-lesson-nav-help) {
-      flex: 1 1 8rem;
-    }
   }
 }
 
@@ -690,12 +640,23 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
 /* ── A lista de aulas ──
    A coluna, a alça e o rodapé leem a MESMA largura (`--lesson-outline-width`). */
 .kids-shell-row:has(#kids-lesson-outline) {
-  --lesson-outline-width: min(23.75rem, 92vw);
+  --lesson-outline-width: 23.75rem;
 }
-@media (width >= 64rem) {
-  .kids-shell-row:has(:is([data-band="faisca"], [data-band="explorador"]) #kids-lesson-outline) {
-    --lesson-outline-width: 26.25rem;
+@media (width >= 40rem) {
+  .kids-shell-row:has([data-band="explorador"] #kids-lesson-outline) {
+    --lesson-outline-width: 26.875rem;
   }
+  .kids-shell-row:has(:is([data-band="construtor"], [data-band="inventor"]) #kids-lesson-outline) {
+    --lesson-outline-width: 25.625rem;
+  }
+}
+@media (width < 40rem) {
+  .kids-shell-row:has(#kids-lesson-outline) {
+    --lesson-outline-width: 100vw;
+  }
+}
+aside#kids-lesson-outline:not([aria-hidden="true"]) {
+  box-shadow: -2px 0 0 var(--sz-line);
 }
 .kz-lista-de-aulas {
   display: flex;
@@ -709,7 +670,34 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
   font-weight: 800;
   font-size: var(--fx-texto);
 }
-.kz-lista-de-aulas__alto,
+@media (width < 40rem) {
+  /* No Construtor, a proposta reserva duas linhas ao título. Manter a reserva também
+     com Ouvir desativado evita deslocar Fechar e Avaliar quando o nome cabe em uma. */
+  [data-band="construtor"] .kz-lista-de-aulas__alto > .kz-secao {
+    min-block-size: 2lh;
+    display: grid;
+    align-content: center;
+  }
+  /* No Inventor as duas linhas compactas cabem na altura do botão de fechar.
+     Nomes que precisam de mais linhas continuam aumentando a altura do cabeçalho. */
+  [data-band="inventor"] .kz-lista-de-aulas__alto > .kz-secao {
+    line-height: 1.08;
+  }
+}
+/* Até duas linhas de título cabem ao lado de Fechar. Títulos maiores
+   continuam inteiros, e o Construtor mantém as duas linhas da proposta. */
+:is(
+    [data-band="explorador"],
+    [data-band="inventor"],
+    [data-band="arquiteto"],
+    [data-band="visionario"],
+    [data-band="realizador"]
+  )
+  .kz-lista-de-aulas__alto
+  > .kz-secao {
+  text-wrap: balance;
+  line-height: min(1.08em, calc(var(--fx-toque) * 0.5));
+}
 .kz-lista-de-aulas li {
   display: flex;
   align-items: center;
@@ -825,6 +813,74 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
 }
 .kz-minhas-aulas nav li .kz-ladrilho {
   grid-column: 3;
+}
+.kz-minhas-aulas__avaliar > .kz-botao {
+  min-height: 3.5rem;
+  padding: 0 1rem;
+  gap: 0.5rem;
+  font-size: var(--fx-texto);
+  color: var(--sz-action);
+}
+.kz-minhas-aulas__avaliar .kz-ladrilho {
+  --kz-lado: 1.625rem;
+  background: transparent;
+  color: inherit;
+}
+.kz-minhas-aulas__avaliar > .kz-botao .kz-ladrilho svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  stroke-width: 2.8;
+}
+/* AulaLista da Faísca. A altura acompanha a quantidade real de aulas. */
+@media (width >= 40rem) {
+  .kz-janela.kz-minhas-aulas {
+    width: min(55rem, 100vw - 1.75rem);
+    padding: 2.75rem 3rem 2.625rem;
+    border-radius: 2.25rem;
+  }
+  .kz-minhas-aulas > .kz-janela__fechar {
+    top: 1.375rem;
+    right: 1.375rem;
+  }
+  .kz-minhas-aulas > .kz-janela__miolo {
+    gap: 1.5rem;
+  }
+  .kz-minhas-aulas > .kz-janela__miolo > .kz-janela__titulo {
+    gap: 1.125rem;
+    padding-inline-end: 5rem;
+  }
+  .kz-minhas-aulas .kz-janela__titulo > .kz-secao {
+    font-size: 2.625rem;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+  .kz-minhas-aulas nav > ol {
+    gap: 1rem;
+  }
+  .kz-minhas-aulas nav li {
+    grid-template-columns: minmax(0, 1fr) auto 4rem;
+    padding: 0.625rem 1rem 0.625rem 0.625rem;
+  }
+  .kz-minhas-aulas nav .kz-foto {
+    width: min(9.375rem, 42%);
+    aspect-ratio: 3 / 2;
+    border-radius: 1.375rem;
+  }
+  .kz-minhas-aulas__nome {
+    padding-inline-start: calc(min(9.375rem, 42%) + 1.125rem);
+  }
+  .kz-minhas-aulas__nome .kz-nome {
+    font-size: 1.6875rem;
+    line-height: 1.08;
+  }
+  .kz-minhas-aulas .kz-minhas-aulas__nome .kz-estrelas svg {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .kz-minhas-aulas nav li .kz-ladrilho {
+    --kz-lado: 4rem;
+  }
 }
 @media (width < 40rem) {
   .kz-minhas-aulas > .kz-janela__miolo > .kz-janela__titulo:first-child {
@@ -1035,18 +1091,12 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
   padding: 0;
 }
 
-/* A missão do computador: o balão e o computador já são os cartões. "Faça você" e "Atividade
-   obrigatória" ficam para o leitor de tela. */
+/* O cartão leva o cabeçalho Faça você na barra. A exigência continua acessível. */
 .kids-aula .sz-lesson-sections[data-layout="reading"]:has(.kz-missao-na-aula) {
   max-width: 69rem;
 }
 .kids-aula .sz-lesson-sections .sz-lesson-block:has(.kz-missao-na-aula) {
-  padding: 0;
-  background: transparent;
-  box-shadow: none;
-
-  & .sz-lesson-requirement,
-  & .sz-lesson-activity > div:has(> .sz-lesson-chip) {
+  & .sz-lesson-requirement {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -1170,37 +1220,10 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
   outline: 3px solid var(--sz-ink);
   outline-offset: 4px;
 }
-.kz-material-capa {
-  display: flex;
-  grid-column: 1 / -1;
-  align-items: center;
-  justify-content: center;
-  gap: 4%;
-  aspect-ratio: 2;
-  padding: 5% 6%;
-  border-radius: calc(var(--fx-raio-carta) * 0.7);
-  background: var(--kz-acao-suave);
-  color: var(--sz-action);
-}
-.kz-material-capa > svg {
-  width: 28%;
-  height: 70%;
-}
-.kz-material-capa i {
-  width: 30%;
-  aspect-ratio: 0.9;
-  border: 0.45em solid var(--sz-card);
-  border-radius: calc(var(--fx-raio) * 0.55);
-  background: linear-gradient(
-    to bottom,
-    var(--sz-ground-alt) 63%,
-    var(--sz-card) 63% 70%,
-    var(--sz-card-step) 70% 76%,
-    var(--sz-card) 76% 83%,
-    var(--sz-card-step) 83% 89%,
-    var(--sz-card) 89%
-  );
-  box-shadow: 0 0 0 var(--fx-contorno) var(--sz-line);
+.sz-lesson-materials[data-kids] .sz-lesson-material-label {
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
 }
 .sz-lesson-materials[data-kids] .sz-lesson-material-label,
 .sz-lesson-materials[data-kids] .sz-lesson-materials-title {
@@ -1558,6 +1581,37 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
   }
 }
 
+/* A preferência usa o contorno de seleção da própria carta. */
+.kz-participacao {
+  gap: calc(var(--fx-vao) * 0.8);
+}
+.kz-participacao .kz-escolha {
+  padding: calc(var(--fx-vao) * 0.5);
+  gap: calc(var(--fx-vao) * 0.5);
+  font-size: var(--fx-texto);
+}
+.kz-participacao .kz-escolha__texto {
+  display: block;
+}
+.kz-participacao .kz-nome {
+  display: block;
+}
+.kz-participacao .kz-apoio {
+  font-weight: 400;
+  line-height: normal;
+}
+
+.kz-agenda-encontros .kz-item > .kz-ladrilho {
+  --kz-lado: calc(var(--fx-ladrilho) * 1.3);
+}
+.kz-agenda-encontros .kz-item__texto {
+  font-size: var(--fx-texto);
+  line-height: 1.35;
+}
+.kz-agenda-encontros .kz-item__texto > .kz-apoio {
+  display: inline;
+}
+
 /* Na agenda, o verde claro indica que já dá para entrar na sala. */
 .kz-oficina-estado.kz-selo--feito {
   background: var(--kz-certo-suave);
@@ -1834,10 +1888,12 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
     padding: 0.75rem;
   }
 }
-/* Ao girar a tela, os cantos da transmissão precisam trocar de posição no mesmo
-   quadro. Mesmo 0,01 ms de transição pode deixar o nome sob o botão de ampliar. */
-.sz-live-stage
-:is(.sz-live-stage-labels, .sz-live-stage-camera, .sz-live-stage-enlarge, .sz-live-stage-peers) {
+/* Ao girar o aparelho, o nome e os controles precisam mudar de lugar no
+   mesmo quadro. Até a duração mínima de "Menos movimento" pode adiar o recuo. */
+.sz-live-stage-labels,
+.sz-live-stage-enlarge,
+.sz-live-stage-camera,
+.sz-live-stage-peers {
   transition-property: none;
 }
 .sz-live-stage-labels {
@@ -2162,4 +2218,35 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
 .kz-gravacao__tempo progress::-moz-progress-bar {
   border-radius: 999px;
   background: var(--kz-azul);
+}
+
+/* Botão inicial do Vimeo na aula. A barra nativa e a tela cheia ficam livres. */
+.kz-aula-iniciar-video {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: calc(var(--fx-toque-g) * 1.2);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sz-ink);
+  color: var(--sz-card);
+  box-shadow: 0 0 0 5px var(--sz-card);
+  cursor: pointer;
+}
+.kz-aula-iniciar-video > svg {
+  width: 46%;
+  height: 46%;
+}
+[data-band="faisca"] .kz-aula-iniciar-video {
+  top: 50%;
+  width: 6.5rem;
+  box-shadow: 0 0 0 6px var(--sz-card);
+}
+.kz-aula-iniciar-video:is(:hover, :focus-visible) {
+  background: var(--sz-action);
 }

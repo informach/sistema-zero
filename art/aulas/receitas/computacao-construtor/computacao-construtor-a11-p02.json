@@ -1,0 +1,187 @@
+{
+  "versao": 1,
+  "cenario": "mata-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 217,
+      "y": 154,
+      "escala": 1.12
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1722,
+      "y": 420,
+      "escala": 0.84
+    },
+    {
+      "id": "zappy",
+      "x": 1560,
+      "y": 64,
+      "escala": 0.58
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "mata-11-2-0",
+      "id": "mata-11-2-0",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "ate": "o que precisa aparecer embaixo da imagem no cartaz?",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-11-2-1",
+      "id": "mata-11-2-1",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "sem dizer de quem é.",
+      "ate": "o que precisa aparecer embaixo da imagem no cartaz?"
+    },
+    {
+      "arte": "mata-11-2-2",
+      "id": "mata-11-2-2",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "o tio dela tirou na viagem e deixou usar,",
+      "ate": "o que precisa aparecer embaixo da imagem no cartaz?"
+    },
+    {
+      "arte": "mata-11-2-3",
+      "id": "mata-11-2-3",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "um desenho que a própria Debinha fez.",
+      "ate": "o que precisa aparecer embaixo da imagem no cartaz?"
+    },
+    {
+      "arte": "mata-11-2-4",
+      "id": "mata-11-2-4",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "A foto sem dono conhecido,",
+        "offset": 0.24
+      },
+      "ate": "o que precisa aparecer embaixo da imagem no cartaz?"
+    },
+    {
+      "arte": "mata-11-2-5",
+      "id": "mata-11-2-5",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "o que precisa aparecer embaixo da imagem no cartaz?",
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-11-2-6",
+      "id": "mata-11-2-6",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "ate": "Depois, escolha um som e dê o crédito.",
+      "seca": true
+    },
+    {
+      "arte": "mata-11-2-7",
+      "id": "mata-11-2-7",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Depois, escolha um som e dê o crédito.",
+      "entrada": "fixa",
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "mata-11-2-0",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 523,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "qual das três imagens a Debinha não deve usar? Aponte.",
+      "ate": {
+        "fala": "A foto sem dono conhecido,",
+        "offset": 0.24
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "Se está na internet, pode usar, né?",
+      "pose": "cara-curiosa",
+      "segundos": 1.45
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "A foto sem dono conhecido,",
+        "offset": 0.24
+      },
+      "pose": "apresentar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": "qual das três imagens a Debinha não deve usar? Aponte.",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "o que precisa aparecer embaixo da imagem no cartaz?",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Pode usar?",
+      "ilustracao": "mata-11-2-0"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Se está na internet, pode usar, né?",
+      "tomada": "fala-b23d16eb1f654adc6b3338d2"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.21,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "1859d2400fa58b8b498ceaccdfae18d0ffbac73b268a6bc33e7ac5497f1346f4",
+    "tempos": [[47, 47], [47.37, 47.38], [47.43, 47.7], [48.12, 48.12]]
+  }
+}

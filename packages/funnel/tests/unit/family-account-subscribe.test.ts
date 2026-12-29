@@ -535,6 +535,17 @@ describe('assinatura pela conta: o pedido e o estado', () => {
     expect(asked).toContainEqual(['pix', pixPayment])
   })
 
+  test('só o código público da indicação acompanha o pedido da conta', async () => {
+    const { asked, subscribe } = setup()
+    const body = orderBody({ indicacao: 'ana-123' })
+    await subscribe.orderForAccount(
+      accountId,
+      body,
+      'ana@example.com',
+      await syntheticFamilyAccountAuthority('subscribe-order', accountId, body, () => NOW),
+    )
+    expect(created(asked)[0]).toMatchObject({ indicacao: 'ana-123', accountId })
+  })
   test('Pix no 12 meses: conta e e-mail da sessão, aceite pelo relógio, Pix aberto na vista', async () => {
     const { asked, subscribe } = setup()
     const view = await subscribe.orderForAccount(

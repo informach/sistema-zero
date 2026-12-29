@@ -6742,6 +6742,44 @@ const config: GatewayConfigInput = {
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal', bucketId: 'hub-admin-write' },
     },
+    // MP-48 (28/12): a fila das publicações do Multiplayer no Admin. Ler o estado de revisão das
+    // publicações do Mural pelo `playId` é da equipe; aprovar e retirar (as ações que o Hub já
+    // tinha) são da moderação e vão para a Auditoria do Admin (alvo = o post). Rotas explícitas
+    // vencem os curingas `hub-admin-read`/`hub-admin-write` por especificidade.
+    {
+      id: 'hub-admin-showcase-plays',
+      methods: ['GET'],
+      pathPattern: '/hub/admin/showcase-plays',
+      service: 'hub',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+      transforms: hubInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal', bucketId: 'hub-admin-read' },
+    },
+    {
+      id: 'hub-admin-thread-approve',
+      methods: ['POST'],
+      pathPattern: '/hub/admin/threads/:id/approve',
+      service: 'hub',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal', bucketId: 'hub-admin-write' },
+      audit: {},
+    },
+    {
+      id: 'hub-admin-thread-hide',
+      methods: ['POST'],
+      pathPattern: '/hub/admin/threads/:id/hide',
+      service: 'hub',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal', bucketId: 'hub-admin-write' },
+      audit: {},
+    },
     {
       id: 'hub-admin-read',
       methods: ['GET'],

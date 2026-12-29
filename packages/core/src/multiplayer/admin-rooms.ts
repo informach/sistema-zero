@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { IdentityUuidSchema } from '../identity'
+import { StaffHostingRightsSchema } from './hosting-rights'
 import { MULTIPLAYER_ENGINE_LANGUAGES } from './types'
 
 /**
@@ -61,6 +62,23 @@ const SearchShape = {
 /** Esperando gente (reservada ou no saguão), jogando, ou voltando de uma queda do servidor. */
 export const ADMIN_ROOM_STATES = ['waiting', 'playing', 'recovering'] as const
 export type AdminRoomState = (typeof ADMIN_ROOM_STATES)[number]
+/** O estado de uma linha da lista: os de uma sala aberta, ou encerrada (MP-48, 28/12). */
+export type AdminRoomRowState = AdminRoomState | 'closed'
+
+/**
+ * MP-48 (28/12/2026): de onde vem o jogo da sala (`rooms.origin_kind`): a publicação do Mural, o
+ * projeto salvo, ou o rascunho da aula no tablet da escola.
+ */
+export const ADMIN_ROOM_ORIGINS = ['publication', 'saved-project', 'school-lesson-draft'] as const
+export type AdminRoomOrigin = (typeof ADMIN_ROOM_ORIGINS)[number]
+/**
+ * O código que o serviço gravou no fim da sala (`rooms.close_reason`, a guarda do banco). A tela
+ * escreve a causa em português pelo código (`./room-close-reasons`); código que ela não conhece
+ * aparece como "outro motivo", nunca inventado.
+ */
+export const AdminCloseReasonCodeSchema = z.string().regex(/^[a-z][a-z0-9.-]{0,95}$/)
+/** Até quantos dias para trás a lista das salas encerradas olha. */
+export const ADMIN_CLOSED_ROOMS_DAYS = 30
 
 const AuthorSchema = z.strictObject({
   profileId: IdentityUuidSchema,
@@ -78,9 +96,18 @@ export const AdminRoomSchema = z.strictObject({
   hostProfileId: IdentityUuidSchema,
   players: z.number().int().min(0).max(4),
   capacity: z.literal(4),
-  state: z.enum(ADMIN_ROOM_STATES),
+  state: z.enum([...ADMIN_ROOM_STATES, 'closed']),
   openedAt: InstantSchema,
   openReports: z.number().int().min(0),
+  /** MP-48 (28/12): a origem do jogo; na publicação, o post do Mural e a revisão publicada. */
+  origin: z.strictObject({
+    kind: z.enum(ADMIN_ROOM_ORIGINS),
+    publicationId: IdentityUuidSchema.nullable(),
+    revision: z.string().min(1).max(160),
+  }),
+  /** Na sala encerrada: quando e o código gravado do fim. Na aberta, os dois `null`. */
+  closedAt: InstantSchema.nullable(),
+  closeReason: AdminCloseReasonCodeSchema.nullable(),
 })
 export type AdminRoom = z.infer<typeof AdminRoomSchema>
 
@@ -92,14 +119,87 @@ export const AdminRoomsPageSchema = z.strictObject({
 })
 export type AdminRoomsPage = z.infer<typeof AdminRoomsPageSchema>
 
-export const AdminRoomsQuerySchema = z.strictObject({
-  state: z.enum(['all', ...ADMIN_ROOM_STATES]).default('all'),
-  engine: z.enum(['all', ...ENGINE_IDS]).default('all'),
-  ...SearchShape,
-  cursor: CursorSchema.optional(),
-  limit: z.coerce.number().int().min(1).max(ADMIN_ROOMS_PAGE_MAX).default(50),
-})
+export const AdminRoomsQuerySchema = z
+  .strictObject({
+    /**
+     * MP-48 (28/12): as abertas agora (padrão) ou as encerradas nos últimos
+     * `ADMIN_CLOSED_ROOMS_DAYS` dias, da mais recente para a mais antiga.
+     */
+    status: z.enum(['open', 'closed']).default('open'),
+    state: z.enum(['all', ...ADMIN_ROOM_STATES]).default('all'),
+    engine: z.enum(['all', ...ENGINE_IDS]).default('all'),
+    /** MP-48 (28/12): só as salas de uma origem (a fila das publicações usa `publication`). */
+    origin: z.enum(['all', ...ADMIN_ROOM_ORIGINS]).default('all'),
+    ...SearchShape,
+    cursor: CursorSchema.optional(),
+    limit: z.coerce.number().int().min(1).max(ADMIN_ROOMS_PAGE_MAX).default(50),
+  })
+  .refine((query) => query.status === 'open' || query.state === 'all', {
+    message: 'O estado de uma sala aberta não filtra as encerradas.',
+    path: ['state'],
+  })
 export type AdminRoomsQuery = z.infer<typeof AdminRoomsQuerySchema>
+
+/**
+ * MP-48 (28/12/2026): o direito de quem abriu a sala, só leitura (`GET /v1/admin/rooms/:id/rights`).
+ *
+ * - `recorded`: o que a sala gravou ao abrir e a cada reconferência (o fim do direito, a próxima
+ *   reconferência, a versão da regra e a época dos direitos), com a origem do jogo;
+ * - `current`: o direito que o Members resolve AGORA para quem abriu (a mesma resposta do cartão
+ *   da criança no Família: fonte, prazo e carências). `null` quando o Members não respondeu, ou
+ *   quando a sala não depende do autor: a sala da turma (o direito é da escola) e a prévia da
+ *   equipe (`currentSkipped` diz qual).
+ */
+export const AdminRoomRightsSchema = z.strictObject({
+  roomId: IdentityUuidSchema,
+  code: AdminRoomCodeSchema,
+  author: AuthorSchema,
+  open: z.boolean(),
+  recorded: z.strictObject({
+    accessEnd: InstantSchema.nullable(),
+    recheckAt: InstantSchema.nullable(),
+    policyVersion: z.number().int().min(1).max(Number.MAX_SAFE_INTEGER),
+    rightsEpoch: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER),
+    origin: z.enum(ADMIN_ROOM_ORIGINS),
+    /** Na publicação: onde o post está (Mural público, da família ou da instituição). */
+    space: z.enum(['public', 'family', 'institution']).nullable(),
+    /** A sala da turma (Multiplayer na escola). */
+    school: z.boolean(),
+  }),
+  current: StaffHostingRightsSchema.nullable(),
+  currentSkipped: z.enum(['school', 'team-preview']).nullable(),
+})
+export type AdminRoomRights = z.infer<typeof AdminRoomRightsSchema>
+
+/**
+ * MP-48 (28/12/2026): o estado de revisão das publicações do Mural, lido no Hub pela equipe
+ * (`GET /hub/admin/showcase-plays?playIds=<ids>`), para a fila das salas de jogos publicados. Um
+ * `playId` pode ter mais de um post (publicado de novo): vêm todos, com a data.
+ */
+export const HUB_ADMIN_SHOWCASE_PLAYS_PATH = '/hub/admin/showcase-plays'
+export const ADMIN_SHOWCASE_PLAYS_MAX = 100
+export const ADMIN_SHOWCASE_STATUSES = [
+  'pending',
+  'visible',
+  'hidden',
+  'deleted',
+  'rejected',
+] as const
+export const AdminShowcasePlaysQuerySchema = z.strictObject({
+  playIds: uuidList(ADMIN_SHOWCASE_PLAYS_MAX),
+})
+export const AdminShowcasePlaySchema = z.strictObject({
+  playId: IdentityUuidSchema,
+  threadId: IdentityUuidSchema,
+  status: z.enum(ADMIN_SHOWCASE_STATUSES),
+  audience: z.enum(['kids', 'adult']),
+  createdAt: InstantSchema,
+})
+export type AdminShowcasePlay = z.infer<typeof AdminShowcasePlaySchema>
+export const AdminShowcasePlaysSchema = z.strictObject({
+  plays: z.array(AdminShowcasePlaySchema).max(ADMIN_SHOWCASE_PLAYS_MAX * 4),
+})
+export type AdminShowcasePlays = z.infer<typeof AdminShowcasePlaysSchema>
 
 export const AdminDecisionReasonSchema = z
   .string()
@@ -108,6 +208,16 @@ export const AdminDecisionReasonSchema = z
   .max(ADMIN_DECISION_REASON_MAX)
 
 export const AdminRoomCloseInputSchema = z.strictObject({ reason: AdminDecisionReasonSchema })
+/**
+ * Aprovar e retirar um post do Mural pela fila: o motivo vai ao Hub (o recado da moderação) e a
+ * ação, à Auditoria. `operationId` (o mesmo a cada nova tentativa da mesma decisão) deixa o Hub
+ * responder a gravada em vez de decidir duas vezes.
+ */
+export const AdminPublicationActionInputSchema = z.strictObject({
+  reason: AdminDecisionReasonSchema,
+  operationId: IdentityUuidSchema.optional(),
+})
+export type AdminPublicationActionInput = z.infer<typeof AdminPublicationActionInputSchema>
 export type AdminRoomCloseInput = z.infer<typeof AdminRoomCloseInputSchema>
 /** `alreadyClosed`: a sala já tinha fechado; nada mudou e o motivo não foi gravado. */
 export const AdminRoomCloseResultSchema = z.strictObject({

@@ -6,14 +6,14 @@ Fala completa e Na tela: [roteiro da aula](../aulas/13-funcoes.roteiro.md). As �
 
 ## Clipe video-13-ideia · Dois planos, um empate
 
-Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quarto-da-debinha-arquiteto` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
+Duração estimada: 106 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quarto-da-debinha-arquiteto` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O Dedé e a Debinha estão escolhendo planos de celular.” | conjunto | Quarto da Debinha; no notebook, dois cartões de plano: “R$ 10 + R$ 2 por GB” e “R$ 16 + R$ 1 por GB”. Dedé sentado ao lado com o celular. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | notebook | situar |
 | 2 | “O meu plano começa em dez, então sai sempre mais barato.” | detalhe | Dedé fala, mostrando o celular; o quadro de investigação aparece com “o plano de R$ 10 é sempre mais barato?” na área Hipótese. | Dedé `falando`; Helena `repouso` (curiosa); Debinha `sentado` | notebook | a aposta que a cena vai conferir |
 | 3 | “E você, o que aposta?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | levantar uma hipótese |
-| 4 | “Escreva cada plano como uma regra de entrada e saída.” | detalhe | f(x) = 2x + 10 e g(x) = x + 16; embaixo de x, “gigas: a entrada”; embaixo de f(x), “preço do plano do Dedé: a saída”; embaixo de 2x, “2 reais por giga”. | só a voz da Helena | quadro | notação com significado |
+| 4 | “Veja os planos como regras de entrada e saída.” | detalhe | f(x) = 2x + 10 e g(x) = x + 16; embaixo de x, “gigas: a entrada”; embaixo de f(x), “preço do plano do Dedé: a saída”; embaixo de 2x, “2 reais por giga”. | só a voz da Helena | quadro | notação com significado |
 | 5 | “Na tabela, x anda de um em um.” | detalhe | Uma tabela deitada com x de 0 a 8 e as linhas f e g; as colunas acendem uma a uma: 10 e 16, 12 e 17, 14 e 18… e a distância embaixo: 6, 5, 4… | só a voz da Helena | regras | ligar regra e tabela |
 | 6 | “Em x igual a seis, os dois planos custam vinte e dois reais, e depois o do Dedé fica mais caro.” | detalhe | A coluna x = 6 ganha contorno: 22 e 22; na coluna x = 7, 24 e 23; a hipótese ganha um risco. | só a voz da Helena | regras | testar |
 | 7 | “A expressão confirma a tabela.” | detalhe | 2x + 10 = x + 16; um x some dos dois lados: x + 10 = 16; o 10 some dos dois lados: x = 6. | só a voz da Helena | tabela | conferir pela expressão |
@@ -49,7 +49,7 @@ Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arq
 
 ## Clipe video-13-conferir · Revisão com critério: quilômetros ou reais?
 
-Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Debinha Arquiteto, Dedé Arquiteto · Cenário: `cozinha-de-casa` · Figurino: Helena `helena-aula`, Debinha Arquiteto `debinha-arquiteto`, Dedé Arquiteto `dede-arquiteto`
+Duração estimada: 67 s (pela fala, com as pausas) · Elenco: Helena, Debinha Arquiteto, Dedé Arquiteto · Cenário: `cozinha-de-casa` · Figurino: Helena `helena-aula`, Debinha Arquiteto `debinha-arquiteto`, Dedé Arquiteto `dede-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

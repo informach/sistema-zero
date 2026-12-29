@@ -30,6 +30,7 @@ import { KidsBand } from '@/components/kids/kids-band'
 import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
 import { NumerosDaPagina } from '@/components/kids/moldura/numeros-da-pagina'
 import { OwnContinuationNotice } from '@/components/kids/platform-frame'
+import { ToolArt } from '@/components/kids/tool-art'
 import { bandName, completedTracks } from '@/lib/band-tracks'
 import { lerConquistas } from '@/lib/conquistas'
 import { PALETTE_COOKIE } from '@/lib/cookies'
@@ -152,6 +153,11 @@ export default async function MeuEspacoPage() {
                 prefetch={false}
                 nome="Minhas criações"
                 icone={Palette}
+                arte={
+                  <span className="kz-ladrilho">
+                    <ToolArt tool="pinta" />
+                  </span>
+                }
                 cor="roxo"
                 comMao
               />

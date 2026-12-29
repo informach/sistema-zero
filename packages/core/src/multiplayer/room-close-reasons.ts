@@ -93,6 +93,8 @@ export function isRoomCloseReason(value: unknown): value is RoomCloseReason {
  * - `your-guardian`: o responsável de quem pergunta encerrou (a sala era de um jogo da família dela);
  * - `closed`: outro responsável encerrou, ou a exclusão de uma conta fechou a sala;
  * - `failed`: a sala parou de funcionar (processo, diário, retomada ou abertura);
+ * - `withdrawn`: o jogo da sala saiu do Mural (MP-45, 28/12/2026: a sala do jogo de outro autor
+ *   fecha com o motivo, para quem abriu e para quem entrou);
  * - `other`: o resto (quem hospeda encerrou, sala vazia, direito do autor, escola), que a tela já
  *   explica pelo jeito que a conexão fechou.
  */
@@ -102,6 +104,7 @@ export const ROOM_OUTCOMES = [
   'your-guardian',
   'closed',
   'failed',
+  'withdrawn',
   'other',
 ] as const
 
@@ -144,5 +147,6 @@ export function roomOutcomeOf(
   if (reason === 'admin-closed') return 'staff'
   if (reason === 'guardian-closed') return input.sameFamilyAsAuthor ? 'your-guardian' : 'closed'
   if (reason === 'account-purged') return 'closed'
+  if (reason === 'publication-withdrawn') return 'withdrawn'
   return FAILURES.has(reason) ? 'failed' : 'other'
 }
