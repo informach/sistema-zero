@@ -28,7 +28,7 @@ const medir = () => {
     (e.getAttribute('aria-label') ?? e.textContent ?? '').trim().slice(0, 40) || e.className
   const sobra = document.documentElement.scrollWidth - innerWidth
   if (sobra > 0) achados.push(`a tela passa ${sobra}px`)
-  const pc = document.querySelector('.kz-missao-do-pc')
+  const pc = document.querySelector('.kz-missao-do-pc, .kz-jogo')
   for (const e of pc.querySelectorAll('button, input, textarea, select, a')) {
     const r = e.getBoundingClientRect()
     if (!r.width || !r.height || e.closest('[inert], [hidden]')) continue
@@ -87,7 +87,7 @@ await emLotes(missoes, 6, async ({ arquivo, chave, rodada, apps }) => {
   const onde = `${arquivo} ${chave} r${rodada}`
   p.on('pageerror', (e) => anotar(`erro: ${e.message}`, onde))
   await p.goto(`${base}?${new URLSearchParams({ m: arquivo, a: chave, r: rodada, n: quanto })}`)
-  await p.waitForSelector('.kz-computador')
+  await p.waitForSelector('.kz-computador, .kz-jogo')
   await p.evaluate(() => document.fonts.ready)
   for (const [i, app] of apps.entries()) {
     const aberto = await p.locator('.kz-programa:not([hidden])').count()

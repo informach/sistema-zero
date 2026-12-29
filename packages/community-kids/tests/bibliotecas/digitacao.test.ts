@@ -116,7 +116,11 @@ test('no fim da atividade, a próxima parada segue a ordem do mapa', () => {
     title,
     revisionId: `r${i}`,
   })) as unknown as Parameters<typeof praticaDepois>[0]
-  const feita = (activityId: string) => ({ activityId, state: 'completed' as const })
+  const feita = (activityId: string) => ({
+    activityId,
+    state: 'completed' as const,
+    sharedSessionId: null,
+  })
   expect(praticaDepois(itens, [], 'Ache a vogal')).toEqual({
     nome: 'O eco da letra',
     item: itens[2]!,
