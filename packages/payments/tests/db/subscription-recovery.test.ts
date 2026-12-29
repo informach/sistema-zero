@@ -1084,6 +1084,42 @@ describe.skipIf(!databaseUrl)('Casos de regularização — PostgreSQL real', ()
     await repository.saveOwned(again!, day3)
   })
 
+  test('recibo da própria família antecipa a conferência sem esperar o dia 7 nem furar o recuo', async () => {
+    source = {
+      ...source,
+      audience: 'adult',
+      policy: {
+        version: 1,
+        program: 'family',
+        paidThrough: now.toISOString(),
+        windowDays: 7,
+        reminderDays: [3],
+      },
+    }
+    const lease = await ownedCase()
+    lease.item.acceptInitialNotice(crypto.randomUUID(), now, now)
+    await repository.saveOwned(lease, now)
+    const day3 = new Date(now.getTime() + 3 * DAY_MS)
+    const [reminder] = await repository.claimDue({ now: day3, leaseMs: 10000, limit: 1 })
+    reminder!.item.acceptReminder(3, day3)
+    await repository.saveOwned(reminder!, day3)
+    const at = new Date(now.getTime() + 4 * DAY_MS)
+    const poll = () => repository.claimDue({ now: at, leaseMs: 10000, limit: 1 })
+    expect(await poll()).toHaveLength(0)
+    const access = {
+      version: 1,
+      kind: 'VERIFIED_PERIOD',
+      period: { startsAt: '2026-10-24T03:00:00.000Z', endsAt: '2026-11-24T03:00:00.000Z' },
+    }
+    await connection.sql`update payments.payments set status='PAID', paid_at=${at.toISOString()},cycle_access=${JSON.stringify(access)}::jsonb where id=${source.paymentId}`
+    const [again] = await poll()
+    expect(again?.item.id).toBe(lease.item.id)
+    expect(again?.item.state).toBe('OPEN')
+    again!.item.defer(at)
+    await repository.saveOwned(again!, at)
+    expect(await poll()).toHaveLength(0)
+  })
+
   test('duas réplicas abrem só um caso e reentrega não reinicia sua identidade', async () => {
     const candidates = [
       SubscriptionRecoveryCase.open(source),
