@@ -19,7 +19,16 @@ async function conferirCartaoDaFaisca(page) {
   await cartao.getByRole('button', { name: 'Ouvir meu nome' }).waitFor()
   await page.evaluate(() => document.fonts.ready)
   const largura = page.viewportSize().width
-  if (largura === 390) {
+  if (largura === 390 || largura >= 1024) {
+    const nomes = page.locator('.kz-jeito__bloco .kz-chaves--lado .kz-nome')
+    assert.ok((await nomes.count()) >= 2)
+    for (const nome of await nomes.all()) {
+      const estilo = await nome.evaluate((el) => {
+        const { fontFamily, fontWeight, letterSpacing } = getComputedStyle(el)
+        return [fontFamily.split(',')[0].replaceAll('"', ''), fontWeight, letterSpacing]
+      })
+      assert.deepEqual(estilo, ['Nunito', '900', 'normal'])
+    }
     const chaves = page.locator('.kz-jeito__bloco .kz-chave')
     assert.ok((await chaves.count()) >= 2)
     for (const chave of await chaves.all()) {

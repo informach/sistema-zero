@@ -1840,7 +1840,6 @@
       }
 
       .kz-jeito__bloco .kz-item .kz-nome {
-        font-family: inherit;
         font-size: inherit;
         line-height: normal;
       }
@@ -2127,6 +2126,10 @@
 }
 [data-band="faisca"] .kz-jeito__bloco {
   @media (width < 40rem) or (width >= 64rem) {
+    & .kz-chaves--lado .kz-nome {
+      font-family: inherit;
+      letter-spacing: normal;
+    }
     & .kz-chave {
       width: 5.75rem;
       height: 3.25rem;
