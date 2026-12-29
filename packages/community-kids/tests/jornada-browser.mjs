@@ -335,6 +335,18 @@ await runKidsComponentBrowser(
                 )
               }
             }
+            if (nome === 'Inicio' && ['explorador', 'faisca'].includes(faixa)) {
+              const foto = page.locator('.kz-novidade-inicio .kz-foto')
+              if (await foto.count()) {
+                const caixa = await foto.boundingBox()
+                if (faixa === 'explorador') {
+                  assert.equal(caixa.height, largura < 640 ? 160 : 112)
+                  if (largura >= 640) assert.equal(caixa.width, 210)
+                } else if (largura >= 1024) {
+                  assert.deepEqual([caixa.width, caixa.height], [240, 124])
+                }
+              }
+            }
             if (nome === 'Inicio' && !['faisca', 'explorador'].includes(faixa)) {
               const titulos = page.locator(
                 '[aria-labelledby="inicio-lancamentos"] .kz-cartaz__texto > .kz-nome:visible',
@@ -692,6 +704,23 @@ await runKidsComponentBrowser(
               }
             }
             if (cena === 'antes') {
+              if (['explorador', 'faisca'].includes(faixa) && largura === 1440 && altura === 900) {
+                const caixa = await page.locator('.kz-aula-reproduzir').boundingBox()
+                const esperada = faixa === 'faisca' ? 540 : 544.08
+                assert.ok(
+                  Math.abs(caixa.width - esperada) < 0.05,
+                  'largura do vídeo ao lado da atividade',
+                )
+              }
+              if (faixa === 'faisca' && largura === 390) {
+                const caminho = page.locator('.kz-falta[data-caminho]')
+                const voz = await caminho.locator('.kz-ouvir').boundingBox()
+                const trilho = await caminho.locator('.kz-falta__trilho').first().boundingBox()
+                assert.ok(
+                  Math.abs(voz.y + voz.height / 2 - trilho.y - trilho.height / 2) < 0.05,
+                  'Ouvir centralizado na barra de progresso',
+                )
+              }
               if (faixa === 'faisca' && largura === 1440 && altura === 900) {
                 await page.evaluate(() => document.fonts.ready)
                 const [ajuda, avancar] = await Promise.all([
