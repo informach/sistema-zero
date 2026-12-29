@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.digitacao",
   "key": "digitacao-explorador-basico",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "library": {
     "slug": "digitacao-explorador-basico",
     "title": "Digitação · Explorador · Básico",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "ex.digitacao.1.1",
-      "contentVersion": 2,
+      "contentVersion": 3,
       "content": {
         "title": "Perto de F e J",
         "description": "Localizar as letras da fileira do meio.",
@@ -65,7 +65,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -108,7 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras."
                     ],
@@ -118,7 +118,7 @@
                       "id": "dg-ex-b-1-1-1",
                       "band": "explorador",
                       "title": "Perto de F e J",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -131,7 +131,7 @@
                         {
                           "title": "Volte a F e J",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras.",
                           "done": [
                             {
@@ -180,7 +180,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras."
                     ],
@@ -190,7 +190,7 @@
                       "id": "dg-ex-b-1-1-2",
                       "band": "explorador",
                       "title": "Perto de F e J",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -203,7 +203,7 @@
                         {
                           "title": "Volte a F e J",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras.",
                           "done": [
                             {
@@ -252,7 +252,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras."
                     ],
@@ -262,7 +262,7 @@
                       "id": "dg-ex-b-1-1-3",
                       "band": "explorador",
                       "title": "Perto de F e J",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -275,7 +275,7 @@
                         {
                           "title": "Volte a F e J",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras.",
                           "done": [
                             {
@@ -369,7 +369,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "ex.digitacao.1.2",
-      "contentVersion": 2,
+      "contentVersion": 3,
       "content": {
         "title": "Olhe para cima",
         "description": "Alcançar a fileira de cima e voltar.",
@@ -415,7 +415,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -458,7 +458,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": ["Suba até a fileira de O, U e P. Depois volte à fileira do meio."],
                     "config": {
                       "mechanic": "simulador",
@@ -466,7 +466,7 @@
                       "id": "dg-ex-b-1-2-1",
                       "band": "explorador",
                       "title": "Olhe para cima",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Suba até a fileira de O, U e P. Depois volte à fileira do meio.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -479,7 +479,7 @@
                         {
                           "title": "Suba uma fileira",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Suba até a fileira de O, U e P. Depois volte à fileira do meio.",
                           "done": [
                             {
@@ -528,7 +528,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": ["Suba até a fileira de O, U e P. Depois volte à fileira do meio."],
                     "config": {
                       "mechanic": "simulador",
@@ -536,7 +536,7 @@
                       "id": "dg-ex-b-1-2-2",
                       "band": "explorador",
                       "title": "Olhe para cima",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Suba até a fileira de O, U e P. Depois volte à fileira do meio.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -549,7 +549,7 @@
                         {
                           "title": "Suba uma fileira",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Suba até a fileira de O, U e P. Depois volte à fileira do meio.",
                           "done": [
                             {
@@ -598,7 +598,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": ["Suba até a fileira de O, U e P. Depois volte à fileira do meio."],
                     "config": {
                       "mechanic": "simulador",
@@ -606,7 +606,7 @@
                       "id": "dg-ex-b-1-2-3",
                       "band": "explorador",
                       "title": "Olhe para cima",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Suba até a fileira de O, U e P. Depois volte à fileira do meio.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -619,7 +619,7 @@
                         {
                           "title": "Suba uma fileira",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Suba até a fileira de O, U e P. Depois volte à fileira do meio.",
                           "done": [
                             {
@@ -713,7 +713,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "ex.digitacao.1.3",
-      "contentVersion": 2,
+      "contentVersion": 3,
       "content": {
         "title": "Perto do espaço",
         "description": "Usar as letras da fileira de baixo.",
@@ -759,7 +759,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -802,7 +802,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Procure B, V e M perto da barra comprida. Dê um toque leve em cada letra."
                     ],
@@ -812,7 +812,7 @@
                       "id": "dg-ex-b-1-3-1",
                       "band": "explorador",
                       "title": "Perto do espaço",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Procure B, V e M perto da barra comprida. Dê um toque leve em cada letra.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -825,7 +825,7 @@
                         {
                           "title": "Desça uma fileira",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Procure B, V e M perto da barra comprida. Dê um toque leve em cada letra.",
                           "done": [
                             {
@@ -874,7 +874,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Procure B, V e M perto da barra comprida. Dê um toque leve em cada letra."
                     ],
@@ -884,7 +884,7 @@
                       "id": "dg-ex-b-1-3-2",
                       "band": "explorador",
                       "title": "Perto do espaço",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Procure B, V e M perto da barra comprida. Dê um toque leve em cada letra.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -897,7 +897,7 @@
                         {
                           "title": "Desça uma fileira",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Procure B, V e M perto da barra comprida. Dê um toque leve em cada letra.",
                           "done": [
                             {
@@ -946,7 +946,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Procure B, V e M perto da barra comprida. Dê um toque leve em cada letra."
                     ],
@@ -956,7 +956,7 @@
                       "id": "dg-ex-b-1-3-3",
                       "band": "explorador",
                       "title": "Perto do espaço",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Procure B, V e M perto da barra comprida. Dê um toque leve em cada letra.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -969,7 +969,7 @@
                         {
                           "title": "Desça uma fileira",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Procure B, V e M perto da barra comprida. Dê um toque leve em cada letra.",
                           "done": [
                             {

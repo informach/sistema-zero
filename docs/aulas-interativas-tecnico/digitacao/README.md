@@ -1,4 +1,4 @@
-# Digitação no computador das atividades
+# Digitação nas atividades
 
 Cada faixa do Kids tem um curso de três módulos com nove aulas, três bibliotecas com três atividades cada e um desafio final em três partes. O curso ensina o gesto, a biblioteca varia o modelo e a última atividade combina as habilidades. Os três momentos de cada aula e as três rodadas de cada atividade usam o mesmo programa de Digitação. A conclusão exige digitar o modelo completo. A pessoa pode pausar, corrigir e tentar de novo. Ritmo e precisão são informações para quem pratica.
 

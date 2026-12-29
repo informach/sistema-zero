@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "instructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Em maçã, digite M, A, Ç, til e A. Em pêssego, use Shift com o til para obter o circunflexo antes do E."
                 ],
@@ -40,7 +40,7 @@
                   "id": "dg-ct-a-7-1",
                   "band": "construtor",
                   "title": "Frutas com sinais",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Em maçã, digite M, A, Ç, til e A. Em pêssego, use Shift com o til para obter o circunflexo antes do E.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -53,7 +53,7 @@
                     {
                       "title": "Observe os acentos",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Em maçã, digite M, A, Ç, til e A. Em pêssego, use Shift com o til para obter o circunflexo antes do E.",
                       "done": [
                         {
@@ -90,7 +90,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Em maçã, digite M, A, Ç, til e A. Em pêssego, use Shift com o til para obter o circunflexo antes do E."
                 ],
@@ -100,7 +100,7 @@
                   "id": "dg-ct-a-7-2",
                   "band": "construtor",
                   "title": "Frutas com sinais",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Em maçã, digite M, A, Ç, til e A. Em pêssego, use Shift com o til para obter o circunflexo antes do E.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -113,7 +113,7 @@
                     {
                       "title": "Observe os acentos",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Em maçã, digite M, A, Ç, til e A. Em pêssego, use Shift com o til para obter o circunflexo antes do E.",
                       "done": [
                         {
@@ -150,7 +150,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Em maçã, digite M, A, Ç, til e A. Em pêssego, use Shift com o til para obter o circunflexo antes do E."
                 ],
@@ -160,7 +160,7 @@
                   "id": "dg-ct-a-7-3",
                   "band": "construtor",
                   "title": "Frutas com sinais",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Em maçã, digite M, A, Ç, til e A. Em pêssego, use Shift com o til para obter o circunflexo antes do E.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -173,7 +173,7 @@
                     {
                       "title": "Observe os acentos",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Em maçã, digite M, A, Ç, til e A. Em pêssego, use Shift com o til para obter o circunflexo antes do E.",
                       "done": [
                         {

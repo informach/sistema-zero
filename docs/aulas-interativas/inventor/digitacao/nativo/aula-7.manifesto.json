@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "instructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5."
                 ],
@@ -40,7 +40,7 @@
                   "id": "dg-iv-a-7-1",
                   "band": "inventor",
                   "title": "Leituras no painel",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -53,7 +53,7 @@
                     {
                       "title": "Use Shift e 5 para %",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5.",
                       "done": [
                         {
@@ -90,7 +90,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5."
                 ],
@@ -100,7 +100,7 @@
                   "id": "dg-iv-a-7-2",
                   "band": "inventor",
                   "title": "Leituras no painel",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -113,7 +113,7 @@
                     {
                       "title": "Use Shift e 5 para %",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5.",
                       "done": [
                         {
@@ -150,7 +150,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5."
                 ],
@@ -160,7 +160,7 @@
                   "id": "dg-iv-a-7-3",
                   "band": "inventor",
                   "title": "Leituras no painel",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -173,7 +173,7 @@
                     {
                       "title": "Use Shift e 5 para %",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5.",
                       "done": [
                         {

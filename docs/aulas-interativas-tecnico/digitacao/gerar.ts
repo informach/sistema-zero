@@ -16,8 +16,8 @@ const area = 'pc-codigos-maquinas'
 const chaveRodada = (r: number) => `rodada-${r + 1}`
 const instrucao = (f: Faixa) =>
   f === 'faisca'
-    ? 'Abra Digitação. Toque na tecla igual. Volte e confira.'
-    : 'Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.'
+    ? 'Toque na tecla igual. Volte e confira.'
+    : 'Copie o modelo e toque em Voltar à atividade. Depois, confira.'
 function rodadas(f: Faixa, p: Pratica, nivel: number, id: string, textos: Pratica['textos']) {
   return textos.map((phrase, i) =>
     montar(
@@ -134,7 +134,7 @@ function atividade(f: Faixa, p: Pratica, j: number, i: number) {
   return {
     sourceNamespace,
     key,
-    contentVersion: 2,
+    contentVersion: 3,
     content: {
       title: p.titulo,
       description: p.objetivo,
@@ -261,7 +261,7 @@ export function arquivos(f: Faixa) {
     `# ${titulo}`,
     `**Título do curso:** ${titulo}`,
     `**Descrição curta:** ${convites[0]} ${convites[1]}`,
-    `**Descrição longa:** ${objetivo} São nove aulas no computador simulado. Pratique no seu ritmo, com ajuda para encontrar as teclas.`,
+    `**Descrição longa:** ${objetivo} São nove aulas com prática de digitação. Pratique no seu ritmo, com ajuda para encontrar as teclas.`,
   ]
   for (const [j, [id, nivel]] of niveis.entries()) {
     const key = bibliotecas[j]!
@@ -289,7 +289,7 @@ export function arquivos(f: Faixa) {
       kind: 'library',
       sourceNamespace,
       key,
-      contentVersion: 2,
+      contentVersion: 3,
       library: {
         slug: key,
         title: `${titulo} · ${nivel}`,

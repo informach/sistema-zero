@@ -7,6 +7,7 @@ import {
   type VirtualFile,
 } from './contrato'
 import { treinos } from './digitacao'
+import { resolveuOficina } from './oficina'
 import { painelDe, painelDoTipo } from './painel'
 
 /** O arquivo dentro do computador. `origin` acompanha as cópias: é o arquivo de onde ela veio. */
@@ -168,6 +169,16 @@ function acoesDe(c: SimConfig, s: Machine) {
   }
 
   const acoes: Record<string, Mexida> = {
+    oficina: (valor) => {
+      if (
+        !tem('Oficina de Ideias') ||
+        !c.workshop ||
+        !resolveuOficina(c.band, c.workshop.round - 1, valor)
+      )
+        return FORA
+      v.oficina = 'sim'
+      return ''
+    },
     digitar: (frase) => {
       if (!tem('Digitação') || !c.typing) return FORA
       const { level, round } = c.typing

@@ -26,7 +26,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+        "instructions": "Toque na tecla igual. Volte e confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -39,7 +39,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                "prompt": "Toque na tecla igual. Volte e confira.",
                 "hints": ["Olhe a forma da letra. Toque na igual."],
                 "config": {
                   "mechanic": "simulador",
@@ -47,7 +47,7 @@
                   "id": "dg-fa-a-1-1",
                   "band": "faisca",
                   "title": "Ache a vogal",
-                  "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                  "goal": "Toque na tecla igual. Volte e confira.",
                   "help": "Olhe a forma da letra. Toque na igual.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -60,7 +60,7 @@
                     {
                       "title": "Ache a vogal",
                       "app": "Digitação",
-                      "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "say": "Toque na tecla igual. Volte e confira.",
                       "tip": "Olhe a forma da letra. Toque na igual.",
                       "done": [
                         {
@@ -97,7 +97,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                "prompt": "Toque na tecla igual. Volte e confira.",
                 "hints": ["Olhe a forma da letra. Toque na igual."],
                 "config": {
                   "mechanic": "simulador",
@@ -105,7 +105,7 @@
                   "id": "dg-fa-a-1-2",
                   "band": "faisca",
                   "title": "Ache a vogal",
-                  "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                  "goal": "Toque na tecla igual. Volte e confira.",
                   "help": "Olhe a forma da letra. Toque na igual.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -118,7 +118,7 @@
                     {
                       "title": "Ache a vogal",
                       "app": "Digitação",
-                      "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "say": "Toque na tecla igual. Volte e confira.",
                       "tip": "Olhe a forma da letra. Toque na igual.",
                       "done": [
                         {
@@ -155,7 +155,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                "prompt": "Toque na tecla igual. Volte e confira.",
                 "hints": ["Olhe a forma da letra. Toque na igual."],
                 "config": {
                   "mechanic": "simulador",
@@ -163,7 +163,7 @@
                   "id": "dg-fa-a-1-3",
                   "band": "faisca",
                   "title": "Ache a vogal",
-                  "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                  "goal": "Toque na tecla igual. Volte e confira.",
                   "help": "Olhe a forma da letra. Toque na igual.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -176,7 +176,7 @@
                     {
                       "title": "Ache a vogal",
                       "app": "Digitação",
-                      "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "say": "Toque na tecla igual. Volte e confira.",
                       "tip": "Olhe a forma da letra. Toque na igual.",
                       "done": [
                         {

@@ -33,7 +33,7 @@ import { Botao } from '../botao'
 import { Ladrilho } from '../ladrilho'
 import { HortaDoPc, MaoDoPc } from './arte-teclado'
 import { carregar, type Historico, type Resultado, registrar, ritmo } from './historico-digitacao'
-import { Programa } from './programa'
+import { PraticaDireta, Programa } from './programa'
 import { marks, nextKey, nomeTecla, TecladoDoPc, virtualKey } from './teclado'
 import { coresDaMissao, icones, niveis } from './treinos'
 
@@ -97,6 +97,7 @@ function Stars({ n }: { n: number }) {
   )
 }
 type Props = {
+  direta?: boolean
   janela: Omit<ComponentProps<typeof Programa>, 'children'>
   faixa: AgeBand
   missions: readonly Missao[]
@@ -113,6 +114,7 @@ type Props = {
   imagens: Record<'happy' | 'celebrating' | 'thinking' | 'speaking', string>
 }
 export function DigitacaoDoPc({
+  direta,
   janela,
   faixa,
   missions,
@@ -215,7 +217,7 @@ export function DigitacaoDoPc({
     const visibilidade = () => {
       if (document.hidden) blur()
     }
-    const programa = foco.current?.closest('.kz-programa')
+    const programa = foco.current?.closest('.kz-programa, .kz-pratica-direta')
     programa?.addEventListener('pointerdown', porToque)
     window.addEventListener('blur', blur)
     document.addEventListener('visibilitychange', visibilidade)
@@ -396,8 +398,9 @@ export function DigitacaoDoPc({
           : `Use o ${fingers[finger]} ${finger < 5 ? 'esquerdo' : 'direito'}`
   const result = modal === 'finish',
     end = round === 2 && !tarefa
+  const Moldura = direta ? PraticaDireta : Programa
   return (
-    <Programa
+    <Moldura
       {...janela}
       className="kz-digitacao"
       onTecla={down}
@@ -608,7 +611,9 @@ export function DigitacaoDoPc({
               : modal === 'pause'
                 ? 'Treino em pausa'
                 : modal === 'close'
-                  ? 'Fechar o programa?'
+                  ? direta
+                    ? 'Voltar à atividade?'
+                    : 'Fechar o programa?'
                   : 'Recomeçar a rodada?'}
           </h2>
           {result ? (
@@ -628,7 +633,9 @@ export function DigitacaoDoPc({
               {modal === 'pause'
                 ? (tarefa?.dica ?? 'A frase fica aqui esperando por você.')
                 : modal === 'close'
-                  ? 'Ao fechar, você perde o que digitou nesta rodada.'
+                  ? direta
+                    ? 'Ao voltar, você perde o que digitou nesta rodada.'
+                    : 'Ao fechar, você perde o que digitou nesta rodada.'
                   : 'Você vai voltar ao começo desta frase.'}
             </p>
           )}
@@ -661,14 +668,14 @@ export function DigitacaoDoPc({
                     begin(mission, round)
                   }}
                 >
-                  {modal === 'close' ? 'Fechar' : 'Recomeçar'}
+                  {modal === 'close' ? (direta ? 'Voltar' : 'Fechar') : 'Recomeçar'}
                 </Botao>
               </>
             )}
           </div>
         </dialog>
       )}
-    </Programa>
+    </Moldura>
   )
 }
 function Progress({

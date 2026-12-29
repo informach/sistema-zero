@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "instructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada."
                 ],
@@ -40,7 +40,7 @@
                   "id": "dg-vs-a-6-1",
                   "band": "visionario",
                   "title": "Cotas e descontos",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -53,7 +53,7 @@
                     {
                       "title": "Use Shift e 5 para %",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
                       "done": [
                         {
@@ -90,7 +90,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada."
                 ],
@@ -100,7 +100,7 @@
                   "id": "dg-vs-a-6-2",
                   "band": "visionario",
                   "title": "Cotas e descontos",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -113,7 +113,7 @@
                     {
                       "title": "Use Shift e 5 para %",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
                       "done": [
                         {
@@ -150,7 +150,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada."
                 ],
@@ -160,7 +160,7 @@
                   "id": "dg-vs-a-6-3",
                   "band": "visionario",
                   "title": "Cotas e descontos",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -173,7 +173,7 @@
                     {
                       "title": "Use Shift e 5 para %",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.",
                       "done": [
                         {

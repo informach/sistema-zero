@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "instructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra."
                 ],
@@ -40,7 +40,7 @@
                   "id": "dg-ct-a-4-1",
                   "band": "construtor",
                   "title": "Nomes na placa",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -53,7 +53,7 @@
                     {
                       "title": "Comece com maiúscula",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra.",
                       "done": [
                         {
@@ -90,7 +90,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra."
                 ],
@@ -100,7 +100,7 @@
                   "id": "dg-ct-a-4-2",
                   "band": "construtor",
                   "title": "Nomes na placa",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -113,7 +113,7 @@
                     {
                       "title": "Comece com maiúscula",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra.",
                       "done": [
                         {
@@ -150,7 +150,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra."
                 ],
@@ -160,7 +160,7 @@
                   "id": "dg-ct-a-4-3",
                   "band": "construtor",
                   "title": "Nomes na placa",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -173,7 +173,7 @@
                     {
                       "title": "Comece com maiúscula",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra.",
                       "done": [
                         {

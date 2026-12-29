@@ -4,7 +4,7 @@
 
 **Descrição curta:** Alterne as mãos para registrar o material do laboratório. Registre horários, unidades e leituras dos aparelhos.
 
-**Descrição longa:** Alterne as mãos para registrar o material do laboratório. Registre horários, unidades e leituras dos aparelhos. Digite as condições que controlam a rega e a luz. Registre a leitura, a condição de alerta e o comando de rega. São nove aulas no computador simulado. Pratique no seu ritmo, com ajuda para encontrar as teclas.
+**Descrição longa:** Alterne as mãos para registrar o material do laboratório. Registre horários, unidades e leituras dos aparelhos. Digite as condições que controlam a rega e a luz. Registre a leitura, a condição de alerta e o comando de rega. São nove aulas com prática de digitação. Pratique no seu ritmo, com ajuda para encontrar as teclas.
 
 ## Módulo 1 · Laboratório em ordem
 

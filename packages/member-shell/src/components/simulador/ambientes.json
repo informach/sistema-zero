@@ -1,0 +1,2012 @@
+{
+  "faisca": {
+    "base": {
+      "mechanic": "simulador",
+      "version": 1,
+      "id": "meu-computador",
+      "band": "faisca",
+      "title": "Meu Computador",
+      "goal": "Toque numa figura para começar.",
+      "help": "Use Programas para trocar de ferramenta.",
+      "apps": [
+        "Arquivos",
+        "Navegador",
+        "Desenho",
+        "Slides",
+        "Ajustes",
+        "Lixeira",
+        "Laboratório",
+        "Mercado",
+        "Banco",
+        "Digitação",
+        "Oficina de Ideias"
+      ],
+      "files": [
+        {
+          "id": "caixa",
+          "name": "Caixa",
+          "folder": "pc",
+          "kind": "pasta",
+          "body": ""
+        },
+        {
+          "id": "passaro",
+          "name": "Passarinho",
+          "folder": "caixa",
+          "kind": "som",
+          "body": "",
+          "art": "passaro"
+        },
+        {
+          "id": "peixe",
+          "name": "Peixe",
+          "folder": "caixa",
+          "kind": "imagem",
+          "body": "",
+          "art": "peixe"
+        },
+        {
+          "id": "sapo",
+          "name": "Sapo",
+          "folder": "caixa",
+          "kind": "imagem",
+          "body": "",
+          "art": "sapo"
+        },
+        {
+          "id": "gato",
+          "name": "Gato",
+          "folder": "caixa",
+          "kind": "imagem",
+          "body": "",
+          "art": "gato"
+        },
+        {
+          "id": "foguete",
+          "name": "Foguete",
+          "folder": "caixa",
+          "kind": "imagem",
+          "body": "",
+          "art": "foguete"
+        },
+        {
+          "id": "cachorro",
+          "name": "Cachorro",
+          "folder": "caixa",
+          "kind": "imagem",
+          "body": "",
+          "art": "cachorro"
+        }
+      ],
+      "pages": [
+        {
+          "id": "barco",
+          "title": "Barco de pescar peixe",
+          "author": "Zappy",
+          "date": "Hoje",
+          "body": "Barco de pescar peixe",
+          "tags": "peixe agua",
+          "source": "zappy",
+          "art": "barco"
+        },
+        {
+          "id": "peixe",
+          "title": "Peixe",
+          "author": "Zappy",
+          "date": "Hoje",
+          "body": "Peixe",
+          "tags": "peixe",
+          "source": "zappy",
+          "art": "peixe"
+        },
+        {
+          "id": "tartaruga",
+          "title": "Tartaruga, amiga do peixe",
+          "author": "Zappy",
+          "date": "Hoje",
+          "body": "Tartaruga, amiga do peixe",
+          "tags": "peixe mar",
+          "source": "zappy",
+          "art": "tartaruga"
+        },
+        {
+          "id": "passaro",
+          "title": "Passarinho",
+          "author": "Zappy",
+          "date": "Hoje",
+          "body": "Passarinho",
+          "tags": "passarinho",
+          "source": "zappy",
+          "art": "passaro"
+        },
+        {
+          "id": "ninho",
+          "title": "Árvore do passarinho",
+          "author": "Zappy",
+          "date": "Hoje",
+          "body": "Árvore do passarinho",
+          "tags": "passarinho",
+          "source": "zappy",
+          "art": "arvore"
+        },
+        {
+          "id": "foguete",
+          "title": "Foguete",
+          "author": "Zappy",
+          "date": "Hoje",
+          "body": "Foguete",
+          "tags": "foguete",
+          "source": "zappy",
+          "art": "foguete"
+        },
+        {
+          "id": "lua",
+          "title": "Lua, lugar do foguete",
+          "author": "Zappy",
+          "date": "Hoje",
+          "body": "Lua, lugar do foguete",
+          "tags": "foguete",
+          "source": "zappy",
+          "art": "lua"
+        }
+      ],
+      "fields": [],
+      "model": "desktop",
+      "data": [],
+      "labels": [],
+      "words": [
+        {
+          "nome": "Passarinho",
+          "art": "passaro"
+        },
+        {
+          "nome": "Peixe",
+          "art": "peixe"
+        },
+        {
+          "nome": "Foguete",
+          "art": "foguete"
+        }
+      ],
+      "draw": {
+        "colors": ["amarelo", "vermelho", "verde"],
+        "size": 6
+      }
+    },
+    "paineis": {
+      "Slides": {
+        "panel": {
+          "tipo": "historia",
+          "quadros": [
+            {
+              "nome": "Flor",
+              "art": "flor"
+            },
+            {
+              "nome": "Semente",
+              "art": "semente"
+            }
+          ]
+        },
+        "fields": []
+      },
+      "Laboratório": {
+        "panel": {
+          "tipo": "canteiro",
+          "modo": "plantar",
+          "colunas": 3,
+          "linhas": 2
+        },
+        "fields": [
+          {
+            "id": "fim",
+            "label": "Você plantou tudo! Quantas flores cabem?",
+            "choices": ["5", "6", "7"],
+            "inside": true
+          }
+        ]
+      },
+      "Mercado": {
+        "panel": {
+          "tipo": "compra",
+          "tem": 3,
+          "itens": [
+            {
+              "nome": "Maçã",
+              "art": "maca",
+              "preco": 2
+            },
+            {
+              "nome": "Pipa",
+              "art": "pipa",
+              "preco": 5
+            },
+            {
+              "nome": "Bolo",
+              "art": "bolo",
+              "preco": 4
+            }
+          ]
+        },
+        "fields": [
+          {
+            "id": "fim",
+            "label": "Achar o que dá para comprar",
+            "choices": ["Maçã", "Pipa", "Bolo"],
+            "inside": true
+          }
+        ]
+      },
+      "Banco": {
+        "panel": {
+          "tipo": "cofre",
+          "moedas": 6
+        },
+        "fields": []
+      }
+    }
+  },
+  "explorador": {
+    "base": {
+      "mechanic": "simulador",
+      "version": 1,
+      "id": "meu-computador",
+      "band": "explorador",
+      "title": "Meu Computador",
+      "goal": "Toque numa figura para começar.",
+      "help": "Use Programas para trocar de ferramenta.",
+      "apps": [
+        "Arquivos",
+        "Navegador",
+        "Texto",
+        "Desenho",
+        "Slides",
+        "Planilha",
+        "Mensagens",
+        "Ajustes",
+        "Lixeira",
+        "Laboratório",
+        "Mercado",
+        "Banco",
+        "Digitação",
+        "Oficina de Ideias"
+      ],
+      "files": [
+        {
+          "id": "desenho",
+          "name": "Desenho 1",
+          "folder": "pc",
+          "kind": "imagem",
+          "body": "",
+          "art": "passaro"
+        },
+        {
+          "id": "robo",
+          "name": "Robô",
+          "folder": "pc",
+          "kind": "imagem",
+          "body": "",
+          "art": "robo"
+        },
+        {
+          "id": "convite",
+          "name": "Convite",
+          "folder": "pc",
+          "kind": "texto",
+          "body": "Venha para a festa na praça."
+        },
+        {
+          "id": "canto",
+          "name": "Canto",
+          "folder": "pc",
+          "kind": "som",
+          "body": "",
+          "art": "passaro"
+        }
+      ],
+      "pages": [
+        {
+          "id": "baloes",
+          "title": "Balões em oferta",
+          "author": "Loja dos balões",
+          "date": "Dia 12",
+          "body": "Compre dez balões e leve doze!",
+          "tags": "balão balões festa comprar",
+          "source": "loja",
+          "ad": true,
+          "kind": "anuncio",
+          "art": "presente"
+        },
+        {
+          "id": "festa",
+          "title": "Festa na praça da vila",
+          "author": "Escola da vila",
+          "date": "Dia 12",
+          "body": "A festa começa às 3 da tarde. Vamos cantar juntos.",
+          "tags": "festa praça vila cantar",
+          "source": "escola",
+          "kind": "noticia",
+          "art": "bandeira"
+        },
+        {
+          "id": "antiga",
+          "title": "A festa do ano passado",
+          "author": "Diário do Robô",
+          "date": "Dia 2",
+          "body": "No ano passado, a festa teve pipoca e dança.",
+          "tags": "festa ano passado pipoca",
+          "source": "diario",
+          "kind": "noticia",
+          "art": "robo"
+        }
+      ],
+      "fields": [],
+      "model": "desktop",
+      "data": [],
+      "labels": [],
+      "panel": {
+        "tipo": "tabela",
+        "titulo": "Lanches",
+        "colunas": ["Lanche", "Quantos"],
+        "linhas": [
+          {
+            "nome": "Maçã",
+            "art": "maca",
+            "valores": [5]
+          },
+          {
+            "nome": "Banana",
+            "art": "banana",
+            "valores": [3]
+          },
+          {
+            "nome": "Sorvete",
+            "art": "sorvete",
+            "valores": [4]
+          }
+        ],
+        "preencher": "contar",
+        "coluna": 1,
+        "comandos": []
+      },
+      "words": [
+        {
+          "nome": "festa"
+        },
+        {
+          "nome": "praça"
+        },
+        {
+          "nome": "balão"
+        }
+      ],
+      "names": ["Passarinho", "Coisa", "Azul"],
+      "draw": {
+        "colors": ["amarelo", "verde", "azul", "vermelho"],
+        "size": 8
+      },
+      "write": {
+        "title": "Convite",
+        "blocks": ["na praça.", "Venha", "para a festa"]
+      },
+      "slides": {
+        "asks": ["Onde é a festa", "O que levar"],
+        "ready": ["A festa é na praça!", ""],
+        "choices": ["Traga um brinquedo.", "Fique em casa."],
+        "art": ["bandeira", "bola"]
+      },
+      "mail": {
+        "to": "Turma da vila",
+        "notes": ["Vamos fazer uma festa na praça!", "Não venha à praça."]
+      }
+    },
+    "paineis": {
+      "Laboratório": {
+        "panel": {
+          "tipo": "canteiro",
+          "modo": "medir",
+          "colunas": 10,
+          "linhas": 6
+        },
+        "fields": []
+      },
+      "Mercado": {
+        "panel": {
+          "tipo": "lojas",
+          "lojas": [
+            {
+              "nome": "Loja amarela",
+              "itens": [
+                {
+                  "nome": "Pão",
+                  "art": "pao",
+                  "preco": 3
+                },
+                {
+                  "nome": "Suco",
+                  "art": "suco",
+                  "preco": 3
+                }
+              ]
+            },
+            {
+              "nome": "Loja azul",
+              "itens": [
+                {
+                  "nome": "Pão",
+                  "art": "pao",
+                  "preco": 2
+                },
+                {
+                  "nome": "Suco",
+                  "art": "suco",
+                  "preco": 2
+                }
+              ]
+            }
+          ]
+        },
+        "fields": [
+          {
+            "id": "fim",
+            "label": "Qual loja você escolhe?",
+            "choices": ["Loja amarela", "Loja azul"],
+            "inside": true
+          }
+        ]
+      },
+      "Banco": {
+        "panel": {
+          "tipo": "semanas",
+          "inicio": 0,
+          "porSemana": 2,
+          "max": 8
+        },
+        "fields": []
+      }
+    }
+  },
+  "construtor": {
+    "base": {
+      "mechanic": "simulador",
+      "version": 1,
+      "id": "meu-computador",
+      "band": "construtor",
+      "title": "Meu Computador",
+      "goal": "Escolha um programa para começar.",
+      "help": "Use Programas para trocar de ferramenta.",
+      "apps": [
+        "Arquivos",
+        "Navegador",
+        "Texto",
+        "Desenho",
+        "Slides",
+        "Planilha",
+        "Calculadora",
+        "Mensagens",
+        "Ajustes",
+        "Lixeira",
+        "Laboratório",
+        "Mercado",
+        "Banco",
+        "Jornal",
+        "Investimentos",
+        "Digitação",
+        "Oficina de Ideias"
+      ],
+      "files": [
+        {
+          "id": "dados",
+          "name": "Dados",
+          "folder": "pc",
+          "kind": "texto",
+          "body": "Pegadas perto do lago: capivara, quati e jaguatirica."
+        },
+        {
+          "id": "foto",
+          "name": "Foto do lago",
+          "folder": "pc",
+          "kind": "imagem",
+          "body": "",
+          "art": "arvore"
+        },
+        {
+          "id": "horario",
+          "name": "Horário",
+          "folder": "pc",
+          "kind": "texto",
+          "body": "Saída às 8 horas. Volta às 11 horas."
+        }
+      ],
+      "pages": [
+        {
+          "id": "guarda",
+          "title": "Ronda: trilha da reserva",
+          "author": "Guarda ambiental",
+          "date": "Dia 15",
+          "body": "Fiz a ronda de hoje. O caminho está limpo e as pessoas podem passar.",
+          "tags": "Trilha reserva parque trilha acesso passagem caminho mata aberta fechada noticia hoje ronda",
+          "source": "guarda",
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "Dia 15"
+            },
+            {
+              "label": "Viu o lugar?",
+              "value": "Sim"
+            }
+          ]
+        },
+        {
+          "id": "loja",
+          "title": "Botas para a sua caminhada",
+          "author": "Loja de botas",
+          "date": "Dia 15",
+          "body": "Vem caminhar! Compre hoje com desconto.",
+          "tags": "Trilha reserva parque trilha acesso passagem caminho mata aberta fechada noticia hoje botas",
+          "source": "loja",
+          "ad": true,
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "Dia 15"
+            },
+            {
+              "label": "Viu o lugar?",
+              "value": "Não, quer vender"
+            }
+          ]
+        },
+        {
+          "id": "blog",
+          "title": "Meu passeio: trilha da reserva",
+          "author": "Diário de viagem",
+          "date": "Dia 10",
+          "body": "Na minha visita havia uma árvore caída. Passagem fechada.",
+          "tags": "Trilha reserva parque trilha acesso passagem caminho mata aberta fechada noticia hoje passeio",
+          "source": "viajante",
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "Dia 10"
+            },
+            {
+              "label": "Viu o lugar?",
+              "value": "Sim"
+            }
+          ]
+        },
+        {
+          "id": "copia",
+          "title": "Aviso sobre a trilha",
+          "author": "Mural da vila",
+          "date": "Dia 15",
+          "body": "Copiamos a nota da equipe da reserva. Passagem aberta.",
+          "tags": "Trilha reserva parque trilha acesso passagem caminho mata aberta fechada noticia hoje aviso",
+          "source": "reserva",
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "Dia 15"
+            },
+            {
+              "label": "Viu o lugar?",
+              "value": "Não, copiou a nota"
+            }
+          ]
+        },
+        {
+          "id": "aviso",
+          "title": "Inspeção: trilha da reserva",
+          "author": "Equipe da reserva",
+          "date": "Dia 15",
+          "body": "Andamos a trilha toda hoje cedo. Passagem aberta.",
+          "tags": "Trilha reserva parque trilha acesso passagem caminho mata aberta fechada noticia hoje inspecao",
+          "source": "reserva",
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "Dia 15"
+            },
+            {
+              "label": "Viu o lugar?",
+              "value": "Sim"
+            }
+          ]
+        }
+      ],
+      "fields": [],
+      "model": "desktop",
+      "data": [],
+      "labels": [],
+      "panel": {
+        "tipo": "tabela",
+        "titulo": "Sucos vendidos",
+        "colunas": ["Sabor", "Copos"],
+        "linhas": [
+          {
+            "nome": "Coco",
+            "valores": [6]
+          },
+          {
+            "nome": "Uva",
+            "valores": [5]
+          },
+          {
+            "nome": "Manga",
+            "valores": [2]
+          }
+        ],
+        "preencher": "escrever",
+        "coluna": 1,
+        "comandos": ["grafico", "ordem", "soma"]
+      },
+      "draw": {
+        "colors": ["verde", "azul", "amarelo"],
+        "size": 8
+      },
+      "mail": {
+        "to": "Equipe da reserva"
+      }
+    },
+    "paineis": {
+      "Laboratório": {
+        "panel": {
+          "tipo": "canteiro",
+          "modo": "medir",
+          "colunas": 10,
+          "linhas": 8
+        },
+        "fields": []
+      },
+      "Mercado": {
+        "panel": {
+          "tipo": "carrinhos",
+          "nome": "Carrinho",
+          "lojas": [
+            {
+              "linhas": [
+                {
+                  "nome": "Caixa de lápis",
+                  "valor": 10
+                },
+                {
+                  "nome": "Frete",
+                  "valor": 4
+                }
+              ]
+            },
+            {
+              "linhas": [
+                {
+                  "nome": "Caixa de lápis",
+                  "valor": 13
+                },
+                {
+                  "nome": "Frete",
+                  "valor": 0
+                }
+              ]
+            }
+          ]
+        },
+        "fields": []
+      },
+      "Banco": {
+        "panel": {
+          "tipo": "periodos",
+          "nome": "Semanas",
+          "max": 8,
+          "inicio": 25,
+          "conta": {
+            "tipo": "soma",
+            "valor": 5
+          },
+          "rotulo": "Saldo"
+        },
+        "fields": []
+      },
+      "Jornal": {
+        "panel": {
+          "tipo": "jornal",
+          "edicoes": [
+            {
+              "nome": "Ontem",
+              "manchete": "Taxa anual de 6%",
+              "texto": "O pão continua a R$ 2 na padaria da vila."
+            },
+            {
+              "nome": "Hoje",
+              "manchete": "Taxa anual de 8%",
+              "texto": "O pão continua a R$ 2 na padaria da vila."
+            }
+          ]
+        },
+        "fields": []
+      },
+      "Investimentos": {
+        "panel": {
+          "tipo": "periodos",
+          "nome": "Períodos",
+          "max": 6,
+          "inicio": 200,
+          "conta": {
+            "tipo": "juro",
+            "porcento": 10,
+            "composto": true
+          },
+          "rotulo": "Valor"
+        },
+        "fields": []
+      }
+    }
+  },
+  "inventor": {
+    "base": {
+      "mechanic": "simulador",
+      "version": 1,
+      "id": "meu-computador",
+      "band": "inventor",
+      "title": "Meu Computador",
+      "goal": "Escolha um programa para começar.",
+      "help": "Use Programas para trocar de ferramenta.",
+      "apps": [
+        "Arquivos",
+        "Navegador",
+        "Texto",
+        "Desenho",
+        "Slides",
+        "Planilha",
+        "Calculadora",
+        "Mensagens",
+        "Ajustes",
+        "Lixeira",
+        "Laboratório",
+        "Mercado",
+        "Banco",
+        "Jornal",
+        "Investimentos",
+        "Digitação",
+        "Oficina de Ideias"
+      ],
+      "files": [
+        {
+          "id": "rover",
+          "name": "Rover",
+          "folder": "pc",
+          "kind": "pasta",
+          "body": "",
+          "note": "12 MB livres"
+        },
+        {
+          "id": "rota",
+          "name": "Rota",
+          "folder": "pc",
+          "kind": "texto",
+          "body": "Base, cratera, lado norte, base.",
+          "info": {
+            "size": "2 MB",
+            "when": "dia 14, 8:10",
+            "who": "Equipe do rali"
+          }
+        },
+        {
+          "id": "sinais",
+          "name": "Sinais de rádio",
+          "folder": "pc",
+          "kind": "som",
+          "body": "Um bipe longo e dois curtos.",
+          "info": {
+            "size": "5 MB",
+            "when": "dia 13, 9:00",
+            "who": "Equipe do rali"
+          }
+        },
+        {
+          "id": "fotos",
+          "name": "Fotos da cratera",
+          "folder": "pc",
+          "kind": "imagem",
+          "body": "",
+          "art": "cratera",
+          "info": {
+            "size": "9 MB",
+            "when": "dia 12, 9:00",
+            "who": "Equipe de solo"
+          }
+        },
+        {
+          "id": "lista",
+          "name": "Lista de peças",
+          "folder": "pc",
+          "kind": "texto",
+          "body": "Quatro rodas, uma antena e duas baterias.",
+          "info": {
+            "size": "1 MB",
+            "when": "dia 13, 11:00",
+            "who": "Equipe do rali"
+          }
+        },
+        {
+          "id": "medidas",
+          "name": "Medidas do solo",
+          "folder": "pc",
+          "kind": "tabela",
+          "body": "Norte 85 g. Sul 30 g.",
+          "info": {
+            "size": "3 MB",
+            "when": "dia 14, 7:00",
+            "who": "Equipe de solo"
+          }
+        }
+      ],
+      "pages": [
+        {
+          "id": "central",
+          "title": "Cratera segura para pouso",
+          "author": "Central do rali",
+          "date": "Dia 14",
+          "body": "O radar mediu o chão hoje cedo. O lado norte está firme.",
+          "tags": "cratera lado seguro norte pouso rover",
+          "source": "central",
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "Dia 14"
+            },
+            {
+              "label": "Como sabe?",
+              "value": "Radar da base"
+            }
+          ]
+        },
+        {
+          "id": "passeio",
+          "title": "Meu passeio pela cratera",
+          "author": "Blog do visitante",
+          "date": "Dia 9",
+          "body": "Andei pelo lado sul e achei bem firme.",
+          "tags": "cratera lado seguro sul passeio rover",
+          "source": "blog",
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "Dia 9"
+            },
+            {
+              "label": "Como sabe?",
+              "value": "Uma visita"
+            }
+          ]
+        },
+        {
+          "id": "solo",
+          "title": "A cratera hoje",
+          "author": "Equipe de solo",
+          "date": "Dia 14",
+          "body": "Medimos seis pontos do chão. No sul, o chão afundou. No norte, não.",
+          "tags": "cratera lado seguro norte sul rover",
+          "source": "solo",
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "Dia 14"
+            },
+            {
+              "label": "Como sabe?",
+              "value": "Seis pontos medidos"
+            }
+          ]
+        },
+        {
+          "id": "loja",
+          "title": "Capacetes para a cratera",
+          "author": "Loja lunar",
+          "date": "Dia 14",
+          "body": "Vá com segurança para qualquer lado. Compre hoje.",
+          "tags": "cratera lado seguro capacete rover",
+          "source": "loja",
+          "ad": true,
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "Dia 14"
+            },
+            {
+              "label": "Como sabe?",
+              "value": "Quer vender"
+            }
+          ]
+        }
+      ],
+      "fields": [],
+      "model": "desktop",
+      "data": [],
+      "labels": [],
+      "panel": {
+        "tipo": "tabela",
+        "titulo": "Votos por cor",
+        "colunas": ["Cor", "Votos"],
+        "linhas": [
+          {
+            "nome": "Azul",
+            "valores": [14]
+          },
+          {
+            "nome": "Laranja",
+            "valores": [9]
+          },
+          {
+            "nome": "Verde",
+            "valores": [6]
+          },
+          {
+            "nome": "Branco",
+            "valores": [3]
+          }
+        ],
+        "preencher": "escrever",
+        "coluna": 1,
+        "comandos": ["soma", "grafico", "ordem"]
+      },
+      "draw": {
+        "colors": ["escuro", "claro", "azul", "laranja"],
+        "size": 8
+      },
+      "mail": {
+        "to": "Central do rali"
+      }
+    },
+    "paineis": {
+      "Laboratório": {
+        "panel": {
+          "tipo": "canteiro",
+          "modo": "medir",
+          "colunas": 10,
+          "linhas": 8,
+          "testes": true
+        },
+        "fields": []
+      },
+      "Mercado": {
+        "panel": {
+          "tipo": "carrinhos",
+          "nome": "Carrinho",
+          "lojas": [
+            {
+              "linhas": [
+                {
+                  "nome": "4 rodas de R$ 12",
+                  "valor": 48
+                },
+                {
+                  "nome": "Frete",
+                  "valor": 8
+                }
+              ]
+            },
+            {
+              "linhas": [
+                {
+                  "nome": "4 rodas de R$ 15",
+                  "valor": 60
+                },
+                {
+                  "nome": "Cupom",
+                  "valor": -6
+                },
+                {
+                  "nome": "Frete",
+                  "valor": 0
+                }
+              ]
+            }
+          ]
+        },
+        "fields": []
+      },
+      "Banco": {
+        "panel": {
+          "tipo": "periodos",
+          "nome": "Semanas",
+          "max": 8,
+          "inicio": 50,
+          "conta": {
+            "tipo": "soma",
+            "valor": 30
+          },
+          "rotulo": "Saldo",
+          "titulo": "O dinheiro da equipe",
+          "linha": {
+            "valor": 200,
+            "nome": "Rover"
+          }
+        },
+        "fields": []
+      },
+      "Jornal": {
+        "panel": {
+          "tipo": "jornal",
+          "edicoes": [
+            {
+              "nome": "Ontem",
+              "manchete": "Taxa anual de 13%",
+              "texto": "O tubo de oxigênio custa R$ 8."
+            },
+            {
+              "nome": "Hoje",
+              "manchete": "Taxa anual de 11%",
+              "texto": "O tubo de oxigênio custa R$ 8."
+            }
+          ]
+        },
+        "fields": []
+      },
+      "Investimentos": {
+        "panel": {
+          "tipo": "momentos",
+          "itens": [
+            {
+              "nome": "Compra",
+              "valor": -80
+            },
+            {
+              "nome": "Dividendo",
+              "valor": 6
+            },
+            {
+              "nome": "Venda",
+              "valor": 71
+            }
+          ]
+        },
+        "fields": []
+      }
+    }
+  },
+  "arquiteto": {
+    "base": {
+      "mechanic": "simulador",
+      "version": 1,
+      "id": "meu-computador",
+      "band": "arquiteto",
+      "title": "Meu Computador",
+      "goal": "Escolha um programa para começar.",
+      "help": "Use Programas para trocar de ferramenta.",
+      "apps": [
+        "Arquivos",
+        "Navegador",
+        "Texto",
+        "Desenho",
+        "Slides",
+        "Planilha",
+        "Calculadora",
+        "Mensagens",
+        "Lixeira",
+        "Laboratório",
+        "Mercado",
+        "Banco",
+        "Jornal",
+        "Investimentos",
+        "Digitação",
+        "Oficina de Ideias"
+      ],
+      "files": [
+        {
+          "id": "estudio",
+          "name": "Anúncio de estúdio",
+          "folder": "pc",
+          "kind": "som",
+          "body": "Anúncio inteiro, 30 segundos, sem redução.",
+          "info": {
+            "size": "24 MB",
+            "when": "hoje, 8:00",
+            "who": "Equipe de som"
+          }
+        },
+        {
+          "id": "reduzido",
+          "name": "Anúncio reduzido",
+          "folder": "pc",
+          "kind": "som",
+          "body": "Anúncio inteiro, 30 segundos.",
+          "info": {
+            "size": "3 MB",
+            "when": "hoje, 8:20",
+            "who": "Equipe de som"
+          }
+        },
+        {
+          "id": "teste",
+          "name": "Anúncio de teste",
+          "folder": "pc",
+          "kind": "som",
+          "body": "Só os 4 primeiros segundos.",
+          "info": {
+            "size": "80 KB",
+            "when": "ontem, 17:00",
+            "who": "Equipe de som"
+          }
+        }
+      ],
+      "pages": [
+        {
+          "id": "producao",
+          "title": "Show de sábado muda de horário",
+          "author": "Produção do festival",
+          "date": "Dia 20",
+          "body": "Por causa da chuva, o show de sábado passa para as 19 horas.",
+          "tags": "show sabado horario chuva festival",
+          "source": "producao",
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "Dia 20"
+            },
+            {
+              "label": "Como sabe?",
+              "value": "Organiza o show"
+            },
+            {
+              "label": "Evidência",
+              "value": "Decisão oficial"
+            }
+          ]
+        },
+        {
+          "id": "jornal",
+          "title": "Festival confirma novo horário",
+          "author": "Jornal da cidade",
+          "date": "Dia 20",
+          "body": "A produção confirmou à reportagem o novo horário do show de sábado: 19 horas.",
+          "tags": "show sabado festival confirma horario",
+          "source": "jornal",
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "Dia 20"
+            },
+            {
+              "label": "Como sabe?",
+              "value": "Falou com a produção"
+            },
+            {
+              "label": "Evidência",
+              "value": "Confirmação"
+            }
+          ]
+        },
+        {
+          "id": "faclube",
+          "title": "Show cancelado?",
+          "author": "Fã-clube da banda",
+          "date": "Dia 20",
+          "body": "Estão dizendo no grupo que o show de sábado acabou. Alguém sabe?",
+          "tags": "show sabado cancelado banda",
+          "source": "faclube",
+          "kind": "opiniao",
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "Dia 20"
+            },
+            {
+              "label": "Como sabe?",
+              "value": "Leu em um grupo"
+            },
+            {
+              "label": "Evidência",
+              "value": "Nenhuma"
+            }
+          ]
+        },
+        {
+          "id": "bilheteria",
+          "title": "Ingressos com desconto para sábado",
+          "author": "Bilheteria rápida",
+          "date": "Dia 20",
+          "body": "Garanta o seu antes que acabe o show de sábado.",
+          "tags": "show sabado ingresso desconto",
+          "source": "bilheteria",
+          "ad": true,
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "Dia 20"
+            },
+            {
+              "label": "Como sabe?",
+              "value": "Quer vender"
+            },
+            {
+              "label": "Evidência",
+              "value": "Nenhuma"
+            }
+          ]
+        }
+      ],
+      "fields": [],
+      "model": "desktop",
+      "data": [],
+      "labels": [],
+      "panel": {
+        "tipo": "tabela",
+        "titulo": "O público por palco",
+        "colunas": ["Palco", "Público", "Noites"],
+        "linhas": [
+          {
+            "nome": "Principal",
+            "valores": [900, 3]
+          },
+          {
+            "nome": "Lago",
+            "valores": [640, 2]
+          },
+          {
+            "nome": "Jardim",
+            "valores": [420, 2]
+          }
+        ],
+        "coluna": 1,
+        "comandos": ["grafico", "ordem"]
+      },
+      "draw": {
+        "colors": ["azul", "amarelo", "escuro"],
+        "size": 8
+      },
+      "mail": {
+        "to": "Rádio da cidade"
+      }
+    },
+    "paineis": {
+      "Laboratório": {
+        "panel": {
+          "tipo": "canteiro",
+          "modo": "medir",
+          "colunas": 10,
+          "linhas": 8,
+          "unidade": "m",
+          "testes": true
+        },
+        "fields": []
+      },
+      "Mercado": {
+        "panel": {
+          "tipo": "carrinhos",
+          "nome": "Loja",
+          "lojas": [
+            {
+              "linhas": [
+                {
+                  "nome": "Caixa de som",
+                  "valor": 180
+                },
+                {
+                  "nome": "Cupom de 15%",
+                  "porcento": -15
+                },
+                {
+                  "nome": "Frete",
+                  "valor": 12
+                }
+              ]
+            },
+            {
+              "linhas": [
+                {
+                  "nome": "Caixa de som",
+                  "valor": 170
+                },
+                {
+                  "nome": "Cupom",
+                  "valor": -10
+                },
+                {
+                  "nome": "Frete",
+                  "valor": 0
+                }
+              ]
+            }
+          ]
+        },
+        "fields": []
+      },
+      "Banco": {
+        "panel": {
+          "tipo": "periodos",
+          "nome": "Meses",
+          "max": 12,
+          "inicio": 1000,
+          "conta": {
+            "tipo": "juro",
+            "porcento": 2,
+            "composto": false
+          },
+          "rotulo": "Dívida"
+        },
+        "fields": []
+      },
+      "Jornal": {
+        "panel": {
+          "tipo": "jornal",
+          "edicoes": [
+            {
+              "nome": "Ontem",
+              "manchete": "Meta da Selic: 12% ao ano",
+              "texto": "Ingressos do festival sem reajuste."
+            },
+            {
+              "nome": "Hoje",
+              "manchete": "Meta da Selic: 14% ao ano",
+              "texto": "Loja diz que vai aumentar tudo."
+            }
+          ]
+        },
+        "fields": []
+      },
+      "Investimentos": {
+        "panel": {
+          "tipo": "periodos",
+          "nome": "Meses",
+          "max": 6,
+          "inicio": 200,
+          "conta": {
+            "tipo": "juro",
+            "porcento": 10,
+            "composto": true,
+            "comparar": true
+          },
+          "rotulo": "Valor"
+        },
+        "fields": []
+      }
+    }
+  },
+  "visionario": {
+    "base": {
+      "mechanic": "simulador",
+      "version": 1,
+      "id": "meu-computador",
+      "band": "visionario",
+      "title": "Meu Computador",
+      "goal": "Escolha um programa para começar.",
+      "help": "Use Programas para trocar de ferramenta.",
+      "apps": [
+        "Arquivos",
+        "Navegador",
+        "Texto",
+        "Desenho",
+        "Slides",
+        "Planilha",
+        "Calculadora",
+        "Mensagens",
+        "Lixeira",
+        "Laboratório",
+        "Mercado",
+        "Banco",
+        "Jornal",
+        "Investimentos",
+        "Digitação",
+        "Oficina de Ideias"
+      ],
+      "files": [
+        {
+          "id": "relatorio",
+          "name": "Relatório da fila",
+          "folder": "pc",
+          "kind": "texto",
+          "body": "O que medimos.~A tabela.~A conclusão.",
+          "info": {
+            "size": "3 páginas",
+            "when": "hoje, 10:02",
+            "who": "Debinha"
+          },
+          "versions": [
+            {
+              "id": "dez",
+              "when": "hoje, 10:02",
+              "size": "3 páginas",
+              "who": "Debinha",
+              "body": "O que medimos.~A tabela.~A conclusão."
+            },
+            {
+              "id": "nove",
+              "when": "hoje, 9:15",
+              "size": "4 páginas",
+              "who": "Debinha",
+              "body": "O que medimos.~A tabela.~O gráfico.~A conclusão."
+            },
+            {
+              "id": "ontem",
+              "when": "ontem, 16:30",
+              "size": "4 páginas",
+              "who": "Dedé",
+              "body": "O que medimos.~A tabela.~O gráfico.~A conclusão, por escrever."
+            },
+            {
+              "id": "segunda",
+              "when": "segunda, 14:00",
+              "size": "2 páginas",
+              "who": "Debinha",
+              "body": "O que medimos.~A tabela, pela metade."
+            }
+          ]
+        },
+        {
+          "id": "tempo",
+          "name": "Tempo na fila",
+          "folder": "pc",
+          "kind": "tabela",
+          "body": "120 pessoas, das 14 às 18 horas.",
+          "info": {
+            "size": "120 linhas",
+            "when": "ontem, 16:30",
+            "who": "Dedé"
+          }
+        },
+        {
+          "id": "apresentacao",
+          "name": "Apresentação",
+          "folder": "pc",
+          "kind": "slides",
+          "body": "Resultado da fila, em 6 telas.",
+          "info": {
+            "size": "6 telas",
+            "when": "segunda, 14:00",
+            "who": "Debinha"
+          }
+        },
+        {
+          "id": "fotos",
+          "name": "Fotos do festival",
+          "folder": "pc",
+          "kind": "pasta",
+          "body": "",
+          "info": {
+            "when": "sábado, 20:10"
+          }
+        }
+      ],
+      "pages": [
+        {
+          "id": "organizacao",
+          "title": "Tempo médio na fila: 18 minutos",
+          "author": "Organização do festival",
+          "date": "Dia 22",
+          "body": "Medimos a espera de 120 pessoas, das 14 às 18 horas. A média foi de 18 minutos.",
+          "tags": "tempo fila espera media minutos",
+          "source": "organizacao",
+          "kind": "relatorio",
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "Dia 22"
+            },
+            {
+              "label": "Como sabe?",
+              "value": "Mediu 120 pessoas"
+            }
+          ]
+        },
+        {
+          "id": "comentario",
+          "title": "A fila é interminável",
+          "author": "Comentário no mural",
+          "date": "Dia 22",
+          "body": "Fiquei horas na fila. Nunca mais volto nesse festival!",
+          "tags": "tempo fila interminavel horas",
+          "source": "mural",
+          "kind": "opiniao",
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "Dia 22"
+            },
+            {
+              "label": "Como sabe?",
+              "value": "Conta o que sentiu"
+            }
+          ]
+        },
+        {
+          "id": "laboratorio",
+          "title": "Filas do festival em números",
+          "author": "Laboratório de dados",
+          "date": "Dia 23",
+          "body": "Cronometramos dois horários: às 15 horas, 16 minutos; às 17 horas, 21 minutos.",
+          "tags": "tempo fila numeros festival minutos",
+          "source": "laboratorio",
+          "kind": "relatorio",
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "Dia 23"
+            },
+            {
+              "label": "Como sabe?",
+              "value": "Cronometrou a fila"
+            }
+          ]
+        },
+        {
+          "id": "passe",
+          "title": "Fure a fila com o passe",
+          "author": "Bilheteria rápida",
+          "date": "Dia 22",
+          "body": "A fila demora mais de uma hora. Compre o passe e entre na frente.",
+          "tags": "tempo fila passe comprar",
+          "source": "bilheteria",
+          "ad": true,
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "Dia 22"
+            },
+            {
+              "label": "Como sabe?",
+              "value": "Quer vender o passe"
+            }
+          ]
+        }
+      ],
+      "fields": [],
+      "model": "desktop",
+      "data": [],
+      "labels": [],
+      "panel": {
+        "tipo": "tabela",
+        "titulo": "A fila por horário",
+        "colunas": ["Horário", "Pessoas", "Minutos"],
+        "linhas": [
+          {
+            "nome": "10h",
+            "valores": [12, 4]
+          },
+          {
+            "nome": "11h",
+            "valores": [18, 8]
+          },
+          {
+            "nome": "14h",
+            "valores": [32, 12]
+          },
+          {
+            "nome": "15h",
+            "valores": [30, 15]
+          },
+          {
+            "nome": "16h",
+            "valores": [28, 21]
+          },
+          {
+            "nome": "17h",
+            "valores": [30, 24]
+          }
+        ],
+        "coluna": 2,
+        "comandos": ["filtro", "media", "grafico"],
+        "filtro": {
+          "nome": "a tarde",
+          "linhas": [2, 3, 4, 5]
+        }
+      },
+      "draw": {
+        "colors": ["azul", "verde", "laranja"],
+        "size": 8
+      },
+      "mail": {
+        "to": "Laboratório da universidade"
+      }
+    },
+    "paineis": {
+      "Laboratório": {
+        "panel": {
+          "tipo": "canteiro",
+          "modo": "medir",
+          "colunas": 10,
+          "linhas": 8,
+          "unidade": "m",
+          "testes": true
+        },
+        "fields": []
+      },
+      "Mercado": {
+        "panel": {
+          "tipo": "carrinhos",
+          "nome": "Loja",
+          "lojas": [
+            {
+              "linhas": [
+                {
+                  "nome": "12 garrafas",
+                  "valor": 30
+                },
+                {
+                  "nome": "Cada uma",
+                  "valor": 2.5,
+                  "solta": true
+                }
+              ]
+            },
+            {
+              "linhas": [
+                {
+                  "nome": "20 garrafas",
+                  "valor": 44
+                },
+                {
+                  "nome": "Cada uma",
+                  "valor": 2.2,
+                  "solta": true
+                }
+              ]
+            }
+          ]
+        },
+        "fields": []
+      },
+      "Banco": {
+        "panel": {
+          "tipo": "periodos",
+          "nome": "Meses",
+          "max": 12,
+          "inicio": 400,
+          "conta": {
+            "tipo": "juro",
+            "porcento": 15,
+            "composto": true,
+            "comparar": true
+          },
+          "rotulo": "Dívida"
+        },
+        "fields": []
+      },
+      "Jornal": {
+        "panel": {
+          "tipo": "jornal",
+          "edicoes": [
+            {
+              "nome": "Etiqueta antiga",
+              "manchete": "Pacote de 500 g",
+              "texto": "Preço: R$ 10."
+            },
+            {
+              "nome": "Etiqueta nova",
+              "manchete": "Pacote de 400 g",
+              "texto": "Preço: R$ 10. Embalagem nova!"
+            }
+          ]
+        },
+        "fields": []
+      },
+      "Investimentos": {
+        "panel": {
+          "tipo": "periodos",
+          "nome": "Anos",
+          "max": 6,
+          "inicio": 1000,
+          "conta": {
+            "tipo": "juro",
+            "porcento": 10,
+            "composto": true
+          },
+          "rotulo": "Saldo"
+        },
+        "fields": []
+      }
+    }
+  },
+  "realizador": {
+    "base": {
+      "mechanic": "simulador",
+      "version": 1,
+      "id": "meu-computador",
+      "band": "realizador",
+      "title": "Meu Computador",
+      "goal": "Escolha um programa para começar.",
+      "help": "Use Programas para trocar de ferramenta.",
+      "apps": [
+        "Arquivos",
+        "Navegador",
+        "Texto",
+        "Desenho",
+        "Slides",
+        "Planilha",
+        "Calculadora",
+        "Mensagens",
+        "Lixeira",
+        "Laboratório",
+        "Mercado",
+        "Banco",
+        "Jornal",
+        "Investimentos",
+        "Digitação",
+        "Oficina de Ideias"
+      ],
+      "files": [
+        {
+          "id": "resposta",
+          "name": "Resposta da cliente",
+          "folder": "pc",
+          "kind": "texto",
+          "body": "Aprovado o orçamento de R$ 2.400, com o telhado e a calha.",
+          "info": {
+            "size": "1 página",
+            "when": "ontem, 18:20",
+            "status": "Recebida"
+          }
+        },
+        {
+          "id": "orcamento",
+          "name": "Orçamento da casa",
+          "folder": "pc",
+          "kind": "tabela",
+          "body": "Telhado, calha e pintura: R$ 2.900.",
+          "info": {
+            "size": "6 linhas",
+            "when": "hoje, 8:30"
+          },
+          "versions": [
+            {
+              "id": "tres",
+              "when": "hoje, 8:30",
+              "size": "6 linhas",
+              "who": "André",
+              "body": "Telhado, calha e pintura: R$ 2.900."
+            },
+            {
+              "id": "dois",
+              "when": "ontem, 10:00",
+              "size": "5 linhas",
+              "who": "Débora",
+              "body": "Telhado e calha: R$ 2.400."
+            },
+            {
+              "id": "um",
+              "when": "segunda, 16:00",
+              "size": "4 linhas",
+              "who": "Débora",
+              "body": "Só o telhado: R$ 2.100."
+            }
+          ]
+        }
+      ],
+      "pages": [
+        {
+          "id": "prefeitura",
+          "title": "Taxa de lixo vence em 20 de dezembro",
+          "author": "Prefeitura",
+          "date": "10 de dezembro",
+          "body": "O pagamento pode ser feito até 20 de dezembro, no site ou no banco.",
+          "tags": "prazo taxa lixo vence",
+          "source": "prefeitura",
+          "kind": "noticia",
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "10 de dezembro"
+            },
+            {
+              "label": "Como sabe?",
+              "value": "É quem cobra a taxa"
+            }
+          ]
+        },
+        {
+          "id": "urgente",
+          "title": "Urgente: taxa vence hoje",
+          "author": "Mensagem encaminhada",
+          "date": "Sem data",
+          "body": "Pague hoje ou vem multa! Repasse para os vizinhos.",
+          "tags": "prazo taxa lixo vence urgente",
+          "source": "mensagem",
+          "kind": "encaminhada",
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "Sem data"
+            },
+            {
+              "label": "Como sabe?",
+              "value": "Não conta"
+            }
+          ]
+        },
+        {
+          "id": "jornal",
+          "title": "Prazo da taxa vai até o dia 20",
+          "author": "Jornal da região",
+          "date": "11 de dezembro",
+          "body": "O jornal falou com a prefeitura, que confirmou o prazo de 20 de dezembro.",
+          "tags": "prazo taxa lixo dia",
+          "source": "jornal",
+          "kind": "noticia",
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "11 de dezembro"
+            },
+            {
+              "label": "Como sabe?",
+              "value": "Perguntou à prefeitura"
+            }
+          ]
+        },
+        {
+          "id": "despachante",
+          "title": "Pagamos suas contas",
+          "author": "Despachante Já",
+          "date": "15 de dezembro",
+          "body": "Não perca o prazo da taxa de lixo. Pague com a gente.",
+          "tags": "prazo taxa lixo pagar contas",
+          "source": "despachante",
+          "ad": true,
+          "facts": [
+            {
+              "label": "Quando",
+              "value": "15 de dezembro"
+            },
+            {
+              "label": "Como sabe?",
+              "value": "Quer vender o serviço"
+            }
+          ]
+        }
+      ],
+      "fields": [],
+      "model": "desktop",
+      "data": [],
+      "labels": [],
+      "panel": {
+        "tipo": "tabela",
+        "titulo": "O relatório do mês",
+        "colunas": ["Semana", "Entradas", "Entregas"],
+        "linhas": [
+          {
+            "nome": "1ª",
+            "valores": [900, 5]
+          },
+          {
+            "nome": "2ª",
+            "valores": [1100, 4]
+          },
+          {
+            "nome": "3ª",
+            "valores": [1400, 4]
+          },
+          {
+            "nome": "4ª",
+            "valores": [800, 6]
+          }
+        ],
+        "coluna": 1,
+        "comandos": ["soma", "media", "grafico", "ordem"]
+      },
+      "draw": {
+        "colors": ["verde", "laranja", "azul"],
+        "size": 8
+      },
+      "mail": {
+        "to": "Contadora"
+      }
+    },
+    "paineis": {
+      "Laboratório": {
+        "panel": {
+          "tipo": "canteiro",
+          "modo": "medir",
+          "colunas": 10,
+          "linhas": 8,
+          "unidade": "m",
+          "materiais": [
+            {
+              "nome": "Piso",
+              "medida": "dentro",
+              "preco": 30
+            },
+            {
+              "nome": "Rodapé",
+              "medida": "volta",
+              "preco": 12
+            }
+          ]
+        },
+        "fields": []
+      },
+      "Mercado": {
+        "panel": {
+          "tipo": "carrinhos",
+          "nome": "Loja",
+          "lojas": [
+            {
+              "linhas": [
+                {
+                  "nome": "Telefone",
+                  "valor": 240
+                },
+                {
+                  "nome": "Entrega",
+                  "valor": 18
+                }
+              ]
+            },
+            {
+              "linhas": [
+                {
+                  "nome": "Telefone",
+                  "valor": 260
+                },
+                {
+                  "nome": "Cupom de 5%",
+                  "porcento": -5
+                },
+                {
+                  "nome": "Entrega",
+                  "valor": 0
+                }
+              ]
+            }
+          ]
+        },
+        "fields": []
+      },
+      "Banco": {
+        "panel": {
+          "tipo": "periodos",
+          "nome": "Parcelas",
+          "max": 10,
+          "inicio": 0,
+          "conta": {
+            "tipo": "soma",
+            "valor": 132
+          },
+          "rotulo": "Total pago",
+          "linha": {
+            "valor": 1140,
+            "nome": "À vista: 1.140"
+          }
+        },
+        "fields": []
+      },
+      "Jornal": {
+        "panel": {
+          "tipo": "jornal",
+          "edicoes": [
+            {
+              "nome": "No começo",
+              "manchete": "Meta da Selic: 13% ao ano",
+              "texto": "Título prefixado oferece 12% ao ano, até o fim."
+            },
+            {
+              "nome": "Um ano depois",
+              "manchete": "Meta da Selic: 9% ao ano",
+              "texto": "A meta caiu aos poucos. A média do ano foi 11%."
+            }
+          ]
+        },
+        "fields": []
+      },
+      "Investimentos": {
+        "panel": {
+          "tipo": "momentos",
+          "itens": [
+            {
+              "nome": "Aplicação",
+              "valor": -500
+            },
+            {
+              "nome": "Rendimento",
+              "valor": 20
+            },
+            {
+              "nome": "Resgate",
+              "valor": 505
+            }
+          ]
+        },
+        "fields": []
+      }
+    }
+  }
+}

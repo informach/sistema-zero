@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+        "instructions": "Toque na tecla igual. Volte e confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                "prompt": "Toque na tecla igual. Volte e confira.",
                 "hints": ["Faça a dupla uma vez. Agora faça de novo."],
                 "config": {
                   "mechanic": "simulador",
@@ -38,7 +38,7 @@
                   "id": "dg-fa-a-9-1",
                   "band": "faisca",
                   "title": "Dois de cada vez",
-                  "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                  "goal": "Toque na tecla igual. Volte e confira.",
                   "help": "Faça a dupla uma vez. Agora faça de novo.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -51,7 +51,7 @@
                     {
                       "title": "Repita a dupla",
                       "app": "Digitação",
-                      "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "say": "Toque na tecla igual. Volte e confira.",
                       "tip": "Faça a dupla uma vez. Agora faça de novo.",
                       "done": [
                         {
@@ -88,7 +88,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                "prompt": "Toque na tecla igual. Volte e confira.",
                 "hints": ["Faça a dupla uma vez. Agora faça de novo."],
                 "config": {
                   "mechanic": "simulador",
@@ -96,7 +96,7 @@
                   "id": "dg-fa-a-9-2",
                   "band": "faisca",
                   "title": "Dois de cada vez",
-                  "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                  "goal": "Toque na tecla igual. Volte e confira.",
                   "help": "Faça a dupla uma vez. Agora faça de novo.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -109,7 +109,7 @@
                     {
                       "title": "Repita a dupla",
                       "app": "Digitação",
-                      "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "say": "Toque na tecla igual. Volte e confira.",
                       "tip": "Faça a dupla uma vez. Agora faça de novo.",
                       "done": [
                         {
@@ -146,7 +146,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                "prompt": "Toque na tecla igual. Volte e confira.",
                 "hints": ["Faça a dupla uma vez. Agora faça de novo."],
                 "config": {
                   "mechanic": "simulador",
@@ -154,7 +154,7 @@
                   "id": "dg-fa-a-9-3",
                   "band": "faisca",
                   "title": "Dois de cada vez",
-                  "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                  "goal": "Toque na tecla igual. Volte e confira.",
                   "help": "Faça a dupla uma vez. Agora faça de novo.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -167,7 +167,7 @@
                     {
                       "title": "Repita a dupla",
                       "app": "Digitação",
-                      "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "say": "Toque na tecla igual. Volte e confira.",
                       "tip": "Faça a dupla uma vez. Agora faça de novo.",
                       "done": [
                         {

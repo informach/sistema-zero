@@ -19,6 +19,7 @@ export const apps = [
   'Jornal',
   'Investimentos',
   'Digitação',
+  'Oficina de Ideias',
 ] as const
 /** As cores do Desenho. O número pintado é a posição na lista da missão, a partir do 1. */
 export const CORES_DO_DESENHO = [
@@ -360,6 +361,7 @@ const schema = z.strictObject({
   steps: z.array(passo).min(1).max(6).optional(),
   panel: painel.optional(),
   /** Nível e rodada da prática avaliada, ambos contados a partir de 1. */
+  workshop: z.strictObject({ round: z.number().int().min(1).max(3) }).optional(),
   typing: z
     .strictObject({
       level: z.number().int().min(1).max(4),
@@ -427,6 +429,8 @@ export type AppDoComputador = (typeof apps)[number]
 
 const command = z.tuple([z.string().min(1).max(44), z.string().max(480)])
 export type Command = z.infer<typeof command>
+/** O limite de uma tentativa não se aplica aos arquivos pessoais da ferramenta. */
+export const acoesLivres = z.array(command)
 export const simPlay = z.strictObject({ mechanic, id, steps: z.array(command).max(240) }).readonly()
 export type SimPlay = z.infer<typeof simPlay>
 

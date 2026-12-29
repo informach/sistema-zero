@@ -1,0 +1,19 @@
+import { MeuComputador } from '@sistemazero/member-shell/components/simulador'
+import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
+import { learnerToolsForSession } from '@sistemazero/member-shell/lib/learner-tools'
+import { redirect } from 'next/navigation'
+import { getGamificationReadonly } from '@/server/members'
+import { getSession } from '@/server/session'
+
+export const dynamic = 'force-dynamic'
+
+/** Acesso por endereço, sem entrada no catálogo do Criar. */
+export default async function MeuComputadorPage() {
+  const session = await getSession()
+  if (!session) redirect('/login/aluno')
+  if (!session.activeProfile || isReadonlyImpersonation(session)) redirect('/perfis')
+  const gam = await getGamificationReadonly().catch(() => null)
+  const faixa = gam?.status === 200 ? learnerToolsForSession(gam.body, session)?.band : null
+  if (!faixa) return <p role="status">Não foi possível carregar a sua faixa. Tente novamente.</p>
+  return <MeuComputador faixa={faixa} perfil={session.id} />
+}

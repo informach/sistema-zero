@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "instructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses."
                 ],
@@ -40,7 +40,7 @@
                   "id": "dg-aq-a-9-1",
                   "band": "arquiteto",
                   "title": "Texto na tela",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -53,7 +53,7 @@
                     {
                       "title": "Feche os parênteses",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                       "done": [
                         {
@@ -90,7 +90,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses."
                 ],
@@ -100,7 +100,7 @@
                   "id": "dg-aq-a-9-2",
                   "band": "arquiteto",
                   "title": "Texto na tela",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -113,7 +113,7 @@
                     {
                       "title": "Feche os parênteses",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                       "done": [
                         {
@@ -150,7 +150,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
                   "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses."
                 ],
@@ -160,7 +160,7 @@
                   "id": "dg-aq-a-9-3",
                   "band": "arquiteto",
                   "title": "Texto na tela",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -173,7 +173,7 @@
                     {
                       "title": "Feche os parênteses",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                       "done": [
                         {

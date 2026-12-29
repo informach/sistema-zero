@@ -93,7 +93,7 @@ try {
       const nivel = ['basico', 'intermediario', 'avancado'][j]
       const biblioteca = libraryLearnerName(`digitacao-${f}-${nivel}`)!
       const dicas = [
-        'Abra Digitação na atividade. Ative Dicas para ver a próxima tecla.',
+        'Na atividade, ative Dicas para ver a próxima tecla.',
         'Pause para rever a dica. Se errar, tente outra vez no seu ritmo.',
         'Quando terminar, toque em Voltar à atividade e depois em Conferir.',
       ]
