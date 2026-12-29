@@ -185,6 +185,7 @@ export type {
   StudioShareWall,
   StudioShareWalls,
 } from './studio/share'
+export type { StudioSonoraItem, StudioSonoraLibraryAdapter } from './studio/sonora-library'
 export type {
   StudioStudentTestsRunSummary,
   StudioStudentTestsServer,

@@ -28,7 +28,7 @@ export function MolduraDaMissao({
   children,
 }: {
   faixa: AgeBand
-  programa?: 'Digitação' | 'Oficina de Ideias' | null
+  programa?: 'Digitação' | 'Oficina de Ideias' | 'Sonora' | null
   rotulo?: ReactNode
   concluiu?: boolean
   children: ReactNode
@@ -110,7 +110,7 @@ export function MissaoNaAula({
   children,
 }: Readonly<{
   faixa: AgeBand
-  programa?: 'Digitação' | 'Oficina de Ideias' | null
+  programa?: 'Digitação' | 'Oficina de Ideias' | 'Sonora' | null
   fala: ComponentProps<typeof Balao>
   /** Dica e Recomeçar; depois de acertar a última, Fazer de novo. */
   comandos: ReactNode

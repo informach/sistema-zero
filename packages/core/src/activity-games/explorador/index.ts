@@ -1,3 +1,4 @@
+import { sonoraConfig, sonoraLogica, sonoraPlay, sonoraSolution } from '../sonora'
 import { A1_CONFIGS, A1_LOGICA, A1_MECHANICS, A1_PLAYS, A1_SOLUTIONS } from './a1'
 import { A2_CONFIGS, A2_LOGICA, A2_MECHANICS, A2_PLAYS, A2_SOLUTIONS } from './a2'
 import { A3_CONFIGS, A3_LOGICA, A3_MECHANICS, A3_PLAYS, A3_SOLUTIONS } from './a3'
@@ -83,6 +84,7 @@ export const EXPLORADOR_MECHANICS = [
   'aula_aq_computacao',
   'aula_iv_computacao',
   'simulador',
+  'sonora',
   'aula_ct_computacao',
   'aula_financas',
   'aula_exp_financas',
@@ -140,6 +142,7 @@ export const EXPLORADOR_CONFIGS = [
   aqPcConfig,
   ivPcConfig,
   simConfig,
+  sonoraConfig,
   ctPcConfig,
   finConfig,
   expFinConfig,
@@ -195,6 +198,7 @@ export const EXPLORADOR_PLAYS = [
   aqPcPlay,
   ivPcPlay,
   simPlay,
+  sonoraPlay,
   ctPcPlay,
   finPlay,
   expFinPlay,
@@ -250,6 +254,7 @@ export const EXPLORADOR_SOLUTIONS = [
   aqPcSolution,
   ivPcSolution,
   simSolution,
+  sonoraSolution,
   ctPcSolution,
   finSolution,
   expFinSolution,
@@ -309,6 +314,7 @@ export const EXPLORADOR_LOGICA: Readonly<
   aula_aq_computacao: aqPcLogica,
   aula_iv_computacao: ivPcLogica,
   simulador: simLogica,
+  sonora: sonoraLogica,
   aula_ct_computacao: ctPcLogica,
   aula_financas: finLogica,
   aula_exp_financas: expFinLogica,

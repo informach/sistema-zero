@@ -318,7 +318,12 @@ function Activity({
   // A missão usa o próprio rótulo Faça você na barra que acompanha a expansão. Quando só um dos
   // momentos é no computador, quem escolhe entre a barra e o cabeçalho é o momento aberto.
   const naBarra =
-    kids && faisca && a.momentos.some((m) => m.interaction.config.mechanic === 'simulador')
+    kids &&
+    faisca &&
+    a.momentos.some(
+      (m) =>
+        m.interaction.config.mechanic === 'simulador' || m.interaction.config.mechanic === 'sonora',
+    )
   const rotulo = (
     <p
       className={`sz-lesson-chip inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary${naBarra ? ' kids-unit-verde' : ''}`}

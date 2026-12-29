@@ -413,7 +413,12 @@ function GameStage({
       onDecide(next)
     else onChange(next)
   }
-  const programa = config.mechanic === 'simulador' ? praticaDireta(config) : null
+  const programa =
+    config.mechanic === 'sonora'
+      ? 'Sonora'
+      : config.mechanic === 'simulador'
+        ? praticaDireta(config)
+        : null
   const praticaEmAndamento =
     programa !== null && state.play.mechanic === 'simulador' && state.play.steps.length === 0
   const temConferir =
@@ -446,7 +451,7 @@ function GameStage({
     setSaid((segundoGesto ? hints : dicas)[index] ?? null, 'dica')
   }
   function recomecar() {
-    if (config.mechanic === 'simulador') reiniciarMesa((n) => n + 1)
+    if (config.mechanic === 'simulador' || config.mechanic === 'sonora') reiniciarMesa((n) => n + 1)
     setTeste(null)
     setSaid(null)
     setView('cartao')
@@ -572,7 +577,7 @@ function GameStage({
         </div>
       ) : (
         <FaiscaGameFields
-          key={config.mechanic === 'simulador' ? mesa : undefined}
+          key={config.mechanic === 'simulador' || config.mechanic === 'sonora' ? mesa : undefined}
           id={stepId}
           config={config}
           state={state}
@@ -673,7 +678,7 @@ function GameStage({
       >
         <Palco
           lugar={tela.lugar}
-          solto={config.mechanic === 'simulador'}
+          solto={config.mechanic === 'simulador' || config.mechanic === 'sonora'}
           aviso={
             antes ? (
               <AvisoCurto
@@ -696,7 +701,8 @@ function GameStage({
         >
           {/* A balança e o encaixe já medem as peças pela largura disponível (M3Quadro).
               As cartas se reorganizam por largura, sem encolher os botões de áudio. */}
-          {config.mechanic === 'simulador' ||
+          {config.mechanic === 'sonora' ||
+          config.mechanic === 'simulador' ||
           config.mechanic === 'pesos' ||
           config.mechanic === 'cobrir' ||
           escolherCarta ? (
@@ -709,7 +715,7 @@ function GameStage({
       </TelaDoJogo>
     )
   }
-  if (config.mechanic === 'simulador') {
+  if (config.mechanic === 'simulador' || config.mechanic === 'sonora') {
     // As edições anteriores à prática embutida ainda citam o botão da biblioteca.
     const pedido = programa
       ? asked
