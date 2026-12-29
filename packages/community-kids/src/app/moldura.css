@@ -2497,3 +2497,13 @@
     --fx-icone: 1.875rem;
   }
 }
+
+.kz-recados-acoes .kz-item__texto > .kz-apoio {
+  font-weight: 400;
+  line-height: normal;
+}
+@media (width >= 64rem) {
+  [data-band="faisca"] .kz-janela--apoios .kz-secao {
+    line-height: 1.08;
+  }
+}

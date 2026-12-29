@@ -209,7 +209,26 @@ const RECADOS = ({ assunto, campo, contar, obrigado }) => {
   const relatar = depois(tocar(/^Algo me incomodou/), contar)
   return [
     ['recados', 'cheia', 'Recados'],
-    ['recados', 'vazia', 'RecadosVazio'],
+    [
+      'recados',
+      'vazia',
+      'RecadosVazio',
+      async (p) => {
+        const dicas = p.locator('.kz-recados-acoes .kz-item__texto > .kz-apoio')
+        const faixa = await p.locator('html').getAttribute('data-band')
+        if (faixa === 'faisca' || faixa === 'explorador') return
+        const estilos = await dicas.evaluateAll((itens) =>
+          itens.map((dica) => {
+            const estilo = getComputedStyle(dica)
+            return [estilo.fontWeight, estilo.lineHeight]
+          }),
+        )
+        assert.deepEqual(estilos, [
+          ['400', 'normal'],
+          ['400', 'normal'],
+        ])
+      },
+    ],
     ['recados', 'sem-lista', 'RecadosNao'],
     ['recados', 'guardado', 'RecadosGuardado', esperar(/O som do meu jogo sumiu/)],
     ['recados', 'cheia', 'PedirAjuda', pedir],

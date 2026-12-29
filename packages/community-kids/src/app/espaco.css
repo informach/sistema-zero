@@ -1938,3 +1938,23 @@
     margin-block-start: 0;
   }
 }
+
+:is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+  .kz-jeito__bloco
+  .kz-escolhas:not(.kz-escolhas--figura)
+  > .kz-escolha {
+  font-weight: 900;
+}
+[data-band="faisca"] .kz-jeito__bloco .kz-chaves--lado .kz-nome {
+  font-weight: 900;
+}
+@media (width >= 64rem) {
+  [data-band="faisca"] .kz-jeito__bloco .kz-chaves--lado .kz-nome {
+    font-size: 1.4375rem;
+    line-height: normal;
+  }
+  [data-band="faisca"] .kz-grade .kz-porta--mao .kz-porta__texto > .kz-nome {
+    font-size: 1.9375rem;
+    line-height: 1.08;
+  }
+}

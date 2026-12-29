@@ -238,3 +238,7 @@
     }
   }
 }
+
+[data-band="faisca"] .kz-galeria .kz-comeco--claro .kz-comeco__texto > .kz-apoio {
+  color: var(--sz-ink);
+}
