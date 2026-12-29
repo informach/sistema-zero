@@ -85,7 +85,7 @@ import {
   xpEvents,
 } from './schema'
 
-export const MEMBERS_ADULT_NAMESPACE_POLICY = 'members-adult-namespace-v9'
+export const MEMBERS_ADULT_NAMESPACE_POLICY = 'members-adult-namespace-v10'
 
 type Step = { key: string; table: PgTable; where: (accountId: string) => SQL | undefined }
 
