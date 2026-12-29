@@ -153,12 +153,13 @@ export function KidsHandoffButton({
         <div className="flex flex-col gap-4">
           <p className="text-muted-foreground">
             {childName
-              ? `O Kids de ${childName} abre aqui. Antes, a sua área se fecha para nada seu ficar à vista.`
+              ? `O Kids de ${childName} vai abrir aqui. Se a criança for usar outro aparelho, escolha “Agora não” e confira os aparelhos no perfil dela.`
               : 'O Kids abre aqui. Antes, a sua área se fecha para nada seu ficar à vista.'}
           </p>
           <ul className="m-0 flex list-none flex-col gap-3 p-0">
             <Linha icon={<LockKeyhole aria-hidden />}>
-              A sua área fecha <b>neste aparelho</b> e em todas as abas abertas nele.
+              Sua sessão do Família será encerrada <b>neste aparelho</b> e em todas as abas abertas
+              nele.
             </Linha>
             <Linha icon={<KeyRound aria-hidden />}>
               Para voltar, você entra de novo com a sua senha ou com um código no seu e-mail.

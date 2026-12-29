@@ -202,6 +202,12 @@ async function alvosDeToque(page, onde) {
 }
 
 const TELAS_DA_PROVA = [
+  ...['avulso', 'primeira', 'lotado', 'pendente', 'guarda'].map((caso) => [
+    `visao-${caso}`,
+    `/minha-familia/criancas?variacao=${caso}`,
+    null,
+  ]),
+  ['junto-um', '/minha-familia/fazer-junto?variacao=uma-crianca', null],
   ['visao-decisoes', '/minha-familia/criancas?variacao=decisoes', 'Familia'],
   ['visao-em-dia', '/minha-familia/criancas?variacao=em-dia', null],
   ['visao-uma-crianca', '/minha-familia/criancas?variacao=uma-crianca', null],
@@ -219,7 +225,10 @@ await runFamiliaComponentBrowser(
     sessionId: MARIANA,
     async api(request, url, send) {
       const caminho = url.pathname
-      if (caminho === '/api/familia/pendencias') return send({ count: 3, items: [] })
+      if (caminho === '/api/familia/pendencias') {
+        const variacao = new URL(request.headers.referer ?? url).searchParams.get('variacao')
+        return send({ count: variacao === 'decisoes' ? 3 : 0, items: [] })
+      }
       if (caminho.includes('unread')) return send({ count: 1 })
       if (caminho === '/api/familia/exclusoes') return send({ removals: [] })
       if (caminho === '/api/familia/arquipelago/limite')
@@ -302,8 +311,8 @@ await runFamiliaComponentBrowser(
   async ({ page, origin, artifacts, assertFonts }) => {
     let fontes = false
     for (const [nome, caminho] of TELAS_DA_PROVA) {
-      for (const largura of [1440, 390]) {
-        await page.setViewportSize({ width: largura, height: largura === 390 ? 844 : 1000 })
+      for (const largura of [1440, 390, 320]) {
+        await page.setViewportSize({ width: largura, height: largura < 768 ? 844 : 1000 })
         await page.goto(`${origin}${caminho}`)
         await page.getByRole('heading', { level: 1 }).waitFor()
         if (!fontes) {
@@ -313,6 +322,37 @@ await runFamiliaComponentBrowser(
         const onde = `${nome} a ${largura}`
         const main = page.locator('main')
 
+        if (nome === 'visao-avulso') {
+          assert.equal(await main.getByText(/R\$/).count(), 0)
+          assert.equal(
+            await main.getByRole('link', { name: 'Conhecer a assinatura' }).getAttribute('href'),
+            '/pacote',
+          )
+          await main.getByRole('link', { name: 'Continuar em Aprender' }).waitFor()
+        }
+        if (nome === 'visao-primeira')
+          assert.equal(await main.getByRole('link', { name: 'Adicionar uma criança' }).count(), 1)
+        if (nome === 'visao-lotado')
+          assert.equal(
+            await main.getByRole('link', { name: 'Ver vagas e compras' }).getAttribute('href'),
+            '/conta/compras',
+          )
+        if (nome === 'visao-guarda')
+          assert.equal(await main.getByRole('link', { name: /Permissões/ }).count(), 0)
+        if (nome === 'visao-pendente')
+          await main.getByText('Entrada em preparação', { exact: true }).first().waitFor()
+        if (nome === 'junto-um') {
+          assert.equal(await main.getByRole('heading', { name: 'Duplas', exact: true }).count(), 0)
+          assert.equal(
+            await main.getByRole('link', { name: 'Ver a ideia em Criar' }).getAttribute('href'),
+            '/criar?ideia=juntos',
+          )
+          const link = await main
+            .getByRole('link', { name: 'Explorar o assunto na Comunidade' })
+            .getAttribute('href')
+          assert.match(link, /^\/comunidade/)
+          assert.ok(!link.includes(THEO) && !link.includes('Theo'))
+        }
         if (nome === 'visao-decisoes') {
           await main.getByRole('heading', { name: 'Precisa de você' }).waitFor()
           await main
@@ -321,18 +361,21 @@ await runFamiliaComponentBrowser(
             .waitFor()
           await main
             .getByRole('article', { name: 'Sofia' })
-            .getByText(/Acesso termina em/)
+            .getByText(/Autorização do aparelho termina em/)
             .waitFor()
           await main.getByText(/Uma criança a mais custa R\$ 49,90 por mês/).waitFor()
           await main.getByText('Mariana · você').waitFor()
           await main.getByRole('heading', { name: 'Arquipélago: tempo livre por dia' }).waitFor()
-          await main.getByText(/Exclusões marcadas: nenhuma/).waitFor()
-          if (largura === 390) {
+          assert.equal(await main.getByText(/Exclusões marcadas: nenhuma/).count(), 0)
+          if (largura < 768) {
             // No celular, as crianças viram chips na cor da faixa, e o botão do cabeçalho some.
             const chips = main.getByRole('navigation', { name: 'Abrir a página de uma criança' })
             await chips.getByRole('link', { name: 'Theo' }).waitFor()
-            await chips.getByRole('link', { name: 'Adicionar uma criança' }).waitFor()
-            assert.equal(await main.locator('h1').innerText(), 'Theo e Sofia')
+            assert.equal(
+              await chips.getByRole('link', { name: 'Adicionar uma criança' }).count(),
+              0,
+            )
+            assert.equal(await main.locator('h1').innerText(), 'Theo, Sofia e os adultos da casa')
           } else {
             assert.equal(
               await main
@@ -362,6 +405,7 @@ await runFamiliaComponentBrowser(
           await rafael.getByText(/aceitou o convite em 10 de dezembro/).waitFor()
           await rafael.getByRole('button', { name: 'Encerrar o acesso de Rafael' }).waitFor()
           await main.getByText('vo.helena@exemplo.com').waitFor()
+          await main.getByRole('heading', { name: 'Convites e acessos' }).waitFor()
           await main.getByRole('group', { name: 'Para qual criança' }).waitFor()
           await main.getByRole('heading', { name: 'Mariana · você' }).waitFor()
           if (largura === 1440) {
@@ -383,10 +427,20 @@ await runFamiliaComponentBrowser(
           await main.getByLabel('Apelido (o que aparece para os colegas)').fill('Céu de Lia')
           await main.getByLabel('Data de nascimento', { exact: true }).fill('2017-05-02')
           await main.getByText(/^Faixa .+ \(9 e 10 anos\)/).waitFor()
+          const janela = page.viewportSize()
+          if (largura < 768) {
+            await semRolagemLateral(page, onde)
+            await page.setViewportSize({
+              width: largura,
+              height: await page.evaluate(() => document.documentElement.scrollHeight),
+            })
+            await page.evaluate(() => window.scrollTo(0, 0))
+          }
           await page.screenshot({
             path: join(artifacts, `nova-crianca-passo-1-${largura}.png`),
             fullPage: true,
           })
+          await page.setViewportSize(janela)
           await main.getByRole('button', { name: 'Continuar para o passo 2' }).click()
           await main.getByRole('heading', { name: 'De onde vem a vaga de Lia' }).waitFor()
           assert.equal(
@@ -400,7 +454,9 @@ await runFamiliaComponentBrowser(
           assert.equal(await main.getByText('Criança extra no pacote da família').count(), 0)
           assert.equal(await main.getByText(/Uma criança a mais custa/).count(), 0)
           await main.getByRole('link', { name: 'Usar o código' }).waitFor()
-          await main.getByRole('heading', { name: 'Depois disso' }).waitFor()
+          await main
+            .getByRole('heading', { name: 'Como entrar no Kids depois do cadastro' })
+            .waitFor()
         }
         if (nome === 'fazer-junto') {
           await main.getByRole('heading', { name: 'Oficinas ao vivo' }).waitFor()
@@ -408,7 +464,7 @@ await runFamiliaComponentBrowser(
           await main.getByText('Labirinto com chave').waitFor()
           await main.getByText(/Sugerida por Rafael/).waitFor()
           assert.equal(await main.getByRole('button', { name: /Comprar/ }).count(), 0)
-          if (largura === 390) {
+          if (largura < 768) {
             // Sem o nome de quem sugeriu, a tela não inventa um.
             await main
               .getByRole('group', { name: 'Sugestões de qual criança' })
@@ -425,9 +481,18 @@ await runFamiliaComponentBrowser(
               .click()
           }
         }
-        if (largura === 390) await semRolagemLateral(page, onde)
+        if (largura < 768) await semRolagemLateral(page, onde)
         await alvosDeToque(page, onde)
+        const tamanho = page.viewportSize()
+        if (largura < 768 && !(await page.getByRole('dialog').count())) {
+          await page.setViewportSize({
+            width: largura,
+            height: await page.evaluate(() => document.documentElement.scrollHeight),
+          })
+          await page.evaluate(() => window.scrollTo(0, 0))
+        }
         await page.screenshot({ path: join(artifacts, `${nome}-${largura}.png`), fullPage: true })
+        await page.setViewportSize(tamanho)
       }
     }
 
