@@ -33,7 +33,8 @@ nas duas variantes, `multiplayerHost.test.ts`).
   em toda ponte, o chão das duas pontas no instante da chamada (o `heightAt` do `buildBridge`: a
   ponte pode ser montada antes de o cenário chegar). Com o cenário não há grade: o chão é o do
   cenário.
-- **O mapa com o cenário** (`compileSceneMap`, `world-3d/multiplayerMap.ts`): o `terreno-<hash>` e
+- **O mapa com o cenário** (`compileSceneMap`, `world-3d/multiplayerSceneMap.ts`, carregado sob
+  demanda pelo `multiplayerMap.ts`): o `terreno-<hash>` e
   os `map-chao-…` levam as malhas e as placas do leitor (`moldaScenePieces`, as MESMAS peças do Jogo
   3D: `compiler/moldaScene.test.ts` confere byte a byte), sem as quatro paredes dos limites (com o
   cenário o motor não prende a pessoa neles). O mapa só sai se a foto abriu o cenário que o código
@@ -55,7 +56,8 @@ nas duas variantes, `multiplayerHost.test.ts`).
     água só é conferida por quem está abaixo do nível mais alto dela (barato para quem está no
     seco);
   - a queda é 100 m abaixo do `limiteInferior` da colisão (a mesma conta do `MundoDoTeste` do jogo,
-    com o campo: `lerColisaoDaCena` passou a devolver o limite e as águas);
+    com o campo: `lerColisaoDaCena` passou a devolver o limite, as águas e as lâminas dos rios, os
+    triângulos da `prepararConsultaDaAgua` calculados no leitor);
   - o resgate vai à última fogueira tocada (5 m), com os pés no chão do motor ali, ou ao último
     lugar seco e apoiado (`agua-seguro-x/y/z`), que começa no centro do mundo.
 - **Runtime da partida** (`world-3d/multiplayerRuntime.ts`): `WORLD_3D_MULTIPLAYER_VARIANTS` ganhou
@@ -179,6 +181,7 @@ patch, refeito depois); "depois", o código desta frente.
 | `multiplayer/knowledge.test.ts` (o Zappy do Mundo 3D do Pro) | 18/20 | 20/20 |
 | `multiplayer/tests/unit/world3d-map.test.ts` (o cliente manda a árvore do Pro com o nonce em texto; com biblioteca a mais, `pro-host` sem chamar o runtime) | reprova | 15/15 |
 | sem regressão: `world3dWaterKernel`, `world3dBridgeParity`, `world3dTerrainParity`, `multiplayerMap`, `multiplayerBuild`, `lightProBuild`, `multiplayerBuildMolda`, `panelCopy` | | 3/3, 1/1, 4/4, 9/9, 11/11, 28/28, 3/3, 3/3 |
+| `projects/__tests__/initialBundleBudget.test.ts` (o pacote que abre o modo Ponte; medido aqui com uma cópia temporária do teste com prazo maior, apagada depois) | 4.753.070 bytes, acima do teto de 4.750.000 (no CI da ref `-c`: 4.753.066) | passa (o mapa com o cenário sob demanda e a lâmina do rio pronta do leitor) |
 | `e2e/multiplayer-editor-lab-pro.spec.ts` (o Mundo 3D do Pro: a foto da árvore do Pro e as quatro telas, `@webgl`) | só no CI: Chromium, Firefox e WebKit | ver "CI" |
 
 ## 4. Arquivos gerados
@@ -246,12 +249,16 @@ staging, com a equipe:
 8. **Os scripts da foto em texto no documento** (módulos em linha depois do motor) e não no fim da
    cópia dentro do mapa de módulos: o studio-runtime confere o `nonce` no texto do documento, e no
    mapa de módulos ele vai escapado.
-9. **O documento sem DOM pelo parse5**, com só o pedaço da API que a execução leve usa, no lugar de
+9. **O pacote do editor não cresce:** o mapa com o cenário mora num módulo carregado sob demanda e a
+   lâmina do rio vem pronta do leitor (o Core dos cenários no grafo do Estúdio levava a consulta da
+   água ao pacote do modo Ponte: 4.753.066 bytes contra o teto de 4.750.000 no run da ref `-c`;
+   depois da mudança, o teste do teto passa, medido aqui com o mesmo build do teste).
+10. **O documento sem DOM pelo parse5**, com só o pedaço da API que a execução leve usa, no lugar de
    um DOM inteiro no serviço de salas; a igualdade com o documento do navegador é testada.
-10. **A dica `pro-host` nova** para o Mundo 3D do Pro que a foto do servidor não monta, com a frase
+11. **A dica `pro-host` nova** para o Mundo 3D do Pro que a foto do servidor não monta, com a frase
     que já existia para o Pro sem compilador; repetir a criação não resolve.
-11. **O Pro do Mundo 3D com o cenário do Molda continua fora**, como o Avançado do Pro na MP-37.
-12. **Sem ensaio online novo** com o cenário no `multiplayer-editor-online-modes.spec.ts`, pelo mesmo
+12. **O Pro do Mundo 3D com o cenário do Molda continua fora**, como o Avançado do Pro na MP-37.
+13. **Sem ensaio online novo** com o cenário no `multiplayer-editor-online-modes.spec.ts`, pelo mesmo
     motivo da MP-36 (a suíte bate o teto de salas no WebKit): o caminho da sala está provado no
     serviço (`savedProjectRules`, o mesmo hash do laboratório) e o kernel, na paridade.
 

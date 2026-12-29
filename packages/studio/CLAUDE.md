@@ -7,7 +7,9 @@ Recibo: `docs/qa/multiplayer/MP-38-44-MUNDO-MOLDA-PRO-20261229.md`. O que não p
 - **O Mundo 3D com cenário do Molda abre a partida.** `MOLDA_SCENE_ENGINES` tem os três motores 3D.
   O compilador lê o cenário ANTES da foto (cenário ausente ou grande demais não chama o ambiente
   aprovado) e, no Mundo 3D, as peças do leitor (`moldaScenePieces`) viram o CHÃO DO MAPA
-  (`terreno-<hash>`/`map-chao-…`, `compileSceneMap` em `world-3d/multiplayerMap.ts`), nunca os
+  (`terreno-<hash>`/`map-chao-…`, `compileSceneMap` em `world-3d/multiplayerSceneMap.ts`, carregado
+  sob demanda pelo `multiplayerMap.ts`: no mesmo grafo, ele e o módulo do cenário passavam o teto do
+  pacote que abre o modo Ponte, `initialBundleBudget.test.ts`), nunca os
   corpos `cenario-molda-`: a apresentação e a ponte de réplicas só conhecem os prefixos do mapa.
   Sem as paredes dos limites (com o cenário o motor não prende a pessoa). A foto confere que o
   mundo abriu O MESMO cenário (`scenes`, os `loadScene` anotados pela medida) e leva o chão do motor
@@ -19,9 +21,11 @@ Recibo: `docs/qa/multiplayer/MP-38-44-MUNDO-MOLDA-PRO-20261229.md`. O que não p
   100 m abaixo do `limiteInferior`, de volta à última fogueira tocada ou ao último lugar seco e
   apoiado (campos `agua-seguro-x/y/z`; "apoiado" = encostado no chão do mapa). Os campos são
   públicos (decidem o `transform`); as bordas vão em pedaços de 8 por expressão (profundidade 16).
-  `lerColisaoDaCena` devolve também `aguas` e `limiteInferior` (com o campo, como o MundoDoTeste do
-  jogo); o Worker do editor (`moldaScene.worker.ts`) PRECISA repassar os dois (sem eles o hash da
-  sala e o do laboratório divergem; `savedProjectRules.test.ts` confere).
+  `lerColisaoDaCena` devolve também `aguas`, `limiteInferior` (com o campo, como o MundoDoTeste do
+  jogo) e as `laminas` dos rios (`prepararConsultaDaAgua(...).superficie`, calculadas no leitor: o
+  Core dos cenários no grafo do Estúdio puxava a consulta da água para o pacote do modo Ponte); o
+  Worker do editor (`moldaScene.worker.ts`) PRECISA repassar os três (sem eles o hash da sala e o do
+  laboratório divergem; `savedProjectRules.test.ts` confere).
 - **Variantes Multiplayer do Mundo 3D:** a sem o cenário e a completa (`''`); o Pro usa
   `world3DMultiplayerRuntimeWithoutSceneFor` (a tabela das cópias não muda; o carregador da
   variante completa entra na tabela acumulada dos carregadores do Core).
