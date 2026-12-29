@@ -56,6 +56,23 @@ async function violacoesSerias(
     .map((violation) => ({ id: violation.id, alvos: violation.nodes.map((node) => node.target) }))
 }
 
+/**
+ * A janela aberta e PARADA: só uma no documento e sem animação de entrada correndo (o véu e a
+ * janela entram com um esmaecer; no meio dele o texto ainda está translúcido e o contraste
+ * medido não é o da tela). Animação sem fim (um ícone que pulsa) não conta.
+ */
+async function janelaParada(page: Page): Promise<void> {
+  await expect(page.getByRole('dialog')).toHaveCount(1)
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((animacao) => animacao.effect?.getComputedTiming().iterations !== Infinity)
+        .map((animacao) => animacao.finished),
+    ),
+  )
+}
+
 /** Cada aba e o que diz que ela terminou de carregar (texto da tela, nunca de um `<option>`). */
 const ABAS: readonly { caminho: string; pronto: (page: Page) => Locator }[] = [
   {
@@ -98,13 +115,16 @@ test('Axe sem violação séria nas janelas: o direito de quem abriu e o motivo'
   await expect(
     page.getByRole('dialog').getByRole('heading', { name: 'O que a sala gravou' }),
   ).toBeVisible()
+  await janelaParada(page)
   expect(await violacoesSerias(page, '[role="dialog"]')).toEqual([])
   // A janela tem o X e o botão do rodapé com o mesmo nome; qualquer um fecha.
   await page.getByRole('dialog').getByRole('button', { name: 'Fechar' }).first().click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
   await page
     .getByRole('button', { name: /^Encerrar a sala / })
     .first()
     .click()
   await expect(page.getByRole('dialog').getByLabel('Motivo (vai para a Auditoria)')).toBeVisible()
+  await janelaParada(page)
   expect(await violacoesSerias(page, '[role="dialog"]')).toEqual([])
 })
