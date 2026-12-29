@@ -2353,7 +2353,8 @@
   }
 }
 
-/* A contagem da retomada usa o mesmo peso da legenda em negrito da prancha. */
+/* A contagem da retomada e do desafio usa o mesmo peso da legenda em negrito da prancha. */
+.kz-progresso-desafio .kz-progresso__conta,
 .kz-destaque[data-lugar="inicio"] .kz-progresso__conta {
   font-weight: 900;
 }

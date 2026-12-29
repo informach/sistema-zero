@@ -257,6 +257,32 @@ await runKidsComponentBrowser(
               if (largura >= 1280 && altura >= 900)
                 assert.ok(fim < altura, 'a arte empurrou o caminho da trilha para fora da tela')
             }
+            if (
+              nome === 'Aprender' &&
+              ['construtor', 'inventor', 'arquiteto', 'visionario'].includes(faixa)
+            ) {
+              const desafio = page.locator('section[aria-labelledby^="aprender-desafio-"]').first()
+              const escala = await desafio.evaluate((cartao) => {
+                const estilo = (seletor) => getComputedStyle(cartao.querySelector(seletor))
+                const imagem = cartao.querySelector('.kz-figura').getBoundingClientRect()
+                return {
+                  titulo: Number.parseFloat(estilo('h2').fontSize),
+                  secao: Number.parseFloat(
+                    getComputedStyle(
+                      document.querySelector(
+                        'h2.kz-secao:not([id^="aprender-desafio-"]):not(.kz-destaque__titulo)',
+                      ),
+                    ).fontSize,
+                  ),
+                  conta: estilo('.kz-progresso__conta').fontWeight,
+                  quadrado: imagem.width === imagem.height,
+                  cortado: cartao.scrollWidth > cartao.clientWidth,
+                }
+              })
+              assert.ok(Math.abs(escala.titulo - escala.secao * 0.92) < 0.02)
+              assert.equal(escala.conta, '900')
+              assert.ok(escala.quadrado && !escala.cortado)
+            }
             if (nome === 'Curso' && ['explorador', 'construtor', 'inventor'].includes(faixa)) {
               const premios = page.locator('[aria-labelledby="curso-premios"]')
               const [vertical, horizontal] = await premios.evaluate((el) => {
