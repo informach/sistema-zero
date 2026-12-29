@@ -1991,3 +1991,40 @@
     height: 1.6875rem;
   }
 }
+
+[data-band="explorador"] [data-montando="personagem"] .kz-prateleira {
+  row-gap: calc(var(--fx-vao) * 0.4);
+  & .kz-peca:has(.kz-peca__figura > img) {
+    padding-inline: 0.2em;
+    justify-content: center;
+    gap: 0.25em;
+    line-height: normal;
+    border-radius: calc(var(--fx-raio) + 2px);
+    & .kz-peca__figura {
+      height: 5.25rem;
+    }
+    & .kz-peca__figura > img {
+      max-height: 5.25rem;
+    }
+    & .kz-peca__estado {
+      margin-block-start: 0;
+    }
+  }
+}
+@container kz-montar (40rem <= width < 56rem) {
+  [data-band="explorador"] [data-montando="personagem"] .kz-prateleira[data-colunas="3"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (width >= 64rem) {
+  [data-band="explorador"] .kz-quantos > .kz-escolha {
+    line-height: normal;
+  }
+  [data-band="faisca"] [data-montando="quarto"] .kz-familias > .kz-escolha.kz-em-pe {
+    line-height: normal;
+    & .kz-ladrilho > svg {
+      width: 3.25rem;
+      height: 3.25rem;
+    }
+  }
+}

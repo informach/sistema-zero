@@ -2520,3 +2520,24 @@
 [aria-labelledby="inicio-lancamentos"] .kz-cartaz__texto > .kz-nome {
   align-self: stretch;
 }
+
+@media (width >= 64rem) {
+  [data-band="faisca"] .kz-chame-adulto .kz-janela__titulo .kz-ouvir {
+    line-height: normal;
+  }
+}
+@media (width >= 88rem) {
+  [data-band="explorador"] .kz-assuntos-com-equipe > .kz-escolha:last-child > span:last-child {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem;
+    min-width: 0;
+    font: 800 1.375rem / 1.1 var(--font-display, "Baloo 2", sans-serif);
+    & .kz-apoio {
+      font: 400 var(--fx-apoio) / normal var(--font-body, "Nunito", sans-serif);
+    }
+  }
+}

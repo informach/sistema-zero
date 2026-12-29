@@ -184,6 +184,21 @@ const RANKING = [
 const montado = depois(esperar('Me surpreenda'), (p) => p.waitForTimeout(900))
 async function conferirMesaDoPersonagem(page) {
   const { width, height } = page.viewportSize()
+  if (
+    new URL(page.url()).searchParams.get('faixa') === 'explorador' &&
+    [390, 834, 1440].includes(width)
+  ) {
+    const prateleira = page.locator('[data-montando="personagem"] .kz-prateleira').first()
+    const medidas = await prateleira.evaluate((grade) => {
+      const arte = grade.querySelector('.kz-peca__figura:has(> img)')
+      return {
+        colunas: getComputedStyle(grade).gridTemplateColumns.split(' ').length,
+        altura: arte?.getBoundingClientRect().height,
+      }
+    })
+    assert.equal(medidas.colunas, width === 834 ? 4 : 3)
+    assert.equal(medidas.altura, 84)
+  }
   if ((width === 390 && height === 844) || (width === 834 && height === 1112)) {
     if (new URL(page.url()).searchParams.get('faixa') === 'faisca') return
     const pe = page.locator('[data-montando="personagem"] .kz-montar__pe')
