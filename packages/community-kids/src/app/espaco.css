@@ -1977,6 +1977,12 @@
   height: var(--fx-icone);
 }
 [data-band="faisca"] .kz-grade .kz-porta--mao {
+  & > .kz-porta__arte > .kz-ladrilho > .lucide-award {
+    stroke-width: 2.2;
+  }
+  & > .kz-porta__arte > .kz-ladrilho > [data-tool-art] {
+    color: var(--kz-tinta);
+  }
   & > .kz-porta__arte > .kz-ladrilho > svg {
     width: 4.625rem;
     height: 4.625rem;

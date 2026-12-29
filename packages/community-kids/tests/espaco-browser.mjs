@@ -13,6 +13,8 @@ async function conferirCartaoDaFaisca(page) {
   const opcao = page.locator('.kz-jeito__bloco .kz-escolha').first()
   assert.equal(await opcao.evaluate((el) => getComputedStyle(el).borderRadius), '24px')
   const porta = page.locator('.kz-porta--mao').first()
+  const desenho = porta.locator('[data-tool-art="pinta"]')
+  assert.equal((await desenho.boundingBox()).width, 74)
   assert.equal(await porta.evaluate((el) => getComputedStyle(el).borderRadius), '32px')
   await cartao.getByRole('button', { name: 'Ouvir meu nome' }).waitFor()
   await page.evaluate(() => document.fonts.ready)

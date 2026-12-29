@@ -8,7 +8,7 @@ import {
   moradaPlaceOnSurface,
   moradaPrice,
 } from '@sistemazero/core/morada'
-import { desde, Porta, Selo } from '@sistemazero/member-shell/components/kids'
+import { desde, Grade, Porta, Selo } from '@sistemazero/member-shell/components/kids'
 import type { StudioDrawer } from '@sistemazero/member-shell/server/studio-unlocks'
 import { PecasDoKids } from '@sistemazero/ui/kids'
 import { Award, Medal, Palette } from 'lucide-react'
@@ -40,6 +40,7 @@ import { EstadosDaFaixaKids } from '../../src/components/kids/moldura/estados-da
 import { voltarPara } from '../../src/components/kids/nav'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { RoomBuilder } from '../../src/components/kids/room/room-builder'
+import { ToolArt } from '../../src/components/kids/tool-art'
 import { CONQUISTAS } from '../../src/lib/conquistas'
 import { chaveDoDiario, type EntradaDoDiario } from '../../src/lib/diario-de-testes'
 import type { FaixaDoCaminho } from '../../src/lib/minhas-faixas'
@@ -319,14 +320,26 @@ const TELAS: Record<string, () => ReactNode> = {
         />
         <ConquistasNaFaisca medalhas={medalhas} comDias />
         <MinhasFaixas faixas={FAIXAS} />
-        <ul className="m-0 grid list-none gap-5 p-0 md:grid-cols-2">
+        <Grade colunas={2}>
           <li>
-            <Porta como="a" href="#" nome="Minhas criações" icone={Palette} cor="roxo" comMao />
+            <Porta
+              como="a"
+              href="#"
+              nome="Minhas criações"
+              icone={Palette}
+              arte={
+                <span className="kz-ladrilho">
+                  <ToolArt tool="pinta" />
+                </span>
+              }
+              cor="roxo"
+              comMao
+            />
           </li>
           <li>
             <Porta como="a" href="#" nome="Meus certificados" icone={Award} cor="azul" comMao />
           </li>
-        </ul>
+        </Grade>
         <MinhasGavetas gavetas={GAVETAS} abreOEstudio />
         <FogoNaFaisca fogo={FOGO} somenteLeitura={false} />
         <DoMeuJeitoNaFaisca viewerId={EU} paleta="blue" />
