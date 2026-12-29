@@ -3,13 +3,13 @@ import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { MeusBlocos } from '@/components/kids/espaco/ferramentas'
 import { canOpenFreeStudio } from '@/lib/studio-cta'
 import type { GamificationMeView } from '@/lib/types'
-import { checkStudioAccessReadonly, getStudioUnlocksReadonly } from '@/server/members'
+import { checkCreativeToolsAccessReadonly, getStudioUnlocksReadonly } from '@/server/members'
 import { blocosDoPerfil } from '@/server/meus-blocos'
 
 /** Começa junto das outras leituras da página. Só o cartão espera pelo Estúdio. */
 export function lerBlocosDoPerfil() {
   return Promise.all([
-    checkStudioAccessReadonly().catch(() => null),
+    checkCreativeToolsAccessReadonly().catch(() => null),
     getStudioUnlocksReadonly().catch(() => null),
   ])
 }

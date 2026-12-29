@@ -111,3 +111,9 @@ O cartão mostra a paleta já liberada pelo Members para o perfil, incluindo os 
 A primeira extensão começa aberta. A criança pode abrir ou fechar as outras. O botão “Abrir o Estúdio” acompanha o acesso ao Estúdio livre. A Faísca vê figuras grandes e o botão de ouvir, sem contagem. O Explorador também pode ouvir e já vê as quantidades. Do Arquiteto em diante a apresentação é mais compacta.
 
 Para conferir uma mudança de catálogo, rode `bun test tests/meu-espaco.test.tsx` e `node tests/espaco-browser.mjs --nome=Espaco,Conquistas` em `packages/community-kids`. As imagens e palavras da Cena Viva vêm do próprio editor. Para as demais extensões, confira a correspondência em `src/server/rotulos-dos-blocos.ts` e se dois blocos da mesma gaveta ficaram com o mesmo nome.
+
+### Primeira abertura de Meu espaço
+
+Depois da validação da sessão, o navegador pode baixar estilos e fontes enquanto chegam a faixa e os apoios de uso. O conteúdo do perfil só aparece após a conferência de identidade. A leitura do perfil e a dos acessos às ferramentas são as mesmas do menu, compartilhadas somente dentro da requisição. A chave exigida para “Meus blocos” continua sendo a do Estúdio.
+
+Na Faísca, a liga só é consultada quando o ranking pode aparecer. A partir do Construtor, a posição do mês completa a frase do cartão separadamente. Rode `bun test tests/meu-espaco-leitura.test.ts` em `packages/community-kids` para conferir a ordem das leituras e o controle de acesso. Em staging, abra `/perfil` com um perfil de teste, em contextos novos de navegador. Compare o primeiro byte, a primeira pintura e a exibição do cartão nas mesmas larguras. Confirme as ações e a quantidade de blocos antes de comparar os tempos.
