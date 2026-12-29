@@ -41,7 +41,7 @@ import { getMyWallsReadonly } from '@/server/hub'
 import {
   ageBandsReadonly,
   bandTracksReadonly,
-  checkStudioAccessReadonly,
+  checkCreativeToolsAccessReadonly,
   getAvatarReadonly,
   getGamificationReadonly,
 } from '@/server/members'
@@ -195,9 +195,10 @@ function mayCelebrate(gamification: GamificationMeView | null, now: number): boo
 
 async function CelebrationChrome({ session }: { session: Session }) {
   if (!session.activeProfile) return null
+  // Mesma consulta de acesso do menu. Só ler a chave do Estúdio nesta resposta.
   const [gam, studioRes] = await Promise.all([
     getGamificationReadonly({ withRanking: true }),
-    checkStudioAccessReadonly().catch(() => null),
+    checkCreativeToolsAccessReadonly().catch(() => null),
   ])
   const gamification = gam.status === 200 ? (gam.body ?? null) : null
   // As trilhas e as faixas (os nomes nas festas) só quando há o que festejar nos últimos dias: a
@@ -306,16 +307,27 @@ export default async function AppLayout({ children }: { children: React.ReactNod
                   <MainContainer>
                     {/* O vocabulário da criança (fase, parte, equipe) nas telas de aula do member-shell. */}
                     <LessonCompletionRefreshProvider key={session.id}>
-                      <PlatformFrame>
-                        <KidsLessonCopy>
-                          <PintaAccountSession audience="kids" session={session}>
-                            {/* Os estados de espera e de falha no jeito da faixa (16/12/2026). */}
-                            <LearningEntryProvider viewerId={session.act ? null : session.id}>
-                              <EstadosDaFaixaKids>{children}</EstadosDaFaixaKids>
-                            </LearningEntryProvider>
-                          </PintaAccountSession>
-                        </KidsLessonCopy>
-                      </PlatformFrame>
+                      {/* A sessão já foi validada. Envie o documento e inicie o CSS e as fontes
+                          enquanto chegam a faixa e as preferências. Nenhuma página é exibida
+                          com os apoios errados ou antes da resolução do perfil. */}
+                      <Suspense
+                        fallback={
+                          <span className="sr-only" role="status">
+                            Carregando
+                          </span>
+                        }
+                      >
+                        <PlatformFrame>
+                          <KidsLessonCopy>
+                            <PintaAccountSession audience="kids" session={session}>
+                              {/* Os estados de espera e de falha no jeito da faixa (16/12/2026). */}
+                              <LearningEntryProvider viewerId={session.act ? null : session.id}>
+                                <EstadosDaFaixaKids>{children}</EstadosDaFaixaKids>
+                              </LearningEntryProvider>
+                            </PintaAccountSession>
+                          </KidsLessonCopy>
+                        </PlatformFrame>
+                      </Suspense>
                     </LessonCompletionRefreshProvider>
                   </MainContainer>
                   {/* ⚠️ Com `<Suspense>`: a barra de abas virou Server Component (espera a posse
