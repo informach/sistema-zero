@@ -167,6 +167,31 @@ describe('POST /webhooks/payments', () => {
     expect(invoices.invoices.size).toBe(1)
   })
 
+  test('MP-13: a contestação no cartão (payment.refunded, cause chargeback) trata a nota como o estorno, e a reentrega é dedupada', async () => {
+    const { app, invoices, payments, catalog } = build({ secret: SECRET })
+    payments.set(paidSnapshot())
+    catalog.set({ id: 'offer-1', name: 'O', productName: 'Curso', guaranteeDays: 7 })
+    await app.handle(delivery(PAID_BODY, { secret: SECRET }))
+    const chargeback = {
+      id: 'evt-chargeback-1',
+      event: 'payment.refunded',
+      data: {
+        paymentId: 'pay-1',
+        consumerId: 'funnel',
+        subscriptionId: null,
+        refundedAt: '2026-12-20T10:00:00.000Z',
+        cause: 'chargeback',
+      },
+    }
+    const first = await app.handle(delivery(chargeback, { secret: SECRET }))
+    expect(first.status).toBe(200)
+    expect((await invoices.findAnyByPaymentId('pay-1'))?.status).toBe('SKIPPED')
+    const again = await app.handle(delivery(chargeback, { secret: SECRET }))
+    expect(again.status).toBe(200)
+    expect((await again.json()) as Record<string, unknown>).toMatchObject({ deduped: true })
+    expect(invoices.invoices.size).toBe(1)
+  })
+
   test('payments fora do ar → 502 e dedupe NÃO marcado (re-entrega reprocessa)', async () => {
     const { app, payments, processedWebhooks } = build({ secret: SECRET })
     payments.failWith = new Error('down')
