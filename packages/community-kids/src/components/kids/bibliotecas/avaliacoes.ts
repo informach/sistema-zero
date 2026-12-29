@@ -8,7 +8,7 @@ export async function verificarAvaliacoes(
   signal: AbortSignal,
   documento?: MapaInicial['dados'],
 ): Promise<boolean> {
-  const dados = await documento
+  const dados = documento === undefined ? undefined : await documento
   signal.throwIfAborted()
   if (dados === null) return false
   if (dados && 'page' in dados && dados.hasAssessments !== undefined) return dados.hasAssessments

@@ -5,6 +5,10 @@
   "title": "Acento agudo",
   "blocks": [
     {
+      "key": "video-1",
+      "plannedVideo": "Título: Acento agudo. Combinar o acento agudo com a vogal. Mostre o bloco Faça você. Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé. Demonstre “pé” no teclado e mostre como concluir a rodada e conferir."
+    },
+    {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
@@ -16,8 +20,8 @@
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Faça você",
-        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "title": "Digitação",
+        "instructions": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
                 "hints": [
                   "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé."
                 ],
@@ -40,7 +44,7 @@
                   "id": "dg-ex-a-9-1",
                   "band": "explorador",
                   "title": "Acento agudo",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -53,7 +57,7 @@
                     {
                       "title": "Acento antes da vogal",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
                       "done": [
                         {
@@ -90,7 +94,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
                 "hints": [
                   "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé."
                 ],
@@ -100,7 +104,7 @@
                   "id": "dg-ex-a-9-2",
                   "band": "explorador",
                   "title": "Acento agudo",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -113,7 +117,7 @@
                     {
                       "title": "Acento antes da vogal",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
                       "done": [
                         {
@@ -150,7 +154,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
                 "hints": [
                   "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé."
                 ],
@@ -160,7 +164,7 @@
                   "id": "dg-ex-a-9-3",
                   "band": "explorador",
                   "title": "Acento agudo",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -173,7 +177,7 @@
                     {
                       "title": "Acento antes da vogal",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
                       "done": [
                         {
@@ -211,10 +215,10 @@
   "sections": [
     {
       "key": "faca-voce",
-      "title": "Faça você",
+      "title": "Digitação",
       "objective": "Combinar o acento agudo com a vogal.",
       "intent": "application",
-      "blockKeys": ["orientacao", "faca-voce"],
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],

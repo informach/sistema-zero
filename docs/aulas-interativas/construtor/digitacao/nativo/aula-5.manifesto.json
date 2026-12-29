@@ -5,6 +5,10 @@
   "title": "Fim da frase",
   "blocks": [
     {
+      "key": "video-1",
+      "plannedVideo": "Título: Fim da frase. Combinar inicial maiúscula e ponto final. Mostre o bloco Faça você. Comece com Shift e uma letra. Toque no ponto logo após a última palavra. Demonstre “A flor abriu.” no teclado e mostre como concluir a rodada e conferir."
+    },
+    {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
@@ -16,8 +20,8 @@
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Faça você",
-        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "title": "Digitação",
+        "instructions": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
                 "hints": [
                   "Comece com Shift e uma letra. Toque no ponto logo após a última palavra."
                 ],
@@ -40,7 +44,7 @@
                   "id": "dg-ct-a-5-1",
                   "band": "construtor",
                   "title": "Fim da frase",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -53,7 +57,7 @@
                     {
                       "title": "Feche com ponto",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",
                       "done": [
                         {
@@ -90,7 +94,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
                 "hints": [
                   "Comece com Shift e uma letra. Toque no ponto logo após a última palavra."
                 ],
@@ -100,7 +104,7 @@
                   "id": "dg-ct-a-5-2",
                   "band": "construtor",
                   "title": "Fim da frase",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -113,7 +117,7 @@
                     {
                       "title": "Feche com ponto",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",
                       "done": [
                         {
@@ -150,7 +154,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
                 "hints": [
                   "Comece com Shift e uma letra. Toque no ponto logo após a última palavra."
                 ],
@@ -160,7 +164,7 @@
                   "id": "dg-ct-a-5-3",
                   "band": "construtor",
                   "title": "Fim da frase",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -173,7 +177,7 @@
                     {
                       "title": "Feche com ponto",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",
                       "done": [
                         {
@@ -211,10 +215,10 @@
   "sections": [
     {
       "key": "faca-voce",
-      "title": "Faça você",
+      "title": "Digitação",
       "objective": "Combinar inicial maiúscula e ponto final.",
       "intent": "application",
-      "blockKeys": ["orientacao", "faca-voce"],
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],

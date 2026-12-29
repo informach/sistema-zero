@@ -96,6 +96,8 @@ export const simLogica = defineExplorador(
         return [['apps'], 'Revise os aplicativos.']
       if (c.typing && !c.apps.includes('Digitação'))
         return [['apps'], 'Inclua o aplicativo Digitação.']
+      if (c.workshop && !c.apps.includes('Oficina de Ideias'))
+        return [['apps'], 'Inclua a Oficina de Ideias.']
       const alvo = c.typing?.phrase
       if (alvo && c.band === 'faisca' && !/^(?:[aeiou]+|[123]+)$/.test(alvo))
         return [['typing', 'phrase'], 'Use apenas vogais ou apenas os números de 1 a 3.']

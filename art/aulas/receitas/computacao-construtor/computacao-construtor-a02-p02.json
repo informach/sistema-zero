@@ -138,11 +138,7 @@
       "ate": "a ponte entre o macaco e a coruja arrebentou.",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca",
-            "zappy"
-          ],
+          "ids": ["helena", "debinha-crianca", "zappy"],
           "ocultar": true,
           "firme": true
         }

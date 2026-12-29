@@ -127,10 +127,7 @@
       "ate": "Quando a letra e o fundo são bem diferentes,",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca"],
           "ocultar": true,
           "firme": true
         }

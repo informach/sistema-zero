@@ -41,6 +41,7 @@ import {
   ClipboardList,
   Coins,
   Compass,
+  Keyboard,
   List,
   type LucideIcon,
   Monitor,
@@ -83,6 +84,7 @@ const TABLET = 900
 const ICONE: Record<Materia, LucideIcon> = {
   matematica: Blocks,
   financas: Coins,
+  digitacao: Keyboard,
   computacao: Monitor,
 }
 const semAcento = (texto: string) =>
@@ -123,7 +125,7 @@ export interface PropsDoMapaDasBibliotecas {
   terminou?: boolean
 }
 
-/** O mapa de uma biblioteca de atividades: o mesmo nas três matérias e nas sete faixas. */
+/** O mapa de uma biblioteca de atividades: o mesmo nas sete faixas. */
 export function MapaDasBibliotecas({
   faixa,
   materia,
@@ -221,7 +223,7 @@ export function MapaDasBibliotecas({
   const fim: Fim | null =
     partes && parte === 0
       ? { tipo: 'parte', nome: partes[1] }
-      : final && faixa !== 'faisca'
+      : final && (faixa !== 'faisca' || materia === 'digitacao')
         ? { tipo: 'final', nome: final.nome || nomeDoFinal, feito: final.feito }
         : null
   const larguraDoMapa = Math.min(largura, LARGURA_MAXIMA)
@@ -246,7 +248,12 @@ export function MapaDasBibliotecas({
     : null
 
   // Na hora da última ilha o convite é ela; com tudo pronto, jogar de novo.
-  const aoFinal = !agora && !semEstrelas && final && !final.feito && faixa !== 'faisca'
+  const aoFinal =
+    !agora &&
+    !semEstrelas &&
+    final &&
+    !final.feito &&
+    (faixa !== 'faisca' || materia === 'digitacao')
   const primeira = paradas[0]
   const convidada =
     agora ?? (semEstrelas ? paradas.find((p) => p.jogo === ultimo) : null) ?? primeira

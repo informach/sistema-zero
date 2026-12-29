@@ -179,7 +179,13 @@ export class FamilyBillingService {
       'pause',
       () => scope,
       days,
-      () => this.deps.pause.executeForFamily(scope.familyId, subscription.id, accountId, days),
+      (chosenDays) =>
+        this.deps.pause.executeForFamily(
+          scope.familyId,
+          subscription.id,
+          accountId,
+          chosenDays ?? days,
+        ),
     )
   }
 
@@ -236,11 +242,11 @@ export class FamilyBillingService {
       action: FamilySubscriptionActionKind
       reminderDays?: number
     },
-    run: () => Promise<T>,
+    run: (chosenDays: number | null) => Promise<T>,
   ): Promise<T> {
     const subscription = await this.deps.myRead.findByEmailAndId(input.email, input.id)
     const familyId = subscription ? familyIdOfSubscription(subscription) : null
-    if (!subscription || !familyId) return run()
+    if (!subscription || !familyId) return run(input.reminderDays ?? null)
     let scope: FamilyBillingScope | null | undefined
     const lazyScope = async () => {
       if (scope === undefined)
@@ -300,7 +306,7 @@ export class FamilyBillingService {
     action: FamilySubscriptionActionKind,
     scopeOf: () => FamilyBillingScope | null | Promise<FamilyBillingScope | null>,
     reminderDays: number | null,
-    run: () => Promise<T>,
+    run: (chosenDays: number | null) => Promise<T>,
   ): Promise<T> {
     let claim: FamilySubscriptionAction | null = await this.deps.claims.find(subscription.id)
     let mine = false
@@ -321,9 +327,11 @@ export class FamilyBillingService {
       claim = outcome.current
       mine = outcome.claimed
     }
+    // A segunda aba não muda a escolha que o primeiro adulto já registrou.
+    const chosenDays = claim?.reminderDays ?? reminderDays
     let accepted = false
     try {
-      const result = await run()
+      const result = await run(chosenDays)
       accepted = true
       return result
     } catch (error) {
@@ -331,7 +339,7 @@ export class FamilyBillingService {
       else if (mine && claim) await this.releaseIfNotRequested(claim)
       throw error
     } finally {
-      if (accepted && claim) await this.notify(claim, scopeOf, reminderDays)
+      if (accepted && claim) await this.notify(claim, scopeOf, chosenDays)
     }
   }
 

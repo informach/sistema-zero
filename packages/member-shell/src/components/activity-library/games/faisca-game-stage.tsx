@@ -35,6 +35,7 @@ import {
 import { ZappyStill } from '../../lesson-ui/mascot'
 import { DiarioDoComputador, temDiario } from '../../simulador/diario'
 import { MissaoNaAula } from '../../simulador/na-aula'
+import { praticaDireta } from '../../simulador/programas'
 import { semAUltima, usePedidoDoComputador } from '../../simulador/registro'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { AreaDoJogo } from './area-do-jogo'
@@ -704,22 +705,30 @@ function GameStage({
     )
   }
   if (config.mechanic === 'simulador') {
+    const programa = praticaDireta(config)
+    // As edições anteriores à prática embutida ainda citam o botão da biblioteca.
+    const pedido = programa
+      ? asked
+          .replace('Voltar à atividade', 'Concluir rodada')
+          .replace('Volte e confira.', 'Conclua a rodada e confira.')
+      : asked
     const quase = checked && !passed && !largou
     const texto = passed || quase || dito ? balloon : null
     const respondido = texto === asked ? null : texto
     return (
       <MissaoNaAula
+        programa={programa}
         faixa={config.band}
         fala={{
           pose: passed ? 'celebrating' : respondido && !quase ? 'speaking' : 'thinking',
-          ouvir: respondido ? [respondido, ...(passed ? [] : [asked])] : [asked],
+          ouvir: respondido ? [respondido, ...(passed ? [] : [pedido])] : [pedido],
           resposta: respondido
             ? {
                 tipo: passed ? 'certa' : (tipo ?? (quase ? 'quase' : undefined)),
                 texto: respondido,
               }
             : null,
-          children: asked,
+          children: pedido,
         }}
         comandos={
           passed ? (
@@ -752,7 +761,17 @@ function GameStage({
               Tentar de novo
             </Botao>
           ) : (
-            <Botao papel="terminar" disabled={disabled || !canCheck} onClick={conferir}>
+            <Botao
+              papel="terminar"
+              disabled={
+                disabled ||
+                !canCheck ||
+                (programa !== null &&
+                  state.play.mechanic === 'simulador' &&
+                  state.play.steps.length === 0)
+              }
+              onClick={conferir}
+            >
               Conferir
             </Botao>
           )

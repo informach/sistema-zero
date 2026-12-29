@@ -4,7 +4,7 @@
 
 **Descrição curta:** Escreva os nomes das plantas e os lugares da horta. Use maiúsculas e sinais para perguntar e avisar.
 
-**Descrição longa:** Escreva os nomes das plantas e os lugares da horta. Use maiúsculas e sinais para perguntar e avisar. Confira acentos e quantidades nas etiquetas da feira. Convide a turma e informe a hora e a quantidade da colheita. São nove aulas no computador simulado. Pratique no seu ritmo, com ajuda para encontrar as teclas.
+**Descrição longa:** Escreva os nomes das plantas e os lugares da horta. Use maiúsculas e sinais para perguntar e avisar. Confira acentos e quantidades nas etiquetas da feira. Convide a turma e informe a hora e a quantidade da colheita. São nove aulas com prática de digitação. Pratique no seu ritmo, com ajuda para encontrar as teclas.
 
 ## Módulo 1 · O teclado da horta
 

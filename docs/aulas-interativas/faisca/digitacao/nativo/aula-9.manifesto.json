@@ -5,6 +5,10 @@
   "title": "Dois de cada vez",
   "blocks": [
     {
+      "key": "video-1",
+      "plannedVideo": "Título: Dois de cada vez. Repetir um par de vogais. Mostre o bloco Faça você. Faça a dupla uma vez. Agora faça de novo. Demonstre “AIAI” no teclado e mostre como concluir a rodada e conferir."
+    },
+    {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
@@ -16,8 +20,8 @@
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Faça você",
-        "instructions": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+        "title": "Digitação",
+        "instructions": "Toque na tecla igual. Conclua a rodada e confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                "prompt": "Toque na tecla igual. Conclua a rodada e confira.",
                 "hints": ["Faça a dupla uma vez. Agora faça de novo."],
                 "config": {
                   "mechanic": "simulador",
@@ -38,7 +42,7 @@
                   "id": "dg-fa-a-9-1",
                   "band": "faisca",
                   "title": "Dois de cada vez",
-                  "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                  "goal": "Toque na tecla igual. Volte e confira.",
                   "help": "Faça a dupla uma vez. Agora faça de novo.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -51,7 +55,7 @@
                     {
                       "title": "Repita a dupla",
                       "app": "Digitação",
-                      "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "say": "Toque na tecla igual. Volte e confira.",
                       "tip": "Faça a dupla uma vez. Agora faça de novo.",
                       "done": [
                         {
@@ -88,7 +92,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                "prompt": "Toque na tecla igual. Conclua a rodada e confira.",
                 "hints": ["Faça a dupla uma vez. Agora faça de novo."],
                 "config": {
                   "mechanic": "simulador",
@@ -96,7 +100,7 @@
                   "id": "dg-fa-a-9-2",
                   "band": "faisca",
                   "title": "Dois de cada vez",
-                  "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                  "goal": "Toque na tecla igual. Volte e confira.",
                   "help": "Faça a dupla uma vez. Agora faça de novo.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -109,7 +113,7 @@
                     {
                       "title": "Repita a dupla",
                       "app": "Digitação",
-                      "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "say": "Toque na tecla igual. Volte e confira.",
                       "tip": "Faça a dupla uma vez. Agora faça de novo.",
                       "done": [
                         {
@@ -146,7 +150,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                "prompt": "Toque na tecla igual. Conclua a rodada e confira.",
                 "hints": ["Faça a dupla uma vez. Agora faça de novo."],
                 "config": {
                   "mechanic": "simulador",
@@ -154,7 +158,7 @@
                   "id": "dg-fa-a-9-3",
                   "band": "faisca",
                   "title": "Dois de cada vez",
-                  "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                  "goal": "Toque na tecla igual. Volte e confira.",
                   "help": "Faça a dupla uma vez. Agora faça de novo.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -167,7 +171,7 @@
                     {
                       "title": "Repita a dupla",
                       "app": "Digitação",
-                      "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "say": "Toque na tecla igual. Volte e confira.",
                       "tip": "Faça a dupla uma vez. Agora faça de novo.",
                       "done": [
                         {
@@ -205,10 +209,10 @@
   "sections": [
     {
       "key": "faca-voce",
-      "title": "Faça você",
+      "title": "Digitação",
       "objective": "Repetir um par de vogais.",
       "intent": "application",
-      "blockKeys": ["orientacao", "faca-voce"],
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],

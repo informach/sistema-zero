@@ -44,6 +44,7 @@ export class ResolveSubscriptionPeriodService {
     chargeId: string,
     observation?: { source: ProviderSubscription; observedAt: Date },
     payments?: PaymentRepository,
+    requirePrecedingCycle = false,
   ): Promise<{ access: SubscriptionCycleAccess; subscriptionVersion: number }> {
     let current = await this.current(subscription)
     const result = (access: SubscriptionCycleAccess) => ({
@@ -84,6 +85,7 @@ export class ResolveSubscriptionPeriodService {
         : undefined
     const resolved = resolveBillingCycle({
       paidCycles,
+      requirePrecedingCycle,
       origin,
       source: source.billingSource,
       providerPaymentId: chargeId,

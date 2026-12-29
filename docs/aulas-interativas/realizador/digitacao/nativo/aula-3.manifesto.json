@@ -5,6 +5,10 @@
   "title": "Ficha do pedido",
   "blocks": [
     {
+      "key": "video-1",
+      "plannedVideo": "Título: Ficha do pedido. Alternar letras e números em um identificador. Mostre o bloco Faça você. Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais. Demonstre “OS 04” no teclado e mostre como concluir a rodada e conferir."
+    },
+    {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
@@ -16,8 +20,8 @@
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Faça você",
-        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "title": "Digitação",
+        "instructions": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
                 "hints": [
                   "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais."
                 ],
@@ -40,7 +44,7 @@
                   "id": "dg-rl-a-3-1",
                   "band": "realizador",
                   "title": "Ficha do pedido",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -53,7 +57,7 @@
                     {
                       "title": "Confira os zeros",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais.",
                       "done": [
                         {
@@ -90,7 +94,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
                 "hints": [
                   "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais."
                 ],
@@ -100,7 +104,7 @@
                   "id": "dg-rl-a-3-2",
                   "band": "realizador",
                   "title": "Ficha do pedido",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -113,7 +117,7 @@
                     {
                       "title": "Confira os zeros",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais.",
                       "done": [
                         {
@@ -150,7 +154,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
                 "hints": [
                   "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais."
                 ],
@@ -160,7 +164,7 @@
                   "id": "dg-rl-a-3-3",
                   "band": "realizador",
                   "title": "Ficha do pedido",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -173,7 +177,7 @@
                     {
                       "title": "Confira os zeros",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais.",
                       "done": [
                         {
@@ -211,10 +215,10 @@
   "sections": [
     {
       "key": "faca-voce",
-      "title": "Faça você",
+      "title": "Digitação",
       "objective": "Alternar letras e números em um identificador.",
       "intent": "application",
-      "blockKeys": ["orientacao", "faca-voce"],
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],

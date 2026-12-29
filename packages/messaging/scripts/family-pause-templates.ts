@@ -20,30 +20,29 @@ interface EmailBlocks {
 export function familyPauseTemplates(
   blocks: EmailBlocks,
 ): Array<Omit<CreateTemplateInput, 'id' | 'now'>> {
-  const title = 'O lembrete que você pediu ao pausar'
+  const title = 'Querem continuar de onde pararam?'
   return [
     {
       key: 'family-pause-reminder',
       channel: 'email',
       name: 'Lembrete da pausa — Assinatura familiar',
-      subject: 'Lembrete da pausa da assinatura familiar',
+      subject: 'Seu lembrete da pausa no Sistema Zero',
       variables: ['nome', 'dias', 'link'],
       body: blocks.emailLayout({
         preheader: title,
         title,
-        footerNote:
-          'Você recebe este lembrete porque pediu um aviso ao pausar a assinatura familiar no Sistema Zero.',
+        footerNote: 'Este é o lembrete solicitado na pausa da assinatura da família.',
         content: [
           blocks.p(
-            'Olá, {{nome}}. Ao pausar a assinatura familiar, você pediu um lembrete em <strong>{{dias}} dias</strong>. Ele chegou.',
+            'Olá, {{nome}}. Este é o lembrete de <strong>{{dias}} dias</strong> que sua família escolheu ao pausar a assinatura.',
           ),
           blocks.p(
-            'A assinatura não foi renovada e nenhuma cobrança acontece sem uma nova contratação. O histórico, os projetos e as conquistas permanecem preservados.',
+            'Vocês podem retomar um projeto no Kids ou começar por uma aula no Família, mesmo que as crianças ainda não voltem. O histórico e as conquistas continuam guardados.',
           ),
           blocks.p(
-            'Se quiserem voltar, contratem de novo pela conta. Se preferirem esperar, não é preciso fazer nada.',
+            'Em Compras, confira os planos para voltar. A pausa continua e nenhuma cobrança acontece sem uma nova contratação. Se preferirem esperar, não precisam fazer nada.',
           ),
-          blocks.ctaButton('Abrir minha conta', '{{link}}'),
+          blocks.ctaButton('Conferir minha assinatura', '{{link}}'),
           blocks.fallbackLink('{{link}}'),
         ].join('\n'),
       }),

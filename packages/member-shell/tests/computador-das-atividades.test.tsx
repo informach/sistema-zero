@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path'
 import type { FaiscaGameConfig } from '@sistemazero/core/activity-games'
 import {
   type Command,
+  FAIXAS_DO_COMPUTADOR,
   type Machine,
   reproduzir,
   type SimConfig,
@@ -16,6 +17,9 @@ import { faltaNoExplorador } from '../src/components/activity-library/games/expl
 import { ehFaiscaFinArt } from '../src/components/activity-library/games/faisca-fin-art'
 import MesaVirtual from '../src/components/simulador'
 import { desenhoDoComputador } from '../src/components/simulador/desenhos'
+import { chaveLivre, exemploLivre, naMesa, restaurar } from '../src/components/simulador/livre'
+import { ambienteLivre } from '../src/components/simulador/meu-computador'
+import { MissaoNaAula } from '../src/components/simulador/na-aula'
 import { convitePara } from '../src/components/simulador/programas'
 import { comMaisUma, pedidoDoPasso, semAUltima } from '../src/components/simulador/registro'
 
@@ -272,6 +276,10 @@ test('a atividade abre a rodada de digitação pedida, sem trocar de missão', (
     typing: { level: 3, round: 2 },
   }
   const tela = mesa(c, [])
+  expect(tela).not.toContain('kz-computador')
+  expect(tela).toContain('kz-pratica-direta')
+  expect(tela).toContain('Voltar')
+  expect(tela).not.toContain('aria-label="Fechar"')
   expect(tela).toContain('A alface está viçosa.')
   expect(tela).not.toContain('Missões')
   const tarefa = mesa(
@@ -300,4 +308,103 @@ test('a atividade abre a rodada de digitação pedida, sem trocar de missão', (
   expect(retomada).not.toContain('data-ampliado="true"')
   expect(retomada).toContain('Digitação')
   expect(mesa({ ...c, typing: undefined }, [])).toContain('Missões')
+})
+
+test('a Oficina abre sem mesa, menu ou controles de janela. No computador mantém o X', () => {
+  for (const band of FAIXAS_DO_COMPUTADOR) {
+    const c: SimConfig = {
+      ...ambienteLivre(band).config,
+      apps: ['Oficina de Ideias'],
+      panel: undefined,
+      workshop: { round: 1 },
+    }
+    const tela = mesa(c, [])
+    expect(tela).toContain('kz-pratica-direta')
+    expect(tela).not.toContain('kz-computador')
+    expect(tela).toContain('Voltar')
+    expect(tela).not.toContain('aria-label="Fechar"')
+    for (const app of ['Oficina de Ideias', 'Digitação'] as const) {
+      const livre = mesa({ ...c, apps: [app], workshop: undefined }, [])
+      expect(livre).toContain('kz-computador')
+      expect(livre).toContain('aria-label="Fechar"')
+      expect(livre).not.toContain('kz-pratica-direta')
+    }
+  }
+})
+test('o Meu Computador usa os programas da faixa e exemplos próprios para os painéis', () => {
+  for (const band of FAIXAS_DO_COMPUTADOR) {
+    const { config: c, paineis } = ambienteLivre(band)
+    expect(c.band).toBe(band)
+    expect(c.apps).toContain('Digitação')
+    expect(c.apps).toContain('Oficina de Ideias')
+    for (const app of naMesa[band]) expect(c.apps).toContain(app)
+    expect(c.apps.includes('Texto')).toBe(band !== 'faisca')
+    expect(c.apps.includes('Calculadora')).toBe(!['faisca', 'explorador'].includes(band))
+    for (const app of c.apps) {
+      const painel = exemploLivre(c, app, paineis)
+      if (['Banco', 'Mercado', 'Investimentos', 'Laboratório', 'Jornal'].includes(app))
+        expect(painel?.panel).toBeDefined()
+      if (painel) expect(mesa(painel, [])).toContain('kz-programa')
+    }
+  }
+  const faisca = ambienteLivre('faisca')
+  expect(exemploLivre(faisca.config, 'Slides', faisca.paineis)?.panel?.tipo).toBe('historia')
+  expect(ambienteLivre('explorador').config.write?.blocks).toBeDefined()
+  expect(ambienteLivre('visionario').config.files.some((f) => f.versions)).toBe(true)
+})
+test('o arquivo salvo pode ser reaberto, com registro por perfil e faixa', () => {
+  const c = ambienteLivre('construtor').config
+  const passos = [
+    ...Array.from({ length: 242 }, () => ['rascunho:Texto', 'Plano']),
+    ['salvar:pc', 'texto|Minha ideia|Plano'],
+  ]
+  const play = restaurar(c, JSON.stringify(passos))
+  const salvo = reproduzir(c, play.steps)?.files.find((f) => f.name === 'Minha ideia')
+  expect(salvo?.body).toBe('Plano')
+  expect(reproduzir(c, [...play.steps, ['abrir', salvo!.id]])?.values['rascunho:Texto']).toBe(
+    'Plano',
+  )
+  expect(chaveLivre('a', 'construtor')).not.toBe(chaveLivre('b', 'construtor'))
+  expect(chaveLivre('a', 'construtor')).not.toBe(chaveLivre('a', 'faisca'))
+  expect(() => restaurar(c, '[["oficina","sim"]]')).toThrow()
+})
+
+test('na aula, as práticas ficam no cartão, sem mesa nem diálogo de tela cheia', () => {
+  for (const band of FAIXAS_DO_COMPUTADOR) {
+    for (const app of ['Oficina de Ideias', 'Digitação'] as const) {
+      const config: SimConfig = {
+        ...ambienteLivre(band).config,
+        title: app,
+        apps: [app],
+        panel: undefined,
+        ...(app === 'Digitação' ? { typing: { level: 1, round: 1 } } : { workshop: { round: 1 } }),
+      }
+      const tela = renderToStaticMarkup(
+        <MissaoNaAula
+          faixa={band}
+          programa={app}
+          fala={{ pose: 'thinking', children: 'Faça você.', ouvir: ['Faça você.'] }}
+          comandos={null}
+          acao={null}
+        >
+          <MesaVirtual
+            config={config}
+            play={{ mechanic: 'simulador', id: config.id, steps: [] }}
+            disabled={false}
+            marks={new Set()}
+            onPlay={() => {}}
+            onSay={() => {}}
+          />
+        </MissaoNaAula>,
+      )
+      expect(tela).not.toContain('Meu Computador')
+      expect(tela).toContain('Expandir')
+      expect(tela).toContain('kz-pratica-na-aula')
+      expect(tela).not.toContain('kz-computador')
+      expect(tela).toContain(app)
+      expect(tela).not.toContain('kz-pratica-direta')
+      expect(tela).not.toContain('data-ampliado="true"')
+      expect(tela).not.toContain('aria-label="Fechar"')
+    }
+  }
 })

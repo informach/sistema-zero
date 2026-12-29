@@ -1,5 +1,6 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
 import path from 'node:path'
+import { FAMILY_ORDER_BILLING_SOURCE } from '@sistemazero/core/commerce/family-order'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { HandleSubscriptionNotificationService } from '../../src/application/handle-subscription-notification/handle-subscription-notification.service'
 import { ListMySubscriptionsService } from '../../src/application/list-my-subscriptions/list-my-subscriptions.service'
@@ -81,12 +82,21 @@ describe.skipIf(!url)('Pagamento explícito do ciclo — PostgreSQL real', () =>
     await connection.sql`delete from payments.payments where consumer_id=${consumerId}`
     await connection.sql`delete from payments.subscriptions where consumer_id=${consumerId}`
   })
-  async function seed(promotional = false) {
+  async function seed(promotional = false, family = false) {
     now = new Date('2026-10-24T12:00:00Z')
     providerId = `qa-retry-sub-${crypto.randomUUID()}`
     chargeId = `qa-retry-charge-${crypto.randomUUID()}`
     const subscription = SubscriptionAggregate.create({
       consumerId,
+      ...(family
+        ? {
+            metadata: {
+              billingAudienceSource: FAMILY_ORDER_BILLING_SOURCE,
+              familyOrderId: crypto.randomUUID(),
+              chargeId: crypto.randomUUID(),
+            },
+          }
+        : {}),
       amount: Money.fromCents(9700),
       intervalMonths: 1,
       ...(promotional ? { firstChargeAmountInCents: 4850 } : {}),
@@ -537,6 +547,46 @@ describe.skipIf(!url)('Pagamento explícito do ciclo — PostgreSQL real', () =>
       state: 'UNKNOWN',
       confirmation: null,
     })
+  })
+
+  test('família exige recibo anterior, admite só a véspera e revalida a data antes de cobrar', async () => {
+    await seed(false, true)
+    const previous = await subscriptions.findById(id)
+    const early = new Date('2026-10-15T12:00:00Z')
+    const configure = (createdAt: Date) =>
+      setBillingSource(gateway, providerId, 'qa-plan', 1, [
+        { chargeId, status: 'FAILED', createdAt },
+      ])
+    configure(early)
+    gateway.subscriptionNextExecution = '2026-11-15'
+    expect(await failureOf(service.createIntent(email, id, paymentId))).toBeInstanceOf(Error)
+    await payments.save(
+      buildCyclePayment({
+        subscription: previous!,
+        chargeId: `prior-${chargeId}`,
+        status: 'PAID',
+        paidAt: new Date('2026-09-16T12:00:00Z'),
+        cycleAccess: {
+          kind: 'VERIFIED_PERIOD',
+          version: 1,
+          period: { startsAt: '2026-09-16T03:00:00.000Z', endsAt: '2026-10-16T03:00:00.000Z' },
+        },
+      }),
+    )
+    configure(new Date('2026-10-14T12:00:00Z'))
+    expect(await failureOf(service.createIntent(email, id, paymentId))).toBeInstanceOf(Error)
+    configure(early)
+    gateway.subscriptionNextExecution = '2026-11-14'
+    expect(await failureOf(service.createIntent(email, id, paymentId))).toBeInstanceOf(Error)
+    gateway.subscriptionNextExecution = '2026-11-15'
+    const intent = await service.createIntent(email, id, paymentId)
+    expect(intent.terms).toEqual({
+      period: { startsAt: '2026-10-16T03:00:00.000Z', endsAt: '2026-11-16T03:00:00.000Z' },
+      nextExecution: '2026-11-15',
+    })
+    gateway.subscriptionNextExecution = '2026-11-16'
+    expect((await service.execute(email, id, intent.id, input)).state).toBe('REJECTED')
+    expect(gateway.retriedSubscriptionChargeIds).toHaveLength(0)
   })
 
   test('congela termos, paga uma vez e confirma dinheiro na fonte antes de sucesso', async () => {

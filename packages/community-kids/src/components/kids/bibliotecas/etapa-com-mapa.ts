@@ -23,6 +23,7 @@ import {
   faiscaTrilhaDasParadas,
 } from '@/lib/faisca-biblioteca'
 import { faixaDaMatematica, nivelDaMatematica } from '../construtor/matematica/nomes'
+import { ordemDaDigitacao } from './catalogo-digitacao'
 import { MATERIAS } from './dados'
 import type { PropsDoMapaDasBibliotecas } from './mapa-das-bibliotecas'
 import type { NivelDoMapa } from './mapas'
@@ -95,11 +96,16 @@ function desenhoDeComputacao(paradas: readonly ComTitulo[]) {
 /** A página avulsa não tem a trilha. Reconhecer só o catálogo completo que o Members entregou. */
 export function desenhoDoDocumento(pagina?: { items: readonly ComTitulo[]; hasMore: boolean }) {
   if (!pagina || pagina.hasMore) return
-  return desenhoDeComputacao(separarLaboratorios(pagina.items).paradas)
+  return (
+    ordemDaDigitacao(pagina.items)?.desenho ??
+    desenhoDeComputacao(separarLaboratorios(pagina.items).paradas)
+  )
 }
 
 /** Identificar só a ilustração. A abertura ainda depende da consulta atual ao acervo e à licença. */
 export function mapaDaEtapa(atividades: readonly Atividade[]): { desenho: DesenhoDaEtapa } | null {
+  const digitacao = ordemDaDigitacao(atividades)
+  if (digitacao) return { desenho: digitacao.desenho }
   atividades = separarLaboratorios(atividades).paradas
   const computacao = desenhoDeComputacao(atividades)
   if (computacao) return { desenho: computacao }
@@ -151,7 +157,12 @@ export function provaDaEtapa(
   if (!prova || !unica) return null
   const financas = etapa.library && financeira(etapa.library.activities)
   return {
-    nome: financas ? MATERIAS.financas.final : MATERIAS.matematica.final,
+    nome:
+      etapa.library && ordemDaDigitacao(etapa.library.activities)
+        ? MATERIAS.digitacao.final
+        : financas
+          ? MATERIAS.financas.final
+          : MATERIAS.matematica.final,
     href: libraryActivityHref(trilha.id, prova.libraryId, unica),
     feito: prova.done >= prova.total,
   }

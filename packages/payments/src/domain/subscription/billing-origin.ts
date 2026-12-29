@@ -138,7 +138,8 @@ export function resolveBillingCycle(input: {
   source: SubscriptionBillingSource | undefined
   providerPaymentId: string
   observedAt: Date
-  /** Only after checking the paid charge ID and amount. Never supplied for a debit/retry. */
+  /** Verified local receipts are calendar evidence only. They never authorize a debit. */
+  requirePrecedingCycle?: boolean
   paidCycles?: readonly VerifiedCycle[]
 }): { origin: BillingOrigin; access: SubscriptionCycleAccess } {
   const origin = readBillingOrigin(input.origin, input.origin)
@@ -221,7 +222,8 @@ export function resolveBillingCycle(input: {
     const cycles = input.paidCycles ?? []
     if (conflictsWithVerifiedCycle(cycles, current.chargeId, period))
       return result(review('SOURCE_DIVERGENCE'))
-    if (early) {
+    if (early || input.requirePrecedingCycle) {
+      if (months < 1 || origin.intervalMonths !== 1) return result(review('SOURCE_DIVERGENCE'))
       const previousStart = saoPauloMidnight(boundary(anchor, months - 1)).toISOString()
       const preceding = cycles.filter(
         (c) => c.chargeId !== current.chargeId && c.period.endsAt === period.startsAt,

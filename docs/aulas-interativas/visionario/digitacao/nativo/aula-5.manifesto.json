@@ -5,6 +5,10 @@
   "title": "Do preço à soma",
   "blocks": [
     {
+      "key": "video-1",
+      "plannedVideo": "Título: Do preço à soma. Alternar operadores e valores em uma conta. Mostre o bloco Faça você. Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total. Demonstre “4 * 25” no teclado e mostre como concluir a rodada e conferir."
+    },
+    {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
@@ -16,8 +20,8 @@
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Faça você",
-        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "title": "Digitação",
+        "instructions": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
                 "hints": [
                   "Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total."
                 ],
@@ -40,7 +44,7 @@
                   "id": "dg-vs-a-5-1",
                   "band": "visionario",
                   "title": "Do preço à soma",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -53,7 +57,7 @@
                     {
                       "title": "Confira os valores",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total.",
                       "done": [
                         {
@@ -90,7 +94,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
                 "hints": [
                   "Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total."
                 ],
@@ -100,7 +104,7 @@
                   "id": "dg-vs-a-5-2",
                   "band": "visionario",
                   "title": "Do preço à soma",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -113,7 +117,7 @@
                     {
                       "title": "Confira os valores",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total.",
                       "done": [
                         {
@@ -150,7 +154,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
                 "hints": [
                   "Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total."
                 ],
@@ -160,7 +164,7 @@
                   "id": "dg-vs-a-5-3",
                   "band": "visionario",
                   "title": "Do preço à soma",
-                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                   "help": "Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -173,7 +177,7 @@
                     {
                       "title": "Confira os valores",
                       "app": "Digitação",
-                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total.",
                       "done": [
                         {
@@ -211,10 +215,10 @@
   "sections": [
     {
       "key": "faca-voce",
-      "title": "Faça você",
+      "title": "Digitação",
       "objective": "Alternar operadores e valores em uma conta.",
       "intent": "application",
-      "blockKeys": ["orientacao", "faca-voce"],
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],

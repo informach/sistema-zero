@@ -11,10 +11,10 @@ const niveisDoMapa = ['basico', 'intermediario', 'avancado'] as const
 const atividades = (nomes: readonly string[]) =>
   nomes.map((title, i) => ({ id: String(i), revisionId: `r${i}`, title }))
 
-test('os desenhos públicos têm os três níveis de cada uma das sete faixas e três matérias', async () => {
+test('os desenhos públicos têm os três níveis de cada uma das sete faixas e quatro matérias', async () => {
   expect(Object.keys(MAPAS)).toHaveLength(7)
   for (const grupo of Object.values(MAPAS)) {
-    expect(Object.keys(grupo)).toHaveLength(3)
+    expect(Object.keys(grupo).sort()).toEqual(['computacao', 'digitacao', 'financas', 'matematica'])
     for (const modulo of Object.values(grupo)) {
       const niveis = (await modulo()).default
       for (const nivel of niveisDoMapa) expect(niveis[nivel].lugares.length).toBeGreaterThan(0)

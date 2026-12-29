@@ -66,6 +66,8 @@ export function buildCyclePayment(input: {
     })
   else if (status === 'FAILED')
     payment.markFailed(input.failureReason ?? 'Cobrança recorrente recusada pelo provedor')
+  // Contestada sem nunca ter sido vista paga aqui: nada foi concedido; a cobrança não vale.
+  else if (status === 'CONTESTED') payment.markFailed('Cobrança recorrente contestada no provedor')
   // PENDING (em análise): fica PENDING; a reconciliação/notificação fecha depois.
 
   return payment

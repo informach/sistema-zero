@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.digitacao",
   "key": "digitacao-arquiteto-intermediario",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "library": {
     "slug": "digitacao-arquiteto-intermediario",
     "title": "Digitação · Arquiteto · Intermediário",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "aq.digitacao.2.1",
-      "contentVersion": 2,
+      "contentVersion": 3,
       "content": {
         "title": "Cotas da planta",
         "description": "Registrar dimensões e rótulos com precisão.",
@@ -65,7 +65,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -108,7 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha."
                     ],
@@ -118,7 +118,7 @@
                       "id": "dg-aq-b-2-1-1",
                       "band": "arquiteto",
                       "title": "Cotas da planta",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -131,7 +131,7 @@
                         {
                           "title": "Separe a medida",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha.",
                           "done": [
                             {
@@ -180,7 +180,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha."
                     ],
@@ -190,7 +190,7 @@
                       "id": "dg-aq-b-2-1-2",
                       "band": "arquiteto",
                       "title": "Cotas da planta",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -203,7 +203,7 @@
                         {
                           "title": "Separe a medida",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha.",
                           "done": [
                             {
@@ -252,7 +252,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha."
                     ],
@@ -262,7 +262,7 @@
                       "id": "dg-aq-b-2-1-3",
                       "band": "arquiteto",
                       "title": "Cotas da planta",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -275,7 +275,7 @@
                         {
                           "title": "Separe a medida",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha.",
                           "done": [
                             {
@@ -369,7 +369,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "aq.digitacao.2.2",
-      "contentVersion": 2,
+      "contentVersion": 3,
       "content": {
         "title": "Sinais de cálculo",
         "description": "Usar operadores e igualdade no teclado.",
@@ -415,7 +415,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -458,7 +458,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual."
                     ],
@@ -468,7 +468,7 @@
                       "id": "dg-aq-b-2-2-1",
                       "band": "arquiteto",
                       "title": "Sinais de cálculo",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -481,7 +481,7 @@
                         {
                           "title": "Confira a operação",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
                           "done": [
                             {
@@ -530,7 +530,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual."
                     ],
@@ -540,7 +540,7 @@
                       "id": "dg-aq-b-2-2-2",
                       "band": "arquiteto",
                       "title": "Sinais de cálculo",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -553,7 +553,7 @@
                         {
                           "title": "Confira a operação",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
                           "done": [
                             {
@@ -602,7 +602,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual."
                     ],
@@ -612,7 +612,7 @@
                       "id": "dg-aq-b-2-2-3",
                       "band": "arquiteto",
                       "title": "Sinais de cálculo",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -625,7 +625,7 @@
                         {
                           "title": "Confira a operação",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
                           "done": [
                             {
@@ -719,7 +719,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "aq.digitacao.2.3",
-      "contentVersion": 2,
+      "contentVersion": 3,
       "content": {
         "title": "Perímetro",
         "description": "Manter os pares de parênteses e a ordem dos sinais.",
@@ -765,7 +765,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -808,7 +808,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão."
                     ],
@@ -818,7 +818,7 @@
                       "id": "dg-aq-b-2-3-1",
                       "band": "arquiteto",
                       "title": "Perímetro",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -831,7 +831,7 @@
                         {
                           "title": "Agrupe a soma",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
                           "done": [
                             {
@@ -880,7 +880,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão."
                     ],
@@ -890,7 +890,7 @@
                       "id": "dg-aq-b-2-3-2",
                       "band": "arquiteto",
                       "title": "Perímetro",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -903,7 +903,7 @@
                         {
                           "title": "Agrupe a soma",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
                           "done": [
                             {
@@ -952,7 +952,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
                       "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão."
                     ],
@@ -962,7 +962,7 @@
                       "id": "dg-aq-b-2-3-3",
                       "band": "arquiteto",
                       "title": "Perímetro",
-                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "help": "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -975,7 +975,7 @@
                         {
                           "title": "Agrupe a soma",
                           "app": "Digitação",
-                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
                           "done": [
                             {

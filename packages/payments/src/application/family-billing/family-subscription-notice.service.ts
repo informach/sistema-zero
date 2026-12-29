@@ -26,9 +26,8 @@ export const FAMILY_NOTICE_MAX_ATTEMPTS = FAMILY_NOTICE_RETRY_DELAYS_MS.length +
 
 const DATE_FORMAT = new Intl.DateTimeFormat('pt-BR', {
   timeZone: 'America/Sao_Paulo',
-  day: '2-digit',
-  month: '2-digit',
-  year: 'numeric',
+  dateStyle: 'short',
+  timeStyle: 'short',
 })
 
 export type FamilyNoticeOutcome = 'sent' | 'skipped' | 'retry' | 'failed'
@@ -112,13 +111,23 @@ export class FamilySubscriptionNoticeService {
             notice.accountId === notice.actorAccountId
               ? 'Você'
               : (firstNameOf(actor?.firstName) ?? 'Um adulto da família'),
-          data: paidEndsAt ? DATE_FORMAT.format(new Date(paidEndsAt)) : 'o fim do período já pago',
-          link: this.deps.familyLink,
+          data: paidEndsAt
+            ? `${DATE_FORMAT.format(new Date(paidEndsAt))} (horário de Brasília)`
+            : 'consulte a validade em Compras',
+          link: new URL('/conta/compras', this.deps.familyLink).toString(),
           ...(notice.action === 'pause' && notice.reminderDays
             ? { dias: String(notice.reminderDays) }
             : {}),
         },
       })
+      if (receipt.status === 'FAILED' || receipt.status === 'SUPPRESSED') {
+        await this.deps.notices.markFailed(lease, this.now())
+        this.deps.logger.warn('family_subscription.notice_not_sent', {
+          ...log,
+          status: receipt.status,
+        })
+        return 'failed'
+      }
       receiptId = receipt.id
     } catch {
       return this.retry(lease)
