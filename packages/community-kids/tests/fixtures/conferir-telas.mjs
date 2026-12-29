@@ -110,7 +110,7 @@ function medir() {
     return (left < -1 || right > innerWidth + 1) && !guardado(el)
   })
   const fechar = caixa.querySelector('.kz-janela__fechar')?.getBoundingClientRect()
-  const titulo = caixa.querySelector('.kz-janela__titulo > .kz-secao')?.getBoundingClientRect()
+  const titulo = caixa.querySelector('.kz-janela__titulo .kz-secao')?.getBoundingClientRect()
   // A bolinha de cor é menor que o dedo, e o toque dela cresce por fora (`::after`).
   const alvo = (el) =>
     Math.max(

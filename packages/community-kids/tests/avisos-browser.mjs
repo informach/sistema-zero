@@ -100,7 +100,17 @@ await runKidsComponentBrowser(
         ]
           .filter(Boolean)
           .map((el) => el.scrollHeight - el.clientHeight)
+        const fechar = janela?.querySelector('.kz-janela__fechar')?.getBoundingClientRect()
+        const titulo = janela
+          ?.querySelector('.kz-janela__titulo .kz-secao')
+          ?.getBoundingClientRect()
         return {
+          coberto:
+            fechar &&
+            titulo &&
+            fechar.left < titulo.right &&
+            fechar.bottom > titulo.top &&
+            fechar.top < titulo.bottom,
           sobra: Math.max(
             document.documentElement.scrollWidth - document.documentElement.clientWidth,
             palco.scrollWidth - palco.clientWidth,
@@ -121,6 +131,7 @@ await runKidsComponentBrowser(
           travessao: (document.body.textContent ?? '').includes('—'),
         }
       })
+      exigir(!medida.coberto, `${nome}: o botão de fechar cobre o título`)
       exigir(medida.sobra <= 0, `${nome}: passa ${medida.sobra}px da largura`)
       exigir(largura < 1000 || medida.altura <= 1, `${nome}: rola ${medida.altura}px`)
       exigir(!medida.quebradas.length, `${nome}: imagem quebrada ${medida.quebradas}`)
@@ -178,6 +189,19 @@ await runKidsComponentBrowser(
             )
           }
           await page.screenshot({ path: join(artifacts, `${faixa}-${tela}-${largura}.png`) })
+        }
+        if (tela === 'ajuda') {
+          for (const width of [320, 375, 568]) {
+            await page.setViewportSize({ width, height: width === 568 ? 320 : 700 })
+            await conferir(`${faixa} ajuda ${width}`, width)
+            await page.evaluate(() => {
+              document.documentElement.dataset.szLargeControls = 'true'
+            })
+            await conferir(`${faixa} ajuda ampliada ${width}`, width)
+            await page.evaluate(() => {
+              delete document.documentElement.dataset.szLargeControls
+            })
+          }
         }
         await page.setViewportSize({ width: 1440, height: 900 })
       }
