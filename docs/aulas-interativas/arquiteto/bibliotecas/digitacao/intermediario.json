@@ -1,0 +1,1070 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.digitacao",
+  "key": "digitacao-arquiteto-intermediario",
+  "contentVersion": 1,
+  "library": {
+    "slug": "digitacao-arquiteto-intermediario",
+    "title": "Digitação · Arquiteto · Intermediário",
+    "description": "Digite as expressões que ajudam a dimensionar o projeto.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Uma reforma no papel",
+      "invitation": "Digite as expressões que ajudam a dimensionar o projeto.",
+      "label": "Digitação · 2 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.digitacao",
+      "key": "aq.digitacao.2.1",
+      "contentVersion": 1,
+      "content": {
+        "title": "Cotas da planta",
+        "description": "Registrar dimensões e rótulos com precisão.",
+        "objectives": [
+          {
+            "key": "digitar",
+            "observableResult": "Registrar dimensões e rótulos com precisão.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Digitar a sequência 1 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Digitar a sequência 2 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Digitar a sequência 3 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF69LP56",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que a pessoa mostre como digitou a primeira sequência. Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha."
+        ],
+        "professionalGuidance": [
+          "Observe a ordem dos toques nas três tentativas. Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha.",
+          "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
+        ],
+        "variants": [
+          {
+            "key": "digitar",
+            "title": "Praticar no teclado",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Digitar cada sequência, conferir e corrigir quando necessário.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Teclado na tela com indicação da próxima tecla.",
+              "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha."
+            ],
+            "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Cotas da planta",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-aq-b-2-1-1",
+                      "band": "arquiteto",
+                      "title": "Cotas da planta",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Copie o modelo",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 1,
+                        "phrase": "Porta: 2 m"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-aq-b-2-1-1",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "Porta: 2 m"]],
+                      "explanation": "Você digitou “Porta: 2 m” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "aq.digitacao.2.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.digitacao.2.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Cotas da planta",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-aq-b-2-1-2",
+                      "band": "arquiteto",
+                      "title": "Cotas da planta",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Copie o modelo",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 2,
+                        "phrase": "Muro: 15 m"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-aq-b-2-1-2",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "Muro: 15 m"]],
+                      "explanation": "Você digitou “Muro: 15 m” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "aq.digitacao.2.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.digitacao.2.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Cotas da planta",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-aq-b-2-1-3",
+                      "band": "arquiteto",
+                      "title": "Cotas da planta",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Copie o modelo",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 3,
+                        "phrase": "Passagem: 1,5 m"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-aq-b-2-1-3",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "Passagem: 1,5 m"]],
+                      "explanation": "Você digitou “Passagem: 1,5 m” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "aq.digitacao.2.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.digitacao.2.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Cotas da planta",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com indicação visual e correção por tecla. Registrar dimensões e rótulos com precisão.",
+              "objective": "Registrar dimensões e rótulos com precisão.",
+              "prerequisites": ["Ter praticado o nível Básico."],
+              "supports": [
+                "Teclado na tela com indicação da próxima tecla.",
+                "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "digitacao",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.digitacao",
+          "sourceKey": "aq.digitacao.2.1",
+          "skillKeys": ["pc-codigos-maquinas"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["digitacao-arquiteto"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 8,
+            "to": 9
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.digitacao",
+      "key": "aq.digitacao.2.2",
+      "contentVersion": 1,
+      "content": {
+        "title": "Sinais de cálculo",
+        "description": "Usar operadores e igualdade no teclado.",
+        "objectives": [
+          {
+            "key": "digitar",
+            "observableResult": "Usar operadores e igualdade no teclado.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Digitar a sequência 1 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Digitar a sequência 2 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Digitar a sequência 3 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF69LP56",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que a pessoa mostre como digitou a primeira sequência. Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual."
+        ],
+        "professionalGuidance": [
+          "Observe a ordem dos toques nas três tentativas. Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
+          "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
+        ],
+        "variants": [
+          {
+            "key": "digitar",
+            "title": "Praticar no teclado",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Digitar cada sequência, conferir e corrigir quando necessário.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Teclado na tela com indicação da próxima tecla.",
+              "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual."
+            ],
+            "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Sinais de cálculo",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-aq-b-2-2-1",
+                      "band": "arquiteto",
+                      "title": "Sinais de cálculo",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Copie o modelo",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 1,
+                        "phrase": "2 + 9 = 11"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-aq-b-2-2-1",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "2 + 9 = 11"]],
+                      "explanation": "Você digitou “2 + 9 = 11” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "aq.digitacao.2.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.digitacao.2.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Sinais de cálculo",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-aq-b-2-2-2",
+                      "band": "arquiteto",
+                      "title": "Sinais de cálculo",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Copie o modelo",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 2,
+                        "phrase": "5 * 7 = 35"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-aq-b-2-2-2",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "5 * 7 = 35"]],
+                      "explanation": "Você digitou “5 * 7 = 35” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "aq.digitacao.2.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.digitacao.2.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Sinais de cálculo",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-aq-b-2-2-3",
+                      "band": "arquiteto",
+                      "title": "Sinais de cálculo",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Copie o modelo",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 3,
+                        "phrase": "36 / 6 = 6"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-aq-b-2-2-3",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "36 / 6 = 6"]],
+                      "explanation": "Você digitou “36 / 6 = 6” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "aq.digitacao.2.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.digitacao.2.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Sinais de cálculo",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com indicação visual e correção por tecla. Usar operadores e igualdade no teclado.",
+              "objective": "Usar operadores e igualdade no teclado.",
+              "prerequisites": ["Ter praticado o nível Básico."],
+              "supports": [
+                "Teclado na tela com indicação da próxima tecla.",
+                "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "digitacao",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.digitacao",
+          "sourceKey": "aq.digitacao.2.2",
+          "skillKeys": ["pc-codigos-maquinas"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["digitacao-arquiteto"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 8,
+            "to": 9
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.digitacao",
+      "key": "aq.digitacao.2.3",
+      "contentVersion": 1,
+      "content": {
+        "title": "Perímetro",
+        "description": "Manter os pares de parênteses e a ordem dos sinais.",
+        "objectives": [
+          {
+            "key": "digitar",
+            "observableResult": "Manter os pares de parênteses e a ordem dos sinais.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Digitar a sequência 1 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Digitar a sequência 2 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Digitar a sequência 3 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF69LP56",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que a pessoa mostre como digitou a primeira sequência. Observe onde a soma termina. Feche o parêntese antes de continuar a expressão."
+        ],
+        "professionalGuidance": [
+          "Observe a ordem dos toques nas três tentativas. Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
+          "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
+        ],
+        "variants": [
+          {
+            "key": "digitar",
+            "title": "Praticar no teclado",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Digitar cada sequência, conferir e corrigir quando necessário.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Teclado na tela com indicação da próxima tecla.",
+              "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão."
+            ],
+            "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Perímetro",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-aq-b-2-3-1",
+                      "band": "arquiteto",
+                      "title": "Perímetro",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Copie o modelo",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 1,
+                        "phrase": "(5 + 6)"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-aq-b-2-3-1",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "(5 + 6)"]],
+                      "explanation": "Você digitou “(5 + 6)” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "aq.digitacao.2.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.digitacao.2.3:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Perímetro",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-aq-b-2-3-2",
+                      "band": "arquiteto",
+                      "title": "Perímetro",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Copie o modelo",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 2,
+                        "phrase": "2 * (5 + 6)"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-aq-b-2-3-2",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "2 * (5 + 6)"]],
+                      "explanation": "Você digitou “2 * (5 + 6)” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "aq.digitacao.2.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.digitacao.2.3:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Perímetro",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-aq-b-2-3-3",
+                      "band": "arquiteto",
+                      "title": "Perímetro",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Copie o modelo",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 3,
+                        "phrase": "2 * (5 + 6) = 22"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-aq-b-2-3-3",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "2 * (5 + 6) = 22"]],
+                      "explanation": "Você digitou “2 * (5 + 6) = 22” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "aq.digitacao.2.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.digitacao.2.3:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Perímetro",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com indicação visual e correção por tecla. Manter os pares de parênteses e a ordem dos sinais.",
+              "objective": "Manter os pares de parênteses e a ordem dos sinais.",
+              "prerequisites": ["Ter praticado o nível Básico."],
+              "supports": [
+                "Teclado na tela com indicação da próxima tecla.",
+                "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "digitacao",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.digitacao",
+          "sourceKey": "aq.digitacao.2.3",
+          "skillKeys": ["pc-codigos-maquinas"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["digitacao-arquiteto"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 8,
+            "to": 9
+          }
+        }
+      }
+    }
+  ]
+}

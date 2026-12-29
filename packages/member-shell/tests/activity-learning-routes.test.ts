@@ -407,3 +407,49 @@ describe('a questão explicada e a nota do item c (2ª fase da OBMEP do Inventor
     expect(await refused.text()).not.toContain('detalhe')
   })
 })
+
+test('simulados do mapa recuperam um 503 transitório na mesma biblioteca e no mesmo orçamento', async () => {
+  const libraryId = randomUUID()
+  const req = request(`?libraryId=${libraryId}`)
+  const waits: number[] = []
+  const routes = createActivityLearningRoutes({
+    session: { getSession: async () => student },
+    gateway: async (path, options) => {
+      expect(path).toBe('/members/activity-assessments')
+      expect(options.method).toBe('GET')
+      expect(options.query).toEqual({ libraryId })
+      expect(options.signal).toBe(req.signal)
+      waits.push(options.timeoutMs)
+      return waits.length === 1
+        ? { status: 503, body: null }
+        : { status: 200, body: { items: [], next: null } }
+    },
+  })
+  const response = await routes.candidates.GET(req)
+  expect(response.status).toBe(200)
+  expect(response.headers.get('cache-control')).toBe('private, no-store')
+  expect(await response.json()).toEqual({ items: [], next: null })
+  expect(waits).toHaveLength(2)
+  expect(waits[1]).toBeLessThanOrEqual(5500)
+})
+
+test('recusas, espera explícita e relatórios não repetem a consulta', async () => {
+  for (const [route, status, retryAfter] of [
+    ['candidates', 403, undefined],
+    ['candidates', 429, undefined],
+    ['candidates', 503, '2'],
+    ['mine', 503, undefined],
+  ] as const) {
+    let calls = 0
+    const routes = createActivityLearningRoutes({
+      session: { getSession: async () => student },
+      gateway: async () => {
+        calls++
+        return { status, body: null, retryAfter }
+      },
+    })
+    const query = route === 'mine' ? '' : `?libraryId=${randomUUID()}`
+    expect((await routes[route].GET(request(query))).status).toBe(status)
+    expect(calls).toBe(1)
+  }
+})

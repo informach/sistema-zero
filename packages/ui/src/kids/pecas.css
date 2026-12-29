@@ -8738,9 +8738,14 @@
     font-size: var(--fx-apoio);
     line-height: 1.3;
   }
-  /* Reservar as duas linhas de faixa e liga mesmo antes da primeira classificação. */
-  [data-band]:not([data-band="explorador"]) .kz-menu__topo > div {
-    min-height: calc(var(--fx-secao) * 1.1 + var(--fx-texto) * 2.7);
+  /* O resumo reserva a segunda linha para a classificação do perfil. */
+  .kz-menu__topo > div:has(> .kz-menu__resumo) {
+    font-size: var(--fx-texto);
+    line-height: 1.35;
+  }
+  .kz-menu__resumo {
+    font-size: var(--fx-apoio);
+    color: var(--sz-menu-text);
   }
   .kz-menu__topo > div > p {
     color: var(--sz-menu-text);

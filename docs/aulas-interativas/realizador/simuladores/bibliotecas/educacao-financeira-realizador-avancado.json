@@ -1,0 +1,1948 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.educacao-financeira",
+  "key": "educacao-financeira-realizador-avancado",
+  "contentVersion": 3,
+  "library": {
+    "slug": "educacao-financeira-realizador-avancado",
+    "title": "Educação financeira · Realizador · Avançado",
+    "description": "48 atividades para investigar escolhas financeiras. Três estrelas por atividade, com demonstrações, caderno e comparação de resultados.",
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Decisões Grandes",
+      "invitation": "Crédito, imposto e risco: refaça a conta antes de assinar.",
+      "label": "Educação financeira · 3 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "rl.lab.2.2.0",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 1 · Entrega e cupom",
+        "description": "Preço final, cupom, frete, taxas, imposto, margem e direito de desistir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Comparar o que sai do bolso no fim, e não o preço da vitrine.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"O imposto por dentro\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"A margem da cesta\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Desistir da compra\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "planejar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT101",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Na próxima compra pela internet, anote o preço da vitrine e o preço final."
+        ],
+        "professionalGuidance": [
+          "Rodada 1: O imposto por dentro. A nota diz: “imposto, 20% do preço”. O preço é R$ 100. Descubra quanto o imposto é do produto sem ele. → São os mesmos R$ 20: 20% de 100 e 25% de 80. Subir 25% e cair 20% levam ao mesmo lugar. Pergunte sempre: por cento de quê?",
+          "Rodada 2: A margem da cesta. A cesta custa R$ 72 para a cooperativa. Ela quer que 20% do preço de venda sobre. Compare dois jeitos de pôr o preço. → Se 20% do preço é margem, o custo é 80%: 72 ÷ 0,8 = R$ 90. Somar 20% ao custo daria R$ 86,40, e faltaria dinheiro no fim do mês.",
+          "Rodada 3: Desistir da compra. Você comprou um ventilador pela internet e desistiu 5 dias depois de receber. Veja o que volta e compare com a loja da rua. → O site devolve R$ 205, com a entrega. Na loja da rua, a troca sem defeito é combinada com ela. Com defeito, a garantia vale nos dois casos."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O imposto por dentro",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A nota diz: “imposto, 20% do preço”. O preço é R$ 100. Descubra quanto o imposto é do produto sem ele.",
+                    "hints": ["A mesma quantia em reais muda de porcentagem quando a base muda."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-0-0",
+                      "band": "realizador",
+                      "title": "O imposto por dentro",
+                      "goal": "A nota diz: “imposto, 20% do preço”. O preço é R$ 100. Descubra quanto o imposto é do produto sem ele.",
+                      "help": "A mesma quantia em reais muda de porcentagem quando a base muda.",
+                      "apps": ["Mercado", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O imposto é quantos por cento do produto sem ele?",
+                          "choices": ["20%", "25%", "80%"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Sem o imposto, o preço cairia quantos por cento?",
+                          "choices": ["20%", "25%", "100%"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ver o total de A",
+                          "app": "Mercado",
+                          "say": "Toque no carrinho A para ver o total.",
+                          "tip": "O total soma todas as linhas, com o frete e o desconto.",
+                          "done": [
+                            {
+                              "key": "somou:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Ver o total de B",
+                          "app": "Mercado",
+                          "say": "Agora abra o carrinho B e compare com o que você já viu.",
+                          "tip": "O total soma todas as linhas, com o frete e o desconto.",
+                          "done": [
+                            {
+                              "key": "somou:0"
+                            },
+                            {
+                              "key": "somou:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Compare os totais e responda embaixo. São duas perguntas.",
+                          "tip": "Divida os R$ 20 pelo valor do carrinho A.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "carrinhos",
+                        "nome": "Carrinho",
+                        "lojas": [
+                          {
+                            "linhas": [
+                              {
+                                "nome": "Preço na nota",
+                                "valor": 100
+                              },
+                              {
+                                "nome": "Imposto dentro do preço",
+                                "porcento": -20
+                              }
+                            ]
+                          },
+                          {
+                            "linhas": [
+                              {
+                                "nome": "Produto sem imposto",
+                                "valor": 80
+                              },
+                              {
+                                "nome": "Imposto",
+                                "valor": 20
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-0-0",
+                      "rules": [
+                        {
+                          "key": "somou:0",
+                          "accept": ["sim"],
+                          "hint": "Falta ver o total do carrinho A."
+                        },
+                        {
+                          "key": "somou:1",
+                          "accept": ["sim"],
+                          "hint": "Falta ver o total do carrinho B."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["25%"],
+                          "hint": "Divida os R$ 20 pelo valor do carrinho A.",
+                          "when": [
+                            {
+                              "is": "20%",
+                              "say": "Vinte por cento é sobre o preço cheio. A base agora é menor."
+                            },
+                            {
+                              "is": "80%",
+                              "say": "Oitenta é o produto, em reais."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["20%"],
+                          "hint": "A queda conta a partir de R$ 100.",
+                          "when": [
+                            {
+                              "is": "25%",
+                              "say": "Vinte e cinco por cento é a volta, de 80 para 100."
+                            },
+                            {
+                              "is": "100%",
+                              "say": "Isso deixaria o produto de graça."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["produto", "0"],
+                        ["produto", "1"],
+                        ["campo:fim", "25%"],
+                        ["campo:p1", "20%"]
+                      ],
+                      "explanation": "São os mesmos R$ 20: 20% de 100 e 25% de 80. Subir 25% e cair 20% levam ao mesmo lugar. Pergunte sempre: por cento de quê?"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "rl:lab:2-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.2.2.0:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "A margem da cesta",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A cesta custa R$ 72 para a cooperativa. Ela quer que 20% do preço de venda sobre. Compare dois jeitos de pôr o preço.",
+                    "hints": ["Vinte por cento do custo é diferente de 20% do preço."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-0-1",
+                      "band": "realizador",
+                      "title": "A margem da cesta",
+                      "goal": "A cesta custa R$ 72 para a cooperativa. Ela quer que 20% do preço de venda sobre. Compare dois jeitos de pôr o preço.",
+                      "help": "Vinte por cento do custo é diferente de 20% do preço.",
+                      "apps": ["Mercado", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Em qual a margem é 20% do preço de venda?",
+                          "choices": ["No carrinho A", "No carrinho B", "Nos dois"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Pela mesma regra, qual é o preço de algo que custa R$ 40?",
+                          "choices": ["R$ 48", "R$ 50", "R$ 60"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ver o total de A",
+                          "app": "Mercado",
+                          "say": "Toque no carrinho A para ver o total.",
+                          "tip": "O total soma todas as linhas, com o frete e o desconto.",
+                          "done": [
+                            {
+                              "key": "somou:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Ver o total de B",
+                          "app": "Mercado",
+                          "say": "Agora abra o carrinho B e compare com o que você já viu.",
+                          "tip": "O total soma todas as linhas, com o frete e o desconto.",
+                          "done": [
+                            {
+                              "key": "somou:0"
+                            },
+                            {
+                              "key": "somou:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Compare os totais e responda embaixo. São duas perguntas.",
+                          "tip": "Divida o que sobra pelo total de cada carrinho.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "carrinhos",
+                        "nome": "Carrinho",
+                        "lojas": [
+                          {
+                            "linhas": [
+                              {
+                                "nome": "Custo",
+                                "valor": 72
+                              },
+                              {
+                                "nome": "Mais 20% do custo",
+                                "porcento": 20
+                              }
+                            ]
+                          },
+                          {
+                            "linhas": [
+                              {
+                                "nome": "Custo",
+                                "valor": 72
+                              },
+                              {
+                                "nome": "Margem",
+                                "valor": 18
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-0-1",
+                      "rules": [
+                        {
+                          "key": "somou:0",
+                          "accept": ["sim"],
+                          "hint": "Falta ver o total do carrinho A."
+                        },
+                        {
+                          "key": "somou:1",
+                          "accept": ["sim"],
+                          "hint": "Falta ver o total do carrinho B."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["No carrinho B"],
+                          "hint": "Divida o que sobra pelo total de cada carrinho.",
+                          "when": [
+                            {
+                              "is": "No carrinho A",
+                              "say": "Em A sobram R$ 14,40 de R$ 86,40: quase 17%."
+                            },
+                            {
+                              "is": "Nos dois",
+                              "say": "Os totais são diferentes. Só em um deles a conta fecha."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["R$ 50"],
+                          "hint": "O custo é 80% do preço. Divida por 0,8.",
+                          "when": [
+                            {
+                              "is": "R$ 48",
+                              "say": "Você pôs 20% sobre o custo."
+                            },
+                            {
+                              "is": "R$ 60",
+                              "say": "Aí a margem seria um terço do preço."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["produto", "0"],
+                        ["produto", "1"],
+                        ["campo:fim", "No carrinho B"],
+                        ["campo:p1", "R$ 50"]
+                      ],
+                      "explanation": "Se 20% do preço é margem, o custo é 80%: 72 ÷ 0,8 = R$ 90. Somar 20% ao custo daria R$ 86,40, e faltaria dinheiro no fim do mês."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "rl:lab:2-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.2.2.0:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Desistir da compra",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Você comprou um ventilador pela internet e desistiu 5 dias depois de receber. Veja o que volta e compare com a loja da rua.",
+                    "hints": [
+                      "Fora da loja, a lei dá 7 dias para desistir, sem explicar o motivo."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-0-2",
+                      "band": "realizador",
+                      "title": "Desistir da compra",
+                      "goal": "Você comprou um ventilador pela internet e desistiu 5 dias depois de receber. Veja o que volta e compare com a loja da rua.",
+                      "help": "Fora da loja, a lei dá 7 dias para desistir, sem explicar o motivo.",
+                      "apps": ["Mercado", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quanto o site precisa devolver?",
+                          "choices": ["R$ 155", "R$ 180", "R$ 205"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "E se a compra fosse na loja da rua, sem defeito?",
+                          "choices": [
+                            "Depende da regra da loja",
+                            "A lei dá os mesmos 7 dias",
+                            "Nunca dá para trocar"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ver o total de A",
+                          "app": "Mercado",
+                          "say": "Toque na loja A para ver o total.",
+                          "tip": "O total soma todas as linhas, com o frete e o desconto.",
+                          "done": [
+                            {
+                              "key": "somou:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Ver o total de B",
+                          "app": "Mercado",
+                          "say": "Agora abra a loja B e compare com o que você já viu.",
+                          "tip": "O total soma todas as linhas, com o frete e o desconto.",
+                          "done": [
+                            {
+                              "key": "somou:0"
+                            },
+                            {
+                              "key": "somou:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Compare os totais e responda embaixo. São duas perguntas.",
+                          "tip": "A devolução inclui tudo o que você pagou na compra.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "carrinhos",
+                        "nome": "Loja",
+                        "lojas": [
+                          {
+                            "linhas": [
+                              {
+                                "nome": "Ventilador, no site",
+                                "valor": 180
+                              },
+                              {
+                                "nome": "Entrega",
+                                "valor": 25
+                              }
+                            ]
+                          },
+                          {
+                            "linhas": [
+                              {
+                                "nome": "Ventilador, na rua",
+                                "valor": 190
+                              },
+                              {
+                                "nome": "Entrega",
+                                "valor": 0
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-0-2",
+                      "rules": [
+                        {
+                          "key": "somou:0",
+                          "accept": ["sim"],
+                          "hint": "Falta ver o total da loja A."
+                        },
+                        {
+                          "key": "somou:1",
+                          "accept": ["sim"],
+                          "hint": "Falta ver o total da loja B."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["R$ 205"],
+                          "hint": "A devolução inclui tudo o que você pagou na compra.",
+                          "when": [
+                            {
+                              "is": "R$ 155",
+                              "say": "Você tirou a entrega do preço. Ela também foi paga por você."
+                            },
+                            {
+                              "is": "R$ 180",
+                              "say": "Falta a entrega. Ela volta junto."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["Depende da regra da loja"],
+                          "hint": "Na loja, você viu e testou antes de pagar.",
+                          "when": [
+                            {
+                              "is": "A lei dá os mesmos 7 dias",
+                              "say": "Os 7 dias valem para compra feita fora da loja."
+                            },
+                            {
+                              "is": "Nunca dá para trocar",
+                              "say": "Muitas lojas trocam. Pergunte antes e peça por escrito."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["produto", "0"],
+                        ["produto", "1"],
+                        ["campo:fim", "R$ 205"],
+                        ["campo:p1", "Depende da regra da loja"]
+                      ],
+                      "explanation": "O site devolve R$ 205, com a entrega. Na loja da rua, a troca sem defeito é combinada com ela. Com defeito, a garantia vale nos dois casos."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "rl:lab:2-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.2.2.0:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Entrega e cupom",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Comparar o que sai do bolso no fim, e não o preço da vitrine.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "rl.lab.2.2.0",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "rl.lab.2.2.1",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 2 · À vista ou a prazo",
+        "description": "Parcelas, entrada, juro composto, quitação, limite do mês e custo total.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Achar o custo de dividir um pagamento e decidir se vale para o seu caso.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"A tarifa escondida\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Guardar ou financiar?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Parcelar e aplicar\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "planejar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Pegue uma compra parcelada sua. Quanto ela custaria à vista?"],
+        "professionalGuidance": [
+          "Rodada 1: A tarifa escondida. Dois empréstimos de R$ 1.000 por 4 meses, com juro simples. A cobra 2% ao mês e uma tarifa de R$ 120. B cobra 3% e nenhuma tarifa. → Em 4 meses, A devolve R$ 1.200 e B, R$ 1.120. Peça sempre o Custo Efetivo Total, o CET: ele junta juro, tarifa e seguro.",
+          "Rodada 2: Guardar ou financiar?. A moto custa R$ 12.000. Dá para guardar R$ 1.500 por mês ou financiar em 12 parcelas de R$ 1.250. Descubra em que mês dá para comprar à vista. → Guardando, 8 meses. Financiando, R$ 15.000. Se a moto trabalha e paga os R$ 3.000, vale. Se é só pressa, fica cara.",
+          "Rodada 3: Parcelar e aplicar. A compra custa R$ 1.200. Dá para pagar à vista com 5% de desconto ou em 4 vezes iguais, com o dinheiro rendendo R$ 18 enquanto isso. → O desconto vale R$ 60, e aplicar rende R$ 18. À vista ganha. Sem desconto, parcelar sem juros e deixar o dinheiro rendendo seria melhor."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A tarifa escondida",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Dois empréstimos de R$ 1.000 por 4 meses, com juro simples. A cobra 2% ao mês e uma tarifa de R$ 120. B cobra 3% e nenhuma tarifa.",
+                    "hints": [
+                      "O custo total junta juro e tarifas. A taxa menor pode esconder uma tarifa."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-1-0",
+                      "band": "realizador",
+                      "title": "A tarifa escondida",
+                      "goal": "Dois empréstimos de R$ 1.000 por 4 meses, com juro simples. A cobra 2% ao mês e uma tarifa de R$ 120. B cobra 3% e nenhuma tarifa.",
+                      "help": "O custo total junta juro e tarifas. A taxa menor pode esconder uma tarifa.",
+                      "apps": ["Mercado", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual custa menos em 4 meses?",
+                          "choices": [
+                            "B, R$ 80 a menos",
+                            "A, porque a taxa é menor",
+                            "Os dois custam igual"
+                          ]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Com que prazo os dois custariam igual?",
+                          "choices": ["6 meses", "8 meses", "12 meses"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ver o total de A",
+                          "app": "Mercado",
+                          "say": "Toque no carrinho A para ver o total.",
+                          "tip": "O total soma todas as linhas, com o frete e o desconto.",
+                          "done": [
+                            {
+                              "key": "somou:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Ver o total de B",
+                          "app": "Mercado",
+                          "say": "Agora abra o carrinho B e compare com o que você já viu.",
+                          "tip": "O total soma todas as linhas, com o frete e o desconto.",
+                          "done": [
+                            {
+                              "key": "somou:0"
+                            },
+                            {
+                              "key": "somou:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Compare os totais e responda embaixo. São duas perguntas.",
+                          "tip": "Compare os dois totais, com a tarifa.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "carrinhos",
+                        "nome": "Carrinho",
+                        "lojas": [
+                          {
+                            "linhas": [
+                              {
+                                "nome": "Empréstimo",
+                                "valor": 1000
+                              },
+                              {
+                                "nome": "Tarifa de abertura",
+                                "valor": 120
+                              },
+                              {
+                                "nome": "Juro de 4 meses",
+                                "porcento": 8
+                              }
+                            ]
+                          },
+                          {
+                            "linhas": [
+                              {
+                                "nome": "Empréstimo",
+                                "valor": 1000
+                              },
+                              {
+                                "nome": "Tarifa de abertura",
+                                "valor": 0
+                              },
+                              {
+                                "nome": "Juro de 4 meses",
+                                "porcento": 12
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-1-0",
+                      "rules": [
+                        {
+                          "key": "somou:0",
+                          "accept": ["sim"],
+                          "hint": "Falta ver o total do carrinho A."
+                        },
+                        {
+                          "key": "somou:1",
+                          "accept": ["sim"],
+                          "hint": "Falta ver o total do carrinho B."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["B, R$ 80 a menos"],
+                          "hint": "Compare os dois totais, com a tarifa.",
+                          "when": [
+                            {
+                              "is": "A, porque a taxa é menor",
+                              "say": "A taxa é menor, mas a tarifa de R$ 120 entra na conta."
+                            },
+                            {
+                              "is": "Os dois custam igual",
+                              "say": "Os totais são 1.200 e 1.120."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["12 meses"],
+                          "hint": "Todo mês, B cobra R$ 10 a mais de juro. Quantos meses pagam a tarifa?",
+                          "when": [
+                            {
+                              "is": "6 meses",
+                              "say": "Em 6 meses, A custaria 240, e B, 180."
+                            },
+                            {
+                              "is": "8 meses",
+                              "say": "Em 8 meses, A custaria 280, e B, 240."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["produto", "0"],
+                        ["produto", "1"],
+                        ["campo:fim", "B, R$ 80 a menos"],
+                        ["campo:p1", "12 meses"]
+                      ],
+                      "explanation": "Em 4 meses, A devolve R$ 1.200 e B, R$ 1.120. Peça sempre o Custo Efetivo Total, o CET: ele junta juro, tarifa e seguro."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "rl:lab:2-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.2.2.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Guardar ou financiar?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A moto custa R$ 12.000. Dá para guardar R$ 1.500 por mês ou financiar em 12 parcelas de R$ 1.250. Descubra em que mês dá para comprar à vista.",
+                    "hints": [
+                      "Financiar entrega a moto hoje. Guardar entrega mais barato, depois."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-1-1",
+                      "band": "realizador",
+                      "title": "Guardar ou financiar?",
+                      "goal": "A moto custa R$ 12.000. Dá para guardar R$ 1.500 por mês ou financiar em 12 parcelas de R$ 1.250. Descubra em que mês dá para comprar à vista.",
+                      "help": "Financiar entrega a moto hoje. Guardar entrega mais barato, depois.",
+                      "apps": ["Banco", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quanto a moto financiada custa a mais?",
+                          "choices": ["R$ 1.250", "R$ 3.000", "R$ 15.000"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Quando financiar pode compensar?",
+                          "choices": [
+                            "Se a moto render mais de R$ 3.000 enquanto isso",
+                            "Sempre, porque ela chega hoje",
+                            "Se a parcela for pequena"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Achar o mês",
+                          "app": "Banco",
+                          "say": "Em Banco, avance os meses até o dinheiro chegar ao preço da moto.",
+                          "tip": "A linha do gráfico marca o preço.",
+                          "done": [
+                            {
+                              "key": "periodos"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia o valor e responda embaixo. São duas perguntas.",
+                          "tip": "Ache o total das 12 parcelas e compare com o preço.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "periodos",
+                        "nome": "Meses",
+                        "max": 12,
+                        "inicio": 0,
+                        "conta": {
+                          "tipo": "soma",
+                          "valor": 1500
+                        },
+                        "rotulo": "Guardado",
+                        "linha": {
+                          "valor": 12000,
+                          "nome": "Moto: 12.000"
+                        }
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-1-1",
+                      "rules": [
+                        {
+                          "key": "periodos",
+                          "accept": ["8"],
+                          "hint": "Procure o primeiro mês em que o dinheiro alcança o preço da moto."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["R$ 3.000"],
+                          "hint": "Ache o total das 12 parcelas e compare com o preço.",
+                          "when": [
+                            {
+                              "is": "R$ 1.250",
+                              "say": "Esse é o valor de uma parcela."
+                            },
+                            {
+                              "is": "R$ 15.000",
+                              "say": "Esse é o total financiado. A pergunta é a diferença."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["Se a moto render mais de R$ 3.000 enquanto isso"],
+                          "hint": "O que uma moto hoje pode trazer que uma moto daqui a 8 meses não traz?",
+                          "when": [
+                            {
+                              "is": "Sempre, porque ela chega hoje",
+                              "say": "Chegar hoje custa R$ 3.000. Só vale se ela trouxer mais."
+                            },
+                            {
+                              "is": "Se a parcela for pequena",
+                              "say": "Parcela pequena costuma ser prazo maior, com mais juro."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["periodos", "8"],
+                        ["campo:fim", "R$ 3.000"],
+                        ["campo:p1", "Se a moto render mais de R$ 3.000 enquanto isso"]
+                      ],
+                      "explanation": "Guardando, 8 meses. Financiando, R$ 15.000. Se a moto trabalha e paga os R$ 3.000, vale. Se é só pressa, fica cara."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "rl:lab:2-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.2.2.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parcelar e aplicar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A compra custa R$ 1.200. Dá para pagar à vista com 5% de desconto ou em 4 vezes iguais, com o dinheiro rendendo R$ 18 enquanto isso.",
+                    "hints": ["O que rende abate do preço. O desconto também."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-1-2",
+                      "band": "realizador",
+                      "title": "Parcelar e aplicar",
+                      "goal": "A compra custa R$ 1.200. Dá para pagar à vista com 5% de desconto ou em 4 vezes iguais, com o dinheiro rendendo R$ 18 enquanto isso.",
+                      "help": "O que rende abate do preço. O desconto também.",
+                      "apps": ["Mercado", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual sai melhor?",
+                          "choices": [
+                            "À vista, R$ 42 a menos",
+                            "Parcelar, porque rende",
+                            "Dá no mesmo"
+                          ]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Com que desconto à vista os dois empatam?",
+                          "choices": ["1,5%", "3%", "18%"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ver o total de A",
+                          "app": "Mercado",
+                          "say": "Toque no carrinho A para ver o total.",
+                          "tip": "O total soma todas as linhas, com o frete e o desconto.",
+                          "done": [
+                            {
+                              "key": "somou:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Ver o total de B",
+                          "app": "Mercado",
+                          "say": "Agora abra o carrinho B e compare com o que você já viu.",
+                          "tip": "O total soma todas as linhas, com o frete e o desconto.",
+                          "done": [
+                            {
+                              "key": "somou:0"
+                            },
+                            {
+                              "key": "somou:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Compare os totais e responda embaixo. São duas perguntas.",
+                          "tip": "Compare os dois totais.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "carrinhos",
+                        "nome": "Carrinho",
+                        "lojas": [
+                          {
+                            "linhas": [
+                              {
+                                "nome": "Preço",
+                                "valor": 1200
+                              },
+                              {
+                                "nome": "Desconto à vista",
+                                "porcento": -5
+                              }
+                            ]
+                          },
+                          {
+                            "linhas": [
+                              {
+                                "nome": "Quatro parcelas",
+                                "valor": 1200
+                              },
+                              {
+                                "nome": "Rendimento do dinheiro",
+                                "valor": -18
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-1-2",
+                      "rules": [
+                        {
+                          "key": "somou:0",
+                          "accept": ["sim"],
+                          "hint": "Falta ver o total do carrinho A."
+                        },
+                        {
+                          "key": "somou:1",
+                          "accept": ["sim"],
+                          "hint": "Falta ver o total do carrinho B."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["À vista, R$ 42 a menos"],
+                          "hint": "Compare os dois totais.",
+                          "when": [
+                            {
+                              "is": "Parcelar, porque rende",
+                              "say": "Rende R$ 18, e o desconto à vista é de R$ 60."
+                            },
+                            {
+                              "is": "Dá no mesmo",
+                              "say": "Os totais são 1.140 e 1.182."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["1,5%"],
+                          "hint": "O desconto precisa valer os mesmos R$ 18. Que parte de 1.200 é isso?",
+                          "when": [
+                            {
+                              "is": "3%",
+                              "say": "Três por cento são R$ 36, o dobro do rendimento."
+                            },
+                            {
+                              "is": "18%",
+                              "say": "Dezoito é o rendimento em reais."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["produto", "0"],
+                        ["produto", "1"],
+                        ["campo:fim", "À vista, R$ 42 a menos"],
+                        ["campo:p1", "1,5%"]
+                      ],
+                      "explanation": "O desconto vale R$ 60, e aplicar rende R$ 18. À vista ganha. Sem desconto, parcelar sem juros e deixar o dinheiro rendendo seria melhor."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "rl:lab:2-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.2.2.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "À vista ou a prazo",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Achar o custo de dividir um pagamento e decidir se vale para o seu caso.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "rl.lab.2.2.1",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "rl.lab.2.2.2",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 3 · Aplicar e resgatar",
+        "description": "Resultado, taxa, reserva, inflação, risco, golpe e prazo de uma aplicação.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Seguir o dinheiro do começo ao fim e perguntar por taxa, prazo e risco.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Dividir o risco\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"A promessa da pirâmide\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Sair antes do prazo\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "planejar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT106",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Quantos meses de gasto a sua reserva paga hoje?"],
+        "professionalGuidance": [
+          "Rodada 1: Dividir o risco. Dos R$ 6.000, metade foi para um título seguro e metade para ações. As ações caíram 10%. Siga o dinheiro. → Dividido, a perda foi de R$ 60. Tudo em ações, seria de R$ 600. Se elas subissem, dividir também diminuiria o ganho: é o preço da calma.",
+          "Rodada 2: A promessa da pirâmide. Convidaram você para um negócio: cada pessoa traz outras 5 e ganha com a entrada delas. A cidade tem 20.000 pessoas. Faça a conta. → A 7ª fase pediria 78.125 pessoas em uma cidade de 20.000. A conta sempre quebra, e a maioria fica no prejuízo. Pirâmide é crime.",
+          "Rodada 3: Sair antes do prazo. O título era para dois anos, mas surgiu uma conta e você vendeu depois de um. Siga o dinheiro e veja o que a pressa custou. → Entraram 40 e 950, contra 1.000: perda de R$ 10. O título era bom, e o prazo não combinava com a vida. Prazo é parte da escolha."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Dividir o risco",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Dos R$ 6.000, metade foi para um título seguro e metade para ações. As ações caíram 10%. Siga o dinheiro.",
+                    "hints": ["Compare com o que aconteceria se tudo estivesse nas ações."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-2-0",
+                      "band": "realizador",
+                      "title": "Dividir o risco",
+                      "goal": "Dos R$ 6.000, metade foi para um título seguro e metade para ações. As ações caíram 10%. Siga o dinheiro.",
+                      "help": "Compare com o que aconteceria se tudo estivesse nas ações.",
+                      "apps": ["Investimentos", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual foi o resultado?",
+                          "choices": ["Perda de R$ 60", "Perda de R$ 300", "Ganho de R$ 240"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Com tudo nas ações, de quanto seria a perda?",
+                          "choices": ["R$ 300", "R$ 600", "R$ 6.000"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Aplicação",
+                          "app": "Investimentos",
+                          "say": "Toque em Aplicação. Saem R$ 6.000.",
+                          "tip": "Os momentos seguem a ordem em que aconteceram.",
+                          "done": [
+                            {
+                              "key": "mes:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Título seguro",
+                          "app": "Investimentos",
+                          "say": "Toque em Título seguro. Entram R$ 3.240.",
+                          "tip": "Os momentos seguem a ordem em que aconteceram.",
+                          "done": [
+                            {
+                              "key": "mes:1"
+                            },
+                            {
+                              "key": "mes:2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Ações",
+                          "app": "Investimentos",
+                          "say": "Toque em Ações. Entram R$ 2.700.",
+                          "tip": "Os momentos seguem a ordem em que aconteceram.",
+                          "done": [
+                            {
+                              "key": "mes:1"
+                            },
+                            {
+                              "key": "mes:2"
+                            },
+                            {
+                              "key": "mes:3"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "O caixa está completo. Responda embaixo. São duas perguntas.",
+                          "tip": "Some o que voltou das duas partes e compare com R$ 6.000.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "momentos",
+                        "itens": [
+                          {
+                            "nome": "Aplicação",
+                            "valor": -6000
+                          },
+                          {
+                            "nome": "Título seguro",
+                            "valor": 3240
+                          },
+                          {
+                            "nome": "Ações",
+                            "valor": 2700
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-2-0",
+                      "rules": [
+                        {
+                          "key": "mes:1",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Aplicação."
+                        },
+                        {
+                          "key": "mes:2",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Título seguro."
+                        },
+                        {
+                          "key": "mes:3",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Ações."
+                        },
+                        {
+                          "key": "mes",
+                          "accept": ["3"],
+                          "hint": "Termine no último momento, ações, para ver o resultado."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Perda de R$ 60"],
+                          "hint": "Some o que voltou das duas partes e compare com R$ 6.000.",
+                          "when": [
+                            {
+                              "is": "Perda de R$ 300",
+                              "say": "Isso foi só nas ações. O título rendeu."
+                            },
+                            {
+                              "is": "Ganho de R$ 240",
+                              "say": "Isso foi só no título. As ações caíram."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["R$ 600"],
+                          "hint": "Ache 10% de tudo o que foi aplicado.",
+                          "when": [
+                            {
+                              "is": "R$ 300",
+                              "say": "Isso é 10% da metade."
+                            },
+                            {
+                              "is": "R$ 6.000",
+                              "say": "As ações caíram 10%. Elas não sumiram."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["mes", "1"],
+                        ["mes", "2"],
+                        ["mes", "3"],
+                        ["campo:fim", "Perda de R$ 60"],
+                        ["campo:p1", "R$ 600"]
+                      ],
+                      "explanation": "Dividido, a perda foi de R$ 60. Tudo em ações, seria de R$ 600. Se elas subissem, dividir também diminuiria o ganho: é o preço da calma."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "rl:lab:2-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.2.2.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "A promessa da pirâmide",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Convidaram você para um negócio: cada pessoa traz outras 5 e ganha com a entrada delas. A cidade tem 20.000 pessoas. Faça a conta.",
+                    "hints": [
+                      "Olhe de onde vem o dinheiro. Há um produto ou só gente nova entrando?"
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-2-1",
+                      "band": "realizador",
+                      "title": "A promessa da pirâmide",
+                      "goal": "Convidaram você para um negócio: cada pessoa traz outras 5 e ganha com a entrada delas. A cidade tem 20.000 pessoas. Faça a conta.",
+                      "help": "Olhe de onde vem o dinheiro. Há um produto ou só gente nova entrando?",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantas pessoas novas a 6ª fase precisa?",
+                          "choices": ["3.130", "6.250", "15.625"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "O que acontece na 7ª fase?",
+                          "choices": [
+                            "Falta gente na cidade",
+                            "Todos ganham",
+                            "O negócio fica estável"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Fazer o gráfico",
+                          "app": "Planilha",
+                          "say": "Toque em Gráfico de barras e compare o tamanho delas.",
+                          "tip": "O botão fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "grafico",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo. São duas perguntas.",
+                          "tip": "Cada pessoa da 5ª fase traz outras 5.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "Gente nova em cada fase",
+                        "colunas": ["Fase", "Pessoas"],
+                        "linhas": [
+                          {
+                            "nome": "1ª",
+                            "valores": [5]
+                          },
+                          {
+                            "nome": "2ª",
+                            "valores": [25]
+                          },
+                          {
+                            "nome": "3ª",
+                            "valores": [125]
+                          },
+                          {
+                            "nome": "4ª",
+                            "valores": [625]
+                          },
+                          {
+                            "nome": "5ª",
+                            "valores": [3125]
+                          }
+                        ],
+                        "coluna": 1,
+                        "comandos": ["grafico", "soma"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-2-1",
+                      "rules": [
+                        {
+                          "key": "grafico",
+                          "accept": ["2"],
+                          "hint": "Falta fazer o gráfico de barras."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["15.625"],
+                          "hint": "Cada pessoa da 5ª fase traz outras 5.",
+                          "when": [
+                            {
+                              "is": "3.130",
+                              "say": "Você somou 5. Cada pessoa traz 5."
+                            },
+                            {
+                              "is": "6.250",
+                              "say": "Você dobrou. Cada pessoa traz 5."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["Falta gente na cidade"],
+                          "hint": "Multiplique por 5 mais uma vez e compare com 20.000.",
+                          "when": [
+                            {
+                              "is": "Todos ganham",
+                              "say": "Quem entra por último paga e não acha ninguém para trazer."
+                            },
+                            {
+                              "is": "O negócio fica estável",
+                              "say": "Sem gente nova, não entra dinheiro. Ele para."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["grafico", "2"],
+                        ["campo:fim", "15.625"],
+                        ["campo:p1", "Falta gente na cidade"]
+                      ],
+                      "explanation": "A 7ª fase pediria 78.125 pessoas em uma cidade de 20.000. A conta sempre quebra, e a maioria fica no prejuízo. Pirâmide é crime."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "rl:lab:2-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.2.2.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Sair antes do prazo",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O título era para dois anos, mas surgiu uma conta e você vendeu depois de um. Siga o dinheiro e veja o que a pressa custou.",
+                    "hints": ["Antes do prazo, você vende pelo preço do dia. Ele pode ser menor."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-2-2",
+                      "band": "realizador",
+                      "title": "Sair antes do prazo",
+                      "goal": "O título era para dois anos, mas surgiu uma conta e você vendeu depois de um. Siga o dinheiro e veja o que a pressa custou.",
+                      "help": "Antes do prazo, você vende pelo preço do dia. Ele pode ser menor.",
+                      "apps": ["Investimentos", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual foi o resultado?",
+                          "choices": ["Perda de R$ 10", "Ganho de R$ 40", "Perda de R$ 50"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "O que perguntar antes de aplicar?",
+                          "choices": [
+                            "Quando posso tirar sem perder?",
+                            "Quem mais aplicou?",
+                            "Qual é a cor do aplicativo?"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Aplicação",
+                          "app": "Investimentos",
+                          "say": "Toque em Aplicação. Saem R$ 1.000.",
+                          "tip": "Os momentos seguem a ordem em que aconteceram.",
+                          "done": [
+                            {
+                              "key": "mes:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Rendimento",
+                          "app": "Investimentos",
+                          "say": "Toque em Rendimento. Entram R$ 40.",
+                          "tip": "Os momentos seguem a ordem em que aconteceram.",
+                          "done": [
+                            {
+                              "key": "mes:1"
+                            },
+                            {
+                              "key": "mes:2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Venda antecipada",
+                          "app": "Investimentos",
+                          "say": "Toque em Venda antecipada. Entram R$ 950.",
+                          "tip": "Os momentos seguem a ordem em que aconteceram.",
+                          "done": [
+                            {
+                              "key": "mes:1"
+                            },
+                            {
+                              "key": "mes:2"
+                            },
+                            {
+                              "key": "mes:3"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "O caixa está completo. Responda embaixo. São duas perguntas.",
+                          "tip": "Some o rendimento e a venda. Depois, compare com R$ 1.000.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "momentos",
+                        "itens": [
+                          {
+                            "nome": "Aplicação",
+                            "valor": -1000
+                          },
+                          {
+                            "nome": "Rendimento",
+                            "valor": 40
+                          },
+                          {
+                            "nome": "Venda antecipada",
+                            "valor": 950
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-2-2",
+                      "rules": [
+                        {
+                          "key": "mes:1",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Aplicação."
+                        },
+                        {
+                          "key": "mes:2",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Rendimento."
+                        },
+                        {
+                          "key": "mes:3",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Venda antecipada."
+                        },
+                        {
+                          "key": "mes",
+                          "accept": ["3"],
+                          "hint": "Termine no último momento, venda antecipada, para ver o resultado."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Perda de R$ 10"],
+                          "hint": "Some o rendimento e a venda. Depois, compare com R$ 1.000.",
+                          "when": [
+                            {
+                              "is": "Ganho de R$ 40",
+                              "say": "O rendimento entrou, mas a venda saiu por menos."
+                            },
+                            {
+                              "is": "Perda de R$ 50",
+                              "say": "Essa é só a queda no preço. O rendimento diminuiu a perda."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["Quando posso tirar sem perder?"],
+                          "hint": "O que faltou saber antes de pôr esse dinheiro lá?",
+                          "when": [
+                            {
+                              "is": "Quem mais aplicou?",
+                              "say": "O prazo de outra pessoa pode ser bem diferente do seu."
+                            },
+                            {
+                              "is": "Qual é a cor do aplicativo?",
+                              "say": "Isso não muda o que você recebe."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["mes", "1"],
+                        ["mes", "2"],
+                        ["mes", "3"],
+                        ["campo:fim", "Perda de R$ 10"],
+                        ["campo:p1", "Quando posso tirar sem perder?"]
+                      ],
+                      "explanation": "Entraram 40 e 950, contra 1.000: perda de R$ 10. O título era bom, e o prazo não combinava com a vida. Prazo é parte da escolha."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "rl:lab:2-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.2.2.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Aplicar e resgatar",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Seguir o dinheiro do começo ao fim e perguntar por taxa, prazo e risco.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "rl.lab.2.2.2",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 12
+          }
+        }
+      }
+    }
+  ]
+}

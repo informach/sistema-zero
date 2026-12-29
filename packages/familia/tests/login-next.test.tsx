@@ -59,6 +59,10 @@ describe('a volta do login', () => {
     // A consulta e o fragmento caem: só o caminho volta, nunca o código.
     expect(safeLoginNext('/bilhete?codigo=K7QM4P2X')).toBe('/bilhete')
     expect(safeLoginNext('/bilhete#codigo=K7QM4P2X')).toBe('/bilhete')
+    // MP-45/MP-46: o convite da sala de jogo volta só pelo caminho (o código fica na aba).
+    expect(safeLoginNext('/sala')).toBe('/sala')
+    expect(safeLoginNext(`/sala#${'a'.repeat(43)}`)).toBe('/sala')
+    expect(safeLoginNext('/sala/x')).toBeNull()
     for (const value of [
       undefined,
       null,

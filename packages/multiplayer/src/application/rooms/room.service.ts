@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto'
+import { isTeamRole } from '@sistemazero/core/identity'
 import { MULTIPLAYER_LIMITS_V1 } from '@sistemazero/core/multiplayer'
 import type { RoomCloseReason } from '@sistemazero/core/multiplayer/room-close-reasons'
 import { type RoomOrigin, roomOriginAuthor } from '@sistemazero/core/multiplayer/room-origin'
@@ -15,6 +16,7 @@ import { EventRepository } from '../../infrastructure/persistence/drizzle/event.
 import { IdempotencyRepository } from '../../infrastructure/persistence/drizzle/idempotency.repository'
 import { RoomRepository } from '../../infrastructure/persistence/drizzle/room.repository'
 import {
+  roomOpenerOf,
   roomOriginColumns,
   roomOriginOf,
   roomSchoolOf,
@@ -434,6 +436,12 @@ export class RoomService {
           authorSlot: slot.slot,
           audience: author.audience,
           hostProfileId: host,
+          // MP-45: a sala do jogo de outro autor aberta por uma pessoa da família guarda quem a
+          // abriu (da sessão, nunca do corpo). A equipe abrindo a sala do jogo de alguém (a prévia da
+          // staging) segue como antes: a sala é da família do autor e responde pelo direito dele.
+          ...(host === author.profileId.toLowerCase() || isTeamRole(actor.role)
+            ? {}
+            : { openerAccountId: actor.accountId.toLowerCase(), openerProfileId: host }),
           // Na escola, o apelido do crachá (a sessão do crachá não tem nome de exibição) e a turma
           // de agora do aluno: só entra quem é dela.
           hostLabel: decision.school?.label ?? actorDisplayLabel(actor),
@@ -528,6 +536,7 @@ export class RoomService {
             roomId: room.id,
             origin: roomOriginOf(room),
             hostProfileId: room.hostProfileId,
+            opener: roomOpenerOf(room),
             school: roomSchoolOf(room),
           },
           admitted: await admittedIn(context.db, room.id, profileId),
@@ -630,7 +639,13 @@ export class RoomService {
       return refuse('SPACE_FORBIDDEN')
     const decision = await this.deps.policy.authorizeSeat({
       actor,
-      room: { roomId, origin, hostProfileId: room.hostProfileId, school: roomSchoolOf(room) },
+      room: {
+        roomId,
+        origin,
+        hostProfileId: room.hostProfileId,
+        opener: roomOpenerOf(room),
+        school: roomSchoolOf(room),
+      },
       admitted: await admittedIn(this.deps.db, roomId, actor.subjectId.toLowerCase()),
       now,
     })

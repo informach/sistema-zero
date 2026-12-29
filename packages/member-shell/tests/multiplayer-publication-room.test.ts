@@ -37,7 +37,7 @@ function kid(): SessionUser {
 }
 
 /** O Worker de verdade (registro e pin) atrás do mesmo endereço que o BFF chama. */
-async function setup(options: { author?: 'self' | 'other'; disabled?: boolean } = {}) {
+async function setup(options: { author?: 'self' | 'other' | 'unknown'; disabled?: boolean } = {}) {
   const session = kid()
   const storage = memoryArtifactBucket()
   const playId = randomUUID()
@@ -71,13 +71,17 @@ async function setup(options: { author?: 'self' | 'other'; disabled?: boolean } 
     STUDIO_PRO_RUNTIME_URL: 'https://runtime.test',
     STUDIO_PRO_RUNTIME_TOKEN: 'runtime-secret-fixture',
   })
-  spyOn(ownership, 'readStudioPublicationOwner').mockImplementation(async (audience, id) => ({
-    key: `studio/publication-owners/${audience}/${id}.json`,
-    playId: id,
-    authorId: options.author === 'other' ? randomUUID() : session.id,
-    audience,
-    bindingHash: undefined,
-  }))
+  spyOn(ownership, 'readStudioPublicationOwner').mockImplementation(async (audience, id) =>
+    options.author === 'unknown'
+      ? null
+      : {
+          key: `studio/publication-owners/${audience}/${id}.json`,
+          playId: id,
+          authorId: options.author === 'other' ? randomUUID() : session.id,
+          audience,
+          bindingHash: undefined,
+        },
+  )
   const pins: string[] = []
   globalThis.fetch = Object.assign(
     mock(async (url: RequestInfo | URL, init?: RequestInit) => {
@@ -133,13 +137,26 @@ async function setup(options: { author?: 'self' | 'other'; disabled?: boolean } 
 }
 
 describe('sala de um jogo publicado (MP-27, BFF)', () => {
-  test('quem não é o autor não prende revisão nem chega ao serviço de salas', async () => {
-    const f = await setup({ author: 'other' })
+  test('publicação sem recibo neste público não prende revisão nem chega ao serviço de salas', async () => {
+    const f = await setup({ author: 'unknown' })
     const response = await f.create()
     expect(response.status).toBe(403)
     expect(await response.json()).toEqual({ error: { code: 'OWNERSHIP_UNRESOLVED' } })
     expect(f.pins).toEqual([])
     expect(f.created).toEqual([])
+  })
+
+  test('MP-45: quem não é o autor abre a sala da publicação; o serviço confere o Mural e o direito', async () => {
+    const f = await setup({ author: 'other' })
+    const response = await f.create()
+    expect(response.status).toBe(201)
+    expect(f.pins).toHaveLength(1)
+    const origin = (f.created[0]?.opts.body as { origin: PublicationRoomRequest }).origin
+    // Só a publicação e a revisão ativa: nenhum dado de autoria vai do BFF ao serviço.
+    expect(Object.keys(origin).sort()).toEqual(
+      ['audience', 'kind', 'pin', 'publicationId', 'revision'].sort(),
+    )
+    expect(origin).toMatchObject({ kind: 'publication', publicationId: f.playId, audience: 'kids' })
   })
 
   test('link desligado: 404, sem pin', async () => {

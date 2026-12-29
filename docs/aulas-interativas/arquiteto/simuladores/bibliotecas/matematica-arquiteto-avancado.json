@@ -1,0 +1,1798 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica",
+  "key": "matematica-arquiteto-avancado",
+  "contentVersion": 2,
+  "library": {
+    "slug": "matematica-arquiteto-avancado",
+    "title": "Matemática · Arquiteto · Avançado",
+    "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Prove se For Capaz",
+      "invitation": "Achar a resposta é só metade. A outra é mostrar por que ela vale sempre.",
+      "label": "Matemática · 3 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "aq.lab.1.2.0",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 1 · O palco e a cerca",
+        "description": "Áreas de retângulos, trapézios e círculos: comparar formatos, calcular custos e ampliar.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Escolher a medida certa para cada pedido e calcular áreas de figuras diferentes.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Encostado no muro\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"O palco redondo\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Quantos quadrados cabem?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Meçam um cômodo da casa. Quantos metros quadrados de piso e quantos metros de rodapé ele usa?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: Encostado no muro. O fundo do palco fica no muro e não leva cerca. São 20 m de cerca para a frente e os dois lados. Teste 10 por 5 e 8 por 6. → Os dois usam 20 m de cerca: 10 + 5 + 5 e 8 + 6 + 6. O de 10 por 5 tem 50 m², 2 a mais. Com um muro, o melhor não é o quadrado.",
+          "Rodada 2: O palco redondo. O palco redondo vai encostar nos quatro lados de um tablado de 8 m por 8 m. Monte o tablado e calcule o círculo. → O raio é 4 m: 3,14 × 4 × 4 = 50,24 m². O tablado tem 64 m², então sobram 13,76 m² nos cantos.",
+          "Rodada 3: Quantos quadrados cabem?. Uma placa de luz ocupa um quadrado de 2 por 2. Monte o teto de 5 por 4 e conte de quantos jeitos dá para prender a placa. → Deitada, a placa tem 4 posições. Em pé, tem 3. São 4 × 3 = 12. Contar com ordem evita esquecer uma."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Encostado no muro",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O fundo do palco fica no muro e não leva cerca. São 20 m de cerca para a frente e os dois lados. Teste 10 por 5 e 8 por 6.",
+                    "hints": [
+                      "A cerca passa pela largura uma vez e pela altura duas vezes. O perímetro da tela conta o muro também."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-2-0-0",
+                      "band": "arquiteto",
+                      "title": "Encostado no muro",
+                      "goal": "O fundo do palco fica no muro e não leva cerca. São 20 m de cerca para a frente e os dois lados. Teste 10 por 5 e 8 por 6.",
+                      "help": "A cerca passa pela largura uma vez e pela altura duas vezes. O perímetro da tela conta o muro também.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantos metros de cerca o palco de 10 por 5 usa, sem o fundo?",
+                          "choices": ["15 m", "20 m", "30 m"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Com os mesmos 20 m, quanto espaço o melhor palco ganha do outro?",
+                          "choices": ["2 m²", "4 m²", "10 m²"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Testar 10 por 5",
+                          "app": "Laboratório",
+                          "say": "Monte um palco de 10 por 5 e guarde na lista.",
+                          "tip": "Acerte a largura e a altura. Depois, toque em Guardar este teste.",
+                          "done": [
+                            {
+                              "key": "testou:10x5"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Testar 8 por 6",
+                          "app": "Laboratório",
+                          "say": "Agora monte 8 por 6 e guarde também.",
+                          "tip": "Mude os dois lados antes de guardar.",
+                          "done": [
+                            {
+                              "key": "testou:10x5"
+                            },
+                            {
+                              "key": "testou:8x6"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Compare os formatos na lista e responda embaixo. São duas perguntas.",
+                          "tip": "Conte a frente e os dois lados. O fundo é o muro.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "canteiro",
+                        "modo": "medir",
+                        "colunas": 10,
+                        "linhas": 8,
+                        "unidade": "m",
+                        "testes": true
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-2-0-0",
+                      "rules": [
+                        {
+                          "key": "testou:10x5",
+                          "accept": ["sim"],
+                          "hint": "Falta guardar 10 por 5 na lista Já testei."
+                        },
+                        {
+                          "key": "testou:8x6",
+                          "accept": ["sim"],
+                          "hint": "Falta guardar 8 por 6 na lista Já testei."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["20 m"],
+                          "hint": "Conte a frente e os dois lados. O fundo é o muro.",
+                          "when": [
+                            {
+                              "is": "15 m",
+                              "say": "Quinze conta um lado só. São dois, de 5 m cada."
+                            },
+                            {
+                              "is": "30 m",
+                              "say": "Trinta é a volta inteira. O fundo já tem o muro."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["2 m²"],
+                          "hint": "Confira se o de 8 por 6 também usa 20 m. Depois, compare as áreas.",
+                          "when": [
+                            {
+                              "is": "4 m²",
+                              "say": "Compare as áreas da lista de novo: uma tem 50."
+                            },
+                            {
+                              "is": "10 m²",
+                              "say": "Dez é a largura de um deles. A pergunta quer a diferença das áreas."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["lado", "10"],
+                        ["altura", "5"],
+                        ["teste", "sim"],
+                        ["lado", "8"],
+                        ["altura", "6"],
+                        ["teste", "sim"],
+                        ["campo:fim", "20 m"],
+                        ["campo:p1", "2 m²"]
+                      ],
+                      "explanation": "Os dois usam 20 m de cerca: 10 + 5 + 5 e 8 + 6 + 6. O de 10 por 5 tem 50 m², 2 a mais. Com um muro, o melhor não é o quadrado."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-formas-transformacoes",
+                  "problemFamilyKey": "aq:lab:1-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.1.2.0:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O palco redondo",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O palco redondo vai encostar nos quatro lados de um tablado de 8 m por 8 m. Monte o tablado e calcule o círculo.",
+                    "hints": [
+                      "A área do círculo é 3,14 vezes o raio vezes o raio. O raio é metade do diâmetro."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-2-0-1",
+                      "band": "arquiteto",
+                      "title": "O palco redondo",
+                      "goal": "O palco redondo vai encostar nos quatro lados de um tablado de 8 m por 8 m. Monte o tablado e calcule o círculo.",
+                      "help": "A área do círculo é 3,14 vezes o raio vezes o raio. O raio é metade do diâmetro.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual é a área do palco redondo, com 3,14 no lugar do pi?",
+                          "choices": ["25,12 m²", "50,24 m²", "200,96 m²"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Quanto sobra do tablado nos quatro cantos?",
+                          "choices": ["13,76 m²", "14,24 m²", "38,88 m²"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Acertar a largura",
+                          "app": "Laboratório",
+                          "say": "Comece pela largura: 8.",
+                          "tip": "A largura é o lado deitado. Use o mais e o menos.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "8"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Acertar a altura",
+                          "app": "Laboratório",
+                          "say": "Agora a altura: 8.",
+                          "tip": "A altura é o lado em pé. Cada toque no mais põe outra fileira igual.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "8"
+                            },
+                            {
+                              "key": "altura",
+                              "is": "8"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia as medidas ao lado da malha e responda embaixo. São duas perguntas.",
+                          "tip": "O círculo tem 8 m de diâmetro. Ache o raio antes de multiplicar.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "canteiro",
+                        "modo": "medir",
+                        "colunas": 10,
+                        "linhas": 8,
+                        "unidade": "m"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-2-0-1",
+                      "rules": [
+                        {
+                          "key": "lado",
+                          "accept": ["8"],
+                          "hint": "A largura precisa ser 8."
+                        },
+                        {
+                          "key": "altura",
+                          "accept": ["8"],
+                          "hint": "A altura precisa ser 8."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["50,24 m²"],
+                          "hint": "O círculo tem 8 m de diâmetro. Ache o raio antes de multiplicar.",
+                          "when": [
+                            {
+                              "is": "25,12 m²",
+                              "say": "Esse é o comprimento da volta: 2 × 3,14 × 4. A área usa o raio duas vezes."
+                            },
+                            {
+                              "is": "200,96 m²",
+                              "say": "Essa conta usou 8 como raio. Oito é o diâmetro."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["13,76 m²"],
+                          "hint": "O que sobra é o tablado inteiro menos o círculo.",
+                          "when": [
+                            {
+                              "is": "14,24 m²",
+                              "say": "Quase. Refaça a subtração com as casas depois da vírgula."
+                            },
+                            {
+                              "is": "38,88 m²",
+                              "say": "Essa conta tirou a volta do círculo. Tire a área dele."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["lado", "8"],
+                        ["altura", "8"],
+                        ["campo:fim", "50,24 m²"],
+                        ["campo:p1", "13,76 m²"]
+                      ],
+                      "explanation": "O raio é 4 m: 3,14 × 4 × 4 = 50,24 m². O tablado tem 64 m², então sobram 13,76 m² nos cantos."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-formas-transformacoes",
+                  "problemFamilyKey": "aq:lab:1-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.1.2.0:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Quantos quadrados cabem?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Uma placa de luz ocupa um quadrado de 2 por 2. Monte o teto de 5 por 4 e conte de quantos jeitos dá para prender a placa.",
+                    "hints": [
+                      "A placa pode ficar por cima de um lugar que você já contou. Mude a posição, uma casa por vez."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-2-0-2",
+                      "band": "arquiteto",
+                      "title": "Quantos quadrados cabem?",
+                      "goal": "Uma placa de luz ocupa um quadrado de 2 por 2. Monte o teto de 5 por 4 e conte de quantos jeitos dá para prender a placa.",
+                      "help": "A placa pode ficar por cima de um lugar que você já contou. Mude a posição, uma casa por vez.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Em quantas posições diferentes a placa de 2 por 2 cabe no teto?",
+                          "choices": ["5", "12", "20"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Acertar a largura",
+                          "app": "Laboratório",
+                          "say": "Comece pela largura: 5.",
+                          "tip": "A largura é o lado deitado. Use o mais e o menos.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "5"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Acertar a altura",
+                          "app": "Laboratório",
+                          "say": "Agora a altura: 4.",
+                          "tip": "A altura é o lado em pé. Cada toque no mais põe outra fileira igual.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "5"
+                            },
+                            {
+                              "key": "altura",
+                              "is": "4"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia as medidas ao lado da malha e responda embaixo.",
+                          "tip": "Na primeira fileira, onde pode ficar o canto esquerdo da placa? Repita para as de baixo.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "canteiro",
+                        "modo": "medir",
+                        "colunas": 10,
+                        "linhas": 8
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-2-0-2",
+                      "rules": [
+                        {
+                          "key": "lado",
+                          "accept": ["5"],
+                          "hint": "A largura precisa ser 5."
+                        },
+                        {
+                          "key": "altura",
+                          "accept": ["4"],
+                          "hint": "A altura precisa ser 4."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["12"],
+                          "hint": "Na primeira fileira, onde pode ficar o canto esquerdo da placa? Repita para as de baixo.",
+                          "when": [
+                            {
+                              "is": "5",
+                              "say": "Cinco é a área dividida por 4. A pergunta conta posições, que podem se cruzar."
+                            },
+                            {
+                              "is": "20",
+                              "say": "Vinte é o número de casas. No fim da fileira, a placa sairia do teto."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["lado", "5"], ["altura", "4"], ["campo:fim", "12"]],
+                      "explanation": "Deitada, a placa tem 4 posições. Em pé, tem 3. São 4 × 3 = 12. Contar com ordem evita esquecer uma."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-formas-transformacoes",
+                  "problemFamilyKey": "aq:lab:1-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.1.2.0:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 9,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "O palco e a cerca",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Escolher a medida certa para cada pedido e calcular áreas de figuras diferentes.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "aq.lab.1.2.0",
+          "skillKeys": ["ma-formas-transformacoes"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 9,
+            "to": 9
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "aq.lab.1.2.1",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 2 · As noites do festival",
+        "description": "Temperaturas de várias noites: amplitude, média, moda, mediana, conversão e frequência.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Escolher a medida que resume um conjunto de dados e explicar o que ela mostra.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"A previsão acertou?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Quantas passam de 25?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"A noite que falta\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA25",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Anotem no computador a máxima de cinco dias. Qual é a média e qual é a mediana?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: A previsão acertou?. Compare a máxima prevista com a que aconteceu em três noites. Descubra de quanto a previsão errou, em média. → Os erros foram 3, 1 e 5 graus. A soma é 9 e a média, 3. Sem ignorar o sinal, um erro esconderia o outro.",
+          "Rodada 2: Quantas passam de 25?. Com máxima acima de 25 graus, o festival distribui água. Veja as cinco noites e calcule a parte em que isso acontece. → Quinta e sábado passaram de 25: 2 noites em 5, ou 40%. Em 30 noites, seriam 12. É a frequência relativa.",
+          "Rodada 3: A noite que falta. Para o show ao ar livre, a média das máximas de quatro noites precisa ser 24. Três já passaram. Descubra a da última. → Quatro noites de média 24 somam 96. As três somam 70. Faltam 26 graus no domingo."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A previsão acertou?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Compare a máxima prevista com a que aconteceu em três noites. Descubra de quanto a previsão errou, em média.",
+                    "hints": [
+                      "Errar para mais ou para menos é errar. Conte a distância, sem o sinal."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-2-1-0",
+                      "band": "arquiteto",
+                      "title": "A previsão acertou?",
+                      "goal": "Compare a máxima prevista com a que aconteceu em três noites. Descubra de quanto a previsão errou, em média.",
+                      "help": "Errar para mais ou para menos é errar. Conte a distância, sem o sinal.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "De quantos graus foi o erro médio?",
+                          "choices": ["3 graus", "5 graus", "9 graus"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Preencher a tabela",
+                          "app": "Planilha",
+                          "say": "Passe o número de cada ficha para a linha com o mesmo nome.",
+                          "tip": "Toque na célula vazia e escreva só o número.",
+                          "done": [
+                            {
+                              "key": "tabela"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Fazer o gráfico",
+                          "app": "Planilha",
+                          "say": "Toque em Gráfico de barras e compare o tamanho delas.",
+                          "tip": "O botão fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "tabela"
+                            },
+                            {
+                              "key": "grafico",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo.",
+                          "tip": "Ache a distância entre prevista e medida em cada noite. Depois, faça a média.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "Prevista e medida",
+                        "colunas": ["Noite", "Prevista", "Medida"],
+                        "linhas": [
+                          {
+                            "nome": "Sexta",
+                            "valores": [26, 23]
+                          },
+                          {
+                            "nome": "Sábado",
+                            "valores": [24, 25]
+                          },
+                          {
+                            "nome": "Domingo",
+                            "valores": [27, 22]
+                          }
+                        ],
+                        "preencher": "escrever",
+                        "coluna": 2,
+                        "comandos": ["grafico", "media", "soma"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-2-1-0",
+                      "rules": [
+                        {
+                          "key": "cel:0",
+                          "accept": ["23"],
+                          "hint": "Confira a linha Sexta: o número não é o da ficha."
+                        },
+                        {
+                          "key": "cel:1",
+                          "accept": ["25"],
+                          "hint": "Confira a linha Sábado: o número não é o da ficha."
+                        },
+                        {
+                          "key": "cel:2",
+                          "accept": ["22"],
+                          "hint": "Confira a linha Domingo: o número não é o da ficha."
+                        },
+                        {
+                          "key": "grafico",
+                          "accept": ["2"],
+                          "hint": "Falta fazer o gráfico de barras."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["3 graus"],
+                          "hint": "Ache a distância entre prevista e medida em cada noite. Depois, faça a média.",
+                          "when": [
+                            {
+                              "is": "5 graus",
+                              "say": "Cinco é o erro de domingo, o maior. A média junta as três noites."
+                            },
+                            {
+                              "is": "9 graus",
+                              "say": "Nove é a soma dos erros. Falta dividir pelas três noites."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["cel:0", "23"],
+                        ["cel:1", "25"],
+                        ["cel:2", "22"],
+                        ["grafico", "2"],
+                        ["campo:fim", "3 graus"]
+                      ],
+                      "explanation": "Os erros foram 3, 1 e 5 graus. A soma é 9 e a média, 3. Sem ignorar o sinal, um erro esconderia o outro."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "aq:lab:1-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.1.2.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Quantas passam de 25?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Com máxima acima de 25 graus, o festival distribui água. Veja as cinco noites e calcule a parte em que isso acontece.",
+                    "hints": ["Acima de 25 quer dizer maior que 25. O próprio 25 não conta."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-2-1-1",
+                      "band": "arquiteto",
+                      "title": "Quantas passam de 25?",
+                      "goal": "Com máxima acima de 25 graus, o festival distribui água. Veja as cinco noites e calcule a parte em que isso acontece.",
+                      "help": "Acima de 25 quer dizer maior que 25. O próprio 25 não conta.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Em que parte das noites o festival distribui água?",
+                          "choices": ["2/5", "3/5", "2/3"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Se o mês inteiro for assim, em quantas de 30 noites haverá água?",
+                          "choices": ["2", "12", "40"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Abrir cada noite",
+                          "app": "Laboratório",
+                          "say": "Toque em cada nome e leia a mínima, a máxima e a variação.",
+                          "tip": "Os nomes ficam no alto do laboratório. Passe por todos antes de decidir.",
+                          "done": [
+                            {
+                              "key": "linha:0"
+                            },
+                            {
+                              "key": "linha:1"
+                            },
+                            {
+                              "key": "linha:2"
+                            },
+                            {
+                              "key": "linha:3"
+                            },
+                            {
+                              "key": "linha:4"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Decidir e responder",
+                          "say": "Deixe aberta a noite mais quente. Depois, responda embaixo.",
+                          "tip": "Quantas máximas são maiores que 25? E quantas noites são ao todo?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "clima",
+                        "modo": "faixas",
+                        "dias": [
+                          {
+                            "nome": "Quarta",
+                            "min": 11,
+                            "max": 19
+                          },
+                          {
+                            "nome": "Quinta",
+                            "min": 14,
+                            "max": 26
+                          },
+                          {
+                            "nome": "Sexta",
+                            "min": 13,
+                            "max": 24
+                          },
+                          {
+                            "nome": "Sábado",
+                            "min": 16,
+                            "max": 28
+                          },
+                          {
+                            "nome": "Domingo",
+                            "min": 14,
+                            "max": 25
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-2-1-1",
+                      "rules": [
+                        {
+                          "key": "linha:0",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Quarta."
+                        },
+                        {
+                          "key": "linha:1",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Quinta."
+                        },
+                        {
+                          "key": "linha:2",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Sexta."
+                        },
+                        {
+                          "key": "linha:3",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Sábado."
+                        },
+                        {
+                          "key": "linha:4",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Domingo."
+                        },
+                        {
+                          "key": "linha",
+                          "accept": ["3"],
+                          "hint": "Há uma noite com a máxima mais alta que essa."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["2/5"],
+                          "hint": "Quantas máximas são maiores que 25? E quantas noites são ao todo?",
+                          "when": [
+                            {
+                              "is": "3/5",
+                              "say": "O domingo teve exatamente 25. Ele não passa de 25."
+                            },
+                            {
+                              "is": "2/3",
+                              "say": "Dois terços compara com as noites sem água. A parte é do total, 5."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["12"],
+                          "hint": "A cada 5 noites, quantas têm água? Quantos grupos de 5 há em 30?",
+                          "when": [
+                            {
+                              "is": "2",
+                              "say": "Dois é em 5 noites. O mês tem seis grupos de 5."
+                            },
+                            {
+                              "is": "40",
+                              "say": "Quarenta é a porcentagem. A pergunta quer o número de noites."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["linha", "0"],
+                        ["linha", "1"],
+                        ["linha", "2"],
+                        ["linha", "3"],
+                        ["linha", "4"],
+                        ["linha", "3"],
+                        ["campo:fim", "2/5"],
+                        ["campo:p1", "12"]
+                      ],
+                      "explanation": "Quinta e sábado passaram de 25: 2 noites em 5, ou 40%. Em 30 noites, seriam 12. É a frequência relativa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "aq:lab:1-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.1.2.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "A noite que falta",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Para o show ao ar livre, a média das máximas de quatro noites precisa ser 24. Três já passaram. Descubra a da última.",
+                    "hints": [
+                      "Se a média de quatro noites é 24, dá para saber quanto as quatro somam."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-2-1-2",
+                      "band": "arquiteto",
+                      "title": "A noite que falta",
+                      "goal": "Para o show ao ar livre, a média das máximas de quatro noites precisa ser 24. Três já passaram. Descubra a da última.",
+                      "help": "Se a média de quatro noites é 24, dá para saber quanto as quatro somam.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Que máxima o domingo precisa ter para a média ser 24?",
+                          "choices": ["24 graus", "26 graus", "28 graus"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Abrir cada noite",
+                          "app": "Laboratório",
+                          "say": "Toque em cada nome e leia a mínima, a máxima e a variação.",
+                          "tip": "Os nomes ficam no alto do laboratório. Passe por todos antes de decidir.",
+                          "done": [
+                            {
+                              "key": "linha:0"
+                            },
+                            {
+                              "key": "linha:1"
+                            },
+                            {
+                              "key": "linha:2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Decidir e responder",
+                          "say": "Deixe aberta a noite de máxima mais baixa. Depois, responda embaixo.",
+                          "tip": "Quanto as quatro noites precisam somar? Tire o que as três já somam.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "clima",
+                        "modo": "faixas",
+                        "dias": [
+                          {
+                            "nome": "Quinta",
+                            "min": 13,
+                            "max": 22
+                          },
+                          {
+                            "nome": "Sexta",
+                            "min": 17,
+                            "max": 27
+                          },
+                          {
+                            "nome": "Sábado",
+                            "min": 12,
+                            "max": 21
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-2-1-2",
+                      "rules": [
+                        {
+                          "key": "linha:0",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Quinta."
+                        },
+                        {
+                          "key": "linha:1",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Sexta."
+                        },
+                        {
+                          "key": "linha:2",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Sábado."
+                        },
+                        {
+                          "key": "linha",
+                          "accept": ["2"],
+                          "hint": "Há uma noite com a máxima mais baixa que essa."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["26 graus"],
+                          "hint": "Quanto as quatro noites precisam somar? Tire o que as três já somam.",
+                          "when": [
+                            {
+                              "is": "24 graus",
+                              "say": "As três primeiras têm média menor que 24. O domingo precisa compensar."
+                            },
+                            {
+                              "is": "28 graus",
+                              "say": "Com 28, a soma passa de 96. Refaça a conta do que falta."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["linha", "0"],
+                        ["linha", "1"],
+                        ["linha", "2"],
+                        ["linha", "2"],
+                        ["campo:fim", "26 graus"]
+                      ],
+                      "explanation": "Quatro noites de média 24 somam 96. As três somam 70. Faltam 26 graus no domingo."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "aq:lab:1-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.1.2.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 9,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "ma-dados-graficos",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "As noites do festival",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Escolher a medida que resume um conjunto de dados e explicar o que ela mostra.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "aq.lab.1.2.1",
+          "skillKeys": ["ma-dados-graficos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 9,
+            "to": 9
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "aq.lab.1.2.2",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 3 · A banda da abertura",
+        "description": "Votos, notas e sorteios: porcentagem, setores, contagem de possibilidades e chance.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Comparar partes e taxas, contar possibilidades e calcular a chance de dois eventos.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Duas no sorteio\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Quem cresceu mais?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Notas com pesos diferentes\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Escolham um filme por votação. Que parte dos votos ele teve? E se cada adulto valesse dois?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: Duas no sorteio. Cinco bandas estão no sorteio: 3 de rock e 2 de samba. Saem duas, uma depois da outra. Calcule a chance de serem duas de rock. → Na primeira, 3/5. Na segunda, sobram 2 de rock em 4: 2/4. Juntas, 3/5 × 2/4 = 6/20 = 3/10.",
+          "Rodada 2: Quem cresceu mais?. Compare os ouvintes de cada banda em dois meses. A abertura vai para a que cresceu mais em relação ao que tinha. → Maré: 100 de 400, 25%. Aurora: 50 de 250, 20%. Cais: 40 de 80, 50%. A menor banda foi a que mais cresceu.",
+          "Rodada 3: Notas com pesos diferentes. A nota do júri tem peso 2 e a do público, peso 1. Passe as notas do público e descubra quem fica com a vaga. → Maré: (9 + 9 + 6) ÷ 3 = 8. Aurora: (6 + 6 + 9) ÷ 3 = 7. As mesmas notas, com pesos, dão outro resultado."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Duas no sorteio",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Cinco bandas estão no sorteio: 3 de rock e 2 de samba. Saem duas, uma depois da outra. Calcule a chance de serem duas de rock.",
+                    "hints": [
+                      "Depois da primeira, sobra uma banda a menos no sorteio. A chance muda."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-2-2-0",
+                      "band": "arquiteto",
+                      "title": "Duas no sorteio",
+                      "goal": "Cinco bandas estão no sorteio: 3 de rock e 2 de samba. Saem duas, uma depois da outra. Calcule a chance de serem duas de rock.",
+                      "help": "Depois da primeira, sobra uma banda a menos no sorteio. A chance muda.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual é a chance de saírem duas de rock?",
+                          "choices": ["3/10", "9/25", "3/5"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Preencher a tabela",
+                          "app": "Planilha",
+                          "say": "Passe o número de cada ficha para a linha com o mesmo nome.",
+                          "tip": "Toque na célula vazia e escreva só o número.",
+                          "done": [
+                            {
+                              "key": "tabela"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Somar",
+                          "app": "Planilha",
+                          "say": "Toque em Somar para juntar os números da coluna.",
+                          "tip": "O resultado aparece embaixo da tabela.",
+                          "done": [
+                            {
+                              "key": "tabela"
+                            },
+                            {
+                              "key": "soma:usou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo.",
+                          "tip": "Na primeira, são 3 em 5. Se sair rock, quantas de rock sobram, e em quantas bandas?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "As bandas do sorteio",
+                        "colunas": ["Estilo", "Bandas"],
+                        "linhas": [
+                          {
+                            "nome": "Rock",
+                            "valores": [3]
+                          },
+                          {
+                            "nome": "Samba",
+                            "valores": [2]
+                          }
+                        ],
+                        "preencher": "escrever",
+                        "coluna": 1,
+                        "comandos": ["soma", "grafico"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-2-2-0",
+                      "rules": [
+                        {
+                          "key": "cel:0",
+                          "accept": ["3"],
+                          "hint": "Confira a linha Rock: o número não é o da ficha."
+                        },
+                        {
+                          "key": "cel:1",
+                          "accept": ["2"],
+                          "hint": "Confira a linha Samba: o número não é o da ficha."
+                        },
+                        {
+                          "key": "soma:usou",
+                          "accept": ["sim"],
+                          "hint": "Falta somar a coluna."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["3/10"],
+                          "hint": "Na primeira, são 3 em 5. Se sair rock, quantas de rock sobram, e em quantas bandas?",
+                          "when": [
+                            {
+                              "is": "9/25",
+                              "say": "Essa conta devolve a primeira banda ao sorteio. Aqui ela já saiu."
+                            },
+                            {
+                              "is": "3/5",
+                              "say": "Três quintos é a chance da primeira. Falta a segunda."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["cel:0", "3"],
+                        ["cel:1", "2"],
+                        ["soma", "sim"],
+                        ["campo:fim", "3/10"]
+                      ],
+                      "explanation": "Na primeira, 3/5. Na segunda, sobram 2 de rock em 4: 2/4. Juntas, 3/5 × 2/4 = 6/20 = 3/10."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "aq:lab:1-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.1.2.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Quem cresceu mais?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Compare os ouvintes de cada banda em dois meses. A abertura vai para a que cresceu mais em relação ao que tinha.",
+                    "hints": ["Crescer 100 sobre 400 é diferente de crescer 40 sobre 80."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-2-2-1",
+                      "band": "arquiteto",
+                      "title": "Quem cresceu mais?",
+                      "goal": "Compare os ouvintes de cada banda em dois meses. A abertura vai para a que cresceu mais em relação ao que tinha.",
+                      "help": "Crescer 100 sobre 400 é diferente de crescer 40 sobre 80.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quem cresceu mais, em porcentagem?",
+                          "choices": ["Maré, 25%", "Aurora, 20%", "Cais, 50%"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Preencher a tabela",
+                          "app": "Planilha",
+                          "say": "Passe o número de cada ficha para a linha com o mesmo nome.",
+                          "tip": "Toque na célula vazia e escreva só o número.",
+                          "done": [
+                            {
+                              "key": "tabela"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Fazer o gráfico",
+                          "app": "Planilha",
+                          "say": "Toque em Gráfico de barras e compare o tamanho delas.",
+                          "tip": "O botão fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "tabela"
+                            },
+                            {
+                              "key": "grafico",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo.",
+                          "tip": "Em cada linha, divida o aumento pelo número de março.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "Ouvintes por mês",
+                        "colunas": ["Banda", "Março", "Abril"],
+                        "linhas": [
+                          {
+                            "nome": "Maré",
+                            "valores": [400, 500]
+                          },
+                          {
+                            "nome": "Aurora",
+                            "valores": [250, 300]
+                          },
+                          {
+                            "nome": "Cais",
+                            "valores": [80, 120]
+                          }
+                        ],
+                        "preencher": "escrever",
+                        "coluna": 2,
+                        "comandos": ["ordem", "grafico"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-2-2-1",
+                      "rules": [
+                        {
+                          "key": "cel:0",
+                          "accept": ["500"],
+                          "hint": "Confira a linha Maré: o número não é o da ficha."
+                        },
+                        {
+                          "key": "cel:1",
+                          "accept": ["300"],
+                          "hint": "Confira a linha Aurora: o número não é o da ficha."
+                        },
+                        {
+                          "key": "cel:2",
+                          "accept": ["120"],
+                          "hint": "Confira a linha Cais: o número não é o da ficha."
+                        },
+                        {
+                          "key": "grafico",
+                          "accept": ["2"],
+                          "hint": "Falta fazer o gráfico de barras."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Cais, 50%"],
+                          "hint": "Em cada linha, divida o aumento pelo número de março.",
+                          "when": [
+                            {
+                              "is": "Maré, 25%",
+                              "say": "Maré ganhou mais ouvintes: 100. Mas sobre 400. Faça a conta de Cais."
+                            },
+                            {
+                              "is": "Aurora, 20%",
+                              "say": "Aurora ganhou 50 sobre 250. As outras duas cresceram mais."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["cel:0", "500"],
+                        ["cel:1", "300"],
+                        ["cel:2", "120"],
+                        ["grafico", "2"],
+                        ["campo:fim", "Cais, 50%"]
+                      ],
+                      "explanation": "Maré: 100 de 400, 25%. Aurora: 50 de 250, 20%. Cais: 40 de 80, 50%. A menor banda foi a que mais cresceu."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "aq:lab:1-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.1.2.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Notas com pesos diferentes",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A nota do júri tem peso 2 e a do público, peso 1. Passe as notas do público e descubra quem fica com a vaga.",
+                    "hints": [
+                      "Peso 2 quer dizer que a nota entra duas vezes. O total de pesos é 3."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-2-2-2",
+                      "band": "arquiteto",
+                      "title": "Notas com pesos diferentes",
+                      "goal": "A nota do júri tem peso 2 e a do público, peso 1. Passe as notas do público e descubra quem fica com a vaga.",
+                      "help": "Peso 2 quer dizer que a nota entra duas vezes. O total de pesos é 3.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quem fica com a vaga?",
+                          "choices": ["Maré, com média 8", "Aurora, com média 8", "Empate, com 7,5"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Preencher a tabela",
+                          "app": "Planilha",
+                          "say": "Passe o número de cada ficha para a linha com o mesmo nome.",
+                          "tip": "Toque na célula vazia e escreva só o número.",
+                          "done": [
+                            {
+                              "key": "tabela"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Fazer o gráfico",
+                          "app": "Planilha",
+                          "say": "Toque em Gráfico de barras e compare o tamanho delas.",
+                          "tip": "O botão fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "tabela"
+                            },
+                            {
+                              "key": "grafico",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo.",
+                          "tip": "Conte a nota do júri duas vezes, some a do público e divida por 3.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "As notas da final",
+                        "colunas": ["Banda", "Júri", "Público"],
+                        "linhas": [
+                          {
+                            "nome": "Maré",
+                            "valores": [9, 6]
+                          },
+                          {
+                            "nome": "Aurora",
+                            "valores": [6, 9]
+                          },
+                          {
+                            "nome": "Cais",
+                            "valores": [5, 8]
+                          }
+                        ],
+                        "preencher": "escrever",
+                        "coluna": 2,
+                        "comandos": ["ordem", "grafico"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-2-2-2",
+                      "rules": [
+                        {
+                          "key": "cel:0",
+                          "accept": ["6"],
+                          "hint": "Confira a linha Maré: o número não é o da ficha."
+                        },
+                        {
+                          "key": "cel:1",
+                          "accept": ["9"],
+                          "hint": "Confira a linha Aurora: o número não é o da ficha."
+                        },
+                        {
+                          "key": "cel:2",
+                          "accept": ["8"],
+                          "hint": "Confira a linha Cais: o número não é o da ficha."
+                        },
+                        {
+                          "key": "grafico",
+                          "accept": ["2"],
+                          "hint": "Falta fazer o gráfico de barras."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Maré, com média 8"],
+                          "hint": "Conte a nota do júri duas vezes, some a do público e divida por 3.",
+                          "when": [
+                            {
+                              "is": "Aurora, com média 8",
+                              "say": "A nota 9 de Aurora é do público, que tem peso 1. Refaça a conta."
+                            },
+                            {
+                              "is": "Empate, com 7,5",
+                              "say": "Sem os pesos, Maré e Aurora empatam. O júri vale o dobro."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["cel:0", "6"],
+                        ["cel:1", "9"],
+                        ["cel:2", "8"],
+                        ["grafico", "2"],
+                        ["campo:fim", "Maré, com média 8"]
+                      ],
+                      "explanation": "Maré: (9 + 9 + 6) ÷ 3 = 8. Aurora: (6 + 6 + 9) ÷ 3 = 7. As mesmas notas, com pesos, dão outro resultado."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "aq:lab:1-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "aq.lab.1.2.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 9,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "ma-dados-graficos",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "A banda da abertura",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Comparar partes e taxas, contar possibilidades e calcular a chance de dois eventos.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "aq.lab.1.2.2",
+          "skillKeys": ["ma-dados-graficos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 9,
+            "to": 9
+          }
+        }
+      }
+    }
+  ]
+}

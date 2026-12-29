@@ -11,12 +11,13 @@ import { createMultiplayerOnlineAdapter, kidsInvitationLink } from '../../lib/mu
 import { sessionFetch } from '../../lib/session-fetch'
 
 /**
- * MP-45: a sala do jogo publicado no Mural, aberta pelo autor na página do jogo
- * (`/jogar/<id>/sala`, Kids e Família). A tela é a da aba "Jogar junto" do Estúdio (a mesma sessão,
- * o convite como link, os pedidos, quem está na sala, começar e encerrar), com a sala nascendo da
- * publicação (origem `publication`: o BFF só aceita o autor e prende a revisão ativa no
- * studio-runtime, MP-27). Quem decide se a sala abre é o servidor das salas (a regra de hospedagem
- * de agora, as chaves dos responsáveis e o limite do dia).
+ * MP-45: a sala do jogo publicado no Mural, aberta na página do jogo (`/jogar/<id>/sala`, Kids e
+ * Família) pelo autor ou, desde 28/12/2026, por quem joga o jogo de outra pessoa do Mural. A tela
+ * é a da aba "Jogar junto" do Estúdio (a mesma sessão, o convite como link, os pedidos, quem está
+ * na sala, começar e encerrar), com a sala nascendo da publicação (origem `publication`: o BFF
+ * prende a revisão ativa no studio-runtime, MP-27, e o serviço de salas confere o post visível no
+ * Mural). Quem decide se a sala abre é o servidor das salas (a regra de hospedagem de quem abre,
+ * as chaves dos responsáveis e o limite do dia).
  *
  * O convite leva à página do convite do app Kids (`/sala#<código>`): quem é chamado (a criança, o
  * convidado) entra por lá. No Kids, a origem da própria página; no Família, a do Kids deste
@@ -25,11 +26,17 @@ import { sessionFetch } from '../../lib/session-fetch'
 export function SalaDoJogoPublicado({
   playId,
   conviteOrigem,
+  deOutraPessoa = false,
   buscar = sessionFetch,
 }: {
   playId: string
   /** A origem do app Kids, onde fica a página do convite (sem ela, a da própria página). */
   conviteOrigem?: string
+  /**
+   * MP-45 (28/12/2026): quem abre não é o autor do jogo publicado. A página diz que o jogo é de
+   * outra pessoa do Mural e que o crédito continua com ela (a sala guarda o autor no vínculo).
+   */
+  deOutraPessoa?: boolean
   /** Só provas: a rede (a página usa o `sessionFetch`, com a prova da sessão). */
   buscar?: typeof sessionFetch
 }) {
@@ -92,11 +99,16 @@ export function SalaDoJogoPublicado({
     >
       <a
         href={`/jogar/${encodeURIComponent(playId)}`}
-        className="inline-flex min-h-11 w-fit items-center gap-2 rounded-xl px-2 font-bold outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="inline-flex min-h-11 w-fit items-center gap-2 rounded-xl px-2 font-bold outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         <ArrowLeft aria-hidden="true" className="size-5" />
         Voltar ao jogo
       </a>
+      {deOutraPessoa ? (
+        <p className="text-base text-muted-foreground" data-sala-credito="">
+          Este jogo é de outra pessoa do Mural. Na sala, o crédito continua com quem criou.
+        </p>
+      ) : null}
       <PublicationRoomSection
         online={online}
         publicationId={playId}

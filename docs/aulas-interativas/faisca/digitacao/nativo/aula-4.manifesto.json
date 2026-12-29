@@ -1,0 +1,221 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-faisca",
+  "lessonSlug": "digitacao-faisca-aula-4",
+  "title": "Um toque por vez",
+  "blocks": [
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Ache o número igual. Dê um toque só por vez. Vamos começar com 1."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Ache o número igual. Dê um toque só por vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                "hints": ["Ache o número igual. Dê um toque só por vez."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-fa-a-4-1",
+                  "band": "faisca",
+                  "title": "Um toque por vez",
+                  "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                  "help": "Ache o número igual. Dê um toque só por vez.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Copie o modelo",
+                      "app": "Digitação",
+                      "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "tip": "Ache o número igual. Dê um toque só por vez.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 1,
+                    "phrase": "1"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-fa-a-4-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "1"]],
+                  "explanation": "Você tocou nas teclas na ordem certa!"
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Ache o número igual. Dê um toque só por vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                "hints": ["Ache o número igual. Dê um toque só por vez."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-fa-a-4-2",
+                  "band": "faisca",
+                  "title": "Um toque por vez",
+                  "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                  "help": "Ache o número igual. Dê um toque só por vez.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Copie o modelo",
+                      "app": "Digitação",
+                      "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "tip": "Ache o número igual. Dê um toque só por vez.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 2,
+                    "phrase": "2"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-fa-a-4-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "2"]],
+                  "explanation": "Você tocou nas teclas na ordem certa!"
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Ache o número igual. Dê um toque só por vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                "hints": ["Ache o número igual. Dê um toque só por vez."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-fa-a-4-3",
+                  "band": "faisca",
+                  "title": "Um toque por vez",
+                  "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                  "help": "Ache o número igual. Dê um toque só por vez.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Copie o modelo",
+                      "app": "Digitação",
+                      "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "tip": "Ache o número igual. Dê um toque só por vez.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 3,
+                    "phrase": "3"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-fa-a-4-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "3"]],
+                  "explanation": "Você tocou nas teclas na ordem certa!"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Encontrar os números de 1 a 3.",
+      "intent": "application",
+      "blockKeys": ["orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

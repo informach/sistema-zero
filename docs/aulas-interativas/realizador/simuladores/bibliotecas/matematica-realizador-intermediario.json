@@ -1,0 +1,1878 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica",
+  "key": "matematica-realizador-intermediario",
+  "contentVersion": 2,
+  "library": {
+    "slug": "matematica-realizador-intermediario",
+    "title": "Matemática · Realizador · Intermediário",
+    "description": "25 jogos em cinco áreas. Resolva situações práticas em três rodadas por jogo, consulte exemplos e registre suas estratégias antes do desafio final.",
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Pensar Diferente",
+      "invitation": "Tarifas, embalagens, mapas e chances: compare caminhos e escolha com critério.",
+      "label": "Matemática · 2 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "rl.lab.1.1.0",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 1 · Piso e rodapé",
+        "description": "Reforma, compra de material, volume e escala da casa e do galpão.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Escolher entre perímetro, área e volume e comprar a quantidade certa.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"A tinta da parede\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"A sala em L\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Azulejos de 20 cm\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT307",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Meça um cômodo e calcule o piso e o rodapé dele. Lembre das portas."],
+        "professionalGuidance": [
+          "Rodada 1: A tinta da parede. A parede tem 9 m por 3 m, com uma janela de 3 m². Vão duas demãos, e cada lata rende 40 m². Quantas latas? → São 24 m² sem a janela e 48 m² em duas demãos. A conta dá 1,2 lata, e ninguém vende 0,2: compre 2 e guarde a sobra para retoques.",
+          "Rodada 2: A sala em L. A sala parece um retângulo de 8 m por 5 m, mas falta um canto de 3 m por 2 m. Monte o retângulo inteiro e calcule a sala. → A área cai de 40 para 34 m², e o perímetro continua 26 m. O piso fica mais barato, e o rodapé custa o mesmo.",
+          "Rodada 3: Azulejos de 20 cm. A parede do tanque tem 4 m por 2 m. O azulejo é um quadrado de 20 cm de lado. Descubra quantos vão. → Em 1 m² cabem 5 fileiras de 5: 25 azulejos. Na parede de 8 m², 200. Passar tudo para a mesma unidade evita um erro de cem vezes."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A tinta da parede",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A parede tem 9 m por 3 m, com uma janela de 3 m². Vão duas demãos, e cada lata rende 40 m². Quantas latas?",
+                    "hints": ["Tire o que não vai ser pintado. Depois, pinte de novo na conta."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-1-0-0",
+                      "band": "realizador",
+                      "title": "A tinta da parede",
+                      "goal": "A parede tem 9 m por 3 m, com uma janela de 3 m². Vão duas demãos, e cada lata rende 40 m². Quantas latas?",
+                      "help": "Tire o que não vai ser pintado. Depois, pinte de novo na conta.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantos m² a tinta precisa cobrir ao todo?",
+                          "choices": ["24 m²", "48 m²", "54 m²"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Quantas latas comprar?",
+                          "choices": ["1 lata", "2 latas", "3 latas"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Acertar a largura",
+                          "app": "Laboratório",
+                          "say": "Comece pela largura: 9.",
+                          "tip": "A largura é o lado deitado. Use o mais e o menos.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "9"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Acertar a altura",
+                          "app": "Laboratório",
+                          "say": "Agora a altura: 3.",
+                          "tip": "A altura é o lado em pé. Cada toque no mais põe outra fileira igual.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "9"
+                            },
+                            {
+                              "key": "altura",
+                              "is": "3"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia as medidas ao lado da malha e responda embaixo. São duas perguntas.",
+                          "tip": "Ache a parede sem a janela e pense nas duas demãos.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "canteiro",
+                        "modo": "medir",
+                        "colunas": 10,
+                        "linhas": 8,
+                        "unidade": "m"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-1-0-0",
+                      "rules": [
+                        {
+                          "key": "lado",
+                          "accept": ["9"],
+                          "hint": "A largura precisa ser 9."
+                        },
+                        {
+                          "key": "altura",
+                          "accept": ["3"],
+                          "hint": "A altura precisa ser 3."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["48 m²"],
+                          "hint": "Ache a parede sem a janela e pense nas duas demãos.",
+                          "when": [
+                            {
+                              "is": "24 m²",
+                              "say": "Essa é uma demão só."
+                            },
+                            {
+                              "is": "54 m²",
+                              "say": "São duas demãos da parede inteira, com a janela."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["2 latas"],
+                          "hint": "Uma lata cobre 40 m². Ela chega até o fim?",
+                          "when": [
+                            {
+                              "is": "1 lata",
+                              "say": "Uma cobre 40 m². Ainda faltariam 8."
+                            },
+                            {
+                              "is": "3 latas",
+                              "say": "Duas já cobrem 80 m². A terceira voltaria para a loja."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["lado", "9"],
+                        ["altura", "3"],
+                        ["campo:fim", "48 m²"],
+                        ["campo:p1", "2 latas"]
+                      ],
+                      "explanation": "São 24 m² sem a janela e 48 m² em duas demãos. A conta dá 1,2 lata, e ninguém vende 0,2: compre 2 e guarde a sobra para retoques."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-formas-transformacoes",
+                  "problemFamilyKey": "rl:lab:1-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.1.1.0:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "A sala em L",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A sala parece um retângulo de 8 m por 5 m, mas falta um canto de 3 m por 2 m. Monte o retângulo inteiro e calcule a sala.",
+                    "hints": [
+                      "Desenhe na cabeça o canto que falta. O que muda na área? E na volta?"
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-1-0-1",
+                      "band": "realizador",
+                      "title": "A sala em L",
+                      "goal": "A sala parece um retângulo de 8 m por 5 m, mas falta um canto de 3 m por 2 m. Monte o retângulo inteiro e calcule a sala.",
+                      "help": "Desenhe na cabeça o canto que falta. O que muda na área? E na volta?",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual é a área da sala em L?",
+                          "choices": ["34 m²", "40 m²", "46 m²"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "E o perímetro da sala em L?",
+                          "choices": ["16 m", "26 m", "21 m"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Acertar a largura",
+                          "app": "Laboratório",
+                          "say": "Comece pela largura: 8.",
+                          "tip": "A largura é o lado deitado. Use o mais e o menos.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "8"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Acertar a altura",
+                          "app": "Laboratório",
+                          "say": "Agora a altura: 5.",
+                          "tip": "A altura é o lado em pé. Cada toque no mais põe outra fileira igual.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "8"
+                            },
+                            {
+                              "key": "altura",
+                              "is": "5"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia as medidas ao lado da malha e responda embaixo. São duas perguntas.",
+                          "tip": "Tire do retângulo o pedaço que não existe.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "canteiro",
+                        "modo": "medir",
+                        "colunas": 10,
+                        "linhas": 8,
+                        "unidade": "m"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-1-0-1",
+                      "rules": [
+                        {
+                          "key": "lado",
+                          "accept": ["8"],
+                          "hint": "A largura precisa ser 8."
+                        },
+                        {
+                          "key": "altura",
+                          "accept": ["5"],
+                          "hint": "A altura precisa ser 5."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["34 m²"],
+                          "hint": "Tire do retângulo o pedaço que não existe.",
+                          "when": [
+                            {
+                              "is": "40 m²",
+                              "say": "Esse é o retângulo inteiro, com o canto que falta."
+                            },
+                            {
+                              "is": "46 m²",
+                              "say": "O canto sai da conta. Você somou."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["26 m"],
+                          "hint": "O canto tira 3 m e 2 m de parede e põe outras duas do mesmo tamanho.",
+                          "when": [
+                            {
+                              "is": "16 m",
+                              "say": "Você tirou a volta do canto inteiro. Duas paredes novas entram no lugar."
+                            },
+                            {
+                              "is": "21 m",
+                              "say": "Saem 5 m de parede, e entram outros 5 m por dentro."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["lado", "8"],
+                        ["altura", "5"],
+                        ["campo:fim", "34 m²"],
+                        ["campo:p1", "26 m"]
+                      ],
+                      "explanation": "A área cai de 40 para 34 m², e o perímetro continua 26 m. O piso fica mais barato, e o rodapé custa o mesmo."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-formas-transformacoes",
+                  "problemFamilyKey": "rl:lab:1-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.1.1.0:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Azulejos de 20 cm",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A parede do tanque tem 4 m por 2 m. O azulejo é um quadrado de 20 cm de lado. Descubra quantos vão.",
+                    "hints": [
+                      "As medidas estão em unidades diferentes. Veja quantos azulejos cabem em 1 metro."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-1-0-2",
+                      "band": "realizador",
+                      "title": "Azulejos de 20 cm",
+                      "goal": "A parede do tanque tem 4 m por 2 m. O azulejo é um quadrado de 20 cm de lado. Descubra quantos vão.",
+                      "help": "As medidas estão em unidades diferentes. Veja quantos azulejos cabem em 1 metro.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantos azulejos cabem em 1 m²?",
+                          "choices": ["5", "20", "25"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "E na parede inteira?",
+                          "choices": ["40", "160", "200"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Acertar a largura",
+                          "app": "Laboratório",
+                          "say": "Comece pela largura: 4.",
+                          "tip": "A largura é o lado deitado. Use o mais e o menos.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "4"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Acertar a altura",
+                          "app": "Laboratório",
+                          "say": "Agora a altura: 2.",
+                          "tip": "A altura é o lado em pé. Cada toque no mais põe outra fileira igual.",
+                          "done": [
+                            {
+                              "key": "lado",
+                              "is": "4"
+                            },
+                            {
+                              "key": "altura",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia as medidas ao lado da malha e responda embaixo. São duas perguntas.",
+                          "tip": "Um metro tem 100 cm. Conte uma fileira e depois todas as fileiras.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "canteiro",
+                        "modo": "medir",
+                        "colunas": 10,
+                        "linhas": 8,
+                        "unidade": "m"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-1-0-2",
+                      "rules": [
+                        {
+                          "key": "lado",
+                          "accept": ["4"],
+                          "hint": "A largura precisa ser 4."
+                        },
+                        {
+                          "key": "altura",
+                          "accept": ["2"],
+                          "hint": "A altura precisa ser 2."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["25"],
+                          "hint": "Um metro tem 100 cm. Conte uma fileira e depois todas as fileiras.",
+                          "when": [
+                            {
+                              "is": "5",
+                              "say": "Cinco é uma fileira só. Quantas fileiras cabem em 1 metro de altura?"
+                            },
+                            {
+                              "is": "20",
+                              "say": "Vinte é o lado do azulejo, em centímetros."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["200"],
+                          "hint": "Use a área da parede e o que cabe em cada metro quadrado.",
+                          "when": [
+                            {
+                              "is": "40",
+                              "say": "Você usou uma fileira por metro quadrado. São cinco."
+                            },
+                            {
+                              "is": "160",
+                              "say": "Oito vezes 20 usa o lado do azulejo, e não a quantidade."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["lado", "4"],
+                        ["altura", "2"],
+                        ["campo:fim", "25"],
+                        ["campo:p1", "200"]
+                      ],
+                      "explanation": "Em 1 m² cabem 5 fileiras de 5: 25 azulejos. Na parede de 8 m², 200. Passar tudo para a mesma unidade evita um erro de cem vezes."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-formas-transformacoes",
+                  "problemFamilyKey": "rl:lab:1-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.1.1.0:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Piso e rodapé",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Escolher entre perímetro, área e volume e comprar a quantidade certa.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "rl.lab.1.1.0",
+          "skillKeys": ["ma-formas-transformacoes"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "rl.lab.1.1.1",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 2 · O clima da semana",
+        "description": "Variação, média, mediana, moda, quartis e chance de chuva.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Escolher a medida que responde à pergunta e decidir com ela.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"O dia fora da curva\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"O aquecedor da creche\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Três medidas, uma semana\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT316",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Veja a previsão dos próximos dias. Qual varia menos? O que você faria nele?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: O dia fora da curva. Um dia de calor extremo mudou a semana. Descubra que medida ainda descreve um dia comum. → A média sobe para 27 por causa de um dia só, e a mediana fica em 24. Quando há um valor muito diferente, olhe as duas.",
+          "Rodada 2: O aquecedor da creche. O aquecedor da creche liga quando a mínima fica abaixo de 14 graus. Cada grau que falta custa R$ 3 de luz por noite. → Faltam 4, 2, 6, 0 e 1 grau: 13 no total, ou R$ 39. A noite mais fria pesa quase a metade. Uma boa cortina ajuda mais nela.",
+          "Rodada 3: Três medidas, uma semana. Média, mediana e moda resumem a mesma lista de jeitos diferentes. Ache as três nas máximas da semana. → Moda 19, mediana 20, média 21. As três estão certas. Quando elas se afastam, a lista tem valores altos puxando a média."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O dia fora da curva",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Um dia de calor extremo mudou a semana. Descubra que medida ainda descreve um dia comum.",
+                    "hints": [
+                      "A média usa todos os valores. A mediana é o do meio, com os valores em ordem."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-1-1-0",
+                      "band": "realizador",
+                      "title": "O dia fora da curva",
+                      "goal": "Um dia de calor extremo mudou a semana. Descubra que medida ainda descreve um dia comum.",
+                      "help": "A média usa todos os valores. A mediana é o do meio, com os valores em ordem.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual é a mediana?",
+                          "choices": ["23 graus", "24 graus", "27 graus"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Que medida descreve melhor um dia comum dessa semana?",
+                          "choices": ["A mediana", "A média", "A máxima"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ordenar",
+                          "app": "Planilha",
+                          "say": "Toque em Maior primeiro para ordenar a tabela.",
+                          "tip": "O botão fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "ordem:usou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Achar a média",
+                          "app": "Planilha",
+                          "say": "Toque em Média.",
+                          "tip": "A média divide o total em partes iguais, uma para cada linha.",
+                          "done": [
+                            {
+                              "key": "ordem:usou"
+                            },
+                            {
+                              "key": "media:usou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo. São duas perguntas.",
+                          "tip": "Com a tabela em ordem, leia a terceira linha.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "A máxima de cada dia",
+                        "colunas": ["Dia", "Máxima"],
+                        "linhas": [
+                          {
+                            "nome": "Segunda",
+                            "valores": [24]
+                          },
+                          {
+                            "nome": "Terça",
+                            "valores": [25]
+                          },
+                          {
+                            "nome": "Quarta",
+                            "valores": [23]
+                          },
+                          {
+                            "nome": "Quinta",
+                            "valores": [24]
+                          },
+                          {
+                            "nome": "Sexta",
+                            "valores": [39]
+                          }
+                        ],
+                        "coluna": 1,
+                        "comandos": ["ordem", "media"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-1-1-0",
+                      "rules": [
+                        {
+                          "key": "ordem:usou",
+                          "accept": ["sim"],
+                          "hint": "Falta ordenar com Maior primeiro."
+                        },
+                        {
+                          "key": "media:usou",
+                          "accept": ["sim"],
+                          "hint": "Falta tocar em Média."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["24 graus"],
+                          "hint": "Com a tabela em ordem, leia a terceira linha.",
+                          "when": [
+                            {
+                              "is": "23 graus",
+                              "say": "Vinte e três é o valor do meio da lista fora de ordem."
+                            },
+                            {
+                              "is": "27 graus",
+                              "say": "Essa é a média."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["A mediana"],
+                          "hint": "Em quantos dias a temperatura chegou perto da média?",
+                          "when": [
+                            {
+                              "is": "A média",
+                              "say": "Nenhum dia chegou perto de 27. A sexta puxou a média."
+                            },
+                            {
+                              "is": "A máxima",
+                              "say": "Trinta e nove aconteceu em um dia só."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["ordem", "sim"],
+                        ["media", "sim"],
+                        ["campo:fim", "24 graus"],
+                        ["campo:p1", "A mediana"]
+                      ],
+                      "explanation": "A média sobe para 27 por causa de um dia só, e a mediana fica em 24. Quando há um valor muito diferente, olhe as duas."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "rl:lab:1-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.1.1.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O aquecedor da creche",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O aquecedor da creche liga quando a mínima fica abaixo de 14 graus. Cada grau que falta custa R$ 3 de luz por noite.",
+                    "hints": ["Em cada noite, conte quantos graus faltam para 14."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-1-1-1",
+                      "band": "realizador",
+                      "title": "O aquecedor da creche",
+                      "goal": "O aquecedor da creche liga quando a mínima fica abaixo de 14 graus. Cada grau que falta custa R$ 3 de luz por noite.",
+                      "help": "Em cada noite, conte quantos graus faltam para 14.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantos graus faltam na semana, somando as noites?",
+                          "choices": ["6 graus", "13 graus", "57 graus"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Quanto o aquecedor custa na semana?",
+                          "choices": ["R$ 15", "R$ 39", "R$ 171"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Abrir cada noite",
+                          "app": "Laboratório",
+                          "say": "Toque em cada nome e leia a mínima, a máxima e a variação.",
+                          "tip": "Os nomes ficam no alto do laboratório. Passe por todos antes de decidir.",
+                          "done": [
+                            {
+                              "key": "linha:0"
+                            },
+                            {
+                              "key": "linha:1"
+                            },
+                            {
+                              "key": "linha:2"
+                            },
+                            {
+                              "key": "linha:3"
+                            },
+                            {
+                              "key": "linha:4"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Decidir e responder",
+                          "say": "Deixe aberta a noite em que o aquecedor não liga. Depois, responda embaixo.",
+                          "tip": "Na segunda faltam 4. Faça o mesmo com as outras e some.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "clima",
+                        "modo": "faixas",
+                        "dias": [
+                          {
+                            "nome": "Segunda",
+                            "min": 10,
+                            "max": 18
+                          },
+                          {
+                            "nome": "Terça",
+                            "min": 12,
+                            "max": 20
+                          },
+                          {
+                            "nome": "Quarta",
+                            "min": 8,
+                            "max": 16
+                          },
+                          {
+                            "nome": "Quinta",
+                            "min": 14,
+                            "max": 22
+                          },
+                          {
+                            "nome": "Sexta",
+                            "min": 13,
+                            "max": 21
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-1-1-1",
+                      "rules": [
+                        {
+                          "key": "linha:0",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Segunda."
+                        },
+                        {
+                          "key": "linha:1",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Terça."
+                        },
+                        {
+                          "key": "linha:2",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Quarta."
+                        },
+                        {
+                          "key": "linha:3",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Quinta."
+                        },
+                        {
+                          "key": "linha:4",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir Sexta."
+                        },
+                        {
+                          "key": "linha",
+                          "accept": ["3"],
+                          "hint": "Nessa noite a mínima fica abaixo de 14, e o aquecedor liga."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["13 graus"],
+                          "hint": "Na segunda faltam 4. Faça o mesmo com as outras e some.",
+                          "when": [
+                            {
+                              "is": "6 graus",
+                              "say": "Seis é o que falta só na quarta."
+                            },
+                            {
+                              "is": "57 graus",
+                              "say": "Você somou as mínimas. A conta é do que falta para 14."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["R$ 39"],
+                          "hint": "Cada grau que falta custa R$ 3.",
+                          "when": [
+                            {
+                              "is": "R$ 15",
+                              "say": "Você cobrou R$ 3 por noite. O preço é por grau."
+                            },
+                            {
+                              "is": "R$ 171",
+                              "say": "Essa conta usa a soma das mínimas."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["linha", "0"],
+                        ["linha", "1"],
+                        ["linha", "2"],
+                        ["linha", "3"],
+                        ["linha", "4"],
+                        ["linha", "3"],
+                        ["campo:fim", "13 graus"],
+                        ["campo:p1", "R$ 39"]
+                      ],
+                      "explanation": "Faltam 4, 2, 6, 0 e 1 grau: 13 no total, ou R$ 39. A noite mais fria pesa quase a metade. Uma boa cortina ajuda mais nela."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "rl:lab:1-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.1.1.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Três medidas, uma semana",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Média, mediana e moda resumem a mesma lista de jeitos diferentes. Ache as três nas máximas da semana.",
+                    "hints": [
+                      "Moda é o valor que mais aparece. Mediana é o do meio. São seis dias: o meio cai entre dois."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-1-1-2",
+                      "band": "realizador",
+                      "title": "Três medidas, uma semana",
+                      "goal": "Média, mediana e moda resumem a mesma lista de jeitos diferentes. Ache as três nas máximas da semana.",
+                      "help": "Moda é o valor que mais aparece. Mediana é o do meio. São seis dias: o meio cai entre dois.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual é a mediana?",
+                          "choices": ["19 graus", "20 graus", "21 graus"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Quantos dias ficaram abaixo da média?",
+                          "choices": ["2 dias", "3 dias", "5 dias"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ordenar",
+                          "app": "Planilha",
+                          "say": "Toque em Maior primeiro para ordenar a tabela.",
+                          "tip": "O botão fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "ordem:usou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Achar a média",
+                          "app": "Planilha",
+                          "say": "Toque em Média.",
+                          "tip": "A média divide o total em partes iguais, uma para cada linha.",
+                          "done": [
+                            {
+                              "key": "ordem:usou"
+                            },
+                            {
+                              "key": "media:usou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo. São duas perguntas.",
+                          "tip": "Em ordem, os dois do meio são a terceira e a quarta linha. Ache a média deles.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "A máxima de cada dia",
+                        "colunas": ["Dia", "Máxima"],
+                        "linhas": [
+                          {
+                            "nome": "Segunda",
+                            "valores": [19]
+                          },
+                          {
+                            "nome": "Terça",
+                            "valores": [21]
+                          },
+                          {
+                            "nome": "Quarta",
+                            "valores": [19]
+                          },
+                          {
+                            "nome": "Quinta",
+                            "valores": [26]
+                          },
+                          {
+                            "nome": "Sexta",
+                            "valores": [19]
+                          },
+                          {
+                            "nome": "Sábado",
+                            "valores": [22]
+                          }
+                        ],
+                        "coluna": 1,
+                        "comandos": ["ordem", "media", "grafico"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-1-1-2",
+                      "rules": [
+                        {
+                          "key": "ordem:usou",
+                          "accept": ["sim"],
+                          "hint": "Falta ordenar com Maior primeiro."
+                        },
+                        {
+                          "key": "media:usou",
+                          "accept": ["sim"],
+                          "hint": "Falta tocar em Média."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["20 graus"],
+                          "hint": "Em ordem, os dois do meio são a terceira e a quarta linha. Ache a média deles.",
+                          "when": [
+                            {
+                              "is": "19 graus",
+                              "say": "Dezenove é a moda, o que mais aparece."
+                            },
+                            {
+                              "is": "21 graus",
+                              "say": "Vinte e um é a média da semana."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["3 dias"],
+                          "hint": "A média aparece embaixo da tabela. Conte os valores menores que ela.",
+                          "when": [
+                            {
+                              "is": "2 dias",
+                              "say": "Dois dias passaram da média."
+                            },
+                            {
+                              "is": "5 dias",
+                              "say": "A terça ficou igual à média, e quinta e sábado, acima."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["ordem", "sim"],
+                        ["media", "sim"],
+                        ["campo:fim", "20 graus"],
+                        ["campo:p1", "3 dias"]
+                      ],
+                      "explanation": "Moda 19, mediana 20, média 21. As três estão certas. Quando elas se afastam, a lista tem valores altos puxando a média."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "rl:lab:1-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.1.1.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "ma-dados-graficos",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "O clima da semana",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Escolher a medida que responde à pergunta e decidir com ela.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "rl.lab.1.1.1",
+          "skillKeys": ["ma-dados-graficos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "rl.lab.1.1.2",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 3 · A votação da assembleia",
+        "description": "Maioria, quórum, contagem, sorteio e chance em decisões de grupo.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Ler um resultado pela regra combinada e dizer sobre que total ele fala.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Por bloco ou por casa?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Quantas chapas?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Quem quer os dois?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Na próxima votação do seu grupo, pergunte antes: metade de quem?"],
+        "professionalGuidance": [
+          "Rodada 1: Por bloco ou por casa?. Três blocos votaram sobre o portão. Contando um voto por bloco ou um por apartamento, o resultado muda. Descubra por quê. → Por bloco, o portão passa: 2 a 1. Por apartamento, não: 24 de 50, 48%. A regra da contagem precisa ser combinada antes do voto.",
+          "Rodada 2: Quantas chapas?. Cinco pessoas se ofereceram. A mesma pessoa não pode ter dois cargos. Escreva quantas opções restam para cada um. → Com cargos, a ordem importa: 5 × 4 × 3 = 60. Sem cargos, cada grupo aparecia 6 vezes: restam 10. Pergunte sempre se trocar a ordem muda algo.",
+          "Rodada 3: Quem quer os dois?. Numa pesquisa com 50 pessoas, 30 querem a horta e 26 querem o parque. Doze querem os dois. Quantas não querem nenhum? → São 18 só da horta, 14 só do parque e 12 dos dois: 44. As outras 6 não querem nenhum. Desenhar dois círculos que se cruzam ajuda."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Por bloco ou por casa?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Três blocos votaram sobre o portão. Contando um voto por bloco ou um por apartamento, o resultado muda. Descubra por quê.",
+                    "hints": ["Veja quantos apartamentos cada bloco tem."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-1-2-0",
+                      "band": "realizador",
+                      "title": "Por bloco ou por casa?",
+                      "goal": "Três blocos votaram sobre o portão. Contando um voto por bloco ou um por apartamento, o resultado muda. Descubra por quê.",
+                      "help": "Veja quantos apartamentos cada bloco tem.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Por apartamento, quantos por cento disseram sim?",
+                          "choices": ["24%", "48%", "67%"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Por que os dois jeitos discordam?",
+                          "choices": [
+                            "Norte tem quase a metade dos apartamentos",
+                            "Alguém contou errado",
+                            "Leste votou duas vezes"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Fazer o gráfico",
+                          "app": "Planilha",
+                          "say": "Toque em Gráfico de barras e compare o tamanho delas.",
+                          "tip": "O botão fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "grafico",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Somar",
+                          "app": "Planilha",
+                          "say": "Toque em Somar para juntar os números da coluna.",
+                          "tip": "O resultado aparece embaixo da tabela.",
+                          "done": [
+                            {
+                              "key": "grafico",
+                              "is": "2"
+                            },
+                            {
+                              "key": "soma:usou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo. São duas perguntas.",
+                          "tip": "Some os “sim” dos três blocos e divida pelo total de apartamentos.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "O portão novo",
+                        "colunas": ["Bloco", "Sim", "Não"],
+                        "linhas": [
+                          {
+                            "nome": "Norte",
+                            "valores": [4, 20]
+                          },
+                          {
+                            "nome": "Sul",
+                            "valores": [12, 4]
+                          },
+                          {
+                            "nome": "Leste",
+                            "valores": [8, 2]
+                          }
+                        ],
+                        "coluna": 1,
+                        "comandos": ["soma", "grafico"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-1-2-0",
+                      "rules": [
+                        {
+                          "key": "grafico",
+                          "accept": ["2"],
+                          "hint": "Falta fazer o gráfico de barras."
+                        },
+                        {
+                          "key": "soma:usou",
+                          "accept": ["sim"],
+                          "hint": "Falta somar a coluna."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["48%"],
+                          "hint": "Some os “sim” dos três blocos e divida pelo total de apartamentos.",
+                          "when": [
+                            {
+                              "is": "24%",
+                              "say": "Vinte e quatro é o número de “sim”. São 50 apartamentos."
+                            },
+                            {
+                              "is": "67%",
+                              "say": "Dois de três blocos disseram sim. A pergunta é por apartamento."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["Norte tem quase a metade dos apartamentos"],
+                          "hint": "Quantos apartamentos há em cada bloco?",
+                          "when": [
+                            {
+                              "is": "Alguém contou errado",
+                              "say": "As duas contas estão certas. A regra é que é diferente."
+                            },
+                            {
+                              "is": "Leste votou duas vezes",
+                              "say": "Leste tem 10 apartamentos e 10 votos."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["grafico", "2"],
+                        ["soma", "sim"],
+                        ["campo:fim", "48%"],
+                        ["campo:p1", "Norte tem quase a metade dos apartamentos"]
+                      ],
+                      "explanation": "Por bloco, o portão passa: 2 a 1. Por apartamento, não: 24 de 50, 48%. A regra da contagem precisa ser combinada antes do voto."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "rl:lab:1-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.1.1.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Quantas chapas?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Cinco pessoas se ofereceram. A mesma pessoa não pode ter dois cargos. Escreva quantas opções restam para cada um.",
+                    "hints": [
+                      "Depois que alguém vira presidente, essa pessoa sai da lista do cargo seguinte."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-1-2-1",
+                      "band": "realizador",
+                      "title": "Quantas chapas?",
+                      "goal": "Cinco pessoas se ofereceram. A mesma pessoa não pode ter dois cargos. Escreva quantas opções restam para cada um.",
+                      "help": "Depois que alguém vira presidente, essa pessoa sai da lista do cargo seguinte.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "De quantos jeitos dá para montar a chapa?",
+                          "choices": ["12", "60", "125"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "E uma comissão de 3 pessoas, sem cargos?",
+                          "choices": ["10", "20", "60"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Preencher a tabela",
+                          "app": "Planilha",
+                          "say": "Passe o número de cada ficha para a linha com o mesmo nome.",
+                          "tip": "Toque na célula vazia e escreva só o número.",
+                          "done": [
+                            {
+                              "key": "tabela"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Fazer o gráfico",
+                          "app": "Planilha",
+                          "say": "Toque em Gráfico de barras e compare o tamanho delas.",
+                          "tip": "O botão fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "tabela"
+                            },
+                            {
+                              "key": "grafico",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo. São duas perguntas.",
+                          "tip": "Para cada presidente, há 4 opções de tesouraria. Continue multiplicando.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "As opções de cada cargo",
+                        "colunas": ["Cargo", "Quem ainda pode"],
+                        "linhas": [
+                          {
+                            "nome": "Presidência",
+                            "valores": [5]
+                          },
+                          {
+                            "nome": "Tesouraria",
+                            "valores": [4]
+                          },
+                          {
+                            "nome": "Secretaria",
+                            "valores": [3]
+                          }
+                        ],
+                        "preencher": "escrever",
+                        "coluna": 1,
+                        "comandos": ["soma", "grafico"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-1-2-1",
+                      "rules": [
+                        {
+                          "key": "cel:0",
+                          "accept": ["5"],
+                          "hint": "Confira a linha Presidência: o número não é o da ficha."
+                        },
+                        {
+                          "key": "cel:1",
+                          "accept": ["4"],
+                          "hint": "Confira a linha Tesouraria: o número não é o da ficha."
+                        },
+                        {
+                          "key": "cel:2",
+                          "accept": ["3"],
+                          "hint": "Confira a linha Secretaria: o número não é o da ficha."
+                        },
+                        {
+                          "key": "grafico",
+                          "accept": ["2"],
+                          "hint": "Falta fazer o gráfico de barras."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["60"],
+                          "hint": "Para cada presidente, há 4 opções de tesouraria. Continue multiplicando.",
+                          "when": [
+                            {
+                              "is": "12",
+                              "say": "Você somou as opções. Cada escolha multiplica a seguinte."
+                            },
+                            {
+                              "is": "125",
+                              "say": "Isso deixaria a mesma pessoa em mais de um cargo."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["10"],
+                          "hint": "Sem cargo, trocar a ordem das mesmas 3 pessoas dá a mesma comissão. São 6 ordens.",
+                          "when": [
+                            {
+                              "is": "20",
+                              "say": "Você dividiu por 3. Três pessoas podem trocar de lugar de 6 jeitos."
+                            },
+                            {
+                              "is": "60",
+                              "say": "Sessenta conta a mesma comissão várias vezes."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["cel:0", "5"],
+                        ["cel:1", "4"],
+                        ["cel:2", "3"],
+                        ["grafico", "2"],
+                        ["campo:fim", "60"],
+                        ["campo:p1", "10"]
+                      ],
+                      "explanation": "Com cargos, a ordem importa: 5 × 4 × 3 = 60. Sem cargos, cada grupo aparecia 6 vezes: restam 10. Pergunte sempre se trocar a ordem muda algo."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "rl:lab:1-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.1.1.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Quem quer os dois?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Numa pesquisa com 50 pessoas, 30 querem a horta e 26 querem o parque. Doze querem os dois. Quantas não querem nenhum?",
+                    "hints": ["Quem quer os dois foi contado duas vezes: na horta e no parque."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-1-1-2-2",
+                      "band": "realizador",
+                      "title": "Quem quer os dois?",
+                      "goal": "Numa pesquisa com 50 pessoas, 30 querem a horta e 26 querem o parque. Doze querem os dois. Quantas não querem nenhum?",
+                      "help": "Quem quer os dois foi contado duas vezes: na horta e no parque.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantas pessoas querem pelo menos um dos dois?",
+                          "choices": ["44", "56", "68"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "E quantas só querem a horta?",
+                          "choices": ["14", "18", "30"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Fazer o gráfico",
+                          "app": "Planilha",
+                          "say": "Toque em Gráfico de barras e compare o tamanho delas.",
+                          "tip": "O botão fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "grafico",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo. São duas perguntas.",
+                          "tip": "Some horta e parque. Depois, tire quem entrou duas vezes.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "O terreno da esquina",
+                        "colunas": ["Resposta", "Pessoas"],
+                        "linhas": [
+                          {
+                            "nome": "Horta",
+                            "valores": [30]
+                          },
+                          {
+                            "nome": "Parque",
+                            "valores": [26]
+                          },
+                          {
+                            "nome": "Os dois",
+                            "valores": [12]
+                          }
+                        ],
+                        "coluna": 1,
+                        "comandos": ["grafico", "soma"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-1-1-2-2",
+                      "rules": [
+                        {
+                          "key": "grafico",
+                          "accept": ["2"],
+                          "hint": "Falta fazer o gráfico de barras."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["44"],
+                          "hint": "Some horta e parque. Depois, tire quem entrou duas vezes.",
+                          "when": [
+                            {
+                              "is": "56",
+                              "say": "Foram ouvidas 50 pessoas. Alguém entrou duas vezes na conta."
+                            },
+                            {
+                              "is": "68",
+                              "say": "Você somou as três linhas. Os dois já estão nas outras."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["18"],
+                          "hint": "Dos 30 da horta, alguns também querem o parque.",
+                          "when": [
+                            {
+                              "is": "14",
+                              "say": "Catorze só querem o parque."
+                            },
+                            {
+                              "is": "30",
+                              "say": "Trinta inclui quem quer os dois."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["grafico", "2"], ["campo:fim", "44"], ["campo:p1", "18"]],
+                      "explanation": "São 18 só da horta, 14 só do parque e 12 dos dois: 44. As outras 6 não querem nenhum. Desenhar dois círculos que se cruzam ajuda."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "rl:lab:1-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.1.1.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "ma-dados-graficos",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "A votação da assembleia",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Ler um resultado pela regra combinada e dizer sobre que total ele fala.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "rl.lab.1.1.2",
+          "skillKeys": ["ma-dados-graficos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 2,
+            "to": 12
+          }
+        }
+      }
+    }
+  ]
+}

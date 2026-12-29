@@ -6,7 +6,9 @@ import { randomUUID } from 'node:crypto'
 // pessoa ou ilegível: não mostra.
 mock.module('server-only', () => ({}))
 const ownership = await import('../src/server/studio-publication-ownership')
-const { viewerAuthorsPublication } = await import('../src/server/multiplayer-publication-room')
+const { publicationRoomViewer, viewerAuthorsPublication } = await import(
+  '../src/server/multiplayer-publication-room'
+)
 
 afterEach(() => {
   mock.restore()
@@ -41,5 +43,18 @@ describe('quem vê "Jogar junto" no jogo publicado', () => {
     )
     expect(await viewerAuthorsPublication('adult', playId, viewer)).toBe(true)
     expect(read).toHaveBeenCalledWith('adult', playId)
+  })
+
+  test('MP-45: outra pessoa com sessão vê como "other"; sem recibo ou fora do ar, nada', async () => {
+    const viewer = randomUUID()
+    spyOn(ownership, 'readStudioPublicationOwner').mockResolvedValueOnce(owner(randomUUID()))
+    expect(await publicationRoomViewer('kids', randomUUID(), viewer)).toBe('other')
+    spyOn(ownership, 'readStudioPublicationOwner').mockResolvedValueOnce(owner(viewer))
+    expect(await publicationRoomViewer('kids', randomUUID(), viewer)).toBe('author')
+    spyOn(ownership, 'readStudioPublicationOwner').mockResolvedValueOnce(null)
+    expect(await publicationRoomViewer('kids', randomUUID(), viewer)).toBeNull()
+    spyOn(ownership, 'readStudioPublicationOwner').mockRejectedValueOnce(new Error('r2 fora'))
+    expect(await publicationRoomViewer('kids', randomUUID(), viewer)).toBeNull()
+    expect(await publicationRoomViewer('kids', randomUUID(), null)).toBeNull()
   })
 })

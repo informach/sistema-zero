@@ -225,6 +225,20 @@
       "when": 1798173830827,
       "tag": "0031_diario_cauda_no_banco",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1798470158002,
+      "tag": "0032_sala_de_outro_autor",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1798470161515,
+      "tag": "0033_sala_de_outro_autor_imutavel",
+      "breakpoints": true
     }
   ]
 }

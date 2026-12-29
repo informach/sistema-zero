@@ -67,7 +67,7 @@ function colunasDe({ s, faixa }: Tela, lugar: string) {
   const alguem = (k: 'size' | 'when' | 'who' | 'status') =>
     s.files.some((f) => f.folder === lugar && f.info?.[k])
   const todas: [string, (f: MachineFile) => string, boolean][] = [
-    ['Tipo', (f) => f.note ?? NOME_DO_TIPO[f.kind], true],
+    ['Tipo', (f) => (f.kind === 'pasta' ? undefined : f.note) ?? NOME_DO_TIPO[f.kind], true],
     ['Tamanho', (f) => f.info?.size ?? '', desde(faixa, 'visionario') && alguem('size')],
     ['Quando mudou', (f) => f.info?.when ?? '', alguem('when')],
     ['Quem mudou', (f) => f.info?.who ?? '', desde(faixa, 'visionario') && alguem('who')],
@@ -549,6 +549,7 @@ function Visto({ tela, f }: { tela: Tela; f: MachineFile }) {
           imagemDe(f, tintasDe(tela.c.draw?.colors ?? []))
         )}
         <figcaption className="kz-nome">{f.name}</figcaption>
+        {f.kind === 'som' && f.body ? <p>{f.body}</p> : null}
       </figure>
     )
   return (

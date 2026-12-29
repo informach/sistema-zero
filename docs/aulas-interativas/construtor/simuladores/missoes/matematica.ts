@@ -124,7 +124,7 @@ const testar = (m: {
         `Testar ${a} por ${b}`,
         'Laboratório',
         `Faça um canteiro de ${a} por ${b} e guarde na lista.`,
-        'Acerte a largura e a altura. Depois, toque em Guardar na lista.',
+        'Acerte a largura e a altura. Depois, toque em Guardar este teste.',
         `testou:${a}x${b}`,
       ],
       [

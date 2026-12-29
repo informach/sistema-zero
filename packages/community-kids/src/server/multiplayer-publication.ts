@@ -1,5 +1,5 @@
 import 'server-only'
-import { viewerAuthorsPublication } from '@sistemazero/member-shell/server/multiplayer-publication-room'
+import { publicationRoomViewer } from '@sistemazero/member-shell/server/multiplayer-publication-room'
 import { getGamificationReadonly } from './members'
 import {
   childMayOpenRooms,
@@ -10,16 +10,18 @@ import {
 
 /**
  * MP-45: "Jogar junto" na página do jogo publicado (`/jogar/<id>`) e a sala dele
- * (`/jogar/<id>/sala`): a mesma regra da aba "Jogar junto" (a chave "Abrir salas com os jogos que
- * criou"), só para a criança AUTORA da publicação (o recibo de propriedade que o BFF confere ao
- * abrir a sala). Só a tela: quem decide se a sala abre é o servidor.
+ * (`/jogar/<id>/sala`): a mesma regra da aba "Jogar junto" (a chave "Abrir salas de jogo" dos
+ * responsáveis), para a criança na própria sessão. Desde 28/12/2026 também no jogo de OUTRO autor
+ * publicado no Mural (`other`): a sala abre pela publicação visível, com o direito de hospedar da
+ * criança que abre, e o autor continua com o crédito. Só a tela: quem decide se a sala abre é o
+ * servidor das salas.
  */
 export async function childMayOpenPublicationRoom(
   viewer: Viewer,
   playId: string,
-): Promise<boolean> {
-  if (!multiplayerOpenForFamilies() || !isChild(viewer) || !viewer?.id) return false
+): Promise<'author' | 'other' | null> {
+  if (!multiplayerOpenForFamilies() || !isChild(viewer) || !viewer?.id) return null
   const gamification = await getGamificationReadonly().catch(() => null)
-  if (gamification?.status !== 200 || !childMayOpenRooms(viewer, gamification.body)) return false
-  return viewerAuthorsPublication('kids', playId, viewer.id)
+  if (gamification?.status !== 200 || !childMayOpenRooms(viewer, gamification.body)) return null
+  return publicationRoomViewer('kids', playId, viewer.id)
 }

@@ -134,7 +134,7 @@
                           "title": "Testar 9 por 2",
                           "app": "Laboratório",
                           "say": "Faça um canteiro de 9 por 2 e guarde na lista.",
-                          "tip": "Acerte a largura e a altura. Depois, toque em Guardar na lista.",
+                          "tip": "Acerte a largura e a altura. Depois, toque em Guardar este teste.",
                           "done": [
                             {
                               "key": "testou:9x2"

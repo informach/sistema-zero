@@ -60,6 +60,18 @@ export async function run(p) {
         status: c.status,
         marcacoes: marcacoes(await call(`/courses/${c.id}/band-markings`)),
       })
+    const bibliotecas = []
+    if (p.bibliotecas?.length) {
+      let after = ''
+      do {
+        const pagina = await call(`/activity-libraries${after}`)
+        for (const { id, slug, state } of pagina.items)
+          if (p.bibliotecas.includes(slug)) bibliotecas.push({ id, slug, state })
+        after = pagina.nextCursor
+          ? `?after=${encodeURIComponent(JSON.stringify(pagina.nextCursor))}`
+          : ''
+      } while (after)
+    }
     const matriz = await call('/band-tracks')
     const trilhas = []
     for (const t of matriz.tracks.filter(
@@ -83,10 +95,11 @@ export async function run(p) {
           state: i.state,
           challenge: i.challenge,
           position: i.position,
+          unitId: i.unitId,
         })),
       })
     }
-    return { cursos: lidos, trilhas }
+    return { cursos: lidos, trilhas, bibliotecas }
   }
 
   if (p.acao === 'marcar') {

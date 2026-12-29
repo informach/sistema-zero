@@ -69,7 +69,7 @@ describe('aba Limites', () => {
       name: /Deixar Gabriel entrar em salas de jogo de outras pessoas/,
     })
     const abrir = screen.getByRole('switch', {
-      name: /Deixar Gabriel abrir salas com os jogos que criou/,
+      name: /Deixar Gabriel abrir salas de jogo/,
     })
     expect(ligada(entrar) === false).toBe(true)
     expect(ligada(abrir) === false).toBe(true)

@@ -17,6 +17,7 @@
       "!packages/core/src/activity-games/regras-vila.generated.json",
       "!packages/community-kids/src/components/kids/construtor/matematica/ids-matematica.generated.json",
       "!packages/community-kids/src/components/kids/construtor/matematica/ids-basico.generated.json",
+      "!packages/admin/src/lib/missoes-do-computador/*.json",
       "!packages/pinta/src/export/phaser/phaser.generated.ts",
       "!packages/molda-cenarios/src/exportar/runtime-three.generated.ts",
       "!packages/studio/src/three/scene3dRuntime.generated.ts",

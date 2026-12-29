@@ -67,6 +67,14 @@ export const rooms = multiplayer.table(
     spaceId: uuid('space_id'),
     hostProfileId: uuid('host_profile_id').notNull(),
     /**
+     * MP-45 (28/12/2026): quem abriu a sala do jogo de OUTRO autor, a partir da publicação visível
+     * no Mural (a conta e o perfil da sessão na criação, nunca do corpo). O autor continua no
+     * vínculo (crédito, as três salas dele); o lugar de quem abriu reconfere o direito de hospedar
+     * dessa pessoa. Os dois nulos: o próprio autor abriu. Só na publicação; nunca muda.
+     */
+    openerAccountId: uuid('opener_account_id'),
+    openerProfileId: uuid('opener_profile_id'),
+    /**
      * MP-45: o nome de exibição de quem abriu a sala, da sessão na criação (nunca do corpo). Só a
      * família da sala o vê na lista dos lugares; quem é de outra família vê o apelido público.
      * Nulo nas salas de antes da MP-45.
@@ -152,6 +160,12 @@ export const rooms = multiplayer.table(
       sql`${t.durableTick} between 0 and 4294967295 and ${t.durableCursor} between 0 and 4294967295 and ${t.checkpointCursor} between 0 and ${t.durableCursor}`,
     ),
     strictCheck('rooms_audience_allowed', sql`${t.audience} in ('kids','adult')`),
+    // MP-45: quem abriu a sala do jogo de outro autor vem com a conta e o perfil juntos, só na
+    // publicação e nunca é o próprio autor.
+    strictCheck(
+      'rooms_opener_shape',
+      sql`(${t.openerAccountId} is null and ${t.openerProfileId} is null) or (${t.openerAccountId} is not null and ${t.openerProfileId} is not null and ${t.originKind} = 'publication' and ${t.openerProfileId} <> ${t.authorProfileId})`,
+    ),
     strictCheck(
       'rooms_host_label_length',
       sql`${t.hostLabel} is null or char_length(${t.hostLabel}) between 1 and 60`,

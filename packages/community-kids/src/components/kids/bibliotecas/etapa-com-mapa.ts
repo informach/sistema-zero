@@ -42,12 +42,18 @@ export function desenhoDasMissoes(paradas: readonly FaiscaParada[]) {
   } satisfies DesenhoDaEtapa
 }
 
-import { nomeDoLaboratorio } from '@sistemazero/core/activity-library/activity-title'
+import {
+  nomeDoLaboratorio,
+  posicaoDoLaboratorio,
+} from '@sistemazero/core/activity-library/activity-title'
 
 type ComTitulo = { title: string }
 type Laboratorio<T> = { nome: string; atividade: T }
 
-/** Sem laboratórios, manter a própria lista. Com eles, separar sem mudar a ordem das paradas. */
+/**
+ * Sem laboratórios, manter a própria lista. Com eles, separar sem mudar a ordem das paradas: as
+ * missões saem na ordem do número do título, porque o acervo chega na ordem dos ids.
+ */
 export function separarLaboratorios<T extends ComTitulo>(
   atividades: T[],
 ): {
@@ -70,6 +76,9 @@ export function separarLaboratorios<T extends ComTitulo>(atividades: readonly T[
       laboratorios.push({ nome, atividade })
     } else paradas?.push(atividade)
   }
+  laboratorios.sort(
+    (a, b) => posicaoDoLaboratorio(a.atividade.title) - posicaoDoLaboratorio(b.atividade.title),
+  )
   return { paradas: paradas ?? atividades, laboratorios }
 }
 

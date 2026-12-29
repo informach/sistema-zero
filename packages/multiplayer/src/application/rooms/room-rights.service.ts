@@ -73,21 +73,38 @@ export class RoomRightsService {
     }
     // Expulsa desta sala: sai mesmo que o aviso da expulsão não tenha chegado à sala.
     if (standing.state === 'removed') return { kind: 'denied', code: 'SPACE_FORBIDDEN' }
-    // O autor responde pelos direitos da sala; quem herdou a vez de anfitrião segue conferido.
-    if (standing.state === 'exempt' || profileId.toLowerCase() === opened.authorProfileId)
-      return { kind: 'exempt' }
-    const { participant, session } = standing
     const now = this.deps.clock()
     let decision: Awaited<ReturnType<HostingPolicy['authorizeParticipationContinuation']>>
-    try {
-      decision = await this.deps.policy.authorizeParticipationContinuation({
-        participant,
-        session,
-        now,
-        school: opened.school ?? null,
-      })
-    } catch {
-      return { kind: 'unavailable' }
+    // MP-45: quem abriu a sala do jogo de outro autor responde pelo PRÓPRIO direito de hospedar
+    // (a regra do editor, a chave "abrir salas" do responsável e o tempo do dia), sem sessão viva,
+    // como o autor responde pela sala. Negado tira só essa pessoa (a vez de anfitrião passa).
+    const opener = opened.opener ?? null
+    if (opener && profileId.toLowerCase() === opener.profileId.toLowerCase()) {
+      try {
+        decision = await this.deps.policy.authorizeContinuation({
+          origin: opened.origin,
+          language: opened.manifest.engine.language,
+          now,
+          opener,
+        })
+      } catch {
+        return { kind: 'unavailable' }
+      }
+    } else {
+      // O autor responde pelos direitos da sala; quem herdou a vez de anfitrião segue conferido.
+      if (standing.state === 'exempt' || profileId.toLowerCase() === opened.authorProfileId)
+        return { kind: 'exempt' }
+      const { participant, session } = standing
+      try {
+        decision = await this.deps.policy.authorizeParticipationContinuation({
+          participant,
+          session,
+          now,
+          school: opened.school ?? null,
+        })
+      } catch {
+        return { kind: 'unavailable' }
+      }
     }
     if (!decision.allowed)
       return decision.reason === 'SERVICE_UNAVAILABLE'

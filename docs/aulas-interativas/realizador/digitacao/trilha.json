@@ -1,0 +1,28 @@
+{
+  "versao": 1,
+  "publico": "kids",
+  "faixa": "realizador",
+  "area": "digitacao",
+  "nome": "Digitação",
+  "objetivo": "Pratique a digitação de nomes de setores, arquivos e pedidos. Registre datas, horários e valores de serviços. Digite mensagens profissionais curtas e confira cada detalhe. Confirme o serviço, o horário e o valor em uma mensagem.",
+  "metas": [
+    "Alternar letras e números em um identificador.",
+    "Registrar preço e centavos na moeda brasileira.",
+    "Distinguir perguntas e confirmações ao concluir uma mensagem.",
+    "Confirmar uma entrega com data, hora e preço."
+  ],
+  "cursos": [
+    {
+      "slug": "digitacao-realizador",
+      "titulo": "Digitação · Realizador",
+      "bncc": ["EM13LP18"],
+      "competencias": ["persistir-diante-do-erro", "rever-uma-decisao"]
+    }
+  ],
+  "bibliotecas": [
+    "digitacao-realizador-basico",
+    "digitacao-realizador-intermediario",
+    "digitacao-realizador-avancado",
+    "digitacao-realizador-desafio-final"
+  ]
+}

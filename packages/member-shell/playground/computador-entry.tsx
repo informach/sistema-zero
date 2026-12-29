@@ -73,6 +73,7 @@ function Pagina({ missao }: { missao: Missao }) {
   return (
     <FaiscaGameStage
       stepId="amostra"
+      diario="amostra"
       prompt={prompt}
       hints={hints}
       config={config}

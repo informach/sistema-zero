@@ -108,6 +108,7 @@ describe('as contas', () => {
       areaSlug,
     }))
     expect(new Set(coresDasTrilhas(areas)).size).toBe(areas.length)
+    expect(areaDaTrilha('digitacao').cor).toBe('teal')
     expect(areaDaTrilha('materia-nova').cor).toBe('azul')
   })
 

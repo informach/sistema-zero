@@ -1,0 +1,3 @@
+ALTER TABLE "multiplayer"."rooms" ADD COLUMN "opener_account_id" uuid;--> statement-breakpoint
+ALTER TABLE "multiplayer"."rooms" ADD COLUMN "opener_profile_id" uuid;--> statement-breakpoint
+ALTER TABLE "multiplayer"."rooms" ADD CONSTRAINT "rooms_opener_shape" CHECK ((("multiplayer"."rooms"."opener_account_id" is null and "multiplayer"."rooms"."opener_profile_id" is null) or ("multiplayer"."rooms"."opener_account_id" is not null and "multiplayer"."rooms"."opener_profile_id" is not null and "multiplayer"."rooms"."origin_kind" = 'publication' and "multiplayer"."rooms"."opener_profile_id" <> "multiplayer"."rooms"."author_profile_id")) is true);

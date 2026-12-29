@@ -564,9 +564,9 @@ function ChavesDaCrianca({
             )}
             {chave(
               'multiplayerHost',
-              'Abrir salas com os jogos que criou',
-              `Deixar ${name} abrir salas com os jogos que criou`,
-              'Ligado: até 4 pessoas por sala. Quem é de outra família só entra depois que o responsável dele aprova.',
+              'Abrir salas de jogo',
+              `Deixar ${name} abrir salas de jogo`,
+              'Ligado: com os jogos que criou e com os jogos do Mural, até 4 pessoas por sala. Quem é de outra família só entra depois que o responsável dele aprova.',
               'Desligado. Ligado, até 4 pessoas por sala.',
             )}
           </>

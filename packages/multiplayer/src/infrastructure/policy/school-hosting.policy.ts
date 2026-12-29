@@ -5,6 +5,7 @@ import type { MultiplayerActor, SeatSession } from '../../domain/actor'
 import type {
   HostingDecision,
   HostingPolicy,
+  RoomOpener,
   SeatParticipant,
   SeatPolicyRoom,
 } from '../../domain/ports/hosting-policy.port'
@@ -95,6 +96,7 @@ export class SchoolHostingPolicy implements HostingPolicy {
     language: 'javascript' | 'python'
     now: Date
     school?: { scope: SchoolRoomScope; authorSession: SeatSession | null }
+    opener?: RoomOpener
   }): Promise<HostingDecision> {
     if (!input.school) return this.deps.base.authorizeContinuation(input)
     const author = roomOriginAuthor(input.origin).profileId

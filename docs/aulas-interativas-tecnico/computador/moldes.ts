@@ -69,6 +69,8 @@ export const pesquisar = (
     falta: string
     porque: Record<string, string>
     concluir?: string
+    /** Um passo entre pesquisar e citar, com a pergunta dele: separar dado de opinião, ver quem publicou. */
+    separar?: { passo: [titulo: string, fala: string, dica: string]; pergunta: Pergunta }
   },
 ): Missao => ({
   nome: m.nome,
@@ -84,12 +86,23 @@ export const pesquisar = (
       'Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.',
       'busca',
     ],
+    ...(m.separar
+      ? [
+          [
+            m.separar.passo[0],
+            'Navegador',
+            m.separar.passo[1],
+            m.separar.passo[2],
+            'campo:separar',
+          ] as Passo,
+        ]
+      : []),
     ['Citar duas fontes', 'Navegador', m.citar, m.ondeOlhar, 'fontes=2'],
     responder(m.perguntas, m.concluir ?? 'Releia o que você citou e conclua embaixo.'),
   ],
   faz: [`busca ${m.busca}`, ...m.certas.flatMap((id) => [`pagina ${id}`, `citar ${id}`])],
   confere: [fontesCertas(m.certas, m.falta, m.porque)],
-  perguntas: m.perguntas,
+  perguntas: m.separar ? [{ ...m.separar.pergunta, id: 'separar' }, ...m.perguntas] : m.perguntas,
   fim: m.fim,
 })
 
@@ -409,7 +422,7 @@ export const testar = (m: Historia & Malha & { formatos: Formato[] }): Missao =>
               : `Monte ${m.oque} de ${a} por ${b} e guarde na lista.`,
             i
               ? 'Mude os dois lados antes de guardar.'
-              : 'Acerte a largura e a altura. Depois, toque em Guardar na lista.',
+              : 'Acerte a largura e a altura. Depois, toque em Guardar este teste.',
             chaves.slice(0, i + 1).join(' + '),
           ] as Passo,
       ),
@@ -850,9 +863,7 @@ export const edicoes = (
         [
           `Ler ${minuscula(nome)}`,
           'Jornal',
-          i
-            ? `Agora leia a edição ${minuscula(nome)} e veja o que mudou.`
-            : `Abra a edição ${minuscula(nome)} e leia os números.`,
+          i ? `Agora toque em ${nome} e veja o que mudou.` : `Toque em ${nome} e leia os números.`,
           'Os números estão na manchete e no texto.',
           m.edicoes
             .slice(0, i + 1)
@@ -864,9 +875,7 @@ export const edicoes = (
   ],
   faz: m.edicoes.map((_, i) => `linha ${i}`),
   confere: [
-    ...m.edicoes.map(
-      ([nome], i) => [`linha:${i}`, 'sim', `Falta ler a edição ${minuscula(nome)}.`] as Regra,
-    ),
+    ...m.edicoes.map(([nome], i) => [`linha:${i}`, 'sim', `Falta tocar em ${nome}.`] as Regra),
     ['linha', String(m.edicoes.length - 1), 'Deixe aberta a edição mais recente.'],
   ],
   perguntas: m.perguntas,

@@ -136,7 +136,7 @@
                           "title": "Testar 8 por 3",
                           "app": "Laboratório",
                           "say": "Monte uma base de 8 por 3 e guarde na lista.",
-                          "tip": "Acerte a largura e a altura. Depois, toque em Guardar na lista.",
+                          "tip": "Acerte a largura e a altura. Depois, toque em Guardar este teste.",
                           "done": [
                             {
                               "key": "testou:8x3"
@@ -268,7 +268,7 @@
                           "title": "Testar 3 por 3",
                           "app": "Laboratório",
                           "say": "Monte uma garagem de 3 por 3 e guarde na lista.",
-                          "tip": "Acerte a largura e a altura. Depois, toque em Guardar na lista.",
+                          "tip": "Acerte a largura e a altura. Depois, toque em Guardar este teste.",
                           "done": [
                             {
                               "key": "testou:3x3"
@@ -400,7 +400,7 @@
                           "title": "Testar 9 por 6",
                           "app": "Laboratório",
                           "say": "Monte a base de 9 por 6 e guarde na lista.",
-                          "tip": "Acerte a largura e a altura. Depois, toque em Guardar na lista.",
+                          "tip": "Acerte a largura e a altura. Depois, toque em Guardar este teste.",
                           "done": [
                             {
                               "key": "testou:9x6"

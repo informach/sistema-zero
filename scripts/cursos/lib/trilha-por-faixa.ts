@@ -72,6 +72,12 @@ export const TrilhaArquivoSchema = z
     nome: z.string(),
     objetivo: z.string(),
     metas: BandTrackGoalsSchema,
+    /** Etapas de biblioteca entram depois dos cursos, na ordem dos endereços. */
+    bibliotecas: z
+      .array(SlugSchema)
+      .max(BAND_TRACK_MAX_ITEMS)
+      .refine((slugs) => new Set(slugs).size === slugs.length, 'Biblioteca repetida.')
+      .optional(),
     cursos: z
       .array(
         z.strictObject({
@@ -97,6 +103,12 @@ export const TrilhaArquivoSchema = z
       ),
   })
   .superRefine((trilha, ctx) => {
+    if (trilha.cursos.length + (trilha.bibliotecas?.length ?? 0) > BAND_TRACK_MAX_ITEMS)
+      ctx.addIssue({
+        code: 'custom',
+        path: ['bibliotecas'],
+        message: 'A trilha excede o limite de etapas.',
+      })
     // O nome, o objetivo e as metas passam pelas mesmas regras da criação no Admin.
     const criacao = BandTrackCreateSchema.safeParse(corpoDaCriacao(trilha, []))
     for (const issue of criacao.success ? [] : criacao.error.issues)
@@ -137,7 +149,8 @@ export interface TrilhaNoAmbiente {
   status: BandTrackStatus
   version: number
   items: readonly {
-    kind: 'course' | 'activity'
+    kind: BandTrackItemInput['kind']
+    unitId?: string | null
     id: string
     challenge: boolean
     position: number
@@ -266,16 +279,15 @@ function corpoDaCriacao(trilha: DadosDaCriacao, items: BandTrackItemInput[]): un
 export function ordenarItens(
   atuais: readonly BandTrackItemInput[],
   cursos: readonly string[],
+  bibliotecas: readonly string[] = [],
 ): BandTrackItemInput[] {
-  const nosso = (item: BandTrackItemInput) => item.kind === 'course' && cursos.includes(item.id)
-  const bloco = cursos.map(
-    (id) =>
-      atuais.find((item) => item.kind === 'course' && item.id === id) ?? {
-        kind: 'course' as const,
-        id,
-        challenge: false,
-      },
-  )
+  const desejados = [
+    ...cursos.map((id) => ({ kind: 'course' as const, id, challenge: false })),
+    ...bibliotecas.map((id) => ({ kind: 'library' as const, id, challenge: false })),
+  ]
+  const mesmo = (a: BandTrackItemInput, b: BandTrackItemInput) => a.kind === b.kind && a.id === b.id
+  const nosso = (item: BandTrackItemInput) => desejados.some((outro) => mesmo(item, outro))
+  const bloco = desejados.map((item) => atuais.find((outro) => mesmo(item, outro)) ?? item)
   const primeiro = atuais.findIndex(nosso)
   const outros = atuais.filter((item) => !nosso(item))
   if (primeiro < 0) return [...outros, ...bloco]
@@ -300,6 +312,7 @@ export interface OpcoesDoPlanoDaTrilha {
    * recusa: o PATCH só de itens mantém a trilha no ar, e as crianças veriam a mudança na hora.
    */
   trilhaPublicada?: boolean
+  bibliotecas?: readonly { slug: string; id: string; state: string }[]
 }
 
 /** Os itens de antes e de depois, para o aviso de quem muda uma trilha no ar. */
@@ -334,14 +347,26 @@ export function planoDaTrilha(
       `Marque a faixa ${trilha.faixa} antes (passo marcar): ${semFaixa.map((c) => c.slug).join(', ')}.`,
     )
   const ids = daTrilha.map((curso) => curso.id.toLowerCase())
+  const bibliotecas = (trilha.bibliotecas ?? []).map((slug) => {
+    const candidatas = opcoes.bibliotecas?.filter((b) => b.slug === slug)
+    const biblioteca = candidatas?.[0]
+    if (!biblioteca || candidatas?.length !== 1 || biblioteca.state !== 'published')
+      throw new Error(`É necessária uma única biblioteca publicada com o endereço ${slug}.`)
+    return biblioteca.id.toLowerCase()
+  })
   if (!atual) {
-    const items = ids.map((id) => ({ kind: 'course' as const, id, challenge: false }))
+    const items = ordenarItens([], ids, bibliotecas)
     return { acao: 'criar', corpo: BandTrackCreateSchema.parse(corpoDaCriacao(trilha, items)) }
   }
   const atuais = [...atual.items]
     .sort((a, b) => a.position - b.position)
-    .map(({ kind, id, challenge }) => ({ kind, id: id.toLowerCase(), challenge }))
-  const items = ordenarItens(atuais, ids)
+    .map(({ kind, id, challenge, unitId }) => ({
+      kind,
+      id: id.toLowerCase(),
+      challenge,
+      ...(unitId ? { unit: unitId } : {}),
+    }))
+  const items = ordenarItens(atuais, ids, bibliotecas)
   if (JSON.stringify(items) === JSON.stringify(atuais)) return { acao: 'nada', id: atual.id }
   const publicada = atual.status === 'published'
   if (publicada && !opcoes.trilhaPublicada)

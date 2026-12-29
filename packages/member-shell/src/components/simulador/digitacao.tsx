@@ -26,6 +26,7 @@ export function Digitacao({ c, s, act, faixa, janela, programa, bloqueada }: Tel
       tarefa={
         c.typing && {
           ...c.typing,
+          ...(c.typing.phrase ? { titulo: c.title } : {}),
           concluir: (frase) => {
             if (s.values.digitou === 'sim' || act('digitar', frase)) janela.onFechar?.()
           },

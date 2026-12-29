@@ -536,6 +536,23 @@ describe('o que o Explorador precisa', () => {
     expect(fim(config(), ['abrir', 'velho']).v['rascunho:Texto']).toBeDefined()
   })
 
+  test('cada programa lembra o arquivo que abriu, para a criança comparar dois', () => {
+    const c = config({
+      write: { title: 'Diário', lines: ['O que vimos:', 'Como sabemos:'] },
+      files: [
+        ...config().files,
+        { id: 'dados', name: 'Dados', folder: 'pc', kind: 'tabela', body: 'Norte 85 g. Sul 30 g.' },
+      ],
+    })
+    const dois = fim(c, ['abrir', 'velho'], ['abrir', 'dados'])
+    expect(dois.recusas).toEqual(['', ''])
+    expect([dois.v['lendo:Texto'], dois.v['aberto:Planilha'], dois.v.aberto]).toEqual([
+      'velho',
+      'dados',
+      'dados',
+    ])
+  })
+
   test('"nao" vale quando o que o pedido proíbe não aconteceu', () => {
     expect(confere('em:senhas:nuvem', 'nao', undefined)).toBe(true)
     expect(confere('em:senhas:nuvem', 'nao', 'sim')).toBe(false)
@@ -594,6 +611,26 @@ describe('digitação no computador', () => {
       }
     }
   })
+  test('um alvo do curso respeita o teclado da faixa e substitui a frase livre', () => {
+    const apps = ['Digitação']
+    const typing = { level: 1, round: 1, phrase: 'Ação!' }
+    const c = config({ apps, typing })
+    expect(simLogica.configIssue?.(c)).toBeNull()
+    expect(reproduzir(c, [['digitar', 'fui ver a horta']])).toBeNull()
+    expect(reproduzir(c, [['digitar', 'Ação!']])?.values.digitou).toBe('sim')
+    for (const phrase of ['', ' a', 'a ', 'a  b', 'a\nb', '😃', 'a'.repeat(21)])
+      expect(simConfig.safeParse({ ...base, apps, typing: { ...typing, phrase } }).success).toBe(
+        false,
+      )
+    for (const [band, phrase] of [
+      ['faisca', 'b'],
+      ['faisca', 'a2'],
+      ['explorador', 'Lua'],
+    ])
+      expect(
+        simLogica.configIssue?.(config({ band, apps, typing: { ...typing, phrase } }))?.[0],
+      ).toEqual(['typing', 'phrase'])
+  })
   test('o treino livre não resolve outra atividade ou aceita uma rodada inexistente', () => {
     const typing = { level: 1, round: 1 }
     const apps = ['Digitação']
@@ -606,4 +643,16 @@ describe('digitação no computador', () => {
       false,
     )
   })
+})
+
+test('uma missão mista não passa sem a digitação mesmo se o autor só conferir o arquivo', () => {
+  const c = config({ apps: ['Arquivos', 'Digitação'], typing: { level: 1, round: 1 } })
+  const abrir: Command = ['abrir', 'velho']
+  const digitar: Command = ['digitar', 'fui ver a horta']
+  const regras = [{ key: 'abriu:velho', accept: ['sim'], hint: 'Abra o mapa.' }]
+  const resposta = solucao(regras, [abrir, digitar])
+  expect(simLogica.solutionIssue?.(c, solucao(regras, [abrir]))).toBeTruthy()
+  expect(simLogica.solutionIssue?.(c, resposta)).toBeNull()
+  expect(conferir(c, resposta, [abrir]).result).toBe('not_yet')
+  expect(conferir(c, resposta, [abrir, digitar]).result).toBe('passed')
 })

@@ -1,0 +1,28 @@
+{
+  "versao": 1,
+  "publico": "kids",
+  "faixa": "faisca",
+  "area": "digitacao",
+  "nome": "Digitação",
+  "objetivo": "Ache a tecla igual e ouça o Zappy. Toque nos números no ritmo que quiser. Veja o que se repete e toque na ordem. Repita as três sequências para completar a senha.",
+  "metas": [
+    "Passar de uma vogal para outra.",
+    "Seguir uma sequência de três números.",
+    "Repetir um par de vogais.",
+    "Reproduzir a senha de vogais e números em três partes."
+  ],
+  "cursos": [
+    {
+      "slug": "digitacao-faisca",
+      "titulo": "Digitação · Faísca",
+      "bncc": ["EI03CG05"],
+      "competencias": ["persistir-diante-do-erro", "rever-uma-decisao"]
+    }
+  ],
+  "bibliotecas": [
+    "digitacao-faisca-basico",
+    "digitacao-faisca-intermediario",
+    "digitacao-faisca-avancado",
+    "digitacao-faisca-desafio-final"
+  ]
+}

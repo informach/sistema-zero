@@ -1252,7 +1252,7 @@
                         {
                           "title": "Ler ano passado",
                           "app": "Jornal",
-                          "say": "Abra a edição ano passado e leia os números.",
+                          "say": "Toque em Ano passado e leia os números.",
                           "tip": "Os números estão na manchete e no texto.",
                           "done": [
                             {
@@ -1263,7 +1263,7 @@
                         {
                           "title": "Ler este ano",
                           "app": "Jornal",
-                          "say": "Agora leia a edição este ano e veja o que mudou.",
+                          "say": "Agora toque em Este ano e veja o que mudou.",
                           "tip": "Os números estão na manchete e no texto.",
                           "done": [
                             {
@@ -1308,12 +1308,12 @@
                         {
                           "key": "linha:0",
                           "accept": ["sim"],
-                          "hint": "Falta ler a edição ano passado."
+                          "hint": "Falta tocar em Ano passado."
                         },
                         {
                           "key": "linha:1",
                           "accept": ["sim"],
-                          "hint": "Falta ler a edição este ano."
+                          "hint": "Falta tocar em Este ano."
                         },
                         {
                           "key": "linha",
