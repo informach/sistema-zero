@@ -6,7 +6,7 @@ import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
 import { ChildWeekSection } from '@/components/familia/home/child-week'
 import { ComunidadeCard } from '@/components/familia/home/comunidade-card'
 import { ContinueCard } from '@/components/familia/home/continue-card'
-import { JogoEmAndamento } from '@/components/familia/home/jogo-em-andamento'
+import { ComecarProjeto, JogoEmAndamento } from '@/components/familia/home/jogo-em-andamento'
 import { JogoPublicado, jogoMaisRecente } from '@/components/familia/home/jogo-publicado'
 import { MuralCard } from '@/components/familia/home/mural-card'
 import { CabecalhoDeCapas, CapasDeCurso, ParaVoce } from '@/components/familia/home/para-voce'
@@ -23,6 +23,7 @@ import type { HomeData } from '@/lib/home-data'
 import { dataDoDia, homeSummary, saudacao } from '@/lib/home-summary'
 import {
   cursoEmAndamento,
+  cursosDaConta,
   minhaLista,
   nenhumaDecisao,
   paraVoce,
@@ -30,7 +31,8 @@ import {
   proximosDias,
   temDecisoes,
 } from '@/lib/inicio'
-import { welcomePurposesLine } from '@/lib/welcome-purposes'
+import { concluido, focoAdulto, soCompras } from '@/lib/inicio-adulto'
+import { ConviteAssinatura } from './convite-assinatura'
 import { SemanaEmFamilia } from './semana-em-familia'
 
 /**
@@ -72,16 +74,19 @@ export function Inicio({
       incomplete: home.cursosParaPaisFalharam,
     },
   }
-  const summary = homeSummary(resumo)
+  const adulto = home.temCrianca ? null : focoAdulto(home)
+  const summary = adulto?.resumo ?? homeSummary(resumo)
   // A legenda mantém os nomes. A narração pública só usa a posição do perfil.
-  const paraOuvir = homeSummary({
-    ...resumo,
-    children: home.children.map((crianca, i) => ({
-      ...crianca,
-      name: home.children.length === 1 ? 'A criança' : `A criança ${i + 1}`,
-    })),
-  })
-  const primeiro = home.temCrianca ? null : welcomePurposesLine(home.boasVindas, home.propositos)
+  const paraOuvir =
+    adulto?.resumo ??
+    homeSummary({
+      ...resumo,
+      children: home.children.map((crianca, i) => ({
+        ...crianca,
+        name: home.children.length === 1 ? 'A criança' : `A criança ${i + 1}`,
+      })),
+    })
+
   return (
     <>
       <PageBand
@@ -91,15 +96,14 @@ export function Inicio({
         ouvir={[voz.texto, paraOuvir]}
         saudacao={voz.catalogo}
       >
-        {primeiro ? (
-          <p className="flex flex-wrap items-center gap-x-4 text-[0.85rem] text-muted-foreground">
-            <span>Primeiro: {primeiro}</span>
+        {adulto && !home.diretorioFalhou ? (
+          <div className="flex flex-wrap items-center gap-x-5 text-[0.85rem]">
             <Link
               href={BOAS_VINDAS_HREF}
               prefetch={false}
               className="inline-flex min-h-11 items-center font-bold text-(--link)"
             >
-              Mudar o que aparece primeiro
+              {home.boasVindas ? 'Mudar o que aparece primeiro' : 'Personalizar meu Início'}
             </Link>
             {home.boasVindas === 'child_later' ? (
               <Link
@@ -110,7 +114,7 @@ export function Inicio({
                 Minha família
               </Link>
             ) : null}
-          </p>
+          </div>
         ) : null}
       </PageBand>
       <PageBody className="gap-6 max-md:gap-4 max-md:pt-5">
@@ -128,20 +132,29 @@ export function Inicio({
             >
               <div className="min-w-0 flex-1 basis-72">
                 <h2 className="sz-h2" id="adicionar-agora">
-                  Sua família no Kids
+                  Prepare o primeiro acesso ao Kids
                 </h2>
                 <p className="mt-1 text-muted-foreground">
-                  Você tem vaga para cadastrar uma criança. Cada uma terá o próprio perfil e você
-                  acompanha o progresso em Minha família.
+                  Crie um perfil para que as atividades acompanhem a idade de quem vai aprender. Em
+                  Minha família, você autoriza o aparelho e acompanha as descobertas.
                 </p>
               </div>
-              <Link
-                className="sz-btn max-sm:w-full"
-                prefetch={false}
-                href={FAMILIA_ROUTES.novaCrianca}
-              >
-                Adicionar uma criança
-              </Link>
+              <div className="flex flex-col items-center max-sm:w-full">
+                <Link
+                  className="sz-btn max-sm:w-full"
+                  prefetch={false}
+                  href={FAMILIA_ROUTES.novaCrianca}
+                >
+                  Adicionar uma criança
+                </Link>
+                <Link
+                  className="sz-link inline-flex items-center min-h-11 text-sm"
+                  href={FAMILIA_ROUTES.minhaFamilia}
+                  prefetch={false}
+                >
+                  Como funciona o acompanhamento
+                </Link>
+              </div>
             </section>
           ) : (
             <FamilySubscribeSetup viewerId={viewerId} trial>
@@ -155,10 +168,10 @@ export function Inicio({
             convidar={resumo.decisions === 0}
           />
         ) : null}
-        {home.temCrianca ? (
-          <ComCrianca home={home} now={now} playUrl={playUrl} />
+        {adulto ? (
+          <SemCrianca home={home} now={now} viewerId={viewerId} foco={adulto} />
         ) : (
-          <SemCrianca home={home} now={now} viewerId={viewerId} />
+          <ComCrianca home={home} now={now} playUrl={playUrl} />
         )}
       </PageBody>
     </>
@@ -190,13 +203,14 @@ function Curso({
         etiqueta={etiqueta}
       />
     )
+  const proximos = proximosCursos(home)
+  const revisao = !proximos.length && home.myCourses.length > 0 && home.myCourses.every(concluido)
   return (
     <ProximoCurso
-      capas={proximosCursos(home)}
-      avulso={
-        home.myCourses.length > 0 &&
-        home.myCourses.every((item) => item.accessReason === 'direct-purchase')
-      }
+      cursos={home.myCourses}
+      capas={revisao ? cursosDaConta(home).slice(0, 2) : proximos}
+      revisao={revisao}
+      avulso={soCompras(home.myCourses)}
     />
   )
 }
@@ -207,6 +221,14 @@ function ComCrianca({ home, now, playUrl }: { home: HomeData; now: Date; playUrl
   const only = home.children.length === 1 ? home.children[0] : null
   const game = only ? jogoMaisRecente(only) : null
   const capas = emAndamento ? paraVoce(home) : []
+  const semana = (
+    <ChildWeekSection
+      criancas={home.children}
+      aside={
+        only && game ? <JogoPublicado child={only} game={game} playUrl={playUrl} now={now} /> : null
+      }
+    />
+  )
   const rodape = (
     <>
       <RecadosCard recados={home.recados} now={now} />
@@ -216,13 +238,16 @@ function ComCrianca({ home, now, playUrl }: { home: HomeData; now: Date; playUrl
 
   return (
     <>
+      {!decisoes ? semana : null}
       {decisoes && home.decisions.state === 'ok' ? (
-        <div className="grid items-stretch gap-5 max-md:gap-4 xl:grid-cols-2">
+        <div className="grid items-stretch gap-5 max-md:contents xl:grid-cols-2">
           <PrecisaDeVoce
             items={home.decisions.value.items}
             criancas={home.children.map(({ id, band, photoUrl }) => ({ id, band, photoUrl }))}
           />
-          <Curso home={home} now={now} variante="coluna" />
+          <div className="contents max-md:block max-md:order-1">
+            <Curso home={home} now={now} variante="coluna" />
+          </div>
         </div>
       ) : (
         // No celular, "Nos próximos dias" desce para depois das crianças (InicioCelularEmDia).
@@ -242,15 +267,7 @@ function ComCrianca({ home, now, playUrl }: { home: HomeData; now: Date; playUrl
         </div>
       )}
 
-      <ChildWeekSection
-        criancas={home.children}
-        aside={
-          only && game ? (
-            <JogoPublicado child={only} game={game} playUrl={playUrl} now={now} />
-          ) : null
-        }
-      />
-
+      {decisoes ? semana : null}
       {capas.length ? (
         <div className="grid items-start gap-5 max-md:order-2 max-md:gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(17rem,1fr)]">
           <ParaVoce capas={capas} />
@@ -272,64 +289,109 @@ function ComCrianca({ home, now, playUrl }: { home: HomeData; now: Date; playUrl
   )
 }
 
-/**
- * Sem perfil de criança (prancha InicioSemCrianca): tudo é da pessoa. O curso e "Seu jogo em
- * andamento" lado a lado, "Por onde seguir" nos tons das partes, "Minha lista" e "Para você" com,
- * ao lado, Recados, "No Mural", o cartão da vaga do plano (quando há) e a linha do ritmo.
- */
-function SemCrianca({ home, now, viewerId }: { home: HomeData; now: Date; viewerId?: string }) {
-  const emAndamento = cursoEmAndamento(home)
-  const criacao = home.criacao?.state === 'ok' ? home.criacao.value : null
-  const proximos = emAndamento ? [] : proximosCursos(home)
-  const temCurso = emAndamento ? Boolean(home.nextCourse) : proximos.length > 0
-  const etiqueta =
-    home.propositos?.includes('aprender') || (!home.propositos && home.boasVindas)
-      ? 'Aprender para mim'
-      : undefined
+/** A escolha das boas-vindas define a primeira ação. O curso em andamento e os recados continuam acessíveis. */
+function SemCrianca({
+  home,
+  now,
+  viewerId,
+  foco,
+}: {
+  home: HomeData
+  now: Date
+  viewerId?: string
+  foco: ReturnType<typeof focoAdulto>
+}) {
+  const { criar, jogo, avulso, retomada } = foco
   const lista = minhaLista(home)
-  const capas = paraVoce(home, 3, [
-    ...lista.map((capa) => capa.courseId),
-    ...proximos.map((capa) => capa.courseId),
-  ])
-
+  const proximos = retomada ? [] : proximosCursos(home)
+  const alternativas = paraVoce(
+    home,
+    3,
+    lista.map((c) => c.courseId),
+  )
+  const comprados = avulso
+    ? cursosDaConta(home, retomada ? home.nextCourse?.courseId : undefined)
+    : []
+  const primeiroProjeto = criar && !avulso
+  const projeto = jogo ? (
+    <JogoEmAndamento criacao={jogo} now={now} />
+  ) : primeiroProjeto ? (
+    <ComecarProjeto />
+  ) : null
+  const curso =
+    avulso && !retomada ? (
+      <ProximoCurso capas={comprados} cursos={home.myCourses} avulso />
+    ) : retomada || proximos.length || foco.fim ? (
+      <Curso
+        home={home}
+        now={now}
+        variante={projeto ? 'dupla' : 'largo'}
+        etiqueta={avulso ? 'Curso avulso' : 'Seu curso'}
+      />
+    ) : null
+  const junto = curso && projeto && retomada
+  const oferta =
+    avulso && !foco.agora && home.myCourses.some((c) => c.progress.completedLessons > 0)
+  const sugestoes = !avulso && (retomada || !proximos.length) && alternativas.length > 0
+  const esquerda =
+    lista.length > 0 ||
+    home.savedCourses.state === 'falhou' ||
+    sugestoes ||
+    oferta ||
+    (retomada && comprados.length > 0)
+  const mostrarVaga = home.vagaParaCrianca && !home.diretorioFalhou && !home.boasVindas
   return (
     <>
-      {temCurso || criacao ? (
+      {curso || projeto ? (
         <div
           className={
-            temCurso && criacao
-              ? 'grid items-stretch gap-5 max-md:gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]'
-              : 'grid'
+            junto
+              ? primeiroProjeto
+                ? 'grid items-stretch gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]'
+                : 'grid items-stretch gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]'
+              : 'grid min-w-0 grid-cols-1 gap-5'
           }
         >
-          {temCurso ? (
-            <Curso
-              home={home}
-              now={now}
-              variante={criacao ? 'dupla' : 'largo'}
-              etiqueta={etiqueta}
-            />
-          ) : null}
-          {criacao ? <JogoEmAndamento criacao={criacao} now={now} /> : null}
+          {primeiroProjeto ? projeto : curso}
+          {primeiroProjeto ? curso : projeto}
         </div>
       ) : null}
-
-      <PorOndeSeguir />
-
-      <div className="grid items-start gap-5 max-md:gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(17.5rem,1fr)]">
-        <div className="flex min-w-0 flex-col gap-6 max-md:gap-4">
-          <MinhaLista home={home} />
-          {emAndamento || !proximos.length ? <ParaVoce capas={capas} /> : null}
-        </div>
-        <div className="flex flex-col gap-5 max-md:gap-4">
+      {!avulso ? (
+        <PorOndeSeguir projetoEmDestaque={primeiroProjeto} comunidade={home.community} />
+      ) : null}
+      <div
+        className={
+          esquerda
+            ? 'grid items-start gap-5 max-md:gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(17.5rem,1fr)]'
+            : 'grid min-w-0 grid-cols-1'
+        }
+      >
+        {esquerda ? (
+          <div className="flex min-w-0 flex-col gap-5 max-md:gap-4">
+            {retomada && comprados.length ? (
+              <ProximoCurso capas={comprados} cursos={home.myCourses} avulso />
+            ) : null}
+            <MinhaLista home={home} />
+            {sugestoes ? <ParaVoce capas={alternativas} /> : null}
+            {oferta ? <ConviteAssinatura /> : null}
+          </div>
+        ) : null}
+        <div
+          className={
+            esquerda
+              ? 'flex min-w-0 flex-col gap-5 max-md:gap-4'
+              : 'grid min-w-0 gap-4 md:grid-cols-2'
+          }
+        >
           <RecadosCard recados={home.recados} now={now} />
-          {home.mural ? <MuralCard mural={home.mural} now={now} /> : null}
-          {home.vagaParaCrianca &&
-          !home.diretorioFalhou &&
-          (home.boasVindas === 'just_me' || !home.boasVindas) ? (
-            <VagaParaCrianca key={viewerId} viewerId={viewerId} />
+          {avulso && home.community.state === 'ok' && home.community.value ? (
+            <ComunidadeCard community={home.community} now={now} />
           ) : null}
-          <RitmoLinha rhythm={home.rhythm} />
+          {home.mural && home.mural.state !== 'fechado' ? (
+            <MuralCard mural={home.mural} now={now} />
+          ) : null}
+          {mostrarVaga ? <VagaParaCrianca key={viewerId} viewerId={viewerId} /> : null}
+          <RitmoLinha rhythm={home.rhythm} cartao={!esquerda} />
         </div>
       </div>
     </>

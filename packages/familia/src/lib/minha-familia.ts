@@ -134,10 +134,11 @@ export function etiquetasDaCrianca(
     if (resumo.kind === 'none') etiquetas.push({ texto: 'Sem aparelho autorizado', tom: 'atencao' })
     else if (resumo.kind === 'expiring')
       etiquetas.push({
-        texto: `Acesso termina em ${diaCurto(resumo.expiresAt)}`,
+        texto: `Autorização do aparelho termina em ${diaCurto(resumo.expiresAt)}`,
         tom: 'atencao',
       })
-    else if (resumo.kind === 'expired') etiquetas.push({ texto: 'Acesso terminou', tom: 'erro' })
+    else if (resumo.kind === 'expired')
+      etiquetas.push({ texto: 'Autorização do aparelho vencida', tom: 'erro' })
     else if (resumo.kind === 'ready')
       etiquetas.push({
         texto: resumo.live === 1 ? '1 aparelho autorizado' : `${resumo.live} aparelhos autorizados`,
@@ -172,7 +173,7 @@ const TITULOS: Readonly<Record<ChildTab, string>> = {
   semana: 'Semana',
   criacoes: 'Criações',
   limites: 'Limites e aparelhos',
-  autorizacoes: 'Autorizações',
+  autorizacoes: 'Permissões',
   perfil: 'Perfil',
 }
 
@@ -188,24 +189,27 @@ export function ladrilhosDaCrianca(
     (item) => item.kind === 'autorizacao',
   ).length
   const apoio: Record<ChildTab, string> = {
-    semana: 'O que fez e contou',
-    criacoes: 'Jogos, desenhos, modelos e ideias',
-    limites: 'Tempo, aparelhos, conversas',
+    semana: 'Atividades e descobertas',
+    criacoes: 'Desenhos, modelos e jogos',
+    limites: 'Gerencie os aparelhos',
     autorizacoes:
-      decisoes.state !== 'ok'
-        ? 'O que você permitiu'
+      decisoes.state !== 'ok' || !mudaram
+        ? crianca.permissoes.organiza
+          ? 'Tempo, aparelhos e autorizações'
+          : 'Tempo e autorizações'
         : mudaram === 1
-          ? '1 mudou, leia e decida'
-          : mudaram > 1
-            ? `${mudaram} mudaram, leia e decida`
-            : 'Tudo em dia',
+          ? '1 autorização para rever'
+          : `${mudaram} autorizações para rever`,
     perfil: 'Nome, apelido, faixa',
   }
-  return abasPermitidas(crianca.permissoes, Boolean(crianca.escola)).map((aba) => ({
-    aba,
-    titulo: TITULOS[aba],
-    apoio: apoio[aba],
-  }))
+  const abas = abasPermitidas(crianca.permissoes, Boolean(crianca.escola))
+  return abas
+    .filter((aba) => aba !== 'limites' || !abas.includes('autorizacoes'))
+    .map((aba) => ({
+      aba,
+      titulo: TITULOS[aba],
+      apoio: apoio[aba],
+    }))
 }
 
 /** "Theo, Sofia e os adultos da casa"; sem criança, "Minha família". */
@@ -232,11 +236,9 @@ export function linhaDaVaga(vaga: VagaDaFamilia): LinhaDaVaga {
     return { texto: textoDasVagas(vaga), temVaga: vaga.usadas < vaga.limite, falhou: false }
   if (vaga.kind === 'cadastro')
     return {
-      texto:
-        'A vaga vem de uma compra, de uma bolsa ou da escola, e você escolhe no cadastro. ' +
-        PRECO_DA_CRIANCA_EXTRA,
+      texto: 'Confira no cadastro quais vagas estão disponíveis para a sua família.',
       falhou: false,
-      temVaga: true,
+      temVaga: false,
     }
   const { allowance, usados } = vaga
   if (allowance.kind === 'unavailable')
@@ -249,7 +251,7 @@ export function linhaDaVaga(vaga: VagaDaFamilia): LinhaDaVaga {
     return { texto: 'Seu acesso tem perfis ilimitados.', falhou: false, temVaga: true }
   if (allowance.kind === 'none')
     return {
-      texto: `Seu acesso ainda não tem vaga para criança. ${PRECO_DA_CRIANCA_EXTRA}`,
+      texto: 'Seu acesso atual não inclui uma vaga no Kids.',
       falhou: false,
       temVaga: false,
     }
@@ -280,9 +282,9 @@ export function fraseDoAdulto(adulto: AdultoDaCasa): string {
   if (!ativas.length) return 'O acesso foi encerrado.'
   const nomes = juntarNomes(ativas.map((item) => item.name))
   if (ativas.every((item) => item.role === 'principal'))
-    return `Responsável principal de ${nomes}. Decide tudo, inclusive excluir um perfil.`
+    return `Responsável principal de ${nomes}. Gerencia o perfil e as permissões.`
   if (ativas.some((item) => item.state === 'pending'))
-    return `Ainda está entrando para acompanhar ${nomes}.`
+    return `Convite pendente para acompanhar ${nomes}.`
   const iguais = ativas.every(
     (item) =>
       item.permissions.length === ativas[0]?.permissions.length &&
@@ -304,12 +306,15 @@ export const ehPrincipal = (adulto: AdultoDaCasa) =>
   adulto.criancas.some((item) => item.role === 'principal' && item.state !== 'revoked')
 
 /** A frase do pé dos adultos: o pacote tem lugar para dois. */
-export function lugaresDosAdultos(adultos: readonly AdultoDaCasa[]): string {
+export function cabeOutroAdulto(adultos: readonly AdultoDaCasa[]): boolean {
   const ativos = adultos.filter((adulto) =>
     adulto.criancas.some((item) => item.state !== 'revoked'),
   ).length
-  const lugares = FAMILY_PACKAGE_BOARD.adults
-  return ativos >= lugares
+  return ativos < FAMILY_PACKAGE_BOARD.adults
+}
+
+export function lugaresDosAdultos(adultos: readonly AdultoDaCasa[]): string {
+  return !cabeOutroAdulto(adultos)
     ? 'O plano tem lugar para dois adultos. Os dois estão ocupados.'
     : 'O plano tem lugar para dois adultos. Ainda dá para convidar mais um.'
 }

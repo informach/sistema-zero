@@ -1,0 +1,546 @@
+{
+  "aula": 2,
+  "titulo": "Frações com um inteiro de referência",
+  "manifesto": "cursos/matematica-olimpica/02-fracoes.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha recebeu o primeiro pagamento do estágio: oitocentos reais. Metade vai para a poupança da faculdade, e um quarto do que restar, para o transporte. [thoughtful] A primeira conta dela: metade mais um quarto dá três quartos, então sobra um quarto, duzentos reais. [curious] Antes de conferir: sobra mais ou menos que duzentos? [short pause] [confident, clear, unhurried voice] No teste, a poupança leva quatrocentos, e restam quatrocentos. Depois de cada passo, o que restou vira o novo inteiro: um quarto de quatrocentos são cem. Sobram trezentos, e não duzentos. Na notação: com o total T e a primeira tirada a fração p, sobra um menos p, vezes T. Se a segunda é a fração q do que restou, sobra um menos q, vezes um menos p, vezes T. [pleased, lively voice] Cada passo multiplica o que resta por um menos a fração daquele passo. Aqui, um meio vezes três quartos: sobram três oitavos do pagamento, para qualquer total, com p e q entre zero e um. [thoughtful] A conta derruba uma afirmação comum: a fração que sai é a soma das frações usadas. [confident, clear, unhurried voice] Metade e um quarto, as duas do pagamento inteiro: saem três quartos, confirma. Metade do pagamento e um quarto do resto: saem cinco oitavos. [curious] Que condição a afirmação precisa? [short pause] [pleased, lively voice] As frações precisam ser do mesmo inteiro. Se a segunda é do resto, as frações se multiplicam, não se somam. [upbeat, encouraging voice] Diga ou escreva que fração do pagamento sobraria com um quinto e depois um quarto do resto. [short pause]",
+      "cena": {
+        "clipe": "video-2-ideia",
+        "aula": 2,
+        "titulo": "O inteiro muda a cada passo",
+        "duracaoEstimadaS": 109,
+        "elenco": [
+          "helena",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "quarto-da-debinha-visionario",
+        "objetos": [
+          "planilha-de-gastos",
+          "barra-do-pagamento",
+          "notacao-fracao-da-fracao",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha recebeu o primeiro pagamento do estágio: oitocentos reais.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A primeira conta dela: metade mais um quarto dá três quartos, então sobra um quarto, duzentos reais.",
+            "plano": "detalhe",
+            "alvo": "planilha"
+          },
+          {
+            "ancora": "Diga ou escreva que fração do pagamento sobraria com um quinto e depois um quarto do resto.",
+            "plano": "medio",
+            "alvo": "quadro-de-fronteira"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha recebeu o primeiro pagamento do estágio: oitocentos reais.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha; ela à escrivaninha com a planilha de gastos aberta no notebook: “Estágio: R$ 800”. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha recebeu o primeiro pagamento do estágio: oitocentos reais.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha recebeu o primeiro pagamento do estágio: oitocentos reais.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A primeira conta dela: metade mais um quarto dá três quartos, então sobra um quarto, duzentos reais.",
+            "alvo": "planilha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na planilha, a hipótese: 1/2 + 1/4 = 3/4 e “sobra 1/4 = R$ 200”."
+          },
+          {
+            "ancora": "Antes de conferir: sobra mais ou menos que duzentos?",
+            "alvo": "planilha",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A hipótese parada; a célula “sobra” pisca."
+          },
+          {
+            "ancora": "Antes de conferir: sobra mais ou menos que duzentos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Antes de conferir: sobra mais ou menos que duzentos?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "No teste, a poupança leva quatrocentos, e restam quatrocentos.",
+            "alvo": "barra-do-pagamento",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Uma barra de R$ 800 se corta ao meio; a metade da poupança fica cinza; a outra ganha contorno grosso e o rótulo “novo inteiro: 400”; um quarto dela fica cinza; sobre o resto, 300. Na planilha, o 200 é riscado."
+          },
+          {
+            "ancora": "Na notação: com o total T e a primeira tirada a fração p, sobra um menos p, vezes T.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da barra: (1 − p)·T e depois (1 − q)(1 − p)·T; sob cada letra, o nome: “total”, “1ª fração, do total”, “2ª fração, do que restou”."
+          },
+          {
+            "ancora": "Cada passo multiplica o que resta por um menos a fração daquele passo.",
+            "alvo": "notacao",
+            "mecanismo": "contorno",
+            "detalhe": "A conta (1 − 1/4)(1 − 1/2) = 3/4 · 1/2 = 3/8 aparece sob a barra; 3/8 de 800 = 300 confere com o teste."
+          },
+          {
+            "ancora": "A conta derruba uma afirmação comum: a fração que sai é a soma das frações usadas.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira aparece com as três áreas fixas; na área Afirmação: “A fração que sai é a soma das frações usadas.”"
+          },
+          {
+            "ancora": "A conta derruba uma afirmação comum: a fração que sai é a soma das frações usadas.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A conta derruba uma afirmação comum: a fração que sai é a soma das frações usadas.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Metade e um quarto, as duas do pagamento inteiro: saem três quartos, confirma.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na área Casos: “1/2 e 1/4 do total → saem 3/4” com um visto; “1/2 do total e 1/4 do resto → saem 5/8” com um X sobre a afirmação."
+          },
+          {
+            "ancora": "Que condição a afirmação precisa?",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A área Condição vazia, tracejada."
+          },
+          {
+            "ancora": "Que condição a afirmação precisa?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que condição a afirmação precisa?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "As frações precisam ser do mesmo inteiro.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Condição: “as frações são do mesmo inteiro”; ao lado, “do resto: multiplica”."
+          },
+          {
+            "ancora": "As frações precisam ser do mesmo inteiro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "As frações precisam ser do mesmo inteiro.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga ou escreva que fração do pagamento sobraria com um quinto e depois um quarto do resto.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga ou escreva que fração do pagamento sobraria com um quinto e depois um quarto do resto.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de fronteira com a afirmação da soma das frações, os dois casos e a condição “o mesmo inteiro”, parados, enquanto quem assiste calcula a fração que sobraria"
+      },
+      "bloco": "video-2-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A comissão de formatura fez duas rifas. Um quarto da renda vai para os prêmios, e dois terços do que restar vão para a festa. [engaging, energetic, conversational voice] A primeira rendeu quatrocentos reais; a segunda, a metade. A Debinha refaz passo a passo: quatrocentos, cem de prêmios, restam trezentos, dois terços são duzentos, sobram cem. Na segunda, sobram cinquenta. O Dedé escreve o que sobra como fração do total: um terço de três quartos, um quarto do total. Se o total cai pela metade, o que sobra cai pela metade. [curious] E se a festa custasse um valor fixo de cem reais, e não uma fração? A conta do Dedé ainda vale? [short pause] [reassuring, encouraging voice] Não vale. Com quatrocentos, sobram duzentos; com duzentos, sobram cinquenta, e não a metade. A parte fixa quebra a proporção, e a conta passo a passo da Debinha mostra isso. [pleased, lively voice] Passo a passo sempre funciona e mostra cada valor. A fração do total mostra o porquê: se todo passo é uma fração do que restou, o que sobra é proporcional ao total. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: usar a metade, terço do resto e contar o que sobra. [engaging, energetic, conversational voice] A barra tem trinta e seis peças. Use metade e depois um terço do que restar. [curious] Antes de cortar, aposte: que fração da barra vai sobrar no fim? [short pause] [upbeat, encouraging voice] Confira a sobra na barra.",
+      "cena": {
+        "clipe": "video-2-ideia-1",
+        "aula": 2,
+        "titulo": "Duas rifas, uma proporção",
+        "duracaoEstimadaS": 99,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-ensino-medio",
+        "objetos": [
+          "caixa-da-rifa",
+          "conta-passo-a-passo",
+          "fracao-do-total",
+          "cartao-do-plano",
+          "barra-de-pecas"
+        ],
+        "planos": [
+          {
+            "ancora": "A comissão de formatura fez duas rifas.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A primeira rendeu quatrocentos reais; a segunda, a metade.",
+            "plano": "comparacao",
+            "alvo": "conta-da-debinha"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "A barra tem trinta e seis peças.",
+            "plano": "conjunto",
+            "alvo": "barra-de-pecas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A comissão de formatura fez duas rifas.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do Ensino Médio; Dedé e Debinha de uniforme diante de duas caixas de rifa: “Rifa 1: R$ 400” e “Rifa 2: R$ 200”. Helena à esquerda."
+          },
+          {
+            "ancora": "A comissão de formatura fez duas rifas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A comissão de formatura fez duas rifas.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A comissão de formatura fez duas rifas.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A primeira rendeu quatrocentos reais; a segunda, a metade.",
+            "alvo": "conta-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda do quadro, a conta da Debinha em linhas: 400 → 100 → 300 → 200 → sobram 100; embaixo, 200 → 50 → 150 → 100 → sobram 50."
+          },
+          {
+            "ancora": "O Dedé escreve o que sobra como fração do total: um terço de três quartos, um quarto do total.",
+            "alvo": "conta-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: sobra = 1/3 · 3/4 · T = T/4; embaixo, T → T/2 e T/4 → T/8, com uma seta “metade”."
+          },
+          {
+            "ancora": "E se a festa custasse um valor fixo de cem reais, e não uma fração?",
+            "alvo": "conta-do-dede",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; “2/3 do resto” troca por “R$ 100 fixos”, com um ponto de interrogação."
+          },
+          {
+            "ancora": "E se a festa custasse um valor fixo de cem reais, e não uma fração? A conta do Dedé ainda vale?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se a festa custasse um valor fixo de cem reais, e não uma fração?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se a festa custasse um valor fixo de cem reais, e não uma fração?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Não vale.",
+            "alvo": "conta-do-dede",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na esquerda, as contas novas: 400 → 100 → 300 → 200 e 200 → 50 → 150 → 50; na direita, T/4 riscado com a etiqueta “parte fixa”."
+          },
+          {
+            "ancora": "Passo a passo sempre funciona e mostra cada valor.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, o rótulo “Sempre funciona”; embaixo da direita, “Prevê para qualquer total, se todo passo é fração”."
+          },
+          {
+            "ancora": "Passo a passo sempre funciona e mostra cada valor.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Passo a passo sempre funciona e mostra cada valor.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Passo a passo sempre funciona e mostra cada valor.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 2; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Usar a metade”, “Terço do resto”, “Contar o que sobra”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A barra tem trinta e seis peças.",
+            "alvo": "barra-de-pecas",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a barra de 36 peças inteira, sem corte, com os botões ÷ 2 e ÷ 3 embaixo."
+          },
+          {
+            "ancora": "A barra tem trinta e seis peças.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de cortar, aposte: que fração da barra vai sobrar no fim?",
+            "alvo": "barra-de-pecas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma peça fica cinza."
+          },
+          {
+            "ancora": "Antes de cortar, aposte: que fração da barra vai sobrar no fim?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a barra de 36 peças inteira, sem corte, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-2-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na loja online, o tênis que a Debinha quer custa duzentos reais. Hoje tem vinte por cento de desconto; amanhã, o preço sobe vinte por cento. [confident, clear, unhurried voice] Perde e ganha a mesma porcentagem: aposto que fica elas por elas. [engaging, energetic, conversational voice] Ela escreveu em linhas. Um: vinte por cento é um quinto. Dois: hoje o preço perde um quinto. Três: amanhã ganha um quinto. Quatro: perde e ganha a mesma fração, então volta ao preço de antes, para qualquer porcentagem. [curious] Calcule os dois preços e procure a linha que falha. [short pause] [reassuring, encouraging voice] Hoje, um quinto de duzentos são quarenta: cento e sessenta. Amanhã, um quinto de cento e sessenta são trinta e dois: cento e noventa e dois. A linha quatro usou, sem dizer, que as duas frações são do mesmo inteiro, e não são. [confident, clear, unhurried voice] Com a porcentagem p, o preço vira um menos p, vezes um mais p, que é um menos p ao quadrado: menor que antes para todo p entre zero e um. [pleased, lively voice] A Debinha reescreveu a linha quatro: o desconto é do preço cheio, e o aumento, do preço com desconto; o preço final é um menos p ao quadrado vezes o de antes. [upbeat, encouraging voice] Explique com suas palavras por que o preço final só volta ao de antes quando p é zero. [short pause]",
+      "cena": {
+        "clipe": "video-2-conferir",
+        "aula": 2,
+        "titulo": "Prova ou contraexemplo: o desconto que volta",
+        "duracaoEstimadaS": 94,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "quarto-da-debinha-visionario",
+        "objetos": [
+          "loja-online",
+          "etiqueta-de-preco",
+          "prova-em-linhas",
+          "notacao-1-menos-p"
+        ],
+        "planos": [
+          {
+            "ancora": "Na loja online, o tênis que a Debinha quer custa duzentos reais.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha quatro: o desconto é do preço cheio, e o aumento, do preço com desconto; o preço final é um menos p ao quadrado vezes o de antes.",
+            "plano": "conjunto",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "Explique com suas palavras por que o preço final só volta ao de antes quando p é zero.",
+            "plano": "medio",
+            "alvo": "prova-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na loja online, o tênis que a Debinha quer custa duzentos reais.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha; ela com o celular, a loja online aberta no notebook: tênis, R$ 200, “−20% hoje”, “+20% amanhã”. Dedé na porta. Helena à esquerda."
+          },
+          {
+            "ancora": "Na loja online, o tênis que a Debinha quer custa duzentos reais.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na loja online, o tênis que a Debinha quer custa duzentos reais.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na loja online, o tênis que a Debinha quer custa duzentos reais.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Perde e ganha a mesma porcentagem: aposto que fica elas por elas.",
+            "alvo": "debinha-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Perde e ganha a mesma porcentagem: aposto que fica elas por elas.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Perde e ganha a mesma porcentagem: aposto que fica elas por elas.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ela escreveu em linhas.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Prova em linhas numeradas, uma de cada vez: 1. “20% = 1/5.” 2. “Hoje perde 1/5.” 3. “Amanhã ganha 1/5.” 4. “Logo, volta ao preço de antes, para qualquer porcentagem.”"
+          },
+          {
+            "ancora": "Calcule os dois preços e procure a linha que falha.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Calcule os dois preços e procure a linha que falha.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Calcule os dois preços e procure a linha que falha.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Calcule os dois preços e procure a linha que falha.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Hoje, um quinto de duzentos são quarenta: cento e sessenta.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado da linha 4: 200 − 40 = 160 e 160 + 32 = 192, com um X no “volta ao preço”; sob 1/5 da linha 2, “de 200”; sob o da linha 3, “de 160”."
+          },
+          {
+            "ancora": "Hoje, um quinto de duzentos são quarenta: cento e sessenta.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Hoje, um quinto de duzentos são quarenta: cento e sessenta.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Hoje, um quinto de duzentos são quarenta: cento e sessenta.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Com a porcentagem p, o preço vira um menos p, vezes um mais p, que é um menos p ao quadrado: menor que antes para todo p entre zero e um.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: (1 − p)(1 + p) = 1 − p², com “0 < p < 1” e a seta “sempre menor”."
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha quatro: o desconto é do preço cheio, e o aumento, do preço com desconto; o preço final é um menos p ao quadrado vezes o de antes.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Debinha risca a linha 4 e escreve “O aumento é do preço com desconto: final = (1 − p²) · inicial.”; Dedé confere."
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha quatro: o desconto é do preço cheio, e o aumento, do preço com desconto; o preço final é um menos p ao quadrado vezes o de antes.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha quatro: o desconto é do preço cheio, e o aumento, do preço com desconto; o preço final é um menos p ao quadrado vezes o de antes.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha quatro: o desconto é do preço cheio, e o aumento, do preço com desconto; o preço final é um menos p ao quadrado vezes o de antes.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Explique com suas palavras por que o preço final só volta ao de antes quando p é zero.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique com suas palavras por que o preço final só volta ao de antes quando p é zero.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique com suas palavras por que o preço final só volta ao de antes quando p é zero.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a prova da Debinha com a linha quatro reescrita e a conta (1 − p)(1 + p) = 1 − p², parada, enquanto quem assiste explica quando o preço volta"
+      },
+      "bloco": "video-2-conferir"
+    }
+  ]
+}

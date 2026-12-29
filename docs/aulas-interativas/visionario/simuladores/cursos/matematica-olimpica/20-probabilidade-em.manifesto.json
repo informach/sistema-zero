@@ -1,0 +1,429 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-20-probabilidade-em",
+  "title": "Dependência, condicionamento e equiprobabilidade",
+  "blocks": [
+    {
+      "key": "video-20-ideia",
+      "plannedVideo": "Título: Dois chutes no simulado\n\nFala integral e direção visual no roteiro 20-probabilidade-em.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-20-ideia-1",
+      "plannedVideo": "Título: A tabela ou a árvore do primeiro dado\n\nFala integral e direção visual no roteiro 20-probabilidade-em.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUma feira pode ter prejuízo se chover. Em dez eventos com risco de dez por cento, esperamos uma ocorrência em média. Vou multiplicar a chance pelo prejuízo e comparar com uma proteção de custo fixo. Um evento isolado pode ter outro resultado."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Resolva os dois casos e faça as experiências no computador. Compare o resultado antes de concluir.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: os casos com pelo menos um acerto e os casos sem nenhum acerto dividem a tabela inteira.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Duas moedas. Toque numa face da 1ª moeda para testar as faces da 2ª.",
+                "hints": ["Toque numa face da 1ª moeda: ela testa as duas faces da 2ª."],
+                "config": {
+                  "mechanic": "aula_vis_tabela_casos",
+                  "momento": 1,
+                  "objeto": "moedas",
+                  "plano": ["Todos os casos", "Tirar sem cara", "A chance"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "Lançando duas moedas justas de forma independente, a chance de sair pelo menos uma cara passa de 1/2?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "A chance de \"A ou B\" é sempre a de A mais a de B.",
+                    "casos": ["2 caras ou 2 coroas", "1ª cara ou 2ª cara", "1ª cara ou 1ª coroa"],
+                    "pergunta": "Quando dá para somar as chances de A e de B?",
+                    "condicoes": [
+                      "Quando as moedas são justas.",
+                      "Quando A e B têm a mesma chance.",
+                      "Quando A e B não podem acontecer juntos."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_tabela_casos",
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "Esse total conta 2 caras, 1 cara e 0 cara. Mas cara-coroa e coroa-cara são 2 casas."
+                        },
+                        {
+                          "valor": 2,
+                          "fala": "2 são as moedas. Conte as casas da tabela: uma para cada par de faces."
+                        }
+                      ],
+                      "outro": "Conte as casas da tabela: cada linha é uma face da 1ª moeda."
+                    },
+                    {
+                      "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "4 conta também coroa-coroa, que não tem cara. Tire esse caso."
+                        },
+                        {
+                          "valor": 2,
+                          "fala": "Cara-coroa e coroa-cara são casos diferentes, e os dois têm cara."
+                        },
+                        {
+                          "valor": 1,
+                          "fala": "Ao menos uma cara vale também para as casas com uma cara só."
+                        }
+                      ],
+                      "outro": "Conte as casas que têm pelo menos uma cara."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 3,
+                      "marca": "contas-todas"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 2,
+                      "marca": "contas-todas"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "contas-todas"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 4,
+                      "marca": "sem-cara"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 2,
+                      "marca": "contas"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 1,
+                      "marca": "contas"
+                    }
+                  ],
+                  "explanation": "Isso! 4 casos com a mesma chance; só coroa-coroa fica sem cara: 3/4.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "1/4 + 1/4 = 2/4, e a tabela tem 2 casas assim. Este caso só confirma.",
+                      "1/2 + 1/2 = 1, mas a tabela mostra 3 casas de 4. A afirmação cai!",
+                      "1/2 + 1/2 = 1: uma das duas sempre sai. Também só confirma."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "As moedas são justas, e 1/2 + 1/2 = 1 passa de 3/4.",
+                      "1ª cara e 2ª cara têm 1/2 cada, e a soma 1 passa de 3/4.",
+                      "Isso! 4 casos com a mesma chance; só coroa-coroa fica sem cara: 3/4."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Se a primeira retirada não volta à urna, como o conjunto de opções da segunda muda?"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a tabela de pares só vale quando cada casa tem a mesma chance.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora dois dados. Toque num número do 1º dado: a linha ganha as somas.",
+                "hints": [
+                  "Preencha a tabela e marque cada casa com soma 10; depois compare com as 36."
+                ],
+                "config": {
+                  "mechanic": "aula_vis_tabela_casos",
+                  "momento": 2,
+                  "objeto": "dados",
+                  "soma": 10,
+                  "plano": ["Todos os pares", "Marcar soma 10", "A chance"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "Agora 2 dados. A soma 10 e a soma 11 têm a mesma chance?",
+                    "opcoes": ["Mesma chance", "A 10 tem mais", "A 11 tem mais"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Resultados que dá para listar têm sempre a mesma chance.",
+                    "casos": [
+                      "Os 36 pares da tabela",
+                      "As 6 faces de 1 dado",
+                      "As 11 somas de 2 dados"
+                    ],
+                    "pergunta": "Quando os resultados listados têm a mesma chance?",
+                    "condicoes": [
+                      "Quando cada resultado ocupa uma só casa da tabela.",
+                      "Quando os dados são justos.",
+                      "Quando há menos de 12 resultados."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_tabela_casos",
+                  "registro": [
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 18,
+                          "fala": "18 seria com 2 casas, como se 4 + 6 e 6 + 4 fossem uma só. Conte as casas marcadas."
+                        },
+                        {
+                          "valor": 36,
+                          "fala": "36 são todos os pares. A chance compara as casas marcadas com as 36."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "10 é a soma pedida. A chance vem das casas marcadas, entre as 36."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "Há 11 somas possíveis, mas não valem igual: cada soma ocupa um número diferente de casas."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "3 são as casas marcadas. A pergunta é outra: 3 em 36 é 1 em quantas?"
+                        }
+                      ],
+                      "outro": "Confira: 3 casas em 36. Quantas vezes o 3 cabe no 36?"
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 18,
+                      "marca": "soma"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 36,
+                      "marca": "soma"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 10,
+                      "marca": "soma"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 11,
+                      "marca": "soma"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 3,
+                      "marca": "soma"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "soma"
+                    }
+                  ],
+                  "explanation": "Isso! A soma 10 ocupa 3 das 36 casas: 3/36 = 1/12. A soma 11 ocupa só 2.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 2,
+                    "falasCasos": [
+                      "Cada par é uma casa: 1/36 para cada um. Este caso só confirma.",
+                      "Dado justo: 1/6 para cada face. Este caso também só confirma.",
+                      "A soma 2 tem 1 casa e a soma 10 tem 3: chances diferentes. A afirmação cai!"
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! A soma 10 ocupa 3 das 36 casas: 3/36 = 1/12. A soma 11 ocupa só 2.",
+                      "Os dados são justos, e a soma 10 tem 3 casas contra 1 da soma 2.",
+                      "São só 11 somas, e a 10 tem 3 casas contra 1 da soma 2."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "A tenda da feira",
+              "rever": "A tenda evita a perda no exemplo. A média descreve muitos eventos semelhantes.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Aumente a chance de chuva para pelo menos 30%. Mantenha o custo e a perda inicial. Compare o valor médio com o custo certo.",
+                "hints": [
+                  "A tenda evita a perda no exemplo. A média descreve muitos eventos semelhantes."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "vi-2-20-3",
+                  "band": "visionario",
+                  "title": "A tenda da feira",
+                  "goal": "Aumente a chance de chuva para pelo menos 30%. Mantenha o custo e a perda inicial. Compare o valor médio com o custo certo.",
+                  "help": "A tenda evita a perda no exemplo. A média descreve muitos eventos semelhantes.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O custo médio determina o que ocorre amanhã?",
+                      "choices": [
+                        "O resultado de um dia ainda é incerto",
+                        "A média será a perda de amanhã"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "A tenda evita a perda no exemplo. A média descreve muitos eventos semelhantes.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Aumente a chance de chuva para pelo menos 30%. Mantenha o custo e a perda inicial. Compare o valor médio com o custo certo. Salve a revisão.",
+                      "tip": "A tenda evita a perda no exemplo. A média descreve muitos eventos semelhantes.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "O custo médio determina o que ocorre amanhã?",
+                      "tip": "A tenda evita a perda no exemplo. A média descreve muitos eventos semelhantes.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "risco"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "vi-2-20-3",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "A tenda evita a perda no exemplo. A média descreve muitos eventos semelhantes."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["O resultado de um dia ainda é incerto"],
+                      "hint": "A tenda evita a perda no exemplo. A média descreve muitos eventos semelhantes."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[10,200,40],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[50,200,40],\"texto\":\"\"}"],
+                    ["campo:fim", "O resultado de um dia ainda é incerto"]
+                  ],
+                  "explanation": "O resultado de um dia ainda é incerto. A tenda evita a perda no exemplo. A média descreve muitos eventos semelhantes."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-20-conferir",
+      "plannedVideo": "Título: Prova ou contraexemplo: o quarto da viagem\n\nFala integral e direção visual no roteiro 20-probabilidade-em.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Dois chutes no simulado",
+      "objective": "Montar a tabela dos casos igualmente prováveis de duas moedas e de dois dados, calcular pela contagem a chance de ao menos uma cara (pelo contrário, nenhuma cara) e a de uma soma, e decidir quando resultados listados têm a mesma chance e quando duas chances podem ser multiplicadas.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "A tabela ou a árvore do primeiro dado",
+      "objective": "Montar a tabela dos casos igualmente prováveis de duas moedas e de dois dados, calcular pela contagem a chance de ao menos uma cara (pelo contrário, nenhuma cara) e a de uma soma, e decidir quando resultados listados têm a mesma chance e quando duas chances podem ser multiplicadas.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Montar a tabela dos casos igualmente prováveis de duas moedas e de dois dados, calcular pela contagem a chance de ao menos uma cara (pelo contrário, nenhuma cara) e a de uma soma, e decidir quando resultados listados têm a mesma chance e quando duas chances podem ser multiplicadas.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Prova ou contraexemplo: o quarto da viagem",
+      "objective": "Montar a tabela dos casos igualmente prováveis de duas moedas e de dois dados, calcular pela contagem a chance de ao menos uma cara (pelo contrário, nenhuma cara) e a de uma soma, e decidir quando resultados listados têm a mesma chance e quando duas chances podem ser multiplicadas.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-20-ideia-2",
+    "video-20-ideia-3",
+    "video-20-ideia-4",
+    "video-20-ideia-5"
+  ]
+}

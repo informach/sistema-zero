@@ -1,0 +1,506 @@
+{
+  "aula": 19,
+  "titulo": "Pistas, certezas e contraexemplos",
+  "manifesto": "cursos/matematica-olimpica/19-logica.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Na loja de materiais, o André confere o estoque de cimento. A etiqueta da fábrica diz: todo saco do lote doze vence em março. [curious] Uma cliente pega um saco do lote doze com a data apagada. O André sabe quando ele vence? [short pause] [pleased, lively voice] Sabe, e com certeza: a regra fala de todo saco do lote, e esse saco é do lote. Uma regra com todo vale para cada caso do grupo, sem exceção. [confident, clear, unhurried voice] Na notação, escreve-se: para todo x em G, vale P de x. O símbolo que parece um A de cabeça para baixo quer dizer para todo; x é um caso qualquer; G, o grupo; P de x, a propriedade. [thoughtful] A certeza tem duas condições: a regra diz todo, e não a maioria; e o saco é mesmo do grupo. No quadro de decisão, outra regra. O edital de um concurso diz: todo candidato com mais de sessenta pontos na prova objetiva tem a redação corrigida. A Débora fez setenta e dois. [curious] Três caminhos: aplicar a regra, porque setenta e dois está no grupo; esperar a lista dos corrigidos, porque pode haver exceção; ou concluir que todo corrigido passou de sessenta. Qual decide a pergunta? [short pause] [pleased, lively voice] Aplicar a regra. Ela fala de todo candidato acima de sessenta, sem exceção, então a lista não traz nada novo. E a terceira frase responde outra pergunta: ela inverte a regra. [upbeat, encouraging voice] Identifique uma regra do seu trabalho ou do seu estudo que começa com todo, e o que ela garante para um caso do grupo. [short pause] Teste se a volta da regra vale.",
+      "cena": {
+        "clipe": "video-19-ideia",
+        "aula": 19,
+        "titulo": "A etiqueta do lote",
+        "duracaoEstimadaS": 116,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "etiqueta-do-lote",
+          "saco-de-cimento",
+          "notacao-para-todo",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "Na loja de materiais, o André confere o estoque de cimento.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Uma cliente pega um saco do lote doze com a data apagada.",
+            "plano": "detalhe",
+            "alvo": "saco-de-cimento"
+          },
+          {
+            "ancora": "Identifique uma regra do seu trabalho ou do seu estudo que começa com todo, e o que ela garante para um caso do grupo.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na loja de materiais, o André confere o estoque de cimento.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; André de uniforme diante da pilha de sacos de cimento, com a prancheta. Na pilha, a etiqueta: “Lote 12 · todo saco vence em março”. Helena à esquerda."
+          },
+          {
+            "ancora": "Na loja de materiais, o André confere o estoque de cimento.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na loja de materiais, o André confere o estoque de cimento.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Uma cliente pega um saco do lote doze com a data apagada.",
+            "alvo": "saco-de-cimento",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Um saco com “Lote 12” legível e a data borrada; um ponto de interrogação ao lado."
+          },
+          {
+            "ancora": "Uma cliente pega um saco do lote doze com a data apagada. O André sabe quando ele vence?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Uma cliente pega um saco do lote doze com a data apagada.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Sabe, e com certeza: a regra fala de todo saco do lote, e esse saco é do lote.",
+            "alvo": "saco-de-cimento",
+            "mecanismo": "troca-estado",
+            "detalhe": "Uma seta liga a etiqueta ao saco; sobre a data borrada aparece “março”, com o rótulo “certeza pela regra”."
+          },
+          {
+            "ancora": "Na notação, escreve-se: para todo x em G, vale P de x.",
+            "alvo": "notacao-para-todo",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: ∀x ∈ G, P(x); sob cada parte, o nome: “para todo”, “um caso qualquer”, “o grupo: lote 12”, “a propriedade: vence em março”."
+          },
+          {
+            "ancora": "A certeza tem duas condições: a regra diz todo, e não a maioria; e o saco é mesmo do grupo.",
+            "alvo": "notacao-para-todo",
+            "mecanismo": "contorno",
+            "detalhe": "Duas marcas de conferência ao lado da notação: “a regra diz todo” e “o saco é do lote 12”; embaixo, “a maioria → só palpite”."
+          },
+          {
+            "ancora": "No quadro de decisão, outra regra.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão com as três áreas fixas; na área Situação: “Edital: todo candidato com mais de 60 pontos tem a redação corrigida. Débora: 72 pontos.”"
+          },
+          {
+            "ancora": "No quadro de decisão, outra regra.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro de decisão, outra regra.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: aplicar a regra, porque setenta e dois está no grupo; esperar a lista dos corrigidos, porque pode haver exceção; ou concluir que todo corrigido passou de sessenta.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Na área Caminhos, três cartões: “Aplicar a regra: 72 está no grupo”, “Esperar a lista dos corrigidos”, “Todo corrigido passou de 60”."
+          },
+          {
+            "ancora": "Três caminhos: aplicar a regra, porque setenta e dois está no grupo; esperar a lista dos corrigidos, porque pode haver exceção; ou concluir que todo corrigido passou de sessenta. Qual decide a pergunta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Três caminhos: aplicar a regra, porque setenta e dois está no grupo; esperar a lista dos corrigidos, porque pode haver exceção; ou concluir que todo corrigido passou de sessenta.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Aplicar a regra.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Razão: “A regra vale para todo o grupo, e 72 está nele.”; o primeiro cartão ganha contorno; o segundo, “não precisa”; o terceiro, “inverte a regra”."
+          },
+          {
+            "ancora": "Aplicar a regra.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Aplicar a regra.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique uma regra do seu trabalho ou do seu estudo que começa com todo, e o que ela garante para um caso do grupo.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique uma regra do seu trabalho ou do seu estudo que começa com todo, e o que ela garante para um caso do grupo.",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão com o edital, os três caminhos e a razão, parados, com a notação ∀x ∈ G, P(x) ao lado, enquanto quem assiste diz uma regra com “todo” do próprio dia a dia"
+      },
+      "bloco": "video-19-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No escritório de contabilidade, a Débora organiza as pastas do mês. A regra da casa: todo cliente do regime simplificado entrega os documentos até o dia cinco. [curious] Uma pasta chegou no dia três. O cliente precisa ser do simplificado? [short pause] [engaging, energetic, conversational voice] O André usa a experiência: na lista do mês passado, de dez pastas que chegaram cedo, nove eram do simplificado. Então, provavelmente, sim. A Débora procura um caso que respeita a regra e está fora do grupo. Acha um cliente do lucro presumido que também entregou no dia três: a regra não proíbe isso. [pleased, lively voice] Um caso assim, o contraexemplo, basta para responder: não precisa. A regra diz o que acontece com o simplificado, e não quem mais entrega cedo. A volta de uma regra não vem junto com ela. A contagem do André mostra o que é comum e ajuda a priorizar o trabalho, mas não decide o que a regra obriga. O contraexemplo decide, com uma condição: ele precisa respeitar a regra. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: ler a regra, olhar o cartão e concluir. [engaging, energetic, conversational voice] A placa diz: todo círculo é listrado. O cartão virado é um círculo. [curious] Antes de virar, aposte: a pintura dele é certa pela regra ou só um palpite? [short pause] [upbeat, encouraging voice] Experimente e revise sua previsão.",
+      "cena": {
+        "clipe": "video-19-ideia-1",
+        "aula": 19,
+        "titulo": "A volta da regra",
+        "duracaoEstimadaS": 95,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora-trabalho"
+        },
+        "cenario": "escritorio-da-debora",
+        "objetos": [
+          "regra-do-escritorio",
+          "lista-do-mes",
+          "pasta-do-contraexemplo",
+          "cartao-do-plano",
+          "placa-e-cartao-virado"
+        ],
+        "planos": [
+          {
+            "ancora": "No escritório de contabilidade, a Débora organiza as pastas do mês.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Uma pasta chegou no dia três.",
+            "plano": "detalhe",
+            "alvo": "regra-do-escritorio"
+          },
+          {
+            "ancora": "O André usa a experiência: na lista do mês passado, de dez pastas que chegaram cedo, nove eram do simplificado.",
+            "plano": "comparacao",
+            "alvo": "metodo-do-andre"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "A placa diz: todo círculo é listrado.",
+            "plano": "conjunto",
+            "alvo": "placa-e-cartao-virado"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No escritório de contabilidade, a Débora organiza as pastas do mês.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Escritório; Débora à mesa com os dois monitores e as pastas; André, de visita, sentado ao lado com a mochila do cursinho. No quadro de avisos: “Simplificado: documentos até o dia 5”. Helena à esquerda."
+          },
+          {
+            "ancora": "No escritório de contabilidade, a Débora organiza as pastas do mês.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No escritório de contabilidade, a Débora organiza as pastas do mês.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No escritório de contabilidade, a Débora organiza as pastas do mês.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Uma pasta chegou no dia três.",
+            "alvo": "regra-do-escritorio",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Uma pasta com o carimbo “recebida dia 3”; o campo “regime” em branco, com um ponto de interrogação."
+          },
+          {
+            "ancora": "Uma pasta chegou no dia três. O cliente precisa ser do simplificado?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Uma pasta chegou no dia três.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Uma pasta chegou no dia três.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O André usa a experiência: na lista do mês passado, de dez pastas que chegaram cedo, nove eram do simplificado.",
+            "alvo": "metodo-do-andre",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, o método do André: a lista do mês passado com 10 pastas adiantadas, 9 marcadas “simplificado”; embaixo, “provavelmente sim”."
+          },
+          {
+            "ancora": "A Débora procura um caso que respeita a regra e está fora do grupo.",
+            "alvo": "metodo-da-debora",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: a pasta “lucro presumido · recebida dia 3” com um visto e o rótulo “respeita a regra e está fora do grupo”."
+          },
+          {
+            "ancora": "Um caso assim, o contraexemplo, basta para responder: não precisa.",
+            "alvo": "dois-metodos",
+            "mecanismo": "contorno",
+            "detalhe": "Sobre as duas metades: “Todo S entrega até o dia 5” e, riscada, a volta “Todo que entrega até o dia 5 é S”."
+          },
+          {
+            "ancora": "A contagem do André mostra o que é comum e ajuda a priorizar o trabalho, mas não decide o que a regra obriga.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, o rótulo “Mostra o que é comum”; embaixo da direita, “Decide, se o caso respeita a regra”."
+          },
+          {
+            "ancora": "A contagem do André mostra o que é comum e ajuda a priorizar o trabalho, mas não decide o que a regra obriga.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A contagem do André mostra o que é comum e ajuda a priorizar o trabalho, mas não decide o que a regra obriga.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A contagem do André mostra o que é comum e ajuda a priorizar o trabalho, mas não decide o que a regra obriga.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 19; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Ler a regra”, “Olhar o cartão”, “Concluir”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A placa diz: todo círculo é listrado.",
+            "alvo": "placa-e-cartao-virado",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a placa com a regra e o cartão virado, só com o contorno de um círculo."
+          },
+          {
+            "ancora": "A placa diz: todo círculo é listrado.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de virar, aposte: a pintura dele é certa pela regra ou só um palpite?",
+            "alvo": "placa-e-cartao-virado",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O cartão continua virado."
+          },
+          {
+            "ancora": "Antes de virar, aposte: a pintura dele é certa pela regra ou só um palpite?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a placa “todo círculo é listrado” e o cartão virado, só com o contorno do círculo, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-19-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No fim de semana, o André faz entregas de bicicleta por aplicativo. Ele anotou as corridas do centro em três domingos seguidos. [confident, clear, unhurried voice] Vou largar o turno de sábado: domingo no centro sempre paga mais. [engaging, energetic, conversational voice] Ele escreveu a solução em linhas. Um: nos três últimos domingos, anotei todas as corridas do centro. Dois: todas pagaram mais de quinze reais. Três: então toda corrida de domingo no centro paga mais de quinze reais. Quatro: decisão, trocar o sábado pelo domingo. [curious] Procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] É a linha três. Os três domingos mostram o que aconteceu, e isso está certo. Mas a linha três fala de toda corrida, de qualquer domingo, e para derrubar um para todo basta um caso: uma corrida de doze reais no próximo domingo. [thoughtful] O argumento usou, sem dizer, que poucos casos bastam para um para todo. Eles servem de pista, não de prova: o limite da resposta é o que foi observado. [pleased, lively voice] O André reescreveu. Três: nos domingos que anotei, toda corrida do centro pagou mais de quinze reais. Quatro: vou testar o domingo por mais um mês antes de trocar. [upbeat, encouraging voice] Identifique o que um único contraexemplo derruba e o que três casos que confirmam ainda não provam. [short pause] Confira o argumento, linha por linha.",
+      "cena": {
+        "clipe": "video-19-conferir",
+        "aula": 19,
+        "titulo": "Conferir a solução: o domingo que paga mais",
+        "duracaoEstimadaS": 93,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre"
+        },
+        "cenario": "apartamento-do-andre",
+        "objetos": [
+          "app-de-entregas",
+          "caderno-de-corridas",
+          "solucao-em-linhas"
+        ],
+        "planos": [
+          {
+            "ancora": "No fim de semana, o André faz entregas de bicicleta por aplicativo.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu a solução em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O André reescreveu.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Identifique o que um único contraexemplo derruba e o que três casos que confirmam ainda não provam.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No fim de semana, o André faz entregas de bicicleta por aplicativo.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Apartamento do André; ele sentado à escrivaninha, o celular com o app de entregas e o caderno de anotações; a bicicleta encostada na parede. Helena à esquerda."
+          },
+          {
+            "ancora": "No fim de semana, o André faz entregas de bicicleta por aplicativo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No fim de semana, o André faz entregas de bicicleta por aplicativo.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Vou largar o turno de sábado: domingo no centro sempre paga mais.",
+            "alvo": "andre",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Vou largar o turno de sábado: domingo no centro sempre paga mais.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Ele escreveu a solução em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “Anotei as corridas do centro em 3 domingos.” 2. “Todas pagaram mais de R$ 15.” 3. “Logo, toda corrida de domingo no centro paga mais de R$ 15.” 4. “Decisão: trocar o sábado pelo domingo.”"
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "É a linha três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 3 ganha contorno; ao lado, o desenho de uma corrida “R$ 12 · domingo · centro” com um X sobre “toda”."
+          },
+          {
+            "ancora": "É a linha três.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "É a linha três.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O argumento usou, sem dizer, que poucos casos bastam para um para todo.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo: “3 casos que confirmam: pista” e “1 caso que derruba: basta”."
+          },
+          {
+            "ancora": "O André reescreveu.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "André risca as linhas 3 e 4 e escreve “3. Nos domingos anotados, toda corrida do centro pagou mais de R$ 15.” e “4. Testar o domingo por mais um mês.”"
+          },
+          {
+            "ancora": "O André reescreveu.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O André reescreveu.",
+            "alvo": "andre",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Identifique o que um único contraexemplo derruba e o que três casos que confirmam ainda não provam.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique o que um único contraexemplo derruba e o que três casos que confirmam ainda não provam.",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução do André com as linhas três e quatro reescritas e a corrida de doze reais ao lado, parada, enquanto quem assiste diz o que um contraexemplo derruba"
+      },
+      "bloco": "video-19-conferir"
+    }
+  ]
+}

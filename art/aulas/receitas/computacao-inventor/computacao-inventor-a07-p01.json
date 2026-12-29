@@ -1,0 +1,278 @@
+{
+  "versao": 1,
+  "cenario": "aurora-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1576,
+      "y": 394,
+      "escala": 0.65
+    },
+    {
+      "id": "debinha-inventor",
+      "x": 1801,
+      "y": 438,
+      "escala": 0.62
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aurora-07-1-00",
+      "id": "aurora-07-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "portaria, quadra, biblioteca, cantina e laboratório.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-07-1-01",
+      "id": "aurora-07-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "portaria, quadra, biblioteca, cantina e laboratório.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "uma linha entre dois pontos quando um rádio alcança o outro,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-07-1-02",
+      "id": "aurora-07-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "uma linha entre dois pontos quando um rádio alcança o outro,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "trace um caminho da quadra até o laboratório.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-07-1-03",
+      "id": "aurora-07-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "se chama grafo,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "os pontos ligados diretamente são vizinhos.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-07-1-04",
+      "id": "aurora-07-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "trace um caminho da quadra até o laboratório.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Pela biblioteca:",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-07-1-05",
+      "id": "aurora-07-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Pela biblioteca:",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora repare na cantina, que não tem nenhuma linha. Que ligação nova você criaria para ela entrar na rede, e por quê?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-07-1-06",
+      "id": "aurora-07-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora repare na cantina, que não tem nenhuma linha. Que ligação nova você criaria para ela entrar na rede, e por quê?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Uma linha até a biblioteca já conecta a cantina.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-07-1-07",
+      "id": "aurora-07-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Uma linha até a biblioteca já conecta a cantina.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aurora-07-1-04",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "trace um caminho da quadra até o laboratório.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Pela biblioteca:",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-inventor",
+            "debinha-inventor"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "aurora-07-1-05",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Pela biblioteca:",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora repare na cantina, que não tem nenhuma linha. Que ligação nova você criaria para ela entrar na rede, e por quê?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-inventor",
+            "debinha-inventor"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "se chama grafo,",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "trace um caminho da quadra até o laboratório.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora repare na cantina, que não tem nenhuma linha. Que ligação nova você criaria para ela entrar na rede, e por quê?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Os rádios da gincana",
+      "ilustracao": "aurora-07-1-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

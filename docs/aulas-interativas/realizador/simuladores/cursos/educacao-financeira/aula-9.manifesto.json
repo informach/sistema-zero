@@ -1,0 +1,414 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-realizador",
+  "lessonSlug": "educacao-financeira-realizador-aula-9",
+  "title": "Conhecer a renda fixa",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O que fica combinado na renda fixa?\n\nReconhecer as regras prefixada, pós-fixada e híbrida da renda fixa, explicar que a regra não garante o pagamento e multiplicar os fatores de inflação e taxa real.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a09-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Por cento de uma taxa\n\nCalcular a porcentagem de uma taxa de referência, comparar propostas na mesma unidade e no mesmo período, tirar os custos em reais e reconhecer o limite da estimativa.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a09-p02\n\nAntes do Faça você, mostre Investimentos no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nVou manter o contrato e mudar o cenário do índice. Depois faço a mesma comparação com o contrato fixo, sem transformar a hipótese em previsão.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nPara comparar uma venda antecipada, mantenho a data e o recebimento final. Se a taxa exigida aumenta, o preço de hoje cai. No resgate, quando há imposto sobre o rendimento, separo o capital antes de aplicar a alíquota."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Teste uma previsão, confira o quadro e calcule o efeito de uma mudança. Consulte o exemplo e a calculadora quando quiser. Use apenas os dados do caso. Depois dos dois casos, faça “A proposta acompanha o índice?” e depois “O preço antes do vencimento” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Três propostas por um ano: A com taxa combinada, B pelo CDI e C com IPCA mais taxa real. Toque numa peça e depois no espaço dela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue cada proposta à regra de remuneração.",
+                "hints": [
+                  "Os dois pedaços de C se somam ou se multiplicam?",
+                  "Com a inflação nova, refaça o fator de C.",
+                  "Procure o dado que a simulação não informou."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 17,
+                  "depois": "Por que não dá para classificar as três propostas com esses dados?",
+                  "apoio": "Combinar alta de preços de 2% e ganho real de 3% pede multiplicar 1,02 por 1,03. O fator 1,0506 equivale a 5,06% nominais.",
+                  "titulo": "Três regras de remuneração",
+                  "consulta": "Em um ano até o vencimento, A paga 10% combinados na contratação, B acompanha 100% do CDI e C combina IPCA de 5% no cenário com taxa real de 4%. Ignore custos e tributos.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["C · IPCA + taxa real", "A · 10%", "B · CDI"],
+                    "alvos": ["Prefixado", "Pós-fixado", "Híbrido"]
+                  },
+                  "respostas": [
+                    "O IPCA precisa ser somado à taxa de A.",
+                    "Falta conhecer o CDI acumulado do período para calcular B.",
+                    "Renda fixa independe dos índices."
+                  ],
+                  "leituras": [
+                    "Em um ano até o vencimento, A paga 10% combinados na contratação, B acompanha 100% do CDI e C combina IPCA de 5% no cenário com taxa real de 4%. Ignore custos e tributos. Destinos. Prefixado, Pós-fixado, Híbrido. Peças. C · IPCA + taxa real, A · 10%, B · CDI.",
+                    "Opção 1. O IPCA precisa ser somado à taxa de A. Opção 2. Falta conhecer o CDI acumulado do período para calcular B. Opção 3. Renda fixa independe dos índices."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual rende mais entre A e C no cenário inicial?",
+                    "opcoes": ["A", "C", "Empate"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se o IPCA passar a 7% no mesmo ano, qual será a taxa nominal de C em %?",
+                    "unidade": "%",
+                    "modelo": "Taxa nominal em % = (fator de preços × fator real − 1) × 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 17,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 1,
+                  "previsao": 0,
+                  "revisao": 1128,
+                  "variacao": "Teste a sua conta com o caso anterior: com IPCA de 5%, ela precisa dar 9,2%.",
+                  "ajuste": "Releia as três categorias. Em qual delas o valor final já está fechado no dia da contratação?",
+                  "tente": "Procure o dado que a simulação não informou.",
+                  "explanation": "Com IPCA de 5%, C rende 9,2%, abaixo de A. Com IPCA de 7%, rende 11,28% e supera A. B depende da taxa DI do período. O cálculo supõe que o emissor pague o combinado."
+                }
+              },
+              "desafio": "Duas propostas anunciam a mesma taxa. Que custos você precisa descontar antes de comparar os valores líquidos no mesmo prazo?",
+              "percursoRealizador": "2-9"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "R$ 800 por um período: X paga 110% do CDI menos R$ 4 de custos e Y paga 10%. CDI de 10%. Toque numa peça e depois no espaço dela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Transforme as taxas em reais antes de retirar os custos.",
+                "hints": [
+                  "O percentual de X vale sobre qual taxa? Os custos saem em reais, quantas vezes?",
+                  "Só o CDI mudou. Refaça X com a referência nova.",
+                  "O percentual da referência é diferente do ganho sobre o capital."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 18,
+                  "depois": "Que conclusão vale para o segundo cenário?",
+                  "apoio": "Em um modelo proporcional, 90% de uma taxa de 10% dão 9%. Sobre R$ 200 isso representa R$ 18 antes dos custos.",
+                  "titulo": "A taxa depois dos custos",
+                  "consulta": "Para R$ 800 por um período, X rende 110% do CDI e desconta R$ 4 de custos. Y rende 10% sem custos. Use CDI de 10% e cálculo proporcional. Ignore impostos.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 84", "R$ 88", "R$ 80", "R$ 76"],
+                    "alvos": ["Ganho bruto X", "Ganho líquido X", "Ganho líquido Y"]
+                  },
+                  "respostas": [
+                    "Y entrega R$ 80 e passa à frente.",
+                    "O ganho de X fica fixo em R$ 84.",
+                    "X dobra o capital porque a oferta supera 100% do CDI."
+                  ],
+                  "leituras": [
+                    "Para R$ 800 por um período, X rende 110% do CDI e desconta R$ 4 de custos. Y rende 10% sem custos. Use CDI de 10% e cálculo proporcional. Ignore impostos. Destinos. Ganho bruto X, Ganho líquido X, Ganho líquido Y. Peças. R$ 84, R$ 88, R$ 80, R$ 76.",
+                    "Opção 1. Y entrega R$ 80 e passa à frente. Opção 2. O ganho de X fica fixo em R$ 84. Opção 3. X dobra o capital porque a oferta supera 100% do CDI."
+                  ],
+                  "previsao": {
+                    "pergunta": "Quem entrega o maior ganho líquido?",
+                    "opcoes": ["Y", "X", "Empate"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se o CDI cair para 8%, quanto X renderá em reais depois dos custos?",
+                    "unidade": "R$",
+                    "modelo": "Ganho líquido X = capital × 1,10 × CDI em decimal − custo."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 18,
+                  "inicio": [[1, 0, 2]],
+                  "fim": 0,
+                  "previsao": 1,
+                  "revisao": 6640,
+                  "variacao": "Teste o seu valor: some os custos e divida pelo capital. Deve dar 110% do CDI novo.",
+                  "ajuste": "Confira cada espaço: o bruto vem antes dos custos e o líquido vem depois. A peça escolhida está do lado certo?",
+                  "tente": "O percentual da referência é diferente do ganho sobre o capital.",
+                  "explanation": "Com CDI de 10%, X deixa R$ 84 contra R$ 80 de Y. A 8%, X rende 8,8% brutos e deixa R$ 66,40. Contratos reais podem usar acumulação diária e impostos."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "A proposta acompanha o índice?",
+              "rever": "Mude uma condição por teste.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "No índice de 2%, teste Fixo de 5%. Compare os testes antes de concluir.",
+                "hints": ["Mude uma condição por teste."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-1-9-3",
+                  "band": "realizador",
+                  "title": "A proposta acompanha o índice?",
+                  "goal": "No índice de 2%, teste Fixo de 5%. Compare os testes antes de concluir.",
+                  "help": "Mude uma condição por teste.",
+                  "apps": ["Investimentos"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que mudou de um cenário para o outro?",
+                      "choices": ["A ordem dos saldos brutos", "O capital inicial"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Investimentos",
+                      "say": "No índice de 2%, teste Fixo de 5%. Use Testar.",
+                      "tip": "Mude uma condição por teste.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Investimentos",
+                      "say": "Ainda em 2%, escolha Índice mais 1 ponto percentual. Use Testar.",
+                      "tip": "Mude uma condição por teste.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 3",
+                      "app": "Investimentos",
+                      "say": "Com esse contrato, passe o índice a 6%. Use Testar.",
+                      "tip": "Mude uma condição por teste.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 4",
+                      "app": "Investimentos",
+                      "say": "Com índice de 6%, volte ao contrato fixo. Use Testar.",
+                      "tip": "Mude uma condição por teste.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Mude uma condição por teste.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "indice"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-1-9-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:0,0",
+                      "accept": ["sim"],
+                      "hint": "No índice de 2%, teste Fixo de 5%."
+                    },
+                    {
+                      "key": "ensaio:0,1",
+                      "accept": ["sim"],
+                      "hint": "Ainda em 2%, escolha Índice mais 1 ponto percentual."
+                    },
+                    {
+                      "key": "ensaio:1,1",
+                      "accept": ["sim"],
+                      "hint": "Com esse contrato, passe o índice a 6%."
+                    },
+                    {
+                      "key": "ensaio:1,0",
+                      "accept": ["sim"],
+                      "hint": "Com índice de 6%, volte ao contrato fixo."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["A ordem dos saldos brutos"],
+                      "hint": "Mude uma condição por teste."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "0,0"],
+                    ["ensaiar", "0,1"],
+                    ["ensaiar", "1,1"],
+                    ["ensaiar", "1,0"],
+                    ["campo:fim", "A ordem dos saldos brutos"]
+                  ],
+                  "explanation": "Neste exemplo, o saldo fixo se manteve. A ordem das propostas se inverteu."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "O preço antes do vencimento",
+              "rever": "Divida o pagamento final pelo fator de crescimento de cada ano.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Aumente só a taxa anual. Preserve os dois anos e o valor futuro de R$ 1.200.",
+                "hints": ["Divida o pagamento final pelo fator de crescimento de cada ano."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-1-9-4",
+                  "band": "realizador",
+                  "title": "O preço antes do vencimento",
+                  "goal": "Aumente só a taxa anual. Preserve os dois anos e o valor futuro de R$ 1.200.",
+                  "help": "Divida o pagamento final pelo fator de crescimento de cada ano.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que cai quando a taxa sobe neste caso?",
+                      "choices": ["O valor contratado no vencimento", "O preço teórico atual"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Divida o pagamento final pelo fator de crescimento de cada ano.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Aumente só a taxa anual. Preserve os dois anos e o valor futuro de R$ 1.200. Salve a revisão.",
+                      "tip": "Divida o pagamento final pelo fator de crescimento de cada ano.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "O que cai quando a taxa sobe neste caso?",
+                      "tip": "Divida o pagamento final pelo fator de crescimento de cada ano.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "titulo"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-1-9-4",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Divida o pagamento final pelo fator de crescimento de cada ano."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["O preço teórico atual"],
+                      "hint": "Divida o pagamento final pelo fator de crescimento de cada ano."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[10,2,1200],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[15,2,1200],\"texto\":\"\"}"],
+                    ["campo:fim", "O preço teórico atual"]
+                  ],
+                  "explanation": "O preço teórico atual. Divida o pagamento final pelo fator de crescimento de cada ano."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O que fica combinado na renda fixa?",
+      "objective": "Reconhecer as regras prefixada, pós-fixada e híbrida da renda fixa, explicar que a regra não garante o pagamento e multiplicar os fatores de inflação e taxa real.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Por cento de uma taxa",
+      "objective": "Calcular a porcentagem de uma taxa de referência, comparar propostas na mesma unidade e no mesmo período, tirar os custos em reais e reconhecer o limite da estimativa.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar regras de remuneração e recalcular a ordem das propostas quando um índice muda.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2", "faca-voce-explorar", "faca-voce-aplicar"]
+}

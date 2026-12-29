@@ -57,9 +57,15 @@ export function Oficinas({
           nivel={2}
           icone={Video}
           titulo="Nenhum encontro marcado agora"
-          texto="Quando houver turma aberta para você, ela aparece aqui. As oficinas das crianças ficam em Fazer junto."
+          texto={
+            temCrianca
+              ? 'Se você se inscrever em uma oficina, o encontro aparece aqui. As oficinas das crianças ficam em Fazer junto.'
+              : 'Se você se inscrever em uma oficina, a data e o link da sala vão aparecer aqui. Enquanto isso, você pode seguir com seus cursos.'
+          }
           acao={
-            temCrianca ? { rotulo: 'Ir para Fazer junto', href: FAMILIA_ROUTES.fazerJunto } : null
+            temCrianca
+              ? { rotulo: 'Ir para Fazer junto', href: FAMILIA_ROUTES.fazerJunto }
+              : { rotulo: 'Ver meus cursos', href: `${FAMILIA_ROUTES.aprender}?acesso=liberados` }
           }
         />
       )}

@@ -1,0 +1,370 @@
+{
+  "aula": 28,
+  "titulo": "Média, mediana e conclusões sustentadas pelos dados",
+  "manifesto": "cursos/matematica-olimpica/28-estatistica.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Para o trabalho de estatística, o Dedé anotou quanto o carro do aplicativo levou para chegar em três dias: oito, vinte e cinco e nove minutos. [thoughtful] Ele resumiu com o do meio da lista escrita: vinte e cinco minutos. [curious] Vinte e cinco minutos é um tempo típico dessa espera? [short pause] [confident, clear, unhurried voice] A Debinha pôs em ordem: oito, nove, vinte e cinco. A mediana é o valor do meio, com a lista em ordem: nove. Em símbolos, com xis índice um menor ou igual a xis índice dois menor ou igual a xis índice três, a mediana é xis índice dois. A média, xis barra, é a soma dividida por três: oito mais vinte e cinco mais nove dá quarenta e dois, e a média é catorze. [thoughtful] Um dia ruim puxou a média para cima, e a mediana nem sentiu. Para ene medidas, com ene ímpar, a mediana é o termo de posição ene mais um sobre dois, depois de ordenar. [curious] E se fossem quatro corridas, qual seria o tempo do meio? [thoughtful] Boa pergunta, Zappy! O Dedé levou ao quadro de fronteira esta afirmação: com as medidas em ordem, a mediana é a medida do meio da lista. [confident, clear, unhurried voice] Com oito, nove e vinte e cinco, confirma. Com uma quarta corrida de vinte minutos, a lista oito, nove, vinte, vinte e cinco não tem uma medida no meio: a mediana é a média das duas centrais, catorze e meio. [curious] Que condição deixa a afirmação verdadeira? [short pause]",
+      "cena": {
+        "clipe": "video-28-ideia",
+        "aula": 28,
+        "titulo": "O tempo típico do aplicativo",
+        "duracaoEstimadaS": 106,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-ensino-medio",
+        "objetos": [
+          "celular",
+          "barra-de-medida",
+          "notacao-algebrica",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "Para o trabalho de estatística, o Dedé anotou quanto o carro do aplicativo levou para chegar em três dias: oito, vinte e cinco e nove minutos.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele resumiu com o do meio da lista escrita: vinte e cinco minutos.",
+            "plano": "detalhe",
+            "alvo": "barra-de-medida"
+          },
+          {
+            "ancora": "E se fossem quatro corridas, qual seria o tempo do meio?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Com oito, nove e vinte e cinco, confirma.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "Que condição deixa a afirmação verdadeira?",
+            "plano": "medio",
+            "alvo": "quadro-de-fronteira"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Para o trabalho de estatística, o Dedé anotou quanto o carro do aplicativo levou para chegar em três dias: oito, vinte e cinco e nove minutos.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do Ensino Médio; no celular do Dedé, três corridas: 8 min, 25 min e 9 min. Debinha ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "Para o trabalho de estatística, o Dedé anotou quanto o carro do aplicativo levou para chegar em três dias: oito, vinte e cinco e nove minutos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Para o trabalho de estatística, o Dedé anotou quanto o carro do aplicativo levou para chegar em três dias: oito, vinte e cinco e nove minutos.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Para o trabalho de estatística, o Dedé anotou quanto o carro do aplicativo levou para chegar em três dias: oito, vinte e cinco e nove minutos.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele resumiu com o do meio da lista escrita: vinte e cinco minutos.",
+            "alvo": "barra-de-medida",
+            "mecanismo": "aparecer",
+            "detalhe": "Três barras na ordem anotada, 8, 25 e 9, com o 25 circulado."
+          },
+          {
+            "ancora": "Ele resumiu com o do meio da lista escrita: vinte e cinco minutos.",
+            "alvo": "dede-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Vinte e cinco minutos é um tempo típico dessa espera?",
+            "alvo": "barra-de-medida",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe."
+          },
+          {
+            "ancora": "Vinte e cinco minutos é um tempo típico dessa espera?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Vinte e cinco minutos é um tempo típico dessa espera?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Vinte e cinco minutos é um tempo típico dessa espera?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A Debinha pôs em ordem: oito, nove, vinte e cinco.",
+            "alvo": "barra-de-medida",
+            "mecanismo": "mover",
+            "detalhe": "As barras trocam de lugar até ficar 8, 9, 25; a do meio, 9, ganha contorno."
+          },
+          {
+            "ancora": "Em símbolos, com xis índice um menor ou igual a xis índice dois menor ou igual a xis índice três, a mediana é xis índice dois.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: x₁ ≤ x₂ ≤ x₃, “mediana = x₂”; x̄ = (x₁ + x₂ + x₃) ÷ 3 = 42 ÷ 3 = 14, com “x̄: a média” embaixo; uma linha tracejada na altura 14 cruza as barras."
+          },
+          {
+            "ancora": "Um dia ruim puxou a média para cima, e a mediana nem sentiu.",
+            "alvo": "notacao",
+            "mecanismo": "comparar",
+            "detalhe": "A barra de 25 pulsa e a linha da média sobe; ao lado, “n ímpar: posição (n + 1) ÷ 2”."
+          },
+          {
+            "ancora": "E se fossem quatro corridas, qual seria o tempo do meio?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "E se fossem quatro corridas, qual seria o tempo do meio?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira com as três áreas fixas; na área Afirmação: “A mediana é a medida do meio da lista ordenada.”"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "dede-visionario",
+            "pose": "apontar-e"
+          },
+          {
+            "ancora": "Com oito, nove e vinte e cinco, confirma.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "comparar",
+            "detalhe": "Na área Casos: 8, 9, 25 com um visto; 8, 9, 20, 25 com o meio entre o 9 e o 20 e (9 + 20) ÷ 2 = 14,5, com um x vermelho."
+          },
+          {
+            "ancora": "Que condição deixa a afirmação verdadeira?",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Condição, vazia, pulsa."
+          },
+          {
+            "ancora": "Que condição deixa a afirmação verdadeira?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que condição deixa a afirmação verdadeira?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Que condição deixa a afirmação verdadeira?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          }
+        ],
+        "terminaEm": "o quadro de fronteira com os quatro tempos em ordem e o meio entre o nove e o vinte, parado, enquanto quem assiste diz a condição falando ou por escrito"
+      },
+      "bloco": "video-28-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A condição do quadro é o número de medidas ser ímpar. Agora, no canal do Dedé, três vídeos tiveram duzentas, trezentas e quatrocentas visualizações. Um viralizou, e as quatrocentas viraram mil e trezentas. [engaging, energetic, conversational voice] O Dedé refez tudo: pôs em ordem, somou e dividiu. A mediana ficou trezentas, e a média foi de trezentas para seiscentas. A Debinha pensou antes de contar. Só a maior mudou, e ela continua sendo a maior. Enquanto a ordem não muda, o meio não muda. A soma cresceu novecentas, e, repartida em três, a média sobe trezentas. [curious] E se o vídeo de trezentas tivesse perdido quase tudo e ficado com cem? [short pause] [thoughtful] Aí a ordem muda: o cem vai para a ponta, e a mediana passa a ser outra medida. A conta do Dedé funciona sempre; o jeito da Debinha mostra por que uma ponta mexe tanto na média e nada no meio.\n\n[engaging, energetic, conversational voice] Se uma pessoa espera muito mais que as outras na fila, o que acontece com o tempo típico? Na planilha vou mudar uma única medição e conferir a média e a mediana.\n\n[engaging, energetic, conversational voice] Vou investigar se mais pessoas na feira acompanham filas maiores. Cada ponto liga o público e a espera de um horário. Se eu pegar só o início da manhã, perco a tarde. Vou comparar dois planos de amostragem e agrupar os tempos em intervalos.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem dois passos: pôr em ordem e achar a do meio. [engaging, energetic, conversational voice] As medidas são quinze, quatro e onze. [curious] Antes de ordenar, aposte: a média fica acima ou abaixo da mediana? [short pause] [upbeat, encouraging voice] Organize as barras e teste a mudança.",
+      "cena": {
+        "clipe": "video-28-aplicar",
+        "aula": 28,
+        "titulo": "O vídeo que viralizou",
+        "duracaoEstimadaS": 117,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "quarto-do-dede-visionario",
+        "objetos": [
+          "notebook",
+          "barra-de-medida",
+          "notacao-algebrica",
+          "cartao-do-plano",
+          "barras-do-jogo",
+          "computador-vi-2-28-3",
+          "computador-vi-2-28-4"
+        ],
+        "planos": [
+          {
+            "ancora": "A condição do quadro é o número de medidas ser ímpar.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé refez tudo: pôs em ordem, somou e dividiu.",
+            "plano": "comparacao",
+            "alvo": "contas-do-dede"
+          },
+          {
+            "alvo": "computador-vi-2-28-3",
+            "ancora": "Se uma pessoa espera muito mais que as outras na fila, o que acontece com o tempo típico? Na planilha vou mudar uma única medição e conferir a média e a mediana",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-vi-2-28-4",
+            "ancora": "Vou investigar se mais pessoas na feira acompanham filas maiores",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "As medidas são quinze, quatro e onze.",
+            "plano": "conjunto",
+            "alvo": "barras-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A condição do quadro é o número de medidas ser ímpar.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; no notebook, três barras de 200, 300 e 400 visualizações, e a de 400 cresce até 1300; Debinha ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "A condição do quadro é o número de medidas ser ímpar.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A condição do quadro é o número de medidas ser ímpar.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A condição do quadro é o número de medidas ser ímpar.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé refez tudo: pôs em ordem, somou e dividiu.",
+            "alvo": "contas-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, as contas do Dedé: 200, 300, 1300 em ordem; (200 + 300 + 1300) ÷ 3 = 600."
+          },
+          {
+            "ancora": "A Debinha pensou antes de contar.",
+            "alvo": "barras-da-debinha",
+            "mecanismo": "barra",
+            "detalhe": "Na metade direita, na mesma altura: a barra do meio parada com um cadeado; a ponta cresce + 900, e + 900 ÷ 3 = + 300 aparece ao lado da média."
+          },
+          {
+            "ancora": "E se o vídeo de trezentas tivesse perdido quase tudo e ficado com cem?",
+            "alvo": "barras-da-debinha",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; a barra do meio pisca, encolhendo até 100."
+          },
+          {
+            "ancora": "E se o vídeo de trezentas tivesse perdido quase tudo e ficado com cem?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se o vídeo de trezentas tivesse perdido quase tudo e ficado com cem?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se o vídeo de trezentas tivesse perdido quase tudo e ficado com cem?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Aí a ordem muda: o cem vai para a ponta, e a mediana passa a ser outra medida.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "A barra de 100 desliza para a esquerda; o cadeado do meio abre; embaixo, “a ordem mudou”."
+          },
+          {
+            "alvo": "computador-vi-2-28-3",
+            "ancora": "Se uma pessoa espera muito mais que as outras na fila, o que acontece com o tempo típico? Na planilha vou mudar uma única medição e conferir a média e a mediana",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Planilha no computador do Visionário. Usar Registrar versão. Variar o controle do exemplo. Mostrar a segunda medida e a comparação em Minhas versões. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "alvo": "computador-vi-2-28-4",
+            "ancora": "Vou investigar se mais pessoas na feira acompanham filas maiores",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Visionário. Mostrar O público e a fila. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 28; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Pôr em ordem”, “Achar a do meio”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "As medidas são quinze, quatro e onze.",
+            "alvo": "barras-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: três barras fora de ordem, 15, 4 e 11, aparecendo quando nomeadas."
+          },
+          {
+            "ancora": "As medidas são quinze, quatro e onze.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de ordenar, aposte: a média fica acima ou abaixo da mediana?",
+            "alvo": "barras-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma barra se mexe."
+          },
+          {
+            "ancora": "Antes de ordenar, aposte: a média fica acima ou abaixo da mediana?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "as três barras do jogo fora de ordem, quinze, quatro e onze, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-28-aplicar"
+    }
+  ]
+}

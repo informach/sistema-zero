@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-10.md). 
 
 ## Clipe computacao-inventor-a10-p01 · A mensagem com pressa
 
-Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Inventor · Cenário: `corredor-da-escola`
+Duração estimada: 64 s (pela fala) · Elenco: Helena, Dedé Inventor · Cenário: `corredor-da-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,10 +15,10 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Inventor · Cenár
 | 3 | “Corre, que a promoção acaba em cinco minutos.” | detalhe | Um relógio de contagem regressiva aparece na mensagem, parado em 5:00. | Helena `apresentar` | tela | pressão |
 | 4 | “quem pede é desconhecido, tem pressa e quer um código.” | detalhe | Três marcas acendem na mensagem, uma a uma: no perfil sem foto, no relógio e na palavra código. | Helena `contar-dedos` | tela | sinais de risco |
 | 5 | “Esse código funciona como a chave da conta:” | médio da professora | Helena ao lado de uma chave desenhada com o ícone de cadeado da conta; a mensagem fica ao fundo. | Helena `apresentar` | mensagem | analogia |
-| 6 | “Mandar o código resolve alguma coisa?” | conjunto | O Dedé com o celular na mão, parado; o código não aparece na tela; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | decidir |
+| 6 | “Mandar o código resolve alguma coisa? Responda com o polegar.” | conjunto | O Dedé com o celular na mão, parado; o código não aparece na tela; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | decidir |
 | 7 | “Não resolve:” | conjunto | O Dedé vira o celular para baixo no banco. | Helena `apresentar`; Dedé `repouso`, `joinha-baixo` | mensagem | confirmar o aquecimento |
 | 8 | “como você confirmaria sem usar a própria mensagem?” | comparação | A mensagem do perfil ao lado de um espaço vazio com um ponto de interrogação; nada é respondido. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | conferir a origem |
-| 9 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; ao fundo, uma notificação parada na tela da base lunar, sem resposta. | Helena `apresentar` | tela | passar a vez |
+| 9 | “Use outro canal que você já conhece.” | médio da professora | Helena volta ao primeiro plano; ao fundo, uma notificação parada na tela da base lunar, sem resposta. | Helena `apresentar` | tela | passar a vez |
 
 **Termina em:** a mensagem do perfil ao lado do espaço vazio, sem resposta; Helena em escuta.
 
@@ -26,7 +26,7 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Inventor · Cenár
 
 ## Clipe computacao-inventor-a10-p02 · Só o acesso necessário
 
-Duração estimada: 66 s (pela fala) · Elenco: Helena, Debinha Inventor, Zappy · Cenário: `laboratorio-de-projetos`
+Duração estimada: 73 s (pela fala) · Elenco: Helena, Debinha Inventor, Zappy · Cenário: `laboratorio-de-projetos`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,7 +39,8 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Debinha Inventor, Zappy 
 | 7 | “As fotos.” | detalhe | A chave da foto entra no tablet; as chaves da agenda e do mapa ficam fora, com um x leve. | Helena `apresentar` | outros pedidos | confirmar o aquecimento |
 | 8 | “e o editor continua funcionando.” | detalhe | A foto entra no cartaz, que fica pronto. | Debinha `comemorar` | chaves | consequência |
 | 9 | “por que vale fechar até o acesso às fotos?” | comparação | O cartaz pronto ao lado do tablet, com a chave da foto ainda dentro dele, parada. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | revogar |
-| 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o gravador da equipe com três pedidos de acesso e a notificação da base, sem resposta. | Helena `apresentar` | gravador | passar a vez |
+| 10 | “O cartaz já está pronto. Fechar a permissão evita que o aplicativo continue vendo as fotos.” | comparação | Fechar o acesso às fotos sem apagar o cartaz. A galeria deixa de aparecer no editor. | Helena `apresentar` | enquadramento | conferir a hipótese depois da pausa |
+| 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o gravador da equipe com três pedidos de acesso e a notificação da base, sem resposta. | Helena `apresentar` | gravador | passar a vez |
 
 **Voz do Zappy:** “Eu aceito tudo, que é mais rápido!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

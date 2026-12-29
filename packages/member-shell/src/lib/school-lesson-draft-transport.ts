@@ -486,8 +486,11 @@ function canalEscola(
     }
   }
 
-  async function peek(blockId: string): Promise<LessonDraftRemote | null> {
+  async function peek(blockId: string, signal?: AbortSignal): Promise<LessonDraftRemote | null> {
+    // A aula pode ter sido fechada enquanto o editor ainda lia o armazenamento local.
+    signal?.throwIfAborted()
     const response = await options.fetch(url(blockId), {
+      signal,
       cache: 'no-store',
       credentials: 'same-origin',
       headers: { ...options.transport.headers },
@@ -498,6 +501,7 @@ function canalEscola(
       error?: { code?: string }
       details?: { creationSource?: unknown }
     } | null
+    signal?.throwIfAborted()
     if (!response.ok) hinted(body?.details?.creationSource)
     if (!response.ok)
       throw new SchoolDraftHttpError(
@@ -828,7 +832,7 @@ function canalEscola(
       options.marks.set(blockId, mark.updatedAt, mark.revision)
       options.marks.flush?.()
     },
-    peek: (blockId) => peek(blockId),
+    peek: (blockId, request) => peek(blockId, request?.signal),
     enqueue(blockId, produce, onConflict) {
       if (states.get(blockId)?.code === LESSON_DRAFT_OUTDATED) return
       pending.set(blockId, {

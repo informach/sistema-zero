@@ -20,7 +20,7 @@ Duração estimada: 130 s (pela fala, com as pausas) · Elenco: Helena, André, 
 | 8 | “No quadro de decisão, outro pedido do balcão: um depósito de vinte e nove por trinta e três lajotas.” | detalhe | Quadro de decisão. Situação: “Depósito: 29 por 33 lajotas”. Caminhos: “Cortar e somar 4 áreas”, “20 × 30 + 9 × 3”, “Medir o contorno”. | Helena `apresentar` (atencao); André `repouso` | salão | pôr a decisão à prova |
 | 9 | “Qual caminho responde quantas lajotas o depósito pede?” | detalhe | Os três caminhos parados, sem marca. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 10 | “Cortar e somar: as quatro áreas cobrem o chão, cada parte uma vez.” | detalhe | Em Razão: “4 áreas cobrem o chão, uma vez cada”; o atalho com duas faixas vazias riscadas; o contorno em tracejado. | só a voz da Helena | caminhos | justificar a decisão |
-| 11 | “Explique em voz alta de onde vem cada uma das quatro parcelas do salão.” | conjunto | Volta ao balcão com o salão cortado, a notação e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 11 | “Explique do seu jeito de onde vem cada uma das quatro parcelas do salão.” | conjunto | Volta ao balcão com o salão cortado, a notação e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Voz do Zappy:** “Dezena com dezena, unidade com unidade: a conta não fecha assim?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

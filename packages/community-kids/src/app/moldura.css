@@ -760,7 +760,8 @@
       gap: calc(var(--fx-vao) * 0.5);
     }
     .kz-ajuda--aula .kz-janela__miolo .kz-janela__titulo {
-      row-gap: 0.25rem;
+      /* O X é maior que o rosto e o Ouvir, sobretudo com os botões ampliados. */
+      row-gap: max(0.25rem, var(--fx-toque) - var(--fx-ouvir) + 0.25rem);
     }
     .kz-ajuda--aula .kz-ajuda__rosto {
       width: var(--fx-ouvir);
@@ -1902,17 +1903,22 @@
   }
   @media (22.5rem <= width < 30rem) {
     [data-band]:not([data-band="faisca"])
-      .kz-janela--apoios
-      .kz-janela__miolo[data-alinhado]
-      > .kz-janela__titulo:first-child {
-      padding-inline: 0 calc(var(--fx-toque) + 0.5rem);
-      flex-wrap: nowrap;
-      & > .kz-secao {
-        min-width: 0;
-        flex: 0 1 auto;
-        order: 0;
-        overflow-wrap: anywhere;
-        text-wrap: wrap;
+      .kz-janela--apoios:not([data-sz-large-controls="true"] *) {
+      container: apoios / inline-size;
+    }
+    /* O espaço útil desconta margens e a barra de rolagem. No Explorador,
+       cabem duas palavras por linha. Com botões ampliados, o título fica abaixo. */
+    @container apoios (width >= 19.5rem) {
+      .kz-janela--apoios .kz-janela__miolo[data-alinhado] > .kz-janela__titulo:first-child {
+        padding-inline: 0 calc(var(--fx-toque) + 0.5rem);
+        flex-wrap: nowrap;
+        & > .kz-secao {
+          min-width: 0;
+          flex: 0 1 auto;
+          order: 0;
+          overflow-wrap: anywhere;
+          text-wrap: wrap;
+        }
       }
     }
   }
@@ -2114,6 +2120,10 @@
 @media (width >= 64rem) {
   /* O cartão de boas-vindas e a grade de assuntos do Explorador. */
   [data-band="explorador"] .kz-carta[aria-labelledby="clube-respeito"] {
+    /* O Ouvir do cabeçalho já lê o combinado e o aviso da equipe. */
+    & #clube-respeito + .kz-ouvir {
+      display: none;
+    }
     padding: calc(var(--fx-vao) * 0.7);
     & > div:has(> .kz-apoio) {
       gap: 0;
@@ -2519,4 +2529,255 @@
 }
 [aria-labelledby="inicio-lancamentos"] .kz-cartaz__texto > .kz-nome {
   align-self: stretch;
+}
+
+@media (width >= 64rem) {
+  [data-band="faisca"] .kz-chame-adulto .kz-janela__titulo .kz-ouvir {
+    line-height: normal;
+  }
+}
+@media (width >= 88rem) {
+  [data-band="explorador"] .kz-assuntos-com-equipe > .kz-escolha:last-child > span:last-child {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem;
+    min-width: 0;
+    font: 800 1.375rem / 1.1 var(--font-display, "Baloo 2", sans-serif);
+    & .kz-apoio {
+      font: 400 var(--fx-apoio) / normal var(--font-body, "Nunito", sans-serif);
+    }
+  }
+}
+
+/* Na régua da Faísca o símbolo ocupa 56% do ladrilho, arredondado em pixels inteiros. */
+[data-band="faisca"] {
+  & .kz-ladrilho > :where(svg.lucide) {
+    stroke-width: 2.5;
+  }
+  &
+    :where(.kids-menu, .kz-carta, .kz-comeco, .kz-botao, .kz-topo)
+    .kz-ladrilho
+    > :where(svg.lucide) {
+    width: round(nearest, 56%, 1px);
+    height: round(nearest, 56%, 1px);
+  }
+  & .kz-quadrado > svg {
+    width: 2rem;
+    height: 2rem;
+    stroke-width: 3.2;
+  }
+  & .kz-janela__fechar > svg {
+    stroke-width: 3.4;
+  }
+  & .kz-botao--branco:not(.kz-botao--em-pe-no-celular) > svg {
+    stroke-width: 2.8;
+  }
+  &
+    :is(.kz-novidade-acoes, .kz-solto, .kz-ferramentas__alto, .kz-conta__adultos)
+    > .kz-botao:is(.kz-botao--branco, .kz-botao--adulto)
+    > svg,
+  &
+    .kz-montar
+    :is(.kz-montar__pe, .kz-montar__painel, .kz-linha.justify-center)
+    > .kz-botao--branco
+    > svg {
+    width: 1.625rem;
+    height: 1.625rem;
+  }
+  & :is(.kz-destaque__acoes, .kz-acoes) > :is(.kz-botao--seguir, .kz-botao--adulto) > svg,
+  & .kz-carta > .kz-botao--terminar.kz-botao--cheio > svg {
+    width: 2rem;
+    height: 2rem;
+  }
+  /* Manter a caixa do botão, inclusive quando o desenho é menor. */
+  @media (width < 64rem) {
+    & .kz-novidade-acoes > .kz-botao--branco > svg {
+      margin-inline: 1px;
+    }
+  }
+  & .kz-montar__painel .kz-linha.justify-center > .kz-botao--branco > svg {
+    margin-inline: 1px;
+  }
+  & .kz-montar__pe .kz-ladrilho > svg {
+    width: 1.5625rem;
+    height: 1.5625rem;
+  }
+  @media (width < 40rem) {
+    & .sz-lesson-nav-next > svg {
+      margin-inline: 0.5px;
+    }
+    & .kz-eu-faisca__botoes .kz-botao--branco > svg {
+      width: 1.625rem;
+      height: 1.625rem;
+    }
+    & .kz-cabecalho:not(:has(.kz-quadrado)) .kz-ouvir--apoios > svg,
+    & .sz-lesson-nav-next > svg {
+      width: 1.6875rem;
+      height: 1.6875rem;
+    }
+  }
+}
+.kz-grade .kz-ver:not(.kz-botao) > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (width < 40rem) {
+  :is([data-band="faisca"], [data-band="explorador"]) .sz-lesson-nav-help .kz-ladrilho > svg {
+    width: 1.1875rem;
+    height: 1.1875rem;
+    stroke-width: 3;
+  }
+}
+
+/* A novidade tem uma capa panorâmica no celular e uma miniatura ao lado do texto nas telas maiores. */
+[data-band="explorador"] .kz-novidade-inicio {
+  & .kz-foto {
+    flex: none;
+    width: 13.125rem;
+    height: 7rem;
+    border-radius: calc(var(--fx-raio-carta) * 0.7);
+    @media (width < 40rem) {
+      width: 100%;
+      height: 10rem;
+    }
+  }
+  & > div:has(> .kz-nome) {
+    flex: 1;
+    min-width: min(11.25rem, 100%);
+  }
+}
+@media (width >= 64rem) {
+  [data-band="faisca"] .kz-novidade-inicio {
+    gap: 1.5rem;
+    padding: 1rem 1.5rem 1rem 1rem;
+    & .kz-foto {
+      width: 15rem;
+      height: 7.75rem;
+    }
+    & .kz-nome {
+      font-size: 1.875rem;
+      line-height: 1.08;
+    }
+    & > div:has(> .kz-nome) {
+      gap: 0.5rem;
+    }
+    & .kz-selo {
+      min-height: 2.25rem;
+    }
+    & .kz-novidade-acoes > .kz-botao {
+      gap: 0.75rem;
+      padding-inline: 1.75rem;
+    }
+  }
+  [data-band="faisca"] .kz-retomar-faisca {
+    & .kz-destaque__sobre {
+      gap: 0.875rem;
+    }
+    & .kz-destaque__titulo {
+      line-height: 1.08;
+    }
+    & .kz-destaque__acoes {
+      gap: 1.625rem;
+    }
+  }
+}
+
+/* O convite ocupa a linha inteira quando o texto e a ação já não cabem lado a lado. */
+@media (width < 64rem) {
+  [data-band="explorador"] .kz-carta[aria-labelledby="mural-mostrar"] {
+    padding: calc(var(--fx-vao) * 0.7);
+    & > div:has(> .kz-apoio) {
+      flex-basis: 18.75rem;
+      gap: 0;
+    }
+    & .kz-apoio {
+      margin-block-start: 0.2em;
+    }
+    @media (width < 40rem) {
+      & > div:has(> .kz-apoio) {
+        flex-basis: 0;
+      }
+      & > .kz-figura {
+        --kz-vezes: 1;
+      }
+    }
+  }
+}
+[data-band="arquiteto"] .kz-ordem-mural {
+  gap: calc(var(--fx-vao) * 0.5);
+  & > div:has(> b) {
+    gap: 0.7em;
+    font-size: var(--fx-texto);
+    line-height: 1.35;
+    & > b {
+      font-weight: 900;
+    }
+  }
+}
+
+@media (width >= 64rem) {
+  [data-band="faisca"] .kz-passo-guiado {
+    padding: 1.625rem;
+    gap: 1.625rem;
+    & .kz-balao {
+      gap: 1.25rem;
+    }
+    & .kz-figura {
+      width: 8.125rem;
+      height: 8.125rem;
+    }
+    & .kz-acoes .lucide-arrow-left {
+      width: 1.875rem;
+      height: 1.875rem;
+    }
+    & .kz-balao__caixa {
+      line-height: 1.35;
+      gap: 1rem;
+      padding: 1.25rem 1.25rem 1.25rem 1.75rem;
+      font-size: 1.875rem;
+    }
+    & .kz-bolinhas {
+      --kz-lado: 1.625rem;
+      --kz-entre: 0.875rem;
+    }
+    & .kz-acoes {
+      gap: 1.125rem;
+    }
+  }
+}
+
+@media (width < 40rem) {
+  [data-band="inventor"]
+    .kids-pagina:has(#ajuda-passos, [aria-label="Os passos"])
+    .kz-cabecalho
+    > .kz-linha {
+    gap: 0 0.75rem;
+  }
+}
+
+/* Faísca usa relevo de 6 px nas ações principais e de 4 px nos apoios. */
+[data-band="faisca"] {
+  & .kz-minhas-aulas__avaliar .kz-botao {
+    --fx-relevo: 0.375rem;
+  }
+  @media (width >= 64rem) {
+    & :is(.kz-novidade-inicio, .kz-passo-guiado, .kz-destaque__acoes) .kz-botao {
+      --fx-relevo: 0.375rem;
+    }
+    & .kz-cabecalho .kz-ouvir--apoios {
+      --fx-relevo: 0.25rem;
+    }
+  }
+  @media (width < 40rem) {
+    & .sz-lesson-nav-help {
+      --fx-relevo: 0.25rem;
+    }
+    & .sz-lesson-nav-next:disabled {
+      box-shadow: 0 0.375rem 0 var(--sz-card-step);
+    }
+  }
 }

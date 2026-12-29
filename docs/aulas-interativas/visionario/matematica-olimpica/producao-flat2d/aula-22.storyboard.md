@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/22-invariantes.roteiro.md). 
 
 ## Clipe video-22-ideia · O saldo que nunca zera
 
-Duração estimada: 108 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário, Zappy · Cenário: `quarto-da-debinha-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 106 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário, Zappy · Cenário: `quarto-da-debinha-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Duração estimada: 98 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vis
 
 ## Clipe video-22-conferir · Prova ou contraexemplo: a arte que muda de formato
 
-Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

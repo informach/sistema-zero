@@ -134,6 +134,7 @@ const FERRAMENTA: Readonly<Record<FerramentaDoEstado, { titulo: string; guardado
   molda: { titulo: 'O Molda não abriu agora', guardado: 'Seus modelos continuam guardados.' },
   cenarios: { titulo: 'Os cenários não abriram agora', guardado: 'Eles continuam guardados.' },
   pensa: { titulo: 'O Pensa não abriu agora', guardado: 'Suas ideias continuam guardadas.' },
+  sonora: { titulo: 'O Sonora não abriu agora', guardado: 'Suas músicas continuam guardadas.' },
   jogo: { titulo: 'O jogo não abriu agora', guardado: 'O que você fez continua guardado.' },
 }
 const daFerramenta = (ferramenta: FerramentaDoEstado) => {

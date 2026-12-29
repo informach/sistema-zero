@@ -11,6 +11,7 @@ const port = process.env.PYTHON_PROBE_PORT ?? '5297'
 const bench = process.env.MULTIPLAYER_PYTHON_LAB_PORT ?? '5307'
 
 export default defineConfig({
+  captureGitInfo: { diff: false },
   testDir: './e2e-runtime',
   testMatch: 'python-multiplayer-lab.spec.ts',
   fullyParallel: false,

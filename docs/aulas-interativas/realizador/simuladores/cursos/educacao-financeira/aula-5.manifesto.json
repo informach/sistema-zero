@@ -1,0 +1,398 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-realizador",
+  "lessonSlug": "educacao-financeira-realizador-aula-5",
+  "title": "O tempo e os juros",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O valor inicial como referência\n\nDistinguir capital, juros e montante, converter a taxa para a unidade do prazo e calcular juros simples sobre a base fixa, reconhecendo o crescimento linear.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a05-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Quando os juros entram na base\n\nLer numa planilha a fórmula dos juros simples e dos compostos, explicar por que os saldos só se separam depois do primeiro período e arredondar só no resultado final.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a05-p02\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nEm dois contratos de treino, vou comparar o primeiro mês e um mês mais distante. Para isolar o efeito do regime, mantenho o capital e a taxa.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nSe uma quantia cresce cinco por cento em cada mês, multiplico por um vírgula zero cinco duas vezes. Para voltar, divido o saldo pelo mesmo fator duas vezes. Compare as curvas."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Teste uma previsão, confira o quadro e calcule o efeito de uma mudança. Consulte o exemplo e a calculadora quando quiser. Use apenas os dados do caso. Depois dos dois casos, faça “Quando os saldos se separam?” e depois “Voltar do saldo ao capital” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Juros simples de 24% ao ano sobre R$ 750, por cinco meses. Toque numa peça e depois no espaço dela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Passe a taxa para meses antes de calcular.",
+                "hints": [
+                  "A taxa e o prazo estão na mesma unidade? Sobre qual valor os juros de cada mês são calculados?",
+                  "Cada mês acrescenta o mesmo valor. Quantos meses são agora?",
+                  "Confira se a base permanece fixa."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 9,
+                  "depois": "Qual mudança exigiria trocar essa fórmula?",
+                  "apoio": "Em juros simples, R$ 100 a 3% ao mês geram sempre R$ 3 por mês. Dois meses dão R$ 6 de juros e R$ 106 de montante.",
+                  "titulo": "Um empréstimo simulado",
+                  "consulta": "Um contrato de R$ 750 cobra juros simples de 24% ao ano por cinco meses. O ano tem doze meses. Não há pagamentos intermediários nem outras cobranças.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 825", "R$ 75", "2%", "R$ 90"],
+                    "alvos": ["Taxa mensal simples", "Juros em cinco meses", "Total a pagar"]
+                  },
+                  "respostas": [
+                    "Converter a taxa em decimal.",
+                    "Incorporar os juros ao saldo mensal para o cálculo seguinte.",
+                    "Mostrar o total em centavos."
+                  ],
+                  "leituras": [
+                    "Um contrato de R$ 750 cobra juros simples de 24% ao ano por cinco meses. O ano tem doze meses. Não há pagamentos intermediários nem outras cobranças. Destinos. Taxa mensal simples, Juros em cinco meses, Total a pagar. Peças. R$ 825, R$ 75, 2%, R$ 90.",
+                    "Opção 1. Converter a taxa em decimal. Opção 2. Incorporar os juros ao saldo mensal para o cálculo seguinte. Opção 3. Mostrar o total em centavos."
+                  ],
+                  "previsao": {
+                    "pergunta": "Os juros chegam a R$ 90?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se o prazo passar para sete meses, qual será o total a pagar?",
+                    "unidade": "R$",
+                    "modelo": "Total = capital × (1 + taxa mensal decimal × meses)."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 9,
+                  "inicio": [[2, 1, 0]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "revisao": 85500,
+                  "variacao": "Teste o seu total: tire dele o capital e divida pelos meses. Sobra o mesmo juro de cada mês?",
+                  "ajuste": "Confira a unidade de cada espaço: um pede taxa por mês, outro juros em reais e outro o total.",
+                  "tente": "Confira se a base permanece fixa.",
+                  "explanation": "A taxa simples é 2% ao mês, ou R$ 15 sobre R$ 750. Em cinco meses os juros são R$ 75. Em sete, chegam a R$ 105, para um total de R$ 855."
+                }
+              },
+              "desafio": "Com a mesma taxa por período e sem novos depósitos, a partir de quando os regimes simples e composto podem divergir? Por quê?",
+              "percursoRealizador": "2-5"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "R$ 800 a 2% ao mês: A em juros simples e B incorpora os juros todo mês. Toque numa peça e depois no espaço dela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare as duas colunas no mesmo mês.",
+                "hints": [
+                  "Em cada coluna, sobre qual valor os 2% são calculados?",
+                  "Mantenha as casas decimais até subtrair os saldos finais.",
+                  "Teste cada fórmula numa linha de B. Qual reproduz o valor da planilha?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 10,
+                  "depois": "Que regra mantém a coluna B correta ao copiar a fórmula?",
+                  "apoio": "Com R$ 100 e juros compostos de 10%, a primeira linha fecha em R$ 110 e a segunda em R$ 121. O segundo acréscimo inclui R$ 1 sobre os juros.",
+                  "titulo": "Duas fórmulas na planilha",
+                  "consulta": "Duas simulações começam em R$ 800 a 2% ao mês. A usa juros simples. B incorpora os juros todo mês. Não há outros fluxos.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 832", "R$ 816", "R$ 832,32", "R$ 848"],
+                    "alvos": ["Mês 1 nas duas", "Mês 2 em A", "Mês 2 em B"]
+                  },
+                  "respostas": [
+                    "Usar sempre o saldo inicial.",
+                    "Somar R$ 16 em todas as linhas.",
+                    "Multiplicar o saldo da linha anterior por 1,02."
+                  ],
+                  "leituras": [
+                    "Duas simulações começam em R$ 800 a 2% ao mês. A usa juros simples. B incorpora os juros todo mês. Não há outros fluxos. Destinos. Mês 1 nas duas, Mês 2 em A, Mês 2 em B. Peças. R$ 832, R$ 816, R$ 832,32, R$ 848.",
+                    "Opção 1. Usar sempre o saldo inicial. Opção 2. Somar R$ 16 em todas as linhas. Opção 3. Multiplicar o saldo da linha anterior por 1,02."
+                  ],
+                  "previsao": {
+                    "pergunta": "Quando os saldos começam a diferir?",
+                    "opcoes": ["Primeiro mês", "Segundo mês", "Não diferem"]
+                  },
+                  "revisao": {
+                    "pergunta": "No fim do mês 3, quanto B terá a mais que A? Arredonde a diferença só no final para centavos.",
+                    "unidade": "R$",
+                    "modelo": "Diferença = saldo de B no mês 3 − saldo de A no mês 3. B multiplica o saldo anterior e A soma juros fixos."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 10,
+                  "inicio": [[1, 0, 2]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "revisao": 97,
+                  "variacao": "Teste a sua diferença: ela deve crescer de um mês para o outro. Compare com a do mês 2.",
+                  "ajuste": "Compare as duas linhas do mês 2. Qual valor saiu de A e qual saiu de B?",
+                  "tente": "Teste cada fórmula numa linha de B. Qual reproduz o valor da planilha?",
+                  "explanation": "No primeiro mês, ambas chegam a R$ 816. No segundo, B já supera A em R$ 0,32. No terceiro, B chega a 848,9664 reais e A a R$ 848. A diferença arredondada é R$ 0,97."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Quando os saldos se separam?",
+              "rever": "Observe qual saldo é usado para os juros seguintes.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Registre um mês com capital de R$ 500 e taxa mensal de 2%. Mude apenas a duração para mais de um mês.",
+                "hints": ["Observe qual saldo é usado para os juros seguintes."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-1-5-3",
+                  "band": "realizador",
+                  "title": "Quando os saldos se separam?",
+                  "goal": "Registre um mês com capital de R$ 500 e taxa mensal de 2%. Mude apenas a duração para mais de um mês.",
+                  "help": "Observe qual saldo é usado para os juros seguintes.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que os resultados passam a divergir?",
+                      "choices": [
+                        "O regime composto incorpora os juros anteriores",
+                        "O prazo corre mais rápido no regime simples"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Primeira medida",
+                      "app": "Laboratório",
+                      "say": "Registre um mês com capital de R$ 500 e taxa mensal de 2%. Use Registrar versão.",
+                      "tip": "Observe qual saldo é usado para os juros seguintes.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste de comparação",
+                      "app": "Laboratório",
+                      "say": "Mude apenas a duração para mais de um mês. Registre a nova versão.",
+                      "tip": "Observe qual saldo é usado para os juros seguintes.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar a diferença",
+                      "app": "Laboratório",
+                      "say": "Abra Minhas versões. Compare os resultados, escolha ou escreva uma explicação e use Salvar explicação.",
+                      "tip": "Observe qual saldo é usado para os juros seguintes.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Responda à pergunta com base nas duas versões.",
+                      "tip": "Observe qual saldo é usado para os juros seguintes.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "jurosDuplos",
+                  "comparacaoOrientada": true
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-1-5-3",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "Observe qual saldo é usado para os juros seguintes."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Compare as versões e salve sua explicação."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["O regime composto incorpora os juros anteriores"],
+                      "hint": "Observe qual saldo é usado para os juros seguintes."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[500,2,1]"],
+                    ["investigar", "[500,2,5]"],
+                    ["revisarLab", "V1 → V2 · O regime composto incorpora os juros anteriores"],
+                    ["campo:fim", "O regime composto incorpora os juros anteriores"]
+                  ],
+                  "explanation": "O regime composto incorpora os juros anteriores. Observe qual saldo é usado para os juros seguintes."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Voltar do saldo ao capital",
+              "rever": "Divida por 1,10 em cada volta. Observe a base do segundo período.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Encontre o capital que resulta em R$ 1.210 com juros compostos de 10% ao mês em dois meses.",
+                "hints": ["Divida por 1,10 em cada volta. Observe a base do segundo período."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-1-5-4",
+                  "band": "realizador",
+                  "title": "Voltar do saldo ao capital",
+                  "goal": "Encontre o capital que resulta em R$ 1.210 com juros compostos de 10% ao mês em dois meses.",
+                  "help": "Divida por 1,10 em cada volta. Observe a base do segundo período.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que as curvas se separam?",
+                      "choices": [
+                        "Nos compostos o primeiro ganho também rende",
+                        "A taxa mensal dobra"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Divida por 1,10 em cada volta. Observe a base do segundo período.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Encontre o capital que resulta em R$ 1.210 com juros compostos de 10% ao mês em dois meses. Salve a revisão.",
+                      "tip": "Divida por 1,10 em cada volta. Observe a base do segundo período.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Por que as curvas se separam?",
+                      "tip": "Divida por 1,10 em cada volta. Observe a base do segundo período.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "origem"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-1-5-4",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Divida por 1,10 em cada volta. Observe a base do segundo período."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Nos compostos o primeiro ganho também rende"],
+                      "hint": "Divida por 1,10 em cada volta. Observe a base do segundo período."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[800,10,2],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[1000,10,2],\"texto\":\"\"}"],
+                    ["campo:fim", "Nos compostos o primeiro ganho também rende"]
+                  ],
+                  "explanation": "Nos compostos o primeiro ganho também rende. Divida por 1,10 em cada volta. Observe a base do segundo período."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O valor inicial como referência",
+      "objective": "Distinguir capital, juros e montante, converter a taxa para a unidade do prazo e calcular juros simples sobre a base fixa, reconhecendo o crescimento linear.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Quando os juros entram na base",
+      "objective": "Ler numa planilha a fórmula dos juros simples e dos compostos, explicar por que os saldos só se separam depois do primeiro período e arredondar só no resultado final.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Escolher a base de juros e manter taxa e prazo na mesma unidade.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2", "faca-voce-explorar", "faca-voce-aplicar"]
+}

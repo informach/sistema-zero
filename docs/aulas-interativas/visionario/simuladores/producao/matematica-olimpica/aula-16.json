@@ -1,0 +1,551 @@
+{
+  "aula": 16,
+  "titulo": "Distâncias com triângulos retângulos",
+  "manifesto": "cursos/matematica-olimpica/16-pitagoras.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O grêmio vai esticar um cabo de vinte e cinco metros do alto do mastro da rádio até uma estaca a sete metros do pé do mastro. A Debinha quer a altura do mastro. [confident, clear, unhurried voice] Aposto em vinte e cinco menos sete: dezoito metros de mastro. [curious] Qual é o lado mais comprido desse triângulo? [short pause] [confident, clear, unhurried voice] A hipotenusa fica de frente para o ângulo reto: aqui, o cabo. Com a e b para os catetos, o mastro e o chão, e c para a hipotenusa, a ao quadrado mais b ao quadrado é igual a c ao quadrado. [interested, animated voice] Por que vale? Quatro cópias do triângulo num quadrado de lado a mais b deixam livre um quadrado de lado c. Então a mais b ao quadrado é igual a c ao quadrado mais dois a b; abrindo o quadrado da soma, sobra o teorema. [pleased, lively voice] Para achar um cateto, tire os quadrados: seiscentos e vinte e cinco menos quarenta e nove dá quinhentos e setenta e seis, vinte e quatro ao quadrado. O mastro tem vinte e quatro metros. Vale em todo triângulo com ângulo reto, com c de frente para ele. [thoughtful] A Debinha arriscou: catetos inteiros dão hipotenusa inteira, como sete, vinte e quatro e vinte e cinco. [curious] Que par de catetos derruba essa afirmação? [short pause] [reassuring, encouraging voice] Um e um: a soma dos quadrados dá dois, que não é quadrado de inteiro. A afirmação só vale quando a ao quadrado mais b ao quadrado é um quadrado perfeito. [upbeat, encouraging voice] Aponte a hipotenusa e diga por que o cateto não é a diferença dos lados. [short pause]",
+      "cena": {
+        "clipe": "video-16-ideia",
+        "aula": 16,
+        "titulo": "O mastro da rádio",
+        "duracaoEstimadaS": 116,
+        "elenco": [
+          "helena",
+          "debinha-visionario",
+          "dede-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debinha-visionario": "debinha-visionario-escola",
+          "dede-visionario": "dede-visionario-escola"
+        },
+        "cenario": "patio-da-radio-da-escola",
+        "objetos": [
+          "mastro",
+          "cabo",
+          "triangulo-do-mastro",
+          "prova-do-quadrado",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "O grêmio vai esticar um cabo de vinte e cinco metros do alto do mastro da rádio até uma estaca a sete metros do pé do mastro.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Aposto em vinte e cinco menos sete: dezoito metros de mastro.",
+            "plano": "detalhe",
+            "alvo": "dede-visionario"
+          },
+          {
+            "ancora": "Aponte a hipotenusa e diga por que o cateto não é a diferença dos lados.",
+            "plano": "conjunto",
+            "alvo": "triangulo-do-mastro"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O grêmio vai esticar um cabo de vinte e cinco metros do alto do mastro da rádio até uma estaca a sete metros do pé do mastro.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Pátio; o mastro da antena, o cabo de 25 m do alto até a estaca e “7 m” no chão entre o pé do mastro e a estaca; Debinha com a trena, Dedé com o celular. Helena à esquerda."
+          },
+          {
+            "ancora": "O grêmio vai esticar um cabo de vinte e cinco metros do alto do mastro da rádio até uma estaca a sete metros do pé do mastro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O grêmio vai esticar um cabo de vinte e cinco metros do alto do mastro da rádio até uma estaca a sete metros do pé do mastro.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O grêmio vai esticar um cabo de vinte e cinco metros do alto do mastro da rádio até uma estaca a sete metros do pé do mastro.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Aposto em vinte e cinco menos sete: dezoito metros de mastro.",
+            "alvo": "dede-visionario",
+            "mecanismo": "aparecer",
+            "detalhe": "O triângulo mastro, chão e cabo, com o ângulo reto no pé do mastro; Dedé fala, e ao lado aparece “25 − 7 = 18?”; nada mais se mexe."
+          },
+          {
+            "ancora": "Aposto em vinte e cinco menos sete: dezoito metros de mastro.",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Aposto em vinte e cinco menos sete: dezoito metros de mastro.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Qual é o lado mais comprido desse triângulo?",
+            "alvo": "triangulo-do-mastro",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; os três lados com a mesma cor."
+          },
+          {
+            "ancora": "Qual é o lado mais comprido desse triângulo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual é o lado mais comprido desse triângulo?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Qual é o lado mais comprido desse triângulo?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A hipotenusa fica de frente para o ângulo reto: aqui, o cabo.",
+            "alvo": "triangulo-do-mastro",
+            "mecanismo": "contorno",
+            "detalhe": "O cabo ganha o rótulo “hipotenusa c”, o mastro “cateto a”, o chão “cateto b”; embaixo, a² + b² = c², com “a, b: catetos, formam o ângulo reto” e “c: hipotenusa, de frente para o ângulo reto”."
+          },
+          {
+            "ancora": "Por que vale?",
+            "alvo": "prova-do-quadrado",
+            "mecanismo": "separar-juntar",
+            "detalhe": "O quadrado de lado a + b com as quatro cópias nos cantos e o quadrado inclinado de lado c livre no meio; ao lado, (a + b)² = a² + 2ab + b² e (a + b)² = c² + 4 · ab/2; embaixo, a² + b² = c²."
+          },
+          {
+            "ancora": "Para achar um cateto, tire os quadrados: seiscentos e vinte e cinco menos quarenta e nove dá quinhentos e setenta e seis, vinte e quatro ao quadrado.",
+            "alvo": "triangulo-do-mastro",
+            "mecanismo": "troca-estado",
+            "detalhe": "b² = c² − a²; 625 − 49 = 576 = 24 × 24; “mastro: 24 m” no desenho, e o “18?” ganha um x; embaixo, “vale se: ângulo reto, c de frente para ele”."
+          },
+          {
+            "ancora": "A Debinha arriscou: catetos inteiros dão hipotenusa inteira, como sete, vinte e quatro e vinte e cinco.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira com as três áreas fixas; em Afirmação, “catetos inteiros → hipotenusa inteira”; em Casos, “7 e 24 → 25 ✓”."
+          },
+          {
+            "ancora": "A Debinha arriscou: catetos inteiros dão hipotenusa inteira, como sete, vinte e quatro e vinte e cinco.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-d",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Que par de catetos derruba essa afirmação?",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Casos com uma linha vazia."
+          },
+          {
+            "ancora": "Que par de catetos derruba essa afirmação?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que par de catetos derruba essa afirmação?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Que par de catetos derruba essa afirmação?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Um e um: a soma dos quadrados dá dois, que não é quadrado de inteiro.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "Em Casos, “1 e 1 → √2 ✗”; em Condição, “a² + b² é um quadrado perfeito”."
+          },
+          {
+            "ancora": "Um e um: a soma dos quadrados dá dois, que não é quadrado de inteiro.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Aponte a hipotenusa e diga por que o cateto não é a diferença dos lados.",
+            "alvo": "triangulo-do-mastro",
+            "mecanismo": "contorno",
+            "detalhe": "O triângulo do mastro e o quadro de fronteira parados lado a lado."
+          },
+          {
+            "ancora": "Aponte a hipotenusa e diga por que o cateto não é a diferença dos lados.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Aponte a hipotenusa e diga por que o cateto não é a diferença dos lados.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Aponte a hipotenusa e diga por que o cateto não é a diferença dos lados.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o triângulo do mastro com a hipotenusa marcada e o quadro de fronteira com a condição escrita, parados lado a lado, enquanto quem assiste aponta a hipotenusa"
+      },
+      "bloco": "video-16-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na viagem de formatura, a tirolesa tem um cabo de quarenta e um metros, e as plataformas ficam a quarenta metros uma da outra na horizontal. O Dedé e a Debinha querem o desnível. [thoughtful] Os dois lados quase empatam, então o desnível parece mínimo: um metro só. [engaging, energetic, conversational voice] O Dedé tirou os quadrados direto: mil seiscentos e oitenta e um menos mil e seiscentos dá oitenta e um, e nove vezes nove é oitenta e um. A Debinha partiu do mesmo triângulo e fatorou: c ao quadrado menos a ao quadrado é igual a c menos a, vezes c mais a. Aqui, um vezes oitenta e um. [curious] Os dois acharam nove metros. O que a fatoração mostra que a conta direta esconde? [short pause] [pleased, lively voice] Ela mostra por que o desnível não é pequeno: com c menos a igual a um, b ao quadrado vale c mais a. A conta do Dedé serve para quaisquer medidas e confere; a da Debinha vale para todo c maior que a e explica o tamanho. Mesmo com dois lados quase iguais, o cateto que falta não é a diferença deles. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: achar a hipotenusa, tirar os quadrados e achar o outro lado. [engaging, energetic, conversational voice] Um retângulo tem lado doze e diagonal trinta e sete. [curious] Antes de tocar, aposte: o outro lado vai dar mais ou menos que trinta e sete menos doze, vinte e cinco? [short pause] [upbeat, encouraging voice] Confira a diagonal antes de calcular.",
+      "cena": {
+        "clipe": "video-16-ideia-1",
+        "aula": 16,
+        "titulo": "Tirar os quadrados ou fatorar a diferença",
+        "duracaoEstimadaS": 106,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "acampamento-da-formatura",
+        "objetos": [
+          "tirolesa",
+          "triangulo-da-tirolesa",
+          "contas-do-dede",
+          "contas-da-debinha",
+          "cartao-do-plano",
+          "retangulo-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "Na viagem de formatura, a tirolesa tem um cabo de quarenta e um metros, e as plataformas ficam a quarenta metros uma da outra na horizontal.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Os dois lados quase empatam, então o desnível parece mínimo: um metro só.",
+            "plano": "detalhe",
+            "alvo": "triangulo-da-tirolesa"
+          },
+          {
+            "ancora": "O Dedé tirou os quadrados direto: mil seiscentos e oitenta e um menos mil e seiscentos dá oitenta e um, e nove vezes nove é oitenta e um.",
+            "plano": "comparacao",
+            "alvo": "contas-do-dede"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Um retângulo tem lado doze e diagonal trinta e sete.",
+            "plano": "conjunto",
+            "alvo": "retangulo-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na viagem de formatura, a tirolesa tem um cabo de quarenta e um metros, e as plataformas ficam a quarenta metros uma da outra na horizontal.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Acampamento; a tirolesa com o cabo de 41 m, “40 m” na horizontal e o desnível com um ponto de interrogação; Dedé e Debinha de capacete. Helena à esquerda."
+          },
+          {
+            "ancora": "Na viagem de formatura, a tirolesa tem um cabo de quarenta e um metros, e as plataformas ficam a quarenta metros uma da outra na horizontal.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na viagem de formatura, a tirolesa tem um cabo de quarenta e um metros, e as plataformas ficam a quarenta metros uma da outra na horizontal.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na viagem de formatura, a tirolesa tem um cabo de quarenta e um metros, e as plataformas ficam a quarenta metros uma da outra na horizontal.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Os dois lados quase empatam, então o desnível parece mínimo: um metro só.",
+            "alvo": "triangulo-da-tirolesa",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo do triângulo, “41 − 40 = 1?”."
+          },
+          {
+            "ancora": "Os dois lados quase empatam, então o desnível parece mínimo: um metro só.",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Os dois lados quase empatam, então o desnível parece mínimo: um metro só.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O Dedé tirou os quadrados direto: mil seiscentos e oitenta e um menos mil e seiscentos dá oitenta e um, e nove vezes nove é oitenta e um.",
+            "alvo": "contas-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, as contas do Dedé: 41 × 41 = 1681, 40 × 40 = 1600, 1681 − 1600 = 81 = 9 × 9."
+          },
+          {
+            "ancora": "A Debinha partiu do mesmo triângulo e fatorou: c ao quadrado menos a ao quadrado é igual a c menos a, vezes c mais a.",
+            "alvo": "contas-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: c² − a² = (c − a)(c + a); embaixo, (41 − 40)(41 + 40) = 1 × 81."
+          },
+          {
+            "ancora": "Os dois acharam nove metros. O que a fatoração mostra que a conta direta esconde?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Os dois acharam nove metros.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Os dois acharam nove metros.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ela mostra por que o desnível não é pequeno: com c menos a igual a um, b ao quadrado vale c mais a.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo das contas do Dedé, “sempre funciona, confere”; embaixo das da Debinha, “se c > a: b² = (c − a)(c + a)”; “c − a = 1 → b² = c + a” pisca."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 16; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Achar a hipotenusa”, “Tirar os quadrados”, “O outro lado”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Um retângulo tem lado doze e diagonal trinta e sete.",
+            "alvo": "retangulo-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o retângulo com o lado 12 e a diagonal 37 marcados, o triângulo de baixo com o ângulo reto e o outro lado com um ponto de interrogação."
+          },
+          {
+            "ancora": "Um retângulo tem lado doze e diagonal trinta e sete.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de tocar, aposte: o outro lado vai dar mais ou menos que trinta e sete menos doze, vinte e cinco?",
+            "alvo": "retangulo-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum lado tocado."
+          },
+          {
+            "ancora": "Antes de tocar, aposte: o outro lado vai dar mais ou menos que trinta e sete menos doze, vinte e cinco?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o retângulo do jogo com o lado e a diagonal marcados e o outro lado com um ponto de interrogação, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-16-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na robótica, o Dedé vai montar o suporte de uma prateleira com duas barras, de seis e de oito decímetros, e uma terceira barra fechando o triângulo. [thoughtful] Ele escreveu quatro linhas: dois lados, seis e oito; trinta e seis mais sessenta e quatro dá cem, que é dez ao quadrado; o terceiro lado mede dez; logo, todo triângulo com dois lados seis e oito tem o terceiro lado dez. [curious] Que triângulo com lados seis e oito derruba a linha quatro? [short pause] [reassuring, encouraging voice] Abra mais o ângulo entre as barras: o terceiro lado pode medir doze, e seis, oito e doze formam um triângulo, porque seis mais oito passa de doze. A linha dois usou, sem dizer, um ângulo reto entre as barras. [confident, clear, unhurried voice] O argumento vale no domínio dos triângulos com ângulo reto entre os lados seis e oito. Sem essa condição, o terceiro lado pode ter qualquer medida entre dois e catorze. [pleased, lively voice] O Dedé reescreveu a linha quatro: se o ângulo entre os lados seis e oito é reto, o terceiro lado mede dez. Para a prateleira, ele confere o canto com o esquadro. [upbeat, encouraging voice] Diga ou escreva a condição que faltava e por que o terceiro lado fica entre dois e catorze. [short pause]",
+      "cena": {
+        "clipe": "video-16-conferir",
+        "aula": 16,
+        "titulo": "Prova ou contraexemplo: o terceiro lado do suporte",
+        "duracaoEstimadaS": 90,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "barras",
+          "prateleira",
+          "esquadro",
+          "prova-em-linhas"
+        ],
+        "planos": [
+          {
+            "ancora": "Na robótica, o Dedé vai montar o suporte de uma prateleira com duas barras, de seis e de oito decímetros, e uma terceira barra fechando o triângulo.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu quatro linhas: dois lados, seis e oito; trinta e seis mais sessenta e quatro dá cem, que é dez ao quadrado; o terceiro lado mede dez; logo, todo triângulo com dois lados seis e oito tem o terceiro lado dez.",
+            "plano": "detalhe",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: se o ângulo entre os lados seis e oito é reto, o terceiro lado mede dez.",
+            "plano": "conjunto",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "Diga ou escreva a condição que faltava e por que o terceiro lado fica entre dois e catorze.",
+            "plano": "medio",
+            "alvo": "prova-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na robótica, o Dedé vai montar o suporte de uma prateleira com duas barras, de seis e de oito decímetros, e uma terceira barra fechando o triângulo.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada de projeto; as barras de 6 dm e 8 dm presas por um parafuso, a prateleira encostada e a terceira barra solta; Dedé com a chave, Debinha com a trena. Helena à esquerda."
+          },
+          {
+            "ancora": "Na robótica, o Dedé vai montar o suporte de uma prateleira com duas barras, de seis e de oito decímetros, e uma terceira barra fechando o triângulo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na robótica, o Dedé vai montar o suporte de uma prateleira com duas barras, de seis e de oito decímetros, e uma terceira barra fechando o triângulo.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na robótica, o Dedé vai montar o suporte de uma prateleira com duas barras, de seis e de oito decímetros, e uma terceira barra fechando o triângulo.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele escreveu quatro linhas: dois lados, seis e oito; trinta e seis mais sessenta e quatro dá cem, que é dez ao quadrado; o terceiro lado mede dez; logo, todo triângulo com dois lados seis e oito tem o terceiro lado dez.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "O argumento do Dedé em linhas numeradas: 1. “Dois lados: 6 e 8.” 2. “36 + 64 = 100 = 10².” 3. “O terceiro lado mede 10.” 4. “Logo, todo triângulo com lados 6 e 8 tem o terceiro lado 10.”"
+          },
+          {
+            "ancora": "Ele escreveu quatro linhas: dois lados, seis e oito; trinta e seis mais sessenta e quatro dá cem, que é dez ao quadrado; o terceiro lado mede dez; logo, todo triângulo com dois lados seis e oito tem o terceiro lado dez.",
+            "alvo": "dede-visionario",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Que triângulo com lados seis e oito derruba a linha quatro?",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Que triângulo com lados seis e oito derruba a linha quatro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que triângulo com lados seis e oito derruba a linha quatro?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Que triângulo com lados seis e oito derruba a linha quatro?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Abra mais o ângulo entre as barras: o terceiro lado pode medir doze, e seis, oito e doze formam um triângulo, porque seis mais oito passa de doze.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "As barras de 6 e 8 se abrem; a terceira barra cresce até 12; “6 + 8 = 14 > 12 ✓”; a linha 2 ganha contorno e “ângulo reto?” ao lado."
+          },
+          {
+            "ancora": "Abra mais o ângulo entre as barras: o terceiro lado pode medir doze, e seis, oito e doze formam um triângulo, porque seis mais oito passa de doze.",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "O argumento vale no domínio dos triângulos com ângulo reto entre os lados seis e oito.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo das linhas, “vale se: ângulo reto entre os lados 6 e 8”; ao lado, “sem ele: 2 < terceiro lado < 14”."
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: se o ângulo entre os lados seis e oito é reto, o terceiro lado mede dez.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "O Dedé troca a linha 4 por “Se o ângulo entre os lados 6 e 8 é reto, o terceiro lado mede 10.”; o esquadro encosta no canto da prateleira."
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: se o ângulo entre os lados seis e oito é reto, o terceiro lado mede dez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: se o ângulo entre os lados seis e oito é reto, o terceiro lado mede dez.",
+            "alvo": "dede-visionario",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: se o ângulo entre os lados seis e oito é reto, o terceiro lado mede dez.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga ou escreva a condição que faltava e por que o terceiro lado fica entre dois e catorze.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "O argumento corrigido parado, com o esquadro no canto."
+          },
+          {
+            "ancora": "Diga ou escreva a condição que faltava e por que o terceiro lado fica entre dois e catorze.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga ou escreva a condição que faltava e por que o terceiro lado fica entre dois e catorze.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga ou escreva a condição que faltava e por que o terceiro lado fica entre dois e catorze.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o argumento corrigido do Dedé, com a condição do ângulo reto na linha 4, parado, enquanto quem assiste enuncia a condição"
+      },
+      "bloco": "video-16-conferir"
+    }
+  ]
+}

@@ -75,11 +75,10 @@ As pranchas ficam em `../faisca-uniformizacao-2026-12-24/gen/p3-espaco.mjs` (tab
 - **Buscar** no diário e no portfólio: não achei no Guia nem no app um motivo.
 - **"A sua família acompanha"** no Meu espaço do Construtor em diante: no app o aviso dessas faixas fica no Início.
 - **Falar** na janela do nome, no Construtor e no Inventor: no app só o Explorador tem.
-- **Gavetas de blocos** no Explorador: no app elas começam no Construtor.
 - **A cor do fundo da foto**, **Tirar foto do quarto** e **Guardar tudo na caixa** do Construtor em diante: no app só o Explorador tem.
 
 ### O que voltou para a prancha, porque o app tem
-- Selos de trilha e "Minhas ferramentas" com as gavetas, do Construtor ao Realizador.
+- Selos de trilha e **Meus blocos**, do Explorador ao Realizador, em Minhas conquistas. A Faísca vê o cartão em Meu espaço.
 - Telefone opcional na janela do nome, do Construtor em diante.
 - Busca e filtros do quarto e "Quais roupas", no Explorador.
 - Refazer, paredes, grade, chegar perto, tecido, copiar cores e "Colocar em cima de", no quarto do Construtor em diante.
@@ -103,3 +102,20 @@ As pranchas ficam em `../faisca-uniformizacao-2026-12-24/gen/p3-espaco.mjs` (tab
 - **Certificados**, seis faixas: baixar, número, data, em conferência e "Ver mais" (`shell/components/own-certificates.tsx:186-280`).
 - **Ranking e liga**, seis faixas: as cinco ligas até o Arquiteto e a linha de quem desce no Construtor e no Inventor (`app/ranking/page.tsx:129-130`), as setas (`kids/league-board.tsx:149-160`), quanto vale cada XP na aba do mês (`lib/xp-sources.ts:35-48`) e o pódio.
 - **Arquipélago**, seis faixas: a mesma porta de hoje (`shell/components/arquipelago-porta.tsx`).
+
+
+### Meus blocos nas sete faixas
+
+O cartão mostra a paleta já liberada pelo Members para o perfil, incluindo os blocos de faixa e de curso. Agrupa cada extensão pela gaveta principal e mostra o nome e o desenho de cada ação. Os blocos do núcleo ficam em “Blocos do Estúdio”. Uma extensão sem blocos do perfil fica de fora. O cartão não concede acesso nem altera o projeto.
+
+A primeira extensão começa aberta. A criança pode abrir ou fechar as outras. O botão “Abrir o Estúdio” acompanha o acesso ao Estúdio livre. A Faísca vê figuras grandes e o botão de ouvir, sem contagem. O Explorador também pode ouvir e já vê as quantidades. Do Arquiteto em diante a apresentação é mais compacta.
+
+Para conferir uma mudança de catálogo, rode `bun test tests/meu-espaco.test.tsx` e `node tests/espaco-browser.mjs --nome=Espaco,Conquistas` em `packages/community-kids`. As imagens e palavras da Cena Viva vêm do próprio editor. Para as demais extensões, confira a correspondência em `src/server/rotulos-dos-blocos.ts` e se dois blocos da mesma gaveta ficaram com o mesmo nome.
+
+### Primeira abertura de Meu espaço
+
+Depois da validação da sessão, o navegador pode baixar estilos e fontes enquanto chegam a faixa e os apoios de uso. O conteúdo do perfil só aparece após a conferência de identidade. A leitura do perfil e a dos acessos às ferramentas são as mesmas do menu, compartilhadas somente dentro da requisição. A chave exigida para “Meus blocos” continua sendo a do Estúdio.
+
+Se o serviço de perfil ou de faixa estiver indisponível, a tela oferece “Tentar de novo” antes de apresentar informações de outra faixa. Se a falha temporária afetar apenas os blocos, a nova tentativa fica no cartão. Uma negativa de acesso ou uma coleção vazia mantém o cartão oculto. A nova leitura consulta o servidor e confere novamente a sessão.
+
+Na Faísca, a liga só é consultada quando o ranking pode aparecer. A partir do Construtor, a posição do mês completa a frase do cartão separadamente. Rode `bun test tests/meu-espaco-leitura.test.ts` em `packages/community-kids` para conferir a ordem das leituras e o controle de acesso. Em staging, abra `/perfil` com um perfil de teste, em contextos novos de navegador. Compare o primeiro byte, a primeira pintura e a exibição do cartão nas mesmas larguras. Confirme as ações e a quantidade de blocos antes de comparar os tempos.

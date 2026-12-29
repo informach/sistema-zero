@@ -45,7 +45,7 @@
                   "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
                   "tema": "#a3271f",
                   "previsao": {
-                    "pergunta": "A posição 47 cai no começo, no meio ou no fim de um bloco?",
+                    "pergunta": "O padrão repete três símbolos, sempre na mesma ordem. A posição 47 cai no começo, no meio ou no fim de um bloco?",
                     "opcoes": ["Começo", "Meio", "Fim"]
                   },
                   "fronteira": {

@@ -1,0 +1,471 @@
+{
+  "versao": 1,
+  "cenario": "pulso-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-visionario",
+      "x": 1678,
+      "y": 263,
+      "escala": 1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "pulso-06-1-00",
+      "id": "pulso-06-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "Esse toque vira um pedido que viaja:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-06-1-01",
+      "id": "pulso-06-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Esse toque vira um pedido que viaja:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "do celular até a antena da operadora,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-06-1-02",
+      "id": "pulso-06-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "do celular até a antena da operadora,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "depois por outras redes,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-06-1-03",
+      "id": "pulso-06-1-03",
+      "x": 566,
+      "y": 309,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "do celular até a antena da operadora,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "depois por outras redes,",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "do celular até a antena da operadora,",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 791,
+          "y": 309,
+          "duracao": 0.69,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "pulso-06-1-04",
+      "id": "pulso-06-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "depois por outras redes,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e daí até o servidor do vestibular.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-06-1-05",
+      "id": "pulso-06-1-05",
+      "x": 791,
+      "y": 309,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "depois por outras redes,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e daí até o servidor do vestibular.",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "depois por outras redes,",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 1016,
+          "y": 309,
+          "duracao": 0.69,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "pulso-06-1-06",
+      "id": "pulso-06-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "e daí até o servidor do vestibular.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A internet é isso, uma rede de redes.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-06-1-07",
+      "id": "pulso-06-1-07",
+      "x": 1016,
+      "y": 309,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "e daí até o servidor do vestibular.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A internet é isso, uma rede de redes.",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "e daí até o servidor do vestibular.",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 1241,
+          "y": 309,
+          "duracao": 0.69,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "pulso-06-1-08",
+      "id": "pulso-06-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A internet é isso, uma rede de redes.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "No wi-fi, quem faz o papel da antena é o roteador.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-06-1-09",
+      "id": "pulso-06-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "No wi-fi, quem faz o papel da antena é o roteador.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Um deles, o HTTPS,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-06-1-10",
+      "id": "pulso-06-1-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Um deles, o HTTPS,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Com HTTPS, alguém no meio do caminho consegue ler a nota que o Dedé abriu?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-06-1-11",
+      "id": "pulso-06-1-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Com HTTPS, alguém no meio do caminho consegue ler a nota que o Dedé abriu?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Não consegue.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-06-1-12",
+      "id": "pulso-06-1-12",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Não consegue.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Se a antena cair,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-06-1-13",
+      "id": "pulso-06-1-13",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Se a antena cair,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-06-1-14",
+      "id": "pulso-06-1-14",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "pulso-06-1-02",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "do celular até a antena da operadora,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "depois por outras redes,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-06-1-04",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "depois por outras redes,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e daí até o servidor do vestibular.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-06-1-06",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "e daí até o servidor do vestibular.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A internet é isso, uma rede de redes.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "No wi-fi, quem faz o papel da antena é o roteador.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Com HTTPS, alguém no meio do caminho consegue ler a nota que o Dedé abriu?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Se a antena cair, o que para de funcionar no celular, e o que continua?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O caminho da consulta",
+      "ilustracao": "pulso-06-1-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

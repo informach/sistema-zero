@@ -1,0 +1,298 @@
+{
+  "versao": 1,
+  "cenario": "aurora-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1576,
+      "y": 394,
+      "escala": 0.65
+    },
+    {
+      "id": "debinha-inventor",
+      "x": 1801,
+      "y": 438,
+      "escala": 0.62
+    },
+    {
+      "id": "zappy",
+      "x": 1614,
+      "y": 40,
+      "escala": 0.57
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aurora-13-1-00",
+      "id": "aurora-13-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "a equipe montou um modelo:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-13-1-01",
+      "id": "aurora-13-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a equipe montou um modelo:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "chuva, seco, seco, chuva, chuva.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-13-1-02",
+      "id": "aurora-13-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "chuva, seco, seco, chuva, chuva.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Três, então o modelo prevê 15 litros.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-13-1-03",
+      "id": "aurora-13-1-03",
+      "x": 565,
+      "y": 656,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "olha cada dia e, se for de chuva, soma 5 no total.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quantos dias de chuva tem na lista? Mostre com os dedos.",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "olha cada dia e, se for de chuva, soma 5 no total.",
+            "offset": 0.21,
+            "vez": 1
+          },
+          "x": 1276,
+          "y": 656,
+          "duracao": 2.37,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "aurora-13-1-04",
+      "id": "aurora-13-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Três, então o modelo prevê 15 litros.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E se eu somar 5 todo dia, sem nem olhar a lista?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-13-1-05",
+      "id": "aurora-13-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "E se eu somar 5 todo dia, sem nem olhar a lista?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Daria 25 litros em cinco dias, contando até os secos.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-13-1-06",
+      "id": "aurora-13-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Daria 25 litros em cinco dias, contando até os secos.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aurora-13-1-04",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Três, então o modelo prevê 15 litros.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E se eu somar 5 todo dia, sem nem olhar a lista?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-inventor",
+            "debinha-inventor",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "cada dia de chuva junta 5 litros no tambor,",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Daria 25 litros em cinco dias, contando até os secos.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "pose": "cara-preocupada",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quantos dias de chuva tem na lista? Mostre com os dedos.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Que resultado essa versão daria, e por que ele não serve para a pergunta da turma?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A chuva no modelo",
+      "ilustracao": "aurora-13-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "E se eu somar 5 todo dia, sem nem olhar a lista?",
+      "tomada": "fala-482037a8c5743c10b91e8079"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "38cb28e23735e10a7ca84d59077d47a37cb07ad3ace5d1ba88cd65aac481f829",
+    "tempos": [
+      [
+        39.1,
+        39.1
+      ],
+      [
+        39.44,
+        39.58
+      ],
+      [
+        39.712,
+        40.08
+      ],
+      [
+        40.12,
+        40.86
+      ],
+      [
+        40.46,
+        41.38
+      ],
+      [
+        41.1,
+        41.42
+      ],
+      [
+        41.71,
+        41.71
+      ]
+    ]
+  }
+}

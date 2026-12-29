@@ -1,0 +1,490 @@
+{
+  "aula": 11,
+  "titulo": "Ordem, repetição e restrições",
+  "manifesto": "cursos/matematica-olimpica/11-combinacoes.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No mural do grêmio há seis ganchos, e a Debinha vai prender dois avisos iguais em dois deles. [curious] De quantos jeitos ela pode escolher os dois ganchos? [short pause] [engaging, energetic, conversational voice] Primeiro ela pensou em avisos de cores diferentes: o vermelho tem seis ganchos, e o azul, os cinco que sobram. São seis vezes cinco, trinta jeitos. [thoughtful] Com os avisos iguais, gancho dois e gancho cinco é a mesma escolha que gancho cinco e gancho dois. Cada par de ganchos aparece duas vezes na conta com ordem. [confident, clear, unhurried voice] Então as escolhas são P vezes P menos um, dividido por dois. O P é o número de ganchos, e P menos um, os que sobram para o segundo aviso. [pleased, lively voice] Com seis ganchos, quinze escolhas. E vale para todo P inteiro maior ou igual a dois, porque trocar os dois avisos sempre junta exatamente duas escolhas da conta com ordem. [thoughtful] No quadro de fronteira, a afirmação: toda contagem de duplas se divide por dois. Os dois avisos iguais confirmam. [engaging, energetic, conversational voice] Mas presidente e vice do grêmio, entre seis candidatos, dão trinta chapas, sem dividir: trocar os dois troca os cargos. [pleased, lively voice] A condição que salva a afirmação: os dois escolhidos têm o mesmo papel. [upbeat, encouraging voice] Diga ou escreva de quantos jeitos dá para escolher dois ganchos entre oito, e se a conta se divide por dois. [short pause]",
+      "cena": {
+        "clipe": "video-11-ideia",
+        "aula": 11,
+        "titulo": "Dois avisos iguais em seis ganchos",
+        "duracaoEstimadaS": 96,
+        "elenco": [
+          "helena",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "mural-do-gremio-visionario",
+        "objetos": [
+          "mural-de-ganchos",
+          "aviso-do-gremio",
+          "tabela-de-pares",
+          "notacao-p-p-menos-um",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "No mural do grêmio há seis ganchos, e a Debinha vai prender dois avisos iguais em dois deles.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "De quantos jeitos ela pode escolher os dois ganchos?",
+            "plano": "detalhe",
+            "alvo": "mural-de-ganchos"
+          },
+          {
+            "ancora": "No quadro de fronteira, a afirmação: toda contagem de duplas se divide por dois.",
+            "plano": "medio",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "Mas presidente e vice do grêmio, entre seis candidatos, dão trinta chapas, sem dividir: trocar os dois troca os cargos.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "Diga ou escreva de quantos jeitos dá para escolher dois ganchos entre oito, e se a conta se divide por dois.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-fronteira"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No mural do grêmio há seis ganchos, e a Debinha vai prender dois avisos iguais em dois deles.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do grêmio; Debinha diante do mural de cortiça com seis ganchos numerados, dois avisos iguais na mão. Helena à esquerda."
+          },
+          {
+            "ancora": "No mural do grêmio há seis ganchos, e a Debinha vai prender dois avisos iguais em dois deles.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No mural do grêmio há seis ganchos, e a Debinha vai prender dois avisos iguais em dois deles.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "De quantos jeitos ela pode escolher os dois ganchos?",
+            "alvo": "mural-de-ganchos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os seis ganchos vazios em fila, com um ponto de interrogação em cima."
+          },
+          {
+            "ancora": "De quantos jeitos ela pode escolher os dois ganchos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "De quantos jeitos ela pode escolher os dois ganchos?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Primeiro ela pensou em avisos de cores diferentes: o vermelho tem seis ganchos, e o azul, os cinco que sobram.",
+            "alvo": "tabela-de-pares",
+            "mecanismo": "contar",
+            "detalhe": "Uma tabela de pares: seis linhas para o aviso vermelho, cinco casas em cada linha para o azul; embaixo, 6 × 5 = 30."
+          },
+          {
+            "ancora": "Com os avisos iguais, gancho dois e gancho cinco é a mesma escolha que gancho cinco e gancho dois.",
+            "alvo": "tabela-de-pares",
+            "mecanismo": "comparar",
+            "detalhe": "Na tabela, as casas (2, 5) e (5, 2) acendem juntas, ligadas por um arco; outros pares espelhados acendem em seguida."
+          },
+          {
+            "ancora": "Então as escolhas são P vezes P menos um, dividido por dois.",
+            "alvo": "notacao-p-p-menos-um",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da tabela: P(P − 1) ÷ 2; sob o P, “ganchos”; sob o P − 1, “os que sobram”; sob o ÷ 2, “cada par contado duas vezes”."
+          },
+          {
+            "ancora": "Com seis ganchos, quinze escolhas.",
+            "alvo": "notacao-p-p-menos-um",
+            "mecanismo": "troca-estado",
+            "detalhe": "A notação vira 6 · 5 ÷ 2 = 15; ao lado, “P inteiro, P ≥ 2”."
+          },
+          {
+            "ancora": "No quadro de fronteira, a afirmação: toda contagem de duplas se divide por dois.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira aparece ao lado do mural com as três áreas fixas; Afirmação: “Toda contagem de duplas se divide por dois.”; Casos: “avisos iguais: 30 ÷ 2 = 15”, com um visto."
+          },
+          {
+            "ancora": "No quadro de fronteira, a afirmação: toda contagem de duplas se divide por dois.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro de fronteira, a afirmação: toda contagem de duplas se divide por dois.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Mas presidente e vice do grêmio, entre seis candidatos, dão trinta chapas, sem dividir: trocar os dois troca os cargos.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Casos, embaixo: “presidente e vice: 30”, com um X sobre o ÷ 2."
+          },
+          {
+            "ancora": "A condição que salva a afirmação: os dois escolhidos têm o mesmo papel.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Condição: “os dois têm o mesmo papel”."
+          },
+          {
+            "ancora": "Diga ou escreva de quantos jeitos dá para escolher dois ganchos entre oito, e se a conta se divide por dois.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao mural com a notação e o quadro de fronteira, parados."
+          },
+          {
+            "ancora": "Diga ou escreva de quantos jeitos dá para escolher dois ganchos entre oito, e se a conta se divide por dois.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga ou escreva de quantos jeitos dá para escolher dois ganchos entre oito, e se a conta se divide por dois.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de fronteira completo, com a afirmação, os avisos iguais que confirmam, o presidente e o vice que derrubam e a condição, parado, enquanto quem assiste conta os ganchos para oito"
+      },
+      "bloco": "video-11-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha vai dividir cinco sessões iguais de estudo entre Matemática, Física e Química, no cronograma do simulado. Pode sobrar matéria sem sessão. [engaging, energetic, conversational voice] O Dedé foi por casos, pelas sessões de Matemática: com cinco, há um jeito; com quatro, dois; com três, três; e assim até zero, com seis jeitos. Somou um mais dois até seis: vinte e um. A Debinha pôs as cinco sessões em fila, com dois separadores entre as matérias. Cada distribuição vira uma fila de objetos e separadores. [confident, clear, unhurried voice] Com n sessões, a fila tem n mais duas posições, e basta escolher as duas dos separadores: n mais dois vezes n mais um, dividido por dois. Aqui, sete vezes seis dividido por dois, vinte e um. [curious] O que cada método mostra que o outro não mostra? [short pause] [pleased, lively voice] A lista do Dedé mostra cada cronograma e por que a soma cresce de um em um. A fila da Debinha dá a conta para qualquer número de sessões, sem listar. As duas valem com sessões iguais e matérias com nome. [upbeat, encouraging voice] Agora é a sua vez, num caso pequeno. O plano tem três passos: pôr os separadores, listar todas e contar sem listar. [engaging, energetic, conversational voice] Um objeto e três caixas: a fila tem três posições, e os dois separadores esperam na bandeja. [curious] Antes de montar: com um objeto, a lista vai ter mais filas que caixas, menos ou o mesmo número? [short pause] [upbeat, encouraging voice] Teste as posições dos separadores.",
+      "cena": {
+        "clipe": "video-11-ideia-1",
+        "aula": 11,
+        "titulo": "Sessões iguais, matérias com nome",
+        "duracaoEstimadaS": 103,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "quarto-da-debinha-visionario",
+        "objetos": [
+          "cronograma-de-estudos",
+          "lista-por-casos",
+          "fila-de-separadores",
+          "notacao-n-mais-dois",
+          "cartao-do-plano",
+          "fila-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha vai dividir cinco sessões iguais de estudo entre Matemática, Física e Química, no cronograma do simulado.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé foi por casos, pelas sessões de Matemática: com cinco, há um jeito; com quatro, dois; com três, três; e assim até zero, com seis jeitos.",
+            "plano": "comparacao",
+            "alvo": "lista-por-casos"
+          },
+          {
+            "ancora": "Agora é a sua vez, num caso pequeno.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Um objeto e três caixas: a fila tem três posições, e os dois separadores esperam na bandeja.",
+            "plano": "conjunto",
+            "alvo": "fila-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha vai dividir cinco sessões iguais de estudo entre Matemática, Física e Química, no cronograma do simulado.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha; ela à escrivaninha com o cronograma de estudos no mural de cortiça; Dedé sentado na cama com o notebook. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha vai dividir cinco sessões iguais de estudo entre Matemática, Física e Química, no cronograma do simulado.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha vai dividir cinco sessões iguais de estudo entre Matemática, Física e Química, no cronograma do simulado.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha vai dividir cinco sessões iguais de estudo entre Matemática, Física e Química, no cronograma do simulado.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O Dedé foi por casos, pelas sessões de Matemática: com cinco, há um jeito; com quatro, dois; com três, três; e assim até zero, com seis jeitos.",
+            "alvo": "lista-por-casos",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, a lista do Dedé cresce linha a linha: Mat 5: 1; Mat 4: 2; Mat 3: 3; Mat 2: 4; Mat 1: 5; Mat 0: 6; embaixo, 1 + 2 + 3 + 4 + 5 + 6 = 21."
+          },
+          {
+            "ancora": "A Debinha pôs as cinco sessões em fila, com dois separadores entre as matérias.",
+            "alvo": "fila-de-separadores",
+            "mecanismo": "mover",
+            "detalhe": "Na metade direita, na mesma altura, sete posições: cinco círculos e duas barras; a fila ● ● | ● | ● ● acende, com “2, 1, 2” embaixo."
+          },
+          {
+            "ancora": "Com n sessões, a fila tem n mais duas posições, e basta escolher as duas dos separadores: n mais dois vezes n mais um, dividido por dois.",
+            "alvo": "notacao-n-mais-dois",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da fila: (n + 2)(n + 1) ÷ 2; sob o n, “sessões iguais”; sob o + 2, “os dois separadores”; ao lado, 7 · 6 ÷ 2 = 21."
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A lista do Dedé mostra cada cronograma e por que a soma cresce de um em um.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da lista, “mostra cada caso”; embaixo da fila, “qualquer n”; entre as duas, “sessões iguais, matérias com nome”."
+          },
+          {
+            "ancora": "Agora é a sua vez, num caso pequeno.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 11; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Pôr os separadores”, “Listar todas”, “Contar sem listar”."
+          },
+          {
+            "ancora": "Agora é a sua vez, num caso pequeno.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Um objeto e três caixas: a fila tem três posições, e os dois separadores esperam na bandeja.",
+            "alvo": "fila-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: as três caixas no alto, a fila de três posições vazia e os dois separadores na bandeja."
+          },
+          {
+            "ancora": "Um objeto e três caixas: a fila tem três posições, e os dois separadores esperam na bandeja.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de montar: com um objeto, a lista vai ter mais filas que caixas, menos ou o mesmo número?",
+            "alvo": "fila-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum separador sai da bandeja."
+          },
+          {
+            "ancora": "Antes de montar: com um objeto, a lista vai ter mais filas que caixas, menos ou o mesmo número?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a fila de três posições do jogo, vazia, com os dois separadores na bandeja e o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-11-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No intervalo, o Dedé vai dividir balas iguais entre três amigos, e cada um precisa ganhar pelo menos uma. [confident, clear, unhurried voice] Já sei: é a mesma conta das sessões, com fila e separadores. [engaging, energetic, conversational voice] Ele escreveu a contagem em linhas. Linha um: cada divisão vira uma fila de balas e dois separadores. Linha dois: com n balas, a fila tem n mais duas posições. Linha três: escolho as posições dos separadores, n mais dois vezes n mais um, dividido por dois. Linha quatro: vale sempre, também com pelo menos uma para cada amigo. [curious] Procure um número de balas que derruba a linha quatro. [short pause] [reassuring, encouraging voice] Com quatro balas, a conta dá seis vezes cinco dividido por dois, quinze. Mas com todo amigo ganhando, só há três jeitos: dois, um e um; um, dois e um; um, um e dois. O argumento usou, sem dizer, que os separadores podem ficar lado a lado ou na ponta, e é isso que deixa um amigo sem bala. A conta da linha três vale quando caixa vazia vale. [pleased, lively voice] O Dedé reescreveu a linha quatro: se cada um precisa de pelo menos uma, dou uma a cada amigo antes e distribuo as n menos três que sobram, com n maior ou igual a três. [upbeat, encouraging voice] Complete falando ou por escrito: com quatro balas e pelo menos uma para cada, quantas posições tem a fila do que sobra, e quantos jeitos existem? [short pause]",
+      "cena": {
+        "clipe": "video-11-conferir",
+        "aula": 11,
+        "titulo": "Prova ou contraexemplo: cada amigo com pelo menos uma",
+        "duracaoEstimadaS": 101,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-ensino-medio",
+        "objetos": [
+          "pacote-de-balas",
+          "prova-em-linhas",
+          "fila-de-separadores"
+        ],
+        "planos": [
+          {
+            "ancora": "No intervalo, o Dedé vai dividir balas iguais entre três amigos, e cada um precisa ganhar pelo menos uma.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu a contagem em linhas.",
+            "plano": "detalhe",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: se cada um precisa de pelo menos uma, dou uma a cada amigo antes e distribuo as n menos três que sobram, com n maior ou igual a três.",
+            "plano": "conjunto",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "Complete falando ou por escrito: com quatro balas e pelo menos uma para cada, quantas posições tem a fila do que sobra, e quantos jeitos existem?",
+            "plano": "medio",
+            "alvo": "prova-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No intervalo, o Dedé vai dividir balas iguais entre três amigos, e cada um precisa ganhar pelo menos uma.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do Ensino Médio; Dedé de uniforme à carteira com um pacote de balas; Debinha ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "No intervalo, o Dedé vai dividir balas iguais entre três amigos, e cada um precisa ganhar pelo menos uma.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No intervalo, o Dedé vai dividir balas iguais entre três amigos, e cada um precisa ganhar pelo menos uma.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No intervalo, o Dedé vai dividir balas iguais entre três amigos, e cada um precisa ganhar pelo menos uma.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Já sei: é a mesma conta das sessões, com fila e separadores.",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Já sei: é a mesma conta das sessões, com fila e separadores.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Já sei: é a mesma conta das sessões, com fila e separadores.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ele escreveu a contagem em linhas.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Prova em linhas numeradas, uma de cada vez: 1. “Cada divisão é uma fila de balas e 2 separadores.” 2. “A fila tem n + 2 posições.” 3. “Escolho 2 posições: (n + 2)(n + 1) ÷ 2.” 4. “Vale sempre, também com pelo menos 1 para cada.”"
+          },
+          {
+            "ancora": "Procure um número de balas que derruba a linha quatro.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Procure um número de balas que derruba a linha quatro.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Procure um número de balas que derruba a linha quatro.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Com quatro balas, a conta dá seis vezes cinco dividido por dois, quinze.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "comparar",
+            "detalhe": "Ao lado da linha 4: 6 · 5 ÷ 2 = 15, riscado; embaixo, as três filas ●● | ● | ●, ● | ●● | ● e ● | ● | ●●."
+          },
+          {
+            "ancora": "O argumento usou, sem dizer, que os separadores podem ficar lado a lado ou na ponta, e é isso que deixa um amigo sem bala.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Na fila, dois separadores lado a lado piscam, com o rótulo “amigo sem bala”; a linha 4 ganha contorno."
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: se cada um precisa de pelo menos uma, dou uma a cada amigo antes e distribuo as n menos três que sobram, com n maior ou igual a três.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Dedé risca a linha 4 e escreve: “Pelo menos 1 para cada: reservo 3 e conto as n − 3 que sobram (n ≥ 3).”; Debinha confere."
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: se cada um precisa de pelo menos uma, dou uma a cada amigo antes e distribuo as n menos três que sobram, com n maior ou igual a três.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: se cada um precisa de pelo menos uma, dou uma a cada amigo antes e distribuo as n menos três que sobram, com n maior ou igual a três.",
+            "alvo": "dede-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: se cada um precisa de pelo menos uma, dou uma a cada amigo antes e distribuo as n menos três que sobram, com n maior ou igual a três.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Complete falando ou por escrito: com quatro balas e pelo menos uma para cada, quantas posições tem a fila do que sobra, e quantos jeitos existem?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Complete falando ou por escrito: com quatro balas e pelo menos uma para cada, quantas posições tem a fila do que sobra, e quantos jeitos existem?",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Complete falando ou por escrito: com quatro balas e pelo menos uma para cada, quantas posições tem a fila do que sobra, e quantos jeitos existem?",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a prova do Dedé com a linha quatro reescrita, de reservar uma bala para cada amigo, enquanto quem assiste completa a conta falando ou por escrito"
+      },
+      "bloco": "video-11-conferir"
+    }
+  ]
+}

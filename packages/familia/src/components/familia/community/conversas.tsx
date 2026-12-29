@@ -2,7 +2,7 @@
 
 import { CREATOR_CLUB_SLUGS } from '@sistemazero/core/creations'
 import { ModerationNotices } from '@sistemazero/member-shell/components/hub/moderation-notices'
-import { Lock, MessageCircle, Plus } from 'lucide-react'
+import { MessageCircle, Plus } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useId, useState } from 'react'
@@ -27,17 +27,18 @@ import {
   quandoFoi,
   respostasTexto,
 } from '@/lib/comunidade'
+import { assuntoDoCanal, type ConviteComunidade, lerConvite } from '@/lib/convite-comunidade'
 import { conversaHref } from '@/lib/familia-routes'
 import type { Read } from '@/lib/home-data'
-import { packageLockHref } from '@/lib/package-lock'
 import type { HubChannelView, HubThreadPage, HubThreadView } from '@/lib/types'
 import { ChannelIcon, channelSubtitle } from './channel-look'
 import { CartaoDaAjuda, CartaoDosCombinados } from './combinados'
+import { ComunidadeFechada, VoltarAoConvite } from './convite'
 import { ReadOnlyNote } from './read-only-note'
 import { useCommunityAgreement } from './use-community-agreement'
 
 const LEAD =
-  'Troque experiências com famílias que vivem desafios parecidos com os seus. Participar e publicar são opcionais.'
+  'Como lidar com uma frustração, combinar o tempo de tela ou criar algo juntos? Leia o que outras pessoas já tentaram e, se quiser, conte como foi com você.'
 
 const FILTRO_ROTULO: Record<ConversaFiltro, string> = {
   recentes: 'Recentes',
@@ -56,13 +57,21 @@ export function ComunidadeConversas({
   dados,
   viewerId,
   nova = false,
+  origem,
 }: {
   dados: ConversasLeitura
+  origem?: string | null
   viewerId: string
   /** `?nova=1`: o formulário da conversa nova no lugar da lista. */
   nova?: boolean
 }) {
   const ok = dados.estado === 'ok' ? dados : null
+  const convite = lerConvite(origem)
+  const contexto =
+    convite && convite.canal === ok?.canal?.slug && ok.canal.postingPolicy === 'members'
+      ? convite
+      : null
+  const de = contexto ? origem : null
   const agreements = useCommunityAgreement(
     Boolean(ok?.podeInteragir),
     `${CREATOR_CLUB_SLUGS.adult}:${viewerId}`,
@@ -72,23 +81,34 @@ export function ComunidadeConversas({
       ? ok.canal
       : (ok.canais.find((c) => c.postingPolicy === 'members') ?? null)
     : null
+  const escrevendo = nova && ok?.podeInteragir && canalDaConversaNova
+  const publicarHref =
+    ok?.podeInteragir && canalDaConversaNova
+      ? conversasHref({
+          canal: canalDaConversaNova.slug,
+          filtro: ok.filtro,
+          nova: true,
+          origem: de,
+        })
+      : null
   return (
     <>
       <CabecalhoComunidade
         atual="conversas"
         icon={MessageCircle}
-        kicker="Só adultos, por apelido"
-        lead={LEAD}
+        kicker="Conversas entre adultos · por apelido"
+        lead={
+          escrevendo
+            ? 'Compartilhe uma experiência ou faça uma pergunta. Só o seu apelido aparece com a mensagem.'
+            : dados.estado === 'fechado'
+              ? 'Veja como pais, responsáveis e cuidadores podem trocar experiências por aqui.'
+              : LEAD
+        }
         actions={
           <>
             <ModerationNotices />
-            {ok?.podeInteragir && canalDaConversaNova ? (
-              <Link
-                href={conversasHref({ canal: canalDaConversaNova.slug, nova: true })}
-                prefetch={false}
-                scroll={false}
-                className={BOTAO_DA_PARTE}
-              >
+            {!escrevendo && publicarHref ? (
+              <Link href={publicarHref} prefetch={false} scroll={false} className={BOTAO_DA_PARTE}>
                 <Plus aria-hidden />
                 Nova conversa
               </Link>
@@ -98,29 +118,53 @@ export function ComunidadeConversas({
       />
       <PageBody className="gap-6 pt-7">
         {dados.estado === 'fechado' ? (
-          <ComunidadeFechada />
+          <ComunidadeFechada convite={convite} />
         ) : dados.estado === 'falhou' ? (
           <section className="sz-card p-6" aria-label="Conversas">
             <NaoDeuParaLer>
-              Os canais e as conversas voltam a aparecer quando a leitura der certo.
+              Não foi possível abrir as conversas. Tente de novo em alguns instantes.
             </NaoDeuParaLer>
+            {convite ? <VoltarAoConvite convite={convite} /> : null}
           </section>
         ) : (
           <>
+            {convite && !contexto && !escrevendo ? (
+              <div className="sz-card flex flex-wrap items-center justify-between gap-x-4 px-5 py-3">
+                <p className="m-0">O canal desse convite não está aberto aqui.</p>
+                <VoltarAoConvite convite={convite} />
+              </div>
+            ) : null}
             {dados.podeInteragir ? null : <ReadOnlyNote origem="community" />}
-            <div className="grid items-start gap-5 lg:grid-cols-[14.5rem_minmax(0,1fr)] min-[85rem]:grid-cols-[14.5rem_minmax(0,1fr)_16.5rem]">
-              <Canais canais={dados.canais} aberto={dados.canal} filtro={dados.filtro} />
-              {nova && dados.podeInteragir && canalDaConversaNova ? (
+            <div
+              className={cn(
+                'grid items-start gap-5',
+                escrevendo
+                  ? 'mx-auto w-full max-w-[63rem] lg:grid-cols-[minmax(0,1fr)_20rem]'
+                  : 'lg:grid-cols-[14.5rem_minmax(0,1fr)] min-[85rem]:grid-cols-[14.5rem_minmax(0,1fr)_16.5rem]',
+              )}
+            >
+              {!escrevendo ? (
+                <Canais canais={dados.canais} aberto={dados.canal} filtro={dados.filtro} />
+              ) : null}
+              {escrevendo ? (
                 <ConversaNova
                   canais={dados.canais.filter((c) => c.postingPolicy === 'members')}
-                  inicial={canalDaConversaNova}
-                  voltar={conversasHref({ canal: dados.canal?.slug, filtro: dados.filtro })}
+                  inicial={escrevendo}
+                  convite={contexto}
+                  voltar={conversasHref({
+                    canal: dados.canal?.slug,
+                    filtro: dados.filtro,
+                    origem: de,
+                  })}
                   podeParticipar={agreements.canParticipate}
                   onRecusaDoCombinado={() => void agreements.refresh()}
                 />
               ) : (
                 <ListaDoCanal
-                  key={`${dados.canal?.id ?? ''}:${dados.filtro}`}
+                  key={`${dados.canal?.id ?? ''}:${dados.filtro}:${dados.conversas?.state}`}
+                  convite={contexto}
+                  origem={de}
+                  publicarHref={dados.canal?.postingPolicy === 'members' ? publicarHref : null}
                   canal={dados.canal}
                   filtro={dados.filtro}
                   pagina={dados.conversas}
@@ -129,7 +173,10 @@ export function ComunidadeConversas({
               )}
               <aside
                 aria-label="Combinados e ajuda"
-                className="flex flex-col gap-4 lg:col-span-2 min-[85rem]:col-span-1"
+                className={cn(
+                  'flex flex-col gap-4',
+                  !escrevendo && 'lg:col-span-2 min-[85rem]:col-span-1',
+                )}
               >
                 <CartaoDosCombinados
                   aceite={
@@ -152,40 +199,7 @@ export function ComunidadeConversas({
   )
 }
 
-/** Fechada (`space.locked`): os canais nem são pedidos. A regra da proposta: só na assinatura. */
-function ComunidadeFechada() {
-  return (
-    <>
-      <section
-        aria-labelledby="comunidade-fechada"
-        className="sz-card flex flex-col items-start gap-3 p-6 md:p-8"
-      >
-        <span
-          aria-hidden="true"
-          className="inline-flex size-12 items-center justify-center rounded-2xl bg-(--parte-comunidade-suave) text-(--parte-comunidade)"
-        >
-          <Lock className="size-6" />
-        </span>
-        <h2 id="comunidade-fechada" className="sz-h3">
-          A Comunidade ainda não está aberta para a sua conta
-        </h2>
-        <p className="m-0 max-w-[40rem] text-muted-foreground">
-          A conversa entre as famílias faz parte da assinatura do Sistema Zero Família.
-        </p>
-        <Link
-          href={packageLockHref({ kind: 'community' })}
-          prefetch={false}
-          className="sz-btn mt-1"
-        >
-          Ver o pacote da família
-        </Link>
-      </section>
-      <CartaoDaAjuda />
-    </>
-  )
-}
-
-/** Os canais: no computador, a coluna; no celular, a fileira que rola de lado. */
+/** Os canais: no computador, a coluna; no celular, os canais ficam visíveis em duas colunas. */
 function Canais({
   canais,
   aberto,
@@ -198,10 +212,10 @@ function Canais({
   return (
     <nav
       aria-label="Canais"
-      className="sz-card relative flex gap-1 overflow-x-auto p-3 max-lg:-mx-1 max-lg:rounded-none max-lg:border-0 max-lg:bg-transparent max-lg:px-1 max-lg:py-1 max-lg:shadow-none lg:flex-col lg:overflow-visible"
+      className="sz-card min-w-0 flex flex-col gap-1 p-3 max-lg:border-0 max-lg:bg-transparent max-lg:p-0 max-lg:shadow-none"
     >
       <span className="sz-kicker px-3 py-1.5 max-lg:hidden">Canais</span>
-      <ul className="m-0 flex list-none gap-1 p-0 lg:flex-col">
+      <ul className="m-0 grid grid-cols-2 list-none gap-2 p-0 md:grid-cols-4 lg:flex lg:flex-col lg:gap-1">
         {canais.map((canal) => {
           const atual = canal.id === aberto?.id
           const novidade = novidadesDoCanal(canal)
@@ -214,15 +228,15 @@ function Canais({
                 scroll={false}
                 aria-current={atual ? 'page' : undefined}
                 className={cn(
-                  'flex min-h-11 items-center gap-2.5 whitespace-nowrap rounded-xl px-2.5 py-2 font-extrabold text-[0.85rem] no-underline transition-colors max-lg:rounded-full max-lg:border-[1.5px] lg:whitespace-normal',
+                  'flex min-h-11 h-full items-center gap-1.5 lg:gap-2.5 rounded-xl px-2 lg:px-2.5 py-2 font-extrabold text-[0.85rem] no-underline transition-colors max-lg:border-[1.5px]',
                   atual
                     ? 'border-(--parte-comunidade) bg-(--parte-comunidade) text-(--pen-cartao)'
                     : 'border-(--linha-forte) text-foreground hover:bg-muted max-lg:bg-card',
                 )}
               >
-                <ChannelIcon channel={canal} />
+                <ChannelIcon channel={canal} className="max-sm:hidden" />
                 <span className="flex min-w-0 flex-col lg:flex-1">
-                  <span>{canal.name}</span>
+                  <span className="[overflow-wrap:anywhere]">{canal.name}</span>
                   {subtitulo ? (
                     <span
                       className={cn(
@@ -268,10 +282,16 @@ function ListaDoCanal({
   filtro,
   pagina,
   viewerId,
+  convite,
+  origem,
+  publicarHref,
 }: {
   canal: HubChannelView | null
   filtro: ConversaFiltro
   pagina: Read<HubThreadPage> | null
+  convite: ConviteComunidade | null
+  origem?: string | null
+  publicarHref: string | null
   viewerId: string
 }) {
   const inicial = pagina?.state === 'ok' ? pagina.value : null
@@ -283,7 +303,8 @@ function ListaDoCanal({
   const tituloId = useId()
 
   // Abrir o canal é visitá-lo: o Hub zera os não lidos dele (`/seen`), em melhor esforço.
-  const canalId = canal?.id
+  const assunto = canal && canal.postingPolicy === 'members' ? assuntoDoCanal(canal.slug) : null
+  const canalId = pagina?.state === 'ok' && filtro === 'recentes' ? canal?.id : null
   useEffect(() => {
     if (!canalId) return
     apiSend(`/api/hub/channels/${encodeURIComponent(canalId)}/seen`, 'POST', {}).catch(() => {})
@@ -321,12 +342,32 @@ function ListaDoCanal({
             <p className="m-0 text-[0.9375rem] text-muted-foreground">{channelSubtitle(canal)}</p>
           ) : null}
         </div>
+        {assunto && (convite || (inicial && !conversas.length && filtro === 'recentes')) ? (
+          <div className="rounded-2xl bg-(--parte-comunidade-suave) p-4 flex flex-col gap-1 items-start">
+            <span className="sz-kicker text-(--parte-comunidade)">
+              {convite?.titulo ?? 'Uma ideia para começar'}
+            </span>
+            <p className="font-extrabold">{convite?.pergunta ?? assunto.pergunta}</p>
+            <div className="flex flex-wrap items-center gap-x-4">
+              {publicarHref ? (
+                <Link
+                  href={publicarHref}
+                  prefetch={false}
+                  className="sz-link inline-flex items-center min-h-11 text-[0.9rem]"
+                >
+                  Escrever sobre isso
+                </Link>
+              ) : null}
+              {convite ? <VoltarAoConvite convite={convite} /> : null}
+            </div>
+          </div>
+        ) : null}
         {canal ? (
           <nav aria-label="Filtrar as conversas" className="flex flex-wrap gap-2">
             {CONVERSA_FILTROS.map((f) => (
               <Link
                 key={f}
-                href={conversasHref({ canal: canal.slug, filtro: f })}
+                href={conversasHref({ canal: canal.slug, filtro: f, origem })}
                 prefetch={false}
                 scroll={false}
                 aria-current={f === filtro ? 'page' : undefined}
@@ -351,7 +392,7 @@ function ListaDoCanal({
         />
       ) : pagina?.state !== 'ok' ? (
         <div className="border-border border-t py-5">
-          <NaoDeuParaLer>As conversas deste canal voltam quando a leitura der certo.</NaoDeuParaLer>
+          <NaoDeuParaLer>Tente abrir este canal novamente ou escolha outro assunto.</NaoDeuParaLer>
         </div>
       ) : conversas.length === 0 ? (
         <Vazio
@@ -361,20 +402,14 @@ function ListaDoCanal({
           titulo={VAZIO[filtro]}
           texto={
             filtro === 'recentes'
-              ? 'Quando alguém abrir uma conversa, ela aparece aqui.'
+              ? publicarHref
+                ? 'Você pode abrir a primeira conversa ou conhecer outro canal.'
+                : 'Quando houver uma publicação, ela aparecerá aqui.'
               : 'As outras conversas do canal continuam em Recentes.'
           }
         />
       ) : (
         <>
-          <div
-            aria-hidden="true"
-            className="grid grid-cols-[minmax(0,1fr)_6.1rem_8.3rem] gap-4 px-1 pb-2 font-extrabold text-[0.7rem] text-muted-foreground uppercase tracking-[0.06em] max-md:hidden"
-          >
-            <span>Conversa</span>
-            <span>Respostas</span>
-            <span>Última atividade</span>
-          </div>
           <ol className="m-0 list-none p-0">
             {conversas.map((conversa) => (
               <LinhaDaConversa
@@ -421,9 +456,9 @@ function LinhaDaConversa({
       <Link
         href={conversaHref(conversa.id)}
         prefetch={false}
-        className="grid items-center gap-x-4 gap-y-1 px-1 py-3.5 text-foreground no-underline hover:bg-(--chao) md:grid-cols-[minmax(0,1fr)_6.1rem_8.3rem]"
+        className="block rounded-lg px-1 py-3.5 text-foreground no-underline hover:bg-(--chao) [overflow-wrap:anywhere]"
       >
-        <span className="flex min-w-0 flex-col gap-0.5">
+        <span className="flex min-w-0 flex-col gap-1.5">
           <strong className="break-words font-extrabold">{conversa.title}</strong>
           <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[0.85rem] text-muted-foreground">
             <span>{autor.nome}</span>
@@ -438,18 +473,20 @@ function LinhaDaConversa({
             {conversa.pending ? (
               <span className="sz-tag sz-tag-atencao">Aguardando aprovação</span>
             ) : null}
-            <span className="md:hidden">
-              · {respostasTexto(conversa.commentCount)} · {quando}
+            <span aria-hidden>·</span>
+            <span
+              className={
+                conversa.commentCount === 0 ? 'font-extrabold text-(--parte-comunidade)' : undefined
+              }
+            >
+              {conversa.commentCount ? respostasTexto(conversa.commentCount) : 'Sem resposta'}
+            </span>
+            <span aria-hidden>·</span>
+            <span>
+              <span className="sr-only">Última atividade: </span>
+              {quando}
             </span>
           </span>
-        </span>
-        <span className="font-bold max-md:hidden">
-          {conversa.commentCount}
-          <span className="sr-only"> {conversa.commentCount === 1 ? 'resposta' : 'respostas'}</span>
-        </span>
-        <span className="text-[0.85rem] text-muted-foreground max-md:hidden">
-          <span className="sr-only">Última atividade: </span>
-          {quando}
         </span>
       </Link>
     </li>
@@ -461,17 +498,22 @@ function ConversaNova({
   canais,
   inicial,
   voltar,
+  convite,
   podeParticipar,
   onRecusaDoCombinado,
 }: {
   canais: readonly HubChannelView[]
   inicial: HubChannelView
   voltar: string
+  convite: ConviteComunidade | null
   podeParticipar: boolean
   onRecusaDoCombinado: () => void
 }) {
   const router = useRouter()
   const [canalId, setCanalId] = useState(inicial.id)
+  const canal = canais.find((c) => c.id === canalId)
+  const assunto = canal ? assuntoDoCanal(canal.slug) : null
+  const pergunta = convite && canal?.slug === convite.canal ? convite.pergunta : assunto?.pergunta
   const [titulo, setTitulo] = useState('')
   const [texto, setTexto] = useState('')
   const [enviando, setEnviando] = useState(false)
@@ -479,11 +521,12 @@ function ConversaNova({
   const ids = { canal: useId(), titulo: useId(), texto: useId(), regra: useId() }
 
   useEffect(() => {
-    document.getElementById(ids.titulo)?.focus()
+    if (window.matchMedia('(min-width: 64rem)').matches)
+      document.getElementById(ids.titulo)?.focus()
   }, [ids.titulo])
 
   async function publicar() {
-    if (!podeParticipar || enviando) return
+    if (!canal || !podeParticipar || enviando) return
     if (!titulo.trim() || !texto.trim()) {
       setErro('Escreva o título e a mensagem.')
       return
@@ -525,9 +568,9 @@ function ConversaNova({
       </h2>
       {!podeParticipar ? (
         <p role="note" className="m-0 rounded-2xl bg-(--parte-comunidade-suave) p-4">
-          Para publicar, aceite os combinados ao lado.{' '}
-          <a href="#combinados" className="sz-link">
-            Ler os combinados
+          Você já pode escrever.{' '}
+          <a href="#combinados" className="sz-link inline-flex min-h-11 items-center">
+            Ler os combinados para publicar
           </a>
         </p>
       ) : null}
@@ -537,7 +580,8 @@ function ConversaNova({
           id={ids.canal}
           value={canalId}
           onChange={(event) => setCanalId(event.target.value)}
-          className="min-h-11 rounded-xl border-[1.5px] border-(--linha-forte) bg-card px-3 font-semibold"
+          disabled={enviando}
+          className="min-h-11 min-w-0 w-full rounded-xl border-[1.5px] border-(--linha-forte) bg-card px-3 font-semibold"
         >
           {canais.map((c) => (
             <option key={c.id} value={c.id}>
@@ -546,12 +590,30 @@ function ConversaNova({
           ))}
         </select>
       </label>
+      {pergunta && !titulo.trim() ? (
+        <div className="flex flex-col items-start gap-1 rounded-xl p-4 bg-(--parte-comunidade-suave)">
+          <b className="text-(--parte-comunidade) text-[0.9rem]">Uma ideia de pergunta</b>
+          <p>{pergunta}</p>
+          <button
+            type="button"
+            className="sz-btn-outline mt-1 min-h-11"
+            onClick={() => {
+              setTitulo(pergunta)
+              document.getElementById(ids.texto)?.focus()
+            }}
+          >
+            Usar como título
+          </button>
+        </div>
+      ) : null}
       <label htmlFor={ids.titulo} className="flex flex-col gap-1.5 font-bold">
         Título
         <input
           id={ids.titulo}
           value={titulo}
           maxLength={300}
+          disabled={enviando}
+          placeholder="O que você gostaria de perguntar?"
           onChange={(event) => setTitulo(event.target.value)}
           className="min-h-11 rounded-xl border-[1.5px] border-(--linha-forte) bg-card px-3.5 font-semibold"
         />
@@ -567,10 +629,16 @@ function ConversaNova({
           id={ids.texto}
           value={texto}
           aria-describedby={ids.regra}
+          disabled={enviando}
+          maxLength={50000}
+          placeholder={assunto?.dica ?? 'O que você tentou? O que gostaria de saber?'}
           onChange={(event) => setTexto(event.target.value)}
           className="min-h-[8rem] resize-y rounded-xl border-[1.5px] border-(--linha-forte) bg-card px-3.5 py-3 font-semibold"
         />
       </div>
+      {canal?.requiresApproval ? (
+        <p role="note">A equipe vai revisar sua conversa antes que ela apareça no canal.</p>
+      ) : null}
       {erro ? (
         <p role="alert" className="m-0 text-(--erro)">
           {erro}
@@ -583,7 +651,7 @@ function ConversaNova({
         <button
           type="button"
           onClick={() => void publicar()}
-          disabled={!podeParticipar || enviando}
+          disabled={!canal || !podeParticipar || enviando}
           className={BOTAO_DA_PARTE}
         >
           {enviando ? 'Publicando…' : 'Publicar conversa'}

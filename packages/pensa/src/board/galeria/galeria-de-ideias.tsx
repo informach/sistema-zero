@@ -200,7 +200,12 @@ export function GaleriaDeIdeias({
           icone: Plus,
           nome: faisca ? 'Nova ideia' : 'Do começo',
           frase: faisca ? 'Conte uma história em cinco partes' : 'Três quadros: começo, meio e fim',
-          arte: <TresQuadros quadros={TRES_VAZIOS} />,
+          arte:
+            explorador && adapter.galleryArt ? (
+              <img className="pz-inicio-vazio" src={adapter.galleryArt.blank} alt="" />
+            ) : (
+              <TresQuadros quadros={TRES_VAZIOS} />
+            ),
           aoEscolher: novaIdeia,
         },
         {
@@ -208,18 +213,22 @@ export function GaleriaDeIdeias({
           icone: Copy,
           nome: faisca ? 'Começar de uma história' : 'Mudar uma pronta',
           frase: faisca ? 'Uma história pronta para mudar' : 'A história já tem começo',
-          arte: HISTORIAS_DE_MOSTRA.map((mostra, i) => {
-            const { id, quem, onde } = HISTORIAS_DO_EXPLORADOR[i] ?? {
-              id: i,
-              quem: null,
-              onde: null,
-            }
-            return faisca ? (
-              <CapaDaHistoria key={id} quem={quem} onde={onde} />
-            ) : (
-              <TresQuadros key={id} quadros={mostra} />
-            )
-          }),
+          arte: adapter.galleryArt
+            ? adapter.galleryArt[faisca ? 'faisca' : 'explorador'].map((src) => (
+                <img key={src} src={src} alt="" />
+              ))
+            : HISTORIAS_DE_MOSTRA.map((mostra, i) => {
+                const { id, quem, onde } = HISTORIAS_DO_EXPLORADOR[i] ?? {
+                  id: i,
+                  quem: null,
+                  onde: null,
+                }
+                return faisca ? (
+                  <CapaDaHistoria key={id} quem={quem} onde={onde} />
+                ) : (
+                  <TresQuadros key={id} quadros={mostra} />
+                )
+              }),
           claro: true,
           aoEscolher: () => setEscolhendo(true),
         },

@@ -1,0 +1,437 @@
+{
+  "aula": 7,
+  "titulo": "Dados sob cuidado",
+  "manifesto": "cursos/computacao/aula-7.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] O grêmio quer saber que horário de intervalo a escola prefere, e o Dedé fez um formulário. [playful] Pedi tudo, vai que um dia precisa. [engaging, energetic, conversational voice] Ele pede nome completo, turma, celular, perfil na rede social e, no fim, a pergunta do horário. [curious] Só que quase nenhum desses dados serve. Cada dado pessoal guardado é mais uma coisa para proteger e mais um jeito de alguém ser exposto. A Lei Geral de Proteção de Dados, a LGPD, pede isso: coletar só o que a finalidade precisa e guardar só enquanto for preciso. [interested, animated voice] Para contar os votos, que campo é necessário? [short pause] [pleased, lively voice] A pergunta do horário. O resto pode sair. [thoughtful] Terminada a votação, por quanto tempo faz sentido guardar as respostas? E quem pode abrir a planilha enquanto isso? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai decidir o que o painel da horta guarda.",
+      "cena": {
+        "clipe": "computacao-visionario-a07-p01",
+        "aula": 7,
+        "titulo": "Só o que a finalidade pede",
+        "duracaoEstimadaS": 67,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "cenario": "patio-da-escola",
+        "objetos": [
+          "formulario-do-gremio",
+          "campos-pessoais",
+          "pergunta-do-horario",
+          "dados-a-proteger",
+          "cartao-da-lgpd",
+          "planilha-guardada",
+          "contador-da-horta"
+        ],
+        "planos": [
+          {
+            "ancora": "O grêmio quer saber que horário de intervalo a escola prefere,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Pedi tudo, vai que um dia precisa.",
+            "plano": "proximo",
+            "alvo": "dede-visionario"
+          },
+          {
+            "ancora": "Ele pede nome completo, turma, celular, perfil na rede social",
+            "plano": "detalhe",
+            "alvo": "campos-pessoais"
+          },
+          {
+            "ancora": "quase nenhum desses dados serve.",
+            "plano": "detalhe",
+            "alvo": "pergunta-do-horario"
+          },
+          {
+            "ancora": "Cada dado pessoal guardado é mais uma coisa para proteger",
+            "plano": "detalhe",
+            "alvo": "dados-a-proteger"
+          },
+          {
+            "ancora": "A Lei Geral de Proteção de Dados, a LGPD,",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "que campo é necessário?",
+            "plano": "detalhe",
+            "alvo": "campos-pessoais"
+          },
+          {
+            "ancora": "A pergunta do horário.",
+            "plano": "detalhe",
+            "alvo": "pergunta-do-horario"
+          },
+          {
+            "ancora": "Terminada a votação, por quanto tempo faz sentido guardar as respostas?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O grêmio quer saber que horário de intervalo a escola prefere,",
+            "alvo": "formulario-do-gremio",
+            "mecanismo": "aparecer",
+            "detalhe": "Pátio da escola no intervalo: uma mesa do grêmio com um cartaz de votação; o Dedé mostra o formulário no celular para a Debinha"
+          },
+          {
+            "ancora": "O grêmio quer saber que horário de intervalo a escola prefere,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O grêmio quer saber que horário de intervalo a escola prefere,",
+            "alvo": "dede-visionario",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O grêmio quer saber que horário de intervalo a escola prefere,",
+            "alvo": "debinha-visionario",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "Pedi tudo, vai que um dia precisa.",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "expressao": "satisfeita",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Ele pede nome completo, turma, celular, perfil na rede social",
+            "alvo": "campos-pessoais",
+            "mecanismo": "contar",
+            "detalhe": "O formulário em tela grande, com cinco campos em linhas cinza; cada campo acende quando é dito, sem nenhum dado preenchido"
+          },
+          {
+            "ancora": "Ele pede nome completo, turma, celular, perfil na rede social",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "quase nenhum desses dados serve.",
+            "alvo": "pergunta-do-horario",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Um contorno vai da pergunta do horário até o cartaz de contagem de votos; os outros campos ficam parados, sem marca"
+          },
+          {
+            "ancora": "quase nenhum desses dados serve.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Cada dado pessoal guardado é mais uma coisa para proteger",
+            "alvo": "dados-a-proteger",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado de cada campo pessoal aparece um pequeno cofre, um por campo"
+          },
+          {
+            "ancora": "Cada dado pessoal guardado é mais uma coisa para proteger",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A Lei Geral de Proteção de Dados, a LGPD,",
+            "alvo": "cartao-da-lgpd",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado de um cartão com dois ícones, um alvo para finalidade e uma ampulheta para o tempo de guarda"
+          },
+          {
+            "ancora": "A Lei Geral de Proteção de Dados, a LGPD,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "que campo é necessário?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "que campo é necessário?",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A pergunta do horário.",
+            "alvo": "pergunta-do-horario",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Os quatro campos pessoais ficam esmaecidos, com textura de rascunho; a pergunta do horário continua acesa"
+          },
+          {
+            "ancora": "A pergunta do horário.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A pergunta do horário.",
+            "alvo": "dede-visionario",
+            "pose": "comemorar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Terminada a votação, por quanto tempo faz sentido guardar as respostas?",
+            "alvo": "planilha-guardada",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "Uma planilha de respostas com uma ampulheta vazia ao lado, pulsando, e uma fechadura sem chave; nada se decide"
+          },
+          {
+            "ancora": "Terminada a votação, por quanto tempo faz sentido guardar as respostas? E quem pode abrir a planilha enquanto isso?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "contador-da-horta",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, o painel da horta com um contador de visitas zerado e um calendário de semanas"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a planilha com a ampulheta vazia e a fechadura sem chave e, ao fundo, o contador de visitas da horta zerado; Helena em escuta"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[curious] O Dedé está procurando o primeiro emprego e recebeu uma mensagem: vaga de jovem aprendiz, salário ótimo, começa amanhã. Para garantir a vaga, é só mandar foto do documento e o código que chegou por SMS. [interested, animated voice] Uma empresa precisa desse código para contratar alguém? [short pause] [pleased, lively voice] Não. Esse código é a chave da sua conta, e quem pede é quem quer entrar nela. [engaging, energetic, conversational voice] E aí, Zappy? [playful] E se a vaga for de verdade e eu perder a chance? [reassuring, encouraging voice] Uma vaga real continua real depois que você confere. O caminho é parar, não mandar nada, procurar a empresa pelo canal oficial e contar a um adulto de confiança, que ajuda a denunciar. [thoughtful] Por que mandar o print da conversa no grupo da turma pode piorar as coisas? [short pause] [upbeat, encouraging voice] Agora é a sua vez: conte as visitas do painel sem identificar ninguém e, depois, responda a um pedido estranho.",
+      "cena": {
+        "clipe": "computacao-visionario-a07-p02",
+        "aula": 7,
+        "titulo": "Uma vaga que pede demais",
+        "duracaoEstimadaS": 67,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "zappy"
+        ],
+        "cenario": "quarto-do-dede",
+        "objetos": [
+          "mensagem-da-vaga",
+          "pedido-do-codigo",
+          "chave-da-conta",
+          "canal-oficial",
+          "adulto-de-confianca",
+          "print-no-grupo",
+          "pedido-da-horta"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé está procurando o primeiro emprego",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "é só mandar foto do documento e o código que chegou por SMS.",
+            "plano": "detalhe",
+            "alvo": "pedido-do-codigo"
+          },
+          {
+            "ancora": "Uma empresa precisa desse código para contratar alguém?",
+            "plano": "detalhe",
+            "alvo": "pedido-do-codigo"
+          },
+          {
+            "ancora": "Esse código é a chave da sua conta,",
+            "plano": "detalhe",
+            "alvo": "chave-da-conta"
+          },
+          {
+            "ancora": "E aí, Zappy?",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "E se a vaga for de verdade e eu perder a chance?",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "O caminho é parar, não mandar nada,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Por que mandar o print da conversa no grupo da turma pode piorar as coisas?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé está procurando o primeiro emprego",
+            "alvo": "mensagem-da-vaga",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé à noite: ele na cama com o celular; na tela, uma conversa com um perfil sem rosto e balões cinza, com só a palavra \"vaga\" legível"
+          },
+          {
+            "ancora": "O Dedé está procurando o primeiro emprego",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé está procurando o primeiro emprego",
+            "alvo": "dede-visionario",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "é só mandar foto do documento e o código que chegou por SMS.",
+            "alvo": "pedido-do-codigo",
+            "mecanismo": "aparecer",
+            "detalhe": "Dois pedidos aparecem na conversa, com ícones: um documento e um código de seis casas, todas escondidas"
+          },
+          {
+            "ancora": "é só mandar foto do documento e o código que chegou por SMS.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "é só mandar foto do documento e o código que chegou por SMS.",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Uma empresa precisa desse código para contratar alguém?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Uma empresa precisa desse código para contratar alguém?",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Esse código é a chave da sua conta,",
+            "alvo": "chave-da-conta",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O código vira uma chave, e a chave encaixa numa porta com o ícone de conta; a mão do perfil sem rosto se estica para ela e para no ar"
+          },
+          {
+            "ancora": "Esse código é a chave da sua conta,",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Esse código é a chave da sua conta,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Esse código é a chave da sua conta,",
+            "alvo": "dede-visionario",
+            "pose": "surpresa",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "E aí, Zappy?",
+            "alvo": "zappy",
+            "mecanismo": "aparecer",
+            "detalhe": "O Zappy aparece no canto da cena, longe do celular, coçando a cabeça"
+          },
+          {
+            "ancora": "E aí, Zappy?",
+            "alvo": "zappy",
+            "pose": "pensando",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "E aí, Zappy?",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "E se a vaga for de verdade e eu perder a chance?",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "E se a vaga for de verdade e eu perder a chance?",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "O caminho é parar, não mandar nada,",
+            "alvo": "canal-oficial",
+            "mecanismo": "contar",
+            "detalhe": "Três passos acendem em sequência, com ícones: a mão espalmada de parar, o site oficial da empresa num navegador genérico e um adulto em silhueta ao lado do Dedé"
+          },
+          {
+            "ancora": "O caminho é parar, não mandar nada,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "O caminho é parar, não mandar nada,",
+            "alvo": "zappy",
+            "pose": "alivio",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Por que mandar o print da conversa no grupo da turma pode piorar as coisas?",
+            "alvo": "print-no-grupo",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "Um print da conversa, com balões cinza, parado diante de um grupo de turma com muitas silhuetas; nada é enviado, e o Zappy sai pelo canto"
+          },
+          {
+            "ancora": "Por que mandar o print da conversa no grupo da turma pode piorar as coisas?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "pedido-da-horta",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, o contador de visitas da horta e uma janela de pedido de permissão, sem texto legível"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "o print parado diante do grupo da turma e, ao fundo, o contador e a janela de permissão da horta; Helena em escuta"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

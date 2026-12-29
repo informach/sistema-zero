@@ -1,0 +1,390 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-realizador",
+  "lessonSlug": "educacao-financeira-realizador-aula-11",
+  "title": "Emissores e proteções",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Quem recebe o empréstimo?\n\nSeguir o dinheiro até o emissor de cada título, separar o distribuidor do emissor e o credor do sócio e calcular a exposição da carteira a um emissor.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a11-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Proteção tem cobertura e limite\n\nReconhecer o que o FGC cobre e o que fica fora, aplicar o limite por titular e conglomerado somando os valores do mesmo grupo e reconhecer o teto total por pessoa.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a11-p02\n\nAntes do Faça você, mostre Investimentos no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNo simulador, vou manter o produto e variar o evento. O que acontece com o emissor e o que acontece com o preço são riscos diferentes.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nO banco que emite um título pode usar outra instituição para distribuí-lo. Um garantidor cobre determinados eventos. Já a Previc fiscaliza as entidades fechadas de previdência complementar, como fundos de pensão."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Teste uma previsão, confira o quadro e calcule o efeito de uma mudança. Consulte o exemplo e a calculadora quando quiser. Use apenas os dados do caso. Depois dos dois casos, faça “A cobertura depende do evento” e depois “Supervisão ou cobertura?” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Carteira com CDB, RDC e debêntures, todos na mesma plataforma. Toque numa peça e depois no espaço dela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Associe cada título ao seu emissor.",
+                "hints": [
+                  "O canal de compra pode ser o mesmo. Identifique quem deve pagar cada título.",
+                  "Depois da troca, quanto fica no RDC? E o total da carteira, mudou?",
+                  "Distinga título de dívida de participação societária."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 21,
+                  "depois": "Qual afirmação descreve a posição na empresa?",
+                  "apoio": "Se dois títulos de um banco somam R$ 300 numa carteira de R$ 600, a exposição ao banco é de 50%, mesmo que os títulos tenham sido comprados em canais diferentes.",
+                  "titulo": "A mesma corretora",
+                  "consulta": "Uma carteira fictícia tem R$ 500 em CDB, R$ 300 em RDC e R$ 200 em debêntures. A mesma plataforma distribui os três produtos.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["RDC", "Debênture", "CDB"],
+                    "alvos": ["Banco", "Cooperativa", "Empresa"]
+                  },
+                  "respostas": [
+                    "Comprar a debênture dá direito a voto como acionista.",
+                    "A pessoa é credora da empresa e depende de sua capacidade de pagar.",
+                    "A corretora assume automaticamente a dívida."
+                  ],
+                  "leituras": [
+                    "Uma carteira fictícia tem R$ 500 em CDB, R$ 300 em RDC e R$ 200 em debêntures. A mesma plataforma distribui os três produtos. Destinos. Banco, Cooperativa, Empresa. Peças. RDC, Debênture, CDB.",
+                    "Opção 1. Comprar a debênture dá direito a voto como acionista. Opção 2. A pessoa é credora da empresa e depende de sua capacidade de pagar. Opção 3. A corretora assume automaticamente a dívida."
+                  ],
+                  "previsao": {
+                    "pergunta": "O banco responde por metade da carteira?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se R$ 120 do CDB forem realocados para o RDC, qual será a participação da cooperativa no total em %?",
+                    "unidade": "%",
+                    "modelo": "Participação em % = novo valor do RDC ÷ total da carteira × 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 21,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 1,
+                  "previsao": 0,
+                  "revisao": 4200,
+                  "variacao": "Teste a sua participação: aplique-a ao total da carteira. Dá o valor que ficou no RDC depois da troca?",
+                  "ajuste": "Leia os três destinos: banco, cooperativa e empresa. Que tipo de instituição emite cada título?",
+                  "tente": "Distinga título de dívida de participação societária.",
+                  "explanation": "O CDB começa com R$ 500 dos R$ 1.000. Depois da troca, o RDC soma R$ 420, ou 42%. O emissor da debênture continua devendo conforme o contrato."
+                }
+              },
+              "desafio": "Dois produtos têm nomes comerciais diferentes. Qual informação do emissor precisa ser verificada antes de aplicar os limites do enunciado?",
+              "percursoRealizador": "2-11"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Valores em milhares: no grupo A, um CDB e um RDB; no grupo B, um CDB. Limite de 250 por grupo. Toque numa peça e depois no espaço dela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Some por conglomerado e depois aplique cada limite.",
+                "hints": [
+                  "Em cada grupo, some os valores antes de comparar com o limite.",
+                  "Quanto os limites dos grupos cobririam? E quanto o teto restante permite?",
+                  "Verifique o histórico de pagamentos da garantia dentro da janela considerada."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 22,
+                  "depois": "Que informação adicional mudou a cobertura?",
+                  "apoio": "Em um exemplo com limite de 100 por grupo, dois saldos de 70 e 50 no mesmo grupo somam 120. O excedente é 20. Confira ainda se existe teto global disponível.",
+                  "titulo": "Limites e histórico",
+                  "consulta": "Em milhares de reais, uma pessoa tem CDB de 160 e RDB de 130 no grupo A, e CDB de 180 no B. Valores com juros, elegíveis ao FGC. Use limite de 250 por grupo e teto global livre.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["430 mil", "40 mil", "290 mil", "470 mil"],
+                    "alvos": [
+                      "Total no grupo A",
+                      "Dentro dos limites de A e B",
+                      "Excedente sem cobertura"
+                    ]
+                  },
+                  "respostas": [
+                    "A quantidade de contas abertas.",
+                    "O uso de uma segunda corretora.",
+                    "O teto global remanescente no período."
+                  ],
+                  "leituras": [
+                    "Em milhares de reais, uma pessoa tem CDB de 160 e RDB de 130 no grupo A, e CDB de 180 no B. Valores com juros, elegíveis ao FGC. Use limite de 250 por grupo e teto global livre. Destinos. Total no grupo A, Dentro dos limites de A e B, Excedente sem cobertura. Peças. 430 mil, 40 mil, 290 mil, 470 mil.",
+                    "Opção 1. A quantidade de contas abertas. Opção 2. O uso de uma segunda corretora. Opção 3. O teto global remanescente no período."
+                  ],
+                  "previsao": {
+                    "pergunta": "O limite por grupo cobre os 470 mil?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se restarem só 300 mil de teto global para esses pagamentos, quanto ficará sem cobertura, em milhares de reais?",
+                    "unidade": "mil R$",
+                    "modelo": "Excedente = total elegível − menor valor entre teto restante e soma dos limites aplicáveis."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 22,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "revisao": 17000,
+                  "variacao": "Teste o seu valor: some-o ao teto restante. Deve dar o total das três aplicações.",
+                  "ajuste": "O que fica dentro dos limites mais o excedente precisa dar o total aplicado. O seu quadro fecha assim?",
+                  "tente": "Verifique o histórico de pagamentos da garantia dentro da janela considerada.",
+                  "explanation": "A soma inicial dos limites aplicáveis é de R$ 430 mil e sobram R$ 40 mil. Com apenas R$ 300 mil de teto restante, R$ 170 mil ficam de fora. As regras do FGCoop são próprias."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "A cobertura depende do evento",
+              "rever": "Confira a mensagem do mesmo produto nos dois eventos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Selecione CDB elegível e Emissor quebra. Compare os testes antes de concluir.",
+                "hints": ["Confira a mensagem do mesmo produto nos dois eventos."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-1-11-3",
+                  "band": "realizador",
+                  "title": "A cobertura depende do evento",
+                  "goal": "Selecione CDB elegível e Emissor quebra. Compare os testes antes de concluir.",
+                  "help": "Confira a mensagem do mesmo produto nos dois eventos.",
+                  "apps": ["Investimentos"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que você precisa conferir antes de considerar uma cobertura?",
+                      "choices": [
+                        "Produto, evento e limites aplicáveis",
+                        "Só o nome da instituição"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Investimentos",
+                      "say": "Selecione CDB elegível e Emissor quebra. Use Testar.",
+                      "tip": "Confira a mensagem do mesmo produto nos dois eventos.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Investimentos",
+                      "say": "Mantenha o produto e escolha Preço cai. Use Testar.",
+                      "tip": "Confira a mensagem do mesmo produto nos dois eventos.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Confira a mensagem do mesmo produto nos dois eventos.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "garantia"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-1-11-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:0,0",
+                      "accept": ["sim"],
+                      "hint": "Selecione CDB elegível e Emissor quebra."
+                    },
+                    {
+                      "key": "ensaio:0,1",
+                      "accept": ["sim"],
+                      "hint": "Mantenha o produto e escolha Preço cai."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Produto, evento e limites aplicáveis"],
+                      "hint": "Confira a mensagem do mesmo produto nos dois eventos."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "0,0"],
+                    ["ensaiar", "0,1"],
+                    ["campo:fim", "Produto, evento e limites aplicáveis"]
+                  ],
+                  "explanation": "O exemplo diferencia risco do emissor de oscilação de preço."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Supervisão ou cobertura?",
+              "rever": "Identifique a função pedida antes de escolher a instituição.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Troque para fundo de pensão fechado. Selecione a pergunta sobre fiscalização e encaminhe ao órgão adequado.",
+                "hints": ["Identifique a função pedida antes de escolher a instituição."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-1-11-4",
+                  "band": "realizador",
+                  "title": "Supervisão ou cobertura?",
+                  "goal": "Troque para fundo de pensão fechado. Selecione a pergunta sobre fiscalização e encaminhe ao órgão adequado.",
+                  "help": "Identifique a função pedida antes de escolher a instituição.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Qual a atribuição da Previc neste caso?",
+                      "choices": [
+                        "Supervisionar a entidade fechada",
+                        "Garantir a rentabilidade prometida"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Identifique a função pedida antes de escolher a instituição.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Troque para fundo de pensão fechado. Selecione a pergunta sobre fiscalização e encaminhe ao órgão adequado. Salve a revisão.",
+                      "tip": "Identifique a função pedida antes de escolher a instituição.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Qual a atribuição da Previc neste caso?",
+                      "tip": "Identifique a função pedida antes de escolher a instituição.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "previdencia"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-1-11-4",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Identifique a função pedida antes de escolher a instituição."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Supervisionar a entidade fechada"],
+                      "hint": "Identifique a função pedida antes de escolher a instituição."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[0,0,0],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[1,1,3],\"texto\":\"\"}"],
+                    ["campo:fim", "Supervisionar a entidade fechada"]
+                  ],
+                  "explanation": "Supervisionar a entidade fechada. Identifique a função pedida antes de escolher a instituição."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Quem recebe o empréstimo?",
+      "objective": "Seguir o dinheiro até o emissor de cada título, separar o distribuidor do emissor e o credor do sócio e calcular a exposição da carteira a um emissor.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Proteção tem cobertura e limite",
+      "objective": "Reconhecer o que o FGC cobre e o que fica fora, aplicar o limite por titular e conglomerado somando os valores do mesmo grupo e reconhecer o teto total por pessoa.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Identificar a obrigação do emissor e calcular a parcela que excede os limites da cobertura.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2", "faca-voce-explorar", "faca-voce-aplicar"]
+}

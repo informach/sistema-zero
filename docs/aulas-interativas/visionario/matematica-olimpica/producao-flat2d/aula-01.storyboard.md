@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/01-contar-e-comparar.roteiro
 
 ## Clipe video-1-ideia · Uma regra para quaisquer cartas
 
-Duração estimada: 148 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Zappy · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`
+Duração estimada: 146 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Zappy · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -35,7 +35,7 @@ Duração estimada: 148 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 
 ## Clipe video-1-ideia-1 · A carta que aumenta um
 
-Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vis
 
 ## Clipe video-1-conferir · Prova ou contraexemplo: o maior número par
 
-Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 89 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

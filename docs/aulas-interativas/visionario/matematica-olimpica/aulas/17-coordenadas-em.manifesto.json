@@ -50,7 +50,7 @@
                   "plano": ["Andar até B", "Os dois lados", "A reta AB"],
                   "tema": "#b5470a",
                   "previsao": {
-                    "pergunta": "A reta AB fica mais perto de 36 + 27 = 63 ou de 36, o maior lado?",
+                    "pergunta": "De A = (0, 0) a B = (36, 27), a distância em linha reta fica mais perto de 63 ou de 36?",
                     "opcoes": ["Mais perto de 63", "Mais perto de 36"]
                   },
                   "fronteira": {

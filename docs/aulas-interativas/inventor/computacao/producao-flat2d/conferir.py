@@ -8,7 +8,7 @@ Confere que:
 - toda citação do Na tela existe na fala da mesma parte;
 - a fala dos roteiros é a do aulas-inventor.elevenlabs.txt, com as mesmas tags, separadas por [long pause];
 - a história de cada momento no manifesto é a fala do vídeo sem tags (com as falas do Zappy, do
-  Dedé e da Debinha entre aspas e sem a apresentação do curso), com o mesmo título;
+  Dedé e da Debinha entre aspas e sem a abertura e o convite final), com o mesmo título;
 - o arquivo do Zappy da atividade reúne, na ordem, os textos que a atividade lê, e os lotes dos
   vídeos (zappy-videos, dede-videos, debinha-videos) reúnem as falas de cada um no cenas.json;
 - o Zappy, o Dedé e a Debinha seguem o contrato (zappy_no_video.py): o Zappy entra no máximo em um
@@ -93,8 +93,13 @@ for c in clipes:
     if '—' in c['fala'] or '–' in c['fala']:
         falha(f"{c['id']}: travessão na fala")
     fim = limpa(c['fala'])
-    if c['id'].endswith('-p01') and 'Guarde essa ideia' not in fim:
+    fecho = limpa(c['fala'].rsplit('[short pause]', 1)[-1]).strip()
+    if c['id'].endswith('-p01') and (
+        len(fecho.split()) < 5 or not fecho.endswith('.') or 'Agora é a sua vez' in fim
+    ):
         falha(f"{c['id']}: o primeiro vídeo precisa terminar guardando a ideia, sem mandar fazer a atividade")
+    if c['id'].endswith('-p02') and not fecho.partition('Agora é a sua vez:')[0].strip():
+        falha(f"{c['id']}: falta conferir a hipótese antes de chamar para a prática")
     if c['id'].endswith('-p02') and 'Agora é a sua vez:' not in fim:
         falha(f"{c['id']}: o segundo vídeo precisa terminar no convite para os dois momentos")
     if '[short pause]' not in c['fala']:
@@ -128,11 +133,11 @@ for arquivo, texto in lotes(cenas['clipes']).items():
 
 
 def historia(cid: str, fala: str) -> str:
-    """Na página, as falas do Zappy, do Dedé e da Debinha vão entre aspas, sem a apresentação do curso."""
+    """Na página, as falas do Zappy, do Dedé e da Debinha vão entre aspas, sem a abertura e o convite final."""
     texto = limpa(fala)
     for _, f in falas_do_clipe.get(cid, []):
         texto = texto.replace(f, f'“{f}”')
-    return texto.split('Vamos começar? ', 1)[-1]
+    return texto.split('Vamos começar? ', 1)[-1].partition('Agora é a sua vez:')[0].rstrip()
 
 
 # Manifestos e Zappy da atividade.

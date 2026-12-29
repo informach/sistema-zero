@@ -1,12 +1,12 @@
 # Aula 21 · Argumentos com quantificadores e conectivos
 
-Tirar de uma regra “para todo” a conclusão que ela garante para um elemento do grupo, derrubar um “para todo” com um único contraexemplo e mostrar que uma implicação não vale ao contrário, achando um caso que respeita a regra e quebra a volta. · Faça você: Comece pelo plano: toque na placa e leia a regra. Previsão antes de começar: A regra fala de todo triângulo. Ela diz algo dos quadrados? Depois do acerto, o teste da fronteira. Depois, outro caso: Um cartão é liso. Precisa ser quadrado? Monte cartões e teste a regra. · Plano do jogo: Ler a regra · Olhar o cartão · Concluir · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (prova ou contraexemplo, que fecha a aula).
+Tirar de uma regra “para todo” a conclusão que ela garante para um elemento do grupo, derrubar um “para todo” com um único contraexemplo e mostrar que uma implicação não vale ao contrário, achando um caso que respeita a regra e quebra a volta. · Faça você: Comece pelo plano: toque na placa e leia a regra. Previsão antes de começar: Uma regra descreve a textura de todos os triângulos. Ela determina a textura dos quadrados? Depois do acerto, o teste da fronteira. Depois, outro caso: Um cartão é liso. Precisa ser quadrado? Monte cartões e teste a regra. · Plano do jogo: Ler a regra · Olhar o cartão · Concluir · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (prova ou contraexemplo, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/21-logica-em.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-21-ideia · O regulamento da feira de ciências
 
-Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário, Zappy · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário, Zappy · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 
 ## Clipe video-21-conferir · Prova ou contraexemplo: o livro da biblioteca
 
-Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

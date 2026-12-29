@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/43-coordenadas-em.roteiro.md
 
 ## Clipe video-43-ideia · A origem que facilita a conta
 
-Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`
+Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-43-conferir · Conferir a solução: a fórmula com a origem no lugar errado
 
-Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `mesa-de-estudo` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 90 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `mesa-de-estudo` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -62,7 +62,7 @@ Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 4 | “É a linha dois.” | detalhe | A linha 2 ganha contorno; ao lado, a reta da origem até (4, 6) aparece em cinza, com o rótulo “até a origem, não até a torneira”. | Helena `apresentar` (atencao); André `pensar`; Débora `repouso` | linhas 1, 3 e 4 | explicar sem julgar e nomear a condição |
 | 5 | “Com a origem na torneira, o canteiro fica nas diferenças: três para a direita e quatro para cima.” | detalhe | A origem passa para a torneira; o triângulo de lados 3 e 4 aparece, e a reta ganha “5 m”. | só a voz da Helena | linhas | mostrar a conta certa |
 | 6 | “O André reescreveu as linhas dois e três com as diferenças.” | conjunto | O André risca as linhas 2 e 3 e escreve “d = √(3² + 4²) = 5”; a linha 4 vira “Alcança: sobra 1 m”. A Débora confere. | Helena `apresentar` (satisfeita); André `apontar-d`; Débora `repouso` | mesa | reescrever com a condição |
-| 7 | “Diga em voz alta: quando a raiz de x ao quadrado mais y ao quadrado dá a distância entre dois pontos?” | medio | A solução reescrita parada, com o triângulo 3, 4, 5 ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 7 | “Pense no seguinte: quando a raiz de x ao quadrado mais y ao quadrado dá a distância entre dois pontos?” | medio | A solução reescrita parada, com o triângulo 3, 4, 5 ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução do André com a linha dois reescrita e o triângulo de lados 3 e 4, parada, enquanto quem assiste diz quando a raiz de x² + y² dá a distância.
 

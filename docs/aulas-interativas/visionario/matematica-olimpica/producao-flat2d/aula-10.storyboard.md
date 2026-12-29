@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/10-inducao.roteiro.md). As �
 
 ## Clipe video-10-ideia · O painel de azulejos
 
-Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, Debinha Visionário, Zappy · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Debinha Visionário `debinha-visionario`
+Duração estimada: 99 s (pela fala, com as pausas) · Elenco: Helena, Debinha Visionário, Zappy · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, Debinha 
 
 ## Clipe video-10-ideia-1 · Duas provas para a pirâmide de latas
 
-Duração estimada: 107 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 106 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Duração estimada: 107 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 
 ## Clipe video-10-conferir · Prova ou contraexemplo: o passo sem a base
 
-Duração estimada: 100 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 97 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

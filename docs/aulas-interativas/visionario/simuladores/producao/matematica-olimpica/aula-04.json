@@ -1,0 +1,575 @@
+{
+  "aula": 4,
+  "titulo": "Razões, proporcionalidade e situações que não são proporcionais",
+  "manifesto": "cursos/matematica-olimpica/04-proporcao.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha organiza a trilha da excursão da turma com o mapa impresso do parque, na escala um para cinco mil. [thoughtful] Ela mediu alguns trechos: um centímetro no mapa, cinquenta metros na trilha; dois centímetros, cem metros. A conjectura: cada centímetro do mapa vale cinco mil centímetros de verdade. [confident, clear, unhurried voice] Escala é razão entre comprimentos: d no mapa sobre d real é um sobre cinco mil. Então d real é k vezes d no mapa, com k igual a cinco mil: a distância real é o comprimento no mapa vezes o número da escala. [curious] Pela razão, quantos metros têm três centímetros do mapa? [short pause] [confident, clear, unhurried voice] Três centímetros dão quinze mil centímetros. Como cem centímetros são um metro, dão cento e cinquenta metros. [curious] Então a área no mapa também multiplica por cinco mil? [thoughtful] Boa pergunta, Zappy. No quadro, a afirmação: na escala, perímetro e área crescem pelo mesmo fator. [confident, clear, unhurried voice] O contorno de um quadrado de um centímetro tem quatro centímetros e vira vinte mil: confirma. Mas a área de um centímetro quadrado vira cinco mil vezes cinco mil, vinte e cinco milhões de centímetros quadrados. [curious] Que condição salva a afirmação? [short pause] [pleased, lively voice] O fator k vale para comprimentos. A área cresce k ao quadrado, porque os dois lados crescem k vezes. [upbeat, encouraging voice] Diga ou escreva quantos metros quadrados tem, de verdade, um quadrado de dois centímetros de lado nesse mapa. [short pause]",
+      "cena": {
+        "clipe": "video-4-ideia",
+        "aula": 4,
+        "titulo": "A escala como razão",
+        "duracaoEstimadaS": 102,
+        "elenco": [
+          "helena",
+          "debinha-visionario",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "mapa-do-parque",
+          "regua",
+          "notacao-escala",
+          "quadrado-no-mapa",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha organiza a trilha da excursão da turma com o mapa impresso do parque, na escala um para cinco mil.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela mediu alguns trechos: um centímetro no mapa, cinquenta metros na trilha; dois centímetros, cem metros.",
+            "plano": "detalhe",
+            "alvo": "mapa-do-parque"
+          },
+          {
+            "ancora": "Diga ou escreva quantos metros quadrados tem, de verdade, um quadrado de dois centímetros de lado nesse mapa.",
+            "plano": "medio",
+            "alvo": "quadro-de-fronteira"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha organiza a trilha da excursão da turma com o mapa impresso do parque, na escala um para cinco mil.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada de projeto; Debinha com o mapa do parque aberto e uma régua; no canto do mapa, “1 : 5000”. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha organiza a trilha da excursão da turma com o mapa impresso do parque, na escala um para cinco mil.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha organiza a trilha da excursão da turma com o mapa impresso do parque, na escala um para cinco mil.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ela mediu alguns trechos: um centímetro no mapa, cinquenta metros na trilha; dois centímetros, cem metros.",
+            "alvo": "mapa-do-parque",
+            "mecanismo": "aparecer",
+            "detalhe": "No mapa, dois trechos medidos com a régua: 1 cm → 50 m e 2 cm → 100 m; embaixo, “1 cm vale 5000 cm?”."
+          },
+          {
+            "ancora": "Escala é razão entre comprimentos: d no mapa sobre d real é um sobre cinco mil.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo do mapa: d_mapa / d_real = 1/5000 e d_real = k · d_mapa, k = 5000; sob cada símbolo, o nome: “no mapa”, “de verdade”, “o número da escala”."
+          },
+          {
+            "ancora": "Pela razão, quantos metros têm três centímetros do mapa?",
+            "alvo": "mapa-do-parque",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Um trecho de 3 cm acende no mapa, sem número."
+          },
+          {
+            "ancora": "Pela razão, quantos metros têm três centímetros do mapa?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Pela razão, quantos metros têm três centímetros do mapa?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Três centímetros dão quinze mil centímetros.",
+            "alvo": "mapa-do-parque",
+            "mecanismo": "troca-estado",
+            "detalhe": "Ao lado do trecho: 3 · 5000 = 15000 cm = 150 m."
+          },
+          {
+            "ancora": "Então a área no mapa também multiplica por cinco mil?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Então a área no mapa também multiplica por cinco mil?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Então a área no mapa também multiplica por cinco mil?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira aparece com as três áreas fixas; na área Afirmação: “Perímetro e área crescem pelo mesmo fator.”"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy.",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "O contorno de um quadrado de um centímetro tem quatro centímetros e vira vinte mil: confirma.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na área Casos: “perímetro: 4 cm → 20 000 cm” com um visto; “área: 1 cm² → 5000 · 5000 = 25 000 000 cm²” com um X sobre a afirmação."
+          },
+          {
+            "ancora": "Que condição salva a afirmação?",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A área Condição vazia, tracejada."
+          },
+          {
+            "ancora": "Que condição salva a afirmação?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que condição salva a afirmação?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O fator k vale para comprimentos.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Condição: “k vale para comprimentos; a área cresce k²”; o quadradinho ganha os dois lados contornados."
+          },
+          {
+            "ancora": "O fator k vale para comprimentos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O fator k vale para comprimentos.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga ou escreva quantos metros quadrados tem, de verdade, um quadrado de dois centímetros de lado nesse mapa.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga ou escreva quantos metros quadrados tem, de verdade, um quadrado de dois centímetros de lado nesse mapa.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de fronteira com a afirmação do mesmo fator, o contorno e a área do quadrado e a condição “comprimento”, parados, enquanto quem assiste calcula a área de verdade"
+      },
+      "bloco": "video-4-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na feira de ciências, o grupo do Dedé compara dois mapas da cidade: um na escala um para cinco mil e outro, mais detalhado, um para dois mil. [engaging, energetic, conversational voice] No primeiro, três centímetros representam cento e cinquenta metros. A Debinha mede três centímetros no segundo e refaz a conversão: três vezes dois mil, seis mil centímetros, sessenta metros. O Dedé compara razões: com o mesmo segmento, a distância real acompanha o número da escala. Dois mil é dois quintos de cinco mil, e dois quintos de cento e cinquenta são sessenta. [curious] E se o segmento medido no segundo mapa fosse outro? A razão do Dedé ainda serve sozinha? [short pause] [reassuring, encouraging voice] Sozinha, não: a distância depende das duas coisas, o comprimento no mapa e a escala. A conversão da Debinha, que usa as duas, continua certa. [pleased, lively voice] A conversão funciona em qualquer caso e mostra as unidades. A razão prevê sem recalcular, mas só com o mesmo segmento.\n\n[engaging, energetic, conversational voice] No mapa, dobrar o comprimento dobra a distância, mantida a escala. Será que dobrar a equipe também dobra o tempo de trabalho? Vou testar com equipes de mesmo ritmo e uma tarefa fixa.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: medir no mapa, cada centímetro vale sete mil e quinhentos, e passar a metros. [engaging, energetic, conversational voice] A escala é um para sete mil e quinhentos. O segmento mede menos de seis centímetros no mapa. [curious] Antes de medir, aposte: na escala um para sete mil e quinhentos, o segmento do mapa dá mais ou menos que meio quilômetro na rua? [short pause] [upbeat, encouraging voice] Confira a distância com a régua.",
+      "cena": {
+        "clipe": "video-4-ideia-1",
+        "aula": 4,
+        "titulo": "Dois mapas, o mesmo segmento",
+        "duracaoEstimadaS": 114,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "dois-mapas-da-cidade",
+          "regua",
+          "conversao-em-linhas",
+          "razao-das-escalas",
+          "cartao-do-plano",
+          "mapa-e-regua",
+          "computador-vi-2-4-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Na feira de ciências, o grupo do Dedé compara dois mapas da cidade: um na escala um para cinco mil e outro, mais detalhado, um para dois mil.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "No primeiro, três centímetros representam cento e cinquenta metros.",
+            "plano": "comparacao",
+            "alvo": "conversao-da-debinha"
+          },
+          {
+            "alvo": "computador-vi-2-4-3",
+            "ancora": "No mapa, dobrar o comprimento dobra a distância, mantida a escala",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "A escala é um para sete mil e quinhentos.",
+            "plano": "conjunto",
+            "alvo": "mapa-e-regua"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na feira de ciências, o grupo do Dedé compara dois mapas da cidade: um na escala um para cinco mil e outro, mais detalhado, um para dois mil.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada de projeto montada como estande da feira; Dedé e Debinha diante de dois mapas lado a lado: “1 : 5000” e “1 : 2000”. Helena à esquerda."
+          },
+          {
+            "ancora": "Na feira de ciências, o grupo do Dedé compara dois mapas da cidade: um na escala um para cinco mil e outro, mais detalhado, um para dois mil.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na feira de ciências, o grupo do Dedé compara dois mapas da cidade: um na escala um para cinco mil e outro, mais detalhado, um para dois mil.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na feira de ciências, o grupo do Dedé compara dois mapas da cidade: um na escala um para cinco mil e outro, mais detalhado, um para dois mil.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No primeiro, três centímetros representam cento e cinquenta metros.",
+            "alvo": "conversao-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a conversão da Debinha em linhas: 3 · 2000 = 6000 cm; 6000 cm = 60 m."
+          },
+          {
+            "ancora": "O Dedé compara razões: com o mesmo segmento, a distância real acompanha o número da escala.",
+            "alvo": "razao-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: 2000/5000 = 2/5 e 2/5 · 150 m = 60 m."
+          },
+          {
+            "ancora": "E se o segmento medido no segundo mapa fosse outro?",
+            "alvo": "razao-do-dede",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; no segundo mapa, o segmento muda de tamanho, com um ponto de interrogação."
+          },
+          {
+            "ancora": "E se o segmento medido no segundo mapa fosse outro? A razão do Dedé ainda serve sozinha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se o segmento medido no segundo mapa fosse outro?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se o segmento medido no segundo mapa fosse outro?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Sozinha, não: a distância depende das duas coisas, o comprimento no mapa e a escala.",
+            "alvo": "razao-do-dede",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na direita, a razão ganha a etiqueta “só com o mesmo segmento”; na esquerda, a conversão segue valendo com o segmento novo."
+          },
+          {
+            "ancora": "A conversão funciona em qualquer caso e mostra as unidades.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, o rótulo “Sempre funciona, mostra as unidades”; embaixo da direita, “Prevê sem recalcular, com o mesmo segmento”."
+          },
+          {
+            "ancora": "A conversão funciona em qualquer caso e mostra as unidades.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A conversão funciona em qualquer caso e mostra as unidades.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A conversão funciona em qualquer caso e mostra as unidades.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "alvo": "computador-vi-2-4-3",
+            "ancora": "No mapa, dobrar o comprimento dobra a distância, mantida a escala",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Visionário. Usar Registrar versão. Variar o controle do exemplo. Mostrar a segunda medida e a comparação em Minhas versões. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 4; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Medir no mapa”, “Cada cm vale 7500”, “Passar a metros”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A escala é um para sete mil e quinhentos.",
+            "alvo": "mapa-e-regua",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o mapa com a escala 1 : 7500 e uma referência de 6 cm acima do segmento, alinhada à esquerda, sem revelar a medida pedida."
+          },
+          {
+            "ancora": "A escala é um para sete mil e quinhentos.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de medir, aposte: na escala um para sete mil e quinhentos, o segmento do mapa dá mais ou menos que meio quilômetro na rua?",
+            "alvo": "mapa-e-regua",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A régua continua guardada; nada é medido."
+          },
+          {
+            "ancora": "Antes de medir, aposte: na escala um para sete mil e quinhentos, o segmento do mapa dá mais ou menos que meio quilômetro na rua?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o mapa do jogo com a escala 1 : 7500, o segmento e a régua guardada, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-4-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha usa o app de transporte para ir ao estágio. Uma corrida de quatro quilômetros custou vinte reais. [confident, clear, unhurried voice] Isso é óbvio: o dobro de quilômetros, o dobro do preço. [engaging, energetic, conversational voice] Para a corrida do fim de semana, ela escreveu em linhas. Um: o preço cresce com a distância. Dois: então o preço é proporcional à distância. Três: oito quilômetros, o dobro, custam o dobro, quarenta reais. [curious] Que informação do app falta para conferir a linha dois? [short pause] [reassuring, encouraging voice] O app cobra seis reais fixos, mais três e cinquenta por quilômetro. Quatro quilômetros: seis mais catorze, vinte. Oito: seis mais vinte e oito, trinta e quatro, e não quarenta. [confident, clear, unhurried voice] Crescer junto não é ser proporcional. Proporcional é preço igual a k vezes a distância, com a razão constante; com uma parte fixa, a razão muda a cada corrida. [pleased, lively voice] A Debinha reescreveu a linha dois: o preço é seis mais três e cinquenta vezes a distância; só seria proporcional sem a tarifa fixa. [upbeat, encouraging voice] Diga ou escreva a condição para que dobrar a distância dobre o preço. [short pause]",
+      "cena": {
+        "clipe": "video-4-conferir",
+        "aula": 4,
+        "titulo": "Prova ou contraexemplo: a corrida que dobra",
+        "duracaoEstimadaS": 78,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-ensino-medio",
+        "objetos": [
+          "app-de-transporte",
+          "prova-em-linhas",
+          "tabela-preco-distancia"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha usa o app de transporte para ir ao estágio.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Para a corrida do fim de semana, ela escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha dois: o preço é seis mais três e cinquenta vezes a distância; só seria proporcional sem a tarifa fixa.",
+            "plano": "conjunto",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "Diga ou escreva a condição para que dobrar a distância dobre o preço.",
+            "plano": "medio",
+            "alvo": "prova-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha usa o app de transporte para ir ao estágio.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do Ensino Médio; Debinha de uniforme com o celular, o app aberto: “4 km · R$ 20”; Dedé ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha usa o app de transporte para ir ao estágio.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha usa o app de transporte para ir ao estágio.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha usa o app de transporte para ir ao estágio.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Isso é óbvio: o dobro de quilômetros, o dobro do preço.",
+            "alvo": "debinha-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Isso é óbvio: o dobro de quilômetros, o dobro do preço.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Isso é óbvio: o dobro de quilômetros, o dobro do preço.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Para a corrida do fim de semana, ela escreveu em linhas.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Prova em linhas numeradas, uma de cada vez: 1. “O preço cresce com a distância.” 2. “Logo, é proporcional.” 3. “8 km custam o dobro: R$ 40.”"
+          },
+          {
+            "ancora": "Que informação do app falta para conferir a linha dois?",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as três linhas paradas."
+          },
+          {
+            "ancora": "Que informação do app falta para conferir a linha dois?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que informação do app falta para conferir a linha dois?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Que informação do app falta para conferir a linha dois?",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O app cobra seis reais fixos, mais três e cinquenta por quilômetro.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado da linha 2, a tabela do app: 4 km → 6 + 14 = R$ 20; 8 km → 6 + 28 = R$ 34, com um X no “R$ 40”."
+          },
+          {
+            "ancora": "O app cobra seis reais fixos, mais três e cinquenta por quilômetro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "O app cobra seis reais fixos, mais três e cinquenta por quilômetro.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O app cobra seis reais fixos, mais três e cinquenta por quilômetro.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Crescer junto não é ser proporcional.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo: “proporcional: p = k · d”; ao lado, 20/4 = 5 e 34/8 = 4,25, com “a razão mudou”."
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha dois: o preço é seis mais três e cinquenta vezes a distância; só seria proporcional sem a tarifa fixa.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Debinha risca a linha 2 e escreve “p = 6 + 3,5 · d: proporcional só sem a tarifa fixa.”; Dedé confere."
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha dois: o preço é seis mais três e cinquenta vezes a distância; só seria proporcional sem a tarifa fixa.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha dois: o preço é seis mais três e cinquenta vezes a distância; só seria proporcional sem a tarifa fixa.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha dois: o preço é seis mais três e cinquenta vezes a distância; só seria proporcional sem a tarifa fixa.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Diga ou escreva a condição para que dobrar a distância dobre o preço.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga ou escreva a condição para que dobrar a distância dobre o preço.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga ou escreva a condição para que dobrar a distância dobre o preço.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a prova da Debinha com a linha dois reescrita e a tabela 4 km → R$ 20, 8 km → R$ 34, parada, enquanto quem assiste diz a condição para dobrar"
+      },
+      "bloco": "video-4-conferir"
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+{
+  "aula": 53,
+  "titulo": "Conjuntos que se sobrepõem",
+  "manifesto": "cursos/matematica-olimpica/53-conjuntos.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No escritório, a Débora organiza como os clientes mandam as notas fiscais: quarenta e um mandam pelo aplicativo, vinte e seis por e-mail, e nove usam os dois. [confident, clear, unhurried voice] Fácil: somo as duas listas e tenho todos os clientes. [reassuring, encouraging voice] Boa tentativa, Zappy. Quem usa os dois aparece nas duas listas, então a soma conta essas nove pessoas duas vezes. [confident, clear, unhurried voice] Em símbolos, ene de A união B é igual a ene de A mais ene de B menos ene de A interseção B. Ene de quer dizer quantos há; a união é quem está em pelo menos um grupo, e a interseção, quem está nos dois. [curious] Quantos clientes mandam nota por pelo menos um caminho? [short pause] [thoughtful] Cinquenta e oito: quarenta e um mais vinte e seis, menos os nove contados duas vezes. Se a lista já viesse separada em só aplicativo e só e-mail, nada se tiraria de novo. No quadro de decisão, a pesquisa do condomínio da Débora: quarenta e cinco moradores responderam, trinta e um querem bicicletário, vinte e quatro querem academia, e cada um quer pelo menos um dos dois. [engaging, energetic, conversational voice] Três caminhos: somar os dois grupos e tirar quem respondeu; ficar com o menor grupo; ou contar quem não respondeu. [curious] Qual caminho acha os que querem os dois, e por quê? [short pause] [reassuring, encouraging voice] O primeiro: trinta e um mais vinte e quatro dá cinquenta e cinco, dez a mais do que as pessoas, e esses dez foram contados duas vezes. O menor grupo só seria a resposta se toda a academia quisesse também o bicicletário. [upbeat, encouraging voice] Explique do seu jeito por que a interseção sai uma vez só. [short pause] Cuide da região em comum.",
+      "cena": {
+        "clipe": "video-53-ideia",
+        "aula": 53,
+        "titulo": "As duas listas de clientes",
+        "duracaoEstimadaS": 122,
+        "elenco": [
+          "helena",
+          "debora",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debora": "debora-trabalho"
+        },
+        "cenario": "escritorio-da-debora",
+        "objetos": [
+          "planilha-de-clientes",
+          "diagrama-de-regioes",
+          "notacao-de-conjuntos",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "No escritório, a Débora organiza como os clientes mandam as notas fiscais: quarenta e um mandam pelo aplicativo, vinte e seis por e-mail, e nove usam os dois.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Fácil: somo as duas listas e tenho todos os clientes.",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Boa tentativa, Zappy.",
+            "plano": "detalhe",
+            "alvo": "diagrama-de-regioes"
+          },
+          {
+            "ancora": "No quadro de decisão, a pesquisa do condomínio da Débora: quarenta e cinco moradores responderam, trinta e um querem bicicletário, vinte e quatro querem academia, e cada um quer pelo menos um dos dois.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          },
+          {
+            "ancora": "Explique do seu jeito por que a interseção sai uma vez só.",
+            "plano": "conjunto",
+            "alvo": "diagrama-de-regioes"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No escritório, a Débora organiza como os clientes mandam as notas fiscais: quarenta e um mandam pelo aplicativo, vinte e seis por e-mail, e nove usam os dois.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Escritório da Débora; no monitor, duas listas: “Aplicativo: 41” e “E-mail: 26”, com 9 nomes marcados nas duas. Débora à mesa. Helena à esquerda."
+          },
+          {
+            "ancora": "No escritório, a Débora organiza como os clientes mandam as notas fiscais: quarenta e um mandam pelo aplicativo, vinte e seis por e-mail, e nove usam os dois.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No escritório, a Débora organiza como os clientes mandam as notas fiscais: quarenta e um mandam pelo aplicativo, vinte e seis por e-mail, e nove usam os dois.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Fácil: somo as duas listas e tenho todos os clientes.",
+            "alvo": "zappy",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Fácil: somo as duas listas e tenho todos os clientes.",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Fácil: somo as duas listas e tenho todos os clientes.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Boa tentativa, Zappy.",
+            "alvo": "diagrama-de-regioes",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Dois círculos que se cruzam: no meio, os 9; só aplicativo, 32; só e-mail, 17."
+          },
+          {
+            "ancora": "Boa tentativa, Zappy.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Boa tentativa, Zappy.",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "Em símbolos, ene de A união B é igual a ene de A mais ene de B menos ene de A interseção B.",
+            "alvo": "notacao-de-conjuntos",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo do desenho: n(A ∪ B) = n(A) + n(B) − n(A ∩ B), com “n( ): quantos há”, “A ∪ B: pelo menos um” e “A ∩ B: os dois” embaixo de cada símbolo."
+          },
+          {
+            "ancora": "Quantos clientes mandam nota por pelo menos um caminho?",
+            "alvo": "notacao-de-conjuntos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; o espaço do total, vazio, pulsa."
+          },
+          {
+            "ancora": "Quantos clientes mandam nota por pelo menos um caminho?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantos clientes mandam nota por pelo menos um caminho?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Cinquenta e oito: quarenta e um mais vinte e seis, menos os nove contados duas vezes.",
+            "alvo": "notacao-de-conjuntos",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: 41 + 26 − 9 = 58; ao lado, “com só A e só B: não se tira de novo”."
+          },
+          {
+            "ancora": "No quadro de decisão, a pesquisa do condomínio da Débora: quarenta e cinco moradores responderam, trinta e um querem bicicletário, vinte e quatro querem academia, e cada um quer pelo menos um dos dois.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão com as três áreas fixas; na área Situação: “45 responderam; 31 bicicletário; 24 academia; todos querem algum. Quantos querem os dois?”"
+          },
+          {
+            "ancora": "No quadro de decisão, a pesquisa do condomínio da Débora: quarenta e cinco moradores responderam, trinta e um querem bicicletário, vinte e quatro querem academia, e cada um quer pelo menos um dos dois.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro de decisão, a pesquisa do condomínio da Débora: quarenta e cinco moradores responderam, trinta e um querem bicicletário, vinte e quatro querem academia, e cada um quer pelo menos um dos dois.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: somar os dois grupos e tirar quem respondeu; ficar com o menor grupo; ou contar quem não respondeu.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Caminhos, três cartões: “Somar e tirar os 45”; “Ficar com o menor grupo”; “Contar quem não respondeu”."
+          },
+          {
+            "ancora": "Qual caminho acha os que querem os dois, e por quê?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Razão, vazia, pulsa."
+          },
+          {
+            "ancora": "Qual caminho acha os que querem os dois, e por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho acha os que querem os dois, e por quê?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O primeiro: trinta e um mais vinte e quatro dá cinquenta e cinco, dez a mais do que as pessoas, e esses dez foram contados duas vezes.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Razão: “31 + 24 = 55; 55 − 45 = 10 nos dois”; no segundo cartão, “só se um grupo estiver dentro do outro”; no terceiro, “outra pergunta”."
+          },
+          {
+            "ancora": "O primeiro: trinta e um mais vinte e quatro dá cinquenta e cinco, dez a mais do que as pessoas, e esses dez foram contados duas vezes.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Explique do seu jeito por que a interseção sai uma vez só.",
+            "alvo": "diagrama-de-regioes",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao diagrama dos clientes e ao quadro de decisão, parados."
+          },
+          {
+            "ancora": "Explique do seu jeito por que a interseção sai uma vez só.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique do seu jeito por que a interseção sai uma vez só.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o diagrama dos clientes e o quadro de decisão com a pesquisa do condomínio, parados, enquanto quem assiste explica por que a interseção sai uma vez só"
+      },
+      "bloco": "video-53-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na loja, oitenta e dois clientes compraram tinta no mês, sessenta e cinco compraram pincel, e quarenta compraram os dois. A dona quer saber quantos clientes foram atendidos. [engaging, energetic, conversational voice] A Débora desenhou as regiões: no meio, os quarenta; só tinta, quarenta e dois; só pincel, vinte e cinco. Somando as três regiões, cento e sete. O André fez a conta de uma vez: oitenta e dois mais sessenta e cinco, menos os quarenta contados duas vezes. Também dá cento e sete. [curious] E se a dona perguntasse quantos compraram só pincel, qual dos dois responde na hora? [short pause] [thoughtful] O desenho da Débora já mostra a região. O desenho mostra cada região; a conta junta tudo de uma vez. A conta do André vale para quaisquer números e vai direto ao total; com três grupos, ela ganha mais termos, e o desenho continua mostrando cada região. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: os dois juntos, só A e só B, e todos. [engaging, energetic, conversational voice] Cinquenta e dois usam A, trinta e nove usam B e dezessete usam os dois. [curious] Antes de tocar, aposte: quem usa pelo menos um passa de noventa? [short pause] [upbeat, encouraging voice] Faça o teste e confira.",
+      "cena": {
+        "clipe": "video-53-aplicar",
+        "aula": 53,
+        "titulo": "O desenho e a conta das vendas",
+        "duracaoEstimadaS": 87,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho",
+          "debora": "debora"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "relatorio-de-vendas",
+          "diagrama-de-regioes",
+          "conta-do-andre",
+          "cartao-do-plano",
+          "aros-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "Na loja, oitenta e dois clientes compraram tinta no mês, sessenta e cinco compraram pincel, e quarenta compraram os dois.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Débora desenhou as regiões: no meio, os quarenta; só tinta, quarenta e dois; só pincel, vinte e cinco.",
+            "plano": "comparacao",
+            "alvo": "diagrama-de-regioes"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Cinquenta e dois usam A, trinta e nove usam B e dezessete usam os dois.",
+            "plano": "conjunto",
+            "alvo": "aros-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na loja, oitenta e dois clientes compraram tinta no mês, sessenta e cinco compraram pincel, e quarenta compraram os dois.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; no computador do caixa, o relatório: “Tinta 82 · Pincel 65 · Os dois 40”. André no caixa, Débora ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "Na loja, oitenta e dois clientes compraram tinta no mês, sessenta e cinco compraram pincel, e quarenta compraram os dois.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na loja, oitenta e dois clientes compraram tinta no mês, sessenta e cinco compraram pincel, e quarenta compraram os dois.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na loja, oitenta e dois clientes compraram tinta no mês, sessenta e cinco compraram pincel, e quarenta compraram os dois.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Débora desenhou as regiões: no meio, os quarenta; só tinta, quarenta e dois; só pincel, vinte e cinco.",
+            "alvo": "diagrama-de-regioes",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Na metade esquerda, dois círculos que se cruzam: 40 no meio, 42 só tinta, 25 só pincel; embaixo, 42 + 40 + 25 = 107."
+          },
+          {
+            "ancora": "O André fez a conta de uma vez: oitenta e dois mais sessenta e cinco, menos os quarenta contados duas vezes.",
+            "alvo": "conta-do-andre",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: n(T ∪ P) = 82 + 65 − 40 = 107."
+          },
+          {
+            "ancora": "E se a dona perguntasse quantos compraram só pincel, qual dos dois responde na hora?",
+            "alvo": "duas-estrategias",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; a região “só pincel” pulsa na da Débora."
+          },
+          {
+            "ancora": "E se a dona perguntasse quantos compraram só pincel, qual dos dois responde na hora?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se a dona perguntasse quantos compraram só pincel, qual dos dois responde na hora?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se a dona perguntasse quantos compraram só pincel, qual dos dois responde na hora?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O desenho da Débora já mostra a região.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da da Débora, “cada região”; embaixo da do André, “o total direto”; ao lado, três círculos que se cruzam, só como esboço."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 53; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Os dois juntos”, “Só A e só B”, “Todos”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Cinquenta e dois usam A, trinta e nove usam B e dezessete usam os dois.",
+            "alvo": "aros-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: os dois aros, A e B, vazios, e o cartão “17 usam A e B” embaixo."
+          },
+          {
+            "ancora": "Cinquenta e dois usam A, trinta e nove usam B e dezessete usam os dois.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de tocar, aposte: quem usa pelo menos um passa de noventa?",
+            "alvo": "aros-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O cartão não sai do lugar."
+          },
+          {
+            "ancora": "Antes de tocar, aposte: quem usa pelo menos um passa de noventa?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "os dois aros do jogo com os números cinquenta e dois, trinta e nove e dezessete e o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-53-aplicar"
+    }
+  ]
+}

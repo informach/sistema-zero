@@ -1,0 +1,421 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-52-extremos",
+  "title": "Como saber que não existe uma escolha melhor",
+  "blocks": [
+    {
+      "key": "video-52-ideia",
+      "plannedVideo": "Título: A horta de quarenta metros quadrados\n\nFala integral e direção visual no roteiro 52-extremos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-52-aplicar",
+      "plannedVideo": "Título: O tapete de placas da sala\n\nFala integral e direção visual no roteiro 52-extremos.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nO caminho precisa tocar a margem. Reflito o destino para o outro lado. A distância do toque até o reflexo é igual à distância até o destino. A reta até o reflexo dá um limite que posso atingir.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nPara um retângulo de perímetro oito, os lados são x e quatro menos x. A área vale quatro vezes x menos x ao quadrado. Somar quatro unidades fixas ao desenho sobe a curva sem deslocar o melhor valor de x."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Depois dos dois casos, faça “Atalho pela margem” e depois “Maior área possível” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: Só a lista completa garante que não há escolha melhor.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Que outros retângulos dá para fazer com 15 quadradinhos? Mude as linhas e guarde.",
+                "hints": ["Teste 2, 3 e 4 linhas.", "Guarde só o que fecha retângulo."],
+                "config": {
+                  "mechanic": "aula_con_retangulos",
+                  "momento": 1,
+                  "quadradinhos": 15,
+                  "linhasMax": 4,
+                  "prontos": [[1, 15]],
+                  "plano": ["Listar todos", "Medir o contorno", "Escolher o menor"],
+                  "tema": "#2d6a1f",
+                  "previsao": {
+                    "pergunta": "Com 15 quadradinhos, além de 1 × 15, dá para fazer um retângulo de 2 linhas?",
+                    "opcoes": ["Dá", "Não dá"]
+                  },
+                  "situacao": {
+                    "contexto": "Um celular de R$ 1.200 pode ser pago à vista com 10% de desconto, em 3 × R$ 400 ou em 12 × R$ 105. Qual sai mais barato?",
+                    "metodos": [
+                      "Calcular o total de cada opção e comparar",
+                      "Escolher a parcela que cabe no mês",
+                      "Escolher a menor parcela: 12 × R$ 105"
+                    ],
+                    "pergunta": "O que garante que não há opção melhor?",
+                    "razoes": [
+                      "Desconto à vista é sempre a melhor escolha.",
+                      "A menor parcela pesa menos no bolso.",
+                      "As 3 opções foram calculadas e comparadas; o menor total é R$ 1.080."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_retangulos",
+                  "registro": [
+                    {
+                      "certo": 16,
+                      "erros": [
+                        {
+                          "valor": 15,
+                          "fala": "15 são os quadradinhos de dentro. O contorno soma os 4 lados."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "Isso é só a metade: o contorno tem 4 lados."
+                        }
+                      ],
+                      "outro": "Some os 4 lados do retângulo dessa linha."
+                    }
+                  ],
+                  "explanation": "Isso! 3 × 5 tem o menor contorno: 16. As linhas 2 e 4 não fecham, então não há outra escolha.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: R$ 1.080, R$ 1.200 e R$ 1.260. À vista é o menor.",
+                      "Faz sentido na vida, mas não responde: a pergunta é qual sai mais barato no total.",
+                      "105 é a menor parcela, mas 12 × 105 = R$ 1.260, o total mais caro."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Nem sempre: 1% à vista dá R$ 1.188, mais caro que 10 × R$ 115 = R$ 1.150.",
+                      "Pesa menos por mês, mas 12 × 105 = R$ 1.260 no total, a opção mais cara.",
+                      "Isso! 3 × 5 tem o menor contorno: 16. As linhas 2 e 4 não fecham, então não há outra escolha."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Para 24 placas, como garantir que comparou todos os retângulos possíveis sem repetir os que só mudaram de orientação?",
+              "percursoRealizador": "3-52"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: A regra prática diz onde olhar; a lista diz quais pares existem.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 14 quadradinhos, e a lista começa vazia. Guarde cada retângulo que fechar.",
+                "hints": ["Teste as linhas de 1 a 4.", "Guarde só os que fecham retângulo."],
+                "config": {
+                  "mechanic": "aula_con_retangulos",
+                  "momento": 2,
+                  "quadradinhos": 14,
+                  "linhasMax": 4,
+                  "prontos": [],
+                  "plano": ["Listar todos", "Medir o contorno", "Escolher o menor"],
+                  "tema": "#2d6a1f",
+                  "previsao": {
+                    "pergunta": "Com 14 quadradinhos, o retângulo de 1 linha tem o menor contorno?",
+                    "opcoes": ["Tem", "Não tem"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma obra precisa de 7 sacos de cimento. O saco custa R$ 40, e o pacote com 3 sacos, R$ 105. Qual é o menor gasto?",
+                    "metodos": [
+                      "Levar 3 pacotes: o pacote é mais barato",
+                      "Testar 0, 1, 2 e 3 pacotes e somar",
+                      "Comprar o que o pedreiro costuma pedir"
+                    ],
+                    "pergunta": "Por que R$ 250 é o menor?",
+                    "razoes": [
+                      "Todas as escolhas, de 0 a 3 pacotes, foram testadas.",
+                      "Porque usar mais pacotes sempre economiza.",
+                      "Porque R$ 250 é um número redondo."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_retangulos",
+                  "registro": [
+                    {
+                      "certo": 30,
+                      "erros": [
+                        {
+                          "valor": 14,
+                          "fala": "14 são os quadradinhos de dentro. O contorno soma os 4 lados."
+                        },
+                        {
+                          "valor": 15,
+                          "fala": "Isso é só a metade: o contorno tem 4 lados."
+                        }
+                      ],
+                      "outro": "Some os 4 lados do retângulo dessa linha."
+                    },
+                    {
+                      "certo": 18,
+                      "erros": [
+                        {
+                          "valor": 14,
+                          "fala": "14 são os quadradinhos de dentro. O contorno soma os 4 lados."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "Isso é só a metade: o contorno tem 4 lados."
+                        }
+                      ],
+                      "outro": "Some os 4 lados do retângulo dessa linha."
+                    }
+                  ],
+                  "explanation": "Isso! Com 14 só há 1 × 14 e 2 × 7: o menor contorno é 18. As linhas 3 e 4 não fecham.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "3 pacotes dão 9 sacos por R$ 315 e sobram 2. Com 2 pacotes e 1 saco, sai R$ 250.",
+                      "É a mesma matemática da aula: R$ 280, 265, 250 e 315. 2 pacotes e 1 saco: R$ 250.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o menor gasto para 7 sacos."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! Com 14 só há 1 × 14 e 2 × 7: o menor contorno é 18. As linhas 3 e 4 não fecham.",
+                      "3 pacotes custam R$ 315, mais que 2 pacotes e 1 saco: sobra cimento pago.",
+                      "Ser redondo não prova nada: 280 também é, e é o gasto com 7 sacos avulsos."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Atalho pela margem",
+              "rever": "Procure a interseção da reta tracejada com a margem.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Reflita B, mantenha A a três metros de altura e mova o toque até o caminho igualar o segmento reto.",
+                "hints": ["Procure a interseção da reta tracejada com a margem."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-2-52-3",
+                  "band": "realizador",
+                  "title": "Atalho pela margem",
+                  "goal": "Reflita B, mantenha A a três metros de altura e mova o toque até o caminho igualar o segmento reto.",
+                  "help": "Procure a interseção da reta tracejada com a margem.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que o limite é atingido?",
+                      "choices": [
+                        "Os dois trechos ficam alinhados após a reflexão",
+                        "Toda escolha de toque tem a mesma medida"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Procure a interseção da reta tracejada com a margem.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Reflita B, mantenha A a três metros de altura e mova o toque até o caminho igualar o segmento reto. Salve a revisão.",
+                      "tip": "Procure a interseção da reta tracejada com a margem.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Por que o limite é atingido?",
+                      "tip": "Procure a interseção da reta tracejada com a margem.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "espelho"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-2-52-3",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Procure a interseção da reta tracejada com a margem."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Os dois trechos ficam alinhados após a reflexão"],
+                      "hint": "Procure a interseção da reta tracejada com a margem."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[2,3,0],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[5,3,1],\"texto\":\"\"}"],
+                    ["campo:fim", "Os dois trechos ficam alinhados após a reflexão"]
+                  ],
+                  "explanation": "Os dois trechos ficam alinhados após a reflexão. Procure a interseção da reta tracejada com a margem."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Maior área possível",
+              "rever": "Compare os valores ao redor do vértice. Procure o ponto mais alto.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Mantenha os coeficientes e ache o maior valor para x entre zero e quatro. Desconte as quatro unidades fixas para obter a área.",
+                "hints": ["Compare os valores ao redor do vértice. Procure o ponto mais alto."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-2-52-4",
+                  "band": "realizador",
+                  "title": "Maior área possível",
+                  "goal": "Mantenha os coeficientes e ache o maior valor para x entre zero e quatro. Desconte as quatro unidades fixas para obter a área.",
+                  "help": "Compare os valores ao redor do vértice. Procure o ponto mais alto.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que ocorre no máximo de área?",
+                      "choices": ["Um lado vale zero", "Os lados são iguais"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Compare os valores ao redor do vértice. Procure o ponto mais alto.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Mantenha os coeficientes e ache o maior valor para x entre zero e quatro. Desconte as quatro unidades fixas para obter a área. Salve a revisão.",
+                      "tip": "Compare os valores ao redor do vértice. Procure o ponto mais alto.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "O que ocorre no máximo de área?",
+                      "tip": "Compare os valores ao redor do vértice. Procure o ponto mais alto.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "quadratica"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-2-52-4",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Compare os valores ao redor do vértice. Procure o ponto mais alto."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Os lados são iguais"],
+                      "hint": "Compare os valores ao redor do vértice. Procure o ponto mais alto."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[-1,4,0],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[-1,4,2],\"texto\":\"\"}"],
+                    ["campo:fim", "Os lados são iguais"]
+                  ],
+                  "explanation": "Os lados são iguais. Compare os valores ao redor do vértice. Procure o ponto mais alto."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A horta de quarenta metros quadrados",
+      "objective": "Listar todos os retângulos de lados inteiros com uma área dada, testando o lado menor até ele passar do maior, medir o contorno de cada um como duas vezes a soma dos lados e justificar que a lista completa prova o menor contorno.",
+      "intent": "explanation",
+      "blockKeys": ["video-52-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-52-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "O tapete de placas da sala",
+      "objective": "Listar todos os retângulos de lados inteiros com uma área dada, testando o lado menor até ele passar do maior, medir o contorno de cada um como duas vezes a soma dos lados e justificar que a lista completa prova o menor contorno.",
+      "intent": "explanation",
+      "blockKeys": ["video-52-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-52-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Listar todos os retângulos de lados inteiros com uma área dada, testando o lado menor até ele passar do maior, medir o contorno de cada um como duas vezes a soma dos lados e justificar que a lista completa prova o menor contorno.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+}

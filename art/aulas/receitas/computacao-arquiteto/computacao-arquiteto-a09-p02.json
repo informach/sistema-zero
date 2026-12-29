@@ -1,0 +1,322 @@
+{
+  "versao": 1,
+  "cenario": "aberta-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-arquiteto",
+      "x": 1678,
+      "y": 263,
+      "escala": 1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aberta-09-2-00",
+      "id": "aberta-09-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "No wi-fi aberto da praça,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Nesse navegador, a conexão segura aparece com um cadeado.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-09-2-01",
+      "id": "aberta-09-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Nesse navegador, a conexão segura aparece com um cadeado.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-09-2-02",
+      "id": "aberta-09-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "um protocolo que protege os dados em trânsito entre o celular e o site.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quem só observa o tráfego nessa rede não consegue ler a senha nessa conexão.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-09-2-03",
+      "id": "aberta-09-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quem só observa o tráfego nessa rede não consegue ler a senha nessa conexão.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Do outro lado, o site lê a senha normalmente:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-09-2-04",
+      "id": "aberta-09-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Do outro lado, o site lê a senha normalmente:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E um site falso também pode ter cadeado:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-09-2-05",
+      "id": "aberta-09-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "E um site falso também pode ter cadeado:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Alguém na rede da praça consegue ler a senha nova?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-09-2-06",
+      "id": "aberta-09-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Alguém na rede da praça consegue ler a senha nova?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Não consegue.",
+        "offset": 0.24,
+        "vez": 2
+      }
+    },
+    {
+      "arte": "aberta-09-2-07",
+      "id": "aberta-09-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Não consegue.",
+        "offset": 0.24,
+        "vez": 2
+      },
+      "ate": {
+        "fala": "Se ela mandasse uma foto da turma ao grupo errado,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-09-2-08",
+      "id": "aberta-09-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Se ela mandasse uma foto da turma ao grupo errado,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Não. A conexão protege o envio, mas o grupo errado recebe e abre a foto.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-09-2-09",
+      "id": "aberta-09-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Não. A conexão protege o envio, mas o grupo errado recebe e abre a foto.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Vou separar o arquivo no computador, o envio e o que o destinatário pode fazer com a cópia",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-09-2-10",
+      "id": "aberta-09-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Vou separar o arquivo no computador, o envio e o que o destinatário pode fazer com a cópia",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-09-2-11",
+      "id": "aberta-09-2-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aberta-09-2-01",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Nesse navegador, a conexão segura aparece com um cadeado.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Alguém na rede da praça consegue ler a senha nova? Responda com o polegar.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Se ela mandasse uma foto da turma ao grupo errado, por um aplicativo com cadeado, o cadeado resolveria?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Protegido no caminho",
+      "ilustracao": "aberta-09-2-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

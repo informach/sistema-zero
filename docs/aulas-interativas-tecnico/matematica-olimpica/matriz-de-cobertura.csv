@@ -74,38 +74,38 @@ construtor;42;semanas-meses-e-calendario;Semanas, meses e calendário;aulas/42-s
 construtor;43;ler-tabelas-e-graficos;Ler tabelas e gráficos;aulas/43-ler-tabelas-e-graficos.roteiro.md;1;2;1;Tabela com a linha e a coluna acesas, gráfico de figuras com legenda e colunas que sobem até o valor.
 construtor;44;temperatura-a-mais-alta-e-a-mais-baixa;Temperatura: a mais alta e a mais baixa;aulas/44-temperatura-a-mais-alta-e-a-mais-baixa.roteiro.md;1;1;1;Termômetro que sobe risco a risco e gráfico com a mínima e a máxima lado a lado.
 construtor;45;fazer-uma-pesquisa-e-contar-o-que-descobriu;Fazer uma pesquisa e contar o que descobriu;aulas/45-fazer-uma-pesquisa-e-contar-o-que-descobriu.roteiro.md;1;1;1;Respostas que caem uma a uma na coluna certa, gráfico montado com elas e conclusão completada com quem respondeu.
-inventor;1;contar-e-comparar;Contar, comparar e transformar quantidades;aulas/01-contar-e-comparar.roteiro.md;13;12;9;Coleções movíveis e agrupamentos: prever a quantidade, rearranjar sem acrescentar peças e explicar o que permaneceu igual.
-inventor;2;fracoes;Frações com um inteiro de referência;aulas/02-fracoes.roteiro.md;7;10;5;Barras fracionárias e reta numérica: prever equivalência, repartir, recompor e testar com outro inteiro.
-inventor;3;porcentagem;A porcentagem precisa de uma base;aulas/03-porcentagem.roteiro.md;4;8;2;"Barra de cem partes vinculada a diferentes totais; previsão de mudanças sucessivas e conferência por fatores."
-inventor;4;proporcao;Razões, proporcionalidade e situações que não são proporcionais;aulas/04-proporcao.roteiro.md;4;4;1;"Tabelas ligadas a barras e figuras ampliáveis; variar uma grandeza por vez e observar a relação conservada."
-inventor;5;restos;Divisibilidade e o que sobra;aulas/05-restos.roteiro.md;5;1;1;"Agrupamentos, reta e calendário cíclico; mostrar simultaneamente grupos completos e sobras."
-inventor;6;paridade;Pares, ímpares e impossibilidades;aulas/06-paridade.roteiro.md;4;4;5;"Tabuleiro com cores acompanhadas por símbolos; registrar a previsão de paridade antes de executar os passos."
-inventor;7;estruturas-numericas;Fatores, primos, representações e relações;aulas/07-estruturas-numericas.roteiro.md;12;9;9;"Árvores de fatores e grupos divisores; ligar a decomposição a tabelas, sem depender de memorização isolada."
-inventor;8;equacoes;Transformar relações em equações;aulas/08-equacoes.roteiro.md;4;4;4;"Balanças e barras como ponte para símbolos; ocultar a solução até o aluno registrar a previsão e a verificação."
-inventor;9;padroes;Do desenho à generalização;aulas/09-padroes.roteiro.md;5;8;4;"Figuras que crescem e tabela posição/quantidade; prever antes da montagem e mostrar a parcela nova em cada etapa."
-inventor;10;coordenadas;Pontos e movimentos no plano;aulas/10-coordenadas.roteiro.md;4;4;1;"Malha com origem, eixos e unidades visíveis; mover um ponto de cada vez e conservar a posição anterior para comparar."
-inventor;11;geometria-plana;Relações geométricas que explicam a figura;aulas/11-geometria-plana.roteiro.md;12;14;3;"Geometria em malha, recortes e controles de um parâmetro; representação continua visível ao lado da justificativa."
-inventor;12;medidas;Área e perímetro são perguntas diferentes;aulas/12-medidas.roteiro.md;13;18;8;Malha de recorte e recomposição: área e contorno destacados separadamente, com previsão antes da medição.
-inventor;13;espaco;Construções, vistas, planificações e volume;aulas/13-espaco.roteiro.md;8;8;2;"Motor nativo de cubinhos e sólidos, vistas fixas e montagem por camadas; registrar uma previsão numérica antes de conferir."
-inventor;14;contagem-casos;Contagem em etapas e por casos;aulas/14-contagem-casos.roteiro.md;7;12;11;"Árvore de decisões e tabela de estados; destacar restrições antes da execução e comparar dois métodos de contagem."
-inventor;15;gavetas;Garantir exige olhar o pior caso;aulas/15-gavetas.roteiro.md;4;7;9;"Distribuição em caixas com limite ajustável; pedir um contraexemplo abaixo do limite e uma justificativa acima dele."
-inventor;16;probabilidade;Contar chances sem supor igualdade indevida;aulas/16-probabilidade.roteiro.md;5;8;4;"Urna e roleta com modelo explícito; previsão, simulação em lotes e comparação entre frequência e valor teórico."
-inventor;17;logica;Pistas, certezas e contraexemplos;aulas/17-logica.roteiro.md;1;6;5;Tabela de pistas e tentativas: manter visíveis os casos eliminados e exigir a razão de cada eliminação.
-inventor;18;invariantes;O que uma transformação não consegue mudar;aulas/18-invariantes.roteiro.md;1;1;1;"Tabuleiros e transformações com histórico comparável; ocultar o nome do invariante até depois da primeira tentativa."
-inventor;19;codigos;Códigos e números escondidos;aulas/19-codigos.roteiro.md;4;4;4;"Trocas e balanças com símbolos identificáveis por forma e rótulo; registrar a regra antes de revelar um valor."
-inventor;20;estatistica;Média, mediana e conclusões sustentadas pelos dados;aulas/20-estatistica.roteiro.md;4;4;4;"Tabela e gráfico ligados com alteração de uma observação; prever qual medida muda mais e conferir os cálculos."
-inventor;21;inteiros-racionais;Sinais, frações e operações com significado;aulas/21-inteiros-racionais.roteiro.md;4;4;4;"Reta com referência de zero e barras com unidade explícita; comparar representação, operação e resultado."
-inventor;22;conjuntos;Conjuntos que se sobrepõem;aulas/22-conjuntos.roteiro.md;4;5;4;"Use dois aros com objetos marcados e depois uma tabela; pedir previsão antes de mover uma peça."
-inventor;23;trocas-posicionais;Somar e subtrair entendendo as trocas;aulas/23-trocas-posicionais.roteiro.md;4;4;1;"Quadro de ordens com agrupamentos e trocas visíveis; o valor total permanece identificado."
-inventor;24;multiplicar-decompor;Multiplicação pela decomposição dos fatores;aulas/24-multiplicar-decompor.roteiro.md;4;4;1;Retângulo de produtos parciais com cada dimensão e parcela identificadas antes da soma.
-inventor;25;divisao-euclidiana;Dividir em etapas e interpretar o resto;aulas/25-divisao-euclidiana.roteiro.md;4;4;1;Grupos por centenas, dezenas e unidades, com dividendo reconstruído a cada etapa.
-inventor;26;poligonos;Lados, cantos e decomposições de polígonos;aulas/26-poligonos.roteiro.md;4;4;1;"Polígonos com vértices marcados, giro e diagonais; a medida permanece associada à mesma parte."
-inventor;27;quadrados-magicos;Somar linhas, colunas e diagonais sem tentar às cegas;aulas/27-quadrados-magicos.roteiro.md;4;1;1;"Grade com totais de linhas, colunas e diagonais; revelar totais depois da previsão."
-inventor;28;algoritmos;Seguir, desfazer e explicar um procedimento;aulas/28-algoritmos.roteiro.md;4;4;1;Tabela de estados e execução passo a passo, com previsão do próximo estado antes de avançar.
-inventor;29;operacoes;Escolher e conferir as quatro operações;aulas/29-operacoes.roteiro.md;4;5;4;Bandejas e peças agrupáveis: alternar repartir e medir, registrando a unidade da resposta.
-inventor;30;medidas-unidades;Comprimento, massa e capacidade: a unidade importa;aulas/30-medidas-unidades.roteiro.md;4;4;1;"Régua, balança e recipientes com unidade identificada; prever antes de medir."
-inventor;31;calendario;Semanas, meses e intervalos de tempo;aulas/31-calendario.roteiro.md;4;4;1;Calendário e linha do tempo: mover o marcador um dia por ação e comparar contagem de datas e duração.
-inventor;32;extremos;Como saber que não existe uma escolha melhor;aulas/32-extremos.roteiro.md;4;1;1;"Lista organizada de candidatos e contador de contorno; limite separado da construção que o atinge."
+inventor;1;contar-e-comparar;Como formar o maior número?;aulas/01-contar-e-comparar.roteiro.md;13;12;9;Ordenar cartões nas casas de centena, dezena e unidade e comparar os números.
+inventor;2;fracoes;Frações com um inteiro de referência;aulas/02-fracoes.roteiro.md;7;10;5;Cortar a barra e usar apenas o que sobrou como o novo inteiro.
+inventor;3;porcentagem;A porcentagem precisa de uma base;aulas/03-porcentagem.roteiro.md;4;8;2;Acrescentar colunas à barra e conferir a base antes do desconto.
+inventor;4;proporcao;Da escala do mapa à distância real;aulas/04-proporcao.roteiro.md;4;4;1;Posicionar a régua no mapa e converter o comprimento usando a escala.
+inventor;5;restos;Divisibilidade e o que sobra;aulas/05-restos.roteiro.md;5;1;1;Montar grupos iguais até a sobra ser menor que um grupo.
+inventor;6;paridade;Pares, ímpares e impossibilidades;aulas/06-paridade.roteiro.md;4;4;5;Combinar cartões e verificar quais sobras formam pares.
+inventor;7;estruturas-numericas;Quando dois ritmos se encontram;aulas/07-estruturas-numericas.roteiro.md;12;9;9;Marcar os dois ritmos na linha do tempo até a primeira coincidência depois do início.
+inventor;8;equacoes;Dois números escondidos nas barras;aulas/08-equacoes.roteiro.md;4;4;4;Igualar as barras, repartir o total restante e reconstruir o maior número.
+inventor;9;padroes;O que se repete na sequência?;aulas/09-padroes.roteiro.md;5;8;4;Destacar o bloco que se repete e localizar uma posição distante pelo resto.
+inventor;10;coordenadas;Caminhos e distâncias na malha;aulas/10-coordenadas.roteiro.md;4;4;1;Mover o ponto na malha e comparar o trajeto pelas linhas com a distância em linha reta.
+inventor;11;geometria-plana;A soma dos ângulos de um polígono;aulas/11-geometria-plana.roteiro.md;12;14;3;Traçar diagonais de um vértice e somar os ângulos dos triângulos.
+inventor;12;medidas;Área e perímetro são perguntas diferentes;aulas/12-medidas.roteiro.md;13;18;8;Comparar o retângulo inteiro com a região que ficou depois do recorte.
+inventor;13;espaco;O volume do prisma e da pirâmide;aulas/13-espaco.roteiro.md;8;8;2;Construir camadas de um prisma e comparar seu volume ao de uma pirâmide de mesma base e altura.
+inventor;14;contagem-casos;Combinações com um par proibido;aulas/14-contagem-casos.roteiro.md;7;12;11;Testar símbolos e molduras numa tabela e descontar o par bloqueado.
+inventor;15;gavetas;Garantir exige olhar o pior caso;aulas/15-gavetas.roteiro.md;4;7;9;Distribuir peças evitando completar uma caixa e descobrir quando isso se torna inevitável.
+inventor;16;probabilidade;Sorteio sem devolver a peça;aulas/16-probabilidade.roteiro.md;5;8;4;Atualizar as quantidades da urna a cada retirada antes de calcular a próxima chance.
+inventor;17;logica;Pistas, certezas e contraexemplos;aulas/17-logica.roteiro.md;1;6;5;Testar a regra dos cartões e procurar um exemplo que derrube a conclusão.
+inventor;18;invariantes;O que uma transformação não consegue mudar;aulas/18-invariantes.roteiro.md;1;1;1;Testar jogadas de dois em dois e explicar por que certos alvos não podem ser atingidos.
+inventor;19;codigos;Códigos e números escondidos;aulas/19-codigos.roteiro.md;4;4;4;Retirar a mesma quantidade de cada lado e repartir o que sobra entre peças iguais.
+inventor;20;estatistica;Média ou mediana?;aulas/20-estatistica.roteiro.md;4;4;4;Ordenar barras e comparar a mediana com a média quando um valor muda muito.
+inventor;21;inteiros-racionais;Como conferir a soma e a diferença?;aulas/21-inteiros-racionais.roteiro.md;4;4;4;Separar a diferença nas barras, recompor o par e testar as duas condições.
+inventor;22;conjuntos;Conjuntos que se sobrepõem;aulas/22-conjuntos.roteiro.md;4;5;4;Distribuir os participantes nos dois círculos sem contar duas vezes a interseção.
+inventor;23;trocas-posicionais;Somar e subtrair entendendo as trocas;aulas/23-trocas-posicionais.roteiro.md;4;4;1;Registrar as trocas entre as casas antes de subtrair e conferir o resultado.
+inventor;24;multiplicar-decompor;Multiplicar com a ajuda de um retângulo;aulas/24-multiplicar-decompor.roteiro.md;4;4;1;Dividir um retângulo em quatro partes e reunir as áreas parciais.
+inventor;25;divisao-euclidiana;Dividir em etapas e interpretar o resto;aulas/25-divisao-euclidiana.roteiro.md;4;4;1;Retirar lotes de grupos do estoque e conferir se a sobra ainda forma um grupo.
+inventor;26;poligonos;Dos triângulos aos ângulos do polígono;aulas/26-poligonos.roteiro.md;4;4;1;Variar o número de lados e conferir a relação entre diagonais, triângulos e ângulos internos.
+inventor;27;quadrados-magicos;Somar linhas, colunas e diagonais sem tentar às cegas;aulas/27-quadrados-magicos.roteiro.md;4;1;1;Descobrir a soma de cada linha e verificar as linhas, colunas e diagonais do quadrado mágico.
+inventor;28;algoritmos;Como desfazer as operações da máquina?;aulas/28-algoritmos.roteiro.md;4;4;1;Percorrer a máquina de trás para a frente e testar a entrada encontrada.
+inventor;29;operacoes;Quando a sobra pede outra caixa?;aulas/29-operacoes.roteiro.md;4;5;4;Encher as caixas e verificar se todas as peças ficaram guardadas.
+inventor;30;medidas-unidades;Quanto cabe em gramas e quilogramas?;aulas/30-medidas-unidades.roteiro.md;4;4;1;Converter o limite em gramas antes de calcular quanto ainda cabe na caixa.
+inventor;31;calendario;Quanto tempo passa da hora marcada?;aulas/31-calendario.roteiro.md;4;4;1;Avançar na linha do tempo até a hora marcada e calcular os minutos que ainda faltam.
+inventor;32;extremos;Como saber que não existe uma escolha melhor;aulas/32-extremos.roteiro.md;4;1;1;Registrar retângulos possíveis e comparar os perímetros sem repetir rotações.
 arquiteto;1;contar-e-comparar;Contar, comparar e transformar quantidades;aulas/01-contar-e-comparar.roteiro.md;12;13;10;Coleções movíveis e agrupamentos: prever a quantidade, rearranjar sem acrescentar peças e explicar o que permaneceu igual.
 arquiteto;2;fracoes;Frações com um inteiro de referência;aulas/02-fracoes.roteiro.md;4;4;4;Barras fracionárias e reta numérica: prever equivalência, repartir, recompor e testar com outro inteiro.
 arquiteto;3;padroes;Do desenho à generalização;aulas/03-padroes.roteiro.md;4;4;5;"Figuras que crescem e tabela posição/quantidade; prever antes da montagem e mostrar a parcela nova em cada etapa."

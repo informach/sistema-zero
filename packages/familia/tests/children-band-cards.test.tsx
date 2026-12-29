@@ -16,7 +16,7 @@ const SOFIA = '33333333-3333-4333-8333-333333333333'
 
 afterEach(() => cleanup())
 
-/** "A trilha das crianças" do Aprender (Mesa da família, lote 4). */
+/** "Para fazer juntos no Kids" do Aprender (Mesa da família, lote 4). */
 describe('a trilha das crianças', () => {
   test('cada criança com a faixa e o guia da faixa, quando há guia publicado', () => {
     render(
@@ -32,11 +32,14 @@ describe('a trilha das crianças', () => {
         ])}
       />,
     )
-    expect(screen.getByRole('heading', { name: 'A trilha das crianças' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Para fazer juntos no Kids' })).toBeTruthy()
     expect(screen.getByText(/· Faixa Explorador/)).toBeTruthy()
     expect(screen.getByText(/· Faixa Inventor/)).toBeTruthy()
     const guia = screen.getByRole('link', { name: 'Abrir o guia da faixa de Theo' })
     expect(guia.getAttribute('href')).toBe('/cursos/guia-explorador')
+    expect(
+      screen.getByRole('link', { name: 'Ver atividades para Sofia' }).getAttribute('href'),
+    ).toBe(`/aprender/bibliotecas?crianca=${SOFIA}`)
     // Sem guia publicado, sem botão (a tela não inventa um destino).
     expect(screen.queryByRole('link', { name: 'Abrir o guia da faixa de Sofia' }) === null).toBe(
       true,

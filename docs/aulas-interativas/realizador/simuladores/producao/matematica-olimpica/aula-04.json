@@ -1,0 +1,529 @@
+{
+  "aula": 4,
+  "titulo": "Desenhar a relação que importa",
+  "manifesto": "cursos/matematica-olimpica/04-problemas-com-desenho.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] A Débora pagou duas mensalidades iguais da internet, atrasadas, e mais dezoito reais de multa. O total deu cento e noventa e oito reais. [thoughtful] Antes da conta, um desenho que guarda a relação: a barra do total e, embaixo, duas peças iguais e o bloco da multa. [confident, clear, unhurried voice] Na notação: dois x mais dezoito é igual a cento e noventa e oito. O x é o valor de uma mensalidade, e o dois diz que são duas iguais. [curious] Qual conta vem primeiro: tirar a multa ou dividir por dois? [short pause] [pleased, lively voice] O que foi somado por último sai primeiro, como no móvel que se desmonta do último parafuso para o primeiro. Tira dezoito: sobram cento e oitenta para as duas peças. Reparte em dois: noventa reais por mês. [thoughtful] A conferência fica no próprio desenho: noventa mais noventa mais dezoito fecha o total. Isso vale quando as duas partes são mesmo iguais. No quadro de decisão, a reforma do banheiro: duas diárias iguais de pedreiro e mais trinta e cinco reais de material deram duzentos e setenta e cinco reais. [engaging, energetic, conversational voice] Os caminhos: tirar o material e repartir o resto; dividir por dois e depois tirar o material; ou perguntar a diária no bairro. [curious] Qual caminho dá o valor da diária? [short pause] [pleased, lively voice] Tirar o material e repartir o resto em dois: cento e vinte por diária. Dividir antes reparte o material junto, e a conta não fecha. O preço do bairro responde outra pergunta. [upbeat, encouraging voice] Desenhe e identifique a relação: dois ingressos iguais e mais nove reais de taxa deram oitenta e nove reais. [short pause] O desenho representa a relação.",
+      "cena": {
+        "clipe": "video-4-ideia",
+        "aula": 4,
+        "titulo": "A barra que guarda a relação",
+        "duracaoEstimadaS": 118,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debora": "debora"
+        },
+        "cenario": "apartamento-da-debora",
+        "objetos": [
+          "planilha-de-contas",
+          "barra-do-total",
+          "pecas-iguais",
+          "notacao-2x-mais-k",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "A Débora pagou duas mensalidades iguais da internet, atrasadas, e mais dezoito reais de multa.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Antes da conta, um desenho que guarda a relação: a barra do total e, embaixo, duas peças iguais e o bloco da multa.",
+            "plano": "detalhe",
+            "alvo": "barras"
+          },
+          {
+            "ancora": "No quadro de decisão, a reforma do banheiro: duas diárias iguais de pedreiro e mais trinta e cinco reais de material deram duzentos e setenta e cinco reais.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Débora pagou duas mensalidades iguais da internet, atrasadas, e mais dezoito reais de multa.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Apartamento da Débora; ela à mesa com a planilha das contas aberta no notebook: “Internet: 2 meses + multa = R$ 198”. Helena à esquerda."
+          },
+          {
+            "ancora": "A Débora pagou duas mensalidades iguais da internet, atrasadas, e mais dezoito reais de multa.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Débora pagou duas mensalidades iguais da internet, atrasadas, e mais dezoito reais de multa.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Antes da conta, um desenho que guarda a relação: a barra do total e, embaixo, duas peças iguais e o bloco da multa.",
+            "alvo": "barras",
+            "mecanismo": "barra",
+            "detalhe": "Barra do total “R$ 198” em cima; embaixo, alinhadas, duas peças iguais com “?” e um bloco “R$ 18”."
+          },
+          {
+            "ancora": "Na notação: dois x mais dezoito é igual a cento e noventa e oito.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo das barras: 2x + 18 = 198; sob o x, “uma mensalidade”; sob o 2, “duas iguais”."
+          },
+          {
+            "ancora": "Qual conta vem primeiro: tirar a multa ou dividir por dois?",
+            "alvo": "barras",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A barra e a notação paradas; o bloco da multa pisca."
+          },
+          {
+            "ancora": "Qual conta vem primeiro: tirar a multa ou dividir por dois?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual conta vem primeiro: tirar a multa ou dividir por dois?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O que foi somado por último sai primeiro, como no móvel que se desmonta do último parafuso para o primeiro.",
+            "alvo": "barras",
+            "mecanismo": "separar-juntar",
+            "detalhe": "O bloco da multa sai do desenho e o total perde o mesmo pedaço; as duas peças recebem “90” cada uma."
+          },
+          {
+            "ancora": "A conferência fica no próprio desenho: noventa mais noventa mais dezoito fecha o total.",
+            "alvo": "barras",
+            "mecanismo": "contorno",
+            "detalhe": "Embaixo das peças: 90 + 90 + 18 = 198, com um visto; ao lado, a condição “as duas partes são iguais”."
+          },
+          {
+            "ancora": "No quadro de decisão, a reforma do banheiro: duas diárias iguais de pedreiro e mais trinta e cinco reais de material deram duzentos e setenta e cinco reais.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão com as três áreas fixas; na área Situação: “2 diárias iguais + R$ 35 de material = R$ 275. Quanto é a diária?”"
+          },
+          {
+            "ancora": "No quadro de decisão, a reforma do banheiro: duas diárias iguais de pedreiro e mais trinta e cinco reais de material deram duzentos e setenta e cinco reais.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro de decisão, a reforma do banheiro: duas diárias iguais de pedreiro e mais trinta e cinco reais de material deram duzentos e setenta e cinco reais.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Os caminhos: tirar o material e repartir o resto; dividir por dois e depois tirar o material; ou perguntar a diária no bairro.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Caminhos, três cartões: “Tirar o material, depois repartir”, “Dividir, depois tirar”, “Perguntar no bairro”."
+          },
+          {
+            "ancora": "Qual caminho dá o valor da diária?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três cartões parados."
+          },
+          {
+            "ancora": "Qual caminho dá o valor da diária?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho dá o valor da diária?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Tirar o material e repartir o resto em dois: cento e vinte por diária.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "O primeiro cartão ganha um visto; na área Razão: “O material foi somado por último: sai primeiro.”"
+          },
+          {
+            "ancora": "Tirar o material e repartir o resto em dois: cento e vinte por diária.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Tirar o material e repartir o resto em dois: cento e vinte por diária.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Desenhe e identifique a relação: dois ingressos iguais e mais nove reais de taxa deram oitenta e nove reais.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Desenhe e identifique a relação: dois ingressos iguais e mais nove reais de taxa deram oitenta e nove reais.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão com as diárias do pedreiro, os três caminhos e a razão, parados, enquanto quem assiste desenha a relação dos dois ingressos"
+      },
+      "bloco": "video-4-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na loja, a Débora comprou dois pacotes iguais de parafusos e uma caixa de buchas de sete reais. Pagou sessenta e três. Quanto custou cada pacote? [engaging, energetic, conversational voice] A Débora tenta valores: trinta dá sessenta e sete, passou; vinte e sete dá sessenta e um, faltou; vinte e oito dá sessenta e três, fechou. O André desenha a barra: o total, embaixo duas peças iguais e o bloco das buchas. Tira os sete: sobram cinquenta e seis para as duas peças; repartido em dois, vinte e oito. [curious] E se as buchas custassem onze reais, com o mesmo total? O que muda em cada método? [short pause] [reassuring, encouraging voice] A tabela da Débora recomeça do zero. No desenho do André, só o bloco muda: o total menos onze, cinquenta e dois, repartido em dois. Bloco maior, peça menor. O desenho guarda os números da pergunta. [pleased, lively voice] Tentar valores funciona com números pequenos e confere cada chute. A barra mostra a relação e vale para quaisquer números, desde que as duas partes sejam iguais. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: montar o desenho, tirar as unidades e repartir em dois. [engaging, energetic, conversational voice] Duas peças iguais e mais duas unidades somam doze. [curious] Antes de montar, aposte: cada peça vale mais ou menos que seis? [short pause] [upbeat, encouraging voice] Experimente e revise sua previsão.",
+      "cena": {
+        "clipe": "video-4-ideia-1",
+        "aula": 4,
+        "titulo": "Tentar valores ou desenhar a barra",
+        "duracaoEstimadaS": 94,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho",
+          "debora": "debora"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "nota-da-compra",
+          "tentativas-em-tabela",
+          "barra-do-total",
+          "cartao-do-plano",
+          "barras-e-blocos"
+        ],
+        "planos": [
+          {
+            "ancora": "Na loja, a Débora comprou dois pacotes iguais de parafusos e uma caixa de buchas de sete reais.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Débora tenta valores: trinta dá sessenta e sete, passou; vinte e sete dá sessenta e um, faltou; vinte e oito dá sessenta e três, fechou.",
+            "plano": "comparacao",
+            "alvo": "tentativas-da-debora"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Duas peças iguais e mais duas unidades somam doze.",
+            "plano": "conjunto",
+            "alvo": "barras-e-blocos"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na loja, a Débora comprou dois pacotes iguais de parafusos e uma caixa de buchas de sete reais.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; Débora com a nota da compra no balcão: “2 pacotes iguais + buchas R$ 7 = R$ 63”; André atrás do balcão. Helena à esquerda."
+          },
+          {
+            "ancora": "Na loja, a Débora comprou dois pacotes iguais de parafusos e uma caixa de buchas de sete reais.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na loja, a Débora comprou dois pacotes iguais de parafusos e uma caixa de buchas de sete reais.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na loja, a Débora comprou dois pacotes iguais de parafusos e uma caixa de buchas de sete reais.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Débora tenta valores: trinta dá sessenta e sete, passou; vinte e sete dá sessenta e um, faltou; vinte e oito dá sessenta e três, fechou.",
+            "alvo": "tentativas-da-debora",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a tabela de tentativas da Débora: 30 → 67 ✗, 27 → 61 ✗, 28 → 63 ✓."
+          },
+          {
+            "ancora": "O André desenha a barra: o total, embaixo duas peças iguais e o bloco das buchas.",
+            "alvo": "barra-do-andre",
+            "mecanismo": "barra",
+            "detalhe": "Na metade direita, na mesma altura: a barra “63” sobre duas peças “?” e o bloco “7”; o bloco sai: 56 ÷ 2 = 28."
+          },
+          {
+            "ancora": "E se as buchas custassem onze reais, com o mesmo total?",
+            "alvo": "dois-metodos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; o bloco “7” troca por “11”, com um ponto de interrogação."
+          },
+          {
+            "ancora": "E se as buchas custassem onze reais, com o mesmo total? O que muda em cada método?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se as buchas custassem onze reais, com o mesmo total?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se as buchas custassem onze reais, com o mesmo total?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A tabela da Débora recomeça do zero.",
+            "alvo": "barra-do-andre",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na esquerda, a tabela se apaga; na direita, o bloco cresce para “11”, as peças encolhem e aparece 52 ÷ 2."
+          },
+          {
+            "ancora": "Tentar valores funciona com números pequenos e confere cada chute.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, o rótulo “Confere cada chute”; embaixo da direita, “Vale para quaisquer números, com partes iguais”."
+          },
+          {
+            "ancora": "Tentar valores funciona com números pequenos e confere cada chute.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Tentar valores funciona com números pequenos e confere cada chute.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Tentar valores funciona com números pequenos e confere cada chute.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 4; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Montar o desenho”, “Tirar as unidades”, “Repartir em 2”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Duas peças iguais e mais duas unidades somam doze.",
+            "alvo": "barras-e-blocos",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a barra do total com 12 quadradinhos, as peças “?” e os blocos de 2 e de 4 no banco."
+          },
+          {
+            "ancora": "Duas peças iguais e mais duas unidades somam doze.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de montar, aposte: cada peça vale mais ou menos que seis?",
+            "alvo": "barras-e-blocos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum bloco entra no desenho."
+          },
+          {
+            "ancora": "Antes de montar, aposte: cada peça vale mais ou menos que seis?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a barra do total 12, as peças e os blocos de 2 e de 4 no banco, sem nada no desenho, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-4-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O aluguel do apartamento é mil quinhentos e sessenta reais. O quarto da Débora tem banheiro, então ela combinou pagar cento e vinte a mais que a colega. [engaging, energetic, conversational voice] Ela escreveu em linhas. Um: o aluguel é mil quinhentos e sessenta. Dois: dividido por dois, setecentos e oitenta para cada uma. Três: eu pago cento e vinte a mais, novecentos. Quatro: a colega paga setecentos e oitenta. [curious] Some o que as duas pagariam e procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] Novecentos mais setecentos e oitenta dá mil seiscentos e oitenta, mais que o aluguel. A linha dois dividiu antes de tirar a diferença: repartiu os cento e vinte junto, como se as duas partes fossem iguais. [confident, clear, unhurried voice] No desenho: a barra do aluguel, embaixo duas peças iguais e o bloco de cento e vinte. Tira o bloco: mil quatrocentos e quarenta. Reparte em dois: setecentos e vinte para a colega, oitocentos e quarenta para a Débora. [pleased, lively voice] A Débora reescreveu a linha dois: primeiro tiro os cento e vinte, depois divido por dois. E conferiu: setecentos e vinte mais oitocentos e quarenta fecha o aluguel. [upbeat, encouraging voice] Identifique como o desenho mostra que a conta fecha, sem refazer a divisão. [short pause] Confira o argumento, linha por linha.",
+      "cena": {
+        "clipe": "video-4-conferir",
+        "aula": 4,
+        "titulo": "Conferir a solução: o aluguel dividido",
+        "duracaoEstimadaS": 90,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "apartamento-da-debora",
+        "objetos": [
+          "contrato-do-aluguel",
+          "solucao-em-linhas",
+          "barra-do-total"
+        ],
+        "planos": [
+          {
+            "ancora": "O aluguel do apartamento é mil quinhentos e sessenta reais.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha dois: primeiro tiro os cento e vinte, depois divido por dois.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Identifique como o desenho mostra que a conta fecha, sem refazer a divisão.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O aluguel do apartamento é mil quinhentos e sessenta reais.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Apartamento da Débora; ela à mesa com o contrato e a planilha: “Aluguel R$ 1.560; Débora paga R$ 120 a mais”; André no sofá. Helena à esquerda."
+          },
+          {
+            "ancora": "O aluguel do apartamento é mil quinhentos e sessenta reais.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O aluguel do apartamento é mil quinhentos e sessenta reais.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O aluguel do apartamento é mil quinhentos e sessenta reais.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ela escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “Aluguel: 1.560.” 2. “1.560 ÷ 2 = 780.” 3. “Eu: 780 + 120 = 900.” 4. “Colega: 780.”"
+          },
+          {
+            "ancora": "Some o que as duas pagariam e procure a linha que não se sustenta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Some o que as duas pagariam e procure a linha que não se sustenta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Some o que as duas pagariam e procure a linha que não se sustenta.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Some o que as duas pagariam e procure a linha que não se sustenta.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Novecentos mais setecentos e oitenta dá mil seiscentos e oitenta, mais que o aluguel.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado das linhas: 900 + 780 = 1.680 ≠ 1.560, com um X; a linha 2 ganha contorno e o rótulo “as partes não são iguais”."
+          },
+          {
+            "ancora": "Novecentos mais setecentos e oitenta dá mil seiscentos e oitenta, mais que o aluguel.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Novecentos mais setecentos e oitenta dá mil seiscentos e oitenta, mais que o aluguel.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Novecentos mais setecentos e oitenta dá mil seiscentos e oitenta, mais que o aluguel.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "No desenho: a barra do aluguel, embaixo duas peças iguais e o bloco de cento e vinte.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "separar-juntar",
+            "detalhe": "A barra “1.560” sobre duas peças iguais e o bloco “120”; o bloco sai: 1.440 ÷ 2 = 720; a peça da Débora ganha o bloco de volta: 840."
+          },
+          {
+            "ancora": "A Débora reescreveu a linha dois: primeiro tiro os cento e vinte, depois divido por dois.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Débora risca a linha 2 e escreve “1.560 − 120 = 1.440; 1.440 ÷ 2 = 720.”; embaixo, 720 + 840 = 1.560 com um visto; André confere."
+          },
+          {
+            "ancora": "A Débora reescreveu a linha dois: primeiro tiro os cento e vinte, depois divido por dois.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha dois: primeiro tiro os cento e vinte, depois divido por dois.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha dois: primeiro tiro os cento e vinte, depois divido por dois.",
+            "alvo": "debora",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Identifique como o desenho mostra que a conta fecha, sem refazer a divisão.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique como o desenho mostra que a conta fecha, sem refazer a divisão.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique como o desenho mostra que a conta fecha, sem refazer a divisão.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução da Débora com a linha dois reescrita e a barra do aluguel embaixo, parada, enquanto quem assiste diz como conferir no desenho"
+      },
+      "bloco": "video-4-conferir"
+    }
+  ]
+}

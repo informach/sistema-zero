@@ -13,7 +13,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Monte a função do alerta e teste com 22%, 30% e 41%."
+        "text": "Desafio opcional. A função alerta já está montada, mas um caso falha. Execute o projeto. Com limite de 30%, só valores abaixo dele pedem rega. Compare 22%, 30% e 41%. Ajuste a comparação e teste de novo."
       }
     },
     {
@@ -767,7 +767,7 @@
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "limiar",
-                  "historia": "Eu acompanho a turma que cria o Pulso Verde, um painel da horta da escola para o conselho escolar. Antes da horta, um caso de vestibular. Na planilha de estudos da Debinha, uma função manda Matemática para a revisão quando a nota do simulado fica abaixo da meta. Ela quer o mesmo alerta em Redação, Física e Química, cada uma com sua meta. O Dedé sugeriu copiar a fórmula, só que aí cada mudança vira quatro consertos, e um fica esquecido. Reaproveitar bem é manter uma função só e passar a meta como entrada. Em Química, a meta é 60 e ela tirou 60. A matéria volta para a revisão? Polegar. Não volta: abaixo de 60 não inclui o 60. Por que esse caso, igual à meta, é o primeiro teste a fazer? Guarde essa ideia, porque daqui a pouco é você quem vai adaptar o alerta da horta.",
+                  "historia": "Eu acompanho a turma que cria o Pulso Verde, um painel da horta da escola para o conselho escolar. Antes da horta, um caso de vestibular. Na planilha de estudos da Debinha, uma função manda Matemática para a revisão quando a nota do simulado fica abaixo da meta. Ela quer o mesmo alerta em Redação, Física e Química, cada uma com sua meta. O Dedé sugeriu copiar a fórmula, só que aí cada mudança vira quatro consertos, e um fica esquecido. Reaproveitar bem é manter uma função só e passar a meta como entrada. Em Química, a meta é 60 e ela tirou 60. O que acontece com Química nessa lista? Fica fora da revisão. Abaixo de 60 não inclui o 60. Por que esse caso, igual à meta, é o primeiro teste a fazer? Guarde essa ideia, porque daqui a pouco é você quem vai adaptar o alerta da horta.",
                   "titulo": "Uma função, quatro metas",
                   "quadro": "A • 22%, B • 30%, C • 41%. Na horta, 30% ainda é terra boa: o alerta é para o que fica abaixo disso. O viveiro usava 25%, e o limite ainda pode mudar.",
                   "grupos": [
@@ -815,7 +815,7 @@
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "fluxo",
-                  "historia": "A planilha da Debinha ganhou um problema novo. O simulado vale de 0 a 100, e as notas de Física eram 60, 70 e 65. Só que o Dedé digitou 650 no lugar de 65. A média de Física foi a 260, e a planilha disse que estava tudo ótimo. “Pronto, Física eu nem preciso mais revisar.” Um objetivo vira programa aos poucos, em refinamentos: do que você quer, avisar quando uma matéria precisa de revisão, até as etapas que o computador segue. E uma dessas etapas é validar o dado que entrou: conferir se ele é possível. Uma nota de 650 existe numa prova de 0 a 100? Polegar. Não existe. Em que momento a conferência precisa acontecer para o 650 nunca chegar à média? E o que fazer com ele? Agora é a sua vez: adapte o alerta para os três canteiros e, depois, monte a rotina que barra uma leitura impossível.",
+                  "historia": "A planilha da Debinha ganhou um problema novo. O simulado vale de 0 a 100, e as notas de Física eram 60, 70 e 65. Só que o Dedé digitou 650 no lugar de 65. A média de Física foi a 260, e a planilha disse que estava tudo ótimo. “Pronto, Física eu nem preciso mais revisar.” Um objetivo vira programa aos poucos, em refinamentos: do que você quer, avisar quando uma matéria precisa de revisão, até as etapas que o computador segue. E uma dessas etapas é validar o dado que entrou: conferir se ele é possível. Como barrar o 650? Aceitando só notas de 0 a 100. Em que momento a conferência precisa acontecer para o 650 nunca chegar à média? E o que fazer com ele? Agora é a sua vez: adapte o alerta para os três canteiros e, depois, monte a rotina que barra uma leitura impossível.",
                   "titulo": "Do objetivo às etapas",
                   "quadro": "O sensor pode mandar 22 ou −4. Umidade só existe de 0 a 100%, e uma leitura impossível nunca pode virar alerta.",
                   "grupos": [

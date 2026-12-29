@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/12-contagem-casos.roteiro.md
 
 ## Clipe video-12-ideia · O moletom da formatura, linha por linha
 
-Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário · Cenário: `mural-do-gremio-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`
+Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário · Cenário: `mural-do-gremio-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vis
 
 ## Clipe video-12-ideia-1 · Monitorias: somar linhas ou tirar o que falta
 
-Duração estimada: 85 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ Duração estimada: 85 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vis
 
 ## Clipe video-12-conferir · Prova ou contraexemplo: a primeira casa nunca muda
 
-Duração estimada: 83 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

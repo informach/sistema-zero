@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { beforeAll, describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import {
@@ -19,17 +19,36 @@ test('as duas comunidades usam o mesmo contrato e mantêm os dois marcos acessí
   expect(COMMON_LESSON_COPY.estudio.enviar).toBe('Enviar meu projeto')
 })
 
-test('os rótulos antigos não reaparecem em textos visíveis das duas comunidades', () => {
-  const arquivos = raizes.flatMap((r) => listarFontes(join(pacotes, r)))
-  expect(arquivos.length).toBeGreaterThan(300)
-  const problemas = arquivos.flatMap((arquivo) =>
-    literaisVisiveis(readFileSync(arquivo, 'utf8'), arquivo)
-      .filter((t) => !naoETextoDeTela(t) && PALAVRAS_DA_ESCOLA.test(t.texto))
-      .map((t) => `${relative(pacotes, arquivo)}:${t.linha}: ${t.texto}`),
-  )
-  expect(problemas).toEqual([])
-  // Lê todas as telas do disco: passa dos 5 s padrão numa máquina ocupada.
-}, 30_000)
+describe('os textos visíveis do Kids e do Família', () => {
+  const erro =
+    /\b(?:as|suas|das|duas|uma|a primeira|a próxima)\s+(?:seus\s+)?(?:próximos\s+)?cursos?\b|\bcursos? (?:extros?|inteirinhas?|completas?|liberadas?|(?:estão sendo |está sendo )?criadas?)\b/i
+  const rotulos: string[] = []
+  const concordancia: string[] = []
+
+  // As duas regras usam os mesmos literais. Analisar cada fonte uma vez e guardar só as violações.
+  beforeAll(() => {
+    const arquivos = raizes.flatMap((r) => listarFontes(join(pacotes, r)))
+    expect(arquivos.length).toBeGreaterThan(300)
+    for (const arquivo of arquivos) {
+      for (const t of literaisVisiveis(readFileSync(arquivo, 'utf8'), arquivo)) {
+        if (naoETextoDeTela(t)) continue
+        const problema = () => `${relative(pacotes, arquivo)}:${t.linha}: ${t.texto}`
+        if (PALAVRAS_DA_ESCOLA.test(t.texto)) rotulos.push(problema())
+        if (erro.test(t.texto)) concordancia.push(problema())
+      }
+    }
+  }, 30_000)
+
+  test('os rótulos antigos não reaparecem em textos visíveis das duas comunidades', () => {
+    expect(rotulos).toEqual([])
+  })
+
+  test('a troca de aventura por curso conserva a concordância nas duas plataformas', () => {
+    expect(erro.test('As próximos cursos estão em preparação.')).toBe(true)
+    expect(erro.test('Cursos liberados')).toBe(false)
+    expect(concordancia).toEqual([])
+  })
+})
 
 test('a página inicial, o catálogo e as trilhas nomeiam cursos e aulas', () => {
   const arquivos = listarFontes(join(pacotes, 'community-kids/src/app/(app)')).filter((p) =>
@@ -67,21 +86,6 @@ test('jargão interno de autoria continua fora da interface kids', () => {
   const jargao = (t: string) =>
     /curso[\s-]base|(?:iniciante|intermediário|avançado)\s+(?:2d|3d)/i.test(t)
   expect(varrerCopy(jargao)).toEqual([])
-})
-
-test('a troca de aventura por curso conserva a concordância nas duas plataformas', () => {
-  const erro =
-    /\b(?:as|suas|das|duas|uma|a primeira|a próxima)\s+(?:seus\s+)?(?:próximos\s+)?cursos?\b|\bcursos? (?:extros?|inteirinhas?|completas?|liberadas?|(?:estão sendo |está sendo )?criadas?)\b/i
-  expect(erro.test('As próximos cursos estão em preparação.')).toBe(true)
-  expect(erro.test('Cursos liberados')).toBe(false)
-  const problemas = raizes
-    .flatMap((r) => listarFontes(join(pacotes, r)))
-    .flatMap((p) =>
-      literaisVisiveis(readFileSync(p, 'utf8'), p)
-        .filter((t) => !naoETextoDeTela(t) && erro.test(t.texto))
-        .map((t) => `${relative(pacotes, p)}:${t.linha}: ${t.texto}`),
-    )
-  expect(problemas).toEqual([])
 })
 
 test('pendências, erros de rede e sessão de suporte têm instrução comum', () => {

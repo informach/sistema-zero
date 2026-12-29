@@ -86,7 +86,7 @@
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "projeto",
-                  "historia": "No jogo de entrega de patinete, o Dedé mudou a regra de energia: o patinete sai com 3 de carga, e a tomada devolve só 1. Ele testou, e o patinete parou antes da secretaria em todas as rotas. Uma fase que ninguém consegue vencer não é difícil, é impossível. “Calma, Dedé: muda uma coisa só e testa de novo.” A carga ficou em 3, e a tomada subiu. E registraram a previsão, a tentativa que falhou e a mudança que resolveu, com um manual para outra dupla jogar e tentar quebrar. Com 3 de carga, gasta 2 até a tomada e mais 2 até a secretaria. Quanto a tomada precisa devolver para chegar lá com 2? Diga em voz alta. 3.",
+                  "historia": "No jogo de entrega de patinete, o Dedé mudou a regra de energia: o patinete sai com 3 de carga, e a tomada devolve só 1. Ele testou, e o patinete não chegou ao pódio. Pela rota direta, faltou carga até para chegar à secretaria. Pela tomada, chegou à secretaria com zero. Uma fase que ninguém consegue vencer não é difícil, é impossível. “Calma, Dedé: muda uma coisa só e testa de novo.” A carga ficou em 3, e a tomada subiu. E registraram a previsão, a tentativa que falhou e a mudança que resolveu, com um manual para outra dupla jogar e tentar quebrar. Com 3 de carga, gasta 2 até a tomada e mais 2 até a secretaria. Quanto a tomada precisa devolver para chegar lá com 2? Diga em voz alta. 3.",
                   "titulo": "Uma fase possível",
                   "quadro": "As duas rotas custam 5. A rota solar recebe a recarga uma única vez. Programe o portão para os dois casos.",
                   "grupos": [

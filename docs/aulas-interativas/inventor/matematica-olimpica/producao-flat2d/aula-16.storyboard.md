@@ -1,12 +1,12 @@
-# Aula 16 · Contar chances sem supor igualdade indevida
+# Aula 16 · Sorteio sem devolver a peça
 
-Escrever a chance de uma retirada como casos favoráveis sobre casos possíveis, contar a urna de novo depois de cada retirada sem devolução e achar a chance de duas retiradas seguidas como uma fração da chance da primeira. · Faça você: Na urna há peças A e B. Qual é a chance de a 1ª ser A? Complete a fração. Aposta antes de começar: Tirar duas A seguidas é mais ou menos provável que tirar uma A? Depois, outro caso: Agora 4 A e 4 B. A 1ª ser A: 4/8. Tire uma A da urna. · Plano do jogo: A 1ª retirada · A 2ª retirada · As duas · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Escrever a chance de uma retirada como casos favoráveis sobre casos possíveis, contar a urna de novo depois de cada retirada sem devolução e achar a chance de duas retiradas seguidas como uma fração da chance da primeira. · Faça você: Na urna há peças A e B. Qual é a chance de a 1ª ser A? Complete a fração. Aposta antes de começar: Há 2 A e 5 B. Sem devolver, tirar duas A é mais ou menos provável que tirar uma? Depois, outro caso: Agora 4 A e 4 B. A 1ª ser A: 4/8. Tire uma A da urna. · Plano do jogo: A 1ª retirada · A 2ª retirada · As duas · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/16-probabilidade.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-16-ideia · A urna muda
 
-Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `sala-do-gremio` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-escola`, Debinha Inventor `debinha-inventor-escola`
+Duração estimada: 70 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `sala-do-gremio` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-escola`, Debinha Inventor `debinha-inventor-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 5 | “Conte de novo: sobraram quatro papéis, e só um é premiado.” | detalhe | Os 4 papéis que sobraram acendem e só 1 tem estrela; a fração 1/4 aparece ao lado da 2/5, as duas na mesma escala de barra. | só a voz da Helena | papel da Debinha | testar |
 | 6 | “Sem devolver, a urna muda: conte de novo antes da segunda retirada.” | detalhe | Na área Teste do quadro, a urna antes (5 papéis) e a urna depois (4 papéis), lado a lado. | só a voz da Helena | frações | nomear a ideia |
 | 7 | “Se a Debinha devolvesse o papel, a urna voltaria a ser a mesma, e a chance também.” | medio | Helena de volta; ao lado dela, o papel premiado voltando para o saco com um ponto de interrogação. | Helena `apresentar` (atencao) | saco | o limite da ideia |
-| 8 | “Diga em voz alta a chance do Dedé se a Debinha tivesse devolvido o papel.” | detalhe | O saco com os papéis e as duas frações, parados. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 8 | “E se a Debinha devolvesse o papel? Qual seria a chance do Dedé?” | detalhe | O saco com os papéis e as duas frações, parados. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
 
 **Último quadro:** o saco com quatro papéis, um premiado e três em branco, e a fração um em quatro, enquanto quem assiste diz a chance com e sem devolução.
 
@@ -25,7 +25,7 @@ Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-16-ideia-1 · Todos os casos ou uma fração da fração
 
-Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor, Zappy · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor, Zappy · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-16-conferir · Olho no raciocínio: metade vezes metade
 
-Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-do-dede-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-do-dede-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 5 | “Na segunda.” | detalhe | Uma figurinha rara sai do grupo; as 5 que sobram acendem, 2 raras e 3 comuns; a fração 2/5 aparece. | só a voz da Helena | balão | explicar o engano |
 | 6 | “As duas raras juntas são dois quintos da metade: um quinto, um pouco menos que o um quarto do Dedé.” | detalhe | Uma barra inteira; metade acende; dessa metade, dois quintos acendem mais forte e ganham o rótulo 1/5; ao lado, uma marca de 1/4 um pouco maior. | só a voz da Helena | figurinhas | mostrar o resultado |
 | 7 | “Metade vezes metade só valeria se ele devolvesse a primeira figurinha.” | medio | O balão do Dedé some; ele faz cara de descoberta; Debinha aponta a barra. | Helena `apresentar` (satisfeita); Dedé `surpresa`; Debinha `apontar-d` | barra | nomear a ideia |
-| 8 | “Explique em voz alta, como se fosse para o Dedé, por que a segunda chance não é mais metade.” | medio | A cena parada na barra com o um quinto aceso. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 8 | “Como você explicaria ao Dedé por que a segunda chance não é mais metade?” | medio | A cena parada na barra com o um quinto aceso. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “Moleza: metade são raras, então é metade vezes metade, um quarto.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

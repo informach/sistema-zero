@@ -1,0 +1,531 @@
+{
+  "versao": 1,
+  "cenario": "pulso-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-visionario",
+      "x": 1576,
+      "y": 369,
+      "escala": 0.73
+    },
+    {
+      "id": "debinha-visionario",
+      "x": 1801,
+      "y": 416,
+      "escala": 0.69
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "pulso-05-1-00",
+      "id": "pulso-05-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "No simulador, o robô anda numa grade de 4 por 4,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-05-1-01",
+      "id": "pulso-05-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "No simulador, o robô anda numa grade de 4 por 4,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A largada fica no canto de baixo, à esquerda,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-05-1-02",
+      "id": "pulso-05-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A largada fica no canto de baixo, à esquerda,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e duas casas do meio têm caixas.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-05-1-03",
+      "id": "pulso-05-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "e duas casas do meio têm caixas.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O Dedé escreveu o programa de cabeça.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-05-1-04",
+      "id": "pulso-05-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O Dedé escreveu o programa de cabeça.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Pode rodar, esse vai direto na chegada.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-05-1-05",
+      "id": "pulso-05-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "No terceiro comando, o robô bateu numa caixa.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quantos movimentos, no mínimo, separam a largada da chegada?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-05-1-06",
+      "id": "pulso-05-1-06",
+      "x": 688,
+      "y": 555,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "No terceiro comando, o robô bateu numa caixa.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quantos movimentos, no mínimo, separam a largada da chegada?",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "No terceiro comando, o robô bateu numa caixa.",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 688,
+          "y": 469,
+          "duracao": 0.46,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "No terceiro comando, o robô bateu numa caixa.",
+            "offset": 0.54,
+            "vez": 1
+          },
+          "x": 688,
+          "y": 379,
+          "duracao": 0.46,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "No terceiro comando, o robô bateu numa caixa.",
+            "offset": 1.08,
+            "vez": 1
+          },
+          "x": 795,
+          "y": 379,
+          "duracao": 0.46,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "pulso-05-1-07",
+      "id": "pulso-05-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quantos movimentos, no mínimo, separam a largada da chegada?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Seis: três para cima e três para a direita,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-05-1-08",
+      "id": "pulso-05-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Seis: três para cima e três para a direita,",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Só que a ordem dos comandos muda as casas visitadas,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-05-1-09",
+      "id": "pulso-05-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Só que a ordem dos comandos muda as casas visitadas,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por que simular casa por casa antes de mandar o programa para o robô de verdade?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-05-1-10",
+      "id": "pulso-05-1-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Por que simular casa por casa antes de mandar o programa para o robô de verdade?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-05-1-11",
+      "id": "pulso-05-1-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "pulso-05-1-03",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "e duas casas do meio têm caixas.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O Dedé escreveu o programa de cabeça.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-05-1-04",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "O Dedé escreveu o programa de cabeça.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Pode rodar, esse vai direto na chegada.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "dede-visionario",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Pode rodar, esse vai direto na chegada.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "No terceiro comando, o robô bateu numa caixa.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "dede-visionario"
+          ],
+          "dx": -1198.9041095890411,
+          "dy": -369.4794520547945,
+          "escala": 1.36986301369863
+        },
+        {
+          "ids": [
+            "helena",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-05-1-05",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "No terceiro comando, o robô bateu numa caixa.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quantos movimentos, no mínimo, separam a largada da chegada?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-05-1-08",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Seis: três para cima e três para a direita,",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Só que a ordem dos comandos muda as casas visitadas,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-05-1-09",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Só que a ordem dos comandos muda as casas visitadas,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por que simular casa por casa antes de mandar o programa para o robô de verdade?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "A largada fica no canto de baixo, à esquerda,",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "dede-visionario",
+      "em": {
+        "fala": "Pode rodar, esse vai direto na chegada.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quantos movimentos, no mínimo, separam a largada da chegada? Planeje o trajeto.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que simular casa por casa antes de mandar o programa para o robô de verdade?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Mais de um caminho",
+      "ilustracao": "pulso-05-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-visionario",
+      "fala": "Pode rodar, esse vai direto na chegada.",
+      "tomada": "fala-4b937a26860e01e1f565f87a"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

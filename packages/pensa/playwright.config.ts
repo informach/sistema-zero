@@ -4,6 +4,7 @@ const port = Number(process.env.E2E_PORT ?? 5201)
 if (!Number.isInteger(port) || port < 1024 || port > 65535) throw Error('E2E_PORT inválida')
 
 export default defineConfig({
+  captureGitInfo: { diff: false },
   testDir: './e2e',
   testIgnore: 'native.spec.ts',
   outputDir: './.cache/playwright-results',

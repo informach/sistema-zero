@@ -11,3 +11,5 @@
 [engaging, energetic, conversational voice] Imagine quinhentos reais a dez por cento por período. No primeiro período, dez por cento de quinhentos são cinquenta, e o total vai a quinhentos e cinquenta. E no segundo período, os dois caminhos somam o mesmo valor? Não, e é aí que eles se separam. Nos juros simples, a conta volta aos quinhentos do começo: mais cinquenta, e o total chega a seiscentos. Nos juros compostos, a base passa a ser os quinhentos e cinquenta, juros de antes incluídos: dez por cento disso são cinquenta e cinco, e o total chega a seiscentos e cinco. Esses cinco a mais são juros sobre juros.
 
 [thoughtful] E isso vale para os dois lados: numa dívida que fica parada, os juros de antes também passam a ter juros. Agora dois caminhos começam com duzentos reais, a dez por cento por período, por dois períodos, um com juros simples e o outro com juros compostos. Eles terminam iguais? Se não, de quanto é a diferença e de onde ela vem?
+
+[upbeat, encouraging voice] Calcule os juros do empréstimo. Depois, compare os dois caminhos de crescimento.

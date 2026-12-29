@@ -91,6 +91,11 @@ await runKidsComponentBrowser(
           assert.equal(await page.locator('#kids-app-sidebar').getAttribute('aria-hidden'), 'true')
         }
       }
+      const mostrarMenu = async () => {
+        await page.getByRole('button', { name: 'Mostrar menu' }).click()
+        await navegacao.waitFor()
+        assert.equal(await navegacao.count(), 1, `${faixa}: um menu após abrir pela alça`)
+      }
       const dedo = async (nome) => {
         const pequenos = await visivel(
           page.locator('.kz-menu :is(a, button, summary)'),
@@ -129,6 +134,15 @@ await runKidsComponentBrowser(
       const menu = page.locator('#kids-app-sidebar')
       assert.equal(Math.round((await menu.boundingBox()).width), LARGURA_DO_MENU[faixa])
       if (faixa === 'faisca') {
+        const desenho = menu.locator('.kz-menu__item .kz-ladrilho > svg').first()
+        assert.deepEqual(
+          await desenho.evaluate((el) => {
+            const { width, height } = el.getBoundingClientRect()
+            return [width, height, getComputedStyle(el).strokeWidth]
+          }),
+          [29, 29, '2.5px'],
+          'Desenho do menu da Faísca',
+        )
         // A base do menu acompanha a janela, inclusive em páginas mais altas.
         for (const height of [1112, 900]) {
           await page.setViewportSize({ width: 1440, height })
@@ -199,17 +213,18 @@ await runKidsComponentBrowser(
           faixa === 'construtor' ? 6 : faixa === 'realizador' ? 4 : 5,
           faixa,
         )
-        assert.deepEqual(grupo.alturas, Array(5).fill(altura), faixa)
-        assert.deepEqual(grupo.passos, Array(4).fill(altura + 2), faixa)
+        assert.deepEqual(grupo.alturas, Array(7).fill(altura), faixa)
+        assert.deepEqual(grupo.passos, Array(6).fill(altura + 2), faixa)
         await foto('grupo')
       }
       await abrir('/quarto', 1440, 900)
       await foto('recolhido')
-      await page.getByRole('button', { name: 'Mostrar menu' }).click()
+      await mostrarMenu()
       await foto('alca')
 
       // ── Na galeria, só a Faísca começa com o menu recolhido ──
       await abrir('/pinta', 1440, 900)
+      if (faixa === 'faisca') await mostrarMenu()
       await page.getByRole('button', { name: 'Abrir criação' }).click()
       await page.waitForFunction(
         () => document.getElementById('kids-app-sidebar').offsetWidth === 0,

@@ -1,0 +1,319 @@
+{
+  "aula": 60,
+  "titulo": "Somar linhas, colunas e diagonais sem tentar às cegas",
+  "manifesto": "cursos/matematica-olimpica/60-quadrados-magicos.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Estudando para o concurso, a Débora encontra uma grade três por três para completar com os números de um a nove, uma vez cada, com a mesma soma nas linhas, nas colunas e nas diagonais. [engaging, energetic, conversational voice] Tentar às cegas pode levar a noite inteira. Antes de pôr qualquer número, ela calcula a soma dos nove. Se faz tempo que você não soma uma sequência, junte as pontas: um com nove, dois com oito, três com sete, quatro com seis dão dez cada, e o cinco sobra: quarenta e cinco. [curious] Se as três linhas usam os nove números uma vez, quanto soma cada linha? [short pause] [pleased, lively voice] Quinze. As três linhas usam todos os números uma vez, então cada linha leva um terço do total. [confident, clear, unhurried voice] Em símbolos: T é a soma de todos e S a soma de cada linha. Três S é igual a T, então S é T dividido por três. Vale porque as linhas não se cruzam e cobrem a grade inteira. [engaging, energetic, conversational voice] No quadro de decisão, outra questão da mesma prova: a grade usa os números de dez a dezoito. Os caminhos: somar todos e dividir por três; testar números até uma linha fechar; ou achar o maior número da grade. [curious] Qual caminho dá a soma com certeza? [short pause] [pleased, lively voice] Somar todos e dividir por três: cento e vinte e seis, e quarenta e dois em cada linha. Uma linha que fecha por tentativa não garante as colunas. [upbeat, encouraging voice] Explique do seu jeito por que a Débora divide o total por três, e não por nove. [short pause] A soma total limita cada linha.",
+      "cena": {
+        "clipe": "video-60-ideia",
+        "aula": 60,
+        "titulo": "A grade da prova de raciocínio",
+        "duracaoEstimadaS": 116,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debora": "debora"
+        },
+        "cenario": "apartamento-da-debora",
+        "objetos": [
+          "questao-do-concurso",
+          "grade-tres-por-tres",
+          "notacao-soma-magica",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "Estudando para o concurso, a Débora encontra uma grade três por três para completar com os números de um a nove, uma vez cada, com a mesma soma nas linhas, nas colunas e nas diagonais.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Tentar às cegas pode levar a noite inteira.",
+            "plano": "detalhe",
+            "alvo": "grade-tres-por-tres"
+          },
+          {
+            "ancora": "Explique do seu jeito por que a Débora divide o total por três, e não por nove.",
+            "plano": "conjunto",
+            "alvo": "grade-tres-por-tres"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Estudando para o concurso, a Débora encontra uma grade três por três para completar com os números de um a nove, uma vez cada, com a mesma soma nas linhas, nas colunas e nas diagonais.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Apartamento da Débora; Débora à mesa com a apostila do concurso aberta na grade 3 × 3 vazia e os números 1 a 9. Helena à esquerda."
+          },
+          {
+            "ancora": "Estudando para o concurso, a Débora encontra uma grade três por três para completar com os números de um a nove, uma vez cada, com a mesma soma nas linhas, nas colunas e nas diagonais.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Estudando para o concurso, a Débora encontra uma grade três por três para completar com os números de um a nove, uma vez cada, com a mesma soma nas linhas, nas colunas e nas diagonais.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Tentar às cegas pode levar a noite inteira.",
+            "alvo": "grade-tres-por-tres",
+            "mecanismo": "contar",
+            "detalhe": "Os números 1 a 9 em fila; arcos ligam 1 e 9, 2 e 8, 3 e 7, 4 e 6, cada um com “10”; o 5 sozinho; embaixo, 4 × 10 + 5 = 45."
+          },
+          {
+            "ancora": "Tentar às cegas pode levar a noite inteira.",
+            "alvo": "debora",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Se as três linhas usam os nove números uma vez, quanto soma cada linha?",
+            "alvo": "grade-tres-por-tres",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A grade com as três linhas contornadas, sem números."
+          },
+          {
+            "ancora": "Se as três linhas usam os nove números uma vez, quanto soma cada linha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Se as três linhas usam os nove números uma vez, quanto soma cada linha?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Quinze.",
+            "alvo": "grade-tres-por-tres",
+            "mecanismo": "separar-juntar",
+            "detalhe": "O 45 se divide em três partes iguais, uma em cada linha: 15, 15, 15."
+          },
+          {
+            "ancora": "Em símbolos: T é a soma de todos e S a soma de cada linha.",
+            "alvo": "notacao-soma-magica",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da grade: 3S = T e S = T ÷ 3; a legenda: T = soma de todos, S = soma de cada linha."
+          },
+          {
+            "ancora": "No quadro de decisão, outra questão da mesma prova: a grade usa os números de dez a dezoito.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de decisão. Situação: “Grade com 10 a 18: soma de cada linha?”. Caminhos: “Somar todos e ÷ 3”, “Testar até uma linha fechar”, “Achar o maior número”."
+          },
+          {
+            "ancora": "No quadro de decisão, outra questão da mesma prova: a grade usa os números de dez a dezoito.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro de decisão, outra questão da mesma prova: a grade usa os números de dez a dezoito.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Qual caminho dá a soma com certeza?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três caminhos parados, sem marca."
+          },
+          {
+            "ancora": "Qual caminho dá a soma com certeza?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho dá a soma com certeza?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Somar todos e dividir por três: cento e vinte e seis, e quarenta e dois em cada linha.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Em Razão: 10 + … + 18 = 126 e 126 ÷ 3 = 42; “testar até fechar” riscado."
+          },
+          {
+            "ancora": "Explique do seu jeito por que a Débora divide o total por três, e não por nove.",
+            "alvo": "grade-tres-por-tres",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Volta à mesa com a grade, a notação e o quadro, parados."
+          },
+          {
+            "ancora": "Explique do seu jeito por que a Débora divide o total por três, e não por nove.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique do seu jeito por que a Débora divide o total por três, e não por nove.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a grade com a soma quinze, a notação três S igual a T e o quadro de decisão com a razão, parados, enquanto quem assiste explica por que se divide por três e não por nove"
+      },
+      "bloco": "video-60-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na mesa de estudo, o André pega a mesma questão, numa versão que troca os números de um a nove pelos de seis a catorze. Quanto soma cada linha agora? [engaging, energetic, conversational voice] O André somou tudo de novo: seis com catorze, sete com treze, oito com doze, nove com onze, quatro pares de vinte, mais o dez do meio: noventa. Noventa dividido por três, trinta. [confident, clear, unhurried voice] A Débora olhou o que cresceu: cada número subiu cinco. Cada linha tem três números, então cresce três vezes cinco: quinze mais quinze, trinta. [curious] Os dois acharam trinta. Quando o atalho da Débora funciona, e quando só a soma do André serve? [short pause] [pleased, lively voice] O atalho mostra a estrutura: se cada número cresce o mesmo tanto, cada linha cresce três vezes esse tanto. Mas ele pede uma soma conhecida e os nove crescendo igual. Somar todos e dividir por três vale para qualquer conjunto de nove números que forme o quadrado. [upbeat, encouraging voice] Agora é a sua vez, com a grade. O plano tem três passos: somar todos, repartir em três e completar. [engaging, energetic, conversational voice] A grade agora usa os números de vinte e um a vinte e nove. [curious] Antes de somar, aposte: a soma de cada linha passa de setenta? [short pause] [upbeat, encouraging voice] Confira sua hipótese na prática.",
+      "cena": {
+        "clipe": "video-60-aplicar",
+        "aula": 60,
+        "titulo": "Somar de novo ou ver o que cresceu",
+        "duracaoEstimadaS": 91,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "mesa-de-estudo",
+        "objetos": [
+          "grade-tres-por-tres",
+          "soma-do-andre",
+          "atalho-da-debora",
+          "cartao-do-plano",
+          "grade-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "Na mesa de estudo, o André pega a mesma questão, numa versão que troca os números de um a nove pelos de seis a catorze.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O André somou tudo de novo: seis com catorze, sete com treze, oito com doze, nove com onze, quatro pares de vinte, mais o dez do meio: noventa.",
+            "plano": "comparacao",
+            "alvo": "soma-do-andre"
+          },
+          {
+            "ancora": "Agora é a sua vez, com a grade.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "A grade agora usa os números de vinte e um a vinte e nove.",
+            "plano": "conjunto",
+            "alvo": "grade-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na mesa de estudo, o André pega a mesma questão, numa versão que troca os números de um a nove pelos de seis a catorze.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Mesa de estudo à noite; André e Débora sentados com a grade 3 × 3 e a fila 6 a 14. Helena à esquerda."
+          },
+          {
+            "ancora": "Na mesa de estudo, o André pega a mesma questão, numa versão que troca os números de um a nove pelos de seis a catorze.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na mesa de estudo, o André pega a mesma questão, numa versão que troca os números de um a nove pelos de seis a catorze.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na mesa de estudo, o André pega a mesma questão, numa versão que troca os números de um a nove pelos de seis a catorze.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O André somou tudo de novo: seis com catorze, sete com treze, oito com doze, nove com onze, quatro pares de vinte, mais o dez do meio: noventa.",
+            "alvo": "soma-do-andre",
+            "mecanismo": "contar",
+            "detalhe": "Metade esquerda: a fila 6 a 14 com os arcos dos pares de 20 e o 10 sozinho; embaixo, 90 ÷ 3 = 30."
+          },
+          {
+            "ancora": "A Débora olhou o que cresceu: cada número subiu cinco.",
+            "alvo": "atalho-da-debora",
+            "mecanismo": "aparecer",
+            "detalhe": "Metade direita, a mesma grade de partida: cada número com “+ 5”; embaixo, 15 + 3 × 5 = 30."
+          },
+          {
+            "ancora": "Quando o atalho da Débora funciona, e quando só a soma do André serve?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quando o atalho da Débora funciona, e quando só a soma do André serve?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Quando o atalho da Débora funciona, e quando só a soma do André serve?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O atalho mostra a estrutura: se cada número cresce o mesmo tanto, cada linha cresce três vezes esse tanto.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo do atalho, o rótulo “Todos crescem igual”; embaixo da soma, “Qualquer conjunto”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com a grade.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 60; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Somar todos”, “Repartir em 3”, “Completar”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com a grade.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A grade agora usa os números de vinte e um a vinte e nove.",
+            "alvo": "grade-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a grade 3 × 3 com quatro números dados e as peças soltas embaixo."
+          },
+          {
+            "ancora": "A grade agora usa os números de vinte e um a vinte e nove.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de somar, aposte: a soma de cada linha passa de setenta?",
+            "alvo": "grade-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma peça entra na grade."
+          },
+          {
+            "ancora": "Antes de somar, aposte: a soma de cada linha passa de setenta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a grade do jogo, com os números de vinte e um a vinte e nove, as casas vazias e o cartão do plano ao lado, parados: a aposta fica com quem assiste"
+      },
+      "bloco": "video-60-aplicar"
+    }
+  ]
+}

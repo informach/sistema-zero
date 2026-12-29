@@ -1,0 +1,248 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-53-conjuntos",
+  "title": "Conjuntos que se sobrepõem",
+  "blocks": [
+    {
+      "key": "video-53-ideia",
+      "plannedVideo": "Título: As duas listas de clientes\n\nFala integral e direção visual no roteiro 53-conjuntos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-53-aplicar",
+      "plannedVideo": "Título: O desenho e a conta das vendas\n\nFala integral e direção visual no roteiro 53-conjuntos.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: Quem usa os dois aparece nas duas listas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Onde ficam os 17 que usam os dois? Toque na região.",
+                "hints": [
+                  "Quem usa os dois está nos dois grupos ao mesmo tempo. Que região é das duas?"
+                ],
+                "config": {
+                  "mechanic": "aula_con_aros",
+                  "momento": 1,
+                  "a": 52,
+                  "b": 39,
+                  "ab": 17,
+                  "lacunas": [2, 2, 2],
+                  "plano": ["Os dois juntos", "Só A e só B", "Todos"],
+                  "tema": "#9c3d6b",
+                  "previsao": {
+                    "pergunta": "52 usam A, 39 usam B e 17 usam os dois. Quem usa pelo menos um passa de 90?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "Numa equipe, 9 pessoas falam inglês, 7 falam espanhol e 4 falam as duas línguas. Quantas falam pelo menos uma das duas?",
+                    "metodos": [
+                      "Somar e tirar quem foi contado duas vezes",
+                      "Somar os dois grupos: 9 + 7 = 16",
+                      "Perguntar no grupo do trabalho"
+                    ],
+                    "pergunta": "O que garante que são 12 pessoas?",
+                    "razoes": [
+                      "Porque 12 é menor que 16.",
+                      "Porque sempre se tira o menor número dos dados.",
+                      "Só inglês 5, as duas 4, só espanhol 3: 5 + 4 + 3 = 12."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_aros",
+                  "registro": [
+                    {
+                      "certo": 35,
+                      "erros": [
+                        {
+                          "valor": 52,
+                          "fala": "52 conta também os 17 do meio. Só A é sem eles."
+                        }
+                      ],
+                      "outro": "Confira: dos que usam A, tire os que estão no meio."
+                    },
+                    {
+                      "certo": 22,
+                      "erros": [
+                        {
+                          "valor": 39,
+                          "fala": "39 conta também os 17 do meio. Só B é sem eles."
+                        }
+                      ],
+                      "outro": "Confira: dos que usam B, tire os que estão no meio."
+                    },
+                    {
+                      "certo": 74,
+                      "erros": [
+                        {
+                          "valor": 91,
+                          "fala": "Os 17 do meio foram contados duas vezes."
+                        },
+                        {
+                          "valor": 57,
+                          "fala": "Faltou o meio: os 17 que usam os dois também contam."
+                        }
+                      ],
+                      "outro": "Some as três regiões: só A, o meio e só B."
+                    }
+                  ],
+                  "explanation": "Isso! 35 + 17 + 22 = 74 usam pelo menos um. Os 17 do meio contam uma vez só.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 9 + 7 − 4 = 12. Quem fala as duas conta uma vez só.",
+                      "16 conta duas vezes as 4 pessoas que falam as duas línguas.",
+                      "Faz sentido na vida, mas não responde: a pergunta pede a conta com 9, 7 e 4."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Ser menor não basta: 11 também é, e a conta 9 + 7 − 4 dá 12, não 11.",
+                      "Sai quem está nos dois grupos, não o menor. Com 9, 7 e 0 nos dois, são 16.",
+                      "Isso! 35 + 17 + 22 = 74 usam pelo menos um. Os 17 do meio contam uma vez só."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Dois serviços têm 40 e 35 clientes, com 12 em comum. Qual erro aparece se somarmos os dois totais diretamente?",
+              "percursoRealizador": "3-53"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: O desenho mostra cada região; a conta junta tudo de uma vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora: 76 usam A, 63 usam B e 31 usam os dois. Quantos usam pelo menos um?",
+                "hints": ["Ponha primeiro quem usa os dois. Depois pense em só A e só B."],
+                "config": {
+                  "mechanic": "aula_con_aros",
+                  "momento": 2,
+                  "a": 76,
+                  "b": 63,
+                  "ab": 31,
+                  "lacunas": [3],
+                  "plano": ["Os dois juntos", "Só A e só B", "Todos"],
+                  "tema": "#9c3d6b",
+                  "previsao": {
+                    "pergunta": "Agora 76, 63 e 31 nos dois. Quem usa pelo menos um passa de 100?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "Num mutirão de documentos, 30 pessoas tiraram RG, 18 tiraram CPF e 10 tiraram os dois. Quantas pessoas foram atendidas?",
+                    "metodos": [
+                      "Contar as senhas distribuídas no dia",
+                      "Somar e tirar uma vez os 10: 30 + 18 − 10",
+                      "Tirar os 10 duas vezes: 30 + 18 − 10 − 10"
+                    ],
+                    "pergunta": "Por que dá para confiar em 38?",
+                    "razoes": [
+                      "Só RG 20, os dois 10, só CPF 8: 20 + 10 + 8 = 38.",
+                      "Porque o total passa do maior grupo, 30.",
+                      "Porque 38 é a soma menos alguma coisa."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_aros",
+                  "registro": [
+                    {
+                      "certo": 108,
+                      "erros": [
+                        {
+                          "valor": 139,
+                          "fala": "Os 31 do meio foram contados duas vezes."
+                        },
+                        {
+                          "valor": 77,
+                          "fala": "Tirou o meio duas vezes: o meio conta uma vez."
+                        }
+                      ],
+                      "outro": "Conte cada região uma vez: só A, o meio e só B."
+                    }
+                  ],
+                  "explanation": "Isso! 45 + 31 + 32 = 108. O meio conta uma vez só.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: as senhas não estão nos dados. Os dados são 30, 18 e 10.",
+                      "É a mesma matemática da aula: 30 + 18 − 10 = 38. Quem tirou os dois conta uma vez.",
+                      "Dá 28 e apaga quem tirou os dois documentos: essas 10 pessoas também foram atendidas."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 45 + 31 + 32 = 108. O meio conta uma vez só.",
+                      "Passar de 30 não basta: 48 também passa, e conta 10 pessoas duas vezes.",
+                      "Não serve tirar qualquer coisa: só sai quem foi contado duas vezes, os 10."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "As duas listas de clientes",
+      "objective": "Representar dois grupos que se sobrepõem em regiões (só A, os dois, só B), contar quem está em pelo menos um somando os grupos e tirando uma vez a interseção, achar a interseção quando o total é conhecido e dizer quando não se tira de novo.",
+      "intent": "explanation",
+      "blockKeys": ["video-53-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-53-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "O desenho e a conta das vendas",
+      "objective": "Representar dois grupos que se sobrepõem em regiões (só A, os dois, só B), contar quem está em pelo menos um somando os grupos e tirando uma vez a interseção, achar a interseção quando o total é conhecido e dizer quando não se tira de novo.",
+      "intent": "explanation",
+      "blockKeys": ["video-53-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-53-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Representar dois grupos que se sobrepõem em regiões (só A, os dois, só B), contar quem está em pelo menos um somando os grupos e tirando uma vez a interseção, achar a interseção quando o total é conhecido e dizer quando não se tira de novo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+}

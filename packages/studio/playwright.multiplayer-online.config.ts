@@ -14,6 +14,7 @@ const baseURL = `http://127.0.0.1:${editorPort}`
 const outputDir = process.env.PLAYWRIGHT_OUTPUT_DIR ?? './.cache/multiplayer-online-results'
 
 export default defineConfig({
+  captureGitInfo: { diff: false },
   testDir: './e2e',
   // A ponte online (MP-21) usa a mesma pilha, com pessoas próprias.
   testMatch: ['multiplayer-editor-online.spec.ts', 'multiplayer-online-bridge.spec.ts'],

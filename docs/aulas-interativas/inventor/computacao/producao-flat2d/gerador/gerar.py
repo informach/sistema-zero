@@ -50,11 +50,11 @@ def eventos_do_clipe(c):
 
 def historia(c):
     """A história do momento é a fala sem tags; na página, a fala do Zappy, do Dedé e da Debinha vai entre aspas.
-    A apresentação do curso (aula 1) não faz parte da situação da atividade."""
+    O convite e a apresentação do curso não fazem parte da situação da atividade."""
     texto = c['limpa']
     for _, f in falas_do_elenco(eventos_do_clipe(c)):
         texto = texto.replace(f, f'“{f}”')
-    return texto.split('Vamos começar? ', 1)[-1]
+    return texto.split('Vamos começar? ', 1)[-1].partition('Agora é a sua vez:')[0].rstrip()
 
 
 problemas = []
@@ -74,6 +74,10 @@ for c in CLIPES:
     pausas_rows = sum(1 for r in c['rows'] if r[8])
     if pausas_fala != pausas_rows:
         problemas.append(f"{c['id']}: {pausas_fala} [short pause] na fala e {pausas_rows} pausas no storyboard")
+    # O corte precisa vir depois da pergunta inteira, ainda que haja silêncio entre palavras.
+    for trecho, linha in zip(c['fala'].split('[short pause]')[:-1], (r for r in c['rows'] if r[8])):
+        if not limpa(trecho).strip().endswith(linha[0]):
+            problemas.append(f"{c['id']}: pausa antes do fim da fala: {linha[0]}")
     vistos = set()
     pos = -1
     for r in c['rows']:

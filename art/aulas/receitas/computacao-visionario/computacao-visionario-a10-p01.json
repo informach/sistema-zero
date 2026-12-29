@@ -1,0 +1,391 @@
+{
+  "versao": 1,
+  "cenario": "pulso-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-visionario",
+      "x": 1576,
+      "y": 369,
+      "escala": 0.73
+    },
+    {
+      "id": "debinha-visionario",
+      "x": 1801,
+      "y": 416,
+      "escala": 0.69
+    },
+    {
+      "id": "zappy",
+      "x": 1614,
+      "y": 40,
+      "escala": 0.57
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "pulso-10-1-00",
+      "id": "pulso-10-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "Tem um gráfico com duas barras,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-10-1-01",
+      "id": "pulso-10-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Tem um gráfico com duas barras,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O truque está no eixo,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-10-1-02",
+      "id": "pulso-10-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O truque está no eixo,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "10 centavos numa barra, 30 na outra.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-10-1-03",
+      "id": "pulso-10-1-03",
+      "x": 1142,
+      "y": 450,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O truque está no eixo,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "10 centavos numa barra, 30 na outra.",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "O truque está no eixo,",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 550,
+          "y": 561,
+          "duracao": 1.4,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "pulso-10-1-04",
+      "id": "pulso-10-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "10 centavos numa barra, 30 na outra.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quanto a passagem subiu de verdade?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-10-1-05",
+      "id": "pulso-10-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quanto a passagem subiu de verdade?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "20 centavos,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-10-1-06",
+      "id": "pulso-10-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "20 centavos,",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Olhe o post, Zappy.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-10-1-07",
+      "id": "pulso-10-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Curtidas não provam que é verdade.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Se você refizesse o gráfico,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-10-1-08",
+      "id": "pulso-10-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Se você refizesse o gráfico,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-10-1-09",
+      "id": "pulso-10-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "pulso-10-1-02",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "O truque está no eixo,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "10 centavos numa barra, 30 na outra.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-10-1-04",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "10 centavos numa barra, 30 na outra.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quanto a passagem subiu de verdade?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "zappy",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Mas o post tem 50 mil curtidas. Isso não prova nada?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Curtidas não provam que é verdade.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "zappy"
+          ],
+          "dx": -654,
+          "dy": 148,
+          "escala": 1
+        },
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Curtidas não provam que é verdade.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quanto a passagem subiu de verdade? Pode responder falando ou escrever no caderno da atividade.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Se você refizesse o gráfico, onde começaria o eixo, e o que poria embaixo dele?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Uma barra parece o triplo",
+      "ilustracao": "pulso-10-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Mas o post tem 50 mil curtidas. Isso não prova nada?",
+      "tomada": "fala-cf6debfaf43d4ab36c842dbb"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

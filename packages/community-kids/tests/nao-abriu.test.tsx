@@ -66,6 +66,13 @@ describe('não abriu: o que houve, o que continua guardado e o que fazer', () =>
     }
   })
 
+  test('o Sonora fala das músicas, no feminino', () => {
+    caminho = '/sonora'
+    naFaixa('construtor', <FerramentaNaoAbriu ferramenta="sonora" />)
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('O Sonora não abriu agora')
+    expect(screen.getByRole('alert').textContent).toContain('Suas músicas continuam guardadas.')
+  })
+
   test('a página de dentro da ferramenta também diz de qual ela é', () => {
     caminho = '/estudio/pro/abc'
     naFaixa('arquiteto', <FerramentaNaoAbriu ferramenta="estudio" />)

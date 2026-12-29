@@ -11,7 +11,12 @@ import {
   type SimPlay,
   type VirtualFile,
 } from '@sistemazero/core/activity-games/simulador'
-import { BarraDoComputador, Computador, ProgramasDaMesa } from '@sistemazero/ui/kids/computador'
+import {
+  AltoDoComputador,
+  BarraDoComputador,
+  Computador,
+  ProgramasDaMesa,
+} from '@sistemazero/ui/kids/computador'
 import {
   type ComponentType,
   type ReactNode,
@@ -24,7 +29,7 @@ import {
 } from 'react'
 import { usePedidoDaVez } from '../activity-library/games/explorador/pedido-da-vez'
 import type { ExploradorGameProps } from '../activity-library/games/explorador/tipos'
-import { Botao, Cabecalho, desde, Passos } from '../kids'
+import { Botao, desde, Passos } from '../kids'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { Arquivos, Lixeira } from './arquivos'
 import { Ajustes, Calculadora, Mensagens } from './avulsos'
@@ -32,6 +37,7 @@ import { semInternet, type Tela, useAtalhos } from './comum'
 import { Digitacao, RodadaDaDigitacao } from './digitacao'
 import { Banco, Investimentos, Jornal, Mercado } from './dinheiro'
 import { Desenho, Slides, Texto } from './editores'
+import { EstudoNaMesa } from './estudos'
 import { Oficina as Experimentos } from './experimentos'
 import { Fluxograma } from './fluxograma'
 import { Laboratorios } from './investigacoes'
@@ -254,18 +260,28 @@ function Mesa({
   const comCalculadora = aVista.length > 1 && aVista.includes('Calculadora')
   const pedido = convite ?? pedidoDoPasso(c, s)?.pergunta ?? c.goal
   const dito = recado || pedido
-  const orientacao = livre?.aviso || recado || (!emUso ? c.goal : '')
+  const convida = emUso ? '' : c.goal
+  const novidade = livre?.aviso || recado
+  const orientacao = novidade || convida
   // Numa missão, a prática pega a tela inteira. No uso livre ela abre na página, como os outros
   // programas, e quem aumenta é o botão da barra.
   const praticaCheia = emPratica && !livre
   return (
     <div className="kz-missao-do-pc" data-band={faixa}>
       {livre && !ampliado ? (
-        <Cabecalho
-          className="kz-alto-do-pc"
-          titulo={c.title}
-          frase={<span role="status">{orientacao}</span>}
-          ouvir={orientacao ? [c.title, orientacao] : [c.title]}
+        <AltoDoComputador
+          nome={c.title}
+          frase={convida}
+          recado={novidade}
+          fica={!!livre.aviso}
+          // Sem a volta, o alto é o da moldura de fora (Família), e não há frase para ouvir.
+          ouvir={
+            livre.voltar ? (
+              <ZappyOuvirButton
+                textos={[c.title, convida, novidade].filter((texto): texto is string => !!texto)}
+              />
+            ) : undefined
+          }
           voltar={livre.voltar}
           apoios={livre.apoios}
         />
@@ -301,6 +317,7 @@ function Mesa({
         }
         embaixo={
           emPratica ||
+          (c.estudo && !s.values.producao) ||
           (c.lab && !s.values.explicou) ||
           (typeof c.workshop === 'string' && !s.values.ensaio) ? undefined : (
             <PerguntasDaMissao
@@ -355,17 +372,26 @@ function Mesa({
           {abertos.map((app) => {
             const exemplo = exemplos?.get(app)
             const Aberto =
-              c.lab && c.apps[0] === app && app !== 'Planilha'
-                ? Laboratorios
-                : typeof c.workshop === 'string' && c.apps[0] === app
-                  ? Experimentos
-                  : exemplo
-                    ? Experimento
-                    : PROGRAMAS[app]
+              c.estudo && app === 'Laboratório'
+                ? EstudoNaMesa
+                : c.lab && c.apps[0] === app && app !== 'Planilha'
+                  ? Laboratorios
+                  : typeof c.workshop === 'string' && c.apps[0] === app
+                    ? Experimentos
+                    : exemplo
+                      ? Experimento
+                      : PROGRAMAS[app]
             return (
               <Aberto
                 key={
-                  app + (app === c.apps[0] ? (s.values.laboratorio ?? s.values.ensaio ?? '') : '')
+                  app +
+                  (app === c.apps[0]
+                    ? (s.values.laboratorio ??
+                      s.values.ensaio ??
+                      s.values.producao ??
+                      s.values.referencia ??
+                      '')
+                    : '')
                 }
                 historico={play.steps}
                 c={exemplo || c}

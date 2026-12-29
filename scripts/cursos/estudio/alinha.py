@@ -57,8 +57,36 @@ if not result.exists():
  # O G2P remove o algarismo de B3. Preserve o identificador das
  # legendas com a pronúncia de "bê" e "três" no léxico brasileiro.
  extra=[]
+ # Códigos, prazos e quantidades da Estação Aberta.
+ for termo,sons in {
+  '9':'n ɔ v i','13':'t ɾ e z i','18':'d e z o j t u',
+  '22':'v ĩ tʃ i i d o j s','24':'v ĩ tʃ i i k w a t ɾ u',
+  '30':'t ɾ ĩ t a','31':'t ɾ ĩ t a i ũ','40':'k w a ɾ ẽ t a',
+  '45':'k w a ɾ ẽ t a i s ĩ k u','49':'k w a ɾ ẽ t a i n ɔ v i',
+  '50':'s ĩ k w ẽ t a','75':'s ɛ t ẽ t a i s ĩ k u','100':'s ẽ j',
+  '200':'d u z ẽ t u s',
+  # Oficina do Bairro. Mantém os números e siglas nas legendas.
+  '26':'v ĩ tʃ i i s e j s','99':'n o v ẽ t a i n ɔ v i',
+  '120':'s ẽ t u i v ĩ tʃ i','210':'d u z ẽ t u s i d ɛ j s',
+  'lgpd':'ɛ l i ʒ e p e d e','pdf':'p e d e ɛ f i','pc':'p e s e',
+  # Pulso Verde. Os valores continuam numéricos nas âncoras e legendas.
+  'miliampères':'m i l i ɐ̃ p ɛ ɾ i s',
+  '0':'z ɛ ɾ u','00':'z ɛ ɾ u','020':'v ĩ tʃ i','4g':'k w a t ɾ u ʒ e',
+  '19':'d e z e n ɔ v i','28':'v ĩ tʃ i i o j t u','32':'t ɾ ĩ t a i d o j s','35':'t ɾ ĩ t a i s ĩ k u',
+  '55':'s ĩ k w ẽ t a i s ĩ k u','60':'s e s ẽ t a','65':'s e s ẽ t a i s ĩ k u',
+  '70':'s e t ẽ t a','80':'o j t ẽ t a','90':'n o v ẽ t a','95':'n o v ẽ t a i s ĩ k u',
+  '180':'s ẽ t u i o j t ẽ t a','240':'d u z ẽ t u s i k w a ɾ ẽ t a','260':'d u z ẽ t u s i s e s ẽ t a',
+  '500':'k i ɲ ẽ t u s','600':'s e j s ẽ t u s','650':'s e j s ẽ t u s i s ĩ k w ẽ t a','2009':'d o j s m i w i n ɔ v i',
+ }.items():
+  if termo in missing:
+   extra.append(termo+'\t'+sons)
+   missing.remove(termo)
  # Coordenadas, coluna e código do binóculo da Estação da Mata.
- for termo,sons in {'b2':'b e d o j s','c3':'s e t ɾ e j s','2':'d o j s','4':'k w a t ɾ u'}.items():
+ for termo,sons in {'b2':'b e d o j s','c3':'s e t ɾ e j s','2':'d o j s','4':'k w a t ɾ u',
+ # Dados e contadores da Missão Aurora. O número continua um único token no roteiro.
+ '1':'ũ','3':'t ɾ e j s','5':'s ĩ k u','6':'s e j s','7':'s ɛ tʃ i','8':'o j t u',
+ '10':'d ɛ j s','12':'d o z i','15':'c ĩ z i','16':'d e z e s e j s','20':'v ĩ tʃ i',
+ '25':'v ĩ tʃ i i s ĩ k u','27':'v ĩ tʃ i i s ɛ tʃ i','702':'s ɛ tʃ i s ẽ t u s i d o j s'}.items():
   if termo in missing:
    extra.append(termo+'\t'+sons)
    missing.remove(termo)

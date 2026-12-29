@@ -238,3 +238,51 @@ export function conversaDaMariana(): TeacherThreadView {
     ],
   }
 }
+
+/** Conversas fictícias de adultos que estudam sem perfil infantil. */
+export function estudoDoAdulto(vivi: boolean) {
+  const id = vivi ? '10000000-0000-4000-8000-000000000008' : '10000000-0000-4000-8000-000000000009'
+  const title = vivi
+    ? 'Como avisar que a brincadeira vai acabar?'
+    : 'E quando falta só mais uma fase?'
+  const courseTitle = vivi
+    ? 'Como ajudar seu filho autista a lidar com frustrações e evitar crises'
+    : 'Transformando o vilão em aliado'
+  const pergunta = vivi
+    ? 'Quero experimentar uma sequência de desenhos. Por onde começo?'
+    : 'Na hora de desligar, a gente sempre acaba negociando mais uma fase. Como combinar isso antes?'
+  const resposta = vivi
+    ? 'Experimente desenhar duas cenas da rotina. Que tal começar com guardar os blocos e depois escolher um livro?'
+    : 'Antes de começar, perguntem quanto dura uma fase. Escolham juntos um momento de parar e combinem o que fazer se a fase ainda estiver em andamento.'
+  const conversa = conversaDaMariana()
+  const atual = {
+    id,
+    title,
+    courseTitle,
+    lessonLabel: 'aula 2',
+    lessonTitle: null,
+    lessonId: AULA,
+    unread: true,
+  }
+  const thread = threadDoAdulto(id, { ...atual, lastMessagePreview: resposta })
+  const detalhe: TeacherThreadView = {
+    ...conversa,
+    ...atual,
+    nextCursor: null,
+    messages: conversa.messages.map((m) => ({
+      ...m,
+      threadId: id,
+      body: m.authorRole === 'student' ? pergunta : resposta,
+      helpContext: m.helpContext
+        ? {
+            ...m.helpContext,
+            courseSlug: vivi
+              ? 'como-ajudar-seu-filho-autista-nas-frustracoes'
+              : 'transformando-o-vilao-em-aliado',
+            sectionTitle: title,
+          }
+        : null,
+    })),
+  }
+  return { thread, detalhe }
+}

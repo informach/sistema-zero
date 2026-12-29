@@ -1,0 +1,475 @@
+{
+  "versao": 1,
+  "cenario": "aurora-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1576,
+      "y": 394,
+      "escala": 0.65
+    },
+    {
+      "id": "debinha-inventor",
+      "x": 1801,
+      "y": 438,
+      "escala": 0.62
+    },
+    {
+      "id": "zappy",
+      "x": 1614,
+      "y": 40,
+      "escala": 0.57
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aurora-03-2-00",
+      "id": "aurora-03-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "uma ferramenta de inteligência artificial sugeriu a regra:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-03-2-01",
+      "id": "aurora-03-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "uma ferramenta de inteligência artificial sugeriu a regra:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Faltou testar o limite. Troque maior que por maior ou igual a 12 e teste os três de novo.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-03-2-02",
+      "id": "aurora-03-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O Dedé testou com 10 anos,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Faltou testar o limite. Troque maior que por maior ou igual a 12 e teste os três de novo.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-03-2-03",
+      "id": "aurora-03-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Testou com 15,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Faltou testar o limite. Troque maior que por maior ou igual a 12 e teste os três de novo.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-03-2-04",
+      "id": "aurora-03-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "tentou entrar e foi barrada.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Faltou testar o limite. Troque maior que por maior ou igual a 12 e teste os três de novo.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-03-2-05",
+      "id": "aurora-03-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Não é, e por isso a Debinha ficou de fora.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Faltou testar o limite. Troque maior que por maior ou igual a 12 e teste os três de novo.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-03-2-06",
+      "id": "aurora-03-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Faltou testar o limite. Troque maior que por maior ou igual a 12 e teste os três de novo.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "No Fluxograma, o losango faz uma pergunta e os retângulos mudam o valor",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-03-2-07",
+      "id": "aurora-03-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "No Fluxograma, o losango faz uma pergunta e os retângulos mudam o valor",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-03-2-08",
+      "id": "aurora-03-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Escolho a entrada",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "clico em Um passo",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aurora-03-2-09",
+      "id": "aurora-03-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "clico em Um passo",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "A seta do não",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aurora-03-2-10",
+      "id": "aurora-03-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A seta do não",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Clico no losango",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aurora-03-2-11",
+      "id": "aurora-03-2-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Clico no losango",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "troco três por dois",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aurora-03-2-12",
+      "id": "aurora-03-2-12",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "troco três por dois",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Depois uso Rodar",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aurora-03-2-13",
+      "id": "aurora-03-2-13",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Depois uso Rodar",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "e testo antes",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aurora-03-2-14",
+      "id": "aurora-03-2-14",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "e testo antes",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "no limite e depois",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aurora-03-2-15",
+      "id": "aurora-03-2-15",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "no limite e depois",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "no limite e depois",
+        "offset": 0.78
+      }
+    },
+    {
+      "arte": "aurora-03-2-16",
+      "id": "aurora-03-2-16",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "no limite e depois",
+        "offset": 0.78
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-03-2-17",
+      "id": "aurora-03-2-17",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aurora-03-2-06",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Faltou testar o limite. Troque maior que por maior ou igual a 12 e teste os três de novo.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "No Fluxograma, o losango faz uma pergunta e os retângulos mudam o valor",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-inventor",
+            "debinha-inventor",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "aurora-03-2-07",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "No Fluxograma, o losango faz uma pergunta e os retângulos mudam o valor",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-inventor",
+            "debinha-inventor",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "debinha-inventor",
+      "em": {
+        "fala": "tentou entrar e foi barrada.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "cara-surpresa",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "12 é maior que 12?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que os testes com 10 e com 15 não pegaram esse erro? E que palavra da regra você trocaria?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Barrada aos 12",
+      "ilustracao": "aurora-03-2-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Máquina que escreve regra não erra, né?",
+      "tomada": "fala-f6451d7d75dea123781c9384"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

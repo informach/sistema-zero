@@ -20,7 +20,7 @@ Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, Débora 
 | 8 | “Três caminhos: tirar o material e repartir o resto; repartir o total e depois tirar o material; ou perguntar ao pintor quanto ele cobra por hora.” | medio | Na área Caminhos, três cartões: “Tirar R$ 30, depois ÷ 2”; “÷ 2, depois tirar R$ 30”; “Perguntar o preço da hora”. | só a voz da Helena | situação | mostrar os caminhos |
 | 9 | “Qual caminho dá a diária, e por quê?” | medio | Nada se mexe; a área Razão, vazia, pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Débora `pensar` | tudo | escolher o caminho |
 | 10 | “O primeiro: sem o material, sobram quatrocentos para duas diárias, duzentos cada.” | medio | Na área Razão: “430 − 30 = 400; 400 ÷ 2 = 200”; no segundo cartão, “reparte o material também”; no terceiro, “outra pergunta”. | Helena `apontar-d` (satisfeita) | caminhos | justificar o caminho |
-| 11 | “Explique em voz alta por que a matrícula sai antes de dividir por dois.” | conjunto | Volta à balança reta e ao quadro de decisão, parados. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
+| 11 | “Explique do seu jeito por que a matrícula sai antes de dividir por dois.” | conjunto | Volta à balança reta e ao quadro de decisão, parados. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a balança reta com as duas mensalidades e o quadro de decisão com a nota do pintor, parados, enquanto quem assiste explica em voz alta por que a matrícula sai antes de dividir.
 
@@ -28,7 +28,7 @@ Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, Débora 
 
 ## Clipe video-48-aplicar · Dois preços em duas pistas
 
-Duração estimada: 116 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
+Duração estimada: 115 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

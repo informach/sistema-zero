@@ -1,0 +1,647 @@
+{
+  "versao": 1,
+  "cenario": "oficina-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "andre",
+      "x": 1576,
+      "y": 369,
+      "escala": 0.73
+    },
+    {
+      "id": "debora",
+      "x": 1801,
+      "y": 416,
+      "escala": 0.69
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "oficina-01-2-00",
+      "id": "oficina-01-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "ela apagou do texto o emprego antigo na padaria.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-01-2-01",
+      "id": "oficina-01-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "ela apagou do texto o emprego antigo na padaria.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Salva por cima mesmo, ninguém vai querer a versão velha.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-01-2-02",
+      "id": "oficina-01-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a vaga seguinte pedia experiência com atendimento,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Ele serve para editar o currículo como o arquivo de texto?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-01-2-03",
+      "id": "oficina-01-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Ele serve para editar o currículo como o arquivo de texto?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Não do mesmo jeito:",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-01-2-04",
+      "id": "oficina-01-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Não do mesmo jeito:",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "cada mudança como uma versão nova, com nome e data,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-01-2-05",
+      "id": "oficina-01-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "cada mudança como uma versão nova, com nome e data,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Que nome você daria aos arquivos para achar a versão certa daqui a um mês?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-01-2-06",
+      "id": "oficina-01-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Que nome você daria aos arquivos para achar a versão certa daqui a um mês?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na pasta da nuvem, dois arquivos têm o mesmo nome de evento",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-01-2-07",
+      "id": "oficina-01-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na pasta da nuvem, dois arquivos têm o mesmo nome de evento",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Vou abrir o que traz",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "oficina-01-2-08",
+      "id": "oficina-01-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Vou abrir o que traz",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "e colar em Este PC",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "oficina-01-2-09",
+      "id": "oficina-01-2-09",
+      "x": 1112,
+      "y": 675,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Vou abrir o que traz",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "e colar em Este PC",
+        "offset": 0
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "Vou abrir o que traz",
+            "offset": 0
+          },
+          "x": 1048,
+          "y": 627,
+          "duracao": 0.54,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "oficina-01-2-10",
+      "id": "oficina-01-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "e colar em Este PC",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Desligo a conexão",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "oficina-01-2-11",
+      "id": "oficina-01-2-11",
+      "x": 1105,
+      "y": 669,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "e colar em Este PC",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Desligo a conexão",
+        "offset": 0
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "e colar em Este PC",
+            "offset": 0
+          },
+          "x": 1041,
+          "y": 621,
+          "duracao": 0.54,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "oficina-01-2-12",
+      "id": "oficina-01-2-12",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Desligo a conexão",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Antes de sair",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "oficina-01-2-13",
+      "id": "oficina-01-2-13",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Antes de sair",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-01-2-14",
+      "id": "oficina-01-2-14",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "oficina-01-2-01",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "ela apagou do texto o emprego antigo na padaria.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Salva por cima mesmo, ninguém vai querer a versão velha.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "andre",
+            "debora"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "andre",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Salva por cima mesmo, ninguém vai querer a versão velha.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a vaga seguinte pedia experiência com atendimento,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "andre"
+          ],
+          "dx": -1198.9041095890411,
+          "dy": -369.4794520547945,
+          "escala": 1.36986301369863
+        },
+        {
+          "ids": [
+            "helena",
+            "debora"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-01-2-04",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Não do mesmo jeito:",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "cada mudança como uma versão nova, com nome e data,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "andre",
+            "debora"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-01-2-05",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "cada mudança como uma versão nova, com nome e data,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Que nome você daria aos arquivos para achar a versão certa daqui a um mês?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "andre",
+            "debora"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-01-2-07",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Na pasta da nuvem, dois arquivos têm o mesmo nome de evento",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Vou abrir o que traz",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "andre",
+            "debora"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-01-2-08",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Vou abrir o que traz",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "e colar em Este PC",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "andre",
+            "debora"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-01-2-10",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "e colar em Este PC",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Desligo a conexão",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "andre",
+            "debora"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-01-2-12",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Desligo a conexão",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Antes de sair",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "andre",
+            "debora"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-01-2-13",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Antes de sair",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "andre",
+            "debora"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "andre",
+      "em": {
+        "fala": "Salva por cima mesmo, ninguém vai querer a versão velha.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Ele serve para editar o currículo como o arquivo de texto? Pense e responda.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Que nome você daria aos arquivos para achar a versão certa daqui a um mês?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A versão que dá para editar",
+      "ilustracao": "oficina-01-2-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "andre",
+      "fala": "Salva por cima mesmo, ninguém vai querer a versão velha.",
+      "tomada": "fala-dbab517002edcb4f3521182d"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

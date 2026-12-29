@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-2.md). V
 
 ## Clipe computacao-inventor-a02-p01 · O caminho por mensagem
 
-Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `corredor-da-escola`
+Duração estimada: 64 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `corredor-da-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,8 +19,8 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha 
 | 7 | “é um algoritmo.” | médio da professora | Helena ao lado da mensagem certa, que ganha um contorno e um número em cada passo. | Helena `apresentar` | planta | nomear a ideia |
 | 8 | “aponte as instruções que trocaram de lugar.” | comparação | As duas mensagens paradas, lado a lado, sem nenhuma instrução marcada; câmera parada. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | comparar |
 | 9 | “Isso, o vira à esquerda e o entra na terceira porta.” | comparação | As duas instruções trocadas se destacam e uma seta curva mostra que mudaram de lugar. | Helena `apontar-d` | primeira instrução | confirmar o aquecimento |
-| 10 | “Existe só um caminho certo até o laboratório?” | superior | A planta inteira, com a bolinha no topo da escada e o laboratório marcado; nenhum caminho desenhado. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | mais de uma solução |
-| 11 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano no corredor; ao fundo, a porta do laboratório. | Helena `apresentar` | corredor | passar a vez |
+| 10 | “Existe só um caminho certo até o laboratório? Por quê?” | superior | A planta inteira, com a bolinha no topo da escada e o laboratório marcado; nenhum caminho desenhado. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | mais de uma solução |
+| 11 | “Outra rota também pode servir.” | médio da professora | Helena volta ao primeiro plano no corredor; ao fundo, a porta do laboratório. | Helena `apresentar` | corredor | passar a vez |
 
 **Voz da Debinha:** “Eu mandei certinho, conferi antes de enviar!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
@@ -30,7 +30,7 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha 
 
 ## Clipe computacao-inventor-a02-p02 · Carteira por carteira
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Inventor, Zappy · Cenário: `sala-de-aula`
+Duração estimada: 74 s (pela fala) · Elenco: Helena, Dedé Inventor, Zappy · Cenário: `sala-de-aula`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -41,10 +41,11 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Inventor, Zappy ·
 | 5 | “a repetição faz o mesmo trecho uma vez para cada carteira,” | superior | Uma seta circular envolve o trecho andar, olhar e decidir, desenhado como três ícones no painel de estado. | Helena `apontar-d` | fileira | nomear a repetição |
 | 6 | “a condição decide: só recolhe se tiver objeto.” | superior | Dentro da seta circular aparece um losango de decisão; do lado do sim sai a mão que recolhe, do lado do não, uma seta que segue em frente. | Helena `apresentar` | seta circular | nomear a condição |
 | 7 | “só duas têm coisas esquecidas: um estojo e um fone.” | superior | A fileira inteira vista de cima, com cinco carteiras; um estojo na segunda e um fone na quarta. | Helena `apontar-d` | seta | o caso |
-| 8 | “Quantas vezes o trecho se repete?” | superior | A fileira parada, com o contador de voltas zerado ao lado; nada se move; câmera parada. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | contar as voltas |
+| 8 | “Quantas vezes o trecho se repete? Mostre com os dedos.” | superior | A fileira parada, com o contador de voltas zerado ao lado; nada se move; câmera parada. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | contar as voltas |
 | 9 | “Cinco, uma por carteira,” | superior | O Dedé passa por cada carteira e o contador de voltas sobe de 1 a 5; o estojo e o fone vão para a caixa quando ele passa por eles. | Helena `contar-dedos`; Dedé `apresentar` | carteiras | confirmar o aquecimento |
-| 10 | “E se o recolher ficasse fora do se,” | comparação | No painel, a mão que recolhe sai de dentro do losango e fica solta na seta circular, tracejada; nada acontece na fileira. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | fileira | justificar a condição |
-| 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, a grade da pista lunar com a cratera no centro e a garra do veículo aberta, sem nenhum caminho marcado. | Helena `apresentar` | pista | passar a vez |
+| 10 | “E se o recolher ficasse fora do se, o que o Dedé faria nas carteiras vazias?” | comparação | No painel, a mão que recolhe sai de dentro do losango e fica solta na seta circular, tracejada; nada acontece na fileira. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | fileira | justificar a condição |
+| 11 | “Ele tentaria pegar algo até nas carteiras vazias. Recolher só faz sentido dentro do se.” | comparação | A mão tenta recolher no vazio. A ação volta para dentro do se e a mão passa direto pela carteira vazia. | Helena `apresentar` | enquadramento | conferir a hipótese depois da pausa |
+| 12 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, a grade da pista lunar com a cratera no centro e a garra do veículo aberta, sem nenhum caminho marcado. | Helena `apresentar` | pista | passar a vez |
 
 **Voz do Zappy:** “Eu copiava o trecho para cada carteira!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

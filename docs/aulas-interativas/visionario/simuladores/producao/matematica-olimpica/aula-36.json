@@ -1,0 +1,357 @@
+{
+  "aula": 36,
+  "titulo": "Comprimento, massa e capacidade: a unidade importa",
+  "manifesto": "cursos/matematica-olimpica/36-medidas-unidades.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Na feira de ciências, a Debinha e o Dedé montam uma tabela com a massa de objetos do laboratório, e cada colega mediu numa unidade. [engaging, energetic, conversational voice] Na tabela, os números são três vírgula dois, novecentos e zero vírgula dezoito. [confident, clear, unhurried voice] Fácil: ponho em ordem pelos números, e o maior é o mais pesado. [curious] Novecentos é o maior número da tabela. O pacote é o objeto mais pesado? [short pause] [reassuring, encouraging voice] Não é. O número sozinho não é a medida: a medida é número vezes unidade. O tijolo tem três vírgula dois quilos, e isso é mais de três mil gramas. [confident, clear, unhurried voice] A Debinha escreveu a troca com potência de dez. Um quilograma é dez elevado a três gramas. Então x quilogramas são x vezes dez elevado a três gramas, para qualquer x maior ou igual a zero. [thoughtful] Por que vale sempre: a unidade funciona como um fator. Trocar o quilograma por dez elevado a três gramas é trocar um fator por outro igual, e o produto não muda. Por isso três vírgula dois quilos são três vírgula dois vezes mil, e não três vírgula dois com três zeros escritos no fim. No quadro de fronteira, a Debinha testou outra frase: a mesma massa em gramas tem sempre um número maior do que em quilos. Três vírgula dois quilos confirma. Uma garrafa de dois litros nem testa, porque litro é capacidade. E zero quilo derruba: zero grama também é zero. A condição que salva é a massa não ser zero. [upbeat, encouraging voice] Explique com suas palavras, para o Dedé, por que o pacote de novecentos gramas não é o mais pesado. [short pause]",
+      "cena": {
+        "clipe": "video-36-ideia",
+        "aula": 36,
+        "titulo": "Número vezes unidade",
+        "duracaoEstimadaS": 115,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "tabela-de-massas",
+          "balanca-de-precisao",
+          "formula-com-legenda",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "Na feira de ciências, a Debinha e o Dedé montam uma tabela com a massa de objetos do laboratório, e cada colega mediu numa unidade.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Na tabela, os números são três vírgula dois, novecentos e zero vírgula dezoito.",
+            "plano": "detalhe",
+            "alvo": "tabela-de-massas"
+          },
+          {
+            "ancora": "Explique com suas palavras, para o Dedé, por que o pacote de novecentos gramas não é o mais pesado.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-fronteira"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na feira de ciências, a Debinha e o Dedé montam uma tabela com a massa de objetos do laboratório, e cada colega mediu numa unidade.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada de projeto; uma balança de precisão e, ao lado, a tabela: tijolo 3,2 kg; pacote de açúcar 900 g; celular 0,18 kg. Dedé com a caneta, Debinha ao notebook. Helena à esquerda."
+          },
+          {
+            "ancora": "Na feira de ciências, a Debinha e o Dedé montam uma tabela com a massa de objetos do laboratório, e cada colega mediu numa unidade.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na feira de ciências, a Debinha e o Dedé montam uma tabela com a massa de objetos do laboratório, e cada colega mediu numa unidade.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na feira de ciências, a Debinha e o Dedé montam uma tabela com a massa de objetos do laboratório, e cada colega mediu numa unidade.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na tabela, os números são três vírgula dois, novecentos e zero vírgula dezoito.",
+            "alvo": "tabela-de-massas",
+            "mecanismo": "contorno",
+            "detalhe": "A tabela em close; os números 3,2, 900 e 0,18 ganham contorno; as unidades ficam apagadas."
+          },
+          {
+            "ancora": "Na tabela, os números são três vírgula dois, novecentos e zero vírgula dezoito.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Fácil: ponho em ordem pelos números, e o maior é o mais pesado.",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Fácil: ponho em ordem pelos números, e o maior é o mais pesado.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Fácil: ponho em ordem pelos números, e o maior é o mais pesado.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Novecentos é o maior número da tabela.",
+            "alvo": "tabela-de-massas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; o 900 pulsa."
+          },
+          {
+            "ancora": "Novecentos é o maior número da tabela. O pacote é o objeto mais pesado?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Novecentos é o maior número da tabela.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Novecentos é o maior número da tabela.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Não é.",
+            "alvo": "tabela-de-massas",
+            "mecanismo": "troca-estado",
+            "detalhe": "As unidades acendem ao lado de cada número; uma seta do tijolo para “3,2 kg = 3 200 g”, maior que o pacote."
+          },
+          {
+            "ancora": "Não é.",
+            "alvo": "dede-visionario",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "A Debinha escreveu a troca com potência de dez.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da tabela: 1 kg = 10³ g; x kg = x · 10³ g; sob cada símbolo, a legenda: x = o número da medida; 10³ = mil, a troca de kg para g; x ≥ 0."
+          },
+          {
+            "ancora": "A Debinha escreveu a troca com potência de dez.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Por que vale sempre: a unidade funciona como um fator.",
+            "alvo": "notacao",
+            "mecanismo": "comparar",
+            "detalhe": "3,2 kg = 3,2 · 10³ g = 3 200 g; ao lado, riscado em laranja: “3,2000”."
+          },
+          {
+            "ancora": "No quadro de fronteira, a Debinha testou outra frase: a mesma massa em gramas tem sempre um número maior do que em quilos.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de fronteira. Afirmação: “Em g, o número é sempre maior que em kg.” Casos: 3,2 kg → 3 200 g (confirma); 2 L (nem testa); 0 kg → 0 g (derruba, com contorno laranja). Condição: “a massa não é zero”."
+          },
+          {
+            "ancora": "No quadro de fronteira, a Debinha testou outra frase: a mesma massa em gramas tem sempre um número maior do que em quilos.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "No quadro de fronteira, a Debinha testou outra frase: a mesma massa em gramas tem sempre um número maior do que em quilos.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Explique com suas palavras, para o Dedé, por que o pacote de novecentos gramas não é o mais pesado.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Volta à bancada com a tabela e o quadro de fronteira completos, parados."
+          },
+          {
+            "ancora": "Explique com suas palavras, para o Dedé, por que o pacote de novecentos gramas não é o mais pesado.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique com suas palavras, para o Dedé, por que o pacote de novecentos gramas não é o mais pesado.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique com suas palavras, para o Dedé, por que o pacote de novecentos gramas não é o mais pesado.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de fronteira completo e a tabela de massas com a troca escrita, parados, enquanto quem assiste explica por que o pacote não é o mais pesado"
+      },
+      "bloco": "video-36-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Para o intercâmbio, a mala de mão da Debinha pode ter até oito quilos, e já tem seis mil quatrocentos e cinquenta gramas. [confident, clear, unhurried voice] O Dedé trocou os quilos e armou a conta: oito mil menos seis mil quatrocentos e cinquenta, com trocas por cima dos zeros. [engaging, energetic, conversational voice] A Debinha procurou o número que, somado ao que já está na mala, chega ao limite: cinquenta até seis mil e quinhentos, e mais mil e quinhentos até oito mil. [curious] Os dois acharam mil quinhentos e cinquenta gramas. O que cada método mostra que o outro não mostra? [short pause] [pleased, lively voice] A conta do Dedé é curta, mas esconde a distância até o limite. A ideia da Debinha diz o que é a falta: o número f tal que m mais f é igual a L, com m e L na mesma unidade. Antes de subtrair, as duas medidas vão para a mesma unidade. E a conferência vem junto: somar tem de dar o limite.\n\n[engaging, energetic, conversational voice] Se uma balança arredonda para a centena de gramas mais próxima, a diferença pode chegar a cinquenta gramas. Vou dividir a massa e essa margem pelo mesmo volume, considerado exato neste modelo.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: primeiro, tudo em gramas; depois, completar até o limite; e, por fim, quanto falta. [engaging, energetic, conversational voice] A caixa aguenta quatro quilos e já tem um saco de três mil duzentos e trinta e cinco gramas. [curious] Faça a sua aposta: ainda cabe mais de três quartos de quilo? [short pause] [upbeat, encouraging voice] Converta as medidas antes de comparar.",
+      "cena": {
+        "clipe": "video-36-aplicar",
+        "aula": 36,
+        "titulo": "Tirar ou completar até o limite",
+        "duracaoEstimadaS": 110,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "quarto-da-debinha-visionario",
+        "objetos": [
+          "mala-de-mao",
+          "balanca-de-mala",
+          "conta-armada",
+          "reta-de-saltos",
+          "cartao-do-plano",
+          "cartao-do-jogo",
+          "computador-vi-2-36-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Para o intercâmbio, a mala de mão da Debinha pode ter até oito quilos, e já tem seis mil quatrocentos e cinquenta gramas.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé trocou os quilos e armou a conta: oito mil menos seis mil quatrocentos e cinquenta, com trocas por cima dos zeros.",
+            "plano": "comparacao",
+            "alvo": "metodo-do-dede"
+          },
+          {
+            "alvo": "computador-vi-2-36-3",
+            "ancora": "Se uma balança arredonda para a centena de gramas mais próxima, a diferença pode chegar a cinquenta gramas",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "A caixa aguenta quatro quilos e já tem um saco de três mil duzentos e trinta e cinco gramas.",
+            "plano": "conjunto",
+            "alvo": "balanca-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Para o intercâmbio, a mala de mão da Debinha pode ter até oito quilos, e já tem seis mil quatrocentos e cinquenta gramas.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha; a mala pendurada numa balança de mala que marca 6 450 g; na tela do celular, a regra da companhia: até 8 kg. Dedé senta na cama; Helena à esquerda."
+          },
+          {
+            "ancora": "Para o intercâmbio, a mala de mão da Debinha pode ter até oito quilos, e já tem seis mil quatrocentos e cinquenta gramas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Para o intercâmbio, a mala de mão da Debinha pode ter até oito quilos, e já tem seis mil quatrocentos e cinquenta gramas.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Para o intercâmbio, a mala de mão da Debinha pode ter até oito quilos, e já tem seis mil quatrocentos e cinquenta gramas.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé trocou os quilos e armou a conta: oito mil menos seis mil quatrocentos e cinquenta, com trocas por cima dos zeros.",
+            "alvo": "metodo-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Metade esquerda: 8 kg = 8 000 g; a conta armada 8 000 − 6 450 com as trocas marcadas em cadeia."
+          },
+          {
+            "ancora": "A Debinha procurou o número que, somado ao que já está na mala, chega ao limite: cinquenta até seis mil e quinhentos, e mais mil e quinhentos até oito mil.",
+            "alvo": "metodo-da-debinha",
+            "mecanismo": "trajeto",
+            "detalhe": "Metade direita, mesma altura e o mesmo 6 450 g de partida: uma reta de 6 450 a 8 000, com um salto de +50 até 6 500 e um salto de +1 500 até 8 000."
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A conta do Dedé é curta, mas esconde a distância até o limite.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo do Dedé, o rótulo “Curta, com trocas”; embaixo da Debinha, “Mostra a distância e confere”; no centro: m + f = L, com a legenda m = o que já está, f = a falta, L = o limite, na mesma unidade."
+          },
+          {
+            "alvo": "computador-vi-2-36-3",
+            "ancora": "Se uma balança arredonda para a centena de gramas mais próxima, a diferença pode chegar a cinquenta gramas",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Visionário. Mostrar Quanto vale a última casa?. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 36; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tudo em gramas”, “Completar até o limite”, “Quanto falta”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A caixa aguenta quatro quilos e já tem um saco de três mil duzentos e trinta e cinco gramas.",
+            "alvo": "balanca-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a balança com o saco de 3 235 g na caixa, o ponteiro na escala e os pesos de 250 g e de 5 g ao lado."
+          },
+          {
+            "ancora": "A caixa aguenta quatro quilos e já tem um saco de três mil duzentos e trinta e cinco gramas.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Faça a sua aposta: ainda cabe mais de três quartos de quilo?",
+            "alvo": "balanca-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum peso entra na caixa."
+          },
+          {
+            "ancora": "Faça a sua aposta: ainda cabe mais de três quartos de quilo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a balança do jogo com o saco na caixa e o cartão do plano ao lado, parados: a aposta fica com quem assiste"
+      },
+      "bloco": "video-36-aplicar"
+    }
+  ]
+}

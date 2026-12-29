@@ -5,6 +5,13 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
 
 ## Armadilhas
 
+- **Nome de quem convidou (MP-47, 29/12/2026):** o direito que o Members responde pode trazer
+  `inviterFirstName` (só com a fonte `invite`). O cartão do responsável (`GuardianRoomsService`)
+  repassa; o Admin (`AdminRoomsService.roomRights`) passa por `staffHostingRightsOf` e o contrato
+  `AdminRoomRightsSchema.current` é o `StaffHostingRightsSchema`, que recusa o nome. Deploy: o
+  serviço de salas e o Família antes do Members (o contrato estrito antigo recusaria o campo novo e o
+  cartão ficaria sem prazo até o deploy).
+
 - **Os limites moram no banco, não no código.** Três salas por autor TIPADO (`author_room_slots`,
   chave `(author_audience, profile_id, slot)`, slots 1 a 3; MP-09 do Passo 2, migration 0030: o
   adulto `adult` e o perfil infantil `kids` com o mesmo UUID são dois autores; o escopo da

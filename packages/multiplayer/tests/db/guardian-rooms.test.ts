@@ -286,7 +286,9 @@ dbTest('o direito da criança vem do Members só para o responsável dela', asyn
         endedAt: '2027-01-10T15:00:00.000Z',
         saveUntil: '2027-02-09T15:00:00.000Z',
         openUntil: '2027-04-10T15:00:00.000Z',
-        sources: ['family-plan'],
+        sources: ['family-plan', 'invite'],
+        // MP-47 (29/12): o primeiro nome de quem convidou chega ao responsável da criança.
+        inviterFirstName: 'Pedro',
       }
     },
   }
@@ -301,7 +303,8 @@ dbTest('o direito da criança vem do Members só para o responsável dela', asyn
     endedAt: '2027-01-10T15:00:00.000Z',
     saveUntil: '2027-02-09T15:00:00.000Z',
     openUntil: '2027-04-10T15:00:00.000Z',
-    sources: ['family-plan'],
+    sources: ['family-plan', 'invite'],
+    inviterFirstName: 'Pedro',
   })
   expect(asked).toEqual([`kids:${ana.subjectId.toLowerCase()}`])
   down = true

@@ -48,7 +48,8 @@ const V11_M1 = {
       'Isso! Separadores iguais: 3 × 2 conta cada fila duas vezes, então são 3 × 2 ÷ 2 = 3 filas.',
   },
   prever: {
-    pergunta: 'Com 1 objeto, a lista vai ter mais filas que caixas, menos ou o mesmo número?',
+    pergunta:
+      'Cada fila tem um objeto e dois separadores iguais para representar três caixas. Há mais filas distintas que caixas, menos ou o mesmo número?',
     opcoes: ['Mais filas', 'O mesmo número', 'Menos filas'],
     certo: 1,
   },
@@ -122,7 +123,8 @@ const V11_M2 = {
       'Isso! Objetos iguais: cada fila de 5 posições é uma distribuição, e 5 × 4 ÷ 2 = 10.',
   },
   prever: {
-    pergunta: 'De 1 para 3 objetos. As filas...',
+    pergunta:
+      'Com os mesmos dois separadores, passamos de um objeto para três objetos iguais. As filas distintas...',
     opcoes: ['Triplicam', 'Mais que triplicam', 'Menos que triplicam'],
     certo: 1,
   },
@@ -425,7 +427,8 @@ const V13_M2 = {
       'Isso! Com 5, pode ser uma em cada caixa. A 6ª repete uma caixa: mais peças que caixas garante 2 numa.',
   },
   prever: {
-    pergunta: 'Mais caixas que antes, meta menor. Precisa de mais peças que com 3 caixas?',
+    pergunta:
+      'Para garantir 2 peças numa das 5 caixas, você precisa de mais ou menos peças do que para garantir 4 numa das 3 caixas?',
     opcoes: ['Precisa de mais', 'Precisa de menos'],
     certo: 1,
   },

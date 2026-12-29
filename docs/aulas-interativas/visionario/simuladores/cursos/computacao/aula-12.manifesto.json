@@ -1,0 +1,260 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-visionario",
+  "lessonSlug": "computacao-visionario-aula-12",
+  "title": "Uma equipe com voz",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Revisão em dupla\n\nConfigurar um espaço de colaboração e responder a abuso com acolhimento e proteção.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a12-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Uma resposta que protege\n\nConfigurar um espaço de colaboração e responder a abuso com acolhimento e proteção.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a12-p02\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nA revisora pediu acesso ao mural. Se eu deixar só leitura, ela não consegue alterar o texto. Posso dar à equipe o direito de editar sem expor o documento para todo mundo."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Resolva os dois casos e faça as experiências no computador. Compare o resultado antes de concluir.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Um espaço de colaboração se configura com papéis, quem edita, quem comenta e quem só lê, e com histórico de versões, como no roteiro do cursinho: com o link aberto para todos, a introdução sumiu, e só o histórico a trouxe de volta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Configure o mural da dupla.",
+                "hints": [
+                  "Quem precisa mudar o mural, e quem só precisa ver o resultado?",
+                  "Pense em quem só pode trabalhar à noite. Como essa pessoa revisa sem reunião e desfaz um erro?"
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "equipe",
+                  "historia": "O Dedé e a Debinha escrevem num documento compartilhado o roteiro do vídeo do cursinho popular. O Dedé mandou o link no grupo dos voluntários, com a opção qualquer pessoa com o link pode editar. O Zappy aprova na hora. “Quanto mais gente editando, melhor, não?” De manhã, a introdução tinha sumido, e ninguém sabia quem apagou. Um espaço de colaboração se configura com papéis, quem edita, quem só comenta e quem só lê, e com o histórico de versões, para voltar atrás e ver quem mudou. Quem precisa poder editar o roteiro? Só os dois roteiristas. Os voluntários leem e comentam. A Debinha só consegue revisar à noite, e o Dedé, de manhã. Como os dois revisam um ao outro sem marcar reunião? Guarde essa ideia, porque daqui a pouco é você quem vai configurar o mural da equipe da horta.",
+                  "titulo": "Revisão em dupla",
+                  "quadro": "Uma dupla precisa de edição e comentários em horários diferentes. Visitantes recebem só a versão final.",
+                  "grupos": [
+                    {
+                      "nome": "Edição",
+                      "opcoes": ["Qualquer visitante", "Dupla autorizada"]
+                    },
+                    {
+                      "nome": "Revisão",
+                      "opcoes": ["Comentários com papéis", "Só reunião ao vivo"]
+                    },
+                    {
+                      "nome": "Histórico",
+                      "opcoes": ["Desativado", "Versões salvas"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "equipe",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "Restrinja a edição às pessoas responsáveis.",
+                  "tente": "A edição está com quem deve. Agora pense em quem trabalha em outro horário e em uma edição errada.",
+                  "explanation": "A dupla pode propor, comentar e recuperar alterações. Visitantes não mudam o original."
+                }
+              },
+              "desafio": "A revisora só tem acesso de leitura. O que você mudaria para permitir a correção sem expor o mural?"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Diante de cyberbullying, o que protege é apoiar a pessoa em particular, perguntar o que ela quer, não repassar e levar o caso a quem pode agir, como no meme do grupo da sala: repostar para criticar fazia a foto circular de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ajude quem foi atacado no fórum.",
+                "hints": [
+                  "Como a pessoa atingida se sentiria com cada forma de apoio?",
+                  "Cada escolha faz a agressão circular mais ou menos? Quem na escola pode agir?"
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "respeito",
+                  "historia": "No grupo da sala, alguém postou a foto de um colega editada para zoar o jeito dele de andar. Teve risada, figurinha, e o colega saiu do grupo. Quando a zoeira tem alvo, se repete e expõe alguém, ela tem nome: cyberbullying. Repostar a montagem em outro grupo, para criticar quem fez, ajuda ou espalha? Espalha. A intenção é boa, mas a foto circula. O que protege é outro caminho: falar com o colega em particular e perguntar o que ele quer, não repassar e levar o caso a quem pode agir, a moderação da escola ou um adulto de confiança, que pede a remoção. Por que perguntar ao colega o que ele quer, antes de qualquer resposta pública? Agora é a sua vez: configure o mural da equipe e, depois, acolha quem foi atacado no fórum sem ampliar a exposição.",
+                  "titulo": "Uma resposta que protege",
+                  "quadro": "Um colega foi exposto numa montagem no fórum da turma. O fórum tem moderação escolar e canal reservado. Nenhuma mensagem real é enviada.",
+                  "grupos": [
+                    {
+                      "nome": "Apoio",
+                      "opcoes": ["Conversa reservada", "Exigir relato público"]
+                    },
+                    {
+                      "nome": "Encaminhar",
+                      "opcoes": ["Repostar no grupo", "Moderação e adulto de confiança"]
+                    },
+                    {
+                      "nome": "Registro",
+                      "opcoes": ["Só o necessário", "Divulgar o perfil"]
+                    }
+                  ],
+                  "exemplo": [1, 0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "respeito",
+                  "planos": [[0, 1, 0]],
+                  "ajuste": "O apoio pode começar em particular.",
+                  "tente": "O apoio começou bem. Agora: quem pode agir sem fazer a montagem circular de novo?",
+                  "explanation": "O canal reservado permite apoio e encaminhamento sem exposição adicional."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Revisão na sala privada",
+              "rever": "Cada participante precisa apenas do acesso necessário.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Responda à revisora. Permita que outra pessoa da equipe revise sem abrir a sala ao público.",
+                "hints": ["Cada participante precisa apenas do acesso necessário."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "vi-0-12-3",
+                  "band": "visionario",
+                  "title": "Revisão na sala privada",
+                  "goal": "Responda à revisora. Permita que outra pessoa da equipe revise sem abrir a sala ao público.",
+                  "help": "Cada participante precisa apenas do acesso necessário.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Como conferir a permissão escolhida?",
+                      "choices": [
+                        "Entrar apenas como dono",
+                        "Testar o perfil da revisora e o de fora"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Cada participante precisa apenas do acesso necessário.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Responda à revisora. Permita que outra pessoa da equipe revise sem abrir a sala ao público. Salve a revisão.",
+                      "tip": "Cada participante precisa apenas do acesso necessário.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Como conferir a permissão escolhida?",
+                      "tip": "Cada participante precisa apenas do acesso necessário.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "equipe"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "vi-0-12-3",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Cada participante precisa apenas do acesso necessário."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Testar o perfil da revisora e o de fora"],
+                      "hint": "Cada participante precisa apenas do acesso necessário."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[0,0,0],\"texto\":\"\"}"],
+                    [
+                      "documentar",
+                      "{\"dados\":[1,1,1],\"texto\":\"Você pode editar a chamada. Vou conferir a fonte antes de liberar na sala.\"}"
+                    ],
+                    ["campo:fim", "Testar o perfil da revisora e o de fora"]
+                  ],
+                  "explanation": "Testar o perfil da revisora e o de fora. Cada participante precisa apenas do acesso necessário."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Revisão em dupla",
+      "objective": "Configurar um espaço de colaboração e responder a abuso com acolhimento e proteção.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Uma resposta que protege",
+      "objective": "Configurar um espaço de colaboração e responder a abuso com acolhimento e proteção.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Configurar um espaço de colaboração e responder a abuso com acolhimento e proteção.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

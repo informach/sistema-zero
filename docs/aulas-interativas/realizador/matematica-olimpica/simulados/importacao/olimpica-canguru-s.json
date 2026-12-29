@@ -1054,7 +1054,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "realizador-aula-29",
+                  "skillKey": "realizador-aula-65",
                   "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-basico-21:3pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1509,7 +1509,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "realizador-aula-33",
+                  "skillKey": "realizador-aula-41",
                   "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-avancado-18:4pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -2874,7 +2874,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "realizador-aula-28",
+                  "skillKey": "realizador-aula-57",
                   "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-intermediario-21:5pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -3101,11 +3101,8 @@
           "sourceKind": "assessment-bank",
           "skillKeys": [
             "realizador-aula-21",
-            "realizador-aula-28",
-            "realizador-aula-29",
             "realizador-aula-30",
             "realizador-aula-32",
-            "realizador-aula-33",
             "realizador-aula-35",
             "realizador-aula-36",
             "realizador-aula-38",
@@ -3117,6 +3114,7 @@
             "realizador-aula-47",
             "realizador-aula-52",
             "realizador-aula-56",
+            "realizador-aula-57",
             "realizador-aula-58",
             "realizador-aula-63",
             "realizador-aula-64",

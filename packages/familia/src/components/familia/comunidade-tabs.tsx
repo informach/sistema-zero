@@ -6,7 +6,7 @@ import { cn } from '@/lib/cn'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 
 const ABA =
-  'sz-aba inline-flex min-h-11 items-center aria-[current=page]:border-(--parte) aria-[current=page]:text-(--parte)'
+  'sz-aba inline-flex min-h-11 max-sm:px-1 max-sm:justify-center items-center aria-[current=page]:border-(--parte) aria-[current=page]:text-(--parte)'
 
 /** O botão principal da parte (a cor da Comunidade, como o "Nova conversa" da prancha). */
 export const BOTAO_DA_PARTE =
@@ -36,7 +36,7 @@ export function ComunidadeTabs({
 }) {
   return (
     <nav aria-label="Partes da comunidade" className={cn('relative overflow-x-auto', className)}>
-      <ul className="sz-abas m-0 min-w-max list-none flex-nowrap border-b-0 p-0">
+      <ul className="sz-abas m-0 min-w-max list-none flex-nowrap border-b-0 p-0 max-sm:min-w-0 max-sm:flex-wrap max-sm:gap-x-3 max-sm:gap-y-0">
         {TABS.map((tab) => (
           <li key={tab.key}>
             <Link
@@ -49,7 +49,7 @@ export function ComunidadeTabs({
             </Link>
           </li>
         ))}
-        <li className="ml-auto pl-4">
+        <li className="ml-auto pl-4 max-sm:ml-0 max-sm:pl-0">
           <Link
             href={FAMILIA_ROUTES.ranking}
             prefetch={false}

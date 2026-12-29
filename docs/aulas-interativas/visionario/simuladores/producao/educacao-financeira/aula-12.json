@@ -1,0 +1,284 @@
+{
+  "aula": 12,
+  "titulo": "Participação e mercado",
+  "manifesto": "cursos/educacao-financeira/aula-12.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[curious] Comprar uma ação é virar sócio de um pedaço de uma empresa. O preço sobe e desce todo dia, e a empresa pode dividir parte do lucro com os sócios, os dividendos, mas nada disso é prometido. Já quem compra um título de dívida, como uma debênture, é credor: tem um pagamento combinado, se a empresa conseguir pagar. São papéis diferentes.\n\n[confident, clear, unhurried voice] Na simulação da aula de matemática, o grupo de Dedé comprou ações por duzentos reais. Num dia bom, a posição chegou a valer duzentos e sessenta. A cotação bateu duzentos e sessenta, a gente ganhou sessenta! Calma, Zappy. Ganhou? [short pause] Não ganhou, porque ninguém vendeu naquele dia: cotação sem venda é só um preço na tela. O grupo vendeu depois, por duzentos e trinta e seis, recebeu seis de dividendos e pagou quatro de custos. O resultado conta só o dinheiro que passou de mão: saíram duzentos na compra e quatro de custos, e voltaram duzentos e trinta e seis da venda e mais seis de dividendos. Foram trinta e oito reais de ganho. Dividindo pelos duzentos aplicados, o retorno foi de dezenove por cento.\n\n[curious] Agora outra operação: ações compradas por quinhentos reais e vendidas por quatrocentos e setenta e cinco, com quarenta e cinco de dividendos e cinco de custos pagos na venda. No meio do caminho, a posição chegou a valer quinhentos e quarenta. Sem impostos. Antes de reconstruir o caixa, um palpite: depois dos custos, o resultado é negativo, nulo ou positivo? [short pause]",
+      "cena": {
+        "clipe": "olitef-visionario-fundamentos-a12-p01",
+        "aula": 12,
+        "duracaoEstimadaS": 114,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "zappy"
+        ],
+        "cenario": "sala-aula-simulacao",
+        "objetos": [
+          "credor-socio",
+          "painel-simulacao",
+          "linha-cotacao",
+          "caixa-operacao",
+          "extrato-caso"
+        ],
+        "planos": [
+          {
+            "ancora": "Comprar uma ação é virar sócio de um pedaço de uma empresa",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "A cotação bateu duzentos e sessenta, a gente ganhou sessenta!",
+            "plano": "médio"
+          },
+          {
+            "ancora": "cotação sem venda é só um preço na tela",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "o retorno foi de dezenove por cento",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora outra operação",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Comprar uma ação é virar sócio de um pedaço de uma empresa",
+            "alvo": "credor-socio",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Dois cartões lado a lado: sócio, com uma fatia de pizza e um ponto de interrogação nos dividendos; credor, com um contrato e uma data de pagamento. Helena entra pela esquerda."
+          },
+          {
+            "ancora": "Comprar uma ação é virar sócio de um pedaço de uma empresa",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Na simulação da aula de matemática",
+            "alvo": "painel-simulacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de aula: o grupo de Dedé diante do painel da simulação; a linha da cotação parte de 200."
+          },
+          {
+            "ancora": "A cotação bateu duzentos e sessenta, a gente ganhou sessenta!",
+            "alvo": "linha-cotacao",
+            "mecanismo": "contorno progressivo",
+            "detalhe": "A linha sobe até 260; o Zappy solta confetes desenhados no pico."
+          },
+          {
+            "ancora": "A cotação bateu duzentos e sessenta, a gente ganhou sessenta!",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "A cotação bateu duzentos e sessenta, a gente ganhou sessenta!",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Ganhou?",
+            "alvo": "linha-cotacao",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os confetes param no ar; o pico da linha fica em destaque. Pausa de 3 s."
+          },
+          {
+            "ancora": "Ganhou?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "cotação sem venda é só um preço na tela",
+            "alvo": "linha-cotacao",
+            "mecanismo": "troca de estado",
+            "detalhe": "O pico de 260 fica tracejado, fora do caixa; a linha segue até a venda, 236."
+          },
+          {
+            "ancora": "cotação sem venda é só um preço na tela",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O resultado conta só o dinheiro que passou de mão",
+            "alvo": "caixa-operacao",
+            "mecanismo": "separar e juntar",
+            "detalhe": "Caixa da operação em duas colunas: saíram 200 e 4; voltaram 236 e 6; o resultado 38 aparece embaixo."
+          },
+          {
+            "ancora": "O resultado conta só o dinheiro que passou de mão",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "o retorno foi de dezenove por cento",
+            "alvo": "caixa-operacao",
+            "mecanismo": "aparecer",
+            "detalhe": "O resultado 38 sobre 200, e 19% ao lado."
+          },
+          {
+            "ancora": "o retorno foi de dezenove por cento",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Agora outra operação",
+            "alvo": "extrato-caso",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para o extrato do caso: compra 500, máxima 540, venda 475, custos 5 e dividendos 45; a linha do resultado fica vazia."
+          },
+          {
+            "ancora": "depois dos custos, o resultado é negativo, nulo ou positivo?",
+            "alvo": "extrato-caso",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O extrato parado com a linha do resultado vazia e três sinais, menos, zero e mais, apagados ao lado. Pausa de 4 s."
+          },
+          {
+            "ancora": "depois dos custos, o resultado é negativo, nulo ou positivo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "O extrato do caso com as cinco linhas, a máxima ainda entre elas, e a linha do resultado vazia, sem sinal escolhido.",
+        "titulo": "Emprestar e ser sócio são papéis diferentes"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[curious] Onde as ações são compradas e vendidas? Na bolsa de valores, um mercado organizado por computadores em que quem quer vender encontra quem quer comprar. No Brasil, ela se chama B3. Já o Ibovespa não é lugar nenhum: é um índice, um número que resume o desempenho de uma carteira teórica de ações, com regras próprias, como o placar de um campeonato. E um placar pode subir mesmo quando parte do time vai mal.\n\n[confident, clear, unhurried voice] Isso acontece porque cada ação pesa conforme quanto dinheiro está nela. Imagine uma carteira de mil reais: seiscentos na ação X, que sobe cinco por cento, e quatrocentos na ação Y, que cai dez. A carteira sobe ou cai? [short pause] Passe para reais: X ganha trinta, Y perde quarenta, e a carteira termina dez reais menor. Com outros pesos, o mesmo par de variações daria outro resultado. Na bolsa também há fundos e certificados, cada um com uma função. O ETF de índice tenta acompanhar um índice. O FII junta imóveis, como galpões e salas, e o Fiagro, negócios das cadeias do agronegócio. O BDR é um certificado negociado aqui que representa ações de empresas de fora. Nenhum desses nomes é promessa de ganho: vale olhar a composição, os custos e os riscos.\n\n[engaging, energetic, conversational voice] Dois ativos simulados variam em sentidos opostos. Vou manter essas variações e mudar quanto coloquei em cada um. O resultado da carteira acompanha qual deles mais de perto?\n\n[curious] Agora uma carteira de exemplo com setenta por cento na ação A e trinta na ação B. No período, A sobe dez por cento e B cai vinte, sem custos nem rebalanceamento. Antes de ligar cada instrumento à sua função, um palpite: a carteira sobe, cai ou empata? [short pause]",
+      "cena": {
+        "clipe": "olitef-visionario-fundamentos-a12-p02",
+        "aula": 12,
+        "duracaoEstimadaS": 129,
+        "elenco": [
+          "helena",
+          "dede-visionario"
+        ],
+        "cenario": "bolsa-placar",
+        "objetos": [
+          "mercado-bolsa",
+          "placar-indice",
+          "carteira-xy",
+          "fichas-fundos",
+          "carteira-caso",
+          "computador-vi-1-12-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Onde as ações são compradas e vendidas?",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "é um índice, um número que resume o desempenho de uma carteira teórica de ações",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Imagine uma carteira de mil reais",
+            "plano": "comparação"
+          },
+          {
+            "alvo": "computador-vi-1-12-3",
+            "ancora": "Dois ativos simulados variam em sentidos opostos",
+            "plano": "detalhe"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Onde as ações são compradas e vendidas?",
+            "alvo": "mercado-bolsa",
+            "mecanismo": "troca de estado",
+            "detalhe": "Um mercado de bancas que vira um painel desenhado de ofertas de compra e de venda, sem marca real. Helena entra pela direita."
+          },
+          {
+            "ancora": "Onde as ações são compradas e vendidas?",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "é um índice, um número que resume o desempenho de uma carteira teórica de ações",
+            "alvo": "placar-indice",
+            "mecanismo": "aparecer",
+            "detalhe": "Um placar de campeonato sobe acima do painel, com o nome índice e um número genérico."
+          },
+          {
+            "ancora": "é um índice, um número que resume o desempenho de uma carteira teórica de ações",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Imagine uma carteira de mil reais",
+            "alvo": "carteira-xy",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Barra da carteira, 1.000: 600 em X, com seta +5%; 400 em Y, com seta −10%."
+          },
+          {
+            "ancora": "A carteira sobe ou cai?",
+            "alvo": "carteira-xy",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A barra parada com as duas setas. Pausa de 3 s."
+          },
+          {
+            "ancora": "A carteira sobe ou cai?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Passe para reais",
+            "alvo": "carteira-xy",
+            "mecanismo": "separar e juntar",
+            "detalhe": "X ganha 30, Y perde 40; a barra termina 10 menor."
+          },
+          {
+            "ancora": "Passe para reais",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Na bolsa também há fundos e certificados, cada um com uma função",
+            "alvo": "fichas-fundos",
+            "mecanismo": "aparecer",
+            "detalhe": "Quatro fichas aparecem uma por vez: ETF com um placar, FII com um galpão, Fiagro com uma colheitadeira, BDR com um globo."
+          },
+          {
+            "ancora": "Na bolsa também há fundos e certificados, cada um com uma função",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "alvo": "computador-vi-1-12-3",
+            "ancora": "Dois ativos simulados variam em sentidos opostos",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Visionário. Usar Registrar versão. Variar o controle do exemplo. Mostrar a segunda medida e a comparação em Minhas versões. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora uma carteira de exemplo com setenta por cento na ação A",
+            "alvo": "carteira-caso",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para a carteira do caso: 70% em A com +10% e 30% em B com −20%; as quatro fichas soltas embaixo, sem ligação; o placar em branco."
+          },
+          {
+            "ancora": "a carteira sobe, cai ou empata?",
+            "alvo": "carteira-caso",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A carteira parada, as fichas soltas e o placar em branco. Pausa de 4 s."
+          },
+          {
+            "ancora": "a carteira sobe, cai ou empata?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "A carteira de 70% e 30% com as setas de +10% e −20%, as quatro fichas soltas e o placar em branco.",
+        "titulo": "Bolsa, índices e diferentes fundos"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

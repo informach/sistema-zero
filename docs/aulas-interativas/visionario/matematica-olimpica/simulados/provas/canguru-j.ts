@@ -1052,7 +1052,7 @@ export const CANGURU_J: ProvaDoVisionario = {
       treino: { nivel: 'avancado', jogo: 9, caso: 'funcoes-5#1' },
       pontos: 5,
       enunciado:
-        'Um cinema cobra R$ 20 e vende 300 ingressos. Cada R$ 1 a mais tira 10 ingressos. Cada pessoa gasta R$ 5 em pipoca. Que preço dá a maior receita?',
+        'Um cinema cobra R$ 20 e vende 300 ingressos. O preço pode subir em passos de R$ 0,50. A cada passo, são vendidos 5 ingressos a menos. Cada pessoa gasta R$ 5 em pipoca. Que preço dá a maior receita?',
       figura: {
         desenho: 'vcj-cinema',
         titulo: 'O preço do ingresso',

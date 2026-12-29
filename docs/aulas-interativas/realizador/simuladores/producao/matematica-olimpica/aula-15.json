@@ -1,0 +1,526 @@
+{
+  "aula": 15,
+  "titulo": "Frações com um inteiro de referência",
+  "manifesto": "cursos/matematica-olimpica/15-fracoes.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Chegaram noventa telhas na loja. Um terço vai para a obra de um cliente, e metade do que sobrar vai para outra obra. Quantas ficam no estoque? [confident, clear, unhurried voice] Se faz tempo que você não mexe com frações: um terço de uma quantidade é o que cada parte recebe quando ela é dividida em três partes iguais. [engaging, energetic, conversational voice] Um terço de noventa são trinta telhas, e restam sessenta. Agora a metade é das sessenta, não das noventa: trinta para a outra obra, e ficam trinta. [confident, clear, unhurried voice] Escrevendo: o que sobra é o total vezes dois terços, vezes um meio. Dois terços é o que fica depois do primeiro passo; um meio, depois do segundo. Dois terços de um meio é um terço. [thoughtful] Por que vale: depois de cada passo, o inteiro passa a ser o que restou, e o passo multiplica esse inteiro pelo que fica dele. A condição é que a fração seja do que restou; se fosse do total, a conta seria outra. [engaging, energetic, conversational voice] Uma decisão da Débora: o vale-alimentação dela é de setecentos e vinte reais. Ela gasta um quarto na primeira semana e metade do que sobrar na segunda. [curious] Três caminhos: tirar um quarto e depois metade do que restou; somar um quarto e meio, três quartos do vale; ou esperar o saldo do aplicativo. Qual responde quanto sobra para o resto do mês? [short pause] [pleased, lively voice] O primeiro. Depois da primeira semana, o inteiro é o que sobrou, quinhentos e quarenta reais; a metade é dele. Somar as frações trataria as duas como partes do vale inteiro. [upbeat, encouraging voice] Calcule no seu ritmo quanto sobra do vale para o resto do mês. [short pause] Identifique o inteiro de referência.",
+      "cena": {
+        "clipe": "video-15-ideia",
+        "aula": 15,
+        "titulo": "O inteiro muda a cada passo",
+        "duracaoEstimadaS": 119,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho",
+          "debora": "debora"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "pallet-de-telhas",
+          "barra-das-telhas",
+          "notacao-fracao-do-resto",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "Chegaram noventa telhas na loja.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Se faz tempo que você não mexe com frações: um terço de uma quantidade é o que cada parte recebe quando ela é dividida em três partes iguais.",
+            "plano": "detalhe",
+            "alvo": "barra"
+          },
+          {
+            "ancora": "Calcule no seu ritmo quanto sobra do vale para o resto do mês.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Chegaram noventa telhas na loja.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; André ao lado de um pallet de telhas com a etiqueta “90”. Helena à esquerda."
+          },
+          {
+            "ancora": "Chegaram noventa telhas na loja.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Chegaram noventa telhas na loja.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Se faz tempo que você não mexe com frações: um terço de uma quantidade é o que cada parte recebe quando ela é dividida em três partes iguais.",
+            "alvo": "barra",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Uma barra de 90 telhas dividida em três partes iguais, cada uma com “30”; embaixo, “1/3 de 90 = 90 ÷ 3”."
+          },
+          {
+            "ancora": "Um terço de noventa são trinta telhas, e restam sessenta.",
+            "alvo": "barra",
+            "mecanismo": "troca-estado",
+            "detalhe": "A primeira parte fica cinza; o resto, 60, ganha contorno com “novo inteiro”; ele se divide em duas metades, uma cinza, e sobram 30."
+          },
+          {
+            "ancora": "Escrevendo: o que sobra é o total vezes dois terços, vezes um meio.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da barra: sobra = T · (1 − 1/3) · (1 − 1/2) = T · 2/3 · 1/2 = T/3; sob cada parêntese, “o que fica depois do passo”."
+          },
+          {
+            "ancora": "Por que vale: depois de cada passo, o inteiro passa a ser o que restou, e o passo multiplica esse inteiro pelo que fica dele.",
+            "alvo": "notacao",
+            "mecanismo": "contorno",
+            "detalhe": "Os fatores 2/3 e 1/2 ganham contorno; ao lado, a condição “fração do que restou”."
+          },
+          {
+            "ancora": "Uma decisão da Débora: o vale-alimentação dela é de setecentos e vinte reais.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão aparece com as três áreas fixas; em Situação: “vale R$ 720; 1/4 na 1ª semana; metade do que sobra na 2ª”."
+          },
+          {
+            "ancora": "Uma decisão da Débora: o vale-alimentação dela é de setecentos e vinte reais.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Uma decisão da Débora: o vale-alimentação dela é de setecentos e vinte reais.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Uma decisão da Débora: o vale-alimentação dela é de setecentos e vinte reais.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Três caminhos: tirar um quarto e depois metade do que restou; somar um quarto e meio, três quartos do vale; ou esperar o saldo do aplicativo.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Em Caminhos: “1/4, depois metade do que restou”; “1/4 + 1/2 = 3/4 do vale”; “Esperar o saldo do aplicativo”."
+          },
+          {
+            "ancora": "Três caminhos: tirar um quarto e depois metade do que restou; somar um quarto e meio, três quartos do vale; ou esperar o saldo do aplicativo. Qual responde quanto sobra para o resto do mês?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Três caminhos: tirar um quarto e depois metade do que restou; somar um quarto e meio, três quartos do vale; ou esperar o saldo do aplicativo.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: tirar um quarto e depois metade do que restou; somar um quarto e meio, três quartos do vale; ou esperar o saldo do aplicativo.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O primeiro.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "O primeiro caminho ganha contorno; em Razão: “depois da 1ª semana, o inteiro é o que sobrou”."
+          },
+          {
+            "ancora": "O primeiro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O primeiro.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O primeiro.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Calcule no seu ritmo quanto sobra do vale para o resto do mês.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Calcule no seu ritmo quanto sobra do vale para o resto do mês.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Calcule no seu ritmo quanto sobra do vale para o resto do mês.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão com o vale-alimentação, os três caminhos e a razão, parado, enquanto quem assiste calcula o que sobraria do vale"
+      },
+      "bloco": "video-15-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O André vai reformar o banheiro do apartamento e comprou quarenta e dois sacos de argamassa. Metade vai para o piso; um terço do que restar, para as paredes. [engaging, energetic, conversational voice] O André faz passo a passo: metade de quarenta e dois, vinte e um; um terço de vinte e um, sete; sobram catorze. A Débora usa o fator: sobra um terço do total, porque dois terços de um meio é um terço. Um terço de quarenta e dois é catorze. [curious] E se ele tivesse comprado sessenta sacos? Quanto sobraria? [short pause] [reassuring, encouraging voice] Vinte sacos, nos dois métodos. O André refaz os passos; a Débora só toma um terço do novo total. Se todo passo é uma fração do que restou, o que sobra acompanha o total. [pleased, lively voice] O limite: se um passo tira uma quantidade fixa, como mais dois sacos para a calçada, o que sobra deixa de acompanhar o total, e o fator não vale. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: usar a metade, terço do resto, contar o que sobra. [engaging, energetic, conversational voice] A barra tem vinte e quatro peças, e as tesouras estão prontas. [curious] Antes de cortar, aposte: no fim, vai sobrar mais ou menos que um quarto da barra? [short pause] [upbeat, encouraging voice] Confira sua hipótese na prática.",
+      "cena": {
+        "clipe": "video-15-ideia-1",
+        "aula": 15,
+        "titulo": "O que sobra acompanha o total",
+        "duracaoEstimadaS": 91,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "apartamento-do-andre",
+        "objetos": [
+          "sacos-de-argamassa",
+          "barra-dos-sacos",
+          "notacao-fator-do-que-sobra",
+          "cartao-do-plano",
+          "barra-de-pecas"
+        ],
+        "planos": [
+          {
+            "ancora": "O André vai reformar o banheiro do apartamento e comprou quarenta e dois sacos de argamassa.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O André faz passo a passo: metade de quarenta e dois, vinte e um; um terço de vinte e um, sete; sobram catorze.",
+            "plano": "comparacao",
+            "alvo": "metodo-do-andre"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "A barra tem vinte e quatro peças, e as tesouras estão prontas.",
+            "plano": "conjunto",
+            "alvo": "barra-de-pecas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O André vai reformar o banheiro do apartamento e comprou quarenta e dois sacos de argamassa.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto e sala do André; sacos empilhados com a etiqueta “42”; Débora ajuda com a lista da obra. Helena à esquerda."
+          },
+          {
+            "ancora": "O André vai reformar o banheiro do apartamento e comprou quarenta e dois sacos de argamassa.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O André vai reformar o banheiro do apartamento e comprou quarenta e dois sacos de argamassa.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O André vai reformar o banheiro do apartamento e comprou quarenta e dois sacos de argamassa.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O André faz passo a passo: metade de quarenta e dois, vinte e um; um terço de vinte e um, sete; sobram catorze.",
+            "alvo": "metodo-do-andre",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Na metade esquerda, o método do André: a barra de 42 cortada ao meio, o resto em três, e “sobram 14”."
+          },
+          {
+            "ancora": "A Débora usa o fator: sobra um terço do total, porque dois terços de um meio é um terço.",
+            "alvo": "metodo-da-debora",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: sobra = T · 1/2 · 2/3 = T/3; 42/3 = 14."
+          },
+          {
+            "ancora": "E se ele tivesse comprado sessenta sacos?",
+            "alvo": "dois-metodos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; o 42 pisca e vira 60."
+          },
+          {
+            "ancora": "E se ele tivesse comprado sessenta sacos? Quanto sobraria?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se ele tivesse comprado sessenta sacos?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se ele tivesse comprado sessenta sacos?",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Vinte sacos, nos dois métodos.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Na esquerda, a barra de 60 refeita passo a passo; na direita, 60/3 = 20."
+          },
+          {
+            "ancora": "O limite: se um passo tira uma quantidade fixa, como mais dois sacos para a calçada, o que sobra deixa de acompanhar o total, e o fator não vale.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, “sempre funciona”; embaixo da direita, “vale se todo passo é fração do que restou”; um saco extra com “− 2” risca o fator."
+          },
+          {
+            "ancora": "O limite: se um passo tira uma quantidade fixa, como mais dois sacos para a calçada, o que sobra deixa de acompanhar o total, e o fator não vale.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "O limite: se um passo tira uma quantidade fixa, como mais dois sacos para a calçada, o que sobra deixa de acompanhar o total, e o fator não vale.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O limite: se um passo tira uma quantidade fixa, como mais dois sacos para a calçada, o que sobra deixa de acompanhar o total, e o fator não vale.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 15; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Usar a metade”, “Terço do resto”, “Contar o que sobra”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A barra tem vinte e quatro peças, e as tesouras estão prontas.",
+            "alvo": "barra-de-pecas",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a barra de peças inteira e as tesouras acima dela, aparecendo quando nomeadas."
+          },
+          {
+            "ancora": "A barra tem vinte e quatro peças, e as tesouras estão prontas.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de cortar, aposte: no fim, vai sobrar mais ou menos que um quarto da barra?",
+            "alvo": "barra-de-pecas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum corte feito."
+          },
+          {
+            "ancora": "Antes de cortar, aposte: no fim, vai sobrar mais ou menos que um quarto da barra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a barra de vinte e quatro peças inteira, sem corte, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-15-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Um cliente da loja fechou uma compra de duzentos e setenta reais. Pagou um terço na entrega e vai pagar metade do restante em trinta dias. O André precisa anotar quanto ainda vai faltar depois disso. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: dados, a conta de duzentos e setenta, um terço na entrega, metade do restante em trinta dias. Dois: método, somar as frações pagas, um terço mais um meio, cinco sextos. Três: conta, falta um sexto de duzentos e setenta, quarenta e cinco. Quatro: anota quarenta e cinco reais. [curious] Procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] A linha dois. A metade é do restante, não da conta: um terço é noventa, restam cento e oitenta, e a metade deles é noventa. Somar um terço e um meio trata as duas como partes do mesmo inteiro. [confident, clear, unhurried voice] Somar frações só faz sentido quando elas são do mesmo inteiro. Aqui, o que fica é dois terços vezes um meio: um terço da conta. [pleased, lively voice] O André reescreveu as linhas dois e três: depois da entrega, o inteiro é o restante; falta um terço da conta, noventa reais. [upbeat, encouraging voice] Identifique quanto faltaria se a segunda parcela fosse um terço do restante, e não a metade. [short pause] Guarde o critério que usou.",
+      "cena": {
+        "clipe": "video-15-conferir",
+        "aula": 15,
+        "titulo": "Conferir a solução: de quem é a metade",
+        "duracaoEstimadaS": 91,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho",
+          "debora": "debora"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "nota-do-cliente",
+          "solucao-em-linhas",
+          "barra-da-conta"
+        ],
+        "planos": [
+          {
+            "ancora": "Um cliente da loja fechou uma compra de duzentos e setenta reais.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O André reescreveu as linhas dois e três: depois da entrega, o inteiro é o restante; falta um terço da conta, noventa reais.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Identifique quanto faltaria se a segunda parcela fosse um terço do restante, e não a metade.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Um cliente da loja fechou uma compra de duzentos e setenta reais.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; André no caixa com a nota “R$ 270”; Débora esperando no balcão. Helena à esquerda."
+          },
+          {
+            "ancora": "Um cliente da loja fechou uma compra de duzentos e setenta reais.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Um cliente da loja fechou uma compra de duzentos e setenta reais.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Um cliente da loja fechou uma compra de duzentos e setenta reais.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “R$ 270; 1/3 na entrega; metade do restante em 30 dias.” 2. “1/3 + 1/2 = 5/6 pago.” 3. “Falta 1/6 de 270 = 45.” 4. “Anotar R$ 45.”"
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha dois.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 2 ganha contorno; ao lado, a barra de 270: um terço cinza (90), o resto de 180 com “novo inteiro”, metade dele cinza (90), e sobra 90."
+          },
+          {
+            "ancora": "A linha dois.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A linha dois.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha dois.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Somar frações só faz sentido quando elas são do mesmo inteiro.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo das linhas: “somar frações: só do mesmo inteiro”; “fica 270 · 2/3 · 1/2 = 270/3”."
+          },
+          {
+            "ancora": "O André reescreveu as linhas dois e três: depois da entrega, o inteiro é o restante; falta um terço da conta, noventa reais.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "André risca as linhas 2 e 3 e escreve “O inteiro passa a ser o restante.” e “Falta 270/3 = 90.”; Débora confere."
+          },
+          {
+            "ancora": "O André reescreveu as linhas dois e três: depois da entrega, o inteiro é o restante; falta um terço da conta, noventa reais.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O André reescreveu as linhas dois e três: depois da entrega, o inteiro é o restante; falta um terço da conta, noventa reais.",
+            "alvo": "andre",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O André reescreveu as linhas dois e três: depois da entrega, o inteiro é o restante; falta um terço da conta, noventa reais.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique quanto faltaria se a segunda parcela fosse um terço do restante, e não a metade.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique quanto faltaria se a segunda parcela fosse um terço do restante, e não a metade.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique quanto faltaria se a segunda parcela fosse um terço do restante, e não a metade.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução do André com as linhas dois e três reescritas e a barra da conta ao lado, enquanto quem assiste calcula o que faltaria com a segunda parcela de um terço"
+      },
+      "bloco": "video-15-conferir"
+    }
+  ]
+}

@@ -1,0 +1,588 @@
+{
+  "aula": 3,
+  "titulo": "Do desenho à generalização",
+  "manifesto": "cursos/matematica-olimpica/03-padroes.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha montou um cronograma que se repete: matemática, física, química e redação, uma matéria por dia, começando pela matemática no dia um. [thoughtful] Ela quer saber a matéria do dia vinte e três sem contar dia a dia. Os testes dão uma pista: química nos dias três, sete e onze. A conjectura: os dias da química andam de quatro em quatro. [confident, clear, unhurried voice] Escreva o dia como n igual a quatro q mais r: q é o número de blocos inteiros de quatro dias, e r, o resto, entre zero e três. [pleased, lively voice] Somar um bloco inteiro troca q por q mais um e não muda r: o dia n e o dia n mais quatro têm a mesma matéria. Blocos inteiros não mudam o símbolo; só o resto decide. [curious] Pelo resto, que matéria cai no dia vinte e três? [short pause] [confident, clear, unhurried voice] Vinte e três é quatro vezes cinco, mais três: o resto é três, o mesmo do dia três. Química. [thoughtful] No quadro, uma afirmação que parece valer: dias com o mesmo último algarismo têm a mesma matéria. [confident, clear, unhurried voice] Três e vinte e três: as duas são química, confirma. Treze e vinte e três: treze é quatro vezes três, mais um, matemática. [curious] Que condição deixa a afirmação verdadeira? [short pause] [pleased, lively voice] A diferença entre os dias tem de ser múltiplo de quatro. O último algarismo igual só garante uma diferença múltipla de dez. [upbeat, encouraging voice] Diga ou escreva a matéria do dia cinquenta, pelo resto, sem contar dia a dia. [short pause]",
+      "cena": {
+        "clipe": "video-3-ideia",
+        "aula": 3,
+        "titulo": "O cronograma que se repete",
+        "duracaoEstimadaS": 109,
+        "elenco": [
+          "helena",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "quarto-da-debinha-visionario",
+        "objetos": [
+          "cronograma-de-estudos",
+          "calendario-do-mes",
+          "notacao-n-4q-r",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha montou um cronograma que se repete: matemática, física, química e redação, uma matéria por dia, começando pela matemática no dia um.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela quer saber a matéria do dia vinte e três sem contar dia a dia.",
+            "plano": "detalhe",
+            "alvo": "calendario"
+          },
+          {
+            "ancora": "Diga ou escreva a matéria do dia cinquenta, pelo resto, sem contar dia a dia.",
+            "plano": "medio",
+            "alvo": "quadro-de-fronteira"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha montou um cronograma que se repete: matemática, física, química e redação, uma matéria por dia, começando pela matemática no dia um.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha; ela diante do mural de cortiça com o cronograma de quatro cores: M, F, Q, R. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha montou um cronograma que se repete: matemática, física, química e redação, uma matéria por dia, começando pela matemática no dia um.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha montou um cronograma que se repete: matemática, física, química e redação, uma matéria por dia, começando pela matemática no dia um.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ela quer saber a matéria do dia vinte e três sem contar dia a dia.",
+            "alvo": "calendario",
+            "mecanismo": "contar",
+            "detalhe": "No calendário do mês, os dias 3, 7 e 11 acendem em verde-química, com arcos “+4” entre eles; o dia 23 tem um ponto de interrogação."
+          },
+          {
+            "ancora": "Escreva o dia como n igual a quatro q mais r: q é o número de blocos inteiros de quatro dias, e r, o resto, entre zero e três.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo do calendário aparece n = 4q + r; sob cada letra, o nome: “o dia”, “blocos inteiros”, “o resto, de 0 a 3”."
+          },
+          {
+            "ancora": "Somar um bloco inteiro troca q por q mais um e não muda r: o dia n e o dia n mais quatro têm a mesma matéria.",
+            "alvo": "notacao",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado: 4q + r → 4(q + 1) + r, com o r contornado e o rótulo “o mesmo resto, a mesma matéria”."
+          },
+          {
+            "ancora": "Pelo resto, que matéria cai no dia vinte e três?",
+            "alvo": "calendario",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O dia 23 pisca no calendário; a notação parada."
+          },
+          {
+            "ancora": "Pelo resto, que matéria cai no dia vinte e três?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Pelo resto, que matéria cai no dia vinte e três?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Vinte e três é quatro vezes cinco, mais três: o resto é três, o mesmo do dia três.",
+            "alvo": "calendario",
+            "mecanismo": "troca-estado",
+            "detalhe": "23 = 4 · 5 + 3 aparece sob o calendário; o dia 23 acende em verde-química."
+          },
+          {
+            "ancora": "No quadro, uma afirmação que parece valer: dias com o mesmo último algarismo têm a mesma matéria.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira aparece com as três áreas fixas; na área Afirmação: “Dias com o mesmo último algarismo têm a mesma matéria.”"
+          },
+          {
+            "ancora": "No quadro, uma afirmação que parece valer: dias com o mesmo último algarismo têm a mesma matéria.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro, uma afirmação que parece valer: dias com o mesmo último algarismo têm a mesma matéria.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três e vinte e três: as duas são química, confirma.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na área Casos: “3 e 23: Q e Q” com um visto; “13 e 23: M e Q” com um X sobre a afirmação."
+          },
+          {
+            "ancora": "Que condição deixa a afirmação verdadeira?",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A área Condição vazia, tracejada."
+          },
+          {
+            "ancora": "Que condição deixa a afirmação verdadeira?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que condição deixa a afirmação verdadeira?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A diferença entre os dias tem de ser múltiplo de quatro.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Condição: “a diferença é múltiplo de 4”; ao lado, “23 − 3 = 20 ✓, 23 − 13 = 10 ✗”."
+          },
+          {
+            "ancora": "A diferença entre os dias tem de ser múltiplo de quatro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A diferença entre os dias tem de ser múltiplo de quatro.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga ou escreva a matéria do dia cinquenta, pelo resto, sem contar dia a dia.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga ou escreva a matéria do dia cinquenta, pelo resto, sem contar dia a dia.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de fronteira com a afirmação do último algarismo, os dias 3, 23 e 13 e a condição “diferença múltipla de 4”, parados, enquanto quem assiste acha a matéria do dia cinquenta"
+      },
+      "bloco": "video-3-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No jogo do Dedé, o personagem anda com uma animação de quatro quadros, A, B, C e D, que se repete. Ele precisa saber o quadro do passo quarenta e um e do passo quarenta e quatro. [engaging, energetic, conversational voice] O Dedé pula de quatro em quatro na linha do tempo: o décimo bloco termina no passo quarenta, então o quarenta e um é o A. A Debinha usa o resto: quarenta e um é quatro vezes dez, mais um. Resto um, o primeiro quadro. [curious] E o passo quarenta e quatro, que quadro mostra? [short pause] Resto zero, então é o quadro zero? [reassuring, encouraging voice] Boa pergunta, Zappy. Não existe quadro zero. Resto zero quer dizer que o passo fecha um bloco inteiro: resto zero não é posição zero; é o último símbolo do bloco, o D. [pleased, lively voice] A linha do tempo mostra cada bloco e nunca erra, mas cresce com o passo. O resto vale para o passo mil, se o bloco começa no passo um e o resto zero conta como o último. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: achar o bloco, pular blocos e ver a sobra. [engaging, energetic, conversational voice] Círculo, estrela, quadrado, e a pergunta é a posição quarenta e sete. [curious] Antes de pular, aposte: a posição quarenta e sete cai no começo, no meio ou no fim de um bloco? [short pause] [upbeat, encouraging voice] Localize a posição no padrão.",
+      "cena": {
+        "clipe": "video-3-ideia-1",
+        "aula": 3,
+        "titulo": "O passo quarenta e quatro",
+        "duracaoEstimadaS": 99,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "quarto-do-dede-visionario",
+        "objetos": [
+          "animacao-de-quatro-quadros",
+          "linha-do-tempo",
+          "conta-do-resto",
+          "cartao-do-plano",
+          "fila-de-simbolos"
+        ],
+        "planos": [
+          {
+            "ancora": "No jogo do Dedé, o personagem anda com uma animação de quatro quadros, A, B, C e D, que se repete.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé pula de quatro em quatro na linha do tempo: o décimo bloco termina no passo quarenta, então o quarenta e um é o A.",
+            "plano": "comparacao",
+            "alvo": "linha-do-tempo"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Círculo, estrela, quadrado, e a pergunta é a posição quarenta e sete.",
+            "plano": "conjunto",
+            "alvo": "fila-de-simbolos"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No jogo do Dedé, o personagem anda com uma animação de quatro quadros, A, B, C e D, que se repete.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; ele no notebook com a animação do personagem em quatro quadros A, B, C, D; Debinha ao lado com o caderno. Helena à esquerda."
+          },
+          {
+            "ancora": "No jogo do Dedé, o personagem anda com uma animação de quatro quadros, A, B, C e D, que se repete.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No jogo do Dedé, o personagem anda com uma animação de quatro quadros, A, B, C e D, que se repete.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No jogo do Dedé, o personagem anda com uma animação de quatro quadros, A, B, C e D, que se repete.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé pula de quatro em quatro na linha do tempo: o décimo bloco termina no passo quarenta, então o quarenta e um é o A.",
+            "alvo": "linha-do-tempo",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, a linha do tempo do Dedé: blocos de quatro se acendendo até 40; o 41 recebe o quadro A."
+          },
+          {
+            "ancora": "A Debinha usa o resto: quarenta e um é quatro vezes dez, mais um.",
+            "alvo": "conta-do-resto",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: 41 = 4 · 10 + 1 e “resto 1 → A”."
+          },
+          {
+            "ancora": "E o passo quarenta e quatro, que quadro mostra?",
+            "alvo": "conta-do-resto",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; o 44 pisca nas duas."
+          },
+          {
+            "ancora": "E o passo quarenta e quatro, que quadro mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E o passo quarenta e quatro, que quadro mostra?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E o passo quarenta e quatro, que quadro mostra?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Resto zero, então é o quadro zero?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Resto zero, então é o quadro zero?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Resto zero, então é o quadro zero?",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Resto zero, então é o quadro zero?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy.",
+            "alvo": "conta-do-resto",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na direita, “resto 0 → D, o último”; na esquerda, o 44 fecha o 11º bloco e recebe o D."
+          },
+          {
+            "ancora": "Boa pergunta, Zappy.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy.",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "A linha do tempo mostra cada bloco e nunca erra, mas cresce com o passo.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, o rótulo “Mostra cada bloco”; embaixo da direita, “Vale para qualquer passo, se o bloco começa no 1”."
+          },
+          {
+            "ancora": "A linha do tempo mostra cada bloco e nunca erra, mas cresce com o passo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A linha do tempo mostra cada bloco e nunca erra, mas cresce com o passo.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A linha do tempo mostra cada bloco e nunca erra, mas cresce com o passo.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 3; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Achar o bloco”, “Pular blocos”, “Ver a sobra”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Círculo, estrela, quadrado, e a pergunta é a posição quarenta e sete.",
+            "alvo": "fila-de-simbolos",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a fila com círculo, estrela, quadrado repetidos e o cartão da posição 47 coberto ao longe."
+          },
+          {
+            "ancora": "Círculo, estrela, quadrado, e a pergunta é a posição quarenta e sete.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de pular, aposte: a posição quarenta e sete cai no começo, no meio ou no fim de um bloco?",
+            "alvo": "fila-de-simbolos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum bloco é marcado."
+          },
+          {
+            "ancora": "Antes de pular, aposte: a posição quarenta e sete cai no começo, no meio ou no fim de um bloco?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a fila de símbolos com o bloco círculo, estrela, quadrado e a posição 47 coberta ao longe, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-3-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O aniversário do Dedé caiu numa quarta-feira este ano. [confident, clear, unhurried voice] Quero prever o dia dos próximos aniversários sem abrir o calendário. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: um ano tem trezentos e sessenta e cinco dias. Dois: trezentos e sessenta e cinco é sete vezes cinquenta e dois, mais um. Três: blocos de sete dias não mudam o dia da semana, e sobra um. Quatro: então, todo ano, o aniversário anda exatamente um dia da semana. [curious] Procure um ano em que a linha quatro falha. [short pause] [reassuring, encouraging voice] Se um vinte e nove de fevereiro fica entre um aniversário e o próximo, são trezentos e sessenta e seis dias: sete vezes cinquenta e dois, mais dois. O aniversário anda dois dias, e a linha quatro cai. [confident, clear, unhurried voice] Mas o furo está antes, na linha um: ela usou, sem dizer, que o intervalo não passa por um vinte e nove de fevereiro. O argumento vale nesse domínio, e o resto da divisão por sete faz o resto do trabalho. [pleased, lively voice] O Dedé reescreveu a linha um: um ano tem trezentos e sessenta e cinco dias, ou trezentos e sessenta e seis se passar por um vinte e nove de fevereiro. [upbeat, encouraging voice] Com a linha um corrigida, a linha quatro também muda. Formule com suas palavras a linha quatro, com a condição. [short pause]",
+      "cena": {
+        "clipe": "video-3-conferir",
+        "aula": 3,
+        "titulo": "Prova ou contraexemplo: o aniversário que anda um dia",
+        "duracaoEstimadaS": 94,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-ensino-medio",
+        "objetos": [
+          "calendario-do-ano",
+          "prova-em-linhas",
+          "conta-do-resto"
+        ],
+        "planos": [
+          {
+            "ancora": "O aniversário do Dedé caiu numa quarta-feira este ano.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha um: um ano tem trezentos e sessenta e cinco dias, ou trezentos e sessenta e seis se passar por um vinte e nove de fevereiro.",
+            "plano": "conjunto",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "Com a linha um corrigida, a linha quatro também muda.",
+            "plano": "medio",
+            "alvo": "prova-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O aniversário do Dedé caiu numa quarta-feira este ano.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do Ensino Médio; Dedé de uniforme com o calendário do ano aberto na carteira; Debinha ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "O aniversário do Dedé caiu numa quarta-feira este ano.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O aniversário do Dedé caiu numa quarta-feira este ano.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O aniversário do Dedé caiu numa quarta-feira este ano.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Quero prever o dia dos próximos aniversários sem abrir o calendário.",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Quero prever o dia dos próximos aniversários sem abrir o calendário.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Quero prever o dia dos próximos aniversários sem abrir o calendário.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Prova em linhas numeradas, uma de cada vez: 1. “Um ano tem 365 dias.” 2. “365 = 7 · 52 + 1.” 3. “Blocos de 7 não mudam o dia; sobra 1.” 4. “Logo, todo ano o aniversário anda 1 dia.”"
+          },
+          {
+            "ancora": "Procure um ano em que a linha quatro falha.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Procure um ano em que a linha quatro falha.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Procure um ano em que a linha quatro falha.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Procure um ano em que a linha quatro falha.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Se um vinte e nove de fevereiro fica entre um aniversário e o próximo, são trezentos e sessenta e seis dias: sete vezes cinquenta e dois, mais dois.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "O 29 de fevereiro acende no calendário; embaixo, 366 = 7 · 52 + 2 e “anda 2 dias”; a linha 4 ganha um X."
+          },
+          {
+            "ancora": "Se um vinte e nove de fevereiro fica entre um aniversário e o próximo, são trezentos e sessenta e seis dias: sete vezes cinquenta e dois, mais dois.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Se um vinte e nove de fevereiro fica entre um aniversário e o próximo, são trezentos e sessenta e seis dias: sete vezes cinquenta e dois, mais dois.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Se um vinte e nove de fevereiro fica entre um aniversário e o próximo, são trezentos e sessenta e seis dias: sete vezes cinquenta e dois, mais dois.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Mas o furo está antes, na linha um: ela usou, sem dizer, que o intervalo não passa por um vinte e nove de fevereiro.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Uma seta volta da linha 4 para a linha 1, que ganha contorno e o rótulo “sem 29 de fevereiro no caminho”."
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha um: um ano tem trezentos e sessenta e cinco dias, ou trezentos e sessenta e seis se passar por um vinte e nove de fevereiro.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Dedé risca a linha 1 e escreve “365 dias, ou 366 se passar por um 29 de fevereiro.”; Debinha confere."
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha um: um ano tem trezentos e sessenta e cinco dias, ou trezentos e sessenta e seis se passar por um vinte e nove de fevereiro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha um: um ano tem trezentos e sessenta e cinco dias, ou trezentos e sessenta e seis se passar por um vinte e nove de fevereiro.",
+            "alvo": "dede-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha um: um ano tem trezentos e sessenta e cinco dias, ou trezentos e sessenta e seis se passar por um vinte e nove de fevereiro.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Com a linha um corrigida, a linha quatro também muda. Formule com suas palavras a linha quatro, com a condição.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Com a linha um corrigida, a linha quatro também muda.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Com a linha um corrigida, a linha quatro também muda.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a prova do Dedé com a linha um reescrita e a conta 366 = 7 · 52 + 2, parada, enquanto quem assiste enuncia a linha quatro corrigida"
+      },
+      "bloco": "video-3-conferir"
+    }
+  ]
+}

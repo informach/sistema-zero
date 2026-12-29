@@ -1,6 +1,6 @@
-# Aula 20 · Média, mediana e conclusões sustentadas pelos dados
+# Aula 20 · Média ou mediana?
 
-Achar a mediana pondo os valores em ordem e pegando o do meio, dizer o que é a média como a soma repartida igualmente e prever qual das duas muda quando um valor da ponta cresce. · Faça você: Ponha as barras em ordem: a menor à esquerda. Aposta antes de começar: A mediana vai ser um dos três números? Depois, outro caso: Toque em “O 13 virou 31” e veja a barra mudar. · Plano do jogo: Pôr em ordem · Achar a do meio · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Achar a mediana pondo os valores em ordem e pegando o do meio, dizer o que é a média como a soma repartida igualmente e prever qual das duas muda quando um valor da ponta cresce. · Faça você: Ponha as barras em ordem: a menor à esquerda. Aposta antes de começar: Os valores são 13, 6 e 8. A mediana vai ser um desses números? Depois, outro caso: Toque em “O 13 virou 31” e veja a barra mudar. · Plano do jogo: Pôr em ordem · Achar a do meio · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/20-estatistica.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -16,7 +16,7 @@ Duração estimada: 70 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 4 | “Não muito, porque é o menor de todos.” | detalhe | As cinco barras deslizam e se arrumam da menor para a maior. | só a voz da Helena | valores | pôr em ordem |
 | 5 | “Agora o do meio é o sessenta: dois vídeos tiveram menos e dois tiveram mais.” | detalhe | A barra de 60 ganha contorno; as duas da esquerda e as duas da direita ficam com o mesmo tom; o rótulo “mediana” aparece embaixo. | só a voz da Helena | as outras barras | nomear a ideia |
 | 6 | “Então, primeiro ponha tudo em ordem; a mediana é o valor do meio.” | medio | Helena de volta; atrás dela, as barras em ordem. | Helena `apresentar` (satisfeita); Debinha `repouso`; Dedé `surpresa` | barras | resumir a ideia |
-| 7 | “Pense nos seus três últimos resultados num jogo, ponha em ordem e diga em voz alta qual é a mediana.” | conjunto | As cinco barras em ordem, paradas, com a do meio contornada. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 7 | “Aqui estão três placares: oito, dois e cinco. Coloque em ordem. Qual é a mediana?” | conjunto | Três cartões com 8, 2 e 5. Depois da pausa, deslizam para formar 2, 5 e 8. Destacar o cartão central. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
 
 **Último quadro:** as cinco barras em ordem com a do meio contornada, dois vídeos de cada lado, enquanto quem assiste diz a mediana dos próprios resultados.
 
@@ -35,7 +35,7 @@ Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 5 | “A Debinha refez a média: quatro, mais sete, mais quarenta dá cinquenta e um, e em três partes, dezessete.” | comparacao | Lado a lado, na mesma escala: à esquerda, a linha da média sobe de 7 para 17; à direita, a barra do meio continua no 7. | só a voz da Helena | barras | comparar os dois resumos |
 | 6 | “Aumentar uma ponta mexe na média, mas não muda quem está no meio.” | comparacao | Embaixo da média, o rótulo “Usa todos”; embaixo da mediana, “Resiste à ponta”. | só a voz da Helena | as duas metades | nomear a ideia |
 | 7 | “Agora é a sua vez, com barras.” | medio (fusao) | Fusão para o palco do jogo da aula 20; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Pôr em ordem”, “Achar a do meio”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “Antes de mexer nas barras, aposte: a mediana vai ser um desses três números?” | conjunto | Visual do jogo: as três barras fora de ordem, 13, 6 e 8, sem nenhuma marcada. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “As medidas são treze, seis e oito. Antes de mexer nas barras, aposte: a mediana vai ser um desses três números?” | conjunto | Visual do jogo: as três barras fora de ordem, 13, 6 e 8, sem nenhuma marcada. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** as três barras do jogo fora de ordem, 13, 6 e 8, com o cartão do plano ao lado: a aposta fica com quem assiste.
 

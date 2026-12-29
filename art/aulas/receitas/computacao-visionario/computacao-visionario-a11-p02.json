@@ -1,0 +1,280 @@
+{
+  "versao": 1,
+  "cenario": "pulso-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-visionario",
+      "x": 1678,
+      "y": 263,
+      "escala": 1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "pulso-11-2-00",
+      "id": "pulso-11-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "levava 40 minutos contando prateleiras;",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-11-2-01",
+      "id": "pulso-11-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "levava 40 minutos contando prateleiras;",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora, o pedido sai em 10.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-11-2-02",
+      "id": "pulso-11-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "agora, o pedido sai em 10.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o sistema pediu 200 exemplares de um livro",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-11-2-03",
+      "id": "pulso-11-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o sistema pediu 200 exemplares de um livro",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A funcionária percebeu e corrigiu antes de enviar.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-11-2-04",
+      "id": "pulso-11-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A funcionária percebeu e corrigiu antes de enviar.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Com 15 minutos de conferência dela, quanto tempo o pedido leva agora?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-11-2-05",
+      "id": "pulso-11-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Com 15 minutos de conferência dela, quanto tempo o pedido leva agora?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "25 minutos, e não 10.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-11-2-06",
+      "id": "pulso-11-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "25 minutos, e não 10.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O que mudou no trabalho dela,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-11-2-07",
+      "id": "pulso-11-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O que mudou no trabalho dela,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-11-2-08",
+      "id": "pulso-11-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "pulso-11-2-06",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "25 minutos, e não 10.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O que mudou no trabalho dela,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "agora, o pedido sai em 10.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "A funcionária percebeu e corrigiu antes de enviar.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Com 15 minutos de conferência dela, quanto tempo o pedido leva agora? Pode responder falando ou escrever no caderno da atividade.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "O que mudou no trabalho dela, e que decisão precisa continuar com uma pessoa, com o direito de discordar do sistema?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Um turno redesenhado",
+      "ilustracao": "pulso-11-2-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

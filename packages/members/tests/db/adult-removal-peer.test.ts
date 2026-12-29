@@ -33,6 +33,7 @@ import {
   courseRatings,
   courses,
   creatorJourneyCourseGrants,
+  inviteGiftInviters,
   learningLessonSubjects,
   learningPreferences,
   lessonCompletions,
@@ -331,8 +332,33 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     })
 
     test('apaga só o namespace adulto e preserva a criança de UUID igual; replay devolve o recibo', async () => {
-      const s = await seed(),
-        operationId = randomUUID(),
+      const s = await seed()
+      // MP-47 (29/12): o nome de quem convidou, guardado com o presente de outra família, sai
+      // quando quem convidou é o adulto removido; o de outra pessoa fica.
+      const otherFamily = randomUUID(),
+        hisInvite = `scholarship:${randomUUID()}`,
+        otherInvite = `scholarship:${randomUUID()}`
+      await db()
+        .insert(inviteGiftInviters)
+        .values([
+          {
+            sourceId: hisInvite,
+            userId: otherFamily,
+            firstName: 'Pedro',
+            inviterAccountId: s.accountId,
+            createdAt: new Date(at),
+            updatedAt: new Date(at),
+          },
+          {
+            sourceId: otherInvite,
+            userId: otherFamily,
+            firstName: 'Ana',
+            inviterAccountId: randomUUID(),
+            createdAt: new Date(at),
+            updatedAt: new Date(at),
+          },
+        ])
+      const operationId = randomUUID(),
         peer = service(({ operationId: op }) => Response.json(purposeFor(op, s.accountId))),
         command = {
           purpose: 'adult_removal_peer_v2' as const,
@@ -343,7 +369,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         },
         receipt = await peer.purge(command)
       expect(receipt.state).toBe('peer_purged')
-      expect(receipt.policy).toBe('members-adult-namespace-v10')
+      expect(receipt.policy).toBe('members-adult-namespace-v11')
       expect(receipt.privateCleanup).toMatchObject({
         state: 'confirmed',
         operationId: receipt.operationId,
@@ -351,6 +377,15 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         objectCount: 0,
       })
       expect(receipt.deleted.adult_profiles).toBe(1)
+      expect(receipt.deleted.invite_gift_inviters).toBe(1)
+      expect(
+        (
+          await db()
+            .select({ sourceId: inviteGiftInviters.sourceId })
+            .from(inviteGiftInviters)
+            .where(eq(inviteGiftInviters.userId, otherFamily))
+        ).map((row) => row.sourceId),
+      ).toEqual([otherInvite])
       expect(receipt.deleted.pedagogical_creation_events).toBe(1)
       expect(receipt.deleted.studio_student_test_runs).toBe(1)
       expect(
@@ -1084,7 +1119,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         target: { kind: 'adult_account', accountId },
         expectedPurposeHash: '1'.repeat(64),
       })
-      expect(receipt.policy).toBe('members-adult-namespace-v10')
+      expect(receipt.policy).toBe('members-adult-namespace-v11')
       expect(receipt.deleted).toMatchObject({
         teacher_threads: 1,
         teacher_messages: 2,

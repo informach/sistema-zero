@@ -14,7 +14,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     // 1–10 · 3 pontos
     {
       tema: 'Números negativos no termômetro',
-      aula: 21,
+      aula: 8,
       treino: { nivel: 'basico', jogo: 3, caso: 'mo.inventor.medidas-unidades.basic.1' },
       pontos: 3,
       enunciado:
@@ -94,7 +94,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     },
     {
       tema: 'Potências pequenas',
-      aula: 7,
+      aula: 9,
       treino: { nivel: 'basico', jogo: 10, caso: 'mo.inventor.potencias.basic.2' },
       pontos: 3,
       enunciado:
@@ -230,7 +230,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     },
     {
       tema: 'Balança em equilíbrio',
-      aula: 8,
+      aula: 19,
       treino: { nivel: 'basico', jogo: 12, caso: 'mo.inventor.igualdade.basic.3' },
       pontos: 3,
       enunciado:
@@ -282,7 +282,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     // 11–20 · 4 pontos
     {
       tema: 'Equação de 1º grau conferida no caso',
-      aula: 8,
+      aula: 19,
       treino: { nivel: 'basico', jogo: 12, caso: 'mo.inventor.equacao.basic.2' },
       pontos: 4,
       enunciado:
@@ -308,7 +308,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     },
     {
       tema: 'As marcas da folha dobrada',
-      aula: 31,
+      aula: 9,
       treino: { nivel: 'basico', jogo: 10, caso: 'mo.inventor.potencias.basic.1' },
       pontos: 4,
       enunciado:
@@ -360,7 +360,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     },
     {
       tema: 'Comprimento da circunferência',
-      aula: 12,
+      aula: 30,
       treino: { nivel: 'basico', jogo: 17, caso: 'mo.inventor.area.basic.3' },
       pontos: 4,
       enunciado:
@@ -525,7 +525,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     },
     {
       tema: 'Dois sinais na linha do tempo',
-      aula: 31,
+      aula: 7,
       treino: { nivel: 'basico', jogo: 10, caso: 'mo.inventor.ciclo.basic.3' },
       pontos: 4,
       enunciado:
@@ -816,7 +816,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     },
     {
       tema: 'Ciclos longos',
-      aula: 25,
+      aula: 9,
       treino: { nivel: 'basico', jogo: 7, caso: 'mo.inventor.divisao-euclidiana.basic.4' },
       pontos: 5,
       enunciado:

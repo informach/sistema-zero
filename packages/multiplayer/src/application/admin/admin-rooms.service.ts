@@ -18,7 +18,10 @@ import {
   type AdminUsageQuery,
 } from '@sistemazero/core/multiplayer/admin-rooms'
 import { TEAM_PREVIEW_HOSTING_POLICY_VERSION } from '@sistemazero/core/multiplayer/hosting-decision'
-import type { HostingRights } from '@sistemazero/core/multiplayer/hosting-rights'
+import {
+  type StaffHostingRights,
+  staffHostingRightsOf,
+} from '@sistemazero/core/multiplayer/hosting-rights'
 import type { RoomCloseReason } from '@sistemazero/core/multiplayer/room-close-reasons'
 import { and, asc, desc, eq, inArray, type SQL, sql } from 'drizzle-orm'
 import { z } from 'zod'
@@ -197,13 +200,16 @@ export class AdminRoomsService {
     const school = room.schoolClassId !== null || room.originKind === 'school-lesson-draft'
     const preview = room.policyVersion === TEAM_PREVIEW_HOSTING_POLICY_VERSION
     const skipped = school ? 'school' : preview ? 'team-preview' : null
-    let current: HostingRights | null = null
+    let current: StaffHostingRights | null = null
     if (!skipped && this.deps.rights)
       try {
-        current = await this.deps.rights.rightsOf({
-          audience: room.audience,
-          profileId: room.authorProfileId,
-        })
+        // MP-47 (29/12/2026): o nome de quem convidou é só do responsável; a equipe não o recebe.
+        current = staffHostingRightsOf(
+          await this.deps.rights.rightsOf({
+            audience: room.audience,
+            profileId: room.authorProfileId,
+          }),
+        )
       } catch (error) {
         // O Members fora do ar: só o que a sala gravou. Outro erro sobe.
         if (!(error instanceof HostingRightsUnavailable)) throw error

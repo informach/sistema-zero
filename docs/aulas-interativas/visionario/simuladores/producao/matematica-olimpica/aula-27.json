@@ -1,0 +1,352 @@
+{
+  "aula": 27,
+  "titulo": "Códigos e números escondidos",
+  "manifesto": "cursos/matematica-olimpica/27-codigos.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Na robótica, o Dedé pesou duas baterias iguais junto com o controle do drone, de sessenta gramas: a balança marcou duzentos gramas. [confident, clear, unhurried voice] Duzentos dividido por dois: aposto em cem gramas por bateria. [curious] Essa hipótese passa no teste? [short pause] [confident, clear, unhurried voice] Cem mais cem mais sessenta dá duzentos e sessenta, e não duzentos. Dividir por dois repartiu também o controle. Em símbolos, dois b mais sessenta é igual a duzentos. O b é o peso de uma bateria, dois b são as duas, e o sessenta é o controle. Tirar o mesmo dos dois lados mantém a balança reta. Sem os sessenta gramas, dois b é igual a cento e quarenta, e dividindo os dois lados por dois, cada bateria pesa setenta. Dividir só vale por um número que não é zero. [thoughtful] O Dedé levou ao quadro de fronteira uma afirmação parecida: multiplicar os dois lados pelo mesmo número nunca muda a solução. [confident, clear, unhurried voice] Vezes dois: quatro b mais cento e vinte igual a quatrocentos ainda dá setenta. Vezes zero: zero igual a zero, e aí qualquer peso serve. [curious] Que condição o número precisa cumprir? [short pause]",
+      "cena": {
+        "clipe": "video-27-ideia",
+        "aula": 27,
+        "titulo": "Duas baterias e um controle",
+        "duracaoEstimadaS": 81,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "laboratorio-de-robotica-visionario",
+        "objetos": [
+          "balanca-de-pratos",
+          "bateria",
+          "notacao-algebrica",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "Na robótica, o Dedé pesou duas baterias iguais junto com o controle do drone, de sessenta gramas: a balança marcou duzentos gramas.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Duzentos dividido por dois: aposto em cem gramas por bateria.",
+            "plano": "detalhe",
+            "alvo": "debinha-visionario"
+          },
+          {
+            "ancora": "O Dedé levou ao quadro de fronteira uma afirmação parecida: multiplicar os dois lados pelo mesmo número nunca muda a solução.",
+            "plano": "medio",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "Vezes dois: quatro b mais cento e vinte igual a quatrocentos ainda dá setenta.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "Que condição o número precisa cumprir?",
+            "plano": "medio",
+            "alvo": "quadro-de-fronteira"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na robótica, o Dedé pesou duas baterias iguais junto com o controle do drone, de sessenta gramas: a balança marcou duzentos gramas.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Laboratório; uma balança de pratos: num prato, duas baterias iguais e o controle com “60 g”; no outro, pesos que somam 200 g. Dedé e Debinha diante da balança. Helena à esquerda."
+          },
+          {
+            "ancora": "Na robótica, o Dedé pesou duas baterias iguais junto com o controle do drone, de sessenta gramas: a balança marcou duzentos gramas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na robótica, o Dedé pesou duas baterias iguais junto com o controle do drone, de sessenta gramas: a balança marcou duzentos gramas.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na robótica, o Dedé pesou duas baterias iguais junto com o controle do drone, de sessenta gramas: a balança marcou duzentos gramas.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Duzentos dividido por dois: aposto em cem gramas por bateria.",
+            "alvo": "debinha-visionario",
+            "mecanismo": "aparecer",
+            "detalhe": "Debinha fala, escrevendo ao lado: “200 ÷ 2 = 100?”; nada mais se mexe."
+          },
+          {
+            "ancora": "Duzentos dividido por dois: aposto em cem gramas por bateria.",
+            "alvo": "debinha-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Duzentos dividido por dois: aposto em cem gramas por bateria.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Duzentos dividido por dois: aposto em cem gramas por bateria.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Essa hipótese passa no teste?",
+            "alvo": "notacao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; o ponto de interrogação pulsa."
+          },
+          {
+            "ancora": "Essa hipótese passa no teste?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Essa hipótese passa no teste?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Essa hipótese passa no teste?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Cem mais cem mais sessenta dá duzentos e sessenta, e não duzentos.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: 100 + 100 + 60 = 260 ≠ 200, com o controle tremendo no prato."
+          },
+          {
+            "ancora": "Em símbolos, dois b mais sessenta é igual a duzentos.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da balança: 2b + 60 = 200, com “b: uma bateria”, “2b: as duas” e “60: o controle” escritos embaixo de cada parte."
+          },
+          {
+            "ancora": "Tirar o mesmo dos dois lados mantém a balança reta.",
+            "alvo": "balanca-de-pratos",
+            "mecanismo": "separar-juntar",
+            "detalhe": "O controle sai de um prato e 60 g saem do outro; a balança continua reta; embaixo, 2b = 140 e b = 70, com “÷ 2, e 2 ≠ 0”."
+          },
+          {
+            "ancora": "O Dedé levou ao quadro de fronteira uma afirmação parecida: multiplicar os dois lados pelo mesmo número nunca muda a solução.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira com as três áreas fixas; na área Afirmação: “Multiplicar os dois lados pelo mesmo número não muda a solução.”"
+          },
+          {
+            "ancora": "O Dedé levou ao quadro de fronteira uma afirmação parecida: multiplicar os dois lados pelo mesmo número nunca muda a solução.",
+            "alvo": "dede-visionario",
+            "pose": "apontar-e"
+          },
+          {
+            "ancora": "Vezes dois: quatro b mais cento e vinte igual a quatrocentos ainda dá setenta.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "comparar",
+            "detalhe": "Na área Casos: × 2 → 4b + 120 = 400, b = 70, com um visto; × 0 → 0 = 0, “qualquer b”, com um x vermelho."
+          },
+          {
+            "ancora": "Que condição o número precisa cumprir?",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Condição, vazia, pulsa."
+          },
+          {
+            "ancora": "Que condição o número precisa cumprir?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que condição o número precisa cumprir?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Que condição o número precisa cumprir?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          }
+        ],
+        "terminaEm": "o quadro de fronteira com a equação multiplicada por dois e por zero, parado, enquanto quem assiste diz a condição falando ou por escrito"
+      },
+      "bloco": "video-27-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A condição do quadro é o número não ser zero. Agora a Debinha testa o jogo do Dedé, e a porta da fase tem um cadeado com duas pistas: triângulo mais triângulo dá quarenta e quatro, e triângulo mais círculo dá trinta. [engaging, energetic, conversational voice] A Debinha foi tentando pares que dão trinta: quinze e quinze servem na segunda pista. Mas na primeira, quinze mais quinze dá trinta, e não quarenta e quatro. O Dedé começou pela pista que tem um símbolo só: dois triângulos dão quarenta e quatro, então cada um vale vinte e dois. Daí, o círculo vale trinta menos vinte e dois, oito. [pleased, lively voice] Comece pela pista que tem um símbolo só, e confira os valores em todas as pistas. A tentativa pode acertar uma pista por sorte; a ordem do Dedé serve para qualquer código assim, porque cada pista resolvida vira um número conhecido na próxima. [curious] E se nenhuma pista tivesse um símbolo só? [short pause] [thoughtful] Aí se somam ou se subtraem as pistas para sobrar um símbolo só, e o método continua. [upbeat, encouraging voice] Agora é a sua vez, primeiro com a balança. O plano tem três passos: tirar o oito, repartir e conferir. [engaging, energetic, conversational voice] São duas peças iguais e mais oito cubinhos, equilibrando catorze. [curious] Antes de tirar, aposte: cada peça vale mais ou menos que a metade de catorze? [short pause] [upbeat, encouraging voice] Use as pistas para descobrir os valores.",
+      "cena": {
+        "clipe": "video-27-aplicar",
+        "aula": 27,
+        "titulo": "A pista que tem um símbolo só",
+        "duracaoEstimadaS": 99,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "quarto-da-debinha-visionario",
+        "objetos": [
+          "notebook",
+          "cadeado-de-simbolos",
+          "notacao-algebrica",
+          "cartao-do-plano",
+          "balanca-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "A condição do quadro é o número não ser zero.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha foi tentando pares que dão trinta: quinze e quinze servem na segunda pista.",
+            "plano": "comparacao",
+            "alvo": "tentativa-da-debinha"
+          },
+          {
+            "ancora": "Agora é a sua vez, primeiro com a balança.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "São duas peças iguais e mais oito cubinhos, equilibrando catorze.",
+            "plano": "conjunto",
+            "alvo": "balanca-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A condição do quadro é o número não ser zero.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha; ela com o notebook; na tela, a porta com “▲ + ▲ = 44” e “▲ + ● = 30”; Dedé sentado ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "A condição do quadro é o número não ser zero.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A condição do quadro é o número não ser zero.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A condição do quadro é o número não ser zero.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha foi tentando pares que dão trinta: quinze e quinze servem na segunda pista.",
+            "alvo": "tentativa-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a tentativa: ▲ = 15, ● = 15; a pista 2 com um visto, a pista 1 com 15 + 15 = 30 ≠ 44 e um x."
+          },
+          {
+            "ancora": "O Dedé começou pela pista que tem um símbolo só: dois triângulos dão quarenta e quatro, então cada um vale vinte e dois.",
+            "alvo": "pistas-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: 2▲ = 44, ▲ = 22; depois ● = 30 − 22 = 8."
+          },
+          {
+            "ancora": "Comece pela pista que tem um símbolo só, e confira os valores em todas as pistas.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "As duas metades lado a lado; embaixo da do Dedé, “uma incógnita por vez” e um visto em cada pista."
+          },
+          {
+            "ancora": "E se nenhuma pista tivesse um símbolo só?",
+            "alvo": "pistas-do-dede",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As pistas trocam para “▲ + ● = 30” e “▲ − ● = 14”, piscando."
+          },
+          {
+            "ancora": "E se nenhuma pista tivesse um símbolo só?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se nenhuma pista tivesse um símbolo só?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se nenhuma pista tivesse um símbolo só?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Aí se somam ou se subtraem as pistas para sobrar um símbolo só, e o método continua.",
+            "alvo": "pistas-do-dede",
+            "mecanismo": "separar-juntar",
+            "detalhe": "As duas pistas se somam: 2▲ = 44, e o método segue igual."
+          },
+          {
+            "ancora": "Agora é a sua vez, primeiro com a balança.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 27; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tirar o 8”, “Repartir”, “Conferir”."
+          },
+          {
+            "ancora": "Agora é a sua vez, primeiro com a balança.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "São duas peças iguais e mais oito cubinhos, equilibrando catorze.",
+            "alvo": "balanca-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a balança com as duas peças e oito cubinhos num prato e catorze cubinhos no outro, reta."
+          },
+          {
+            "ancora": "São duas peças iguais e mais oito cubinhos, equilibrando catorze.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de tirar, aposte: cada peça vale mais ou menos que a metade de catorze?",
+            "alvo": "balanca-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum cubinho sai."
+          },
+          {
+            "ancora": "Antes de tirar, aposte: cada peça vale mais ou menos que a metade de catorze?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a balança do jogo com as duas peças e os oito cubinhos de um lado e catorze do outro, sem nenhum cubinho tirado, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-27-aplicar"
+    }
+  ]
+}

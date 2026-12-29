@@ -1,0 +1,291 @@
+{
+  "aula": 13,
+  "titulo": "Resultados e datas",
+  "manifesto": "cursos/educacao-financeira/aula-13.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[curious] Há um ano, Débora aplicou cinco mil reais da reserva do trabalho, e hoje a tela mostra cinco mil trezentos e cinquenta. Esse é o saldo bruto, antes dos descontos. Sobre o rendimento incide imposto de renda, com uma alíquota que diminui quanto mais tempo o dinheiro fica aplicado, e podem incidir taxas. Aqui, os descontos somam cinquenta, e o saldo líquido, o que ela leva de fato, é de cinco mil e trezentos: seis por cento a mais. Seis por cento a mais de reais quer dizer seis por cento a mais de coisas? [short pause]\n\n[confident, clear, unhurried voice] Só se os preços não tivessem mudado. Débora almoça perto do trabalho, e o prato do dia passou de vinte e cinco para vinte e seis reais: quatro por cento mais caro. Conte o saldo em almoços. Antes, cinco mil pagavam duzentos pratos. Agora, cinco mil e trezentos pagam cerca de duzentos e quatro. O ganho real, em coisas, é de uns dois por cento, e não seis. A conta exata divide os fatores: um vírgula zero seis do saldo dividido por um vírgula zero quatro dos preços dá cerca de um vírgula zero dois. Subtrair as taxas, seis menos quatro, dá uma aproximação que serve para estimar, mas se afasta da conta exata quando as taxas crescem.\n\n[curious] Agora setecentos e cinquenta reais que viram oitocentos e cinquenta e cinco em um ano, antes dos custos. Taxas e tributos somam quinze, e a cesta de referência fica oito por cento mais cara, sem aportes nem saques. Considere os custos e a mudança nos preços: o retorno real líquido passa de quatro por cento? [short pause]",
+      "cena": {
+        "clipe": "olitef-realizador-fundamentos-a13-p01",
+        "aula": 13,
+        "duracaoEstimadaS": 123,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "cenario": "restaurante-trabalho",
+        "objetos": [
+          "extrato-bruto-liquido",
+          "prato-do-dia",
+          "fila-pratos",
+          "regua-fatores",
+          "caso-saldo"
+        ],
+        "planos": [
+          {
+            "ancora": "Há um ano, Débora aplicou cinco mil reais",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Seis por cento a mais de reais quer dizer seis por cento a mais de coisas?",
+            "plano": "médio"
+          },
+          {
+            "ancora": "o prato do dia passou de vinte e cinco para vinte e seis reais",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Conte o saldo em almoços",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "A conta exata divide os fatores",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora setecentos e cinquenta reais que viram oitocentos e cinquenta e cinco em um ano",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Há um ano, Débora aplicou cinco mil reais",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Restaurante perto do trabalho: Débora olha o extrato no celular, com bruto 5.350, descontos 50 e líquido 5.300. Helena entra pela direita."
+          },
+          {
+            "ancora": "Há um ano, Débora aplicou cinco mil reais",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Seis por cento a mais de reais quer dizer seis por cento a mais de coisas?",
+            "alvo": "extrato-bruto-liquido",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O extrato parado, o líquido em destaque. Pausa de 3 s."
+          },
+          {
+            "ancora": "Seis por cento a mais de reais quer dizer seis por cento a mais de coisas?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "o prato do dia passou de vinte e cinco para vinte e seis reais",
+            "alvo": "prato-do-dia",
+            "mecanismo": "troca de estado",
+            "detalhe": "A placa do prato do dia troca 25 por 26."
+          },
+          {
+            "ancora": "o prato do dia passou de vinte e cinco para vinte e seis reais",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Conte o saldo em almoços",
+            "alvo": "fila-pratos",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Duas filas de pratos na mesma escala: 200 pratos antes e cerca de 204 agora."
+          },
+          {
+            "ancora": "Conte o saldo em almoços",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "A conta exata divide os fatores",
+            "alvo": "regua-fatores",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Régua dos fatores: 1,06 dividido por 1,04 dá cerca de 1,02; ao lado, a subtração 6 − 4 com o rótulo aproximação."
+          },
+          {
+            "ancora": "A conta exata divide os fatores",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Agora setecentos e cinquenta reais que viram oitocentos e cinquenta e cinco em um ano",
+            "alvo": "caso-saldo",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para o caso: 750, 855 bruto, custos 15 e a cesta 8% mais cara; a escada do bruto ao real e a régua ficam vazias."
+          },
+          {
+            "ancora": "o retorno real líquido passa de quatro por cento?",
+            "alvo": "caso-saldo",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O caso parado, com a escada e a régua vazias. Pausa de 4 s."
+          },
+          {
+            "ancora": "o retorno real líquido passa de quatro por cento?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "O caso de 750 para 855 com custos de 15 e a cesta 8% mais cara, a escada do bruto ao real e a régua vazias.",
+        "titulo": "Ganhar reais e ganhar poder de compra"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[curious] André vai vender a moto antiga para um colega de trabalho, que fez duas propostas: dois mil e novecentos reais hoje, ou mil seiscentos e cinquenta daqui a um ano e mil oitocentos e quinze daqui a dois anos. Somando as parcelas dá mais, então fico com o parcelado. Dá para somar valores de datas diferentes e comparar? [short pause]\n\n[confident, clear, unhurried voice] Não dá, porque um real hoje vale mais que um real daqui a um ano: o de hoje pode ser aplicado e crescer, ou pagar uma dívida que cobraria juros. Para comparar, leve todos os valores para uma data comum, com uma taxa de comparação. Num modelo com dez por cento ao ano, avançar um ano multiplica por um vírgula um, e voltar um ano divide por um vírgula um. Mil seiscentos e cinquenta daqui a um ano equivalem a mil e quinhentos hoje. Mil oitocentos e quinze daqui a dois anos voltam duas vezes: viram mil seiscentos e cinquenta e depois mil e quinhentos. Juntas, as parcelas valem três mil hoje, mais que os dois mil e novecentos à vista, nesse modelo. Com outra taxa, ou com o risco de o colega não pagar, a resposta pode mudar. Esse valor trazido para hoje tem nome: valor presente.\n\n[engaging, energetic, conversational voice] Vou trazer pagamentos para uma data comum. Se distribuo o mesmo total por mais meses, comparo de novo o valor de hoje calculado pelo simulador.\n\n[engaging, energetic, conversational voice] Num exercício com mil reais aplicados e cem de ganho, uma alíquota de vinte por cento sobre o ganho retira vinte reais. Só depois desconto os outros custos. Depois dos dois casos, registre sua primeira tentativa e compare com a revisão.\n\n[curious] Agora uma prestação de serviço que pode ser paga com setecentos e noventa reais hoje, ou com quatrocentos e vinte no fim do primeiro mês e quatrocentos e quarenta e um no fim do segundo. Use juros compostos de cinco por cento ao mês, sem custos nem risco. Coloque os pagamentos na mesma data: qual proposta vale mais hoje? [short pause]",
+      "cena": {
+        "clipe": "olitef-realizador-fundamentos-a13-p02",
+        "aula": 13,
+        "duracaoEstimadaS": 150,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "cenario": "estacionamento-moto",
+        "objetos": [
+          "moto-antiga",
+          "linha-tempo-dois-anos",
+          "setas-fator",
+          "pilha-hoje",
+          "linha-tempo-caso",
+          "computador-rl-1-13-3",
+          "computador-rl-1-13-4"
+        ],
+        "planos": [
+          {
+            "ancora": "André vai vender a moto antiga",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Somando as parcelas dá mais, então fico com o parcelado.",
+            "plano": "médio"
+          },
+          {
+            "ancora": "leve todos os valores para uma data comum",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Esse valor trazido para hoje tem nome: valor presente",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-rl-1-13-3",
+            "ancora": "Vou trazer pagamentos para uma data comum",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-rl-1-13-4",
+            "ancora": "Num exercício com mil reais aplicados e cem de ganho, uma alíquota de vinte por cento sobre o ganho retira vinte reais",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora uma prestação de serviço",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "André vai vender a moto antiga",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Estacionamento da distribuidora: André ao lado da moto antiga; o colega, figurante, mostra duas propostas num papel. Helena entra pela esquerda."
+          },
+          {
+            "ancora": "André vai vender a moto antiga",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Somando as parcelas dá mais, então fico com o parcelado.",
+            "alvo": "andre",
+            "mecanismo": "troca de estado",
+            "detalhe": "André fala, decidido, batendo no papel."
+          },
+          {
+            "ancora": "Somando as parcelas dá mais, então fico com o parcelado.",
+            "alvo": "andre",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Dá para somar valores de datas diferentes e comparar?",
+            "alvo": "linha-tempo-dois-anos",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O papel parado com as duas propostas. Pausa de 3 s."
+          },
+          {
+            "ancora": "Dá para somar valores de datas diferentes e comparar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "leve todos os valores para uma data comum",
+            "alvo": "linha-tempo-dois-anos",
+            "mecanismo": "aparecer",
+            "detalhe": "Linha do tempo de dois anos: hoje, ano 1 e ano 2; as parcelas de 1.650 e 1.815 nas suas datas."
+          },
+          {
+            "ancora": "leve todos os valores para uma data comum",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "voltar um ano divide por um vírgula um",
+            "alvo": "setas-fator",
+            "mecanismo": "trajeto",
+            "detalhe": "Setas para a esquerda: 1.650 vira 1.500; 1.815 vira 1.650 e depois 1.500; as duas pilhas de 1.500 se juntam em hoje, ao lado da pilha de 2.900."
+          },
+          {
+            "ancora": "voltar um ano divide por um vírgula um",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Esse valor trazido para hoje tem nome: valor presente",
+            "alvo": "pilha-hoje",
+            "mecanismo": "aparecer",
+            "detalhe": "As pilhas de hoje ganham o rótulo valor presente."
+          },
+          {
+            "ancora": "Esse valor trazido para hoje tem nome: valor presente",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "alvo": "computador-rl-1-13-3",
+            "ancora": "Vou trazer pagamentos para uma data comum",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar O valor na mesma data. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "alvo": "computador-rl-1-13-4",
+            "ancora": "Num exercício com mil reais aplicados e cem de ganho, uma alíquota de vinte por cento sobre o ganho retira vinte reais",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar Do ganho bruto ao líquido. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora uma prestação de serviço",
+            "alvo": "linha-tempo-caso",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para a linha do caso: 790 hoje de um lado; 420 no mês 1 e 441 no mês 2 do outro, com 5% ao mês; nenhuma seta."
+          },
+          {
+            "ancora": "qual proposta vale mais hoje?",
+            "alvo": "linha-tempo-caso",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A linha parada, sem setas. Pausa de 4 s."
+          },
+          {
+            "ancora": "qual proposta vale mais hoje?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "A linha do tempo com 790 hoje e as parcelas de 420 e 441 nos meses 1 e 2, sem setas.",
+        "titulo": "Comparar valores em datas diferentes"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

@@ -7,7 +7,7 @@
  * aparece quando o host manda `frame` no chrome (a conta adulta do Família); o Kids e os editores
  * das aulas nunca recebem e continuam como estão.
  *
- * O host manda DADOS (`EditorFrameInfo`): a ferramenta aberta, as quatro ferramentas com nome,
+ * O host manda DADOS (`EditorFrameInfo`): a ferramenta aberta, as ferramentas do Família com nome,
  * coleção e ação principal (a fonte única é `familia/src/lib/criar.ts`) e a navegação. CSS:
  * `.sz-ed-*` em `tool-chrome.css`.
  */

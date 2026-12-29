@@ -103,14 +103,14 @@ entram nela: o host não passa ReactNode pelo contrato do chrome.
 - **CSS:** o bloco "A MOLDURA DOS EDITORES DO FAMÍLIA" de `tool-chrome.css`, DENTRO da única
   `@layer components`. Os `--sz-ed-*` leem os papéis `--sz-familia-*` com reserva literal; a cor de
   cada ferramenta vem de `[data-sz-ed-tool=pensa|pinta|molda|estudio]` (Pensa #D97A00 com o ladrilho
-  #FFBB32, Pinta #6B3FD1, Molda #0E7C86, Estúdio #1B5CF3). Foco: contorno branco no marinho e na cor
+  #FFBB32, Pinta #6B3FD1, Molda #0E7C86, Estúdio #1B5CF3, Sonora #C8246F, Meu Computador #0B7A54). Foco: contorno branco no marinho e na cor
   da ação no branco; alvos de 44 px. Abaixo de 768 px os nomes são RECORTADOS (nunca
   `display: none`: o botão perderia o nome) e o botão da coleção fica só com o ícone; abaixo de
   480 px a ação principal ocupa a linha.
 - **Quem usa:** o Família pelo `HostChrome.frame` do member-shell (CLAUDE.md de lá). Sem `frame`, os
   editores ficam como eram: o Kids e as aulas não mudam.
 - Teste: `tests/editor-frame.test.tsx` (marcação e o contrato do CSS: só seletores `sz-ed-` no bloco,
-  as cores das quatro ferramentas, nada de `display:none` nos nomes).
+  as cores das ferramentas, nada de `display:none` nos nomes).
 
 ## Marca por área: Família, Kids e Escola (03/12/2026)
 
@@ -418,7 +418,7 @@ e movimento reduzido. A saída gerada é conferida antes de dev/build. Não edit
 criar overrides adultos para partes da aula. `read-stylesheet.mjs` expande imports locais para
 os testes de contrato, sem substituir a compilação Tailwind e a conferência no navegador.
 
-## A galeria das quatro ferramentas (25/12/2026)
+## A galeria das cinco ferramentas (25/12/2026; o Sonora, em 29/12)
 
 - `src/kids/galeria/` (`@sistemazero/ui/kids/galeria`): alto, começos, cartões, tabela, opções, janelas e a
   caixa "Tirei daqui". `assunto.ts` guarda o que muda por ferramenta e por faixa.

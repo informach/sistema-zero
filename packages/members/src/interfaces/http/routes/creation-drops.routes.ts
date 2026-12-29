@@ -42,6 +42,8 @@ export function creationDropsRoutes(deps: {
   pintaDrawingMarks?: Pick<StudioGameMarksService, 'list' | 'remove' | 'resolve'>
   /** As marcas dos modelos do Molda (19/12/2026): as mesmas regras. */
   moldaModelMarks?: Pick<StudioGameMarksService, 'list' | 'remove' | 'resolve'>
+  /** As marcas das músicas do Sonora (29/12/2026): as mesmas regras. */
+  sonoraSongMarks?: Pick<StudioGameMarksService, 'list' | 'remove' | 'resolve'>
   /**
    * As marcas das ideias do Pensa (19/12/2026): ao ler, o servidor apaga de vez as ideias tiradas
    * há mais de 30 dias (o Pensa não guarda nada no aparelho).
@@ -66,6 +68,10 @@ export function creationDropsRoutes(deps: {
   const modelMarks = () => {
     if (!deps.moldaModelMarks) throw new GuardianCreationsUnavailableError()
     return deps.moldaModelMarks
+  }
+  const songMarks = () => {
+    if (!deps.sonoraSongMarks) throw new GuardianCreationsUnavailableError()
+    return deps.sonoraSongMarks
   }
   const ideaMarks = () => {
     if (!deps.pensaIdeaMarks) throw new GuardianCreationsUnavailableError()
@@ -183,6 +189,23 @@ export function creationDropsRoutes(deps: {
         '/members/molda-model-marks/:markId/resolve',
         async ({ headers, params, body }) =>
           modelMarks().resolve(await context(headers), params.markId, body),
+        { params: t.Object({ markId: t.String({ format: 'uuid' }) }), body: resolveBody },
+      )
+      // As marcas das músicas do Sonora (29/12/2026): o mesmo jeito.
+      .get(
+        '/members/sonora-song-marks',
+        async ({ headers }) => songMarks().list(await context(headers)),
+        { query: t.Object({}, { additionalProperties: false }) },
+      )
+      .post(
+        '/members/sonora-song-marks/removed',
+        async ({ headers, body }) => songMarks().remove(await context(headers), body),
+        { body: removedBody },
+      )
+      .post(
+        '/members/sonora-song-marks/:markId/resolve',
+        async ({ headers, params, body }) =>
+          songMarks().resolve(await context(headers), params.markId, body),
         { params: t.Object({ markId: t.String({ format: 'uuid' }) }), body: resolveBody },
       )
       // As marcas das ideias do Pensa (galeria do Pensa da Faísca, 19/12/2026): o mesmo jeito, e a

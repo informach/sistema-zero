@@ -83,8 +83,8 @@ describe('os jogos do Estúdio na área do responsável (18/12/2026)', () => {
 })
 
 describe('os desenhos do Pinta (19/12/2026)', () => {
-  test('as marcas valem para o Estúdio, o Pinta, o Molda e o Pensa', () => {
-    expect([...STUDIO_GAME_MARK_TOOLS]).toEqual(['studio', 'pinta', 'molda', 'pensa'])
+  test('as marcas valem para o Estúdio, o Pinta, o Molda, o Pensa e o Sonora', () => {
+    expect([...STUDIO_GAME_MARK_TOOLS]).toEqual(['studio', 'pinta', 'molda', 'pensa', 'sonora'])
   })
 
   test('o nome como o Pinta guarda: sem acento, com hífen, até 48', () => {

@@ -109,7 +109,7 @@ const tocar = (svg: Element, x: number, y: number): void => {
   fireEvent.pointerUp(svg, at(x, y))
 }
 const desfazer = (): HTMLButtonElement =>
-  screen.getByRole('button', { name: COPY.editor.undo }) as HTMLButtonElement
+  screen.getByLabelText(COPY.editor.undo, { selector: 'button' }) as HTMLButtonElement
 const nivel = (): HTMLSelectElement =>
   screen.getByLabelText(COPY.scene.nivelDasFerramentas) as HTMLSelectElement
 const ferramenta = (name: string): HTMLElement | null => screen.queryByRole('button', { name })
@@ -378,9 +378,10 @@ describe('camadas do mapa', () => {
     fireEvent.click(screen.getByRole('button', { name: /^Descer camada/ }))
     await espera()
     expect(desfazer().disabled).toBe(true)
-    // Enche o mapa até o orçamento da autoria e pede mais um grupo.
-    for (let i = 1; i < PINTA_LIMITS.maxTilemapLayers; i++)
-      fireEvent.click(screen.getByRole('button', { name: COPY.tiles.addGroup }))
+    // O botão continua montado. Evite recalcular o nome de todos os controles
+    // de todas as camadas a cada clique conforme a árvore cresce.
+    const novoGrupo = screen.getByRole('button', { name: COPY.tiles.addGroup })
+    for (let i = 1; i < PINTA_LIMITS.maxTilemapLayers; i++) fireEvent.click(novoGrupo)
     await noDisco(async () =>
       expect((await mapaDoDisco()).layers).toHaveLength(PINTA_LIMITS.maxTilemapLayers),
     )

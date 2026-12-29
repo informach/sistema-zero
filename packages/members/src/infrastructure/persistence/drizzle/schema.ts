@@ -1501,6 +1501,37 @@ export const entitlements = members.table(
   ],
 )
 
+/**
+ * MP-47 (29/12/2026): o PRIMEIRO NOME de quem convidou, guardado com a concessão do presente do
+ * link de convite (`source_id` `scholarship:<resgate>`, o mesmo das matrículas que ele criou),
+ * para o cartão das salas da criança dizer "pelo convite de Pedro". Só o primeiro nome (a régua
+ * `inviterFirstNameOf` do Core); `inviter_account_id` é a conta de quem convidou, quando há uma,
+ * e nunca sai do Members: serve só para o nome sair quando essa pessoa pede a exclusão da conta.
+ * Sai também com a conta que recebeu o presente (`user_id`). Concessões antigas não têm linha.
+ */
+export const inviteGiftInviters = members.table(
+  'invite_gift_inviters',
+  {
+    sourceId: varchar('source_id', { length: 120 }).primaryKey(),
+    userId: uuid('user_id').notNull(),
+    firstName: varchar('first_name', { length: 40 }).notNull(),
+    inviterAccountId: uuid('inviter_account_id'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    index('invite_gift_inviters_user_idx').on(t.userId),
+    index('invite_gift_inviters_inviter_idx')
+      .on(t.inviterAccountId)
+      .where(sql`inviter_account_id is not null`),
+    check('invite_gift_inviters_source_ck', sql`${t.sourceId} like 'scholarship:%'`),
+    check(
+      'invite_gift_inviters_name_ck',
+      sql`char_length(${t.firstName}) between 1 and 40 and ${t.firstName} = btrim(${t.firstName})`,
+    ),
+  ],
+)
+
 // ── Progresso (fato leve por aluno) ─────────────────────────────────────────
 export const lessonCompletions = members.table(
   'lesson_completions',
@@ -9092,8 +9123,8 @@ export const studioGameMarks = members.table(
     id: uuid('id').primaryKey(),
     profileId: uuid('profile_id').notNull(),
     /**
-     * A ferramenta (19/12/2026): os jogos do Estúdio, os desenhos do Pinta, os modelos do Molda ou
-     * as ideias do Pensa.
+     * A ferramenta (19/12/2026): os jogos do Estúdio, os desenhos do Pinta, os modelos do Molda, as
+     * ideias do Pensa ou as músicas do Sonora (29/12/2026).
      */
     tool: text('tool').$type<StudioGameMarkTool>().notNull().default('studio'),
     itemId: text('item_id').notNull(),

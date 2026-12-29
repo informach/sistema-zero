@@ -19,7 +19,7 @@ Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, Débora 
 | 7 | “No quadro de decisão, aluguéis de quarto perto da faculdade da Débora: setecentos, oitocentos e dois mil reais, uma cobertura.” | detalhe | Quadro de decisão. Situação: “Aluguéis: R$ 700, R$ 800, R$ 2.000”. Caminhos: “Ordenar e pegar o centro”, “Somar e dividir por 3”, “Escolher o mais barato”. | Helena `apresentar` (atencao); Débora `repouso` | gráfico | pôr a decisão à prova |
 | 8 | “Qual caminho dá o aluguel típico da região?” | detalhe | Os três caminhos parados, sem marca. **pausa de 3 s** | Helena `escuta` (curiosa); Débora `pensar` | tudo | escolher o caminho |
 | 9 | “Ordenar e pegar o centro: oitocentos reais.” | detalhe | Em Razão: “o centro não depende do extremo”; a média acima de R$ 1.000 com a etiqueta “puxada pela cobertura”; “mais barato” com “outra pergunta”. | só a voz da Helena | caminhos | justificar a decisão |
-| 10 | “Diga em voz alta a mediana de doze, três e oito minutos.” | conjunto | Volta ao monitor com o gráfico em ordem, a notação e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
+| 10 | “Identifique a mediana de doze, três e oito minutos.” | conjunto | Volta ao monitor com o gráfico em ordem, a notação e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** o gráfico das horas em ordem com a do centro marcada, a notação da mediana e o quadro de decisão com a razão, parados, enquanto quem assiste acha a mediana de doze, três e oito minutos.
 
@@ -27,7 +27,7 @@ Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, Débora 
 
 ## Clipe video-8-ideia-1 · A média da planilha e a medida do centro
 
-Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
+Duração estimada: 87 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, André, D
 
 ## Clipe video-8-conferir · Conferir a solução: as vendas que dobraram
 
-Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
+Duração estimada: 90 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 4 | “A linha três.” | detalhe | O eixo ganha contorno no 400; as barras ganham 500 e 600; ao lado, “altura: 100 → 200” e “vendas: 500 → 600”; a linha 3 ganha contorno. | Helena `apresentar` (atencao); André `repouso`; Débora `pensar` | linhas 1, 2 e 4 | explicar sem julgar e nomear a condição |
 | 5 | “Comparar alturas só vale como comparar valores quando o eixo começa no zero.” | detalhe | Embaixo, a etiqueta “altura = valor só com o eixo no zero”. | só a voz da Helena | linhas | nomear o limite |
 | 6 | “A Débora reescreveu a linha três: no eixo, janeiro tem quinhentos e março, seiscentos; as vendas cresceram cem, um quinto do que eram.” | conjunto | Débora risca a linha 3 e escreve “Eixo: 500 → 600; cresceu 100, um quinto.”; André confere. | Helena `apresentar` (satisfeita); André `repouso`; Débora `apontar-d` | monitor | reescrever a linha |
-| 7 | “Diga em voz alta o que você confere no eixo antes de comparar duas barras.” | medio | A solução reescrita parada, com o gráfico embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 7 | “Identifique o que você confere no eixo antes de comparar duas barras.” | medio | A solução reescrita parada, com o gráfico embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução da Débora com a linha três reescrita e o gráfico com o eixo a partir de quatrocentos, parado, enquanto quem assiste diz o que conferir no eixo antes de comparar barras.
 

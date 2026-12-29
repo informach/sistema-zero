@@ -1,0 +1,271 @@
+{
+  "aula": 4,
+  "titulo": "Partes e mudanças de preço",
+  "manifesto": "cursos/educacao-financeira/aula-4.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[curious] André recebeu o salário líquido do mês: três mil reais. Ele decidiu duas regras. Um terço vai para o aluguel e as contas da casa. E quinze por cento do que sobrar vão para a reserva de emergência. Na pressa, ele pensou em calcular os quinze por cento sobre o salário inteiro, de uma vez. Dá no mesmo? [short pause]\n\n[confident, clear, unhurried voice] Não dá, porque toda porcentagem vale sobre uma base, e a base é a que a regra diz. Primeiro sai um terço, mil reais, e sobram dois mil. Os quinze por cento valem sobre esses dois mil: trezentos reais para a reserva. Calcular sobre o salário inteiro daria quatrocentos e cinquenta, mais do que a regra pede. E, se André quiser saber quanto do salário inteiro foi para a reserva, ele compara os trezentos com os três mil: um décimo, dez por cento. Há um atalho para isso. Dois terços do salário ficam depois da primeira regra, e quinze por cento de dois terços dão o mesmo um décimo. É uma parte de uma parte, e as frações se multiplicam. Por isso, antes de toda conta, vale a pergunta: por cento de quê?\n\n[curious] Agora um grupo que arrecadou novecentos e sessenta reais. Um quarto fica para a manutenção, e a formação recebe quarenta por cento do que resta depois disso. O saldo fica livre para outros usos. Tome o total arrecadado como referência: a formação recebe mais de um terço do total? [short pause]",
+      "cena": {
+        "clipe": "olitef-realizador-fundamentos-a04-p01",
+        "aula": 4,
+        "duracaoEstimadaS": 111,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "cenario": "cozinha-andre",
+        "objetos": [
+          "contracheque",
+          "barra-salario",
+          "fatia-casa",
+          "fatia-reserva",
+          "quadrado-fracoes",
+          "barra-fundo-caso"
+        ],
+        "planos": [
+          {
+            "ancora": "André recebeu o salário líquido do mês",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Dá no mesmo?",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Primeiro sai um terço, mil reais, e sobram dois mil",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "É uma parte de uma parte, e as frações se multiplicam",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora um grupo que arrecadou novecentos e sessenta reais",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "André recebeu o salário líquido do mês",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Cozinha do apartamento: o contracheque na mesa, com o líquido 3.000. Helena entra pela direita."
+          },
+          {
+            "ancora": "André recebeu o salário líquido do mês",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Dá no mesmo?",
+            "alvo": "contracheque",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O contracheque parado e as duas regras escritas num papel ao lado. Pausa de 3 s."
+          },
+          {
+            "ancora": "Dá no mesmo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Primeiro sai um terço, mil reais, e sobram dois mil",
+            "alvo": "barra-salario",
+            "mecanismo": "separar e juntar",
+            "detalhe": "Barra do salário, 3.000, em três partes; uma parte, 1.000, sai com o ícone de casa; ficam 2.000."
+          },
+          {
+            "ancora": "Primeiro sai um terço, mil reais, e sobram dois mil",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Os quinze por cento valem sobre esses dois mil",
+            "alvo": "fatia-reserva",
+            "mecanismo": "separar e juntar",
+            "detalhe": "Só os 2.000 recebem a régua de 15%; uma fatia de 300 se separa com o ícone de cofre."
+          },
+          {
+            "ancora": "Os quinze por cento valem sobre esses dois mil",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "É uma parte de uma parte, e as frações se multiplicam",
+            "alvo": "quadrado-fracoes",
+            "mecanismo": "contar",
+            "detalhe": "Um quadrado dividido em terços na vertical e em vinte faixas na horizontal: dois terços vezes três vinte avos acendem um décimo do quadrado."
+          },
+          {
+            "ancora": "É uma parte de uma parte, e as frações se multiplicam",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Agora um grupo que arrecadou novecentos e sessenta reais",
+            "alvo": "barra-fundo-caso",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Fusão para a barra do fundo, 960, com uma etiqueta de um quarto e outra de 40% fora da barra, sem aplicar."
+          },
+          {
+            "ancora": "a formação recebe mais de um terço do total?",
+            "alvo": "barra-fundo-caso",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A barra parada, as duas etiquetas fora e uma marca tracejada em um terço. Pausa de 4 s."
+          },
+          {
+            "ancora": "a formação recebe mais de um terço do total?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "A barra de 960 com as etiquetas de um quarto e de 40% fora dela e a marca tracejada em um terço, sem conta.",
+        "titulo": "Uma parte de qual total?"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[engaging, energetic, conversational voice] O plano de internet que Débora usa para trabalhar custava cento e cinquenta reais por mês. Na renovação, subiu vinte por cento. Ela reclamou, e a operadora ofereceu vinte por cento de desconto sobre o preço novo. Subiu vinte por cento, caiu vinte por cento, voltou ao preço de antes! Calma, Zappy. Será que voltou? [short pause]\n\n[confident, clear, unhurried voice] Não voltou, porque as duas porcentagens não usam a mesma base. O aumento vale sobre os cento e cinquenta: vinte por cento são trinta, e o plano vai a cento e oitenta. O desconto vale sobre os cento e oitenta: vinte por cento agora são trinta e seis, e o plano fica em cento e quarenta e quatro. Ela paga menos do que antes do aumento, porque o desconto foi calculado sobre uma base maior. Outro jeito de ver é olhar o que fica. Um aumento de vinte por cento multiplica o preço por um vírgula dois; um desconto de vinte por cento deixa oitenta por cento, multiplica por zero vírgula oito. Um vírgula dois vezes zero vírgula oito dá zero vírgula noventa e seis. Porcentagens seguidas não se somam nem se anulam: os fatores se multiplicam, e cada um usa o preço que está valendo.\n\n[engaging, energetic, conversational voice] Uma encomenda de duzentos reais subiu dez por cento. Quem dá um desconto depois precisa olhar para os duzentos e vinte. No Mercado vou experimentar com outra taxa. Na última etapa da prática, use o simulador para conferir sua previsão.\n\n[curious] Agora um serviço de duzentos reais que fica vinte e cinco por cento mais caro na renovação. No mês seguinte, a empresa oferece vinte por cento de desconto sobre o preço reajustado, sem outras taxas. Faça uma estimativa antes de recalcular: o preço final fica acima, abaixo ou igual ao inicial? [short pause]",
+      "cena": {
+        "clipe": "olitef-realizador-fundamentos-a04-p02",
+        "aula": 4,
+        "duracaoEstimadaS": 133,
+        "elenco": [
+          "helena",
+          "debora",
+          "zappy"
+        ],
+        "cenario": "estudio-debora",
+        "objetos": [
+          "etiqueta-internet",
+          "selo-aumento",
+          "selo-desconto",
+          "barra-preco",
+          "regua-fatores",
+          "etiqueta-servico-caso",
+          "computador-rl-1-4-3"
+        ],
+        "planos": [
+          {
+            "ancora": "O plano de internet que Débora usa para trabalhar",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Subiu vinte por cento, caiu vinte por cento, voltou ao preço de antes!",
+            "plano": "médio"
+          },
+          {
+            "ancora": "O aumento vale sobre os cento e cinquenta",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Outro jeito de ver é olhar o que fica",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-rl-1-4-3",
+            "ancora": "Uma encomenda de duzentos reais subiu dez por cento",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora um serviço de duzentos reais",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O plano de internet que Débora usa para trabalhar",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quitinete de Débora: no notebook, a fatura da internet, 150, e a mensagem da renovação com +20%. Helena entra pela esquerda."
+          },
+          {
+            "ancora": "O plano de internet que Débora usa para trabalhar",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Subiu vinte por cento, caiu vinte por cento, voltou ao preço de antes!",
+            "alvo": "selo-desconto",
+            "mecanismo": "mover",
+            "detalhe": "O Zappy pousa na borda do notebook e junta os dois selos, +20% e −20%, como se se anulassem."
+          },
+          {
+            "ancora": "Subiu vinte por cento, caiu vinte por cento, voltou ao preço de antes!",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Subiu vinte por cento, caiu vinte por cento, voltou ao preço de antes!",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Será que voltou?",
+            "alvo": "selo-desconto",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os dois selos separados de novo, parados; o Zappy fica longe deles. Pausa de 3 s."
+          },
+          {
+            "ancora": "Será que voltou?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O aumento vale sobre os cento e cinquenta",
+            "alvo": "barra-preco",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Barra do preço, 150, cresce 30 e vai a 180; depois o desconto tira 36 dos 180, e a barra para em 144, abaixo da marca dos 150."
+          },
+          {
+            "ancora": "O aumento vale sobre os cento e cinquenta",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Outro jeito de ver é olhar o que fica",
+            "alvo": "regua-fatores",
+            "mecanismo": "aparecer",
+            "detalhe": "Régua dos fatores: 1,2 e depois 0,8, e o produto 0,96 aparece no fim."
+          },
+          {
+            "ancora": "Outro jeito de ver é olhar o que fica",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "alvo": "computador-rl-1-4-3",
+            "ancora": "Uma encomenda de duzentos reais subiu dez por cento",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Mercado no computador do Realizador. Indicar os controles e usar Testar. Conferir os resultados em Comparar testes. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora um serviço de duzentos reais",
+            "alvo": "etiqueta-servico-caso",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para a etiqueta do serviço, 200, com os selos +25% e −20% em sequência, sem o preço final."
+          },
+          {
+            "ancora": "o preço final fica acima, abaixo ou igual ao inicial?",
+            "alvo": "etiqueta-servico-caso",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A etiqueta e os dois selos parados; três marcas, acima, abaixo e igual, sem nenhuma acesa. Pausa de 4 s."
+          },
+          {
+            "ancora": "o preço final fica acima, abaixo ou igual ao inicial?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "A etiqueta de 200 com os selos de +25% e −20% em sequência e as três marcas apagadas, sem preço final.",
+        "titulo": "Desconto, aumento e nova base"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

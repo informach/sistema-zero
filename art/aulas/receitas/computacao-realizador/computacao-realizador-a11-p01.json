@@ -1,0 +1,442 @@
+{
+  "versao": 1,
+  "cenario": "oficina-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "andre",
+      "x": 1678,
+      "y": 263,
+      "escala": 1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "oficina-11-1-00",
+      "id": "oficina-11-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "ele monta a rota numa planta da sala, em quadradinhos:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-11-1-01",
+      "id": "oficina-11-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "ele monta a rota numa planta da sala, em quadradinhos:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o sofá ocupa o caminho reto.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-11-1-02",
+      "id": "oficina-11-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o sofá ocupa o caminho reto.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o robô chega?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-11-1-03",
+      "id": "oficina-11-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o robô chega?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Não chega: bate no sofá.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-11-1-04",
+      "id": "oficina-11-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Não chega: bate no sofá.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A rota é um programa,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-11-1-05",
+      "id": "oficina-11-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A rota é um programa,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Os mesmos movimentos, em outra ordem, contornam o sofá.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-11-1-06",
+      "id": "oficina-11-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Os mesmos movimentos, em outra ordem, contornam o sofá.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O que você ganha testando na planta,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-11-1-07",
+      "id": "oficina-11-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O que você ganha testando na planta,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "No trajeto até a bancada, um teste pode revelar um obstáculo antes de o carrinho sair.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-11-1-08",
+      "id": "oficina-11-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "No trajeto até a bancada, um teste pode revelar um obstáculo antes de o carrinho sair.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-11-1-09",
+      "id": "oficina-11-1-09",
+      "x": 637,
+      "y": 428,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "ele monta a rota numa planta da sala, em quadradinhos:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Não chega: bate no sofá.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-11-1-10",
+      "id": "oficina-11-1-10",
+      "x": 637,
+      "y": 428,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Não chega: bate no sofá.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A rota é um programa,",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "Não chega: bate no sofá.",
+            "offset": 0.24,
+            "vez": 1
+          },
+          "x": 752,
+          "y": 428,
+          "duracao": 0.77,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "oficina-11-1-11",
+      "id": "oficina-11-1-11",
+      "x": 637,
+      "y": 428,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Os mesmos movimentos, em outra ordem, contornam o sofá.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O que você ganha testando na planta,",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "Os mesmos movimentos, em outra ordem, contornam o sofá.",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 637,
+          "y": 307,
+          "duracao": 0.56,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Os mesmos movimentos, em outra ordem, contornam o sofá.",
+            "offset": 0.58,
+            "vez": 1
+          },
+          "x": 1161,
+          "y": 307,
+          "duracao": 1.15,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Os mesmos movimentos, em outra ordem, contornam o sofá.",
+            "offset": 1.75,
+            "vez": 1
+          },
+          "x": 1161,
+          "y": 428,
+          "duracao": 0.56,
+          "arco": 0
+        }
+      ]
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "oficina-11-1-01",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "ele monta a rota numa planta da sala, em quadradinhos:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o sofá ocupa o caminho reto.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "andre"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-11-1-02",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "o sofá ocupa o caminho reto.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o robô chega?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "andre"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-11-1-04",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Não chega: bate no sofá.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A rota é um programa,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "andre"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-11-1-06",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Os mesmos movimentos, em outra ordem, contornam o sofá.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O que você ganha testando na planta,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "andre"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "o robô chega? Pense na resposta.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "O que você ganha testando na planta, em vez de testar direto na sala?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Uma rota antes de soltar o robô",
+      "ilustracao": "oficina-11-1-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

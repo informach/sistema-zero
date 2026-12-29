@@ -7,9 +7,7 @@
 
 Roda antes do `gerar_conteudo.py --faixa visionario`; o `conferir.py` da pasta `producao-flat2d/` confere depois
 os arquivos gerados. Aqui:
-1. cada aula tem objetivo e 3 clipes (aulas 1 a 23) ou 2 (aulas 24 a 42); o último segmento é o convite certo
-   (“Agora clique em Próxima parte.”, “Para descobrir, clique em Próxima parte.” no clipe que vem antes do jogo,
-   “Quando terminar, clique em Concluir aula.” no clipe “Prova ou contraexemplo”, que fecha a aula);
+1. o segundo clipe convida para a prática e os outros fecham na pergunta, sem narrar navegação;
 2. a âncora de cada linha está no trecho, há no mínimo duas pausas por clipe, a última linha é uma pausa e o
    clipe cabe em MAXIMO_S segundos estimados (uma ideia por clipe; mais VOZ_S com as vozes e ABERTURA_S na abertura
    do curso);
@@ -162,14 +160,6 @@ def catalogo():
     return {int(k): v for k, v in json.loads(saida.stdout).items()}
 
 
-def convite_esperado(numero, indice, total):
-    if indice == total - 1:
-        return 'Quando terminar, clique em Concluir aula.' if numero <= 23 else 'Para descobrir, clique em Próxima parte.'
-    if indice == 1:
-        return 'Para descobrir, clique em Próxima parte.'
-    return 'Agora clique em Próxima parte.'
-
-
 def frases_do_rever(rever):
     return [normal(f).rstrip('.') for f in re.split(r'(?<=[.?!])\s+', rever[len('No vídeo: '):]) if f.strip()]
 
@@ -215,9 +205,10 @@ def conferir(aulas, jogo, com_core=True):
                 erros.append(f'{nome}: {segundos} s estimados; o máximo deste clipe é {teto} s (uma ideia por clipe)')
             # 1. convite
             ultimo = c['segmentos'][-1]
-            esperado = convite_esperado(n, i, len(clipes))
-            if ultimo['linha'] is not None or ultimo['texto'] != esperado:
-                erros.append(f'{nome}: o último segmento precisa ser X(..., "{esperado}")')
+            if (ultimo['linha'] is None) != (i == 1) or not ultimo['texto'].strip():
+                erros.append(f'{nome}: somente o segundo clipe encerra com convite à prática')
+            if re.search(r'Próxima parte|Concluir aula|clique em', fala, re.I):
+                erros.append(f'{nome}: troque a instrução de navegação por uma ação do desafio')
             # 2. pausas
             pausas = [l for l in linhas if l['pausaS']]
             if len(pausas) < 2:

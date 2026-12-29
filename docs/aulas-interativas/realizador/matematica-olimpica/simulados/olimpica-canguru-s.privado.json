@@ -114,7 +114,7 @@
     {
       "numero": 8,
       "tema": "Diagonais do cubo",
-      "aula": 29,
+      "aula": 65,
       "treino": {
         "nivel": "basico",
         "jogo": 21,
@@ -189,7 +189,7 @@
     {
       "numero": 13,
       "tema": "Decaimento exponencial",
-      "aula": 33,
+      "aula": 41,
       "treino": {
         "nivel": "avancado",
         "jogo": 18,
@@ -414,7 +414,7 @@
     {
       "numero": 28,
       "tema": "Ladrilhamento",
-      "aula": 28,
+      "aula": 57,
       "treino": {
         "nivel": "intermediario",
         "jogo": 21,

@@ -79,12 +79,13 @@ await runFamiliaComponentBrowser(
     await lista.getByText('Na aula 3 de Desafio do Primeiro Jogo').waitFor()
     const guardado = page.getByRole('region', { name: 'Preciso de ajuda' })
     await guardado.getByText('Guardado com a família').waitFor()
-    await guardado.getByText(/ainda não foi para a equipe/).waitFor()
+    await guardado.getByText(/ainda não chegou à equipe/).waitFor()
     await capture('pais-recados')
 
     await page.setViewportSize({ width: 1440, height: 1000 })
     // O pedido guardado: cancela pela versão, e a lista relê os pedidos da Sofia.
     await guardado.getByRole('button', { name: 'Cancelar o pedido' }).click()
+    await guardado.getByRole('button', { name: 'Sim, cancelar pedido' }).click()
     await page.getByText('Pedido cancelado.', { exact: true }).waitFor()
     assert.deepEqual(posts.at(-1), {
       path: `/api/familia/children/${SOFIA}/pedidos-de-ajuda/${GUARDADO}/cancelar`,
@@ -94,6 +95,7 @@ await runFamiliaComponentBrowser(
     // O pedido já entregue, que a equipe ainda não respondeu: pelo estado que o responsável viu.
     const contador = page.getByRole('region', { name: 'O contador não para' })
     await contador.getByRole('button', { name: 'Cancelar o pedido' }).click()
+    await contador.getByRole('button', { name: 'Sim, cancelar pedido' }).click()
     await lista
       .getByRole('link', { name: /O contador não para/ })
       .getByText('Aguardando a equipe')
@@ -106,7 +108,7 @@ await runFamiliaComponentBrowser(
     // A conversa da criança: só para ler, com quem escreve e o "falado".
     await page.goto(`${origin}/recados/crianca/${THEO}/${NOITE}`)
     await page
-      .getByText('Conversa de Theo com a equipe. Você acompanha, só a equipe e Theo escrevem.')
+      .getByText('Você pode ler esta conversa. Só Theo e a equipe podem responder.')
       .first()
       .waitFor()
     await page.getByText('Experimente deixar a chave num lugar mais escondido.').last().waitFor()

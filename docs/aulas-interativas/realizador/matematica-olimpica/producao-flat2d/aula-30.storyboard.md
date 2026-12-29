@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/30-contagem-casos.roteiro.md
 
 ## Clipe video-30-ideia · Cada cor com cada acabamento
 
-Duração estimada: 103 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
+Duração estimada: 102 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Duração estimada: 103 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 8 | “Três caminhos: três linhas de quatro, três vezes quatro; somar, três mais quatro; ou escolher logo o mais barato.” | detalhe | Na área Caminhos, três cartões: “3 linhas de 4”, “3 + 4”, “O mais barato”. | só a voz da Helena | situação | mostrar os caminhos |
 | 9 | “Quantas escolhas a Débora tem, e qual caminho garante isso?” | detalhe | A área Razão vazia, tracejada. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher |
 | 10 | “Doze: cada operadora abre quatro planos, sem repetir.” | detalhe | Na área Razão: “3 linhas de 4: 12 escolhas”; o cartão “3 + 4” ganha “soma coisas diferentes”. | Helena `apresentar` (satisfeita); André `repouso` | caminhos | justificar a escolha |
-| 11 | “Diga em voz alta quantas latas o mostruário teria se a tinta ganhasse mais um acabamento.” | medio | Volta ao quadro de decisão completo, parado, com a tabela das tintas ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 11 | “Identifique quantas latas o mostruário teria se a tinta ganhasse mais um acabamento.” | medio | Volta ao quadro de decisão completo, parado, com a tabela das tintas ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão com os planos de celular, os três caminhos e a razão “3 linhas de 4”, parado, com a tabela das tintas ao lado, enquanto quem assiste conta as latas com mais um acabamento.
 
@@ -28,7 +28,7 @@ Duração estimada: 103 s (pela fala, com as pausas) · Elenco: Helena, André �
 
 ## Clipe video-30-ideia-1 · Contar o que pode ou tirar o que não pode
 
-Duração estimada: 89 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
+Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Duração estimada: 89 s (pela fala, com as pausas) · Elenco: Helena, André, D
 
 ## Clipe video-30-conferir · Conferir a solução: as duplas do rodízio
 
-Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 82 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 5 | “A dupla do André com um colega aparece duas vezes: André e colega, e colega e André.” | detalhe | A linha 3 ganha contorno; ao lado, os pares “André, colega” e “colega, André” se sobrepõem e viram uma dupla só. | Helena `apresentar` (atencao); André `pensar`; Débora `repouso` | linhas 1, 2 e 4 | explicar sem julgar e nomear a condição |
 | 6 | “O produto em etapas conta pares com ordem.” | detalhe | Embaixo: “com ordem: 5 · 4 = 20”; “sem ordem: 20 ÷ 2 = 10”; a lista das dez duplas aparece. | só a voz da Helena | linhas | nomear a condição |
 | 7 | “O André reescreveu a linha três: cinco vezes quatro conta cada dupla duas vezes; dividido por dois, dez duplas.” | conjunto | André risca a linha 3 e escreve “5 · 4 conta cada dupla duas vezes: 20 ÷ 2 = 10.”; Débora confere. | Helena `apresentar` (satisfeita); André `apontar-d`; Débora `repouso` | celular | reescrever com a condição |
-| 8 | “Diga em voz alta como contar as duplas de seis entregadores, sem contar nenhuma duas vezes.” | medio | A solução reescrita parada, com a lista das duplas embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 8 | “Identifique como contar as duplas de seis entregadores, sem contar nenhuma duas vezes.” | medio | A solução reescrita parada, com a lista das duplas embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Voz do André:** “Cinco jeitos e depois quatro: vinte duplas, e monto a escala do mês.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

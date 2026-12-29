@@ -30,7 +30,7 @@ Duração estimada: 87 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-inventor`; cenário `sala-avo-app`; objetos `celular-app`, `cartao-cdb`, `cartao-debenture`, `cartao-acao`, `predio-banco`, `fabrica-bicicletas`, `seta-volta`, `meme-pizza`, `casa-cooperativa`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-inventor-fundamentos-a11-p02 · Proteção tem cobertura e limite
-Duração estimada: 93 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cenário: painel do escudo do FGC com os grupos de bancos
+Duração estimada: 100 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cenário: painel do escudo do FGC com os grupos de bancos
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -44,9 +44,10 @@ Duração estimada: 93 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cen
 | 8 | “um banco do grupo Sol” | comparação | Dois grupos separados, Sol e Lua, cada um com o seu escudo: 200 mil cabem no do Sol e 150 mil no da Lua. | Helena `apontar-d` | faixa | exemplo resolvido |
 | 9 | “Agora uma pessoa tem cento e setenta mil reais num CDB” | comparação | Dois cartões, CDB 170 mil e RDB 95 mil, em dois prédios com nomes diferentes dentro da mesma faixa de grupo; um escudo parado acima, sem cobrir nenhum. | Helena sai do quadro | grupos Sol e Lua pequenos no canto | nova situação |
 | 10 | “E quanto ficaria fora?” | comparação | O escudo parado acima dos dois cartões, sem soma desenhada. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+| 11 | “Comece ligando cada aplicação a quem deve o dinheiro.” | médio | Na bancada, mostrar os quatro cartões e os três destinos possíveis. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução. | Helena `apresentar` | quadro | passar a vez |
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** Os cartões CDB 170 mil e RDB 95 mil dentro da mesma faixa de grupo, com o escudo parado acima, sem soma.
+**Último quadro:** O primeiro pedido da atividade com os quatro cartões e os três destinos possíveis, sem resposta marcada.
 
-**Acervo usado:** elenco `helena`; cenário `painel-escudo`; objetos `cartao-cdb`, `escudo-fgc`, `regua-limite`, `folha-regras`, `cartoes-fora`, `faixa-grupo`, `predios-grupo-sol`, `predios-grupo-lua`, `cartoes-cdb-rdb`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`; cenário `painel-escudo`; objetos `primeiro-desafio-11`, `cartao-cdb`, `escudo-fgc`, `regua-limite`, `folha-regras`, `cartoes-fora`, `faixa-grupo`, `predios-grupo-sol`, `predios-grupo-lua`, `cartoes-cdb-rdb`. O que ainda falta desenhar está no [README](README.md).

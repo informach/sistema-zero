@@ -1,0 +1,556 @@
+{
+  "aula": 37,
+  "titulo": "Distâncias com triângulos retângulos",
+  "manifesto": "cursos/matematica-olimpica/37-pitagoras.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Uma cliente da loja quer saber se o canto do cômodo está no esquadro, com ângulo reto. O André ensina o truque da trena. [engaging, energetic, conversational voice] Ele marca trinta centímetros numa parede, quarenta na outra, e mede a diagonal entre as duas marcas. [confident, clear, unhurried voice] Se faz tempo que você não mexe com potências: um número ao quadrado é ele vezes ele mesmo; cinco ao quadrado é vinte e cinco. Num triângulo com ângulo reto, os lados que formam o ângulo são os catetos, a e b. A hipotenusa fica de frente para o ângulo reto e é o maior lado: c. A relação: a ao quadrado mais b ao quadrado é igual a c ao quadrado. Os quadrados sobre os catetos, juntos, cobrem o quadrado sobre a hipotenusa: é área, não comprimento, e só com ângulo reto. Na trena: novecentos mais mil e seiscentos dá cinquenta ao quadrado. Se a trena der cinquenta, o canto está no esquadro. [thoughtful] Agora uma decisão no quadro. A rampa da loja avança doze metros no chão e sobe cinco. Quanto mede a rampa? [engaging, energetic, conversational voice] Três caminhos: somar doze e cinco; somar os quadrados e tirar a raiz; ou ver o preço do metro do piso. [curious] Qual caminho responde, e por quê? [short pause] [pleased, lively voice] Os quadrados: chão e parede formam ângulo reto, e a rampa é a hipotenusa. Cento e quarenta e quatro mais vinte e cinco, cento e sessenta e nove: treze metros. Somar os lados mede o caminho que dobra no canto. [upbeat, encouraging voice] Pense no seguinte: num triângulo retângulo de lados seis, oito e dez, qual é a hipotenusa? [short pause] Localize primeiro o ângulo reto.",
+      "cena": {
+        "clipe": "video-37-ideia",
+        "aula": 37,
+        "titulo": "O esquadro da trena",
+        "duracaoEstimadaS": 116,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "trena",
+          "canto-do-comodo",
+          "triangulo-retangulo",
+          "quadrados-sobre-os-lados",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "Uma cliente da loja quer saber se o canto do cômodo está no esquadro, com ângulo reto.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele marca trinta centímetros numa parede, quarenta na outra, e mede a diagonal entre as duas marcas.",
+            "plano": "detalhe",
+            "alvo": "canto-do-comodo"
+          },
+          {
+            "ancora": "Pense no seguinte: num triângulo retângulo de lados seis, oito e dez, qual é a hipotenusa?",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Uma cliente da loja quer saber se o canto do cômodo está no esquadro, com ângulo reto.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; André no balcão com a trena, uma cliente desenhada sem voz e a planta do cômodo sobre o balcão. Helena à esquerda."
+          },
+          {
+            "ancora": "Uma cliente da loja quer saber se o canto do cômodo está no esquadro, com ângulo reto.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Uma cliente da loja quer saber se o canto do cômodo está no esquadro, com ângulo reto.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele marca trinta centímetros numa parede, quarenta na outra, e mede a diagonal entre as duas marcas.",
+            "alvo": "canto-do-comodo",
+            "mecanismo": "trajeto",
+            "detalhe": "Vista de cima do canto: uma marca a 30 cm numa parede, outra a 40 cm na outra, e a trena esticada entre elas."
+          },
+          {
+            "ancora": "Ele marca trinta centímetros numa parede, quarenta na outra, e mede a diagonal entre as duas marcas.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Ele marca trinta centímetros numa parede, quarenta na outra, e mede a diagonal entre as duas marcas.",
+            "alvo": "andre",
+            "pose": "apontar-e"
+          },
+          {
+            "ancora": "Se faz tempo que você não mexe com potências: um número ao quadrado é ele vezes ele mesmo; cinco ao quadrado é vinte e cinco.",
+            "alvo": "quadrados-sobre-os-lados",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado, um quadrado de 5 por 5 quadradinhos e embaixo “5² = 5 · 5 = 25”."
+          },
+          {
+            "ancora": "Num triângulo com ângulo reto, os lados que formam o ângulo são os catetos, a e b.",
+            "alvo": "triangulo-retangulo",
+            "mecanismo": "contorno",
+            "detalhe": "O triângulo do canto com o ângulo reto marcado; sob os lados, “a: cateto”, “b: cateto” e, na diagonal, “c: hipotenusa”."
+          },
+          {
+            "ancora": "A relação: a ao quadrado mais b ao quadrado é igual a c ao quadrado.",
+            "alvo": "quadrados-sobre-os-lados",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Sobre cada lado do triângulo aparece um quadrado; os dois menores se repartem em peças que cobrem o maior; embaixo, “a² + b² = c², só com ângulo reto”."
+          },
+          {
+            "ancora": "Na trena: novecentos mais mil e seiscentos dá cinquenta ao quadrado.",
+            "alvo": "quadrados-sobre-os-lados",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: 30² = 900, 40² = 1.600, 900 + 1.600 = 2.500 = 50²; a trena mostra 50 cm."
+          },
+          {
+            "ancora": "Agora uma decisão no quadro.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão com as três áreas fixas; na área Situação, a rampa desenhada: 12 m no chão, 5 m de altura."
+          },
+          {
+            "ancora": "Agora uma decisão no quadro.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Agora uma decisão no quadro.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: somar doze e cinco; somar os quadrados e tirar a raiz; ou ver o preço do metro do piso.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Caminhos, três cartões: “12 + 5 = 17 m”, “12² + 5² e a raiz”, “Preço do metro do piso”."
+          },
+          {
+            "ancora": "Qual caminho responde, e por quê?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três cartões parados; a área Razão vazia, tracejada."
+          },
+          {
+            "ancora": "Qual caminho responde, e por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho responde, e por quê?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Os quadrados: chão e parede formam ângulo reto, e a rampa é a hipotenusa.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Razão: “ângulo reto: a rampa é a hipotenusa”; embaixo, 144 + 25 = 169 = 13²; o cartão “12 + 5” ganha o rótulo “caminho que dobra no canto”."
+          },
+          {
+            "ancora": "Os quadrados: chão e parede formam ângulo reto, e a rampa é a hipotenusa.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Os quadrados: chão e parede formam ângulo reto, e a rampa é a hipotenusa.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Pense no seguinte: num triângulo retângulo de lados seis, oito e dez, qual é a hipotenusa?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Pense no seguinte: num triângulo retângulo de lados seis, oito e dez, qual é a hipotenusa?",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão da rampa, com os três caminhos e a razão, parado, enquanto quem assiste diz a hipotenusa do triângulo seis, oito e dez"
+      },
+      "bloco": "video-37-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na mesa de estudo, o André e a Débora resolvem um pedido da loja: uma mão-francesa para prateleira, o suporte em triângulo. [engaging, energetic, conversational voice] A peça inclinada mede vinte centímetros, e o braço preso na parede, doze. Quanto a prateleira avança? O André desenha em escala no papel quadriculado e mede com a régua: dá dezesseis. [confident, clear, unhurried voice] A Débora faz pelos quadrados: a peça inclinada é a hipotenusa. Para achar um cateto, tire os quadrados, não os lados: quatrocentos menos cento e quarenta e quatro, e a raiz do que sobra é dezesseis. [curious] E se a peça inclinada tivesse vinte e um centímetros, com o mesmo braço? Qual método ainda responde? [short pause] [reassuring, encouraging voice] Os dois. O desenho dá perto de dezessete na régua. A conta dá quatrocentos e quarenta e um menos cento e quarenta e quatro, duzentos e noventa e sete: a raiz não é exata, e a calculadora diz dezessete vírgula dois, aproximado. [pleased, lively voice] O desenho confere e mostra a forma, mas depende da régua. A conta vale para qualquer medida, com uma condição: o maior lado dado tem de ser a hipotenusa. Tirar os lados, vinte menos doze, daria oito, e oito e doze não fecham com vinte. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: achar a hipotenusa, tirar os quadrados e o outro lado. [engaging, energetic, conversational voice] Um retângulo tem lado trinta e três e diagonal sessenta e cinco. [curious] Antes de tocar, aposte: lado trinta e três e diagonal sessenta e cinco, o outro lado passa de cinquenta? [short pause] [upbeat, encouraging voice] Compare sua ideia com o resultado.",
+      "cena": {
+        "clipe": "video-37-ideia-1",
+        "aula": 37,
+        "titulo": "Tirar quadrados, não lados",
+        "duracaoEstimadaS": 111,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "mesa-de-estudo",
+        "objetos": [
+          "mao-francesa",
+          "papel-quadriculado",
+          "conta-dos-quadrados",
+          "cartao-do-plano",
+          "retangulo-e-diagonal"
+        ],
+        "planos": [
+          {
+            "ancora": "Na mesa de estudo, o André e a Débora resolvem um pedido da loja: uma mão-francesa para prateleira, o suporte em triângulo.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A peça inclinada mede vinte centímetros, e o braço preso na parede, doze.",
+            "plano": "detalhe",
+            "alvo": "mao-francesa"
+          },
+          {
+            "ancora": "O André desenha em escala no papel quadriculado e mede com a régua: dá dezesseis.",
+            "plano": "comparacao",
+            "alvo": "papel-quadriculado"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Um retângulo tem lado trinta e três e diagonal sessenta e cinco.",
+            "plano": "conjunto",
+            "alvo": "retangulo-e-diagonal"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na mesa de estudo, o André e a Débora resolvem um pedido da loja: uma mão-francesa para prateleira, o suporte em triângulo.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Mesa de estudo à noite; André e Débora sentados com o pedido da loja e o desenho de uma mão-francesa. Helena à esquerda."
+          },
+          {
+            "ancora": "Na mesa de estudo, o André e a Débora resolvem um pedido da loja: uma mão-francesa para prateleira, o suporte em triângulo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na mesa de estudo, o André e a Débora resolvem um pedido da loja: uma mão-francesa para prateleira, o suporte em triângulo.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na mesa de estudo, o André e a Débora resolvem um pedido da loja: uma mão-francesa para prateleira, o suporte em triângulo.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A peça inclinada mede vinte centímetros, e o braço preso na parede, doze.",
+            "alvo": "mao-francesa",
+            "mecanismo": "aparecer",
+            "detalhe": "O triângulo da mão-francesa: a peça inclinada com 20 cm, o braço na parede com 12 cm e o braço da prateleira com um ponto de interrogação."
+          },
+          {
+            "ancora": "O André desenha em escala no papel quadriculado e mede com a régua: dá dezesseis.",
+            "alvo": "papel-quadriculado",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, o desenho do André no papel quadriculado, um quadradinho por centímetro, e a régua sobre o braço: 16."
+          },
+          {
+            "ancora": "A Débora faz pelos quadrados: a peça inclinada é a hipotenusa.",
+            "alvo": "conta-dos-quadrados",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: 20² − 12² = 400 − 144 = 256 e √256 = 16, com “hipotenusa” sob o 20."
+          },
+          {
+            "ancora": "E se a peça inclinada tivesse vinte e um centímetros, com o mesmo braço?",
+            "alvo": "conta-dos-quadrados",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; o 20 vira 21 nas duas, com um ponto de interrogação."
+          },
+          {
+            "ancora": "E se a peça inclinada tivesse vinte e um centímetros, com o mesmo braço? Qual método ainda responde?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se a peça inclinada tivesse vinte e um centímetros, com o mesmo braço?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se a peça inclinada tivesse vinte e um centímetros, com o mesmo braço?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Os dois.",
+            "alvo": "conta-dos-quadrados",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na esquerda, a régua marca “quase 17”; na direita, 21² − 12² = 297 e √297 ≈ 17,2, com o rótulo “não é exata”."
+          },
+          {
+            "ancora": "O desenho confere e mostra a forma, mas depende da régua.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, “Mostra e confere, aproxima”; embaixo da direita, “Vale sempre, se o maior lado é a hipotenusa”; ao lado, “20 − 12 = 8” riscado."
+          },
+          {
+            "ancora": "O desenho confere e mostra a forma, mas depende da régua.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "O desenho confere e mostra a forma, mas depende da régua.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O desenho confere e mostra a forma, mas depende da régua.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 37; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Achar a hipotenusa”, “Tirar os quadrados”, “O outro lado”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Um retângulo tem lado trinta e três e diagonal sessenta e cinco.",
+            "alvo": "retangulo-e-diagonal",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o retângulo com o lado 33, a diagonal 65 e o outro lado em branco; nenhum lado tocado."
+          },
+          {
+            "ancora": "Um retângulo tem lado trinta e três e diagonal sessenta e cinco.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de tocar, aposte: lado trinta e três e diagonal sessenta e cinco, o outro lado passa de cinquenta?",
+            "alvo": "retangulo-e-diagonal",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada é tocado; o lado que falta pisca."
+          },
+          {
+            "ancora": "Antes de tocar, aposte: lado trinta e três e diagonal sessenta e cinco, o outro lado passa de cinquenta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o retângulo do jogo com lado 33, diagonal 65 e o lado que falta em branco, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-37-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A tia do André comprou um lote triangular e quer cercar o fundo. Os dois lados que saem do canto da frente medem cinco e doze metros. [confident, clear, unhurried voice] É só fazer Pitágoras e comprar a tela certinha, sem ir medir. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: os lados do canto medem cinco e doze metros. Dois: a cerca do fundo liga as pontas. Três: cinco ao quadrado mais doze ao quadrado, vinte e cinco mais cento e quarenta e quatro, cento e sessenta e nove. Quatro: a cerca tem treze metros, compro treze metros de tela. [curious] Olhe a planta do lote e procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] A linha três usa a relação dos quadrados, que só vale com ângulo reto. O canto do lote é mais aberto que reto: o esquadro não encaixa. Com o canto mais aberto, as pontas se afastam, e a cerca do fundo fica maior que treze. [confident, clear, unhurried voice] O limite da resposta: sem o ângulo reto, os dois lados não bastam para a conta desta aula. É preciso medir a cerca no local, ou medir o ângulo. [pleased, lively voice] O André reescreveu a linha três: conferir o canto com o esquadro; só se for reto, a cerca tem treze metros. Como não é, ele vai medir antes de comprar. [upbeat, encouraging voice] Pense no seguinte: com o canto mais fechado que reto, a cerca do fundo fica maior ou menor que treze metros? [short pause] Volte ao motivo da escolha.",
+      "cena": {
+        "clipe": "video-37-conferir",
+        "aula": 37,
+        "titulo": "Conferir a solução: a cerca do lote",
+        "duracaoEstimadaS": 105,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "apartamento-do-andre",
+        "objetos": [
+          "planta-do-lote",
+          "solucao-em-linhas",
+          "esquadro"
+        ],
+        "planos": [
+          {
+            "ancora": "A tia do André comprou um lote triangular e quer cercar o fundo.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O André reescreveu a linha três: conferir o canto com o esquadro; só se for reto, a cerca tem treze metros.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Pense no seguinte: com o canto mais fechado que reto, a cerca do fundo fica maior ou menor que treze metros?",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A tia do André comprou um lote triangular e quer cercar o fundo.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto e sala do André; ele na escrivaninha com a planta do lote; Débora em pé ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "A tia do André comprou um lote triangular e quer cercar o fundo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A tia do André comprou um lote triangular e quer cercar o fundo.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A tia do André comprou um lote triangular e quer cercar o fundo.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "É só fazer Pitágoras e comprar a tela certinha, sem ir medir.",
+            "alvo": "andre",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "É só fazer Pitágoras e comprar a tela certinha, sem ir medir.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "É só fazer Pitágoras e comprar a tela certinha, sem ir medir.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “Lados do canto: 5 m e 12 m.” 2. “A cerca liga as pontas.” 3. “5² + 12² = 25 + 144 = 169.” 4. “Cerca de 13 m: compro 13 m de tela.”"
+          },
+          {
+            "ancora": "Olhe a planta do lote e procure a linha que não se sustenta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas e a planta paradas; o canto da frente desenhado mais aberto que um ângulo reto."
+          },
+          {
+            "ancora": "Olhe a planta do lote e procure a linha que não se sustenta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Olhe a planta do lote e procure a linha que não se sustenta.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Olhe a planta do lote e procure a linha que não se sustenta.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha três usa a relação dos quadrados, que só vale com ângulo reto.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "O esquadro encostado no canto não encaixa; a linha 3 ganha contorno e o rótulo “só com ângulo reto”; a cerca do fundo ganha a seta “mais que 13 m”."
+          },
+          {
+            "ancora": "A linha três usa a relação dos quadrados, que só vale com ângulo reto.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A linha três usa a relação dos quadrados, que só vale com ângulo reto.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha três usa a relação dos quadrados, que só vale com ângulo reto.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O limite da resposta: sem o ângulo reto, os dois lados não bastam para a conta desta aula.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo das linhas, “sem ângulo reto: medir no local”."
+          },
+          {
+            "ancora": "O André reescreveu a linha três: conferir o canto com o esquadro; só se for reto, a cerca tem treze metros.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "André risca a linha 3 e escreve “Conferir o canto: só se for reto, 13 m. Não é: medir antes de comprar.”; Débora confere."
+          },
+          {
+            "ancora": "O André reescreveu a linha três: conferir o canto com o esquadro; só se for reto, a cerca tem treze metros.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O André reescreveu a linha três: conferir o canto com o esquadro; só se for reto, a cerca tem treze metros.",
+            "alvo": "andre",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O André reescreveu a linha três: conferir o canto com o esquadro; só se for reto, a cerca tem treze metros.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Pense no seguinte: com o canto mais fechado que reto, a cerca do fundo fica maior ou menor que treze metros?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Pense no seguinte: com o canto mais fechado que reto, a cerca do fundo fica maior ou menor que treze metros?",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Pense no seguinte: com o canto mais fechado que reto, a cerca do fundo fica maior ou menor que treze metros?",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução do André com a linha três reescrita e o canto do lote mais aberto que reto, parada, enquanto quem assiste diz se a cerca fica maior ou menor"
+      },
+      "bloco": "video-37-conferir"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, spyOn, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { createDbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleUsageTimeRepository } from '../../src/infrastructure/persistence/drizzle/usage-time.repository'
@@ -65,9 +65,16 @@ test.skipIf(!url)('usage_time: soma por dia, um relógio por perfil e o teto do 
     expect(await repo.secondsOn(profile, '2026-11-28')).toBe(20)
 
     // Dois batimentos simultâneos (duas abas): a trava faz o segundo contar só o que sobrou.
+    const replica = new DrizzleUsageTimeRepository(conn.db)
     const both = new Date(cross.getTime() + 15_000)
     await Promise.all([
-      repo.beat({ userId: profile, accountId: account, now: both, action: 'beat', tabId: 'aba-1' }),
+      replica.beat({
+        userId: profile,
+        accountId: account,
+        now: both,
+        action: 'beat',
+        tabId: 'aba-1',
+      }),
       repo.beat({ userId: profile, accountId: account, now: both, action: 'beat', tabId: 'aba-1' }),
     ])
     expect(await repo.secondsOn(profile, '2026-11-29')).toBe(25)
@@ -125,8 +132,8 @@ test.skipIf(!url)(
     const userId = randomUUID()
     const accountId = randomUUID()
     const repo = new DrizzleUsageTimeRepository(conn.db)
-    const beat = (ms: number, action: 'beat' | 'pause', tabId = 'tab') =>
-      repo.beat({
+    const beat = (ms: number, action: 'beat' | 'pause', tabId = 'tab', instance = repo) =>
+      instance.beat({
         userId,
         accountId,
         action,
@@ -139,7 +146,12 @@ test.skipIf(!url)(
       return row?.rev
     }
     try {
-      expect(await Promise.all([beat(0, 'beat'), beat(0, 'beat')])).toEqual([0, 0])
+      expect(
+        await Promise.all([
+          beat(0, 'beat'),
+          beat(0, 'beat', 'tab', new DrizzleUsageTimeRepository(conn.db)),
+        ]),
+      ).toEqual([0, 0])
       const first = await revision()
       expect(first).toBeDefined()
       expect(await beat(500, 'beat')).toBe(0)
@@ -155,6 +167,55 @@ test.skipIf(!url)(
     } finally {
       await conn.sql`delete from members.usage_time_days where user_id = ${userId}`
       await conn.sql`delete from members.usage_time_clocks where user_id = ${userId}`
+      await conn.sql.end()
+    }
+  },
+)
+
+test.skipIf(!url)(
+  'abas concorrentes preservam cada saldo e agrupam somente a fila do próprio perfil',
+  async () => {
+    if (!url) throw new Error('Test database unavailable')
+    const conn = createDbConnection(url)
+    const accountId = randomUUID()
+    const userId = randomUUID()
+    const other = randomUUID()
+    const repo = new DrizzleUsageTimeRepository(conn.db)
+    const transaction = spyOn(conn.db, 'transaction')
+    const beat = (s: number, action: 'beat' | 'pause', tabId: string, id = userId) =>
+      repo.beat({
+        userId: id,
+        accountId,
+        tabId,
+        action,
+        now: new Date(Date.parse('2026-11-29T02:59:57Z') + 1000 * s),
+      })
+    try {
+      const responses = [
+        beat(0, 'beat', 'a'),
+        beat(1, 'beat', 'b'),
+        beat(2, 'pause', 'a'),
+        beat(3, 'beat', 'b'),
+        beat(5, 'pause', 'b'),
+        beat(8, 'beat', 'a'),
+        beat(10, 'beat', 'b'),
+        beat(10, 'beat', 'b', other),
+      ]
+      // O primeiro de cada perfil sai na hora, os demais não disputam conexões.
+      expect(transaction).toHaveBeenCalledTimes(2)
+      expect(await Promise.all(responses)).toEqual([0, 1, 2, 0, 2, 2, 4, 0])
+      expect(transaction).toHaveBeenCalledTimes(3)
+      expect(await repo.secondsOn(userId, '2026-11-28')).toBe(3)
+      expect(await repo.secondsOn(userId, '2026-11-29')).toBe(4)
+      expect(await repo.secondsOn(other, '2026-11-29')).toBe(0)
+      transaction.mockRejectedValueOnce(new Error('falha no commit'))
+      await expect(beat(11, 'pause', 'b')).rejects.toThrow('falha no commit')
+      expect(await beat(13, 'beat', 'b')).toBe(7)
+      expect(transaction).toHaveBeenCalledTimes(5)
+    } finally {
+      transaction.mockRestore()
+      await conn.sql`delete from members.usage_time_days where user_id in (${userId}, ${other})`
+      await conn.sql`delete from members.usage_time_clocks where user_id in (${userId}, ${other})`
       await conn.sql.end()
     }
   },

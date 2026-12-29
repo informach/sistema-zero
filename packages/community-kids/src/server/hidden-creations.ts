@@ -5,7 +5,7 @@ import { shell } from './shell-context'
 
 const NONE: ReadonlySet<string> = new Set()
 
-type Tool = 'studio' | 'pinta' | 'molda' | 'pensa'
+type Tool = 'studio' | 'pinta' | 'molda' | 'pensa' | 'sonora'
 
 /** Onde o Members guarda as marcas de cada ferramenta. */
 const MARKS_PATH: Record<Tool, string> = {
@@ -13,12 +13,13 @@ const MARKS_PATH: Record<Tool, string> = {
   pinta: '/members/pinta-drawing-marks',
   molda: '/members/molda-model-marks',
   pensa: '/members/pensa-idea-marks',
+  sonora: '/members/sonora-song-marks',
 }
 
 /**
  * Os itens que a criança tirou da galeria e que ainda estão guardados (até 30 dias), para as
  * leituras do servidor (Início, Criar, acervo, Mural) não mostrarem o que sumiu da galeria.
- * O Estúdio e, desde 19/12/2026, o Pinta, o Molda e o Pensa têm marcas. Falha na leitura = nada
+ * O Estúdio, o Pinta, o Molda, o Pensa e o Sonora têm marcas. Falha na leitura = nada
  * escondido: a lista nunca cai por isso.
  */
 export const hiddenCreationIds = cache(async (tool: Tool): Promise<ReadonlySet<string>> => {

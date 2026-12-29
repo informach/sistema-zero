@@ -1,0 +1,527 @@
+{
+  "versao": 1,
+  "cenario": "aberta-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-arquiteto",
+      "x": 1576,
+      "y": 394,
+      "escala": 0.65
+    },
+    {
+      "id": "debinha-arquiteto",
+      "x": 1801,
+      "y": 438,
+      "escala": 0.62
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aberta-01-2-00",
+      "id": "aberta-01-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "No jogo da Debinha, a mochila é uma lista:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Ela achou 3 maçãs num baú,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-01-2-01",
+      "id": "aberta-01-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Ela achou 3 maçãs num baú,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Ele escreveu 3 na posição 2,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-01-2-02",
+      "id": "aberta-01-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Ela achou 3 maçãs num baú,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Ele escreveu 3 na posição 2,",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "Ela achou 3 maçãs num baú,",
+            "offset": 0.25,
+            "vez": 1
+          },
+          "x": 460,
+          "y": 139,
+          "duracao": 0.52,
+          "arco": 32
+        }
+      ]
+    },
+    {
+      "arte": "aberta-01-2-03",
+      "id": "aberta-01-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Ele escreveu 3 na posição 2,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Vou testar uma regra no fluxograma",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-01-2-04",
+      "id": "aberta-01-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Depois, pôs",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "a posição certa e a operação certa,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-01-2-05",
+      "id": "aberta-01-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a posição certa e a operação certa,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "compare cada posição antes e depois:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-01-2-06",
+      "id": "aberta-01-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "compare cada posição antes e depois:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quatro: a de antes mais as 3 do baú.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-01-2-07",
+      "id": "aberta-01-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quatro: a de antes mais as 3 do baú.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por que olhar só o total de itens da mochila",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-01-2-08",
+      "id": "aberta-01-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Por que olhar só o total de itens da mochila",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "As duas mochilas têm dezesseis itens.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-01-2-09",
+      "id": "aberta-01-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "As duas mochilas têm dezesseis itens.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Vou testar uma regra no fluxograma",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-01-2-10",
+      "id": "aberta-01-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Vou testar uma regra no fluxograma",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-01-2-11",
+      "id": "aberta-01-2-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "testaria um",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "testaria um",
+        "offset": 0.85
+      }
+    },
+    {
+      "arte": "aberta-01-2-12",
+      "id": "aberta-01-2-12",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "testaria um",
+        "offset": 0.85
+      },
+      "ate": {
+        "fala": "testaria um",
+        "offset": 1.55
+      }
+    },
+    {
+      "arte": "aberta-01-2-13",
+      "id": "aberta-01-2-13",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "testaria um",
+        "offset": 1.55
+      },
+      "ate": {
+        "fala": "bem na fronteira",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-01-2-14",
+      "id": "aberta-01-2-14",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "bem na fronteira",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Na entrada eu leio uma lista",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-01-2-15",
+      "id": "aberta-01-2-15",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na entrada eu leio uma lista",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A saída só recebe",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-01-2-16",
+      "id": "aberta-01-2-16",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A saída só recebe",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Se não houver outro",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-01-2-17",
+      "id": "aberta-01-2-17",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Se não houver outro",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-01-2-18",
+      "id": "aberta-01-2-18",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por fim, monte a regra no fluxograma e confira todas as entradas.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-01-2-19",
+      "id": "aberta-01-2-19",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Por fim, monte a regra no fluxograma e confira todas as entradas.",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aberta-01-2-03",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Ele escreveu 3 na posição 2,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Vou testar uma regra no fluxograma",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto",
+            "debinha-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "aberta-01-2-10",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Vou testar uma regra no fluxograma",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto",
+            "debinha-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "dede-arquiteto",
+      "em": {
+        "fala": "Deixa comigo, eu ponho as maçãs na mochila.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quantas maçãs a mochila devia ter? Mostre com os dedos.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que olhar só o total de itens da mochila pode esconder um erro de posição?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Mexer em um item só",
+      "ilustracao": "aberta-01-2-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-arquiteto",
+      "fala": "Deixa comigo, eu ponho as maçãs na mochila.",
+      "tomada": "fala-50c4622924bc76aff068f9f5"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

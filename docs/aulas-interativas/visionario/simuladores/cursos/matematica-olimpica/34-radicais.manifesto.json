@@ -1,0 +1,466 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-34-radicais",
+  "title": "Raízes, estimativas e operações que preservam o valor",
+  "blocks": [
+    {
+      "key": "video-34-ideia",
+      "plannedVideo": "Título: O painel de azulejos da Debinha\n\nFala integral e direção visual no roteiro 34-radicais.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-34-aplicar",
+      "plannedVideo": "Título: A calculadora ou os quadrados vizinhos\n\nFala integral e direção visual no roteiro 34-radicais.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nA raiz quadrada é o lado do quadrado com aquela área. Vou comparar minha estimativa com a medida e refinar até os centésimos.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nA raiz procura a base. O logaritmo procura o expoente. Dez elevado a três dá mil, então o logaritmo de mil na base dez é três. Entre mil e dez mil há quatro algarismos para os inteiros, incluindo mil e sem chegar a dez mil. Ao elevar uma potência a outro expoente, multiplicamos os expoentes. Por isso o log de dois elevado a cinquenta é cinquenta vezes o log de dois."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Resolva os dois casos e faça as experiências no computador. Compare o resultado antes de concluir.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: se a ao quadrado cabe em n e a mais um ao quadrado passa, a raiz de n fica entre a e a mais um.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Cresça o quadrado até passar de 120: toque em + borda ou arraste o canto.",
+                "hints": ["Depois de passar, olhe o maior quadrado que ainda cabia em 120."],
+                "config": {
+                  "mechanic": "aula_vis_entre_quadrados",
+                  "momento": 1,
+                  "numero": 120,
+                  "plano": ["Passar de 120", "O que cabe", "Os vizinhos"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "Antes de crescer: √120 passa de 11?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Para achar o menor dos dois inteiros vizinhos de √n, basta arredondar √n.",
+                    "casos": ["√103", "√120", "√121"],
+                    "pergunta": "Quando arredondar √n dá o menor dos dois vizinhos?",
+                    "condicoes": [
+                      "Quando n não é um quadrado perfeito.",
+                      "Quando n passa de 100.",
+                      "Quando n fica mais perto do quadrado de baixo."
+                    ]
+                  },
+                  "semAntecipar": true,
+                  "pedidoCurto": true
+                },
+                "solution": {
+                  "mechanic": "aula_vis_entre_quadrados",
+                  "menor": 10,
+                  "registro": [
+                    {
+                      "certo": 10,
+                      "erros": [
+                        {
+                          "valor": 11,
+                          "fala": "11 × 11 = 121 é o quadrado que passou. Sem a borda amarela, conte a fila de cima."
+                        },
+                        {
+                          "valor": 50,
+                          "fala": "100 ÷ 2 = 50 é a metade, não a raiz. 50 × 50 = 2.500."
+                        },
+                        {
+                          "valor": 60,
+                          "fala": "60 é a metade de 120, não a raiz. 60 × 60 = 3.600."
+                        }
+                      ],
+                      "outro": "A raiz de 100 é o lado do quadrado que cabe. Conte a fila de cima."
+                    }
+                  ],
+                  "faixas": [
+                    {
+                      "de": 1,
+                      "ate": 15,
+                      "fala": "Com lado {n} seriam {n} × {n} = {q}, não 100. Conte a fila de cima.",
+                      "marca": "fila"
+                    }
+                  ],
+                  "abaixo": "Confira: o quadrado que cabe ainda é menor que 120. A raiz pode ficar abaixo do lado dele?",
+                  "acima": "Confira: o quadrado amarelo já passa de 120. A raiz pode passar do lado dele?",
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 11,
+                      "marca": "fila"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "fila"
+                    }
+                  ],
+                  "explanation": "Isso! 100 < 120 < 121: √120 fica entre 10 e 11. O menor é 10, e não o arredondado: arredondar só acerta quando o número fica mais perto do quadrado de baixo.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "√103 ≈ 10,1 arredonda para 10, e 100 < 103 < 121: o menor é 10. Só confirma.",
+                      "√120 ≈ 10,95 arredonda para 11, mas 11 × 11 = 121 passa de 120: o menor é 10. A afirmação cai!",
+                      "√121 = 11 é exata: não fica entre dois inteiros. Nem testa."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "120 não é quadrado perfeito, e arredondar deu 11 em vez de 10.",
+                      "120 passa de 100, e arredondar deu 11.",
+                      "Isso! 100 < 120 < 121: √120 fica entre 10 e 11. O menor é 10, e não o arredondado: arredondar só acerta quando o número fica mais perto do quadrado de baixo."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Sem calcular a potência inteira, use log de dois na base dez próximo de 0,301 para estimar quantos algarismos tem dois elevado a quarenta."
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: o menor inteiro é o lado do maior quadrado que cabe.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 200 quadradinhos. Cresça até passar e ache o menor inteiro.",
+                "hints": ["Cresça até passar de 200. Compare com os quadrados vizinhos."],
+                "config": {
+                  "mechanic": "aula_vis_entre_quadrados",
+                  "momento": 2,
+                  "numero": 200,
+                  "plano": ["Passar de 200", "O menor inteiro"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "200 é o dobro de 100. √200 é o dobro de √100?",
+                    "opcoes": ["É o dobro", "Não é"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Para todo número x, √(x²) = x.",
+                    "casos": ["x = 14", "x = −14", "x² = −4"],
+                    "pergunta": "Para √(x²) = x valer, como precisa ser o x?",
+                    "condicoes": [
+                      "Ser um número inteiro.",
+                      "Ter x² maior que 100.",
+                      "Não ser negativo."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_entre_quadrados",
+                  "menor": 14,
+                  "registro": [
+                    {
+                      "certo": 14,
+                      "erros": [
+                        {
+                          "valor": 15,
+                          "fala": "15 × 15 = 225 já passa de 200: a raiz fica antes de 15. Esse é o maior."
+                        },
+                        {
+                          "valor": 20,
+                          "fala": "20 × 20 = 400, o dobro de 200. A raiz de 200 não é o dobro da raiz de 100."
+                        }
+                      ],
+                      "outro": "Sem a borda amarela o quadrado cabe em 200. Conte o lado dele."
+                    }
+                  ],
+                  "faixas": [
+                    {
+                      "de": 1,
+                      "ate": 13,
+                      "fala": "{n} × {n} = {q} cabe em 200, mas um quadrado maior ainda cabe. Há um inteiro maior.",
+                      "marca": "fila"
+                    },
+                    {
+                      "de": 16,
+                      "ate": 99,
+                      "fala": "{n} × {n} = {q} passa bem de 200. Olhe o quadrado que passou primeiro."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 15,
+                      "marca": "fila"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "fila"
+                    }
+                  ],
+                  "explanation": "Isso! 196 < 200 < 225: √200 fica entre 14 e 15. O menor é 14. E √196 = 14, a raiz positiva: √(x²) = x só quando x não é negativo.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "√(14²) = √196 = 14: este caso só confirma.",
+                      "(−14)² = 196, e √196 = 14, não −14: a raiz nunca é negativa. A afirmação cai!",
+                      "Nenhum número real ao quadrado dá −4: não há x para testar. Nem testa."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "−14 é inteiro, e √((−14)²) = 14.",
+                      "(−14)² = 196 passa de 100, e a raiz deu 14, não −14.",
+                      "Isso! 196 < 200 < 225: √200 fica entre 14 e 15. O menor é 14. E √196 = 14, a raiz positiva: √(x²) = x só quando x não é negativo."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "A precisão da raiz",
+              "rever": "Para indicar um lado de 2,30, use 230 centésimos. Observe o terceiro decimal.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha uma área que não seja quadrado perfeito. Registre uma primeira estimativa inteira em centésimos. Mantenha a área e ajuste a estimativa ao centésimo mais próximo.",
+                "hints": [
+                  "Para indicar um lado de 2,30, use 230 centésimos. Observe o terceiro decimal."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "vi-2-34-3",
+                  "band": "visionario",
+                  "title": "A precisão da raiz",
+                  "goal": "Escolha uma área que não seja quadrado perfeito. Registre uma primeira estimativa inteira em centésimos. Mantenha a área e ajuste a estimativa ao centésimo mais próximo.",
+                  "help": "Para indicar um lado de 2,30, use 230 centésimos. Observe o terceiro decimal.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que arredondar não torna a raiz exata?",
+                      "choices": ["A escrita tem precisão limitada", "A área do quadrado mudou"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Primeira medida",
+                      "app": "Laboratório",
+                      "say": "Escolha uma área que não seja quadrado perfeito. Registre uma primeira estimativa inteira em centésimos. Use Registrar versão.",
+                      "tip": "Para indicar um lado de 2,30, use 230 centésimos. Observe o terceiro decimal.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste de comparação",
+                      "app": "Laboratório",
+                      "say": "Mantenha a área e ajuste a estimativa ao centésimo mais próximo. Registre a nova versão.",
+                      "tip": "Para indicar um lado de 2,30, use 230 centésimos. Observe o terceiro decimal.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar a diferença",
+                      "app": "Laboratório",
+                      "say": "Abra Minhas versões. Compare os resultados, escolha ou escreva uma explicação e use Salvar explicação.",
+                      "tip": "Para indicar um lado de 2,30, use 230 centésimos. Observe o terceiro decimal.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Responda à pergunta com base nas duas versões.",
+                      "tip": "Para indicar um lado de 2,30, use 230 centésimos. Observe o terceiro decimal.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "raizes",
+                  "comparacaoOrientada": true
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "vi-2-34-3",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "Para indicar um lado de 2,30, use 230 centésimos. Observe o terceiro decimal."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Compare as versões e salve sua explicação."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["A escrita tem precisão limitada"],
+                      "hint": "Para indicar um lado de 2,30, use 230 centésimos. Observe o terceiro decimal."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[7,200]"],
+                    ["investigar", "[7,265]"],
+                    ["revisarLab", "V1 → V2 · A escrita tem precisão limitada"],
+                    ["campo:fim", "A escrita tem precisão limitada"]
+                  ],
+                  "explanation": "A escrita tem precisão limitada. Para indicar um lado de 2,30, use 230 centésimos. Observe o terceiro decimal."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Que expoente produz o alvo?",
+              "rever": "A cada incremento, o valor dobra. Confira as potências vizinhas na tabela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Mantenha a base 2 e o alvo 64. Ajuste o expoente até chegar ao alvo.",
+                "hints": [
+                  "A cada incremento, o valor dobra. Confira as potências vizinhas na tabela."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "vi-2-34-4",
+                  "band": "visionario",
+                  "title": "Que expoente produz o alvo?",
+                  "goal": "Mantenha a base 2 e o alvo 64. Ajuste o expoente até chegar ao alvo.",
+                  "help": "A cada incremento, o valor dobra. Confira as potências vizinhas na tabela.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "No logaritmo, o que se procura?",
+                      "choices": ["A base de uma raiz", "O expoente aplicado à base"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "A cada incremento, o valor dobra. Confira as potências vizinhas na tabela.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Mantenha a base 2 e o alvo 64. Ajuste o expoente até chegar ao alvo. Salve a revisão.",
+                      "tip": "A cada incremento, o valor dobra. Confira as potências vizinhas na tabela.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "No logaritmo, o que se procura?",
+                      "tip": "A cada incremento, o valor dobra. Confira as potências vizinhas na tabela.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "potencias"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "vi-2-34-4",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "A cada incremento, o valor dobra. Confira as potências vizinhas na tabela."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["O expoente aplicado à base"],
+                      "hint": "A cada incremento, o valor dobra. Confira as potências vizinhas na tabela."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[0,2,64],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[0,6,64],\"texto\":\"\"}"],
+                    ["campo:fim", "O expoente aplicado à base"]
+                  ],
+                  "explanation": "O expoente aplicado à base. A cada incremento, o valor dobra. Confira as potências vizinhas na tabela."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O painel de azulejos da Debinha",
+      "objective": "Localizar a raiz quadrada de um inteiro que não é quadrado perfeito entre dois inteiros consecutivos pelos quadrados vizinhos, justificar pela ordem dos quadrados de números não negativos, comparar com o valor da calculadora e reconhecer que a raiz quadrada é sempre não negativa e que a raiz de uma soma não é a soma das raízes.",
+      "intent": "explanation",
+      "blockKeys": ["video-34-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-34-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "A calculadora ou os quadrados vizinhos",
+      "objective": "Localizar a raiz quadrada de um inteiro que não é quadrado perfeito entre dois inteiros consecutivos pelos quadrados vizinhos, justificar pela ordem dos quadrados de números não negativos, comparar com o valor da calculadora e reconhecer que a raiz quadrada é sempre não negativa e que a raiz de uma soma não é a soma das raízes.",
+      "intent": "explanation",
+      "blockKeys": ["video-34-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-34-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Localizar a raiz quadrada de um inteiro que não é quadrado perfeito entre dois inteiros consecutivos pelos quadrados vizinhos, justificar pela ordem dos quadrados de números não negativos, comparar com o valor da calculadora e reconhecer que a raiz quadrada é sempre não negativa e que a raiz de uma soma não é a soma das raízes.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

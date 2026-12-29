@@ -156,7 +156,7 @@ function Semana({ child }: { child: HomeChild }) {
             {conversa.origem}
           </span>
           <p className="text-[0.85rem]">
-            <b>Pergunte:</b> {conversa.pergunta}
+            <b>Que tal perguntar?</b> “{conversa.pergunta}”
           </p>
         </div>
       ) : null}
@@ -172,7 +172,7 @@ function Semana({ child }: { child: HomeChild }) {
         {publicou ? <span className="sz-tag sz-tag-estrela">{publicou}</span> : null}
         {!practiced.length && !publicou ? (
           <span className="text-[0.85rem] text-muted-foreground">
-            Nenhuma habilidade marcada nesta semana.
+            As habilidades praticadas vão aparecer aqui ao longo da semana.
           </span>
         ) : null}
       </div>
@@ -210,11 +210,11 @@ function Semana({ child }: { child: HomeChild }) {
           <div className="flex min-w-0 flex-1 basis-52 flex-col gap-0.5">
             <b className="text-[0.85rem]">
               {stats.counts.coursesCompleted > 0
-                ? 'Ainda não começou outro curso.'
-                : 'Ainda não começou um curso.'}
+                ? 'Hora de escolher o próximo desafio.'
+                : 'Por onde começar no Kids?'}
             </b>
             <span className="text-[0.85rem] text-muted-foreground">
-              No Kids, a criança escolhe o próximo. Você pode deixar uma sugestão.
+              Você pode sugerir uma atividade e deixar a escolha com {child.name}.
             </span>
           </div>
           <Link

@@ -1,0 +1,545 @@
+{
+  "aula": 32,
+  "titulo": "O que uma transformação não consegue mudar",
+  "manifesto": "cursos/matematica-olimpica/32-invariantes.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No cursinho, o André arruma a sala para o simulado: as carteiras só entram ou saem em duplas, presas umas às outras. Hoje a sala tem quinze carteiras. [curious] Entrando e saindo duplas, dá para a sala ficar com dez carteiras? [short pause] [thoughtful] O André testou: dezessete, treze, quinze, onze. Nunca deu dez, mas tentativas não provam. [confident, clear, unhurried voice] Escreva n igual a dois k mais um: k conta as duplas inteiras, e o mais um é a carteira sem par. Somar ou tirar dois muda só o k. [pleased, lively voice] Mais dois ou menos dois mexe só em pares; a sobra do começo não muda. Quinze é ímpar, então todo número da sala é ímpar, e dez nunca aparece, em qualquer sequência, desde que cada mudança seja de duas carteiras. [thoughtful] Agora uma decisão. Numa escada de obra, o pintor sobe ou desce sempre três degraus, começando no degrau quatro. Ele consegue parar no degrau dez? [engaging, energetic, conversational voice] Três caminhos: olhar a paridade, como na sala; olhar o resto na divisão por três; ou contar quantos degraus a escada tem. [curious] Qual caminho decide, e por quê? [short pause] [pleased, lively voice] O resto por três: subir ou descer três não muda esse resto, e quatro e dez deixam resto um; quatro, sete, dez. A paridade não serve aqui, porque três troca par por ímpar; a escada responde a outra pergunta. [upbeat, encouraging voice] Identifique o que a jogada não muda quando o pintor sobe ou desce quatro degraus de cada vez. [short pause] Use a regra em todas as jogadas.",
+      "cena": {
+        "clipe": "video-32-ideia",
+        "aula": 32,
+        "titulo": "A sobra que fica",
+        "duracaoEstimadaS": 109,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre"
+        },
+        "cenario": "sala-do-cursinho",
+        "objetos": [
+          "carteiras-em-dupla",
+          "historico-da-sala",
+          "notacao-2k-mais-1",
+          "escada-de-obra",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "No cursinho, o André arruma a sala para o simulado: as carteiras só entram ou saem em duplas, presas umas às outras.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Entrando e saindo duplas, dá para a sala ficar com dez carteiras?",
+            "plano": "detalhe",
+            "alvo": "historico-da-sala"
+          },
+          {
+            "ancora": "Identifique o que a jogada não muda quando o pintor sobe ou desce quatro degraus de cada vez.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No cursinho, o André arruma a sala para o simulado: as carteiras só entram ou saem em duplas, presas umas às outras.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do cursinho; André empurrando duas carteiras presas; no quadro branco, “carteiras: 15”. Helena à esquerda."
+          },
+          {
+            "ancora": "No cursinho, o André arruma a sala para o simulado: as carteiras só entram ou saem em duplas, presas umas às outras.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No cursinho, o André arruma a sala para o simulado: as carteiras só entram ou saem em duplas, presas umas às outras.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Entrando e saindo duplas, dá para a sala ficar com dez carteiras?",
+            "alvo": "historico-da-sala",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As carteiras paradas; no quadro, “15 → 10?”."
+          },
+          {
+            "ancora": "Entrando e saindo duplas, dá para a sala ficar com dez carteiras?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Entrando e saindo duplas, dá para a sala ficar com dez carteiras?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O André testou: dezessete, treze, quinze, onze.",
+            "alvo": "historico-da-sala",
+            "mecanismo": "aparecer",
+            "detalhe": "No quadro, o histórico: 15 → 17 → 13 → 15 → 11, com um ponto de interrogação ao lado de “10?”."
+          },
+          {
+            "ancora": "Escreva n igual a dois k mais um: k conta as duplas inteiras, e o mais um é a carteira sem par.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo do histórico: n = 2k + 1; sob as letras, “duplas inteiras” e “a que sobra”; ao lado, n ± 2 = 2(k ± 1) + 1, com o “+ 1” contornado."
+          },
+          {
+            "ancora": "Mais dois ou menos dois mexe só em pares; a sobra do começo não muda.",
+            "alvo": "notacao",
+            "mecanismo": "contorno",
+            "detalhe": "O “+ 1” ganha a etiqueta “sempre ímpar”; o 10 fica riscado; embaixo, “condição: cada mudança é ± 2”."
+          },
+          {
+            "ancora": "Agora uma decisão.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão aparece com as três áreas fixas; na área Situação: “começa no 4, sobe ou desce 3 de cada vez. Para no 10?”."
+          },
+          {
+            "ancora": "Agora uma decisão.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Agora uma decisão.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: olhar a paridade, como na sala; olhar o resto na divisão por três; ou contar quantos degraus a escada tem.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Caminhos, três cartões: “Olhar a paridade”, “Olhar o resto por 3”, “Contar os degraus da escada”."
+          },
+          {
+            "ancora": "Qual caminho decide, e por quê?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três cartões parados; a área Razão vazia, tracejada."
+          },
+          {
+            "ancora": "Qual caminho decide, e por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho decide, e por quê?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O resto por três: subir ou descer três não muda esse resto, e quatro e dez deixam resto um; quatro, sete, dez.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "O cartão “Olhar o resto por 3” ganha contorno; na área Razão: “± 3 não muda o resto por 3”; embaixo, 4 → 7 → 10; o cartão da paridade fica riscado, com a etiqueta “± 3 troca a paridade”."
+          },
+          {
+            "ancora": "O resto por três: subir ou descer três não muda esse resto, e quatro e dez deixam resto um; quatro, sete, dez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O resto por três: subir ou descer três não muda esse resto, e quatro e dez deixam resto um; quatro, sete, dez.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique o que a jogada não muda quando o pintor sobe ou desce quatro degraus de cada vez.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique o que a jogada não muda quando o pintor sobe ou desce quatro degraus de cada vez.",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão com a escada, os três caminhos e a razão do resto por três, parado, enquanto quem assiste diz o que a jogada de quatro degraus não muda"
+      },
+      "bloco": "video-32-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Débora guarda dinheiro em duas caixinhas do banco: seiscentos reais na da viagem e novecentos na de reserva. Ela só move dinheiro de uma para a outra. [curious] Só movendo entre as duas, ela consegue deixar oitocentos em cada uma? [short pause] [engaging, energetic, conversational voice] A Débora monta uma tabela na planilha, movendo cem reais por vez: setecentos e oitocentos, oitocentos e setecentos, novecentos e seiscentos. O oitocentos aparece, mas nunca nas duas ao mesmo tempo. O André escreve a mais b: a é a caixinha da viagem, e b, a da reserva. Mover t reais dá a mais t, mais b menos t, que é a mais b de novo. Passar de um monte para o outro não muda a soma dos dois. [curious] Pela soma, dá para ter oitocentos e oitocentos? [short pause] [pleased, lively voice] Não dá: a soma do começo é mil e quinhentos, e a do alvo, mil e seiscentos. A tabela mostra cada estado, mas não acaba; a soma prova para qualquer valor movido, até centavos, com uma condição: nenhum dinheiro entra nem sai das duas caixinhas. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: jogar, olhar o histórico e concluir. [engaging, energetic, conversational voice] O monte começa com treze peças; cada jogada põe duas ou tira duas, e a bandeira está no seis. [curious] Antes de jogar, aposte: começando em treze, com mais dois e menos dois, dá para chegar a seis? [short pause] [upbeat, encouraging voice] Compare sua ideia com o resultado.",
+      "cena": {
+        "clipe": "video-32-ideia-1",
+        "aula": 32,
+        "titulo": "A soma que não muda",
+        "duracaoEstimadaS": 105,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "apartamento-da-debora",
+        "objetos": [
+          "app-do-banco",
+          "tabela-das-caixinhas",
+          "notacao-a-mais-b",
+          "cartao-do-plano",
+          "monte-de-pecas"
+        ],
+        "planos": [
+          {
+            "ancora": "A Débora guarda dinheiro em duas caixinhas do banco: seiscentos reais na da viagem e novecentos na de reserva.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Só movendo entre as duas, ela consegue deixar oitocentos em cada uma?",
+            "plano": "detalhe",
+            "alvo": "app-do-banco"
+          },
+          {
+            "ancora": "A Débora monta uma tabela na planilha, movendo cem reais por vez: setecentos e oitocentos, oitocentos e setecentos, novecentos e seiscentos.",
+            "plano": "comparacao",
+            "alvo": "tabela-da-debora"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O monte começa com treze peças; cada jogada põe duas ou tira duas, e a bandeira está no seis.",
+            "plano": "conjunto",
+            "alvo": "monte-de-pecas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Débora guarda dinheiro em duas caixinhas do banco: seiscentos reais na da viagem e novecentos na de reserva.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Apartamento da Débora; ela no notebook com o app do banco: “Viagem: R$ 600” e “Reserva: R$ 900”. André na cadeira ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "A Débora guarda dinheiro em duas caixinhas do banco: seiscentos reais na da viagem e novecentos na de reserva.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Débora guarda dinheiro em duas caixinhas do banco: seiscentos reais na da viagem e novecentos na de reserva.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Débora guarda dinheiro em duas caixinhas do banco: seiscentos reais na da viagem e novecentos na de reserva.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Só movendo entre as duas, ela consegue deixar oitocentos em cada uma?",
+            "alvo": "app-do-banco",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "No notebook, o alvo: “R$ 800 e R$ 800?”."
+          },
+          {
+            "ancora": "Só movendo entre as duas, ela consegue deixar oitocentos em cada uma?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Só movendo entre as duas, ela consegue deixar oitocentos em cada uma?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Só movendo entre as duas, ela consegue deixar oitocentos em cada uma?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A Débora monta uma tabela na planilha, movendo cem reais por vez: setecentos e oitocentos, oitocentos e setecentos, novecentos e seiscentos.",
+            "alvo": "tabela-da-debora",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, a tabela da Débora: 600 | 900, 700 | 800, 800 | 700, 900 | 600, com o 800 destacado em cada linha."
+          },
+          {
+            "ancora": "O André escreve a mais b: a é a caixinha da viagem, e b, a da reserva.",
+            "alvo": "conta-do-andre",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: (a + t) + (b − t) = a + b; sob as letras, “viagem”, “reserva”, “o que move”."
+          },
+          {
+            "ancora": "Pela soma, dá para ter oitocentos e oitocentos?",
+            "alvo": "conta-do-andre",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; embaixo, 600 + 900 e 800 + 800, sem resultado."
+          },
+          {
+            "ancora": "Pela soma, dá para ter oitocentos e oitocentos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Pela soma, dá para ter oitocentos e oitocentos?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Pela soma, dá para ter oitocentos e oitocentos?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Não dá: a soma do começo é mil e quinhentos, e a do alvo, mil e seiscentos.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, o rótulo “Mostra cada estado”; embaixo da direita, “Prova para qualquer valor, se nada entra nem sai”; 1500 ≠ 1600."
+          },
+          {
+            "ancora": "Não dá: a soma do começo é mil e quinhentos, e a do alvo, mil e seiscentos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Não dá: a soma do começo é mil e quinhentos, e a do alvo, mil e seiscentos.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Não dá: a soma do começo é mil e quinhentos, e a do alvo, mil e seiscentos.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 32; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Jogar”, “Olhar o histórico”, “Concluir”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O monte começa com treze peças; cada jogada põe duas ou tira duas, e a bandeira está no seis.",
+            "alvo": "monte-de-pecas",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o monte de 13 peças, os botões “Põe 2” e “Tira 2” e a bandeira no 6."
+          },
+          {
+            "ancora": "O monte começa com treze peças; cada jogada põe duas ou tira duas, e a bandeira está no seis.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de jogar, aposte: começando em treze, com mais dois e menos dois, dá para chegar a seis?",
+            "alvo": "monte-de-pecas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma jogada é feita."
+          },
+          {
+            "ancora": "Antes de jogar, aposte: começando em treze, com mais dois e menos dois, dá para chegar a seis?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o monte de 13 peças, os botões “Põe 2” e “Tira 2” e a bandeira no 6, sem nenhuma jogada, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-32-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Débora quer reorganizar as caixinhas do banco: trezentos reais na viagem e quinhentos na reserva. O aplicativo só move de quarenta em quarenta reais. [engaging, energetic, conversational voice] Ela quer chegar a quatrocentos e dez na viagem e trezentos e noventa na reserva, e escreveu em linhas. Um: começo, trezentos e quinhentos. Dois: mover não muda a soma. Três: trezentos mais quinhentos dá oitocentos, e quatrocentos e dez mais trezentos e noventa também. Quatro: as somas batem, então dá para chegar. [curious] Qual linha não se sustenta? [short pause] [reassuring, encouraging voice] A linha quatro. A soma igual é uma condição necessária, mas não basta. Cada movimento muda a viagem em quarenta reais: de trezentos, ela vai a trezentos e quarenta, trezentos e oitenta, e assim por diante. [confident, clear, unhurried voice] Para chegar a quatrocentos e dez, faltam cento e dez, e cento e dez não é múltiplo de quarenta. A solução usou, sem dizer, que qualquer quantia pode ser movida. [pleased, lively voice] A Débora reescreveu a linha quatro: as somas batem e a diferença precisa ser múltiplo de quarenta; cento e dez não é, então não dá. [upbeat, encouraging voice] Identifique um alvo com a mesma soma que dá para alcançar movendo quarenta reais por vez. [short pause] Volte ao motivo da escolha.",
+      "cena": {
+        "clipe": "video-32-conferir",
+        "aula": 32,
+        "titulo": "Conferir a solução: a soma igual que não basta",
+        "duracaoEstimadaS": 87,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "apartamento-da-debora",
+        "objetos": [
+          "app-do-banco",
+          "solucao-em-linhas",
+          "saltos-de-quarenta"
+        ],
+        "planos": [
+          {
+            "ancora": "A Débora quer reorganizar as caixinhas do banco: trezentos reais na viagem e quinhentos na reserva.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela quer chegar a quatrocentos e dez na viagem e trezentos e noventa na reserva, e escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha quatro: as somas batem e a diferença precisa ser múltiplo de quarenta; cento e dez não é, então não dá.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Identifique um alvo com a mesma soma que dá para alcançar movendo quarenta reais por vez.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Débora quer reorganizar as caixinhas do banco: trezentos reais na viagem e quinhentos na reserva.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Apartamento da Débora; o app: “Viagem: R$ 300”, “Reserva: R$ 500” e o botão “mover R$ 40”. André ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "A Débora quer reorganizar as caixinhas do banco: trezentos reais na viagem e quinhentos na reserva.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Débora quer reorganizar as caixinhas do banco: trezentos reais na viagem e quinhentos na reserva.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Débora quer reorganizar as caixinhas do banco: trezentos reais na viagem e quinhentos na reserva.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ela quer chegar a quatrocentos e dez na viagem e trezentos e noventa na reserva, e escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “Começo: 300 e 500.” 2. “Mover não muda a soma.” 3. “300 + 500 = 800; 410 + 390 = 800.” 4. “As somas batem: dá para chegar.”"
+          },
+          {
+            "ancora": "Qual linha não se sustenta?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Qual linha não se sustenta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual linha não se sustenta?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Qual linha não se sustenta?",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A linha quatro.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "trajeto",
+            "detalhe": "Ao lado da linha 4, os saltos da viagem: 300 → 340 → 380 → …, de 40 em 40; o 410 fica fora dos saltos."
+          },
+          {
+            "ancora": "A linha quatro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A linha quatro.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A linha quatro.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Para chegar a quatrocentos e dez, faltam cento e dez, e cento e dez não é múltiplo de quarenta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Embaixo: 410 − 300 = 110; 110 ÷ 40 não é inteiro; a linha 2 ganha a etiqueta “só de 40 em 40”."
+          },
+          {
+            "ancora": "A Débora reescreveu a linha quatro: as somas batem e a diferença precisa ser múltiplo de quarenta; cento e dez não é, então não dá.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Débora risca a linha 4 e escreve “Soma igual e diferença múltipla de 40: 110 não é, não dá.”; André confere."
+          },
+          {
+            "ancora": "A Débora reescreveu a linha quatro: as somas batem e a diferença precisa ser múltiplo de quarenta; cento e dez não é, então não dá.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha quatro: as somas batem e a diferença precisa ser múltiplo de quarenta; cento e dez não é, então não dá.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha quatro: as somas batem e a diferença precisa ser múltiplo de quarenta; cento e dez não é, então não dá.",
+            "alvo": "debora",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Identifique um alvo com a mesma soma que dá para alcançar movendo quarenta reais por vez.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique um alvo com a mesma soma que dá para alcançar movendo quarenta reais por vez.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique um alvo com a mesma soma que dá para alcançar movendo quarenta reais por vez.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução da Débora com a linha quatro reescrita e a conta 410 − 300 = 110, parada, enquanto quem assiste diz um alvo alcançável com a mesma soma"
+      },
+      "bloco": "video-32-conferir"
+    }
+  ]
+}

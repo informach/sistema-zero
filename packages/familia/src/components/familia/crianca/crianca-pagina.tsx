@@ -67,8 +67,8 @@ export function CriancaPaginaView({ pagina }: { pagina: CriancaPagina }) {
         <p className="flex flex-wrap items-center gap-x-2 rounded-[14px] bg-(--atencao-suave) px-4 py-2 text-(--atencao) text-[0.85rem]">
           <CalendarDays className="size-4 shrink-0" aria-hidden />
           <span>
-            Falta a data de nascimento de {crianca.name}. Com ela, a equipe sabe a idade e a faixa
-            certa aparece.
+            Informe a data de nascimento de {crianca.name} para que o Kids mostre as atividades e as
+            ferramentas da faixa certa.
           </span>
           <Link
             href={childHref(crianca.id, 'perfil')}
@@ -176,10 +176,10 @@ function Cabecalho({ pagina }: { pagina: CriancaPagina }) {
 function Abas({ pagina, total }: { pagina: CriancaPagina; total: number | null }) {
   const { crianca } = pagina
   return (
-    // No celular as abas rolam por dentro (o `relative` segura o texto só para o leitor de tela).
+    // Em telas pequenas, todas as abas ficam visíveis.
     <nav
       aria-label={`Partes da página de ${crianca.name}`}
-      className="sz-abas relative max-md:gap-0 max-md:flex-nowrap max-md:overflow-x-auto max-md:[scrollbar-width:none]"
+      className="sz-abas relative max-md:grid! max-md:grid-cols-2 max-md:gap-1"
     >
       {pagina.abas
         .filter((aba) => aba !== 'limites' || !pagina.abas.includes('autorizacoes'))
@@ -194,7 +194,7 @@ function Abas({ pagina, total }: { pagina: CriancaPagina; total: number | null }
                 ? 'page'
                 : undefined
             }
-            className="sz-aba inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap max-md:px-2"
+            className="sz-aba inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap max-md:px-1 max-md:justify-center max-md:text-[0.85rem]"
           >
             <RotuloDaAba aba={aba} />
             {aba === 'autorizacoes' && total ? (

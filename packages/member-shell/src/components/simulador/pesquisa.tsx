@@ -30,6 +30,8 @@ export function Pesquisa(tela: Tela & { voltar?: () => void; rascunho?: string[]
   const dados = grupos ? s.classes.map(([, n]) => n) : s.amostra
   const max = Math.max(base + 1, ...dados)
   const passo = 270 / dados.length
+  const largo =
+    dados.length > 9 && (max > 99 || (grupos && s.classes.some(([inicio]) => inicio > 99)))
   const x = (i: number) => 34 + (i + 0.5) * passo
   const y = (n: number) => 144 - (114 * (Math.max(base, n) - base)) / (max - base)
   const invalido = base > Math.min(...dados) || celulas.includes('')
@@ -52,10 +54,17 @@ export function Pesquisa(tela: Tela & { voltar?: () => void; rascunho?: string[]
             <legend>
               <Table2 size={18} /> Dados da feira
             </legend>
-            <small>
-              Tempo na fila em minutos. Edite A1 a A12 para simular outra coleta. Use dados
-              fictícios.
-            </small>
+            <small>Tempo na fila em minutos. Use dados fictícios ao editar as células.</small>
+            <label>
+              Quem entra no cálculo?
+              <select value={a} onChange={(e) => amostrar(+e.target.value)}>
+                {metodos.map((s, i) => (
+                  <option key={s} value={i}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            </label>
             <div className="kz-folha">
               {['Manhã', 'Tarde'].map((nome, t) => (
                 <table key={nome}>
@@ -65,13 +74,7 @@ export function Pesquisa(tela: Tela & { voltar?: () => void; rascunho?: string[]
                       const k = 6 * t + i,
                         ref = `A${k + 1}`
                       return (
-                        <tr
-                          key={ref}
-                          data-amostra={
-                            a === 0 ||
-                            (a === 1 ? k < 4 : a === 2 ? k % 3 === 1 : [0, 4, 6, 10].includes(k))
-                          }
-                        >
+                        <tr key={ref} data-amostra={s.linhas.includes(k)}>
                           <th scope="row">{ref}</th>
                           <td>
                             <input
@@ -92,16 +95,6 @@ export function Pesquisa(tela: Tela & { voltar?: () => void; rascunho?: string[]
                 </table>
               ))}
             </div>
-            <label>
-              Quem entra no cálculo?
-              <select value={a} onChange={(e) => amostrar(+e.target.value)}>
-                {metodos.map((s, i) => (
-                  <option key={s} value={i}>
-                    {s}
-                  </option>
-                ))}
-              </select>
-            </label>
             <Comando icone={Table2} onClick={() => preencher(turma.map(String))}>
               Repor dados iniciais
             </Comando>
@@ -152,7 +145,11 @@ export function Pesquisa(tela: Tela & { voltar?: () => void; rascunho?: string[]
             <small>
               {grupos ? 'Pessoas por faixa de tempo' : 'Minutos por registro selecionado'}
             </small>
-            <svg viewBox="0 0 316 170" role="img" aria-label={`${graficos[g]} ${dados.join(', ')}`}>
+            <svg
+              viewBox="-12 0 328 170"
+              role="img"
+              aria-label={`${graficos[g]} ${dados.join(', ')}`}
+            >
               <path d="M34 20 V144 H306" fill="none" stroke="currentColor" />
               <text x="28" y="32" textAnchor="end">
                 {max}
@@ -170,7 +167,7 @@ export function Pesquisa(tela: Tela & { voltar?: () => void; rascunho?: string[]
               )}
               {dados.map((n, i) => (
                 // biome-ignore lint/suspicious/noArrayIndexKey: a posição é a identidade fixa desta etapa na série.
-                <g key={i}>
+                <g key={i} style={largo ? { fontSize: 11 } : undefined}>
                   {g === 1 ? (
                     <circle cx={x(i)} cy={y(n)} r="4" fill="var(--sz-action)" />
                   ) : (
@@ -187,7 +184,7 @@ export function Pesquisa(tela: Tela & { voltar?: () => void; rascunho?: string[]
                     {n}
                   </text>
                   <text x={x(i)} y={162} textAnchor="middle">
-                    {grupos ? s.classes[i]?.[0] : i + 1}
+                    {grupos ? s.classes[i]?.[0] : s.linhas[i]! + 1}
                   </text>
                 </g>
               ))}
@@ -198,7 +195,7 @@ export function Pesquisa(tela: Tela & { voltar?: () => void; rascunho?: string[]
                 ? 'Só faixas ocupadas. O número indica o início de cada faixa.'
                 : g === 1
                   ? 'A linha sugere continuidade. Há uma ordem que justifique ligar os pontos?'
-                  : 'O eixo horizontal segue a ordem da coleta.'}
+                  : 'Os números abaixo das colunas indicam as linhas da planilha.'}
             </small>
             <output aria-live="polite">
               Média {fmt(s.media)} · Mediana {fmt(s.mediana)} · Moda{' '}

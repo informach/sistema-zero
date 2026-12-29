@@ -1,0 +1,330 @@
+{
+  "versao": 1,
+  "cenario": "aurora-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-inventor",
+      "x": 1682,
+      "y": 391,
+      "escala": 0.86
+    },
+    {
+      "id": "zappy",
+      "x": 1614,
+      "y": 40,
+      "escala": 0.57
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aurora-07-2-00",
+      "id": "aurora-07-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "trocou o rádio da cantina por outro,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-07-2-01",
+      "id": "aurora-07-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "trocou o rádio da cantina por outro,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E quem eu alcanço passando por outro, conta também?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-07-2-02",
+      "id": "aurora-07-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Esse número se chama grau.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E quem eu alcanço passando por outro, conta também?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-07-2-03",
+      "id": "aurora-07-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "E quem eu alcanço passando por outro, conta também?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Três: portaria, biblioteca e cantina.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-07-2-04",
+      "id": "aurora-07-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Três: portaria, biblioteca e cantina.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a ligação entre a biblioteca e o laboratório caiu.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-07-2-05",
+      "id": "aurora-07-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a ligação entre a biblioteca e o laboratório caiu.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Dá sim! Da portaria, passe pela quadra e pela cantina. Ainda há um caminho até o laboratório.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-07-2-06",
+      "id": "aurora-07-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Dá sim! Da portaria, passe pela quadra e pela cantina. Ainda há um caminho até o laboratório.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Da origem ao destino há duas estações possíveis",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-07-2-07",
+      "id": "aurora-07-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Da origem ao destino há duas estações possíveis",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-07-2-08",
+      "id": "aurora-07-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aurora-07-2-04",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Três: portaria, biblioteca e cantina.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a ligação entre a biblioteca e o laboratório caiu.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-inventor",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "aurora-07-2-06",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Dá sim! Da portaria, passe pela quadra e pela cantina. Ainda há um caminho até o laboratório.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Da origem ao destino há duas estações possíveis",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-inventor",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "debinha-inventor",
+      "em": {
+        "fala": "qual ponto é o mais importante da rede.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "pensar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Conte as linhas que chegam na quadra. Mostre com os dedos.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Ainda dá para a portaria avisar o laboratório? Por onde, e por que a rede não se partiu?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Quando uma ligação cai",
+      "ilustracao": "aurora-07-2-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "E quem eu alcanço passando por outro, conta também?",
+      "tomada": "fala-f7a6ccd458f72f116d1188dc"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "ce0423123c5261a2468214e432f5b2e3c24b19efb81b612764f6c9223908ccc7",
+    "tempos": [
+      [
+        24.27,
+        24.27
+      ],
+      [
+        24.6,
+        24.73
+      ],
+      [
+        25.02,
+        25.02
+      ]
+    ]
+  }
+}

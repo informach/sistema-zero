@@ -124,7 +124,7 @@ O conteúdo mora no banco. Depois de gerar, siga `docs/operations/publicar-bibli
 
 ## As missões no Admin
 
-O gerador grava também o catálogo que a professora usa para montar a aula: `packages/admin/src/lib/missoes-do-computador/<faixa>.json`, com as missões das bibliotecas e as das aulas do Construtor, do Inventor e do [Arquiteto](../../aulas-interativas/arquiteto/simuladores/README.md). Não edite esses arquivos à mão.
+O gerador grava também o catálogo que a professora usa para montar a aula: `packages/admin/src/lib/missoes-do-computador/<faixa>.json`, com as missões das bibliotecas e as das aulas do Construtor, do Inventor, do [Arquiteto](../../aulas-interativas/arquiteto/simuladores/README.md), do Visionário e do [Realizador](../../aulas-interativas/realizador/simuladores/README.md). Não edite esses arquivos à mão.
 
 No editor da aula, "Ver missões" abre a página **Missões do computador**: escolher por faixa, matéria e programa, testar na tela da criança, conferir as regras e copiar a missão. As regras e o caminho do exemplo aparecem em frases, montadas por `em-palavras.ts`. Chave nova em `confere`, ação nova em `faz` ou programa novo precisa ganhar a frase ali: `packages/admin/tests/missoes-do-computador.test.ts` lê todas as missões e reprova a que ficar sem frase, repetida ou sem exemplo que cumpra as regras.
 

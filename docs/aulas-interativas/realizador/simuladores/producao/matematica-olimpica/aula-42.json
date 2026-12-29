@@ -1,0 +1,558 @@
+{
+  "aula": 42,
+  "titulo": "Passar de exemplos para uma prova",
+  "manifesto": "cursos/matematica-olimpica/42-inducao.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Na loja, o André monta um mostruário de pastilhas em quadrado. Começa com uma pastilha e, a cada etapa, cola uma faixa em L que fecha um quadrado maior. [engaging, energetic, conversational voice] Uma pastilha; a faixa de três fecha o quadrado de dois por dois; a de cinco, o de três por três; a de sete, o de quatro por quatro. [confident, clear, unhurried voice] Na notação: um mais três mais cinco, até dois n menos um, é igual a n ao quadrado. n é quantas camadas, e dois n menos um, a última camada. [curious] Testei até o lado mil e deu certo, então já está provado? [reassuring, encouraging voice] Boa tentativa, Zappy. Exemplos, mesmo muitos, não provam para todo n. A prova olha a camada nova: num quadrado de lado k, ela tem dois braços de k e o canto, dois k mais um, que é o próximo ímpar. Cada camada em L é um ímpar e fecha o quadrado seguinte. [curious] Quantas pastilhas tem a camada que fecha o quadrado de lado seis? [short pause] [thoughtful] Agora uma decisão no quadro. Uma fila de dominós de pé: cada um, ao cair, derruba o próximo. O André derruba o primeiro. O último cai? [engaging, energetic, conversational voice] Três caminhos: base e passo, o primeiro cai e cada um derruba o próximo; olhar os cinco primeiros caindo e concluir; ou ver quanto tempo leva para todos caírem. [curious] Qual caminho garante que o último cai? [short pause] [pleased, lively voice] Base e passo. O primeiro cai, e o passo vale para qualquer dominó da fila: a cadeia não para. Ver cinco caírem é exemplo; se houvesse um buraco largo no meio da fila, o passo falharia ali. [upbeat, encouraging voice] Identifique a base e o passo da soma dos ímpares, com as suas palavras. [short pause] Explique o passo que se repete.",
+      "cena": {
+        "clipe": "video-42-ideia",
+        "aula": 42,
+        "titulo": "Camadas que fecham quadrados",
+        "duracaoEstimadaS": 127,
+        "elenco": [
+          "helena",
+          "andre",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "mostruario-de-pastilhas",
+          "camadas-em-l",
+          "notacao-soma-dos-impares",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "Na loja, o André monta um mostruário de pastilhas em quadrado.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Uma pastilha; a faixa de três fecha o quadrado de dois por dois; a de cinco, o de três por três; a de sete, o de quatro por quatro.",
+            "plano": "detalhe",
+            "alvo": "camadas-em-l"
+          },
+          {
+            "ancora": "Identifique a base e o passo da soma dos ímpares, com as suas palavras.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na loja, o André monta um mostruário de pastilhas em quadrado.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; André diante de uma placa com pastilhas coloridas: uma pastilha, depois uma faixa em L de 3. Helena à esquerda."
+          },
+          {
+            "ancora": "Na loja, o André monta um mostruário de pastilhas em quadrado.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na loja, o André monta um mostruário de pastilhas em quadrado.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Uma pastilha; a faixa de três fecha o quadrado de dois por dois; a de cinco, o de três por três; a de sete, o de quatro por quatro.",
+            "alvo": "camadas-em-l",
+            "mecanismo": "contar",
+            "detalhe": "As camadas em L acendem uma por vez, cada uma numa cor: 1, 3, 5 e 7, formando os quadrados 2 × 2, 3 × 3 e 4 × 4."
+          },
+          {
+            "ancora": "Na notação: um mais três mais cinco, até dois n menos um, é igual a n ao quadrado.",
+            "alvo": "notacao-soma-dos-impares",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: 1 + 3 + 5 + … + (2n − 1) = n²; sob os símbolos, “n camadas” e “a última camada”."
+          },
+          {
+            "ancora": "Testei até o lado mil e deu certo, então já está provado?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Testei até o lado mil e deu certo, então já está provado?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Testei até o lado mil e deu certo, então já está provado?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Boa tentativa, Zappy.",
+            "alvo": "camadas-em-l",
+            "mecanismo": "contorno",
+            "detalhe": "Um quadrado de lado k; a camada nova em L com os dois braços marcados “k” e o canto “1”; embaixo, “2k + 1: o próximo ímpar”."
+          },
+          {
+            "ancora": "Boa tentativa, Zappy.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Boa tentativa, Zappy.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Boa tentativa, Zappy.",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "Quantas pastilhas tem a camada que fecha o quadrado de lado seis?",
+            "alvo": "camadas-em-l",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O quadrado de lado 5 com a camada em L seguinte pontilhada, sem número."
+          },
+          {
+            "ancora": "Quantas pastilhas tem a camada que fecha o quadrado de lado seis?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantas pastilhas tem a camada que fecha o quadrado de lado seis?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Agora uma decisão no quadro.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão com as três áreas fixas; na área Situação, uma fila longa de dominós e a mão do André no primeiro."
+          },
+          {
+            "ancora": "Agora uma decisão no quadro.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Agora uma decisão no quadro.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: base e passo, o primeiro cai e cada um derruba o próximo; olhar os cinco primeiros caindo e concluir; ou ver quanto tempo leva para todos caírem.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Caminhos, três cartões: “Base e passo”, “Os 5 primeiros caíram”, “Quanto tempo leva”."
+          },
+          {
+            "ancora": "Qual caminho garante que o último cai?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três cartões parados; a área Razão vazia, tracejada."
+          },
+          {
+            "ancora": "Qual caminho garante que o último cai?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho garante que o último cai?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Base e passo.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Razão: “base: o 1º cai; passo: cada um derruba o próximo”; um buraco largo aparece pontilhado no meio da fila, com o rótulo “aí o passo falharia”."
+          },
+          {
+            "ancora": "Base e passo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Base e passo.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique a base e o passo da soma dos ímpares, com as suas palavras.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique a base e o passo da soma dos ímpares, com as suas palavras.",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão dos dominós, com os três caminhos e a razão, parado, enquanto quem assiste diz a camada que fecha o quadrado de lado seis"
+      },
+      "bloco": "video-42-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na mesa de estudo, a Débora e o André querem mostrar que a soma dos ímpares sempre dá um quadrado. [engaging, energetic, conversational voice] A Débora monta na planilha os casos de n igual a um até cem: em todas as linhas, a soma dá n ao quadrado. [confident, clear, unhurried voice] O André prova por indução. A base: com n igual a um, um é um ao quadrado. O passo: se a soma até k camadas é k ao quadrado, somar dois k mais um dá k ao quadrado mais dois k mais um, que é k mais um, ao quadrado. A base inicia a cadeia e o passo garante que ela continua. [curious] E uma afirmação com o passo, mas sem a base: dá para concluir? [short pause] [reassuring, encouraging voice] Não. A afirmação n mais um é igual a n tem passo: se valesse para k, valeria para k mais um. E é falsa para todo n, porque a cadeia nunca começou. [pleased, lively voice] A planilha mostra muitos casos e acha um erro depressa, mas não prova o caso seguinte. A indução prova para todo n a partir da base, com uma condição: o passo vale para todo k desde a base. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: camada nova em L, até o lado cinco e somar tudo. [engaging, energetic, conversational voice] Os cartões são os cinco primeiros ímpares, embaralhados. [curious] Antes de montar, aposte: somando os cinco primeiros ímpares, o total passa de vinte? [short pause] [upbeat, encouraging voice] Compare sua ideia com o resultado.",
+      "cena": {
+        "clipe": "video-42-ideia-1",
+        "aula": 42,
+        "titulo": "Muitos casos ou base e passo",
+        "duracaoEstimadaS": 105,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "mesa-de-estudo",
+        "objetos": [
+          "planilha-de-casos",
+          "prova-por-inducao",
+          "cartao-do-plano",
+          "cartoes-das-camadas"
+        ],
+        "planos": [
+          {
+            "ancora": "Na mesa de estudo, a Débora e o André querem mostrar que a soma dos ímpares sempre dá um quadrado.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Débora monta na planilha os casos de n igual a um até cem: em todas as linhas, a soma dá n ao quadrado.",
+            "plano": "comparacao",
+            "alvo": "planilha-de-casos"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Os cartões são os cinco primeiros ímpares, embaralhados.",
+            "plano": "conjunto",
+            "alvo": "cartoes-das-camadas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na mesa de estudo, a Débora e o André querem mostrar que a soma dos ímpares sempre dá um quadrado.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Mesa de estudo à noite; Débora com a planilha no notebook; André com o caderno quadriculado. Helena à esquerda."
+          },
+          {
+            "ancora": "Na mesa de estudo, a Débora e o André querem mostrar que a soma dos ímpares sempre dá um quadrado.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na mesa de estudo, a Débora e o André querem mostrar que a soma dos ímpares sempre dá um quadrado.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na mesa de estudo, a Débora e o André querem mostrar que a soma dos ímpares sempre dá um quadrado.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Débora monta na planilha os casos de n igual a um até cem: em todas as linhas, a soma dá n ao quadrado.",
+            "alvo": "planilha-de-casos",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a planilha da Débora com colunas n, soma e n², linhas de 1 a 100, todas com um visto."
+          },
+          {
+            "ancora": "O André prova por indução.",
+            "alvo": "prova-por-inducao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: “base: 1 = 1²”; “passo: k² + (2k + 1) = (k + 1)²”; uma corrente de elos 1 → 2 → 3 → …"
+          },
+          {
+            "ancora": "E uma afirmação com o passo, mas sem a base: dá para concluir?",
+            "alvo": "prova-por-inducao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; na direita, a base é coberta por uma mancha, com um ponto de interrogação."
+          },
+          {
+            "ancora": "E uma afirmação com o passo, mas sem a base: dá para concluir?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E uma afirmação com o passo, mas sem a base: dá para concluir?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E uma afirmação com o passo, mas sem a base: dá para concluir?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Não.",
+            "alvo": "prova-por-inducao",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na direita, “n + 1 = n”: o passo com um visto e a base com um X; a corrente sem o primeiro elo."
+          },
+          {
+            "ancora": "A planilha mostra muitos casos e acha um erro depressa, mas não prova o caso seguinte.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, “Muitos casos, acha erro”; embaixo da direita, “Prova para todo n, com base e passo”."
+          },
+          {
+            "ancora": "A planilha mostra muitos casos e acha um erro depressa, mas não prova o caso seguinte.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A planilha mostra muitos casos e acha um erro depressa, mas não prova o caso seguinte.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A planilha mostra muitos casos e acha um erro depressa, mas não prova o caso seguinte.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 42; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Camada nova em L”, “Até o lado 5”, “Somar tudo”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Os cartões são os cinco primeiros ímpares, embaralhados.",
+            "alvo": "cartoes-das-camadas",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o quadrado vazio e os cinco cartões de camada na bandeja, embaralhados."
+          },
+          {
+            "ancora": "Os cartões são os cinco primeiros ímpares, embaralhados.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de montar, aposte: somando os cinco primeiros ímpares, o total passa de vinte?",
+            "alvo": "cartoes-das-camadas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum cartão sai da bandeja."
+          },
+          {
+            "ancora": "Antes de montar, aposte: somando os cinco primeiros ímpares, o total passa de vinte?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o quadrado vazio do jogo e os cinco cartões de camada embaralhados na bandeja, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-42-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Num desafio do cursinho, a Débora testa a fórmula n ao quadrado menos n mais quarenta e um, para ver se ela sempre dá um número primo. [engaging, energetic, conversational voice] Ela escreveu em linhas. Um: em n igual a um, dá quarenta e um, primo. Dois: em n igual a dois, quarenta e três, primo. Três: testei na planilha até n igual a quarenta, todos primos. Quatro: então dá primo para todo n. [curious] Teste n igual a quarenta e um e procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] Em n igual a quarenta e um, a conta dá quarenta e um ao quadrado: quarenta e um vezes quarenta e um, que não é primo. A linha quatro tirou de quarenta exemplos uma regra para todo n, sem um passo que leve de k a k mais um. [pleased, lively voice] A Débora reescreveu a linha quatro: dá primo de n igual a um até quarenta; em quarenta e um, falha. A fórmula não vale para todo n. [confident, clear, unhurried voice] O limite: muitos casos servem para levantar uma suspeita, nunca para encerrar a questão. Para todo n, é a base e o passo. [upbeat, encouraging voice] Identifique o que falta à linha quatro para virar prova, e por que aqui não dá para conseguir. [short pause] Volte ao motivo da escolha.",
+      "cena": {
+        "clipe": "video-42-conferir",
+        "aula": 42,
+        "titulo": "Conferir a solução: a fórmula dos primos",
+        "duracaoEstimadaS": 92,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "apartamento-da-debora",
+        "objetos": [
+          "planilha-de-primos",
+          "solucao-em-linhas"
+        ],
+        "planos": [
+          {
+            "ancora": "Num desafio do cursinho, a Débora testa a fórmula n ao quadrado menos n mais quarenta e um, para ver se ela sempre dá um número primo.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha quatro: dá primo de n igual a um até quarenta; em quarenta e um, falha.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O limite: muitos casos servem para levantar uma suspeita, nunca para encerrar a questão.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Identifique o que falta à linha quatro para virar prova, e por que aqui não dá para conseguir.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Num desafio do cursinho, a Débora testa a fórmula n ao quadrado menos n mais quarenta e um, para ver se ela sempre dá um número primo.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do apartamento da Débora; ela com a planilha aberta no notebook; André sentado com a apostila. Helena à esquerda."
+          },
+          {
+            "ancora": "Num desafio do cursinho, a Débora testa a fórmula n ao quadrado menos n mais quarenta e um, para ver se ela sempre dá um número primo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Num desafio do cursinho, a Débora testa a fórmula n ao quadrado menos n mais quarenta e um, para ver se ela sempre dá um número primo.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Num desafio do cursinho, a Débora testa a fórmula n ao quadrado menos n mais quarenta e um, para ver se ela sempre dá um número primo.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ela escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “n = 1: 41, primo.” 2. “n = 2: 43, primo.” 3. “Até n = 40: todos primos.” 4. “Logo, primo para todo n.”"
+          },
+          {
+            "ancora": "Teste n igual a quarenta e um e procure a linha que não se sustenta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas; a próxima linha da planilha, n = 41, vazia."
+          },
+          {
+            "ancora": "Teste n igual a quarenta e um e procure a linha que não se sustenta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Teste n igual a quarenta e um e procure a linha que não se sustenta.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Teste n igual a quarenta e um e procure a linha que não se sustenta.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Em n igual a quarenta e um, a conta dá quarenta e um ao quadrado: quarenta e um vezes quarenta e um, que não é primo.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado da linha 4: 41² − 41 + 41 = 41² = 41 · 41, com um X no “primo”; a linha 4 ganha contorno e o rótulo “exemplos, sem passo”."
+          },
+          {
+            "ancora": "Em n igual a quarenta e um, a conta dá quarenta e um ao quadrado: quarenta e um vezes quarenta e um, que não é primo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Em n igual a quarenta e um, a conta dá quarenta e um ao quadrado: quarenta e um vezes quarenta e um, que não é primo.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Em n igual a quarenta e um, a conta dá quarenta e um ao quadrado: quarenta e um vezes quarenta e um, que não é primo.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha quatro: dá primo de n igual a um até quarenta; em quarenta e um, falha.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Débora risca a linha 4 e escreve “Primo de 1 a 40; em 41, falha.”; André confere."
+          },
+          {
+            "ancora": "A Débora reescreveu a linha quatro: dá primo de n igual a um até quarenta; em quarenta e um, falha.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha quatro: dá primo de n igual a um até quarenta; em quarenta e um, falha.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha quatro: dá primo de n igual a um até quarenta; em quarenta e um, falha.",
+            "alvo": "debora",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O limite: muitos casos servem para levantar uma suspeita, nunca para encerrar a questão.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo, “casos: suspeita; base e passo: prova”."
+          },
+          {
+            "ancora": "Identifique o que falta à linha quatro para virar prova, e por que aqui não dá para conseguir.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique o que falta à linha quatro para virar prova, e por que aqui não dá para conseguir.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique o que falta à linha quatro para virar prova, e por que aqui não dá para conseguir.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução da Débora com a linha quatro reescrita e a conta de n igual a quarenta e um, parada, enquanto quem assiste diz o que falta para virar prova"
+      },
+      "bloco": "video-42-conferir"
+    }
+  ]
+}

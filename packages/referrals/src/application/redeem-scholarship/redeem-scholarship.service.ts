@@ -9,6 +9,7 @@ import {
   type GiftMuralAccess,
   type GiftSource,
   giftDurationLabel,
+  inviterFirstNameOf,
   publicGiftSourceName,
   type ReferralBonusAmounts,
   type ReferralGiftOfferView,
@@ -45,6 +46,7 @@ import type { CampaignRepository } from '../../domain/ports/campaign-repository.
 import type { CourseBenefitRepository } from '../../domain/ports/course-benefit-repository.port'
 import type {
   GatewayResult,
+  GrantInviter,
   ReferralsGateway,
   SendEmailInput,
 } from '../../domain/ports/gateway.port'
@@ -638,6 +640,27 @@ export class RedeemScholarshipService {
     }
   }
 
+  /**
+   * MP-47 (29/12/2026): quem convidou, quando o convite é de uma pessoa (embaixador ou conta): só o
+   * primeiro nome, na régua do Core, e a conta dela quando há uma. Campanha e benefício de curso,
+   * ou nome que não vale (vazio, controle): nada vai, e o cartão diz "por um convite".
+   */
+  private async inviterOf(
+    redemption: RedemptionRecord,
+    source: GiftSource,
+  ): Promise<GrantInviter | undefined> {
+    if (source.kind !== 'ambassador' && source.kind !== 'account') return undefined
+    // Um rótulo genérico da página pública nunca vira nome na concessão.
+    const firstName = inviterFirstNameOf(source.name)
+    if (!firstName) return undefined
+    const code = await this.repo.findCodeById(redemption.codeId)
+    let accountId: string | null = null
+    if (code?.ownerKind === 'account') accountId = code.accountUserId
+    else if (code?.ownerKind === 'ambassador' && code.ambassadorId)
+      accountId = (await this.repo.findAmbassadorById(code.ambassadorId))?.accountUserId ?? null
+    return accountId ? { firstName, accountId } : { firstName }
+  }
+
   /** Curso principal da oferta padrão do público (retomada de linha antiga sem curso gravado). */
   private async defaultCourseSlug(audience: GiftAudience): Promise<string | null> {
     try {
@@ -788,6 +811,17 @@ export class RedeemScholarshipService {
 
     const offerPolicy = redemption.muralVisitorPolicy === 'offer'
     const expiresAt = this.expiresAtOf(redemption)
+    // MP-47 (29/12/2026): o primeiro nome de quem convidou vai com a concessão (o Members o
+    // guarda para o cartão das salas da criança). Lido só quando ainda há algo a conceder.
+    const inviter =
+      !redemption.grantedAt ||
+      (!offerPolicy &&
+        (redemption.muralVisitorPolicy === 'visitor' ||
+          redemption.muralVisitorPolicy === 'trial') &&
+        !redemption.muralVisitorGrantedAt)
+        ? await this.inviterOf(redemption, source)
+        : undefined
+    const withInviter = inviter ? { inviter } : {}
 
     // 2) Grant (dedupe do members por x-delivery-id ESTÁVEL + idempotência
     //    manual:userId:productId — replay é seguro).
@@ -810,6 +844,7 @@ export class RedeemScholarshipService {
               ...(redemption.giftAccessPolicy ? { accessPolicy: redemption.giftAccessPolicy } : {}),
               audience: redemption.audience,
               deliveryId: `scholarship:offer:${offerRef}:${redemption.id}`,
+              ...withInviter,
             })
           : await this.gateway.grantManualCourse({
               userId,
@@ -821,6 +856,7 @@ export class RedeemScholarshipService {
               deliveryId: `scholarship:course:${this.courseOf(redemption, context)}:${redemption.id}`,
               // Só o adulto leva o campo: o corpo Kids continua byte a byte o de antes.
               ...(redemption.audience === 'adult' ? { audience: 'adult' as const } : {}),
+              ...withInviter,
             })
       if (res.status === 409) {
         // Terminal: matrícula manual revogada/expirada do mesmo produto exige
@@ -880,11 +916,13 @@ export class RedeemScholarshipService {
               deliveryId: `scholarship:mural-trial:${redemption.id}`,
               // Adulto: o Mural adulto pelo mesmo prazo do curso.
               ...(redemption.audience === 'adult' ? { audience: 'adult' as const } : {}),
+              ...withInviter,
             })
           : await this.gateway.grantMuralVisitor({
               userId,
               sourceId: `scholarship:${redemption.id}`,
               deliveryId: `scholarship:mural-visitor:${redemption.id}`,
+              ...withInviter,
             })
       if (res.status === 409) {
         await this.repo.markRedemptionFailed(redemption.id, 'mural_grant_conflict', null)

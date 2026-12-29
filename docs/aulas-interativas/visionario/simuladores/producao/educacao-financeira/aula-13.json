@@ -1,0 +1,290 @@
+{
+  "aula": 13,
+  "titulo": "Resultados e datas",
+  "manifesto": "cursos/educacao-financeira/aula-13.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[curious] Há um ano, Debinha aplicou mil reais do estágio, e hoje a tela mostra mil cento e cinquenta. Esse é o saldo bruto, antes dos descontos. Sobre o rendimento incide imposto de renda, com uma alíquota que diminui quanto mais tempo o dinheiro fica aplicado, e podem incidir taxas. Aqui, os descontos somam trinta, e o saldo líquido, o que ela leva de fato, é de mil cento e vinte: doze por cento a mais. Doze por cento a mais de reais. Ela consegue comprar mais coisas? [short pause]\n\n[confident, clear, unhurried voice] Pense no fone que ela quer, que custava cem reais e hoje custa cento e cinco, com os preços cinco por cento mais altos. Rendeu doze, a inflação foi cinco, então ganhei sete, pronto. Quase, Zappy. Conte em fones. Há um ano, mil reais compravam dez fones. Hoje, mil cento e vinte divididos por cento e cinco dão dez fones e dois terços. O poder de compra cresceu dois terços de fone em dez, cerca de seis vírgula sete por cento, um pouco menos que sete. Esse é o retorno real. Na conta com fatores, é dividir um vírgula doze por um vírgula zero cinco e tirar um. Subtrair as taxas dá só uma aproximação, porque o ganho também precisa ser medido com os preços novos.\n\n[curious] Agora oitocentos reais que viram novecentos e quatro brutos em um ano. Custos e impostos somam vinte e quatro, e o índice de preços sobe cinco vírgula seis por cento no mesmo ano, sem outros fluxos. Antes de calcular o fator líquido, um palpite: o retorno real líquido passa de quatro por cento? [short pause]",
+      "cena": {
+        "clipe": "olitef-visionario-fundamentos-a13-p01",
+        "aula": 13,
+        "duracaoEstimadaS": 122,
+        "elenco": [
+          "helena",
+          "debinha-visionario",
+          "zappy"
+        ],
+        "cenario": "quarto-debinha-fone",
+        "objetos": [
+          "extrato-bruto-liquido",
+          "fone-vitrine",
+          "fila-fones",
+          "regua-fatores",
+          "extrato-caso"
+        ],
+        "planos": [
+          {
+            "ancora": "Há um ano, Debinha aplicou mil reais do estágio",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Esse é o saldo bruto, antes dos descontos",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Ela consegue comprar mais coisas?",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Conte em fones",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Há um ano, Debinha aplicou mil reais do estágio",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto de Debinha: o extrato mostra 1.150; do lado, a vitrine do fone. Helena entra pela esquerda."
+          },
+          {
+            "ancora": "Há um ano, Debinha aplicou mil reais do estágio",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Esse é o saldo bruto, antes dos descontos",
+            "alvo": "extrato-bruto-liquido",
+            "mecanismo": "separar e juntar",
+            "detalhe": "Uma escada de três degraus: bruto 1.150; descontos de 30, com as etiquetas imposto e taxas; líquido 1.120."
+          },
+          {
+            "ancora": "Esse é o saldo bruto, antes dos descontos",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Ela consegue comprar mais coisas?",
+            "alvo": "fone-vitrine",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O fone na vitrine e o saldo líquido parados, lado a lado. Pausa de 3 s."
+          },
+          {
+            "ancora": "Ela consegue comprar mais coisas?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Rendeu doze, a inflação foi cinco, então ganhei sete, pronto.",
+            "alvo": "fone-vitrine",
+            "mecanismo": "aparecer",
+            "detalhe": "O Zappy escreve 12 − 5 = 7 num papelzinho ao lado da vitrine."
+          },
+          {
+            "ancora": "Rendeu doze, a inflação foi cinco, então ganhei sete, pronto.",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Rendeu doze, a inflação foi cinco, então ganhei sete, pronto.",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Conte em fones",
+            "alvo": "fila-fones",
+            "mecanismo": "contar",
+            "detalhe": "Uma fila de fones: há um ano, dez fones de 100; hoje, fones de 105, dez inteiros e dois terços de outro."
+          },
+          {
+            "ancora": "Conte em fones",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Esse é o retorno real",
+            "alvo": "regua-fatores",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Régua dos fatores: 1,12 dividido por 1,05, menos 1, com ≈ 6,67% ao lado; o 7 do papelzinho fica com a etiqueta aproximação."
+          },
+          {
+            "ancora": "Esse é o retorno real",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Agora oitocentos reais que viram novecentos e quatro brutos em um ano",
+            "alvo": "extrato-caso",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para o extrato do caso: 800, bruto 904, custos e impostos 24, índice de preços +5,6%; a escada e a régua ficam vazias."
+          },
+          {
+            "ancora": "o retorno real líquido passa de quatro por cento?",
+            "alvo": "extrato-caso",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O extrato parado, a escada e a régua vazias e uma marca tracejada em 4%. Pausa de 4 s."
+          },
+          {
+            "ancora": "o retorno real líquido passa de quatro por cento?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "O extrato do caso com 800, 904, 24 e a alta de 5,6%, a escada e a régua vazias e a marca tracejada em 4%.",
+        "titulo": "Ganhar reais e ganhar poder de compra"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[curious] Dedé vai vender a guitarra, e o comprador fez duas propostas: setecentos reais hoje, ou seiscentos daqui a um ano e trezentos e sessenta daqui a dois anos. Novecentos e sessenta é mais que setecentos, fico com a proposta parcelada. Dá para somar valores de datas diferentes e comparar? [short pause]\n\n[confident, clear, unhurried voice] Não dá, porque o dinheiro de hoje pode render até lá. Para comparar, escolha uma data comum e leve todos os valores para ela. Num modelo didático com juros compostos de vinte por cento ao ano, avançar um ano é multiplicar por um vírgula dois, e voltar um ano é dividir por um vírgula dois. Os seiscentos de daqui a um ano, trazidos para hoje, valem quinhentos. Os trezentos e sessenta de daqui a dois anos precisam voltar dois anos: divididos por um vírgula dois duas vezes, valem duzentos e cinquenta. Esse é o valor presente. Agora sim, na mesma data, dá para somar: setecentos e cinquenta hoje, contra setecentos à vista. Com outra taxa, a comparação pode mudar, e ela ainda não conta riscos, como o comprador deixar de pagar.\n\n[engaging, energetic, conversational voice] Em um exemplo de renda fixa tributada, compare o último dia de uma faixa com o início da seguinte. Vou manter o ganho bruto para enxergar o efeito isolado da alíquota sobre esse ganho.\n\n[curious] Agora compare receber seiscentos reais hoje ou receber trezentos e trinta no fim do primeiro ano e trezentos e sessenta e três no fim do segundo. A taxa de comparação é de dez por cento ao ano, com juros compostos, sem custos nem risco. Antes de descontar cada pagamento, um palpite: qual proposta vale mais hoje? [short pause]",
+      "cena": {
+        "clipe": "olitef-visionario-fundamentos-a13-p02",
+        "aula": 13,
+        "duracaoEstimadaS": 124,
+        "elenco": [
+          "helena",
+          "dede-visionario"
+        ],
+        "cenario": "loja-guitarra-propostas",
+        "objetos": [
+          "guitarra",
+          "linha-tempo-dois-anos",
+          "setas-fator",
+          "soma-mesma-data",
+          "linha-tempo-caso",
+          "computador-vi-1-13-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Dedé vai vender a guitarra",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "setecentos reais hoje, ou seiscentos daqui a um ano e trezentos e sessenta daqui a dois anos",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Agora sim, na mesma data, dá para somar",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-vi-1-13-3",
+            "ancora": "Em um exemplo de renda fixa tributada, compare o último dia de uma faixa com o início da seguinte",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora compare receber seiscentos reais hoje",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Dedé vai vender a guitarra",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de instrumentos: Dedé com a guitarra no case; o comprador, figurante, mostra duas propostas num papel. Helena entra pela direita."
+          },
+          {
+            "ancora": "Dedé vai vender a guitarra",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "setecentos reais hoje, ou seiscentos daqui a um ano e trezentos e sessenta daqui a dois anos",
+            "alvo": "linha-tempo-dois-anos",
+            "mecanismo": "aparecer",
+            "detalhe": "Linha do tempo de dois anos: 700 em hoje; 600 em um ano e 360 em dois anos; uma soma 960 aparece rabiscada."
+          },
+          {
+            "ancora": "Novecentos e sessenta é mais que setecentos, fico com a proposta parcelada.",
+            "alvo": "dede-visionario",
+            "mecanismo": "troca de estado",
+            "detalhe": "Dedé fala, apontando o 960 rabiscado na linha do tempo."
+          },
+          {
+            "ancora": "Novecentos e sessenta é mais que setecentos, fico com a proposta parcelada.",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Dá para somar valores de datas diferentes e comparar?",
+            "alvo": "linha-tempo-dois-anos",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A linha parada com o 960 rabiscado. Pausa de 3 s."
+          },
+          {
+            "ancora": "Dá para somar valores de datas diferentes e comparar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "escolha uma data comum e leve todos os valores para ela",
+            "alvo": "setas-fator",
+            "mecanismo": "trajeto",
+            "detalhe": "O 960 some; a data hoje ganha um contorno; setas de ida (vezes 1,2) e de volta (dividido por 1,2) aparecem entre os anos."
+          },
+          {
+            "ancora": "escolha uma data comum e leve todos os valores para ela",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Os seiscentos de daqui a um ano, trazidos para hoje, valem quinhentos",
+            "alvo": "setas-fator",
+            "mecanismo": "trajeto",
+            "detalhe": "O 600 volta um ano e vira 500; o 360 volta dois anos, passando por 300, e vira 250."
+          },
+          {
+            "ancora": "Os seiscentos de daqui a um ano, trazidos para hoje, valem quinhentos",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Agora sim, na mesma data, dá para somar",
+            "alvo": "soma-mesma-data",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Na data hoje: 500 + 250 = 750, ao lado de 700."
+          },
+          {
+            "ancora": "Agora sim, na mesma data, dá para somar",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "alvo": "computador-vi-1-13-3",
+            "ancora": "Em um exemplo de renda fixa tributada, compare o último dia de uma faixa com o início da seguinte",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Visionário. Mostrar O dia do resgate. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora compare receber seiscentos reais hoje",
+            "alvo": "linha-tempo-caso",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para a linha do caso: 600 hoje; 330 no fim do ano 1 e 363 no fim do ano 2; a taxa de 10% numa etiqueta; nenhuma seta."
+          },
+          {
+            "ancora": "qual proposta vale mais hoje?",
+            "alvo": "linha-tempo-caso",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A linha do caso parada, sem setas, com a data hoje contornada. Pausa de 4 s."
+          },
+          {
+            "ancora": "qual proposta vale mais hoje?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "A linha do tempo do caso com 600 hoje, 330 e 363 nos anos 1 e 2 e a taxa de 10%, sem nenhuma seta nem valor presente.",
+        "titulo": "Comparar valores em datas diferentes"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

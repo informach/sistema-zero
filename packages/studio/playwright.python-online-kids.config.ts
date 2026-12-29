@@ -29,6 +29,7 @@ if (!/^[A-Za-z0-9+/]{43}=$/.test(spki))
   throw new Error('Gere o certificado de teste do executor Python (MP_ONLINE_STACK_PYTHON_TLS_*).')
 
 export default defineConfig({
+  captureGitInfo: { diff: false },
   testDir: './e2e-runtime',
   testMatch: 'python-online-kids.spec.ts',
   fullyParallel: false,

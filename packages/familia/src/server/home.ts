@@ -37,10 +37,11 @@ import {
   type SchoolTeacherNote,
 } from '@/lib/home-data'
 import { cursoEmAndamento } from '@/lib/inicio'
+import { soCompras } from '@/lib/inicio-adulto'
 import {
   type LearnCourse,
   learnCoursesOf,
-  nextTrackCourse,
+  proximoEstudo,
   savedShelf,
   withParentCourses,
 } from '@/lib/learn-shelves'
@@ -448,6 +449,7 @@ export async function readHome(
   )
   const [
     continuation,
+    semPlanoConfirmado,
     escola,
     children,
     reportPrefs,
@@ -458,6 +460,12 @@ export async function readHome(
     [threads, unread, adultCatalog, saved, rhythm, community, decisions, parentCatalog],
   ] = await Promise.all([
     continuationRead,
+    !temCrianca && directory !== null && parents !== null && soCompras(myCourses)
+      ? shell.familyPlans
+          .readFamilyPlan()
+          .then((plan) => plan.state === 'none')
+          .catch(() => false)
+      : false,
     temCrianca && parents !== null && myCourses.length === 0
       ? readSchoolOnly(request, profiles)
       : Promise.resolve(null),
@@ -551,6 +559,7 @@ export async function readHome(
     rhythm,
     community,
     vagaParaCrianca,
+    semPlanoConfirmado,
     cursosParaPaisFalharam: parents === null,
     diretorioFalhou: directory === null,
     propositos: semCrianca?.propositos,
@@ -585,10 +594,10 @@ type StudyCourses = NonNullable<ReturnType<typeof studyCoursesOf>>
 /** O "continuar": o próximo curso pelas trilhas, o detalhe dele, a próxima aula e o próximo passo. */
 async function readContinuation(
   myCourses: StudyCourses,
-  tracks: Parameters<typeof nextTrackCourse>[0],
+  tracks: Parameters<typeof proximoEstudo>[0],
   parentIds: ReadonlySet<string>,
 ) {
-  const nextCourse = nextTrackCourse(tracks, myCourses)
+  const nextCourse = proximoEstudo(tracks, myCourses)
   const detail = nextCourse
     ? await getMyCourse(
         nextCourse.courseSlug,

@@ -414,7 +414,7 @@ A versão digital cabe no plano. Agora: como se inscreve quem está sem internet
 
 Texto leve e atendimento presencial cobrem os três perfis simulados. A turma ainda precisa ouvir quem usa cada opção.
 
-A rádio do intervalo trocou a escolha do grêmio por uma playlist automática, num computador sempre ligado, e isso mudou duas coisas. Uma é a energia: o computador gasta 50 watts. Energia é potência vezes tempo, então em 24 horas são 1.200 watts-hora, e o intervalo dura só duas. A outra é quem escolhe: a playlist toca as mais tocadas do país, e as bandas da escola, que o grêmio punha no ar, sumiram sem ninguém decidir. Uma mudança técnica mexe no ambiente e na cultura ao mesmo tempo. Ligado só nas duas horas do intervalo, quantos watts-hora ele gasta? Diga em voz alta. 100 watts-hora.
+A rádio do intervalo trocou a escolha do grêmio por uma playlist automática, num computador sempre ligado, e isso mudou duas coisas. Uma é a energia: o computador gasta 50 watts. Energia é potência vezes tempo, então em 24 horas são mil e duzentos watts-hora, e o intervalo dura só duas. A outra é quem escolhe: a playlist toca as mais tocadas do país, e as bandas da escola, que o grêmio punha no ar, sumiram sem ninguém decidir. Uma mudança técnica mexe no ambiente e na cultura ao mesmo tempo. Ligado só nas duas horas do intervalo, quantos watts-hora ele gasta? Diga em voz alta. 100 watts-hora.
 
 Programe o painel de avisos do bairro.
 
@@ -462,7 +462,7 @@ A rota chega ao Palco. Agora a bateria: ela vai com você? E o portão recusa qu
 
 As duas rotas funcionam. A direta gasta toda a energia. A outra deixa duas unidades de reserva.
 
-No jogo de entrega de patinete, o Dedé mudou a regra de energia: o patinete sai com 3 de carga, e a tomada devolve só 1. Ele testou, e o patinete parou antes da secretaria em todas as rotas. Uma fase que ninguém consegue vencer não é difícil, é impossível. “Calma, Dedé: muda uma coisa só e testa de novo.” A carga ficou em 3, e a tomada subiu. E registraram a previsão, a tentativa que falhou e a mudança que resolveu, com um manual para outra dupla jogar e tentar quebrar. Com 3 de carga, gasta 2 até a tomada e mais 2 até a secretaria. Quanto a tomada precisa devolver para chegar lá com 2? Diga em voz alta. 3.
+No jogo de entrega de patinete, o Dedé mudou a regra de energia: o patinete sai com 3 de carga, e a tomada devolve só 1. Ele testou, e o patinete não chegou ao pódio. Pela rota direta, faltou carga até para chegar à secretaria. Pela tomada, chegou à secretaria com zero. Uma fase que ninguém consegue vencer não é difícil, é impossível. “Calma, Dedé: muda uma coisa só e testa de novo.” A carga ficou em 3, e a tomada subiu. E registraram a previsão, a tentativa que falhou e a mudança que resolveu, com um manual para outra dupla jogar e tentar quebrar. Com 3 de carga, gasta 2 até a tomada e mais 2 até a secretaria. Quanto a tomada precisa devolver para chegar lá com 2? Diga em voz alta. 3.
 
 Crie uma fase possível que bloqueie entregas sem bateria.
 

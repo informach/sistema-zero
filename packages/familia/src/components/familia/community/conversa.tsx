@@ -359,7 +359,9 @@ export function ConversaView({ dados, viewerId }: { dados: Pronta; viewerId: str
         <h1 id="conversa-titulo" className="sz-h1-sm m-0 break-words">
           {conversa.title}
         </h1>
-        <div className="lesson-prose max-w-[46rem]">{renderUgcMarkdown(conversa.body)}</div>
+        <div className="lesson-prose max-w-[46rem] [overflow-wrap:anywhere]">
+          {renderUgcMarkdown(conversa.body)}
+        </div>
         <div className="flex flex-wrap gap-2">
           {REACOES_DO_POST.map((chave) => (
             <Reacao
@@ -370,6 +372,17 @@ export function ConversaView({ dados, viewerId }: { dados: Pronta; viewerId: str
               podeAdicionar={podeParticipar}
             />
           ))}
+          {podeInteragir && !conversa.isLocked ? (
+            <button
+              type="button"
+              className="sz-link inline-flex items-center min-h-11 px-2 text-[0.9rem]"
+              onClick={() => {
+                document.getElementById(campo)?.focus()
+              }}
+            >
+              Ir para minha resposta
+            </button>
+          ) : null}
         </div>
       </article>
 
@@ -466,7 +479,7 @@ export function ConversaView({ dados, viewerId }: { dados: Pronta; viewerId: str
                 onClick={() => setRespondendoA(null)}
                 className="sz-btn-quiet min-h-11"
               >
-                Não responder a ninguém
+                Responder à conversa
               </button>
             </p>
           ) : null}
@@ -477,14 +490,18 @@ export function ConversaView({ dados, viewerId }: { dados: Pronta; viewerId: str
             id={campo}
             value={texto}
             maxLength={MAX_RESPOSTA}
-            placeholder="Conte como é na sua casa"
+            placeholder="O que você já tentou? O que aprendeu com isso?"
             disabled={enviando}
             onChange={(event) => setTexto(event.target.value)}
             className="min-h-[7rem] resize-y rounded-xl border-[1.5px] border-(--linha-forte) bg-card px-3.5 py-3 font-semibold"
           />
           {!podeParticipar ? (
             <p role="note" className="m-0 text-[0.9375rem] text-muted-foreground">
-              Para publicar, aceite os combinados no alto da página.
+              Antes de publicar,{' '}
+              <a href="#combinados" className="sz-link inline-flex min-h-11 items-center">
+                confira os combinados
+              </a>
+              .
             </p>
           ) : null}
           {erro ? (

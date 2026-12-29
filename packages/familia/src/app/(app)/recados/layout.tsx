@@ -21,6 +21,7 @@ export default async function RecadosLayout({ children }: { children: ReactNode 
   const leitura = await readRecados(session)
   return (
     <RecadosView
+      key={session.id}
       leitura={leitura}
       voce={getUserInitials(session.firstName, session.lastName, session.email).slice(0, 1)}
       viewerId={session.id}

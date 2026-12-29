@@ -1,0 +1,406 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-realizador",
+  "lessonSlug": "educacao-financeira-realizador-aula-12",
+  "title": "Participação e mercado",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Emprestar e ser sócio são papéis diferentes\n\nDistinguir credor e sócio, reconstruir o caixa de uma ação só com o dinheiro que passou de mão, incluir dividendos e custos e calcular o retorno.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a12-p01\n\nNa primeira parte, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUma carteira simulada mistura dois ativos. Vou manter as duas variações e mudar só o peso de cada um, para comparar os resultados no mesmo cenário."
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Bolsa, índices e diferentes fundos\n\nDistinguir a bolsa, lugar de negociação, do índice, que resume uma carteira, calcular a variação de uma carteira pelos pesos e reconhecer ETF, FII, Fiagro e BDR pela sua função.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a12-p02\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNa primeira leitura, vejo o preço cair. Na seguinte, o dividendo aparece no caixa. Vou somar o recebimento uma vez e testar o que muda quando só parte da carteira está em ações."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Teste uma previsão, confira o quadro e calcule o efeito de uma mudança. Consulte o exemplo e a calculadora quando quiser. Use apenas os dados do caso. Depois dos dois casos, faça “Peso de cada ativo” e depois “Cotação e caixa em dias distintos” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Ações compradas por R$ 640 e vendidas por R$ 610, com dividendos e custos. A cotação chegou a R$ 720. Toque para incluir ou retirar cada valor.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Reconstrua os fluxos efetivos de caixa.",
+                "hints": [
+                  "Uma cotação sem venda não representa dinheiro recebido.",
+                  "Só o dividendo mudou. Refaça o caixa e compare com o que foi aplicado.",
+                  "Diferencie um resultado observado de uma promessa contratual."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 23,
+                  "depois": "Por que o primeiro resultado não garante um ganho futuro?",
+                  "apoio": "Uma ação comprada por R$ 50 e vendida por R$ 48 gera perda de R$ 2 no preço. Com R$ 3 de dividendos, o ganho total antes de custos fica em R$ 1.",
+                  "titulo": "Extrato de uma posição",
+                  "consulta": "Compra de ações por R$ 640. A posição chegou a valer R$ 720, foi vendida por R$ 610 e gerou R$ 48 em dividendos. Os custos totais foram R$ 8. Ignore impostos.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 0,
+                    "itens": ["Compra", "Máxima", "Dividendos", "Custos", "Venda"],
+                    "valores": [-64000, 72000, 4800, -800, 61000]
+                  },
+                  "respostas": [
+                    "As cotações variam e a distribuição pode mudar.",
+                    "A máxima será paga de novo.",
+                    "Quem tem ação recebe juros fixos."
+                  ],
+                  "leituras": [
+                    "Compra de ações por R$ 640. A posição chegou a valer R$ 720, foi vendida por R$ 610 e gerou R$ 48 em dividendos. Os custos totais foram R$ 8. Ignore impostos. Valor inicial, 0 reais. Compra, menos 640 reais. Máxima, mais 720 reais. Dividendos, mais 48 reais. Custos, menos 8 reais. Venda, mais 610 reais.",
+                    "Opção 1. As cotações variam e a distribuição pode mudar. Opção 2. A máxima será paga de novo. Opção 3. Quem tem ação recebe juros fixos."
+                  ],
+                  "previsao": {
+                    "pergunta": "O resultado final foi positivo?",
+                    "opcoes": ["Não", "Sim"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se os dividendos tivessem sido de R$ 24, qual seria o prejuízo em reais? Informe o tamanho da perda como valor positivo.",
+                    "unidade": "R$",
+                    "modelo": "Perda = compra + custos − venda − dividendos."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 23,
+                  "inicio": [[0, 2, 3, 4]],
+                  "fim": 0,
+                  "previsao": 1,
+                  "revisao": 1400,
+                  "variacao": "Teste a sua perda: some a venda, os dividendos novos e a perda. Deve dar a compra mais os custos.",
+                  "ajuste": "Confira linha por linha: em que data cada valor marcado entrou ou saiu do caixa?",
+                  "tente": "Diferencie um resultado observado de uma promessa contratual.",
+                  "explanation": "O ganho inicial é R$ 610 mais R$ 48 menos R$ 648, ou R$ 10. Com dividendos de R$ 24, o resultado é negativo em R$ 14. A máxima não entrou em nenhuma venda."
+                }
+              },
+              "desafio": "O preço de venda supera o de compra. Que fluxos ainda faltam para calcular o resultado líquido do caso?",
+              "percursoRealizador": "2-12"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Carteira com 60% em A, que sobe 10%, e 40% em B, que cai 15%. No quadro, quatro instrumentos da bolsa. Toque numa peça e depois no espaço dela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Distinga os instrumentos negociados na bolsa.",
+                "hints": [
+                  "Separe o certificado dos três fundos. Nos fundos, observe o objetivo de cada um.",
+                  "Com os pesos novos, quanto cada ação contribui? Some com os sinais.",
+                  "Compare as proporções investidas em cada ativo."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 24,
+                  "depois": "O que explica o resultado diferente se as taxas de A e B foram mantidas?",
+                  "apoio": "Se metade de uma carteira sobe 4% e metade cai 2%, as contribuições são mais dois e menos um ponto percentual. O resultado é alta de 1%.",
+                  "titulo": "O índice e a composição",
+                  "consulta": "Uma carteira didática tem 60% em A e 40% em B. A sobe 10% e B cai 15%. Ignore custos e mudanças de peso durante o período. A B3 é a bolsa e o Ibovespa é um índice.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["BDR", "Fiagro", "ETF de índice", "FII"],
+                    "alvos": [
+                      "Fundo que replica um índice",
+                      "Fundo imobiliário",
+                      "Cadeias do agronegócio",
+                      "Certificado de ativo exterior"
+                    ]
+                  },
+                  "respostas": [
+                    "A bolsa compensou a perda.",
+                    "O ativo em alta ganhou peso e o ativo em queda perdeu peso.",
+                    "O índice garante rentabilidade."
+                  ],
+                  "leituras": [
+                    "Uma carteira didática tem 60% em A e 40% em B. A sobe 10% e B cai 15%. Ignore custos e mudanças de peso durante o período. A B3 é a bolsa e o Ibovespa é um índice. Destinos. Fundo que replica um índice, Fundo imobiliário, Cadeias do agronegócio, Certificado de ativo exterior. Peças. BDR, Fiagro, ETF de índice, FII.",
+                    "Opção 1. A bolsa compensou a perda. Opção 2. O ativo em alta ganhou peso e o ativo em queda perdeu peso. Opção 3. O índice garante rentabilidade."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual é o movimento da carteira?",
+                    "opcoes": ["Sobe", "Cai", "Fica estável"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se os pesos iniciais passarem a 80% em A e 20% em B, qual será o retorno da carteira em %?",
+                    "unidade": "%",
+                    "modelo": "Retorno em % = peso decimal de A × 10 − peso decimal de B × 15."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 24,
+                  "inicio": [[2, 3, 1, 0]],
+                  "fim": 1,
+                  "previsao": 2,
+                  "revisao": 500,
+                  "variacao": "Teste o seu resultado: ele precisa ficar entre a alta de A e a queda de B, mais perto da que tem mais peso.",
+                  "ajuste": "Confira cada peça pelo que ela guarda, não pelo nome parecido.",
+                  "tente": "Compare as proporções investidas em cada ativo.",
+                  "explanation": "No primeiro cenário as contribuições são de mais seis e menos seis pontos percentuais. No segundo, oito menos três dão 5%. Um índice segue os pesos previstos em sua metodologia."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Peso de cada ativo",
+              "rever": "Observe quanto cada saldo contribui para o total.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Comece com os R$ 400 em A e escolha variações diferentes para A e B. Reparta o capital entre os dois, mantendo as duas variações.",
+                "hints": ["Observe quanto cada saldo contribui para o total."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-1-12-3",
+                  "band": "realizador",
+                  "title": "Peso de cada ativo",
+                  "goal": "Comece com os R$ 400 em A e escolha variações diferentes para A e B. Reparta o capital entre os dois, mantendo as duas variações.",
+                  "help": "Observe quanto cada saldo contribui para o total.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "A divisão garante ganho?",
+                      "choices": [
+                        "Não, o resultado depende dos pesos e das variações",
+                        "Sim, basta ter dois ativos"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Primeira medida",
+                      "app": "Laboratório",
+                      "say": "Comece com os R$ 400 em A e escolha variações diferentes para A e B. Use Registrar versão.",
+                      "tip": "Observe quanto cada saldo contribui para o total.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste de comparação",
+                      "app": "Laboratório",
+                      "say": "Reparta o capital entre os dois, mantendo as duas variações. Registre a nova versão.",
+                      "tip": "Observe quanto cada saldo contribui para o total.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar a diferença",
+                      "app": "Laboratório",
+                      "say": "Abra Minhas versões. Compare os resultados, escolha ou escreva uma explicação e use Salvar explicação.",
+                      "tip": "Observe quanto cada saldo contribui para o total.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Responda à pergunta com base nas duas versões.",
+                      "tip": "Observe quanto cada saldo contribui para o total.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "carteira",
+                  "comparacaoOrientada": true
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-1-12-3",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "Observe quanto cada saldo contribui para o total."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Compare as versões e salve sua explicação."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Não, o resultado depende dos pesos e das variações"],
+                      "hint": "Observe quanto cada saldo contribui para o total."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[400,-10,5]"],
+                    ["investigar", "[200,-10,5]"],
+                    ["revisarLab", "V1 → V2 · Não, o resultado depende dos pesos e das variações"],
+                    ["campo:fim", "Não, o resultado depende dos pesos e das variações"]
+                  ],
+                  "explanation": "Não, o resultado depende dos pesos e das variações. Observe quanto cada saldo contribui para o total."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Cotação e caixa em dias distintos",
+              "rever": "No exemplo, o preço fica parado entre os dias 2 e 3. O dividendo é separado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Acompanhe a queda no dia 2. No dia 3 inclua o caixa e deixe metade em ações. O restante tem valor estável.",
+                "hints": [
+                  "No exemplo, o preço fica parado entre os dias 2 e 3. O dividendo é separado."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-1-12-4",
+                  "band": "realizador",
+                  "title": "Cotação e caixa em dias distintos",
+                  "goal": "Acompanhe a queda no dia 2. No dia 3 inclua o caixa e deixe metade em ações. O restante tem valor estável.",
+                  "help": "No exemplo, o preço fica parado entre os dias 2 e 3. O dividendo é separado.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que a variação pesa menos?",
+                      "choices": [
+                        "O dividendo elimina qualquer queda",
+                        "Só parte do capital sofre a oscilação"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "No exemplo, o preço fica parado entre os dias 2 e 3. O dividendo é separado.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Acompanhe a queda no dia 2. No dia 3 inclua o caixa e deixe metade em ações. O restante tem valor estável. Salve a revisão.",
+                      "tip": "No exemplo, o preço fica parado entre os dias 2 e 3. O dividendo é separado.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Por que a variação pesa menos?",
+                      "tip": "No exemplo, o preço fica parado entre os dias 2 e 3. O dividendo é separado.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "carteiraTurno"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-1-12-4",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "No exemplo, o preço fica parado entre os dias 2 e 3. O dividendo é separado."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Só parte do capital sofre a oscilação"],
+                      "hint": "No exemplo, o preço fica parado entre os dias 2 e 3. O dividendo é separado."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[100,0,0],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[50,2,1],\"texto\":\"\"}"],
+                    ["campo:fim", "Só parte do capital sofre a oscilação"]
+                  ],
+                  "explanation": "Só parte do capital sofre a oscilação. No exemplo, o preço fica parado entre os dias 2 e 3. O dividendo é separado."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Emprestar e ser sócio são papéis diferentes",
+      "objective": "Distinguir credor e sócio, reconstruir o caixa de uma ação só com o dinheiro que passou de mão, incluir dividendos e custos e calcular o retorno.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Bolsa, índices e diferentes fundos",
+      "objective": "Distinguir a bolsa, lugar de negociação, do índice, que resume uma carteira, calcular a variação de uma carteira pelos pesos e reconhecer ETF, FII, Fiagro e BDR pela sua função.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Conferir o retorno de uma posição e analisar a contribuição de cada componente de um índice.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2", "faca-voce-explorar", "faca-voce-aplicar"]
+}

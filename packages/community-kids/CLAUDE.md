@@ -207,7 +207,7 @@ lugar do servidor (sem login, backend nem dados de alunos).
 
 Atalhos `api/criacoes/modelos-do-molda` e `api/criacoes/ideias-do-pensa` (GET, `.../tirados` POST e
 `.../[markId]/resolver` POST), sobre `createStudioGameMarksRoutes({..., tool})`. O
-`hiddenCreationIds` (`server/hidden-creations.ts`) lê as marcas das quatro ferramentas, então os
+`hiddenCreationIds` (`server/hidden-creations.ts`) lê as marcas das cinco ferramentas com criações, então os
 modelos tirados também saem do Início, do Criar e do acervo pelo `listOwnCreationIndex`; as ideias
 tiradas saem pelo `boardRead` (`lib/home-data-read.ts`, que lê `/members/pensa-idea-marks` junto da
 lista dos quadros; falha = nada escondido).
@@ -486,10 +486,15 @@ Canvas D4LynS8T4XhUbqWrAtQAgj; a cópia (geradores e uma foto por prancha) fica 
 ## Criar e Minhas criações, nas sete faixas (25/12/2026)
 
 - Uma tela só, `components/kids/criar/`: `criar.tsx` (a ordem da página), `continuar.tsx`,
-  `escolhas.tsx` (as quatro ferramentas), `minhas-criacoes.tsx`, `todas.tsx` (`/criar/acervo` do
+  `escolhas.tsx` (as seis entradas), `minhas-criacoes.tsx`, `todas.tsx` (`/criar/acervo` do
   Explorador), `por-ferramenta.tsx` (do Visionário em diante e `/criar/acervo` do Construtor ao
   Arquiteto), `orientacao.tsx`, `oficinas.tsx`. As cores, os verbos e as frases de cada ferramenta
   ficam em `ferramentas.ts`; a página (`app/(app)/criar/page.tsx`) só lê os dados.
+- **Sonora e Meu Computador** (29/12/2026) vêm no fim e abrem para todo perfil com faixa (não são
+  `CreativeToolId`: não têm licença própria). O Sonora tem criações, então entra em Minhas criações, no
+  filtro e em "Ver por ferramenta"; o Meu Computador é só o cartão e o menu. A tabela única de quem tem
+  índice na conta e do endereço de cada criação é `lib/ferramentas-do-criar.ts`
+  (`/sonora?musica=<id>` abre direto na música).
 - **O amarelo é o Continuar** (a criação mais recente que abre). Sem ela, é "Novo projeto" ou "Nova
   criação"; a Faísca e o Explorador não têm botão de novo: as escolhas já são.
 - O que muda pela faixa: a Faísca e o Explorador escolhem pelo verbo, em blocos grandes; o Construtor e
@@ -5115,8 +5120,37 @@ elas dividem em `convivio/`. A faixa vem de `useFaixa()` dentro da tela.
 
 ## As galerias das ferramentas (25/12/2026)
 
-- Estúdio, Pinta, Molda e Pensa usam a mesma `Galeria` de `@sistemazero/ui/kids/galeria`, nas sete faixas. O
+- Estúdio, Pinta, Molda, Pensa e Sonora usam a mesma `Galeria` de `@sistemazero/ui/kids/galeria`, nas sete faixas. O
   que muda por ferramenta e por faixa está em `ui/src/kids/galeria/assunto.ts`; o CSS, em `pecas.css`.
 - `server/voz-do-nome.ts`: o "Falar" do nome segue a escolha da família. Nome de criação só é lido pela voz do
   aparelho; a voz do Zappy, só em frases fixas.
-- Prova: `node tests/galerias-de-verdade-browser.mjs [--fotos] [--so=pinta] [--faixa=faisca]`, em 1280, 768 e 390.
+- Prova: `node tests/galerias-de-verdade-browser.mjs [--fotos] [--so=pinta] [--faixa=faisca]`, em 1280, 768 e 390. A do Sonora está em
+  `tests/sonora-browser.mjs`, e o editor dele, em "O Sonora" do CLAUDE.md do member-shell.
+
+## Arquivos públicos dos mapas de Computação (29/12/2026)
+
+O Kids usa a mesma URL no preload e no quadro. No Railway, só os JSON públicos com a revisão
+do próprio build na URL recebem cache imutável. Uma URL sem revisão ou de outra versão continua
+sujeita a revalidação. A página, o acervo autorizado, as licenças e o progresso ficam fora da regra.
+
+Na Faísca, a v2 reúne os cinco retratos em uma única moldura. O gerador confere a igualdade das
+imagens dos três níveis e mantém os arquivos v1 para as abas anteriores. Uma mudança na arte
+exclusiva de um nível exige separar os recursos antes de publicar. A prova fica em
+`tests/bibliotecas/pacotes-computacao.test.ts` e `tests/bibliotecas/ler-pacotes.test.ts`.
+
+### Desafio final pela trilha (29/12/2026)
+
+Quando a etapa contém a biblioteca correspondente com uma única atividade e o total
+confere, `itemHref` já usa `libraryActivityHref` com a revisão publicada e a origem da
+trilha. Isso evita baixar uma página de mapa só para redirecionar e permite adiantar
+a ficha e o histórico no clique. A rota antiga continua válida para links salvos e
+para listas incompletas. A ficha ainda resolve a biblioteca pela revisão no Members
+e confere a licença antes de oferecer o início. Abrir o link não cria tentativa.
+
+### Orientação da trilha no Construtor e no Inventor (29/12/2026)
+
+Em **Como fazer**, procure por **Como aprender nesta trilha**. A dica
+`aprender-na-trilha` em `src/lib/dicas-de-uso.ts` reutiliza o título e os três passos de
+`kidsLearningGuidance` da faixa. A busca considera as dicas mesmo sem tutoriais publicados.
+O texto fica na ajuda. O caminho da trilha e a liberdade de escolher etapas permanecem iguais.
+A cobertura fica em `tests/como-fazer.test.tsx` e `tests/trilha.test.tsx`.

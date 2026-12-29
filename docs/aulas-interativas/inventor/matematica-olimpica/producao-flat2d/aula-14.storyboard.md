@@ -1,6 +1,6 @@
-# Aula 14 · Contagem em etapas e por casos
+# Aula 14 · Combinações com um par proibido
 
-Contar todos os pares de duas listas como as casas de uma tabela, linhas vezes colunas, tirar só o par proibido e explicar por que a tabela não repete nem esquece nenhum par. · Faça você: Toque num símbolo para testar cada moldura. A casa do cadeado é proibida. Aposta antes de começar: 5 símbolos e 4 molduras: há mais de 9 pares? Depois, outro caso: Agora outra tabela, também com um par proibido. Toque num símbolo para testar. · Plano do jogo: Todos os pares · Tirar o proibido · Contar · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Contar todos os pares de duas listas como as casas de uma tabela, linhas vezes colunas, tirar só o par proibido e explicar por que a tabela não repete nem esquece nenhum par. · Faça você: Toque num símbolo para testar cada moldura. A casa do cadeado é proibida. Aposta antes de começar: Com 5 símbolos, 4 molduras e um par proibido, há mais de 9 pares possíveis? Depois, outro caso: Agora outra tabela, também com um par proibido. Toque num símbolo para testar. · Plano do jogo: Todos os pares · Tirar o proibido · Contar · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/14-contagem-casos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -17,7 +17,7 @@ Duração estimada: 75 s (pela fala, com as pausas) · Elenco: Helena, Debinha I
 | 5 | “Cada camiseta vai com quatro shorts, e são três camisetas: três vezes quatro, doze casas.” | detalhe | Cada linha ganha o rótulo 4; ao lado, 3 × 4 = 12, com “linhas” embaixo do 3 e “colunas” embaixo do 4. | só a voz da Helena | tabela | notação com significado |
 | 6 | “Conte todos os pares numa tabela e depois tire o proibido: ele é uma casa só, a do cadeado.” | detalhe | A casa camiseta azul com short azul ganha o cadeado e fica cinza; 12 − 1 = 11 aparece embaixo. | só a voz da Helena | outras casas | mostrar o resultado |
 | 7 | “A tabela também é uma prova: cada uniforme tem uma casa só, então nenhum é contado duas vezes, e nenhum fica de fora.” | medio | Helena de volta; atrás dela, a tabela inteira com o cadeado. | Helena `apresentar` (satisfeita) | tabela | nomear a ideia |
-| 8 | “Aponte na tela a linha da camiseta rosa e conte em voz alta quantos uniformes ela faz.” | detalhe | A tabela parada, com o cadeado. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+| 8 | “Aponte na tela a linha da camiseta rosa e conte quantos uniformes ela faz.” | detalhe | A tabela parada, com o cadeado. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
 
 **Último quadro:** a tabela de três camisetas por quatro shorts com a casa do cadeado, enquanto quem assiste aponta uma linha e conta as casas dela.
 
@@ -45,7 +45,7 @@ Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-14-conferir · Olho no raciocínio: somar não faz pares
 
-Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-do-dede-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-do-dede-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 4 | “Três mais quatro conta as peças que ele desenhou, e não os visuais.” | detalhe | As 7 peças soltas aparecem enfileiradas; depois uma linha liga um boné a uma jaqueta e forma um avatar. | só a voz da Helena | balão | explicar o engano |
 | 5 | “Cada boné vai com as quatro jaquetas: são três linhas de quatro, doze visuais.” | detalhe | Uma tabela de 3 linhas e 4 colunas se enche de avatares, uma linha de cada vez; embaixo, 3 × 4 = 12. | só a voz da Helena | peças | contar junto |
 | 6 | “A Debinha gostou: com doze visuais, quase ninguém da turma vai ficar igual.” | conjunto | O balão do Dedé some; ele corrige a mensagem no grupo; Debinha faz sinal de positivo. | Helena `apresentar` (satisfeita); Dedé `surpresa`; Debinha `comemorar` | notebook | mostrar o resultado |
-| 7 | “Explique em voz alta, como se fosse para o Dedé, por que juntar boné com jaqueta é multiplicar, e não somar.” | medio | A cena parada na tabela de avatares. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 7 | “Como você explicaria ao Dedé por que juntar boné com jaqueta é multiplicar, e não somar?” | medio | A cena parada na tabela de avatares. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “Três bonés mais quatro jaquetas: sete visuais diferentes para o avatar!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

@@ -4,6 +4,8 @@ import { PecasDoKids } from '@sistemazero/ui/kids'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { capaEmDados } from '../../../member-shell/src/components/sonora/capa'
+import { musicasProntas } from '../../../member-shell/src/components/sonora/prontas'
 import { Criar } from '../../src/components/kids/criar/criar'
 import { type Escolha, ORDEM } from '../../src/components/kids/criar/ferramentas'
 import { CriacoesDasOficinas } from '../../src/components/kids/criar/oficinas'
@@ -34,7 +36,11 @@ const pedida = params.get('faixa')
 const faixa: AgeBand = pedida && isAgeBand(pedida) ? pedida : 'explorador'
 const lugar = AGE_BANDS.indexOf(faixa)
 const EU = '00000000-0000-4000-8000-0000000000aa'
-const arte = (nome: string | null) => nome && `/ilustra/explorador/${nome}.svg`
+const MUSICAS = musicasProntas('explorador')
+const arte = (nome: string | null) => {
+  const musica = MUSICAS.find((item) => item.nome === nome)
+  return musica ? capaEmDados(musica) : nome && `/ilustra/explorador/${nome}.svg`
+}
 
 const DIA = 86_400_000
 const CRIACOES = (
@@ -43,7 +49,7 @@ const CRIACOES = (
     ['estudio-completo', 'O gato na praia', 'v-palco', '/estudio?projeto=2'],
     ['molda', 'casinha', 'm-casa', '/molda?criacao=3'],
     ['pensa', 'O sapo e o robô', 'p-sapo', '/pensa?quadro=4'],
-    ['estudio-completo', 'Peixe veloz', 'c-peixe', '/estudio?projeto=5'],
+    ['sonora', 'Festa na lua', 'Festa na lua', '/sonora?musica=5'],
     ['pinta', 'fantasminha', 'd-fantasma', '/pinta?desenho=6'],
     ['molda', 'foguete-vermelho', 'm-foguete', '/molda?criacao=7'],
     ['pensa', 'Festa dos peixes que moram no fundo do mar', null, '/pensa?quadro=8'],
@@ -73,7 +79,9 @@ const FECHADAS: Partial<Record<Escolha['id'], Escolha['estado']>> = {
   pensa: 'falhou',
 }
 const naOrdem =
-  faixa === 'faisca' ? (['pinta', 'molda', 'estudio-completo', 'pensa'] as const) : ORDEM
+  faixa === 'faisca'
+    ? (['pinta', 'molda', 'estudio-completo', 'pensa', 'sonora', 'meu-computador'] as const)
+    : ORDEM
 const escolhas = naOrdem
   .map((id): Escolha => ({ id, estado: (cena === 'fechada' && FECHADAS[id]) || 'abre' }))
   .filter(({ estado }) => estado !== 'acesso' || !(faixa === 'construtor' || faixa === 'inventor'))
@@ -129,6 +137,12 @@ const porFerramenta: CriacoesPorFerramenta = {
               ['O sapo', 'p-sapo'],
               ['Sem figura', null],
             ]),
+    },
+    {
+      id: 'sonora',
+      abre: true,
+      cursor: null,
+      itens: curtas(MUSICAS.slice(0, 4).map(({ nome }) => [nome, nome] as const)),
     },
   ],
   planos:

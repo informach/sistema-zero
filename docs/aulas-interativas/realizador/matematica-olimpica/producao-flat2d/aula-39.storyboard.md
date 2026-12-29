@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/39-logica-n2.roteiro.md). As
 
 ## Clipe video-39-ideia · Quando a regra vale para todos
 
-Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, Débora `debora-trabalho`
+Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, Débora `debora-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, Débora 
 | 7 | “Três caminhos: ela recebe, porque a regra vale para todo morador com animal cadastrado; não dá para saber sem ver a etiqueta; ou ver se o gato é bravo.” | detalhe | Na área Caminhos, três cartões: “Recebe: a regra vale para todos”, “Só vendo a etiqueta”, “O gato é bravo?”. | só a voz da Helena | situação | mostrar os caminhos |
 | 8 | “Qual caminho dá uma conclusão garantida?” | detalhe | Os três cartões parados; a área Razão vazia, tracejada. **pausa de 3 s** | Helena `escuta` (curiosa); Débora `pensar` | tudo | decidir |
 | 9 | “O primeiro.” | detalhe | Na área Razão: “a regra cobre todos, e ela é um deles”; o cartão “Só vendo a etiqueta” ganha o rótulo “confirma, não deduz”. | Helena `apresentar` (satisfeita); Débora `repouso` | caminhos | justificar a escolha |
-| 10 | “Diga em voz alta a conclusão garantida: todo boleto vencido gera multa, e o boleto da internet venceu.” | medio | Volta ao quadro de decisão completo, parado, com A → B ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
+| 10 | “Identifique a conclusão garantida: todo boleto vencido gera multa, e o boleto da internet venceu.” | medio | Volta ao quadro de decisão completo, parado, com A → B ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão da etiqueta do elevador, com os três caminhos e a razão, parado, enquanto quem assiste diz a conclusão sobre o boleto vencido.
 
@@ -47,7 +47,7 @@ Duração estimada: 98 s (pela fala, com as pausas) · Elenco: Helena, André, D
 
 ## Clipe video-39-conferir · Conferir a solução: o crachá da portaria
 
-Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 3 | “Procure a linha que ninguém garantiu.” | detalhe | Nada se mexe; as quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); André `repouso`; Débora `pensar` | tudo | procurar a linha |
 | 4 | “A linha três é a volta da regra.” | detalhe | Ao lado da linha 3, um crachá de professora, com um X sobre “quem tem crachá é aluno”; a linha 3 ganha contorno e o rótulo “a volta”. | Helena `apresentar` (atencao); André `pensar`; Débora `repouso` | linhas 1, 2 e 4 | explicar sem julgar e nomear a condição |
 | 5 | “O André reescreveu a linha três: ter crachá não garante ser aluno; confiro o nome na lista do simulado.” | conjunto | André risca a linha 3 e escreve “Crachá não garante: conferir na lista.”; Débora confere. | Helena `apresentar` (satisfeita); André `apontar-d`; Débora `repouso` | lista | reescrever com a condição |
-| 6 | “Diga em voz alta o que a regra todo aluno matriculado tem crachá garante, e o que ela não garante.” | medio | A solução reescrita parada, com o crachá ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 6 | “Identifique o que a regra todo aluno matriculado tem crachá garante, e o que ela não garante.” | medio | A solução reescrita parada, com o crachá ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução do André com a linha três reescrita, parada, enquanto quem assiste diz o que a regra garante e o que não garante.
 

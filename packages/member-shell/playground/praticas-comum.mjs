@@ -20,6 +20,7 @@ export const rodadasDa = async (cx, base, pratica) => {
           c.apps.length === 1 && (oficina ? typeof c.workshop === 'object' : !!c.typing),
       ).map((m) => ({
         faixa: m.config.band,
+        nivel: m.config.typing?.level,
         m: m.arquivo,
         a: m.chave,
         r: m.rodada,

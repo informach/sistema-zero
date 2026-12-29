@@ -3,6 +3,7 @@ import { defineConfig, devices } from '@playwright/test'
 const port = Number(process.env.PINTA_E2E_PORT ?? 5294)
 const outputDirectory = process.env.PINTA_SCENES_OUTPUT_DIR ?? './.cache/pinta-scenes-results'
 export default defineConfig({
+  captureGitInfo: { diff: false },
   testDir: './e2e',
   testMatch: '*-scenes.flow.ts',
   outputDir: outputDirectory,

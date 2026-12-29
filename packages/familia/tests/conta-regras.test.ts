@@ -54,8 +54,8 @@ describe('a Conta da Mesa da família', () => {
       kind: 'respostas',
       emOrdem: true,
       escolhidas: [
-        { purpose: 'acompanhar', rotulo: 'Acompanhar uma criança' },
-        { purpose: 'criar', rotulo: 'Criar jogos eu mesmo' },
+        { purpose: 'acompanhar', rotulo: 'Acompanhar no Kids' },
+        { purpose: 'criar', rotulo: 'Criar um projeto' },
       ],
       outras: [{ purpose: 'aprender', rotulo: 'Aprender para mim' }],
     })

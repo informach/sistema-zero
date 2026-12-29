@@ -1,0 +1,477 @@
+{
+  "versao": 1,
+  "cenario": "pulso-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-visionario",
+      "x": 1576,
+      "y": 369,
+      "escala": 0.73
+    },
+    {
+      "id": "debinha-visionario",
+      "x": 1801,
+      "y": 416,
+      "escala": 0.69
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "pulso-09-2-00",
+      "id": "pulso-09-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "Ele testou em 32 comentários: 20 sem gíria e 12 cheios de gíria.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-09-2-01",
+      "id": "pulso-09-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Ele testou em 32 comentários: 20 sem gíria e 12 cheios de gíria.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Sem gíria, acertou 19; com gíria, 9.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-09-2-02",
+      "id": "pulso-09-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Sem gíria, acertou 19; com gíria, 9.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "No total, 28 de 32, quase 90%.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-09-2-03",
+      "id": "pulso-09-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "No total, 28 de 32, quase 90%.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Com gíria, qual foi a taxa de acerto?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-09-2-04",
+      "id": "pulso-09-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Com gíria, qual foi a taxa de acerto?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "75%: 9 de 12.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-09-2-05",
+      "id": "pulso-09-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "75%: 9 de 12.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o desempenho de um modelo se olha grupo por grupo,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-09-2-06",
+      "id": "pulso-09-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o desempenho de um modelo se olha grupo por grupo,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Vou testar de novo com os comentários do treino.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-09-2-07",
+      "id": "pulso-09-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Por que usar comentários que o modelo já viu no treino daria uma nota boa demais?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Se o aplicativo só foi testado na rede mais rápida, falta observar as outras conexões",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-09-2-08",
+      "id": "pulso-09-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Se o aplicativo só foi testado na rede mais rápida, falta observar as outras conexões",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Neste modelo simples, uma mensagem vira um número",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-09-2-09",
+      "id": "pulso-09-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Neste modelo simples, uma mensagem vira um número",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-09-2-10",
+      "id": "pulso-09-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "pulso-09-2-02",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Sem gíria, acertou 19; com gíria, 9.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "No total, 28 de 32, quase 90%.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-09-2-04",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Com gíria, qual foi a taxa de acerto?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "75%: 9 de 12.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-09-2-05",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "75%: 9 de 12.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o desempenho de um modelo se olha grupo por grupo,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "dede-visionario",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Vou testar de novo com os comentários do treino.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por que usar comentários que o modelo já viu no treino daria uma nota boa demais?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "dede-visionario"
+          ],
+          "dx": -1198.9041095890411,
+          "dy": -369.4794520547945,
+          "escala": 1.36986301369863
+        },
+        {
+          "ids": [
+            "helena",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-09-2-08",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Se o aplicativo só foi testado na rede mais rápida, falta observar as outras conexões",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Neste modelo simples, uma mensagem vira um número",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-09-2-09",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Neste modelo simples, uma mensagem vira um número",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "o desempenho de um modelo se olha grupo por grupo,",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Com gíria, qual foi a taxa de acerto? Pode responder falando ou escrever no caderno da atividade.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "dede-visionario",
+      "em": {
+        "fala": "Vou testar de novo com os comentários do treino.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que usar comentários que o modelo já viu no treino daria uma nota boa demais?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O placar por grupo",
+      "ilustracao": "pulso-09-2-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-visionario",
+      "fala": "Vou testar de novo com os comentários do treino.",
+      "tomada": "fala-3987b0a2242727249df3f8ae"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

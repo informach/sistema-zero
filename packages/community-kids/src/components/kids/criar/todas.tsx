@@ -8,15 +8,14 @@ import { useState } from 'react'
 import {
   type AcervoDoExplorador,
   type CriacaoDoAcervo,
-  FERRAMENTAS_DO_ACERVO,
   itensDaPagina,
   PaginaDoAcervo,
-  type RotaDoAcervo,
   somarAoAcervo,
 } from '@/lib/acervo-explorador'
+import { COM_INDICE_NA_CONTA, type RotaDoIndice } from '@/lib/ferramentas-do-criar'
 import { NaoAbriu } from '../moldura/nao-abriu'
 import { CartaoDaCriacao } from './cartao-da-criacao'
-import { FERRAMENTA, ORDEM } from './ferramentas'
+import { COM_CRIACOES, FERRAMENTA } from './ferramentas'
 import {
   FaltouUmaParte,
   type FiltroDeFerramenta,
@@ -26,10 +25,10 @@ import {
 
 const PASSO = 6
 const rotaDe = (id: FiltroDeFerramenta) =>
-  FERRAMENTAS_DO_ACERVO.find((item) => item.id === id)?.rota ?? null
+  COM_INDICE_NA_CONTA.find((item) => item.id === id)?.rota ?? null
 
 /**
- * Minhas criações, inteiras: as quatro ferramentas juntas, com o filtro. "Ver mais" mostra o que já
+ * Minhas criações, inteiras: todas as ferramentas juntas, com o filtro. "Ver mais" mostra o que já
  * veio e, acabando, pede a próxima página à conta.
  */
 export function TodasAsCriacoes({
@@ -47,7 +46,7 @@ export function TodasAsCriacoes({
   const [faltou, setFaltou] = useState(false)
 
   const escolhidos = filtro === 'todas' ? itens : itens.filter((item) => item.ferramenta === filtro)
-  const faltaPedir = (Object.keys(cursores) as RotaDoAcervo[]).filter(
+  const faltaPedir = (Object.keys(cursores) as RotaDoIndice[]).filter(
     (rota) => filtro === 'todas' || rotaDe(filtro) === rota,
   )
 
@@ -75,7 +74,7 @@ export function TodasAsCriacoes({
     const proximos = { ...cursores }
     for (const { rota, pagina } of respostas) {
       if (!pagina) continue
-      const id = FERRAMENTAS_DO_ACERVO.find((item) => item.rota === rota)?.id
+      const id = COM_INDICE_NA_CONTA.find((item) => item.rota === rota)?.id
       const abre = itens.some((item) => item.ferramenta === id && item.href !== null)
       lista = somarAoAcervo(
         lista,
@@ -102,7 +101,7 @@ export function TodasAsCriacoes({
         />
       )
     const titulo = 'Suas criações vão ficar aqui'
-    const frase = 'Jogo, desenho, modelo ou ideia: tudo fica guardado.'
+    const frase = 'Jogo, desenho, modelo, ideia ou música: tudo fica guardado.'
     return (
       <Recado
         daPagina
@@ -122,7 +121,7 @@ export function TodasAsCriacoes({
   return (
     <>
       <FiltroPorFerramenta
-        presentes={ORDEM}
+        presentes={COM_CRIACOES}
         aberta={filtro}
         onAbrir={(id) => {
           setFiltro(id)

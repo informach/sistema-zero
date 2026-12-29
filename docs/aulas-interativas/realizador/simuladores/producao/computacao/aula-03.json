@@ -1,0 +1,387 @@
+{
+  "aula": 3,
+  "titulo": "O saldo de vagas",
+  "manifesto": "cursos/computacao/aula-3.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] Na entrada do estacionamento do mercado, um painel mostra quantas vagas estão livres em cada andar. A conta é uma só: vagas do andar menos carros que estão lá dentro. Quando um carro entra, o número desce; quando sai, sobe. [curious] No térreo cabem 30 carros, e há 26 lá dentro. Quantas vagas livres o painel mostra? Diga o número. [short pause] [pleased, lively voice] Quatro: 30 menos 26. [engaging, energetic, conversational voice] O subsolo é menor, com 18 vagas, e ninguém escreveu outra conta para ele. A mesma regra foi reaproveitada, e só mudaram os números de entrada. Reaproveitar uma solução que funciona economiza trabalho e erro, desde que você entenda o que cada parte faz. [thoughtful] O que precisa ser igual nos dois andares para a mesma regra servir, e o que pode mudar? [short pause] [upbeat, encouraging voice] Para aplicar a regra aos dois turnos, pense no que muda de um turno para o outro.",
+      "cena": {
+        "clipe": "computacao-realizador-a03-p01",
+        "aula": 3,
+        "titulo": "Uma regra, dois tamanhos",
+        "duracaoEstimadaS": 68,
+        "elenco": [
+          "helena"
+        ],
+        "cenario": "estacionamento-do-mercado",
+        "objetos": [
+          "painel-de-vagas",
+          "regra-do-painel",
+          "dois-andares",
+          "turnos-da-oficina"
+        ],
+        "planos": [
+          {
+            "ancora": "Na entrada do estacionamento do mercado,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "vagas do andar menos carros que estão lá dentro.",
+            "plano": "detalhe",
+            "alvo": "regra-do-painel"
+          },
+          {
+            "ancora": "Quando um carro entra, o número desce;",
+            "plano": "detalhe",
+            "alvo": "painel-de-vagas"
+          },
+          {
+            "ancora": "Quantas vagas livres o painel mostra?",
+            "plano": "detalhe",
+            "alvo": "painel-de-vagas"
+          },
+          {
+            "ancora": "Quatro: 30 menos 26.",
+            "plano": "detalhe",
+            "alvo": "painel-de-vagas"
+          },
+          {
+            "ancora": "O subsolo é menor, com 18 vagas,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "só mudaram os números de entrada.",
+            "plano": "detalhe",
+            "alvo": "regra-do-painel"
+          },
+          {
+            "ancora": "O que precisa ser igual nos dois andares para a mesma regra servir,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Para aplicar a regra aos dois turnos, pense no que muda de um turno para o outro.",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na entrada do estacionamento do mercado,",
+            "alvo": "painel-de-vagas",
+            "mecanismo": "aparecer",
+            "detalhe": "Entrada de um estacionamento de mercado: uma cancela e um painel com duas linhas, térreo e subsolo, cada uma com o número de vagas livres ainda apagado"
+          },
+          {
+            "ancora": "Na entrada do estacionamento do mercado,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "vagas do andar menos carros que estão lá dentro.",
+            "alvo": "regra-do-painel",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Ao lado do painel, uma caixa de regra desenhada: um quadrado de vagas, um sinal de menos e um carrinho; um contorno passa pelas três partes"
+          },
+          {
+            "ancora": "vagas do andar menos carros que estão lá dentro.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Quando um carro entra, o número desce;",
+            "alvo": "painel-de-vagas",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Um carro passa pela cancela, e o número do térreo desce um; outro sai, e o número sobe um"
+          },
+          {
+            "ancora": "Quando um carro entra, o número desce;",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Quantas vagas livres o painel mostra? Diga o número.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Quatro: 30 menos 26.",
+            "alvo": "painel-de-vagas",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O número do térreo acende: 4"
+          },
+          {
+            "ancora": "Quatro: 30 menos 26.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O subsolo é menor, com 18 vagas,",
+            "alvo": "dois-andares",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Os dois andares lado a lado, na mesma escala: o térreo maior e o subsolo menor, com a mesma caixa de regra encaixada nos dois"
+          },
+          {
+            "ancora": "O subsolo é menor, com 18 vagas,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "só mudaram os números de entrada.",
+            "alvo": "regra-do-painel",
+            "mecanismo": "copiar",
+            "detalhe": "A caixa de regra fica igual; só as duas entradas, vagas e carros, trocam de valor no subsolo, com o resultado do subsolo ainda escondido"
+          },
+          {
+            "ancora": "só mudaram os números de entrada.",
+            "alvo": "helena",
+            "pose": "apontar-e",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "O que precisa ser igual nos dois andares para a mesma regra servir, e o que pode mudar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 7
+          },
+          {
+            "ancora": "Para aplicar a regra aos dois turnos, pense no que muda de um turno para o outro.",
+            "alvo": "turnos-da-oficina",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, duas salas de tamanhos diferentes, manhã e tarde, com os números escondidos"
+          },
+          {
+            "ancora": "Para aplicar a regra aos dois turnos, pense no que muda de um turno para o outro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "as duas salas da oficina, de tamanhos diferentes, com os números escondidos; Helena olha para quem assiste"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[engaging, energetic, conversational voice] A associação de moradores fretou uma van de 16 lugares para um passeio. A planilha de inscrição tinha uma regra: aceita mais uma pessoa enquanto o número de inscritos for até 16. A Débora cuidou das inscrições, e a planilha aceitou todos os pedidos daquele grupo. [curious] Com 16 inscritos, a regra até 16 deixa entrar mais um? Pense e responda. [short pause] [pleased, lively voice] Deixa, porque 16 ainda está dentro do até 16. A planilha aceitou a décima sétima pessoa, e no dia do passeio faltou um banco. [engaging, energetic, conversational voice] O erro mora no limite, onde a regra muda de resposta. Por isso o primeiro teste de uma regra de vagas é o caso de fronteira: com uma vaga e com nenhuma. [thoughtful] Que inscrições você testaria antes de abrir a planilha para o bairro, e por quê? [short pause]\n\n[engaging, energetic, conversational voice] Primeiro desconto os pedidos das vagas. Quando o saldo chega a zero, bloqueio o próximo pedido. Agora imagine duas pessoas tentando reservar a última vaga ao mesmo tempo. O estoque da tela segue essa mesma lógica. Se duas pessoas leem o mesmo saldo antes de salvar, uma alteração pode apagar a outra. No laboratório vou comparar essa ordem com uma leitura feita depois de salvar a primeira retirada. No fim da atividade, compare as suas duas versões e explique a diferença.\n\n[engaging, energetic, conversational voice] No Estúdio, você tem uma experiência opcional. Monte a regra do saldo uma vez e teste os dois turnos. Observe em que momento a última vaga se esgota.\n\n[upbeat, encouraging voice] Agora é a sua vez: calcule as vagas livres dos turnos e, depois, corrija a regra que aceitava pedido sem vaga.",
+      "cena": {
+        "clipe": "computacao-realizador-a03-p02",
+        "aula": 3,
+        "titulo": "O lugar que não existia",
+        "duracaoEstimadaS": 117,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "cenario": "sede-da-associacao",
+        "objetos": [
+          "van-da-excursao",
+          "regra-ate-16",
+          "casos-de-fronteira",
+          "turnos-da-oficina",
+          "estudio-saldo",
+          "computador-rl-0-3-3"
+        ],
+        "planos": [
+          {
+            "ancora": "A associação de moradores fretou uma van de 16 lugares",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "enquanto o número de inscritos for até 16.",
+            "plano": "detalhe",
+            "alvo": "regra-ate-16"
+          },
+          {
+            "ancora": "a planilha aceitou todos os pedidos daquele grupo.",
+            "plano": "detalhe",
+            "alvo": "regra-ate-16"
+          },
+          {
+            "ancora": "Com 16 inscritos, a regra até 16 deixa entrar mais um?",
+            "plano": "detalhe",
+            "alvo": "regra-ate-16"
+          },
+          {
+            "ancora": "Deixa, porque 16 ainda está dentro do até 16.",
+            "plano": "detalhe",
+            "alvo": "regra-ate-16"
+          },
+          {
+            "ancora": "no dia do passeio faltou um banco.",
+            "plano": "detalhe",
+            "alvo": "van-da-excursao"
+          },
+          {
+            "ancora": "O erro mora no limite,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Que inscrições você testaria antes de abrir a planilha para o bairro,",
+            "plano": "detalhe",
+            "alvo": "casos-de-fronteira"
+          },
+          {
+            "alvo": "computador-rl-0-3-3",
+            "ancora": "Primeiro desconto os pedidos das vagas",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "estudio-saldo",
+            "ancora": "No Estúdio, você tem uma experiência opcional",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A associação de moradores fretou uma van de 16 lugares",
+            "alvo": "van-da-excursao",
+            "mecanismo": "aparecer",
+            "detalhe": "Frente da sede da associação de moradores: uma van estacionada, com dezesseis bancos desenhados em fileiras pela janela, e a Débora com uma prancheta"
+          },
+          {
+            "ancora": "A associação de moradores fretou uma van de 16 lugares",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A associação de moradores fretou uma van de 16 lugares",
+            "alvo": "debora",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "enquanto o número de inscritos for até 16.",
+            "alvo": "regra-ate-16",
+            "mecanismo": "aparecer",
+            "detalhe": "Na planilha do notebook, uma caixa de regra com o rótulo até 16 e um contador de inscritos ao lado"
+          },
+          {
+            "ancora": "enquanto o número de inscritos for até 16.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "a planilha aceitou todos os pedidos daquele grupo.",
+            "alvo": "regra-ate-16",
+            "mecanismo": "contar",
+            "detalhe": "O contador sobe de um em um, e a regra deixa passar cada inscrição com um selo redondo; a Débora acompanha, tranquila"
+          },
+          {
+            "ancora": "a planilha aceitou todos os pedidos daquele grupo.",
+            "alvo": "debora",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Com 16 inscritos, a regra até 16 deixa entrar mais um? Pense e responda.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Com 16 inscritos, a regra até 16 deixa entrar mais um?",
+            "alvo": "debora",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Deixa, porque 16 ainda está dentro do até 16.",
+            "alvo": "regra-ate-16",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O contador passa para 17, e a regra deixa passar; um contorno marca o 16 como fronteira"
+          },
+          {
+            "ancora": "Deixa, porque 16 ainda está dentro do até 16.",
+            "alvo": "helena",
+            "pose": "joinha-cima",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Deixa, porque 16 ainda está dentro do até 16.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "no dia do passeio faltou um banco.",
+            "alvo": "van-da-excursao",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Dentro da van, dezesseis bancos ocupados e uma pessoa de pé no corredor, sem rosto detalhado"
+          },
+          {
+            "ancora": "no dia do passeio faltou um banco.",
+            "alvo": "debora",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "O erro mora no limite,",
+            "alvo": "casos-de-fronteira",
+            "mecanismo": "contar",
+            "detalhe": "A cena vira esquema: uma régua de inscritos de 14 a 17, com o 16 marcado como fronteira; nenhum caso é testado ainda"
+          },
+          {
+            "ancora": "O erro mora no limite,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Que inscrições você testaria antes de abrir a planilha para o bairro,",
+            "alvo": "casos-de-fronteira",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "A régua de 14 a 17 com casas de teste vazias embaixo; as casas pulsam"
+          },
+          {
+            "ancora": "Que inscrições você testaria antes de abrir a planilha para o bairro, e por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 7
+          },
+          {
+            "alvo": "computador-rl-0-3-3",
+            "ancora": "Primeiro desconto os pedidos das vagas",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Usar Registrar versão. Variar o controle do exemplo. Mostrar a segunda medida e a comparação em Minhas versões. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "alvo": "estudio-saldo",
+            "ancora": "No Estúdio, você tem uma experiência opcional",
+            "mecanismo": "aparecer",
+            "detalhe": "Mostrar o projeto da aula, localizar a função saldo e acompanhar os dois testes sem preencher a resposta."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "turnos-da-oficina",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, as duas salas e dois pedidos esperando diante de uma vaga"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "as duas salas e os dois pedidos diante de uma vaga na tela grande; Helena olha para quem assiste"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

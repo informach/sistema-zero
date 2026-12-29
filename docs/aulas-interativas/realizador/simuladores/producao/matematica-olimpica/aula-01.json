@@ -1,0 +1,639 @@
+{
+  "aula": 1,
+  "titulo": "Contar, comparar e transformar quantidades",
+  "manifesto": "cursos/matematica-olimpica/01-contar-e-comparar.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Oi, eu sou a Helena, e este é o curso Matemática olímpica para retomar e avançar: a matemática que você já usa no troco, na medida e na conta de luz, com mais fôlego. [curious] Olímpica, mesmo, para quem só quer acertar o troco? [pleased, lively voice] Boa pergunta, Zappy! Olímpica é pensar com cuidado, e o troco entra. Neste curso você vai retomar o que faz tempo que não usa, escolher e justificar um método e conferir até onde cada resposta vale. [engaging, energetic, conversational voice] Em cada aula, primeiro você assiste, depois aplica a ideia no Faça você, no seu ritmo. [curious] Vamos começar? [upbeat, welcoming voice] No fim do turno, o André fecha o caixa da loja: três notas de cem, oito notas de dez e quatro moedas de um real. [confident, clear, unhurried voice] Se faz tempo que você não pensa nas casas de um número: em trezentos e oitenta e quatro, o três está nas centenas, o oito nas dezenas, o quatro nas unidades. Cada casa vale dez vezes a casa da direita. Na notação, o número é cem vezes a, mais dez vezes b, mais c: a é o algarismo da centena, b, o da dezena, e c, o da unidade. [thoughtful] O gerente pede a etiqueta da prateleira nova: o maior número de três algarismos com as plaquinhas um, quatro e oito. [curious] Por qual casa você começaria? [short pause] [pleased, lively voice] Pela casa que vale mais. O oito na centena vale oitocentos; na dezena, valeria só oitenta. O maior algarismo vai para a esquerda, o menor fica na unidade: oitocentos e quarenta e um. [thoughtful] Vale para qualquer trio, com uma condição: o zero nunca vai na frente, senão o número fica com dois algarismos. No quadro de decisão, dois orçamentos de frete que o André recebeu: um pede nove notas de dez; o outro, uma nota de cem. [engaging, energetic, conversational voice] Os caminhos: contar as notas, e nove é mais que uma; ver quanto vale cada nota; ou ficar com a transportadora de sempre. [curious] Qual caminho responde qual frete custa mais? [short pause] [pleased, lively voice] Ver quanto vale cada nota: nove de dez são noventa, menos que cem. Contar notas compara papéis, não valores; a transportadora de sempre responde outra pergunta. [upbeat, encouraging voice] Identifique o maior número com dois, zero e seis, e onde fica o zero. [short pause] O valor depende da casa.",
+      "cena": {
+        "clipe": "video-1-ideia",
+        "aula": 1,
+        "titulo": "O valor de cada casa",
+        "duracaoEstimadaS": 163,
+        "elenco": [
+          "helena",
+          "andre",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "abertura-do-curso",
+          "notas-do-caixa",
+          "plaquinhas-de-algarismo",
+          "notacao-100a-10b-c",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "Oi, eu sou a Helena, e este é o curso Matemática olímpica para retomar e avançar: a matemática que você já usa no troco, na medida e na conta de luz, com mais fôlego.",
+            "plano": "medio",
+            "alvo": "abertura"
+          },
+          {
+            "ancora": "Vamos começar?",
+            "plano": "conjunto",
+            "alvo": "abertura",
+            "transicao": "iris"
+          },
+          {
+            "ancora": "Se faz tempo que você não pensa nas casas de um número: em trezentos e oitenta e quatro, o três está nas centenas, o oito nas dezenas, o quatro nas unidades.",
+            "plano": "detalhe",
+            "alvo": "notacao"
+          },
+          {
+            "ancora": "No quadro de decisão, dois orçamentos de frete que o André recebeu: um pede nove notas de dez; o outro, uma nota de cem.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Oi, eu sou a Helena, e este é o curso Matemática olímpica para retomar e avançar: a matemática que você já usa no troco, na medida e na conta de luz, com mais fôlego.",
+            "alvo": "abertura",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena de frente, centralizada em plano médio próximo. Ao mencionar o troco, acompanhar duas moedas caindo sobre o balcão."
+          },
+          {
+            "ancora": "Oi, eu sou a Helena, e este é o curso Matemática olímpica para retomar e avançar: a matemática que você já usa no troco, na medida e na conta de luz, com mais fôlego.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Olímpica, mesmo, para quem só quer acertar o troco?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Olímpica, mesmo, para quem só quer acertar o troco?",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "abertura",
+            "mecanismo": "aparecer",
+            "detalhe": "Três desenhos aparecem um de cada vez, quando nomeados: um caderno antigo que se abre; duas setas para caminhos diferentes, uma com um visto; uma resposta com uma régua ao lado marcando até onde ela vale."
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "Em cada aula, primeiro você assiste, depois aplica a ideia no Faça você, no seu ritmo.",
+            "alvo": "abertura",
+            "mecanismo": "aparecer",
+            "detalhe": "Os três desenhos ficam pequenos em fila; ao lado, os dois trechos de vídeo seguidos da tela do Faça você."
+          },
+          {
+            "ancora": "Em cada aula, primeiro você assiste, depois aplica a ideia no Faça você, no seu ritmo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Em cada aula, primeiro você assiste, depois aplica a ideia no Faça você, no seu ritmo.",
+            "alvo": "zappy",
+            "pose": "saudacao"
+          },
+          {
+            "ancora": "Vamos começar?",
+            "alvo": "abertura",
+            "mecanismo": "troca-estado",
+            "detalhe": "A abertura sai da tela; entra a loja de materiais de construção."
+          },
+          {
+            "ancora": "Vamos começar?",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No fim do turno, o André fecha o caixa da loja: três notas de cem, oito notas de dez e quatro moedas de um real.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; André de uniforme atrás do balcão, separando o dinheiro em três montes: notas de cem, notas de dez e moedas de um real. Helena à esquerda."
+          },
+          {
+            "ancora": "No fim do turno, o André fecha o caixa da loja: três notas de cem, oito notas de dez e quatro moedas de um real.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No fim do turno, o André fecha o caixa da loja: três notas de cem, oito notas de dez e quatro moedas de um real.",
+            "alvo": "andre",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Se faz tempo que você não pensa nas casas de um número: em trezentos e oitenta e quatro, o três está nas centenas, o oito nas dezenas, o quatro nas unidades.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Os três montes viram o número 384 escrito grande; sob cada algarismo, o nome da casa: “centenas”, “dezenas”, “unidades”, e setas “×10” da direita para a esquerda."
+          },
+          {
+            "ancora": "Na notação, o número é cem vezes a, mais dez vezes b, mais c: a é o algarismo da centena, b, o da dezena, e c, o da unidade.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo do 384 aparece N = 100a + 10b + c; sob cada letra, o nome escrito: “centena”, “dezena”, “unidade”."
+          },
+          {
+            "ancora": "O gerente pede a etiqueta da prateleira nova: o maior número de três algarismos com as plaquinhas um, quatro e oito.",
+            "alvo": "plaquinhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Três plaquinhas de plástico, 1, 4 e 8, sobre o balcão; acima, três casas vazias da etiqueta."
+          },
+          {
+            "ancora": "O gerente pede a etiqueta da prateleira nova: o maior número de três algarismos com as plaquinhas um, quatro e oito.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "O gerente pede a etiqueta da prateleira nova: o maior número de três algarismos com as plaquinhas um, quatro e oito.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Por qual casa você começaria?",
+            "alvo": "plaquinhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As três casas vazias pulsam; as plaquinhas paradas."
+          },
+          {
+            "ancora": "Por qual casa você começaria?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Por qual casa você começaria?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Pela casa que vale mais.",
+            "alvo": "plaquinhas",
+            "mecanismo": "mover",
+            "detalhe": "O 8 entra na casa das centenas com o rótulo “800”; ao lado, um 8 apagado na dezena com “80”; depois o 4 e o 1: 841."
+          },
+          {
+            "ancora": "Vale para qualquer trio, com uma condição: o zero nunca vai na frente, senão o número fica com dois algarismos.",
+            "alvo": "plaquinhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo, a condição escrita: “zero não vai na centena”."
+          },
+          {
+            "ancora": "No quadro de decisão, dois orçamentos de frete que o André recebeu: um pede nove notas de dez; o outro, uma nota de cem.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão com as três áreas fixas; na área Situação: “Frete A: 9 notas de R$ 10. Frete B: 1 nota de R$ 100. Qual custa mais?”"
+          },
+          {
+            "ancora": "No quadro de decisão, dois orçamentos de frete que o André recebeu: um pede nove notas de dez; o outro, uma nota de cem.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro de decisão, dois orçamentos de frete que o André recebeu: um pede nove notas de dez; o outro, uma nota de cem.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Os caminhos: contar as notas, e nove é mais que uma; ver quanto vale cada nota; ou ficar com a transportadora de sempre.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Caminhos, três cartões: “Contar as notas”, “Ver quanto vale cada nota”, “Ficar com a de sempre”."
+          },
+          {
+            "ancora": "Qual caminho responde qual frete custa mais?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três cartões parados."
+          },
+          {
+            "ancora": "Qual caminho responde qual frete custa mais?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho responde qual frete custa mais?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Ver quanto vale cada nota: nove de dez são noventa, menos que cem.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "O cartão do meio ganha um visto; na área Razão: “O valor depende da nota (da casa), não de quantas são.”"
+          },
+          {
+            "ancora": "Ver quanto vale cada nota: nove de dez são noventa, menos que cem.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Ver quanto vale cada nota: nove de dez são noventa, menos que cem.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique o maior número com dois, zero e seis, e onde fica o zero.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique o maior número com dois, zero e seis, e onde fica o zero.",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão com os dois fretes, os três caminhos e a razão, parados, enquanto quem assiste monta o maior número com dois, zero e seis"
+      },
+      "bloco": "video-1-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Débora passa na loja para comprar tinta e encontra o André trocando uma plaquinha da etiqueta: oitocentos e quarenta e um vai mudar, porque o fornecedor mandou um cinco no lugar do quatro. [engaging, energetic, conversational voice] O André remonta tudo: oito, cinco e um dão oitocentos e cinquenta e um. Faz a conta: dez a mais. A Débora não remonta. O quatro estava na dezena, e cada unidade a mais na dezena vale dez: se b vira b mais um, o número cresce dez. [curious] E se a plaquinha trocada fosse a do um, virando nove? A conta da Débora ainda vale? [short pause] [reassuring, encouraging voice] Assim, não. O nove passa a ser o maior, e as plaquinhas mudam de casa. Remontando, o André chega a novecentos e oitenta e quatro. [pleased, lively voice] Remontar sempre funciona, mas não explica a mudança. A conta pela casa explica e prevê sem remontar, com uma condição: o algarismo vale pela casa em que fica, e a ordem dos cartões decide a casa. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: maior na centena, depois a dezena e ler o número. [engaging, energetic, conversational voice] Os cartões são zero, cinco e sete. [curious] Antes de montar, aposte: com zero, cinco e sete, o maior número passa de setecentos e quarenta? [short pause] [upbeat, encouraging voice] Teste sua previsão na atividade.",
+      "cena": {
+        "clipe": "video-1-ideia-1",
+        "aula": 1,
+        "titulo": "Quanto muda quando um algarismo sobe",
+        "duracaoEstimadaS": 93,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho",
+          "debora": "debora"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "etiqueta-da-prateleira",
+          "plaquinhas-de-algarismo",
+          "notacao-100a-10b-c",
+          "cartao-do-plano",
+          "casas-e-cartoes"
+        ],
+        "planos": [
+          {
+            "ancora": "A Débora passa na loja para comprar tinta e encontra o André trocando uma plaquinha da etiqueta: oitocentos e quarenta e um vai mudar, porque o fornecedor mandou um cinco no lugar do quatro.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O André remonta tudo: oito, cinco e um dão oitocentos e cinquenta e um.",
+            "plano": "comparacao",
+            "alvo": "metodo-do-andre"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Os cartões são zero, cinco e sete.",
+            "plano": "conjunto",
+            "alvo": "casas-e-cartoes"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Débora passa na loja para comprar tinta e encontra o André trocando uma plaquinha da etiqueta: oitocentos e quarenta e um vai mudar, porque o fornecedor mandou um cinco no lugar do quatro.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; André na escada, diante da etiqueta 841 da prateleira; Débora embaixo, com uma lata de tinta. Helena à esquerda."
+          },
+          {
+            "ancora": "A Débora passa na loja para comprar tinta e encontra o André trocando uma plaquinha da etiqueta: oitocentos e quarenta e um vai mudar, porque o fornecedor mandou um cinco no lugar do quatro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Débora passa na loja para comprar tinta e encontra o André trocando uma plaquinha da etiqueta: oitocentos e quarenta e um vai mudar, porque o fornecedor mandou um cinco no lugar do quatro.",
+            "alvo": "andre",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "A Débora passa na loja para comprar tinta e encontra o André trocando uma plaquinha da etiqueta: oitocentos e quarenta e um vai mudar, porque o fornecedor mandou um cinco no lugar do quatro.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O André remonta tudo: oito, cinco e um dão oitocentos e cinquenta e um.",
+            "alvo": "metodo-do-andre",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda do quadro, o método do André: 8, 5, 1 → 851; embaixo, 851 − 841 = 10."
+          },
+          {
+            "ancora": "A Débora não remonta.",
+            "alvo": "metodo-da-debora",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: 100a + 10(b + 1) + c − (100a + 10b + c) = 10, com “b = 4” ao lado."
+          },
+          {
+            "ancora": "E se a plaquinha trocada fosse a do um, virando nove?",
+            "alvo": "metodo-da-debora",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; a plaquinha 1 pisca."
+          },
+          {
+            "ancora": "E se a plaquinha trocada fosse a do um, virando nove? A conta da Débora ainda vale?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se a plaquinha trocada fosse a do um, virando nove?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se a plaquinha trocada fosse a do um, virando nove?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Assim, não.",
+            "alvo": "metodo-da-debora",
+            "mecanismo": "troca-estado",
+            "detalhe": "O 1 vira 9; na esquerda, 9, 8, 4 → 984; na direita, a conta “+10” riscada, com a etiqueta “a ordem mudou”."
+          },
+          {
+            "ancora": "Remontar sempre funciona, mas não explica a mudança.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, o rótulo “Sempre funciona”; embaixo da direita, “Prevê pela casa, se a ordem não muda”."
+          },
+          {
+            "ancora": "Remontar sempre funciona, mas não explica a mudança.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Remontar sempre funciona, mas não explica a mudança.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Remontar sempre funciona, mas não explica a mudança.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 1; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Maior na centena”, “Depois a dezena”, “Ler o número”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Os cartões são zero, cinco e sete.",
+            "alvo": "casas-e-cartoes",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: três casas vazias e os cartões 5, 0 e 7 fora delas, aparecendo quando nomeados."
+          },
+          {
+            "ancora": "Os cartões são zero, cinco e sete.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de montar, aposte: com zero, cinco e sete, o maior número passa de setecentos e quarenta?",
+            "alvo": "casas-e-cartoes",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum cartão entra nas casas."
+          },
+          {
+            "ancora": "Antes de montar, aposte: com zero, cinco e sete, o maior número passa de setecentos e quarenta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "três casas vazias e os cartões 5, 0 e 7 fora delas, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-1-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No computador do caixa, o André cadastra os sacos de areia. A regra da loja: o código tem três algarismos diferentes, e areia leva o menor código possível com zero, três e oito. [confident, clear, unhurried voice] Para o menor código, é só pôr os cartões em ordem crescente. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: o menor algarismo vale menos na casa que vale mais. Dois: então a ordem crescente dá o menor, zero, três, oito. Três: o código é zero trinta e oito. Quatro: o menor código é trinta e oito. [curious] Procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] A linha dois usou, sem dizer, que o menor algarismo não é zero. Com o zero na frente, o código fica com dois algarismos, e a regra pede três. [confident, clear, unhurried voice] O menor número de três algarismos põe na frente o menor algarismo diferente de zero, depois o zero, depois o que sobrou: trezentos e oito. [pleased, lively voice] O André reescreveu a linha dois: em ordem crescente, mas com o menor algarismo diferente de zero na frente. [upbeat, encouraging voice] Identifique o menor número de três algarismos com zero, quatro e um, e a condição que você usou. [short pause] Confira se a condição vale.",
+      "cena": {
+        "clipe": "video-1-conferir",
+        "aula": 1,
+        "titulo": "Conferir a solução: o menor código",
+        "duracaoEstimadaS": 85,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho",
+          "debora": "debora"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "computador-do-caixa",
+          "plaquinhas-de-algarismo",
+          "solucao-em-linhas"
+        ],
+        "planos": [
+          {
+            "ancora": "No computador do caixa, o André cadastra os sacos de areia.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O André reescreveu a linha dois: em ordem crescente, mas com o menor algarismo diferente de zero na frente.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Identifique o menor número de três algarismos com zero, quatro e um, e a condição que você usou.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No computador do caixa, o André cadastra os sacos de areia.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; André diante do computador do caixa com a tela “Novo código: _ _ _” e as plaquinhas 0, 3 e 8; Débora ao lado do balcão. Helena à esquerda."
+          },
+          {
+            "ancora": "No computador do caixa, o André cadastra os sacos de areia.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No computador do caixa, o André cadastra os sacos de areia.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No computador do caixa, o André cadastra os sacos de areia.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Para o menor código, é só pôr os cartões em ordem crescente.",
+            "alvo": "andre",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Para o menor código, é só pôr os cartões em ordem crescente.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Para o menor código, é só pôr os cartões em ordem crescente.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “O menor algarismo vai na casa que vale mais.” 2. “Ordem crescente: 0, 3, 8.” 3. “Código: 038.” 4. “O menor código é 38.”"
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha dois usou, sem dizer, que o menor algarismo não é zero.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 2 ganha contorno e o rótulo “e se o menor for zero?”; o 038 da linha 3 aparece com o zero apagado."
+          },
+          {
+            "ancora": "A linha dois usou, sem dizer, que o menor algarismo não é zero.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A linha dois usou, sem dizer, que o menor algarismo não é zero.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha dois usou, sem dizer, que o menor algarismo não é zero.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O menor número de três algarismos põe na frente o menor algarismo diferente de zero, depois o zero, depois o que sobrou: trezentos e oito.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "mover",
+            "detalhe": "Embaixo, as plaquinhas se reorganizam: 3 na centena, 0 na dezena, 8 na unidade: 308."
+          },
+          {
+            "ancora": "O André reescreveu a linha dois: em ordem crescente, mas com o menor algarismo diferente de zero na frente.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "André risca a linha 2 e escreve “Crescente, com o menor não zero na frente: 308.”; Débora confere na tela."
+          },
+          {
+            "ancora": "O André reescreveu a linha dois: em ordem crescente, mas com o menor algarismo diferente de zero na frente.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O André reescreveu a linha dois: em ordem crescente, mas com o menor algarismo diferente de zero na frente.",
+            "alvo": "andre",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O André reescreveu a linha dois: em ordem crescente, mas com o menor algarismo diferente de zero na frente.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique o menor número de três algarismos com zero, quatro e um, e a condição que você usou.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique o menor número de três algarismos com zero, quatro e um, e a condição que você usou.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique o menor número de três algarismos com zero, quatro e um, e a condição que você usou.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução do André com a linha dois reescrita e o 308 embaixo, parada, enquanto quem assiste diz o menor número com zero, quatro e um"
+      },
+      "bloco": "video-1-conferir"
+    }
+  ]
+}

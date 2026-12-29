@@ -8,8 +8,7 @@ import {
   moradaPlaceOnSurface,
   moradaPrice,
 } from '@sistemazero/core/morada'
-import { desde, Porta, Selo } from '@sistemazero/member-shell/components/kids'
-import type { StudioDrawer } from '@sistemazero/member-shell/server/studio-unlocks'
+import { desde, Grade, Porta, Selo } from '@sistemazero/member-shell/components/kids'
 import { PecasDoKids } from '@sistemazero/ui/kids'
 import { Award, Medal, Palette } from 'lucide-react'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
@@ -28,7 +27,7 @@ import { DiarioCurto, MeuDiario } from '../../src/components/kids/espaco/diario'
 import { DiasSeguidos, FogoNaFaisca } from '../../src/components/kids/espaco/dias'
 import { DoMeuJeito, DoMeuJeitoNaFaisca } from '../../src/components/kids/espaco/do-meu-jeito'
 import { MinhasFaixas } from '../../src/components/kids/espaco/faixas'
-import { MinhasFerramentas, MinhasGavetas } from '../../src/components/kids/espaco/ferramentas'
+import { MeusBlocos } from '../../src/components/kids/espaco/ferramentas'
 import { Percurso } from '../../src/components/kids/espaco/percurso'
 import { Portas } from '../../src/components/kids/espaco/portas'
 import { QuemEuSou, QuemEuSouNaFaisca } from '../../src/components/kids/espaco/quem-eu-sou'
@@ -40,10 +39,12 @@ import { EstadosDaFaixaKids } from '../../src/components/kids/moldura/estados-da
 import { voltarPara } from '../../src/components/kids/nav'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { RoomBuilder } from '../../src/components/kids/room/room-builder'
+import { ToolArt } from '../../src/components/kids/tool-art'
 import { CONQUISTAS } from '../../src/lib/conquistas'
 import { chaveDoDiario, type EntradaDoDiario } from '../../src/lib/diario-de-testes'
 import type { FaixaDoCaminho } from '../../src/lib/minhas-faixas'
 import type { LeagueMeView, RankingLeaderboardView } from '../../src/lib/types'
+import { blocosDoPerfil } from '../../src/server/meus-blocos'
 
 /**
  * O Meu espaço nas sete faixas, sozinho: `?faixa=<faixa>&tela=<espaco|conquistas|…>&cena=<cheia|…>`.
@@ -223,14 +224,59 @@ const FAIXAS: FaixaDoCaminho[] = [
   { faixa: 'explorador', nome: 'Explorador', estado: 'agora', frase: 'Você está aqui' },
   { faixa: 'construtor', nome: 'Construtor', estado: 'proxima', frase: 'A próxima faixa' },
 ]
-const gaveta = (label: string, family: string, count: number) =>
-  ({ key: `${family}-${label}`, label, family, count }) as unknown as StudioDrawer
-const GAVETAS = [
-  gaveta('Movimento', 'Jogo 2D', 8),
-  gaveta('Som', 'Jogo 2D', 3),
-  gaveta('Repetir', 'Começo', 4),
-  gaveta('Pontos', 'Jogo 2D', 5),
+const CENA = [
+  'sz_frame_cv_comecar',
+  'sz_frame_cv_tocar',
+  'sz_cv_andar',
+  'sz_cv_pular',
+  'sz_cv_ir_ate',
+  'sz_cv_cara',
+  'sz_cv_tamanho',
+  'sz_cv_som',
+  'sz_cv_nota',
 ]
+const TREINO = ['sz_jt_scene', 'sz_jt_title', 'sz_jt_win_sound', 'sz_jt_draw']
+const JOGO = [
+  'jump_on_ground',
+  'jump_terrain',
+  'on_key',
+  'on_jump',
+  'draw_score',
+  'draw_pixel_score',
+  'load_vector_campaign_level',
+  'world_follow_camera',
+].map((x) => `sz_g2d_${x}`)
+const MUNDO = [
+  'setup',
+  'terrain',
+  'path',
+  'water',
+  'car',
+  'horn',
+  'car_lights',
+  'car_paint',
+  'daynight',
+].map((x) => `sz_w3d_${x}`)
+const MULTI = [
+  'when_started',
+  'when_player_joined',
+  'when_player_left',
+  'player_count',
+  'set_team',
+  'current_player',
+  'pass_turn',
+  'follow_player',
+].map((x) => `multiplayer_${x}`)
+const EXEMPLOS = {
+  faisca: [CENA, TREINO],
+  explorador: [CENA, TREINO, JOGO],
+  construtor: [JOGO, TREINO],
+  inventor: [JOGO, MULTI],
+  arquiteto: [MUNDO, JOGO, TREINO],
+  visionario: [MULTI, TREINO],
+  realizador: [MUNDO, MULTI, JOGO],
+}
+const GRUPOS = blocosDoPerfil(vazia ? [] : EXEMPLOS[faixa].flat())
 const FOGO = {
   atual: 5,
   recorde: 9,
@@ -319,15 +365,27 @@ const TELAS: Record<string, () => ReactNode> = {
         />
         <ConquistasNaFaisca medalhas={medalhas} comDias />
         <MinhasFaixas faixas={FAIXAS} />
-        <ul className="m-0 grid list-none gap-5 p-0 md:grid-cols-2">
+        <Grade colunas={2}>
           <li>
-            <Porta como="a" href="#" nome="Minhas criações" icone={Palette} cor="roxo" comMao />
+            <Porta
+              como="a"
+              href="#"
+              nome="Minhas criações"
+              icone={Palette}
+              arte={
+                <span className="kz-ladrilho">
+                  <ToolArt tool="pinta" />
+                </span>
+              }
+              cor="roxo"
+              comMao
+            />
           </li>
           <li>
             <Porta como="a" href="#" nome="Meus certificados" icone={Award} cor="azul" comMao />
           </li>
-        </ul>
-        <MinhasGavetas gavetas={GAVETAS} abreOEstudio />
+        </Grade>
+        <MeusBlocos faixa={faixa} grupos={GRUPOS} abreOEstudio />
         <FogoNaFaisca fogo={FOGO} somenteLeitura={false} />
         <DoMeuJeitoNaFaisca viewerId={EU} paleta="blue" />
       </Pagina>
@@ -377,7 +435,7 @@ const TELAS: Record<string, () => ReactNode> = {
         faltaPouco={vazia ? null : 'Falta pouco para a próxima: mais 2 dias seguidos!'}
       />
       <MinhasFaixas faixas={FAIXAS} />
-      {comPercurso ? <MinhasFerramentas gavetas={GAVETAS} abreOEstudio /> : null}
+      <MeusBlocos faixa={faixa} grupos={GRUPOS} abreOEstudio />
     </Pagina>
   ),
   dias: () => (

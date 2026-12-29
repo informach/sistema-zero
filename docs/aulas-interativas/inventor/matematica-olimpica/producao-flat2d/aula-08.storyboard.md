@@ -1,12 +1,12 @@
-# Aula 8 · Transformar relações em equações
+# Aula 8 · Dois números escondidos nas barras
 
-Achar dois números pela soma e pela diferença com duas barras, tirando a diferença, repartindo o resto e devolvendo a diferença ao maior, e conferir as duas condições no fim. · Faça você: Juntos são 7; o maior tem o pedaço 3 a mais. Tire o pedaço: arraste, toque nele ou no botão. Aposta antes de começar: Soma 7, diferença 3. O maior passa da metade de 7? Depois, outro caso: Agora somam 8 e a diferença é 0. Comece tirando a diferença. · Plano do jogo: Tirar a diferença · Repartir · Achar o maior · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Achar dois números pela soma e pela diferença com duas barras, tirando a diferença, repartindo o resto e devolvendo a diferença ao maior, e conferir as duas condições no fim. · Faça você: Juntos são 7; o maior tem o pedaço 3 a mais. Tire o pedaço: arraste, toque nele ou no botão. Aposta antes de começar: Soma 7, diferença 3. O maior passa da metade de 7? Depois, outro caso: Agora somam 8 e a diferença é 0. Toque em “Comparar barras” e descubra quanto vale cada uma. · Plano do jogo: Tirar a diferença · Repartir · Achar o maior · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/08-equacoes.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-8-ideia · Tirar a diferença primeiro
 
-Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `pista-de-skate` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-skate`, Debinha Inventor `debinha-inventor-skate`
+Duração estimada: 75 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `pista-de-skate` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-skate`, Debinha Inventor `debinha-inventor-skate`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-8-ideia-1 · A tabela e as barras
 
-Duração estimada: 89 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-da-debinha-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 90 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-da-debinha-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ Duração estimada: 89 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 5 | “Que cada música que muda de lista aumenta a diferença em dois.” | comparacao | Na tabela, setas de “+2” aparecem entre as diferenças; embaixo das barras, o rótulo “Direto”. | só a voz da Helena | barras | comparar estratégias |
 | 6 | “Nas duas estratégias, confira as duas condições, a soma e a diferença: vinte e três mais dezessete dá quarenta, e a diferença é seis.” | comparacao | 23 + 17 = 40 e 23 − 17 = 6 aparecem embaixo das duas metades, cada um com um visto. | só a voz da Helena | as duas estratégias | conferir |
 | 7 | “Agora é a sua vez, com barras.” | medio (fusao) | Fusão para o palco do jogo da aula 8; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tirar a diferença”, “Repartir”, “Achar o maior”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “Juntos são sete, e o maior tem três a mais.” | conjunto | Visual do jogo: as duas barras, a maior com o pedaço da diferença marcado, e o total 7 ao lado; nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 8 | “Juntos são sete, e o maior tem três a mais. Antes de mexer nas barras, aposte: o maior passa da metade de sete?” | conjunto | Visual do jogo: as duas barras, a maior com o pedaço da diferença marcado, e o total 7 ao lado; nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** as duas barras do jogo, com o pedaço da diferença na do maior e o total sete ao lado, com o cartão do plano: a aposta fica com quem assiste.
 
@@ -47,7 +47,7 @@ Duração estimada: 89 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-8-conferir · Olho no raciocínio: o que sobra depois de tirar
 
-Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `sala-de-aula-fundamental` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-escola`, Debinha Inventor `debinha-inventor-escola`
+Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `sala-de-aula-fundamental` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-escola`, Debinha Inventor `debinha-inventor-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 4 | “Os dezesseis são as duas barras iguais juntas, depois que a diferença saiu.” | detalhe | Duas barras: o pedaço de 10 sai da barra dos quentes; as duas barras iguais, juntas, mostram 16; depois se separam com 8 em cada. | só a voz da Helena | balão | explicar o engano |
 | 5 | “Devolvendo a diferença ao maior, são dezoito lápis quentes e oito frios.” | detalhe | O pedaço de 10 volta para a barra dos quentes: 18; a dos frios fica com 8. | só a voz da Helena | barra dos frios | corrigir |
 | 6 | “Conferindo as duas condições: dezoito mais oito dá vinte e seis, e dezoito menos oito dá dez.” | detalhe | 18 + 8 = 26 e 18 − 8 = 10 com um visto cada; ao lado, 16 e 10 com a diferença 6 riscada. | só a voz da Helena | barras | conferir |
-| 7 | “Explique em voz alta, como se fosse para o Dedé, o que os dezesseis representam no desenho das barras.” | medio | A cena parada nas duas barras e nas conferências; Dedé olha as barras, Debinha também. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 7 | “Como você explicaria ao Dedé o que os dezesseis representam no desenho das barras?” | medio | A cena parada nas duas barras e nas conferências; Dedé olha as barras, Debinha também. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
 
 **Último quadro:** as duas barras com dezoito e oito e as duas conferências, enquanto quem assiste explica em voz alta.
 

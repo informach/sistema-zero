@@ -3,7 +3,7 @@
 import { X } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { NEW_CHILD_HREF } from '@/app/(app)/minha-familia/parent-routes'
+import { familyHref, NEW_CHILD_HREF } from '@/app/(app)/minha-familia/parent-routes'
 
 /** Onde fica, neste aparelho, que a pessoa dispensou o aviso. */
 const DISPENSADO = 'sz-familia:vaga-para-crianca-dispensada'
@@ -55,6 +55,13 @@ export function VagaParaCrianca({ viewerId }: { viewerId?: string }) {
         className="inline-flex min-h-11 items-center self-start font-bold text-(--link) text-[0.85rem]"
       >
         Cadastrar uma criança
+      </Link>
+      <Link
+        href={familyHref()}
+        prefetch={false}
+        className="sz-link inline-flex min-h-11 items-center self-start text-[0.85rem]"
+      >
+        Como funciona o acompanhamento
       </Link>
     </section>
   )

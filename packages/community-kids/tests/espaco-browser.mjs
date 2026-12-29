@@ -8,15 +8,94 @@ import { botao, depois, esperar, percorrerTelas, tocar } from './fixtures/percor
  * diário, os certificados, o ranking, o personagem e o quarto. Confere o de sempre (`fixtures/percorrer-telas.mjs`) e, com
  * `--fotos`, guarda tudo em `.cache/fase1-familias/espaco/`.
  */
+async function conferirMeusBlocos(page) {
+  const faixa = new URL(page.url()).searchParams.get('faixa')
+  const cartao = page.getByRole('region', { name: 'Meus blocos' })
+  await cartao.waitFor({ state: 'attached' })
+  const ouvir = cartao.getByRole('button', { name: 'Ouvir', exact: true })
+  if (faixa === 'faisca' || faixa === 'explorador') await ouvir.waitFor()
+  else assert.equal(await ouvir.count(), 0)
+  // A lista muda de altura conforme os blocos liberados. A ação acompanha o pé do cartão.
+  if (faixa === 'faisca' && page.viewportSize().width === 390) {
+    const abrir = cartao.getByRole('link', { name: 'Abrir o Estúdio' })
+    const conferirRodape = async () => {
+      const caixa = await cartao.boundingBox()
+      const acao = await abrir.boundingBox()
+      assert.deepEqual([acao.x - caixa.x, caixa.width - acao.width, acao.height], [20, 40, 68])
+      assert.equal(caixa.y + caixa.height - acao.y - acao.height, 22)
+    }
+    await conferirRodape()
+    const primeira = cartao.locator('details > summary').first()
+    await primeira.click()
+    await conferirRodape()
+    await primeira.click()
+  }
+  // O modo de apoio também precisa ampliar a área clicável das extensões.
+  if (page.viewportSize().width === 390) {
+    const altura = await cartao.evaluate(async (el) => {
+      const root = document.documentElement
+      const atributo = 'data-sz-large-controls'
+      const antes = root.getAttribute(atributo)
+      root.setAttribute(atributo, 'true')
+      const linha = el.querySelector('summary')
+      const minimo =
+        parseFloat(getComputedStyle(linha).getPropertyValue('--fx-toque')) *
+        parseFloat(getComputedStyle(root).fontSize)
+      // O tema faz uma transição de tamanho. Medir no mesmo quadro lê o tamanho anterior.
+      await Promise.all(linha.getAnimations().map((animacao) => animacao.finished))
+      const medida = linha.getBoundingClientRect().height
+      if (antes === null) root.removeAttribute(atributo)
+      else root.setAttribute(atributo, antes)
+      return { minimo, medida }
+    })
+    assert.ok(altura.medida >= altura.minimo)
+  }
+  const abertos = cartao.locator('details[open]')
+  assert.equal(await abertos.count(), 1)
+  const cabecalhos = cartao.locator('summary')
+  await cabecalhos.first().click()
+  assert.equal(await abertos.count(), 0)
+  await cabecalhos.nth(1).click()
+  assert.ok(await abertos.locator('.kz-gaveta li b').first().isVisible())
+  await cabecalhos.nth(1).click()
+  await cabecalhos.first().click()
+  assert.equal(
+    await cartao
+      .locator('.kz-gaveta li')
+      .evaluateAll((itens) => itens.every((item) => item.scrollWidth <= item.clientWidth + 1)),
+    true,
+  )
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+}
+
 async function conferirCartaoDaFaisca(page) {
   const cartao = page.locator('.kz-eu-faisca')
   const opcao = page.locator('.kz-jeito__bloco .kz-escolha').first()
   assert.equal(await opcao.evaluate((el) => getComputedStyle(el).borderRadius), '24px')
   const porta = page.locator('.kz-porta--mao').first()
+  const desenho = porta.locator('[data-tool-art="pinta"]')
+  assert.equal((await desenho.boundingBox()).width, 74)
   assert.equal(await porta.evaluate((el) => getComputedStyle(el).borderRadius), '32px')
   await cartao.getByRole('button', { name: 'Ouvir meu nome' }).waitFor()
   await page.evaluate(() => document.fonts.ready)
   const largura = page.viewportSize().width
+  if (largura === 390 || largura >= 1024) {
+    const nomes = page.locator('.kz-jeito__bloco .kz-chaves--lado .kz-nome')
+    assert.ok((await nomes.count()) >= 2)
+    for (const nome of await nomes.all()) {
+      const estilo = await nome.evaluate((el) => {
+        const { fontFamily, fontWeight, letterSpacing } = getComputedStyle(el)
+        return [fontFamily.split(',')[0].replaceAll('"', ''), fontWeight, letterSpacing]
+      })
+      assert.deepEqual(estilo, ['Nunito', '900', 'normal'])
+    }
+    const chaves = page.locator('.kz-jeito__bloco .kz-chave')
+    assert.ok((await chaves.count()) >= 2)
+    for (const chave of await chaves.all()) {
+      const { width, height } = await chave.boundingBox()
+      assert.deepEqual([width, height], [92, 52])
+    }
+  }
   if (largura === 390 && (await page.locator('#vou-viajar').count())) {
     const pergunta = page.locator('#vou-viajar-pergunta')
     assert.equal(await pergunta.evaluate((el) => getComputedStyle(el).fontSize), '23px')
@@ -184,6 +263,21 @@ const RANKING = [
 const montado = depois(esperar('Me surpreenda'), (p) => p.waitForTimeout(900))
 async function conferirMesaDoPersonagem(page) {
   const { width, height } = page.viewportSize()
+  if (
+    new URL(page.url()).searchParams.get('faixa') === 'explorador' &&
+    [390, 834, 1440].includes(width)
+  ) {
+    const prateleira = page.locator('[data-montando="personagem"] .kz-prateleira').first()
+    const medidas = await prateleira.evaluate((grade) => {
+      const arte = grade.querySelector('.kz-peca__figura:has(> img)')
+      return {
+        colunas: getComputedStyle(grade).gridTemplateColumns.split(' ').length,
+        altura: arte?.getBoundingClientRect().height,
+      }
+    })
+    assert.equal(medidas.colunas, width === 834 ? 4 : 3)
+    assert.equal(medidas.altura, 84)
+  }
   if ((width === 390 && height === 844) || (width === 834 && height === 1112)) {
     if (new URL(page.url()).searchParams.get('faixa') === 'faisca') return
     const pe = page.locator('[data-montando="personagem"] .kz-montar__pe')
@@ -371,6 +465,7 @@ async function conferirMesaDoQuarto(page) {
       painel: painel.width,
       pronto: caixa('.kz-editor__fim > .kz-botao--terminar').height,
       desfazer: caixa(seletor)?.width,
+      seta: caixa(`${seletor} .kz-ladrilho > svg`)?.width,
       espacos: estilo && [estilo.paddingInlineStart, estilo.columnGap, estilo.paddingInlineEnd],
       figura: caixa(`${seletor} .kz-ladrilho`)?.width,
       cartao: cartao && [cartao.width, cartao.height],
@@ -407,6 +502,12 @@ async function conferirMesaDoQuarto(page) {
       assert.ok(Math.abs(botao.x + botao.width / 2 - 195) < 1, 'Grade deve ficar centralizada')
       assert.ok(await grade.evaluate((e) => parseFloat(getComputedStyle(e).fontSize) > 0))
     }
+  }
+  if (!mesa.faisca && [390, 834].includes(mesa.largura)) {
+    assert.ok(
+      Math.abs(mesa.seta - mesa.desfazer * 0.46) < 0.02,
+      'A seta de Desfazer acompanha o tamanho do botão compacto',
+    )
   }
   if (!mesa.faisca && mesa.largura === 834 && page.viewportSize().height >= 1024) {
     const selo = page.locator('.kz-montar .kz-editor__guardado .kz-selo--feito')
@@ -508,7 +609,7 @@ const DO_EXPLORADOR = [
   ['espaco', 'vazia', 'EspacoNovo', conferirApelido],
   ['espaco', 'cheia', 'MeuNome', mudarNome],
   ['espaco', 'cheia', 'MeuNomeErro', nomeInvalido],
-  ['conquistas', 'cheia', 'Conquistas'],
+  ['conquistas', 'cheia', 'Conquistas', conferirMeusBlocos],
   ['conquistas', 'vazia', 'ConquistasVazio'],
   ['dias', 'cheia', 'Dias'],
   ['dias', 'ferias', 'Ferias'],
@@ -527,7 +628,7 @@ const COM_DIARIO = [
 ]
 const ROTEIROS = {
   faisca: [
-    ['espaco', 'cheia', 'Espaco', conferirCartaoDaFaisca],
+    ['espaco', 'cheia', 'Espaco', depois(conferirCartaoDaFaisca, conferirMeusBlocos)],
     ['espaco', 'vazia', 'EspacoNovo', conferirCartaoDaFaisca],
     ['espaco', 'ferias', 'Ferias'],
     ['espaco', 'cheia', 'MeuNome', mudarNome],

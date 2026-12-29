@@ -1,0 +1,367 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-06-equacoes-em",
+  "title": "Equações, restrições e soluções que precisam voltar ao início",
+  "blocks": [
+    {
+      "key": "video-6-ideia",
+      "plannedVideo": "Título: Os cristais dos dois baús\n\nFala integral e direção visual no roteiro 06-equacoes-em.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-6-ideia-1",
+      "plannedVideo": "Título: A raiz que não volta\n\nFala integral e direção visual no roteiro 06-equacoes-em.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nEm uma redução de vinte por cento, fica oitenta por cento. Começando com cem, depois de uma hora restam oitenta. Na hora seguinte, a perda é calculada sobre oitenta. É o mesmo fator repetido, por isso usamos uma potência."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Resolva os dois casos e faça as experiências no computador. Compare o resultado antes de concluir.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: somar as duas equações cancela o y e deixa duas vezes x.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Estes pares somam 7. Toque num par para testar a diferença.",
+                "hints": ["Toque nos pares da tabela e compare a diferença de cada um com 5."],
+                "config": {
+                  "mechanic": "aula_arq_candidatos",
+                  "momento": 1,
+                  "soma": 7,
+                  "diferenca": 5,
+                  "plano": ["Testar os pares", "Voltar ao enunciado", "Só um par?"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Quantos pares de inteiros positivos têm soma 7 e diferença 5? Conte cada par uma vez, com o maior primeiro.",
+                    "opcoes": ["Nenhum", "Um só", "Vários"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Se a soma e a diferença são inteiras, os dois números são inteiros.",
+                    "casos": [
+                      "Soma 11, diferença 5",
+                      "Soma 10, diferença 3",
+                      "Soma 7,5, diferença 2,5"
+                    ],
+                    "pergunta": "Para os dois números serem inteiros, o que soma e diferença precisam ter?",
+                    "condicoes": [
+                      "A mesma paridade: as duas pares ou as duas ímpares.",
+                      "A soma ímpar.",
+                      "A diferença menor que a soma."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_arq_candidatos",
+                  "maior": 6,
+                  "registro": [
+                    {
+                      "certo": 7,
+                      "erros": [
+                        {
+                          "valor": 5,
+                          "fala": "5 é a diferença. Aqui é a soma: o maior mais o menor."
+                        }
+                      ],
+                      "outro": "Some os dois números da linha marcada."
+                    },
+                    {
+                      "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 7,
+                          "fala": "7 é a soma. A diferença é o maior menos o menor."
+                        }
+                      ],
+                      "outro": "Tire o menor do maior, na linha marcada."
+                    },
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 2,
+                          "fala": "7 − 5 tira a diferença: dá menor + menor. Aqui é maior + maior."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "Esse é um maior só. Aqui são dois: maior + maior."
+                        },
+                        {
+                          "valor": 7,
+                          "fala": "7 é só a soma. Junte também a outra condição, a diferença."
+                        },
+                        {
+                          "valor": 35,
+                          "fala": "Junte as condições somando, não multiplicando."
+                        }
+                      ],
+                      "outro": "Some as duas condições: a soma e a diferença."
+                    }
+                  ],
+                  "explanation": "Isso! Maior + maior = 12, então o maior é 6. Só o par 6 e 1 serve.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "Maior 8 e menor 3: 8 + 3 = 11 e 8 − 3 = 5. Este caso só confirma.",
+                      "Maior + maior = 13, e o maior seria 13 ÷ 2 = 6,5: não é inteiro. A afirmação cai!",
+                      "Soma e diferença não são inteiras: fora da hipótese. Nem testa a afirmação."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! Maior + maior = 12, então o maior é 6. Só o par 6 e 1 serve.",
+                      "A soma 7 é ímpar, e com diferença 2 o maior daria 4,5.",
+                      "3 é menor que 10, e o maior daria 6,5."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Ao elevar os dois lados ao quadrado, que solução pode entrar indevidamente? Teste na equação original."
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a resposta das equações ainda precisa voltar ao enunciado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora os pares somam 5 e a diferença é 3. Teste os pares.",
+                "hints": ["Procure o par com diferença 3: o ponto cai na linha tracejada."],
+                "config": {
+                  "mechanic": "aula_arq_candidatos",
+                  "momento": 2,
+                  "soma": 5,
+                  "diferenca": 3,
+                  "plano": ["Testar os pares", "O maior"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Soma 5 e diferença 3. Os dois números vão ser inteiros?",
+                    "opcoes": ["Os dois inteiros", "Nenhum inteiro"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Num problema de pessoas, o par que resolve as duas equações sempre serve.",
+                    "casos": ["Soma 5 e diferença 3", "Soma 5 e diferença 7", "Soma 5 e produto 4"],
+                    "pergunta": "Quando o par das equações responde o problema de pessoas?",
+                    "condicoes": [
+                      "Quando também cumpre o enunciado: inteiros e não negativos.",
+                      "Quando os dois números são inteiros.",
+                      "Quando a diferença é ímpar."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_arq_candidatos",
+                  "maior": 4,
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 5,
+                          "fala": "5 é a soma dos dois. O maior é um número só."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "3 é a diferença. O maior é um dos números do par."
+                        },
+                        {
+                          "valor": 1,
+                          "fala": "Esse é o menor do par. A pergunta pede o maior."
+                        }
+                      ],
+                      "outro": "Leia o maior na linha em que as duas condições batem."
+                    }
+                  ],
+                  "explanation": "O maior é 4: só 4 e 1 somam 5 com diferença 3.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "4 e 1 pessoas: resolve as equações e o problema. Este caso só confirma.",
+                      "As equações dão 6 e −1, e não existe −1 pessoa. A afirmação cai!",
+                      "Produto não é diferença: é outro sistema. Nem testa a afirmação."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "O maior é 4: só 4 e 1 somam 5 com diferença 3.",
+                      "6 e −1 são inteiros, e não existe −1 pessoa.",
+                      "7 é ímpar, e o par 6 e −1 não serve."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Uma parte do que sobrou",
+              "rever": "Multiplique a quantidade anterior por 0,8 a cada hora.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare a primeira hora com a terceira. Mantenha a variação de menos 20% e use a base atualizada.",
+                "hints": ["Multiplique a quantidade anterior por 0,8 a cada hora."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "vi-2-6-3",
+                  "band": "visionario",
+                  "title": "Uma parte do que sobrou",
+                  "goal": "Compare a primeira hora com a terceira. Mantenha a variação de menos 20% e use a base atualizada.",
+                  "help": "Multiplique a quantidade anterior por 0,8 a cada hora.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que permanece constante?",
+                      "choices": ["A quantidade retirada", "O fator de uma etapa para outra"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Multiplique a quantidade anterior por 0,8 a cada hora.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Compare a primeira hora com a terceira. Mantenha a variação de menos 20% e use a base atualizada. Salve a revisão.",
+                      "tip": "Multiplique a quantidade anterior por 0,8 a cada hora.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "O que permanece constante?",
+                      "tip": "Multiplique a quantidade anterior por 0,8 a cada hora.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "fator"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "vi-2-6-3",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Multiplique a quantidade anterior por 0,8 a cada hora."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["O fator de uma etapa para outra"],
+                      "hint": "Multiplique a quantidade anterior por 0,8 a cada hora."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[-20,1,0],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[-20,3,0],\"texto\":\"\"}"],
+                    ["campo:fim", "O fator de uma etapa para outra"]
+                  ],
+                  "explanation": "O fator de uma etapa para outra. Multiplique a quantidade anterior por 0,8 a cada hora."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-6-conferir",
+      "plannedVideo": "Título: Prova ou contraexemplo: o placar que não existe\n\nFala integral e direção visual no roteiro 06-equacoes-em.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Os cristais dos dois baús",
+      "objective": "Escrever x + y = S e x − y = D a partir de um problema, somar as equações para obter x = (S + D)/2 e y = (S − D)/2, dizer quando os dois números saem inteiros (S e D com a mesma paridade) e voltar ao enunciado para descartar a solução que cumpre as equações e fere uma restrição do contexto.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "A raiz que não volta",
+      "objective": "Escrever x + y = S e x − y = D a partir de um problema, somar as equações para obter x = (S + D)/2 e y = (S − D)/2, dizer quando os dois números saem inteiros (S e D com a mesma paridade) e voltar ao enunciado para descartar a solução que cumpre as equações e fere uma restrição do contexto.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Escrever x + y = S e x − y = D a partir de um problema, somar as equações para obter x = (S + D)/2 e y = (S − D)/2, dizer quando os dois números saem inteiros (S e D com a mesma paridade) e voltar ao enunciado para descartar a solução que cumpre as equações e fere uma restrição do contexto.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Prova ou contraexemplo: o placar que não existe",
+      "objective": "Escrever x + y = S e x − y = D a partir de um problema, somar as equações para obter x = (S + D)/2 e y = (S − D)/2, dizer quando os dois números saem inteiros (S e D com a mesma paridade) e voltar ao enunciado para descartar a solução que cumpre as equações e fere uma restrição do contexto.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-6-ideia-2",
+    "video-6-ideia-3",
+    "video-6-ideia-4",
+    "video-6-ideia-5"
+  ]
+}

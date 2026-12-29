@@ -19,7 +19,7 @@ Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 7 | “Não dá, porque um kit precisa de quatro.” | detalhe | O 170 aparece somando as duas linhas do registro; o 3 ganha contorno com o rótulo “resto”. | só a voz da Helena | registro | mostrar o resultado |
 | 8 | “Dá para escrever tudo numa linha só: seiscentos e oitenta e três é igual a quatro vezes cento e setenta, mais três.” | detalhe | Embaixo do registro aparece 683 = 4 × 170 + 3, e cada número ganha um rótulo curto: total, por kit, kits, resto. | só a voz da Helena | registro | notação com significado |
 | 9 | “É como pagar uma compra com as notas maiores primeiro: só no fim entram as moedas.” | proximo (corte) | Desenho de 2 a 3 s no mesmo traço: uma mão separa duas notas grandes, depois uma nota pequena e, por último, algumas moedas sobre o balcão. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 10 | “Aponte cada número da conta e diga em voz alta o que ele conta: o total, o kit, os kits ou a sobra.” | detalhe (corte) | Volta ao registro com a conta 683 = 4 × 170 + 3, parada. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+| 10 | “Aponte cada número da conta e pense o que ele conta: o total, o kit, os kits ou a sobra.” | detalhe (corte) | Volta ao registro com a conta 683 = 4 × 170 + 3, parada. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
 
 **Voz do Zappy:** “Eu separo de quatro em quatro; só vai levar a tarde inteira!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -29,7 +29,7 @@ Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-25-aplicar · Um resto grande demais
 
-Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `deposito-da-escola` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-escola`, Debinha Inventor `debinha-inventor-escola`
+Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `deposito-da-escola` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-escola`, Debinha Inventor `debinha-inventor-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 2 | “O Dedé foi de dez em dez caixas: cinquenta caixas usaram quatrocentas e cinquenta garrafinhas, e sobraram oitenta.” | comparacao | Na metade esquerda, a prancheta do Dedé, uma linha de cada vez: 50 caixas → 450, sobram 80; 7 caixas → 63, sobram 17. | só a voz da Helena | garrafinhas | mostrar a estratégia 1 |
 | 3 | “Sobraram dezessete, então anoto aqui: resto dezessete.” | comparacao | Dedé fala e circula o 17 na prancheta; nada mais se mexe. | Dedé `falando`; Debinha `repouso` | garrafinhas | apostar numa conclusão |
 | 4 | “A Debinha também começou com cinquenta caixas e as oitenta que sobraram.” | comparacao | Na metade direita, na mesma altura, a prancheta da Debinha: 50 caixas → 450, sobram 80; 8 caixas → 72, sobram 8. | só a voz da Helena | prancheta do Dedé | mostrar a estratégia 2 |
-| 5 | “Qual sobra pode ser o resto, e como dá para saber sem refazer a conta?” | comparacao | As duas pranchetas paradas, lado a lado; o 17 e o 8 com contorno. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | comparar estratégias |
+| 5 | “Os dois partiram do mesmo começo e chegaram a sobras diferentes. Qual sobra pode ser o resto, e como dá para saber sem refazer a conta?” | comparacao | As duas pranchetas paradas, lado a lado; o 17 e o 8 com contorno. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | comparar estratégias |
 | 6 | “Dezessete garrafinhas ainda enchem mais uma caixa de nove.” | comparacao | Nove das 17 garrafinhas do Dedé pulam para uma caixa nova; sobram 8, igual à prancheta da Debinha. | só a voz da Helena | prancheta da Debinha | nomear a ideia |
 | 7 | “O Dedé acrescentou a caixa que faltava, e as duas pranchetas passaram a dizer a mesma coisa.” | conjunto | Volta ao depósito: Dedé corrige a prancheta e mostra para a Debinha, que confere; os dois sorriem. | Helena `apresentar` (satisfeita); Dedé `comemorar`; Debinha `repouso` | pranchetas | conferir |
 | 8 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 25; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Grupos grandes”, “Grupos menores”, “O que sobra”. | Helena `apresentar` (curiosa) | palco | ponte |

@@ -1,0 +1,523 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-17-coordenadas-em",
+  "title": "Escolher coordenadas para revelar relações",
+  "blocks": [
+    {
+      "key": "video-17-ideia",
+      "plannedVideo": "Título: A corrida em linha reta\n\nFala integral e direção visual no roteiro 17-coordenadas-em.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-17-ideia-1",
+      "plannedVideo": "Título: Recalcular ou usar a razão\n\nFala integral e direção visual no roteiro 17-coordenadas-em.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Geometria no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nSe deslizo uma figura inteira na malha, quais medidas permanecem? Vou anotar as coordenadas antes e depois de mover os pontos.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNo globo, imagine uma região bem pequena e circular. Levá-la para um mapa plano pode alterar a forma ou a área. Em Mercator, os ângulos locais são preservados, mas a área aparente aumenta longe do equador. Compare com uma projeção que conserva áreas."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Resolva os dois casos e faça as experiências no computador. Compare o resultado antes de concluir.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a distância de A até B é a raiz de delta x ao quadrado mais delta y ao quadrado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leve o ponto de A até B = (36, 27). Cada quadrado vale 9.",
+                "hints": ["Primeiro x: para a direita até 36. Depois y: para cima até 27."],
+                "config": {
+                  "mechanic": "aula_inv_malha",
+                  "momento": 1,
+                  "unidade": 9,
+                  "alvo": [4, 3],
+                  "lacunas": [
+                    {
+                      "caixas": 4,
+                      "max": 4
+                    },
+                    {
+                      "caixas": 2,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Andar até B", "Os dois lados", "A reta AB"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "De A = (0, 0) a B = (36, 27), a distância em linha reta fica mais perto de 63 ou de 36?",
+                    "opcoes": ["Mais perto de 63", "Mais perto de 36"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Com B fora de A, a reta AB é sempre maior que o maior dos dois lados.",
+                    "casos": ["B = (0, 0)", "B = (36, 0)", "B = (27, 36)"],
+                    "pergunta": "Quando a reta é maior que os dois lados de verdade?",
+                    "condicoes": [
+                      "Quando x é maior que y.",
+                      "Quando AB é um número inteiro.",
+                      "Quando x e y de B são, os dois, diferentes de 0."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_malha",
+                  "registro": [
+                    {
+                      "certo": 2025,
+                      "erros": [
+                        {
+                          "valor": 63,
+                          "fala": "36 + 27 soma os lados. Aqui some os quadrados dos lados."
+                        },
+                        {
+                          "valor": 1296,
+                          "fala": "Esse é um quadrado só. Some os dois."
+                        },
+                        {
+                          "valor": 729,
+                          "fala": "Esse é um quadrado só. Some os dois."
+                        }
+                      ],
+                      "outro": "Some os números dos dois quadrados."
+                    },
+                    {
+                      "certo": 45,
+                      "erros": [
+                        {
+                          "valor": 63,
+                          "fala": "Pela malha são 63. AB é a reta, mais curta."
+                        },
+                        {
+                          "valor": 2025,
+                          "fala": "2025 é AB vezes AB."
+                        },
+                        {
+                          "valor": 36,
+                          "fala": "36 é só o lado de baixo. AB é a reta, mais longa que cada lado."
+                        }
+                      ]
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 63,
+                      "marca": "malha"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "quad"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 63,
+                      "marca": "malha"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "quad"
+                    }
+                  ],
+                  "explanation": "Isso! AB = 45. A reta é mais curta que os 63 pela malha.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "B = A: a afirmação fala de B fora de A. Nem testa.",
+                      "AB = 36, igual ao maior lado: empatou. A afirmação cai!",
+                      "Os lados medem 27 e 36: AB = 45, mais que 36. Só confirma."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "(36, 0) tem x maior que y, e AB = 36 empata.",
+                      "Em (36, 0), AB = 36 é inteiro e empata.",
+                      "Isso! AB = 45. A reta é mais curta que os 63 pela malha."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Troque a origem da malha e mantenha as posições relativas. O que acontece com as distâncias?"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: se as duas coordenadas são multiplicadas pela mesma razão, a distância também é.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora cada quadrado vale 12. Leve o ponto até B = (48, 36).",
+                "hints": [
+                  "Compare com o triângulo de antes: os dois lados cresceram na mesma razão."
+                ],
+                "config": {
+                  "mechanic": "aula_inv_malha",
+                  "momento": 2,
+                  "unidade": 12,
+                  "alvo": [4, 3],
+                  "lacunas": [
+                    {
+                      "caixas": 2,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Andar até B", "A reta AB"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "Cada quadrado passou de 9 para 12. A distância AB muda em que razão?",
+                    "opcoes": ["12 ÷ 9, como os lados", "(12 ÷ 9)², como as áreas", "Fica igual"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Se AB = 60, então B tem de ser (48, 36).",
+                    "casos": ["B = (48, 36)", "B = (36, 48)", "B = (36, 27)"],
+                    "pergunta": "Que dado a mais garante que B é (48, 36)?",
+                    "condicoes": [
+                      "AB é um número inteiro.",
+                      "B tem x e y positivos.",
+                      "B tem x = 48 e y positivo."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_malha",
+                  "registro": [
+                    {
+                      "certo": 60,
+                      "erros": [
+                        {
+                          "valor": 84,
+                          "fala": "Pela malha são 84. AB é a reta."
+                        },
+                        {
+                          "valor": 3600,
+                          "fala": "3600 é AB vezes AB."
+                        },
+                        {
+                          "valor": 80,
+                          "fala": "80 = 45 × 16 ÷ 9 usa o fator da área. AB é um comprimento, como os lados."
+                        },
+                        {
+                          "valor": 45,
+                          "fala": "45 é a AB de antes. Os lados agora são maiores."
+                        },
+                        {
+                          "valor": 48,
+                          "fala": "48 é só o lado de baixo. AB é a reta de A até B."
+                        }
+                      ]
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 84,
+                      "marca": "malha"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "quad"
+                    }
+                  ],
+                  "explanation": "AB = 60: os lados cresceram na razão 12 ÷ 9, e a distância também, de 45 para 60.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "É o B do brinquedo: AB = 60. Este caso só confirma.",
+                      "36 × 36 + 48 × 48 = 1296 + 2304 = 3600 = 60 × 60. A afirmação cai!",
+                      "Aqui AB = 45, e não 60: este caso nem testa a afirmação."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "60 é inteiro, e (36, 48) também dá AB = 60.",
+                      "(36, 48) tem x e y positivos e também dá AB = 60.",
+                      "AB = 60: os lados cresceram na razão 12 ÷ 9, e a distância também, de 45 para 60."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Translação no plano",
+              "rever": "Aplique o mesmo deslocamento aos três vértices. Compare a área e o comprimento de AB.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Registre o triângulo inicial e observe a medida de AB. Mova A, B e C uma casa para a direita, sem mudar as alturas.",
+                "hints": [
+                  "Aplique o mesmo deslocamento aos três vértices. Compare a área e o comprimento de AB."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "vi-2-17-3",
+                  "band": "visionario",
+                  "title": "Translação no plano",
+                  "goal": "Registre o triângulo inicial e observe a medida de AB. Mova A, B e C uma casa para a direita, sem mudar as alturas.",
+                  "help": "Aplique o mesmo deslocamento aos três vértices. Compare a área e o comprimento de AB.",
+                  "apps": ["Geometria"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Qual é o efeito de uma translação?",
+                      "choices": ["Aumenta a área", "Mantém a área e as distâncias"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Primeira medida",
+                      "app": "Geometria",
+                      "say": "Registre o triângulo inicial e observe a medida de AB. Use Registrar versão.",
+                      "tip": "Aplique o mesmo deslocamento aos três vértices. Compare a área e o comprimento de AB.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste de comparação",
+                      "app": "Geometria",
+                      "say": "Mova A, B e C uma casa para a direita, sem mudar as alturas. Registre a nova versão.",
+                      "tip": "Aplique o mesmo deslocamento aos três vértices. Compare a área e o comprimento de AB.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar a diferença",
+                      "app": "Geometria",
+                      "say": "Abra Minhas versões. Compare os resultados, escolha ou escreva uma explicação e use Salvar explicação.",
+                      "tip": "Aplique o mesmo deslocamento aos três vértices. Compare a área e o comprimento de AB.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Responda à pergunta com base nas duas versões.",
+                      "tip": "Aplique o mesmo deslocamento aos três vértices. Compare a área e o comprimento de AB.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "triangulo",
+                  "comparacaoOrientada": true
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "vi-2-17-3",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "Aplique o mesmo deslocamento aos três vértices. Compare a área e o comprimento de AB."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Compare as versões e salve sua explicação."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Mantém a área e as distâncias"],
+                      "hint": "Aplique o mesmo deslocamento aos três vértices. Compare a área e o comprimento de AB."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[[[5,4],[11,4],[7,9]],5,\"triangulo\"]"],
+                    ["investigar", "[[[6,4],[12,4],[8,9]],5,\"triangulo\"]"],
+                    ["revisarLab", "V1 → V2 · Mantém a área e as distâncias"],
+                    ["campo:fim", "Mantém a área e as distâncias"]
+                  ],
+                  "explanation": "Mantém a área e as distâncias. Aplique o mesmo deslocamento aos três vértices. Compare a área e o comprimento de AB."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "O que o mapa preserva?",
+              "rever": "A forma na tela representa uma região pequena na mesma escala equatorial. Compare as duas dimensões.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Mude apenas a projeção. Mantenha a latitude de 60 graus e a área de 4 quilômetros quadrados.",
+                "hints": [
+                  "A forma na tela representa uma região pequena na mesma escala equatorial. Compare as duas dimensões."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "vi-2-17-4",
+                  "band": "visionario",
+                  "title": "O que o mapa preserva?",
+                  "goal": "Mude apenas a projeção. Mantenha a latitude de 60 graus e a área de 4 quilômetros quadrados.",
+                  "help": "A forma na tela representa uma região pequena na mesma escala equatorial. Compare as duas dimensões.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Uma área igual garante o mesmo contorno?",
+                      "choices": [
+                        "A área pode se manter com outra forma",
+                        "O contorno sempre se mantém"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "A forma na tela representa uma região pequena na mesma escala equatorial. Compare as duas dimensões.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Mude apenas a projeção. Mantenha a latitude de 60 graus e a área de 4 quilômetros quadrados. Salve a revisão.",
+                      "tip": "A forma na tela representa uma região pequena na mesma escala equatorial. Compare as duas dimensões.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Uma área igual garante o mesmo contorno?",
+                      "tip": "A forma na tela representa uma região pequena na mesma escala equatorial. Compare as duas dimensões.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "mapa"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "vi-2-17-4",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "A forma na tela representa uma região pequena na mesma escala equatorial. Compare as duas dimensões."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["A área pode se manter com outra forma"],
+                      "hint": "A forma na tela representa uma região pequena na mesma escala equatorial. Compare as duas dimensões."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[60,0,4],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[60,1,4],\"texto\":\"\"}"],
+                    ["campo:fim", "A área pode se manter com outra forma"]
+                  ],
+                  "explanation": "A área pode se manter com outra forma. A forma na tela representa uma região pequena na mesma escala equatorial. Compare as duas dimensões."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-17-conferir",
+      "plannedVideo": "Título: Prova ou contraexemplo: a caixa de som no meio\n\nFala integral e direção visual no roteiro 17-coordenadas-em.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A corrida em linha reta",
+      "objective": "Localizar um ponto pelo par ordenado, calcular a distância entre dois pontos pela raiz da soma dos quadrados das diferenças das coordenadas, distinguir essa distância do caminho pela malha e prever, pela razão de ampliação k, a distância nova quando as duas coordenadas são multiplicadas por k, com o ponto de partida na origem.",
+      "intent": "explanation",
+      "blockKeys": ["video-17-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-17-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Recalcular ou usar a razão",
+      "objective": "Localizar um ponto pelo par ordenado, calcular a distância entre dois pontos pela raiz da soma dos quadrados das diferenças das coordenadas, distinguir essa distância do caminho pela malha e prever, pela razão de ampliação k, a distância nova quando as duas coordenadas são multiplicadas por k, com o ponto de partida na origem.",
+      "intent": "explanation",
+      "blockKeys": ["video-17-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-17-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Localizar um ponto pelo par ordenado, calcular a distância entre dois pontos pela raiz da soma dos quadrados das diferenças das coordenadas, distinguir essa distância do caminho pela malha e prever, pela razão de ampliação k, a distância nova quando as duas coordenadas são multiplicadas por k, com o ponto de partida na origem.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Prova ou contraexemplo: a caixa de som no meio",
+      "objective": "Localizar um ponto pelo par ordenado, calcular a distância entre dois pontos pela raiz da soma dos quadrados das diferenças das coordenadas, distinguir essa distância do caminho pela malha e prever, pela razão de ampliação k, a distância nova quando as duas coordenadas são multiplicadas por k, com o ponto de partida na origem.",
+      "intent": "explanation",
+      "blockKeys": ["video-17-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-17-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-17-ideia-2",
+    "video-17-ideia-3",
+    "video-17-ideia-4",
+    "video-17-ideia-5"
+  ]
+}

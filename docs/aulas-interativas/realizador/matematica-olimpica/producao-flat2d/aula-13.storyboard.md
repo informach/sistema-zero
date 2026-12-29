@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/13-gavetas.roteiro.md). As �
 
 ## Clipe video-13-ideia · Sorte não é garantia
 
-Duração estimada: 126 s (pela fala, com as pausas) · Elenco: Helena, André, Zappy · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
+Duração estimada: 125 s (pela fala, com as pausas) · Elenco: Helena, André, Zappy · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -22,7 +22,7 @@ Duração estimada: 126 s (pela fala, com as pausas) · Elenco: Helena, André, 
 | 10 | “Na portaria do prédio do escritório, os visitantes chegam de quatro empresas, e a recepção quer garantir dois visitantes da mesma empresa para dividir um táxi.” | detalhe | O quadro de decisão aparece com as três áreas fixas; em Situação: “visitantes de 4 empresas; garantir 2 da mesma”. | Helena `apontar-d` (atencao); André `repouso` | notação | apresentar a situação |
 | 11 | “Três caminhos: esperar dois visitantes, porque podem ser da mesma empresa; pensar no pior caso, um de cada empresa, e mais um; ou perguntar qual empresa manda mais gente.” | detalhe | Em Caminhos: “Dois: podem ser da mesma”; “Pior caso: 1 de cada, e mais 1”; “Ver qual empresa manda mais”. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 12 | “O do pior caso.” | detalhe | O segundo caminho ganha contorno; em Razão: “com 4, pode ser 1 de cada; o 5º repete”. O primeiro caminho fica com a etiqueta “só com sorte”. | Helena `apresentar` (satisfeita); André `repouso` | caminhos | dar a razão |
-| 13 | “Diga em voz alta o que muda se forem seis empresas.” | medio | O quadro de decisão completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 13 | “Identifique o que muda se forem seis empresas.” | medio | O quadro de decisão completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Voz do Zappy:** “Tirei quatro tampas da mesma cor de primeira. Quatro já bastam, então?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -32,7 +32,7 @@ Duração estimada: 126 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-13-ideia-1 · Mais caixas, a mesma meta
 
-Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
+Duração estimada: 90 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, André, D
 
 ## Clipe video-13-conferir · Conferir a solução: o parafuso que faltava
 
-Duração estimada: 85 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
+Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ Duração estimada: 85 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 4 | “A linha dois supõe dois parafusos grandes, mas só existe um.” | detalhe | Ao lado, três colunas: pequenos 2, médios 2, grande 1 (com “só existe 1”); a linha 2 ganha contorno; embaixo, “6 → 1 grande + 5 → um tamanho com 3”. | Helena `apresentar` (atencao); André `pensar`; Débora `repouso` | linhas | explicar sem julgar e nomear a condição |
 | 5 | “A conta n vezes k menos um, mais um, vale quando cada caixa pode receber k menos um.” | detalhe | Embaixo das linhas: “n · (k − 1) + 1 vale se cada tipo tem pelo menos k − 1”. | só a voz da Helena | colunas | dizer o limite da resposta |
 | 6 | “O André reescreveu a linha dois e a quatro: pior caso, dois, dois e um; o menor número que garante é seis.” | conjunto | André risca as linhas 2 e 4 e escreve “Pior caso: 2, 2 e 1.” e “O menor que garante é 6.”; Débora confere. | Helena `apresentar` (satisfeita); André `apontar-d`; Débora `repouso` | balcão | reescrever com a condição |
-| 7 | “Diga em voz alta: se a caixa tivesse dois parafusos grandes, quantos garantiriam três iguais?” | medio | A solução reescrita parada, com as colunas ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 7 | “Pense no seguinte: se a caixa tivesse dois parafusos grandes, quantos garantiriam três iguais?” | medio | A solução reescrita parada, com as colunas ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução do André com a linha quatro reescrita e as colunas dos tamanhos ao lado, enquanto quem assiste diz a conta com dois parafusos grandes.
 

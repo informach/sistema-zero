@@ -244,6 +244,8 @@ test('vinte voltas à sala e vinte rodadas: a capacidade antiga para de valer e 
     // A pessoa que entrou sai e volta pelo código: sessão e socket novos. Ninguém sobra na sala.
     await online(b.page).getByRole('button', { name: 'Sair da sala' }).click()
     await expectPhase(b, 'closed')
+    // O fechamento local pode preceder a saída no servidor. Confirmar a vaga na outra tela.
+    await expect(status(a.page)).toContainText('Na sala: 1 de 4', { timeout: 30_000 })
     await join(b, code)
     await expect(status(a.page)).toContainText('Na sala: 2 de 4', { timeout: 30_000 })
     // A rodada nova: execução, quadro, porta e nonce novos nas duas janelas.

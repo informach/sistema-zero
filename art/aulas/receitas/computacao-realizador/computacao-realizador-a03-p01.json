@@ -1,0 +1,387 @@
+{
+  "versao": 1,
+  "cenario": "oficina-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "oficina-03-1-00",
+      "id": "oficina-03-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "vagas do andar menos carros que estão lá dentro.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-03-1-01",
+      "id": "oficina-03-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "vagas do andar menos carros que estão lá dentro.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quando um carro entra, o número desce;",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-03-1-02",
+      "id": "oficina-03-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quando um carro entra, o número desce;",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quando sai, sobe",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "oficina-03-1-03",
+      "id": "oficina-03-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "quando sai, sobe",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Quantas vagas livres o painel mostra?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-03-1-04",
+      "id": "oficina-03-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quantas vagas livres o painel mostra?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quatro: 30 menos 26.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-03-1-05",
+      "id": "oficina-03-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quatro: 30 menos 26.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O subsolo é menor, com 18 vagas,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-03-1-06",
+      "id": "oficina-03-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O subsolo é menor, com 18 vagas,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "só mudaram os números de entrada.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-03-1-07",
+      "id": "oficina-03-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "só mudaram os números de entrada.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O que precisa ser igual nos dois andares para a mesma regra servir,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-03-1-08",
+      "id": "oficina-03-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O que precisa ser igual nos dois andares para a mesma regra servir,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Para aplicar a regra aos dois turnos, pense no que muda de um turno para o outro.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-03-1-09",
+      "id": "oficina-03-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Para aplicar a regra aos dois turnos, pense no que muda de um turno para o outro.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-03-1-10",
+      "id": "oficina-03-1-10",
+      "x": 512,
+      "y": 570,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quando um carro entra, o número desce;",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quando sai, sobe",
+        "offset": 0
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "Quando um carro entra, o número desce;",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 728,
+          "y": 570,
+          "duracao": 0.8,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "oficina-03-1-11",
+      "id": "oficina-03-1-11",
+      "x": 728,
+      "y": 570,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "quando sai, sobe",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Quantas vagas livres o painel mostra?",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "quando sai, sobe",
+            "offset": 0
+          },
+          "x": 512,
+          "y": 570,
+          "duracao": 0.8,
+          "arco": 0
+        }
+      ]
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "oficina-03-1-01",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "vagas do andar menos carros que estão lá dentro.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quando um carro entra, o número desce;",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-03-1-05",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Quatro: 30 menos 26.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O subsolo é menor, com 18 vagas,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-03-1-07",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "só mudaram os números de entrada.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O que precisa ser igual nos dois andares para a mesma regra servir,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quando um carro entra, o número desce;",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quantas vagas livres o painel mostra? Diga o número.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "O que precisa ser igual nos dois andares para a mesma regra servir, e o que pode mudar?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Uma regra, dois tamanhos",
+      "ilustracao": "oficina-03-1-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

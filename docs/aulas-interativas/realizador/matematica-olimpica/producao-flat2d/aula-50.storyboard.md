@@ -19,7 +19,7 @@ Duração estimada: 105 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 7 | “Três caminhos: passar os metros para centímetros e subtrair; subtrair direto, cento e oitenta menos dois e meio; ou procurar a tela mais barata.” | medio | Na área Caminhos, três cartões: “2,5 m = 250 cm, e subtrair”; “180 − 2,5”; “Procurar a tela mais barata”. | só a voz da Helena | situação | mostrar os caminhos |
 | 8 | “Qual caminho diz quanto falta, e por quê?” | medio | Nada se mexe; a área Razão, vazia, pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 9 | “O primeiro: um metro tem cem centímetros, então faltam setenta centímetros.” | medio | Na área Razão: “250 − 180 = 70 cm”; no segundo cartão, “unidades misturadas”; no terceiro, “outra pergunta”. | Helena `apontar-d` (satisfeita) | caminhos | justificar o caminho |
-| 10 | “Explique em voz alta por que quilo e grama precisam virar uma unidade só antes da conta.” | conjunto | Volta à conta em gramas e ao quadro de decisão, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 10 | “Explique do seu jeito por que quilo e grama precisam virar uma unidade só antes da conta.” | conjunto | Volta à conta em gramas e ao quadro de decisão, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** a conta em gramas da caixa térmica e o quadro de decisão com a tela de proteção, parados, enquanto quem assiste explica por que quilo e grama viram uma unidade só.
 
@@ -27,7 +27,7 @@ Duração estimada: 105 s (pela fala, com as pausas) · Elenco: Helena, André �
 
 ## Clipe video-50-aplicar · O galão do escritório
 
-Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `mesa-de-estudo` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `mesa-de-estudo` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

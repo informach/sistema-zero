@@ -1,0 +1,295 @@
+{
+  "aula": 6,
+  "titulo": "Compromissos e preços",
+  "manifesto": "cursos/educacao-financeira/aula-6.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[curious] O celular de Dedé morreu, e a loja ofereceu duas formas de pagar um aparelho de mil e duzentos reais: à vista, ou trezentos de entrada, mais cinco parcelas de duzentos e uma tarifa de cadastro de trinta. Duzentos por mês cabe no meu salário, então está ótimo. Isso basta para saber quanto custa a compra parcelada? [short pause]\n\n[confident, clear, unhurried voice] Não basta. Primeiro, todas as saídas de dinheiro, cada uma uma vez: trezentos de entrada, mil das cinco parcelas e trinta de tarifa, mil trezentos e trinta. São cento e trinta a mais que à vista. Só que essa diferença não é a taxa de juros. O dinheiro emprestado de verdade é o que ficou para pagar depois da entrada, novecentos, e ele vai sendo devolvido aos poucos, em datas diferentes. Por isso existe o custo efetivo total, o CET, que junta juros, tarifas e as datas de cada pagamento numa taxa só. E cada parcela tem duas partes. Com juros de três por cento ao mês sobre os novecentos, a primeira parcela paga vinte e sete de juros, e só os cento e setenta e três que sobram diminuem a dívida. Essa parte se chama amortização.\n\n[engaging, energetic, conversational voice] No banco simulado, vou colocar as duas opções lado a lado. Até o último mês, quanto saiu da conta em cada uma? Vou conferir se incluí a entrada e as tarifas, além das parcelas.\n\n[engaging, energetic, conversational voice] Uma parcela menor pode vir só de um prazo maior. Na linha do tempo, cada prestação aparece no mês em que sai. O valor presente traz cada pagamento de volta a hoje dividindo pelo fator de um por cento acumulado até aquele mês.\n\n[curious] Agora uma compra de oitocentos reais à vista. A outra opção pede cento e sessenta de entrada, quatro parcelas de cento e setenta, a primeira daqui a um mês, e uma tarifa inicial de vinte. Antes de listar as saídas, um palpite: a diferença para o preço à vista passa de cinquenta reais? [short pause]",
+      "cena": {
+        "clipe": "olitef-visionario-fundamentos-a06-p01",
+        "aula": 6,
+        "duracaoEstimadaS": 146,
+        "elenco": [
+          "helena",
+          "dede-visionario"
+        ],
+        "cenario": "loja-celular",
+        "objetos": [
+          "celular-quebrado",
+          "cartao-a-vista",
+          "calendario-pagamentos",
+          "barra-saidas",
+          "etiqueta-cet",
+          "parcela-duas-partes",
+          "calendario-caso",
+          "computador-vi-1-6-3",
+          "computador-vi-1-6-4"
+        ],
+        "planos": [
+          {
+            "ancora": "O celular de Dedé morreu",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Duzentos por mês cabe no meu salário, então está ótimo.",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Primeiro, todas as saídas de dinheiro, cada uma uma vez",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Por isso existe o custo efetivo total",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "E cada parcela tem duas partes",
+            "plano": "comparação"
+          },
+          {
+            "alvo": "computador-vi-1-6-3",
+            "ancora": "No banco simulado, vou colocar as duas opções lado a lado",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-vi-1-6-4",
+            "ancora": "Uma parcela menor pode vir só de um prazo maior",
+            "plano": "detalhe"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O celular de Dedé morreu",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de celulares: Dedé põe no balcão o celular apagado; o vendedor, figurante, mostra duas plaquinhas, à vista e parcelado. Helena entra pela direita."
+          },
+          {
+            "ancora": "O celular de Dedé morreu",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Duzentos por mês cabe no meu salário, então está ótimo.",
+            "alvo": "calendario-pagamentos",
+            "mecanismo": "mover",
+            "detalhe": "Dedé fala e encosta a plaquinha da parcela, 200, no contracheque, e ela cabe com folga."
+          },
+          {
+            "ancora": "Duzentos por mês cabe no meu salário, então está ótimo.",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Isso basta para saber quanto custa a compra parcelada?",
+            "alvo": "calendario-pagamentos",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A plaquinha encostada no contracheque, parada. Pausa de 3 s."
+          },
+          {
+            "ancora": "Isso basta para saber quanto custa a compra parcelada?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Primeiro, todas as saídas de dinheiro, cada uma uma vez",
+            "alvo": "barra-saidas",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Calendário dos pagamentos: entrada 300 e tarifa 30 hoje, cinco parcelas de 200 nos meses seguintes; uma barra soma tudo, 1.330, ao lado da barra à vista, 1.200."
+          },
+          {
+            "ancora": "Primeiro, todas as saídas de dinheiro, cada uma uma vez",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Por isso existe o custo efetivo total",
+            "alvo": "etiqueta-cet",
+            "mecanismo": "aparecer",
+            "detalhe": "A diferença de 130 ganha a etiqueta não é a taxa; uma etiqueta CET aparece ligada às datas do calendário."
+          },
+          {
+            "ancora": "Por isso existe o custo efetivo total",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "E cada parcela tem duas partes",
+            "alvo": "parcela-duas-partes",
+            "mecanismo": "separar e juntar",
+            "detalhe": "A primeira parcela, 200, se divide em dois blocos: 27 de juros e 173 que descem e diminuem a barra da dívida de 900."
+          },
+          {
+            "ancora": "E cada parcela tem duas partes",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "alvo": "computador-vi-1-6-3",
+            "ancora": "No banco simulado, vou colocar as duas opções lado a lado",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Banco no computador do Visionário. Indicar os controles e usar Testar. Conferir os resultados em Comparar testes. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "alvo": "computador-vi-1-6-4",
+            "ancora": "Uma parcela menor pode vir só de um prazo maior",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Visionário. Mostrar Parcelas em uma linha do tempo. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora uma compra de oitocentos reais à vista",
+            "alvo": "calendario-caso",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para um calendário novo: à vista 800 de um lado; do outro, entrada 160 e tarifa 20 hoje e quatro parcelas de 170 nos meses seguintes. A barra do total fica vazia."
+          },
+          {
+            "ancora": "a diferença para o preço à vista passa de cinquenta reais?",
+            "alvo": "calendario-caso",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O calendário parado, a barra do total vazia e uma marca tracejada de 50 ao lado da barra à vista. Pausa de 4 s."
+          },
+          {
+            "ancora": "a diferença para o preço à vista passa de cinquenta reais?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "O calendário com a entrada, a tarifa e as quatro parcelas, a barra do total vazia e a marca tracejada de 50, sem soma.",
+        "titulo": "Uma parcela faz parte de um compromisso"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[curious] Debinha divide com a mãe as contas da casa e acompanha uma cesta de oitocentos reais por mês: duzentos de transporte e seiscentos de alimentação. Neste ano, o transporte subiu vinte por cento, e a alimentação ficou cinco por cento mais barata. Uma colega fez a média na hora: subiu vinte, caiu cinco, sete e meio por cento mais caro. A cesta subiu sete e meio por cento? [short pause]\n\n[confident, clear, unhurried voice] Não subiu, porque os dois grupos não pesam igual. Passe cada mudança para reais: vinte por cento de duzentos são quarenta a mais no transporte, e cinco por cento de seiscentos são trinta a menos na alimentação. A cesta sobe dez reais sobre oitocentos, um vírgula vinte e cinco por cento. O transporte mudou muito, mas pesa só um quarto; a alimentação mudou pouco e pesa três quartos. Isso é uma média ponderada: cada variação conta conforme o seu peso. É assim que funciona um índice de preços como o IPCA, que o IBGE calcula com as compras das famílias de várias cidades, cada item com o seu peso. Por isso, a inflação de uma família pode ser maior ou menor que o índice: a cesta dela é outra. E, quando os preços sobem mais que o dinheiro, o mesmo dinheiro compra menos: é a perda de poder de compra.\n\n[curious] Agora uma cesta fixa de quinhentos reais, com sessenta por cento em alimentação e quarenta em transporte. A alimentação sobe dez por cento, e o transporte cai cinco. As quantidades não mudam. Antes de calcular cada parte pelo peso, um palpite: a cesta sobe mais de três por cento? [short pause]",
+      "cena": {
+        "clipe": "olitef-visionario-fundamentos-a06-p02",
+        "aula": 6,
+        "duracaoEstimadaS": 123,
+        "elenco": [
+          "helena",
+          "debinha-visionario"
+        ],
+        "cenario": "cozinha-debinha",
+        "objetos": [
+          "cesta-mes",
+          "blocos-grupos",
+          "balanca-pesos",
+          "mapa-ipca",
+          "cesta-caso"
+        ],
+        "planos": [
+          {
+            "ancora": "Debinha divide com a mãe as contas da casa",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Uma colega fez a média na hora",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Passe cada mudança para reais",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "um índice de preços como o IPCA",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora uma cesta fixa de quinhentos reais",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Debinha divide com a mãe as contas da casa",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Cozinha de Debinha: ela e a mãe, figurante, com a cesta do mês desenhada em dois blocos, transporte 200 e alimentação 600. Helena entra pela esquerda."
+          },
+          {
+            "ancora": "Debinha divide com a mãe as contas da casa",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Uma colega fez a média na hora",
+            "alvo": "blocos-grupos",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma colega, figurante, aparece numa chamada de vídeo e escreve 20 e −5, com uma seta para 7,5%."
+          },
+          {
+            "ancora": "A cesta subiu sete e meio por cento?",
+            "alvo": "blocos-grupos",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A conta da colega parada ao lado da cesta. Pausa de 3 s."
+          },
+          {
+            "ancora": "A cesta subiu sete e meio por cento?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Passe cada mudança para reais",
+            "alvo": "blocos-grupos",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "O bloco do transporte ganha 40; o da alimentação perde 30; a cesta passa de 800 a 810."
+          },
+          {
+            "ancora": "Passe cada mudança para reais",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Isso é uma média ponderada",
+            "alvo": "balanca-pesos",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Uma balança: o transporte num prato pequeno, um quarto; a alimentação num prato grande, três quartos; o ponteiro para em 1,25%."
+          },
+          {
+            "ancora": "Isso é uma média ponderada",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "um índice de preços como o IPCA",
+            "alvo": "mapa-ipca",
+            "mecanismo": "aparecer",
+            "detalhe": "Um mapa simples com várias cidades e cestinhas, cada uma com pesos diferentes; nenhum número do índice."
+          },
+          {
+            "ancora": "um índice de preços como o IPCA",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Agora uma cesta fixa de quinhentos reais",
+            "alvo": "cesta-caso",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Fusão para a cesta do caso: 60% alimentação e 40% transporte, sem reais escritos; setas +10% e −5% fora dos blocos."
+          },
+          {
+            "ancora": "a cesta sobe mais de três por cento?",
+            "alvo": "cesta-caso",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A cesta parada com as setas fora dos blocos e uma marca tracejada em 3%. Pausa de 4 s."
+          },
+          {
+            "ancora": "a cesta sobe mais de três por cento?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "A cesta de 500 com 60% e 40% marcados, as setas de +10% e −5% fora dos blocos e a marca tracejada em 3%, sem reais calculados.",
+        "titulo": "O mesmo dinheiro compra a mesma coisa?"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

@@ -1,0 +1,568 @@
+{
+  "aula": 41,
+  "titulo": "Sequências definidas pelo próximo passo",
+  "manifesto": "cursos/matematica-olimpica/41-recorrencias.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O André testa uma regra de treino na bicicleta: os quilômetros de cada semana são os das duas semanas anteriores somados. Na primeira semana, um quilômetro por dia; na segunda, dois. [confident, clear, unhurried voice] Na notação, a índice n é o termo da posição n: a índice um é a primeira semana, a índice dois, a segunda. A regra: a índice n mais dois é igual a a índice n mais um, mais a índice n. [pleased, lively voice] Para calcular um termo, a regra precisa dos dois de trás. Por isso ela precisa de duas condições iniciais: com só a primeira semana, a regra não anda. [curious] Pela regra, quantos quilômetros por dia ele faz na quinta semana? [short pause] [confident, clear, unhurried voice] Três, cinco e oito: um mais dois, dois mais três, três mais cinco. Oito na quinta semana. [thoughtful] Agora uma decisão no quadro, com outra regra, de soma fixa. A academia do André cobra noventa reais no primeiro mês, e a mensalidade sobe cinco reais por mês. Quanto ele paga no mês dez? [engaging, energetic, conversational voice] Três caminhos: noventa mais dez vezes cinco; somar cinco por mês, do mês um ao dez, nove passos; ou comparar com outra academia. [curious] Qual caminho dá o valor do mês dez? [short pause] [pleased, lively voice] O segundo. Cada mês vem do anterior mais cinco, e do mês um ao mês dez são nove passos, não dez: o mês um já começa com noventa. Noventa mais quarenta e cinco, cento e trinta e cinco reais.\n\n[engaging, energetic, conversational voice] Uma máquina consome a cada hora uma fração do estoque que restou. Vou acompanhar o saldo em duas horas consecutivas. Sobre qual quantidade incide a próxima redução?\n\n[upbeat, encouraging voice] Identifique quantos passos há do terceiro ao oitavo termo de uma sequência. [short pause] Conserve os termos necessários.",
+      "cena": {
+        "clipe": "video-41-ideia",
+        "aula": 41,
+        "titulo": "A regra do próximo termo",
+        "duracaoEstimadaS": 124,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre"
+        },
+        "cenario": "apartamento-do-andre",
+        "objetos": [
+          "planilha-de-treino",
+          "tabela-de-termos",
+          "notacao-a-indice-n",
+          "quadro-de-decisao",
+          "computador-rl-2-41-3"
+        ],
+        "planos": [
+          {
+            "ancora": "O André testa uma regra de treino na bicicleta: os quilômetros de cada semana são os das duas semanas anteriores somados.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Na notação, a índice n é o termo da posição n: a índice um é a primeira semana, a índice dois, a segunda.",
+            "plano": "detalhe",
+            "alvo": "notacao-a-indice-n"
+          },
+          {
+            "alvo": "computador-rl-2-41-3",
+            "ancora": "Uma máquina consome a cada hora uma fração do estoque que restou",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Identifique quantos passos há do terceiro ao oitavo termo de uma sequência.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O André testa uma regra de treino na bicicleta: os quilômetros de cada semana são os das duas semanas anteriores somados.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto e sala do André; ele ao lado da bicicleta, com a planilha de treino no celular. Helena à esquerda."
+          },
+          {
+            "ancora": "O André testa uma regra de treino na bicicleta: os quilômetros de cada semana são os das duas semanas anteriores somados.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O André testa uma regra de treino na bicicleta: os quilômetros de cada semana são os das duas semanas anteriores somados.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na notação, a índice n é o termo da posição n: a índice um é a primeira semana, a índice dois, a segunda.",
+            "alvo": "notacao-a-indice-n",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: aₙ₊₂ = aₙ₊₁ + aₙ; sob cada símbolo, o nome: “a semana nova”, “a de trás”, “a de antes dela”."
+          },
+          {
+            "ancora": "Para calcular um termo, a regra precisa dos dois de trás.",
+            "alvo": "tabela-de-termos",
+            "mecanismo": "contorno",
+            "detalhe": "A tabela de termos com a₁ e a₂ preenchidos e a₃ ligado aos dois por setas; com só a₁, as setas não fecham."
+          },
+          {
+            "ancora": "Pela regra, quantos quilômetros por dia ele faz na quinta semana?",
+            "alvo": "tabela-de-termos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A tabela com a₁ = 1 e a₂ = 2; a₃, a₄ e a₅ vazios."
+          },
+          {
+            "ancora": "Pela regra, quantos quilômetros por dia ele faz na quinta semana?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Pela regra, quantos quilômetros por dia ele faz na quinta semana?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Três, cinco e oito: um mais dois, dois mais três, três mais cinco.",
+            "alvo": "tabela-de-termos",
+            "mecanismo": "contar",
+            "detalhe": "A tabela se completa: 1, 2, 3, 5, 8, com cada soma embaixo."
+          },
+          {
+            "ancora": "Agora uma decisão no quadro, com outra regra, de soma fixa.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão com as três áreas fixas; na área Situação, “mês 1: R$ 90; sobe R$ 5 por mês; mês 10?”."
+          },
+          {
+            "ancora": "Agora uma decisão no quadro, com outra regra, de soma fixa.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Agora uma decisão no quadro, com outra regra, de soma fixa.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: noventa mais dez vezes cinco; somar cinco por mês, do mês um ao dez, nove passos; ou comparar com outra academia.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Caminhos, três cartões: “90 + 10 × 5”, “+ 5 por mês: 9 passos”, “Outra academia”."
+          },
+          {
+            "ancora": "Qual caminho dá o valor do mês dez?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três cartões parados; a área Razão vazia, tracejada."
+          },
+          {
+            "ancora": "Qual caminho dá o valor do mês dez?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho dá o valor do mês dez?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O segundo.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Razão: “do mês 1 ao 10: 9 passos”; embaixo, 90 + 9 × 5 = 135; o cartão “90 + 10 × 5” ganha o rótulo “um passo a mais”."
+          },
+          {
+            "ancora": "O segundo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O segundo.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "alvo": "computador-rl-2-41-3",
+            "ancora": "Uma máquina consome a cada hora uma fração do estoque que restou",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar O saldo a cada hora. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Identifique quantos passos há do terceiro ao oitavo termo de uma sequência.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique quantos passos há do terceiro ao oitavo termo de uma sequência.",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão da mensalidade da academia, com os três caminhos e a razão, parado, enquanto quem assiste conta os passos do terceiro ao oitavo termo"
+      },
+      "bloco": "video-41-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Débora testa na planilha uma regra de estoque: o pedido de cada semana é a soma dos pedidos das duas semanas anteriores. Semana um, dois pacotes; semana dois, cinco. [engaging, energetic, conversational voice] O André segue a regra termo a termo na tabela: sete, doze e dezenove. Dezenove pacotes na quinta semana. [confident, clear, unhurried voice] Se eu mudar só a primeira semana, lá na frente quase nada muda. A Débora escreve cada termo pelos dois do começo: a três é a um mais a dois; a quatro, a um mais duas vezes a dois; a cinco, duas vezes a um mais três vezes a dois. Escreva cada termo pelos dois do começo e veja quantas vezes cada um entra. [curious] Se a semana um passar de dois para três pacotes, quanto muda a semana cinco? [short pause] [reassuring, encouraging voice] Muda dois: a semana um entra duas vezes na semana cinco. Na tabela do André, é preciso refazer tudo para ver; na escrita da Débora, o dois já está lá. Mudar o começo mexe na sequência toda. [pleased, lively voice] A tabela mostra cada termo e nunca erra a regra, mas exige calcular tudo. A escrita pelos dois do começo mostra quanto cada um pesa lá na frente, para quaisquer números de partida, desde que a regra seja a soma dos dois anteriores.\n\n[engaging, energetic, conversational voice] Tirar dez de cada vez mantém a diferença. Tirar dez por cento mantém o fator e muda a base. Compare as colunas antes de prolongar a sequência. Depois dos dois casos, registre sua primeira tentativa e compare com a revisão.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: gerar o a três, gerar o a quatro e gerar o a cinco. [engaging, energetic, conversational voice] O jogo começa com a índice um igual a quatro e a índice dois igual a sete. [curious] Antes de levar os termos à máquina, aposte: com a índice um igual a quatro e a índice dois igual a sete, a índice cinco vai passar de trinta? [short pause] [upbeat, encouraging voice] Teste sua previsão na atividade.",
+      "cena": {
+        "clipe": "video-41-ideia-1",
+        "aula": 41,
+        "titulo": "Termo a termo ou pelos dois do começo",
+        "duracaoEstimadaS": 141,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "apartamento-da-debora",
+        "objetos": [
+          "planilha-de-estoque",
+          "tabela-de-termos",
+          "termos-pelos-iniciais",
+          "cartao-do-plano",
+          "tabela-e-maquina",
+          "computador-rl-2-41-4"
+        ],
+        "planos": [
+          {
+            "ancora": "A Débora testa na planilha uma regra de estoque: o pedido de cada semana é a soma dos pedidos das duas semanas anteriores.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O André segue a regra termo a termo na tabela: sete, doze e dezenove.",
+            "plano": "comparacao",
+            "alvo": "tabela-de-termos"
+          },
+          {
+            "alvo": "computador-rl-2-41-4",
+            "ancora": "Tirar dez de cada vez mantém a diferença",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O jogo começa com a índice um igual a quatro e a índice dois igual a sete.",
+            "plano": "conjunto",
+            "alvo": "tabela-e-maquina"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Débora testa na planilha uma regra de estoque: o pedido de cada semana é a soma dos pedidos das duas semanas anteriores.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do apartamento da Débora; ela com o notebook e a planilha de estoque; André sentado à mesa. Helena à esquerda."
+          },
+          {
+            "ancora": "A Débora testa na planilha uma regra de estoque: o pedido de cada semana é a soma dos pedidos das duas semanas anteriores.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Débora testa na planilha uma regra de estoque: o pedido de cada semana é a soma dos pedidos das duas semanas anteriores.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Débora testa na planilha uma regra de estoque: o pedido de cada semana é a soma dos pedidos das duas semanas anteriores.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O André segue a regra termo a termo na tabela: sete, doze e dezenove.",
+            "alvo": "tabela-de-termos",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, a tabela do André: 2, 5, 7, 12, 19, com cada soma embaixo."
+          },
+          {
+            "ancora": "Se eu mudar só a primeira semana, lá na frente quase nada muda.",
+            "alvo": "andre",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Se eu mudar só a primeira semana, lá na frente quase nada muda.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Se eu mudar só a primeira semana, lá na frente quase nada muda.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A Débora escreve cada termo pelos dois do começo: a três é a um mais a dois; a quatro, a um mais duas vezes a dois; a cinco, duas vezes a um mais três vezes a dois.",
+            "alvo": "termos-pelos-iniciais",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: a₃ = a₁ + a₂, a₄ = a₁ + 2a₂, a₅ = 2a₁ + 3a₂, com os coeficientes contornados."
+          },
+          {
+            "ancora": "Se a semana um passar de dois para três pacotes, quanto muda a semana cinco?",
+            "alvo": "termos-pelos-iniciais",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; o 2 da semana um pisca e vira 3."
+          },
+          {
+            "ancora": "Se a semana um passar de dois para três pacotes, quanto muda a semana cinco?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Se a semana um passar de dois para três pacotes, quanto muda a semana cinco?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Se a semana um passar de dois para três pacotes, quanto muda a semana cinco?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Muda dois: a semana um entra duas vezes na semana cinco.",
+            "alvo": "termos-pelos-iniciais",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na direita, o coeficiente 2 de a₁ ganha a seta “+1 aqui, +2 no a₅”; na esquerda, a tabela refeita: 3, 5, 8, 13, 21."
+          },
+          {
+            "ancora": "A tabela mostra cada termo e nunca erra a regra, mas exige calcular tudo.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, “Mostra cada termo”; embaixo da direita, “Mostra o peso de cada começo, se a regra é a soma dos dois”."
+          },
+          {
+            "ancora": "A tabela mostra cada termo e nunca erra a regra, mas exige calcular tudo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A tabela mostra cada termo e nunca erra a regra, mas exige calcular tudo.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A tabela mostra cada termo e nunca erra a regra, mas exige calcular tudo.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "alvo": "computador-rl-2-41-4",
+            "ancora": "Tirar dez de cada vez mantém a diferença",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar Desconto ou diferença fixa?. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 41; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Gerar o a₃”, “Gerar o a₄”, “Gerar o a₅”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O jogo começa com a índice um igual a quatro e a índice dois igual a sete.",
+            "alvo": "tabela-e-maquina",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a tabela de estados a₁ … a₅ com 4 e 7 preenchidos e a máquina de duas entradas vazia."
+          },
+          {
+            "ancora": "O jogo começa com a índice um igual a quatro e a índice dois igual a sete.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de levar os termos à máquina, aposte: com a índice um igual a quatro e a índice dois igual a sete, a índice cinco vai passar de trinta?",
+            "alvo": "tabela-e-maquina",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum termo vai à máquina."
+          },
+          {
+            "ancora": "Antes de levar os termos à máquina, aposte: com a índice um igual a quatro e a índice dois igual a sete, a índice cinco vai passar de trinta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a tabela do jogo com a₁ = 4, a₂ = 7 e a máquina de duas entradas vazia, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-41-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Para o Enem, o André fez um plano: estudar quarenta minutos no dia um e aumentar cinco minutos por dia. Ele quer saber quanto estuda no dia dez. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: dia um, quarenta minutos. Dois: cada dia, mais cinco minutos. Três: até o dia dez são dez aumentos, dez vezes cinco, cinquenta. Quatro: no dia dez, noventa minutos. [curious] Conte os aumentos numa tabela curta e procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] Do dia um ao dia dois há um aumento; do dia um ao dia três, dois. Do primeiro ao enésimo termo existem n menos um passos: do dia um ao dez, nove aumentos. A linha três contou o dia um como se ele também tivesse aumento. [pleased, lively voice] O André reescreveu a linha três: do dia um ao dez são nove aumentos, nove vezes cinco, quarenta e cinco. No dia dez, oitenta e cinco minutos. [confident, clear, unhurried voice] O limite: a conta de cinco por dia vale enquanto o plano for de soma fixa. Se ele dobrasse o tempo a cada dia, a regra seria outra. [upbeat, encouraging voice] Identifique quantos minutos ele estuda no dia sete, contando os passos. [short pause] Confira se a condição vale.",
+      "cena": {
+        "clipe": "video-41-conferir",
+        "aula": 41,
+        "titulo": "Conferir a solução: os minutos de estudo",
+        "duracaoEstimadaS": 86,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "sala-do-cursinho",
+        "objetos": [
+          "plano-de-estudo",
+          "solucao-em-linhas",
+          "tabela-de-termos"
+        ],
+        "planos": [
+          {
+            "ancora": "Para o Enem, o André fez um plano: estudar quarenta minutos no dia um e aumentar cinco minutos por dia.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O André reescreveu a linha três: do dia um ao dez são nove aumentos, nove vezes cinco, quarenta e cinco.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O limite: a conta de cinco por dia vale enquanto o plano for de soma fixa.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Identifique quantos minutos ele estuda no dia sete, contando os passos.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Para o Enem, o André fez um plano: estudar quarenta minutos no dia um e aumentar cinco minutos por dia.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do cursinho; André com o plano de estudo no caderno; Débora na carteira ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "Para o Enem, o André fez um plano: estudar quarenta minutos no dia um e aumentar cinco minutos por dia.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Para o Enem, o André fez um plano: estudar quarenta minutos no dia um e aumentar cinco minutos por dia.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Para o Enem, o André fez um plano: estudar quarenta minutos no dia um e aumentar cinco minutos por dia.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “Dia 1: 40 min.” 2. “Cada dia: + 5 min.” 3. “Até o dia 10: 10 aumentos, 10 × 5 = 50.” 4. “Dia 10: 90 min.”"
+          },
+          {
+            "ancora": "Conte os aumentos numa tabela curta e procure a linha que não se sustenta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Conte os aumentos numa tabela curta e procure a linha que não se sustenta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Conte os aumentos numa tabela curta e procure a linha que não se sustenta.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Conte os aumentos numa tabela curta e procure a linha que não se sustenta.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Do dia um ao dia dois há um aumento; do dia um ao dia três, dois.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado da linha 3, a tabela dos dias 1, 2 e 3 com setas “+5” entre eles: 2 setas para 3 dias; a linha 3 ganha contorno e o rótulo “n − 1 passos”."
+          },
+          {
+            "ancora": "Do dia um ao dia dois há um aumento; do dia um ao dia três, dois.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Do dia um ao dia dois há um aumento; do dia um ao dia três, dois.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Do dia um ao dia dois há um aumento; do dia um ao dia três, dois.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O André reescreveu a linha três: do dia um ao dez são nove aumentos, nove vezes cinco, quarenta e cinco.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "André risca as linhas 3 e 4 e escreve “9 aumentos: 9 × 5 = 45. Dia 10: 85 min.”; Débora confere."
+          },
+          {
+            "ancora": "O André reescreveu a linha três: do dia um ao dez são nove aumentos, nove vezes cinco, quarenta e cinco.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O André reescreveu a linha três: do dia um ao dez são nove aumentos, nove vezes cinco, quarenta e cinco.",
+            "alvo": "andre",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O André reescreveu a linha três: do dia um ao dez são nove aumentos, nove vezes cinco, quarenta e cinco.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O limite: a conta de cinco por dia vale enquanto o plano for de soma fixa.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo, “+ 5 por dia: soma fixa”."
+          },
+          {
+            "ancora": "Identifique quantos minutos ele estuda no dia sete, contando os passos.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique quantos minutos ele estuda no dia sete, contando os passos.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique quantos minutos ele estuda no dia sete, contando os passos.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução do André com a linha três reescrita e a contagem dos passos, parada, enquanto quem assiste diz os minutos do dia sete"
+      },
+      "bloco": "video-41-conferir"
+    }
+  ]
+}

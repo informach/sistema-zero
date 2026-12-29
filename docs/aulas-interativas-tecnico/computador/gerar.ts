@@ -69,7 +69,11 @@ if (import.meta.main) {
       if (destino) salvar(resolve(destino, `bibliotecas/${lote.key}.json`), lote)
     }
     const dasAulas =
-      faixa === 'construtor' || faixa === 'inventor' || faixa === 'arquiteto'
+      faixa === 'construtor' ||
+      faixa === 'inventor' ||
+      faixa === 'arquiteto' ||
+      faixa === 'visionario' ||
+      faixa === 'realizador'
         ? aulasDaFaixa(faixa, salvar, destino)
         : []
     missoesDoAdmin(faixa, lotes, dasAulas, salvar)

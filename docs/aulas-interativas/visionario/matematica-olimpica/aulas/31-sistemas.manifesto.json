@@ -40,7 +40,7 @@
                   "plano": ["Tirar a 2ª da 1ª", "Achar o inteiro", "Achar o reduzido"],
                   "tema": "#8a5a00",
                   "previsao": {
-                    "pergunta": "Se os três custassem igual, seriam 21 cada. O inteiro custa mais que 21?",
+                    "pergunta": "Dois inteiros e um reduzido custam 63. Um inteiro e um reduzido custam 39. O inteiro custa mais que 21?",
                     "opcoes": ["Mais que 21", "21 ou menos"]
                   },
                   "fronteira": {
@@ -180,7 +180,7 @@
                   "plano": ["Tirar a 2ª da 1ª", "Inteiro e reduzido"],
                   "tema": "#8a5a00",
                   "previsao": {
-                    "pergunta": "Agora 73 e 46. O reduzido custa menos que a metade de 46?",
+                    "pergunta": "Dois inteiros e um reduzido custam 73. Um inteiro e um reduzido custam 46. O reduzido custa menos que 23?",
                     "opcoes": ["Menos que 23", "23 ou mais"]
                   },
                   "fronteira": {

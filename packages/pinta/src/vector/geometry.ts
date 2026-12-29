@@ -32,6 +32,25 @@ interface ParsedPath {
 
 /** Parse do NOSSO subconjunto de `d`. `null` = formato estranho (deixar quieto). */
 export function parsePathD(d: string): ParsedPath | null {
+  // O Caprichar do Pensa guarda cada risco como Mx yLx y… e cada toque
+  // como um segmento de 0,1. Leia também os desenhos antigos sem regravá-los.
+  // O único relativo aceito é esse ponto, convertido aqui para o L absoluto.
+  if (d[0] === 'M' && d[1] && /[0-9]/.test(d[1])) {
+    const dot = /^M(\d+) (\d+)l\.1 \.1$/.exec(d)
+    if (dot) {
+      const x = Number(dot[1]),
+        y = Number(dot[2])
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return null
+      return {
+        commands: [
+          { op: 'M', coords: [x, y] },
+          { op: 'L', coords: [x + 0.1, y + 0.1] },
+        ],
+      }
+    }
+    if (!/^M\d+ \d+(?:L\d+ \d+)+$/.test(d)) return null
+    d = d.replace(/[ML]/g, ' $& ')
+  }
   const commands: ParsedPath['commands'] = []
   const tokens = d
     .trim()

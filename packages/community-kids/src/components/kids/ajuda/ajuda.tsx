@@ -3,6 +3,7 @@
 import {
   type HelpCollectionView,
   type HelpTutorialEntry,
+  normalizeHelpText,
   searchHelpTutorials,
 } from '@sistemazero/core/help'
 import {
@@ -47,6 +48,7 @@ const ICONE_DA_DICA: Record<DicaDeUso['icone'], LucideIcon> = {
   dinheiro: Wallet,
   conta: Calculator,
 }
+const FALA_DA_AJUDA = ['Precisa de alguém?', 'Chame um adulto. Ele faz junto com você.']
 const ESCOLHA_UMA_FIGURA = 'Ou escolha uma figura que eu mostro como faz.'
 
 /**
@@ -68,15 +70,17 @@ export function Ajuda({
   const crianca = useCrianca()
   const [busca, setBusca] = useState('')
   const resultados = useRef<HTMLDivElement>(null)
-  const [mostrarExemplo, setMostrarExemplo] = useState(false)
+  const [telaAmpla, setTelaAmpla] = useState(false)
   useEffect(() => {
-    if (crianca || !window.matchMedia) return
+    if (!window.matchMedia) return
     const ampla = window.matchMedia('(min-width: 40rem)')
-    const atualizar = () => setMostrarExemplo(ampla.matches)
+    const atualizar = () => setTelaAmpla(ampla.matches)
     atualizar()
     ampla.addEventListener('change', atualizar)
     return () => ampla.removeEventListener('change', atualizar)
-  }, [crianca])
+  }, [])
+  // No celular do Explorador o botão do alto lê também a primeira pergunta.
+  const lerAjudaNoAlto = faixa === 'explorador' && !telaAmpla
   const procurando = busca.trim().length >= 2
   const assuntos = assuntosDaAjuda(collections, crianca)
   const dicas = dicasDaFaixa(faixa)
@@ -84,13 +88,13 @@ export function Ajuda({
 
   // A chave conserva a caixa, e o foco de quem escreve, quando ela sobe do fim para o alto.
   const procurar =
-    faixa !== 'faisca' && tutorials.length ? (
+    faixa !== 'faisca' && (tutorials.length || dicas.length) ? (
       <Procurar
         key="procurar"
         className="kz-ajuda__busca"
         rotulo="O que você quer fazer?"
         dica={
-          !crianca && mostrarExemplo
+          !crianca && telaAmpla
             ? 'O que você quer fazer? Escreva uma palavra, como jogo ou camada'
             : undefined
         }
@@ -102,20 +106,25 @@ export function Ajuda({
 
   return (
     <>
-      <AltoDaPagina titulo={titulo} frase={frase} fala={[titulo, frase]} />
+      <AltoDaPagina
+        titulo={titulo}
+        frase={frase}
+        fala={lerAjudaNoAlto ? [titulo, frase, ...FALA_DA_AJUDA] : [titulo, frase]}
+      />
       {procurando || !crianca ? procurar : null}
       {procurando ? (
         <Encontrados
           key="encontrados"
           ref={resultados}
           busca={busca}
+          dicas={dicas}
           collections={collections}
           tutorials={tutorials}
           onLimpar={() => setBusca('')}
         />
       ) : (
         <div key="assuntos" className="flex flex-col gap-(--fx-vao)">
-          {crianca ? <Gente /> : null}
+          {crianca ? <Gente lerNoAlto={lerAjudaNoAlto} /> : null}
           {faixa === 'faisca' ? (
             <Balao pose="happy" ouvir={[ESCOLHA_UMA_FIGURA]}>
               {ESCOLHA_UMA_FIGURA}
@@ -124,15 +133,7 @@ export function Ajuda({
             <Parte id="ajuda-dicas" titulo="Dicas para o que você está fazendo">
               <Lista juntas>
                 {dicas.map((dica) => (
-                  <Linha
-                    key={dica.id}
-                    como={Link}
-                    href={enderecoDaDica(dica.id)}
-                    icone={ICONE_DA_DICA[dica.icone]}
-                    cor={dica.cor}
-                    nome={dica.titulo}
-                    frase={dica.frase}
-                  />
+                  <LinhaDaDica key={dica.id} dica={dica} />
                 ))}
               </Lista>
             </Parte>
@@ -155,8 +156,21 @@ export function Ajuda({
   )
 }
 
+function LinhaDaDica({ dica }: { dica: DicaDeUso }) {
+  return (
+    <Linha
+      como={Link}
+      href={enderecoDaDica(dica.id)}
+      icone={ICONE_DA_DICA[dica.icone]}
+      cor={dica.cor}
+      nome={dica.titulo}
+      frase={dica.frase}
+    />
+  )
+}
+
 /** Até o Explorador: quem pode ajudar agora, antes de qualquer explicação. */
-function Gente() {
+function Gente({ lerNoAlto }: { lerNoAlto: boolean }) {
   const faixa = useFaixa()
   return (
     <Cartao
@@ -166,10 +180,7 @@ function Gente() {
     >
       <Familia arte="adulto" faixa={faixa} className="h-30 w-auto lg:h-38" />
       <div className="min-w-40 flex-1">
-        <TituloDaParte
-          id="ajuda-gente"
-          ouvir={['Precisa de alguém?', 'Chame um adulto. Ele faz junto com você.']}
-        >
+        <TituloDaParte id="ajuda-gente" ouvir={lerNoAlto ? null : FALA_DA_AJUDA}>
           Precisa de alguém?
         </TituloDaParte>
       </div>
@@ -255,21 +266,29 @@ function SemAssuntos() {
 function Encontrados({
   ref,
   busca,
+  dicas,
   collections,
   tutorials,
   onLimpar,
 }: {
   ref: Ref<HTMLDivElement>
   busca: string
+  dicas: readonly DicaDeUso[]
   collections: HelpCollectionView[]
   tutorials: HelpTutorialEntry[]
   onLimpar: () => void
 }) {
   const crianca = useCrianca()
-  const achados = useMemo(
-    () => searchHelpTutorials(tutorials, busca, 9).map(({ entry }) => entry),
-    [tutorials, busca],
-  )
+  const achados = useMemo(() => {
+    const locais = dicas.map((dica) => ({
+      dica,
+      title: dica.titulo,
+      summary: dica.frase,
+      keywords: [],
+      searchText: normalizeHelpText(dica.passos.join(' ')),
+    }))
+    return searchHelpTutorials([...tutorials, ...locais], busca, 9).map(({ entry }) => entry)
+  }, [tutorials, dicas, busca])
   const colecoes = useMemo(() => new Map(collections.map((c) => [c.id, c])), [collections])
   return (
     <div ref={ref} className="flex flex-col gap-(--fx-vao)">
@@ -279,10 +298,13 @@ function Encontrados({
       {achados.length ? (
         <Parte id="ajuda-encontrados" titulo="O que encontramos">
           {crianca ? (
-            <Explicacoes itens={achados} />
+            <Explicacoes
+              itens={achados.filter((item): item is HelpTutorialEntry => 'collectionId' in item)}
+            />
           ) : (
             <Lista juntas>
               {achados.map((item) => {
+                if ('dica' in item) return <LinhaDaDica key={item.dica.id} dica={item.dica} />
                 const colecao = colecoes.get(item.collectionId)
                 return (
                   <Linha

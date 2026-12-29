@@ -1,4 +1,4 @@
-# Aula 29 · Sinais, frações e operações com significado
+# Aula 29 · Dois números pela soma e pela diferença
 
 Achar dois números pela soma e pela diferença tirando a diferença, repartindo e devolvendo o pedaço ao maior, ligar as barras ao sistema m + t = S, m − t = D, justificar que o maior é a metade da soma mais a metade da diferença e conferir o par nas duas condições. · Faça você: Juntos são 33; o maior tem o pedaço 15 a mais. Tire o pedaço: arraste, toque nele ou no botão. Previsão antes de começar: Soma 33 e diferença 15. O menor dos dois é maior ou menor que a diferença? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora somam 40 e a diferença é 18. Tire o pedaço e descubra o maior. · Plano do jogo: Tirar a diferença · Repartir · Achar o maior · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/29-inteiros-racionais.roteir
 
 ## Clipe video-29-ideia · As rifas da formatura
 
-Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-gremio-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 99 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-gremio-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

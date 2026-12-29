@@ -1,0 +1,387 @@
+{
+  "aula": 14,
+  "titulo": "Um aviso que pode circular",
+  "manifesto": "cursos/computacao/aula-14.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] A Débora organiza um bazar beneficente na igreja e está montando o cartaz. Numa busca de imagens, encontrou uma foto linda de roupas penduradas. [confident, clear, unhurried voice] Pego a foto da busca e escrevo imagem da internet embaixo. [curious] Escrever o nome de quem fez a foto, ou de onde ela veio, já autoriza usar? Pense e responda. [short pause] [pleased, lively voice] Não autoriza. Crédito não é permissão. [engaging, energetic, conversational voice] Confira a licença e as condições para esse uso. Por exemplo, uma licença Creative Commons de atribuição permite usar a foto com o devido crédito. Guarde o nome de quem fez a foto, a fonte e o link da licença. Se alterar a foto, indique a mudança. [thoughtful] Onde você procuraria uma imagem que pode usar, e o que anotaria junto dela? [short pause] [upbeat, encouraging voice] Para o aviso da oficina, a origem da imagem importa tanto quanto a mensagem.",
+      "cena": {
+        "clipe": "computacao-realizador-a14-p01",
+        "aula": 14,
+        "titulo": "Crédito não é permissão",
+        "duracaoEstimadaS": 64,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "cenario": "salao-da-igreja",
+        "objetos": [
+          "cartaz-do-bazar",
+          "foto-da-busca",
+          "tres-licencas",
+          "aviso-da-oficina"
+        ],
+        "planos": [
+          {
+            "ancora": "A Débora organiza um bazar beneficente na igreja",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "encontrou uma foto linda de roupas penduradas.",
+            "plano": "detalhe",
+            "alvo": "foto-da-busca"
+          },
+          {
+            "ancora": "Pego a foto da busca e escrevo imagem da internet embaixo.",
+            "plano": "proximo",
+            "alvo": "debora"
+          },
+          {
+            "ancora": "já autoriza usar?",
+            "plano": "detalhe",
+            "alvo": "foto-da-busca"
+          },
+          {
+            "ancora": "Crédito não é permissão.",
+            "plano": "detalhe",
+            "alvo": "foto-da-busca"
+          },
+          {
+            "ancora": "Confira a licença",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Guarde o nome de quem fez a foto,",
+            "plano": "detalhe",
+            "alvo": "tres-licencas"
+          },
+          {
+            "ancora": "Onde você procuraria uma imagem que pode usar,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Para o aviso da oficina, a origem da imagem importa tanto quanto a mensagem.",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Débora organiza um bazar beneficente na igreja",
+            "alvo": "cartaz-do-bazar",
+            "mecanismo": "aparecer",
+            "detalhe": "Salão da igreja com araras de roupa ao fundo; a Débora no notebook, montando um cartaz com um espaço vazio para imagem"
+          },
+          {
+            "ancora": "A Débora organiza um bazar beneficente na igreja",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Débora organiza um bazar beneficente na igreja",
+            "alvo": "debora",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "encontrou uma foto linda de roupas penduradas.",
+            "alvo": "foto-da-busca",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma foto desenhada de roupas num varal entra no espaço do cartaz, com uma marca de origem pequena no canto, sem texto legível"
+          },
+          {
+            "ancora": "encontrou uma foto linda de roupas penduradas.",
+            "alvo": "debora",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Pego a foto da busca e escrevo imagem da internet embaixo.",
+            "alvo": "debora",
+            "pose": "falando",
+            "expressao": "satisfeita",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "já autoriza usar? Pense e responda.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Crédito não é permissão.",
+            "alvo": "foto-da-busca",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Ao lado da linha de crédito, um cadeado fechado aparece sobre a foto"
+          },
+          {
+            "ancora": "Crédito não é permissão.",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Crédito não é permissão.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Confira a licença",
+            "alvo": "tres-licencas",
+            "mecanismo": "aparecer",
+            "detalhe": "A cena vira esquema: três fotos lado a lado, cada uma com um selo de forma diferente (um cadeado fechado, um selo CC e um selo de casa)"
+          },
+          {
+            "ancora": "Confira a licença",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Guarde o nome de quem fez a foto,",
+            "alvo": "tres-licencas",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Sob a foto do selo CC, uma ficha com três linhas vazias se contorna: obra, autor e licença"
+          },
+          {
+            "ancora": "Guarde o nome de quem fez a foto,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Onde você procuraria uma imagem que pode usar, e o que anotaria junto dela?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 7
+          },
+          {
+            "ancora": "Para o aviso da oficina, a origem da imagem importa tanto quanto a mensagem.",
+            "alvo": "aviso-da-oficina",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, um aviso em branco e três materiais virados"
+          },
+          {
+            "ancora": "Para o aviso da oficina, a origem da imagem importa tanto quanto a mensagem.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "o aviso em branco e os três materiais virados na tela grande; Helena olha para quem assiste"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[engaging, energetic, conversational voice] Um folheto da campanha de vacinação do bairro circulou com o endereço errado: dizia rua das Flores, 120, e o certo é 210. Quem fez o folheto apagou a imagem do grupo onde postou. [curious] Apagar o folheto errado avisa quem já tinha repassado? Pense na resposta. [short pause] [pleased, lively voice] Não avisa. Quem repassou continua com o endereço errado. [engaging, energetic, conversational voice] Uma boa correção diz o que mudou, de quanto para quanto, quando e com base em quê, e vai pelos mesmos caminhos por onde o erro andou. E precisa chegar a todo mundo: o endereço escrito em texto, e não só dentro da imagem, chega também a quem usa leitor de tela, que lê o texto em voz alta. [thoughtful] Que frase curta você mandaria para corrigir, sem deixar dúvida sobre qual endereço vale? [short pause]\n\n[engaging, energetic, conversational voice] Uma pessoa que lê o aviso sem a imagem precisa descobrir o dia e o horário. Vou testar a versão em texto, conferir o crédito da arte e corrigir o aviso no mesmo mural. Na simulação, envie a primeira versão e confira a resposta antes de revisar.\n\n[upbeat, encouraging voice] Agora é a sua vez: monte o aviso com o material certo e, depois, publique a correção do horário da oficina.",
+      "cena": {
+        "clipe": "computacao-realizador-a14-p02",
+        "aula": 14,
+        "titulo": "Uma correção que chega a todos",
+        "duracaoEstimadaS": 90,
+        "elenco": [
+          "helena"
+        ],
+        "cenario": "grupos-do-bairro",
+        "objetos": [
+          "folheto-da-vacinacao",
+          "endereco-errado",
+          "correcao-completa",
+          "leitor-de-tela",
+          "aviso-da-oficina",
+          "computador-rl-0-14-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Um folheto da campanha de vacinação do bairro circulou com o endereço errado:",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "dizia rua das Flores, 120, e o certo é 210.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "apagou a imagem do grupo onde postou.",
+            "plano": "detalhe",
+            "alvo": "folheto-da-vacinacao"
+          },
+          {
+            "ancora": "Apagar o folheto errado avisa quem já tinha repassado?",
+            "plano": "detalhe",
+            "alvo": "folheto-da-vacinacao"
+          },
+          {
+            "ancora": "Não avisa.",
+            "plano": "detalhe",
+            "alvo": "folheto-da-vacinacao"
+          },
+          {
+            "ancora": "o que mudou, de quanto para quanto, quando e com base em quê,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "vai pelos mesmos caminhos por onde o erro andou.",
+            "plano": "detalhe",
+            "alvo": "correcao-completa"
+          },
+          {
+            "ancora": "quem usa leitor de tela,",
+            "plano": "detalhe",
+            "alvo": "leitor-de-tela"
+          },
+          {
+            "ancora": "Que frase curta você mandaria para corrigir,",
+            "plano": "detalhe",
+            "alvo": "correcao-completa"
+          },
+          {
+            "alvo": "computador-rl-0-14-3",
+            "ancora": "Uma pessoa que lê o aviso sem a imagem precisa descobrir o dia e o horário",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Um folheto da campanha de vacinação do bairro circulou com o endereço errado:",
+            "alvo": "folheto-da-vacinacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Um celular com um folheto desenhado de vacinação, com um ícone de seringa e uma plaquinha de endereço; o mesmo folheto aparece em três grupos"
+          },
+          {
+            "ancora": "Um folheto da campanha de vacinação do bairro circulou com o endereço errado:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "dizia rua das Flores, 120, e o certo é 210.",
+            "alvo": "endereco-errado",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Lado a lado: a plaquinha com 120, com um xis redondo, e outra com 210, com um círculo"
+          },
+          {
+            "ancora": "dizia rua das Flores, 120, e o certo é 210.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "apagou a imagem do grupo onde postou.",
+            "alvo": "folheto-da-vacinacao",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O folheto some do primeiro grupo; nos outros dois, continua lá"
+          },
+          {
+            "ancora": "apagou a imagem do grupo onde postou.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Apagar o folheto errado avisa quem já tinha repassado? Pense na resposta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Não avisa.",
+            "alvo": "folheto-da-vacinacao",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Os dois folhetos restantes ganham um contorno tracejado e continuam com o 120"
+          },
+          {
+            "ancora": "Não avisa.",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Não avisa.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "o que mudou, de quanto para quanto, quando e com base em quê,",
+            "alvo": "correcao-completa",
+            "mecanismo": "contar",
+            "detalhe": "Uma ficha de correção com quatro linhas que acendem uma por vez (o que mudou, de para, data e fonte), todas com ícones e sem texto"
+          },
+          {
+            "ancora": "o que mudou, de quanto para quanto, quando e com base em quê,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "vai pelos mesmos caminhos por onde o erro andou.",
+            "alvo": "correcao-completa",
+            "mecanismo": "trajeto",
+            "detalhe": "A ficha de correção percorre os mesmos três grupos, um por um"
+          },
+          {
+            "ancora": "vai pelos mesmos caminhos por onde o erro andou.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "quem usa leitor de tela,",
+            "alvo": "leitor-de-tela",
+            "mecanismo": "aparecer",
+            "detalhe": "Um celular com um ícone de alto-falante e ondas de som saindo de uma linha de texto; a imagem sem texto fica muda ao lado"
+          },
+          {
+            "ancora": "quem usa leitor de tela,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Que frase curta você mandaria para corrigir,",
+            "alvo": "correcao-completa",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "Um balão de mensagem vazio pulsando, ao lado da ficha de correção"
+          },
+          {
+            "ancora": "Que frase curta você mandaria para corrigir, sem deixar dúvida sobre qual endereço vale?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 7
+          },
+          {
+            "alvo": "computador-rl-0-14-3",
+            "ancora": "Uma pessoa que lê o aviso sem a imagem precisa descobrir o dia e o horário",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Enquadrar pedido e dados. Montar mensagem editável e mostrar a prévia. Usar Enviar proposta simulada, esperar a resposta e apontar a nova condição. Não preencher a revisão do aluno. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "aviso-da-oficina",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, o aviso da oficina e um áudio no grupo de inscritos, os dois fechados"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "o aviso da oficina e o áudio no grupo de inscritos, fechados; Helena olha para quem assiste"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

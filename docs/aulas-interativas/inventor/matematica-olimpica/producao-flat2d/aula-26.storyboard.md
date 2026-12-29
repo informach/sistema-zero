@@ -1,4 +1,4 @@
-# Aula 26 · Lados, cantos e decomposições de polígonos
+# Aula 26 · Dos triângulos aos ângulos do polígono
 
 Somar os ângulos de um polígono cortando-o em triângulos com as diagonais de um canto e explicar, pelos lados que encostam nesse canto, por que os triângulos são sempre dois a menos que os lados. · Faça você: Qual é a soma dos ângulos de um polígono de 8 lados? Do canto amarelo, trace as diagonais. Aposta antes de começar: De um canto do polígono de 8 lados saem quantos triângulos? Depois, outro caso: Agora um polígono de 12 lados. Trace as diagonais do canto amarelo. · Plano do jogo: Diagonais de um canto · Contar triângulos · 180 cada · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/26-poligonos.roteiro.md). As
 
 ## Clipe video-26-ideia · Triângulos a partir de um canto
 
-Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor · Cenário: `quarto-do-dede-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`
+Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor · Cenário: `quarto-do-dede-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -35,7 +35,7 @@ Duração estimada: 87 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 1 | “Na aula, a Debinha e o Dedé juntaram tudo o que já tinham traçado numa tabela: o número de lados e o número de triângulos de um canto.” | conjunto | Sala do 6º ano; Debinha e Dedé de uniforme diante do quadro branco. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | quadro | situar |
 | 2 | “Quatro lados, dois triângulos.” | detalhe | Uma tabela de duas colunas, lados e triângulos, cresce linha a linha: 4 e 2, 5 e 3, 6 e 4, 8 e 6, 10 e 8; ao lado de cada linha, o polígono pequeno com as diagonais de um canto. | só a voz da Helena | tabela | organizar os casos |
 | 3 | “O Dedé olhou a tabela e viu um padrão: os triângulos são sempre dois a menos que os lados.” | comparacao | Na metade esquerda, a tabela com uma seta “− 2” ao lado de cada linha. | só a voz da Helena | polígonos | mostrar a estratégia 1 |
-| 4 | “Cinco casos deram certo.” | comparacao | Nada se mexe. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | separar teste de prova |
+| 4 | “Cinco casos deram certo. Isso prova que o padrão vale para qualquer polígono?” | comparacao | Nada se mexe. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | separar teste de prova |
 | 5 | “A Debinha procurou o porquê no desenho.” | comparacao | Na metade direita, o hexágono grande: cada lado longe do canto amarelo acende junto com o seu triângulo; os dois lados que encostam no canto ficam cinza. | só a voz da Helena | tabela | mostrar a estratégia 2 |
 | 6 | “A tabela do Dedé mostrou o padrão, e o desenho da Debinha explicou por que ele vale sempre.” | comparacao | As duas metades acesas juntas; embaixo, “lados − 2 = triângulos”. | só a voz da Helena | as duas estratégias | comparar estratégias |
 | 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 26; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Diagonais de um canto”, “Contar triângulos”, “180 cada”. | Helena `apresentar` (curiosa) | palco | ponte |

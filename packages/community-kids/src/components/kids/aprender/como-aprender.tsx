@@ -5,7 +5,7 @@ import { ChevronDown } from 'lucide-react'
 import Link from 'next/link'
 
 /** Os três passos que valem para qualquer projeto da faixa. */
-export function TresPassos({ faixa }: { faixa: AgeBand | null }) {
+function TresPassos({ faixa }: { faixa: AgeBand | null }) {
   return (
     <ol className="kz-passos-aprender m-0 grid list-none p-0 md:grid-cols-3">
       {kidsLearningGuidance(faixa).steps.map((passo, i) => (

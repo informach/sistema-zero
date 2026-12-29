@@ -1,0 +1,538 @@
+{
+  "aula": 33,
+  "titulo": "Equações, restrições e soluções que precisam voltar ao início",
+  "manifesto": "cursos/matematica-olimpica/33-equacoes-em.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No escritório, a Débora confere dois boletos de um cliente: juntos, somam setecentos reais, e o do cartão é cento e cinquenta reais maior que o da internet. [confident, clear, unhurried voice] Se faz tempo que você não monta uma equação, dê nome ao que falta: c para o cartão, i para a internet. Então c mais i igual a setecentos, e c menos i igual a cento e cinquenta. [curious] Como achar os dois valores sem tentar um por um? [short pause] [pleased, lively voice] Some as equações, lado com lado. Somando as duas condições, o menor some e sobra o dobro do maior: dois c igual a oitocentos e cinquenta, e c igual a quatrocentos e vinte e cinco. [thoughtful] Volte ao enunciado: o outro boleto é duzentos e setenta e cinco, e os dois somam setecentos, com diferença de cento e cinquenta. A conta vale para quaisquer soma e diferença. Agora uma decisão. Numa rifa da turma do cursinho, foram vendidos noventa bilhetes entre o André e a Débora, e a Débora vendeu vinte e cinco a mais. Quantos vendeu cada um? [engaging, energetic, conversational voice] Três caminhos: dividir noventa por dois; somar e subtrair as duas condições e conferir no enunciado; ou perguntar quem vendeu mais. [curious] Qual caminho decide, e o que ele revela? [short pause] [pleased, lively voice] Somar as condições: o dobro dos bilhetes da Débora dá cento e quinze, e meio bilhete não existe. Algum dado está errado. Dividir por dois ignora a diferença; perguntar é outra coisa. [upbeat, encouraging voice] Identifique como você confere a resposta dos dois boletos da Débora, voltando ao enunciado. [short pause] Volte às condições do problema.",
+      "cena": {
+        "clipe": "video-33-ideia",
+        "aula": 33,
+        "titulo": "Somar as duas condições",
+        "duracaoEstimadaS": 115,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debora": "debora-trabalho"
+        },
+        "cenario": "escritorio-da-debora",
+        "objetos": [
+          "dois-boletos",
+          "sistema-soma-diferenca",
+          "rifa-da-turma",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "No escritório, a Débora confere dois boletos de um cliente: juntos, somam setecentos reais, e o do cartão é cento e cinquenta reais maior que o da internet.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Se faz tempo que você não monta uma equação, dê nome ao que falta: c para o cartão, i para a internet.",
+            "plano": "detalhe",
+            "alvo": "notacao"
+          },
+          {
+            "ancora": "Identifique como você confere a resposta dos dois boletos da Débora, voltando ao enunciado.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No escritório, a Débora confere dois boletos de um cliente: juntos, somam setecentos reais, e o do cartão é cento e cinquenta reais maior que o da internet.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Escritório da Débora; nos dois monitores, os boletos “cartão” e “internet” e a anotação “juntos: R$ 700; cartão = internet + R$ 150”. Helena à esquerda."
+          },
+          {
+            "ancora": "No escritório, a Débora confere dois boletos de um cliente: juntos, somam setecentos reais, e o do cartão é cento e cinquenta reais maior que o da internet.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No escritório, a Débora confere dois boletos de um cliente: juntos, somam setecentos reais, e o do cartão é cento e cinquenta reais maior que o da internet.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Se faz tempo que você não monta uma equação, dê nome ao que falta: c para o cartão, i para a internet.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: c + i = 700 e c − i = 150; sob as letras, “cartão” e “internet”."
+          },
+          {
+            "ancora": "Como achar os dois valores sem tentar um por um?",
+            "alvo": "notacao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas equações paradas, uma sobre a outra."
+          },
+          {
+            "ancora": "Como achar os dois valores sem tentar um por um?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Como achar os dois valores sem tentar um por um?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Some as equações, lado com lado.",
+            "alvo": "notacao",
+            "mecanismo": "separar-juntar",
+            "detalhe": "A soma das linhas: c + i + c − i = 700 + 150; o “+ i” e o “− i” se cancelam com um risco; fica 2c = 850, c = 425."
+          },
+          {
+            "ancora": "Volte ao enunciado: o outro boleto é duzentos e setenta e cinco, e os dois somam setecentos, com diferença de cento e cinquenta.",
+            "alvo": "notacao",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado: i = 275; 425 + 275 = 700 ✓ e 425 − 275 = 150 ✓."
+          },
+          {
+            "ancora": "Agora uma decisão.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão aparece com as três áreas fixas; na área Situação: “90 bilhetes ao todo; Débora vendeu 25 a mais. Quantos cada um?”."
+          },
+          {
+            "ancora": "Agora uma decisão.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Agora uma decisão.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: dividir noventa por dois; somar e subtrair as duas condições e conferir no enunciado; ou perguntar quem vendeu mais.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Caminhos, três cartões: “Dividir 90 por 2”, “Somar e subtrair as condições”, “Perguntar quem vendeu mais”."
+          },
+          {
+            "ancora": "Qual caminho decide, e o que ele revela?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três cartões parados; a área Razão vazia, tracejada."
+          },
+          {
+            "ancora": "Qual caminho decide, e o que ele revela?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho decide, e o que ele revela?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Somar as condições: o dobro dos bilhetes da Débora dá cento e quinze, e meio bilhete não existe.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "O cartão “Somar e subtrair as condições” ganha contorno; na área Razão: “2D = 115, D = 57,5: não existe meio bilhete; confira os dados”."
+          },
+          {
+            "ancora": "Somar as condições: o dobro dos bilhetes da Débora dá cento e quinze, e meio bilhete não existe.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Somar as condições: o dobro dos bilhetes da Débora dá cento e quinze, e meio bilhete não existe.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique como você confere a resposta dos dois boletos da Débora, voltando ao enunciado.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique como você confere a resposta dos dois boletos da Débora, voltando ao enunciado.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão com a rifa, os três caminhos e a razão do meio bilhete, parado, enquanto quem assiste diz como conferir os dois boletos no enunciado"
+      },
+      "bloco": "video-33-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na loja, o André ajuda um cliente a escolher um tapete retangular de dez metros quadrados, com o comprimento três metros maior que a largura. [engaging, energetic, conversational voice] O André testa larguras inteiras numa tabela: um dá um vezes quatro, quatro; dois dá dois vezes cinco, dez. A largura é dois metros. [curious] Se a tabela já achou a largura, para que montar a equação? [engaging, energetic, conversational voice] A Débora escreve x vezes x mais três igual a dez, com x a largura em metros. Isso dá x ao quadrado mais três x menos dez igual a zero, que fatora em x mais cinco vezes x menos dois. As soluções são dois e menos cinco. [curious] Qual das duas soluções serve para o tapete? [short pause] [pleased, lively voice] Só o dois. Depois de achar, volte ao enunciado e confira as duas condições: a equação e a medida positiva. Menos cinco resolve a conta, mas largura não é negativa. [thoughtful] E se a área fosse onze metros quadrados? A tabela de inteiros não acha nada, porque a largura não é inteira. A equação acha, com a mesma volta ao enunciado. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: testar os pares, voltar ao enunciado e perguntar se é só um par. [engaging, energetic, conversational voice] Os pares da tabela somam oito, e a diferença pedida é quatro. [curious] Antes de testar, aposte: quantos pares somam oito e têm diferença quatro? [short pause] [upbeat, encouraging voice] Faça o teste e confira.",
+      "cena": {
+        "clipe": "video-33-ideia-1",
+        "aula": 33,
+        "titulo": "A solução que não serve",
+        "duracaoEstimadaS": 101,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho",
+          "debora": "debora"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "tapete-retangular",
+          "tabela-de-larguras",
+          "equacao-do-tapete",
+          "cartao-do-plano",
+          "tabela-dos-pares"
+        ],
+        "planos": [
+          {
+            "ancora": "Na loja, o André ajuda um cliente a escolher um tapete retangular de dez metros quadrados, com o comprimento três metros maior que a largura.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O André testa larguras inteiras numa tabela: um dá um vezes quatro, quatro; dois dá dois vezes cinco, dez.",
+            "plano": "comparacao",
+            "alvo": "tabela-do-andre"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Os pares da tabela somam oito, e a diferença pedida é quatro.",
+            "plano": "conjunto",
+            "alvo": "tabela-dos-pares"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na loja, o André ajuda um cliente a escolher um tapete retangular de dez metros quadrados, com o comprimento três metros maior que a largura.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais, setor de tapetes; André com a trena e um tapete enrolado; na etiqueta, “área: 10 m², comprimento = largura + 3 m”. Débora ao lado, com o celular. Helena à esquerda."
+          },
+          {
+            "ancora": "Na loja, o André ajuda um cliente a escolher um tapete retangular de dez metros quadrados, com o comprimento três metros maior que a largura.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na loja, o André ajuda um cliente a escolher um tapete retangular de dez metros quadrados, com o comprimento três metros maior que a largura.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na loja, o André ajuda um cliente a escolher um tapete retangular de dez metros quadrados, com o comprimento três metros maior que a largura.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O André testa larguras inteiras numa tabela: um dá um vezes quatro, quatro; dois dá dois vezes cinco, dez.",
+            "alvo": "tabela-do-andre",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, a tabela do André: largura 1 → 1 × 4 = 4; largura 2 → 2 × 5 = 10 ✓."
+          },
+          {
+            "ancora": "Se a tabela já achou a largura, para que montar a equação?",
+            "alvo": "andre",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Se a tabela já achou a largura, para que montar a equação?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Se a tabela já achou a largura, para que montar a equação?",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Débora escreve x vezes x mais três igual a dez, com x a largura em metros.",
+            "alvo": "equacao-da-debora",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: x(x + 3) = 10 → x² + 3x − 10 = 0 → (x + 5)(x − 2) = 0 → x = 2 ou x = −5; sob o x, “largura, em metros”."
+          },
+          {
+            "ancora": "Qual das duas soluções serve para o tapete?",
+            "alvo": "equacao-da-debora",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O x = −5 pisca; as duas metades paradas."
+          },
+          {
+            "ancora": "Qual das duas soluções serve para o tapete?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual das duas soluções serve para o tapete?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Qual das duas soluções serve para o tapete?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Só o dois.",
+            "alvo": "equacao-da-debora",
+            "mecanismo": "contorno",
+            "detalhe": "O x = −5 ganha um X e a etiqueta “largura > 0”; o x = 2 ganha contorno."
+          },
+          {
+            "ancora": "Só o dois.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Só o dois.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Só o dois.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "E se a área fosse onze metros quadrados?",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, “Só acha o que você testa”; embaixo da direita, “Acha todas; depois, confira o enunciado”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 33; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Testar os pares”, “Voltar ao enunciado”, “Só um par?”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Os pares da tabela somam oito, e a diferença pedida é quatro.",
+            "alvo": "tabela-dos-pares",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a tabela dos pares que somam 8 e o gráfico com a linha tracejada da diferença 4."
+          },
+          {
+            "ancora": "Os pares da tabela somam oito, e a diferença pedida é quatro.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de testar, aposte: quantos pares somam oito e têm diferença quatro?",
+            "alvo": "tabela-dos-pares",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum par é testado."
+          },
+          {
+            "ancora": "Antes de testar, aposte: quantos pares somam oito e têm diferença quatro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a tabela dos pares que somam 8 e o gráfico com a linha tracejada da diferença 4, nenhum par testado, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-33-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O André e um colega da loja dividiram uma compra de latas de tinta para a obra de um cliente. Na nota, ele anotou: quinze latas ao todo, e ele levou dezenove a mais que o colega. [engaging, energetic, conversational voice] A solução está em linhas. Um: chamo de a as minhas latas e de b as do colega; a mais b é quinze e a menos b é dezenove. Dois: somando, dois a é trinta e quatro. Três: a é dezessete. Quatro: eu levei dezessete latas, e anoto isso na nota. [curious] Qual linha não se sustenta? Volte ao enunciado antes de responder. [short pause] [reassuring, encouraging voice] A linha quatro. As contas das linhas dois e três estão certas, mas faltou voltar ao início: se o André levou dezessete de quinze latas, o colega levou menos duas, e não existe lata negativa. A solução usou, sem dizer, que os dados da nota fecham. [confident, clear, unhurried voice] Quando a diferença passa da soma, a conta dá um número negativo: o problema está nos dados, não na álgebra. Algum número da nota foi anotado errado. [pleased, lively voice] O André reescreveu a linha quatro: b dá menos dois, que não serve para latas; a nota tem um erro, e é preciso conferir o total ou a diferença. [upbeat, encouraging voice] Identifique a condição que a soma e a diferença precisam cumprir para as duas quantidades fazerem sentido. [short pause] Que detalhe decidiu o caso?",
+      "cena": {
+        "clipe": "video-33-conferir",
+        "aula": 33,
+        "titulo": "Conferir a solução: a lata que não existe",
+        "duracaoEstimadaS": 99,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho",
+          "debora": "debora"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "nota-de-compra",
+          "solucao-em-linhas",
+          "latas-de-tinta"
+        ],
+        "planos": [
+          {
+            "ancora": "O André e um colega da loja dividiram uma compra de latas de tinta para a obra de um cliente.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A solução está em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O André reescreveu a linha quatro: b dá menos dois, que não serve para latas; a nota tem um erro, e é preciso conferir o total ou a diferença.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Identifique a condição que a soma e a diferença precisam cumprir para as duas quantidades fazerem sentido.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O André e um colega da loja dividiram uma compra de latas de tinta para a obra de um cliente.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; André com a nota de compra: “total: 15 latas; André: 19 a mais que o colega”, e as latas empilhadas no balcão. Débora ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "O André e um colega da loja dividiram uma compra de latas de tinta para a obra de um cliente.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O André e um colega da loja dividiram uma compra de latas de tinta para a obra de um cliente.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O André e um colega da loja dividiram uma compra de latas de tinta para a obra de um cliente.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A solução está em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “a + b = 15; a − b = 19.” 2. “2a = 34.” 3. “a = 17.” 4. “Levei 17 latas.”"
+          },
+          {
+            "ancora": "Qual linha não se sustenta?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Qual linha não se sustenta? Volte ao enunciado antes de responder.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual linha não se sustenta?",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Qual linha não se sustenta?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha quatro.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado da linha 4: b = 15 − 17 = −2, com um X e a etiqueta “lata negativa?”."
+          },
+          {
+            "ancora": "A linha quatro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A linha quatro.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha quatro.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quando a diferença passa da soma, a conta dá um número negativo: o problema está nos dados, não na álgebra.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: “diferença 19 > soma 15 → um dos números é negativo”."
+          },
+          {
+            "ancora": "O André reescreveu a linha quatro: b dá menos dois, que não serve para latas; a nota tem um erro, e é preciso conferir o total ou a diferença.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "André risca a linha 4 e escreve “b = −2: não serve. Conferir o total ou a diferença na nota.”; Débora confere."
+          },
+          {
+            "ancora": "O André reescreveu a linha quatro: b dá menos dois, que não serve para latas; a nota tem um erro, e é preciso conferir o total ou a diferença.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O André reescreveu a linha quatro: b dá menos dois, que não serve para latas; a nota tem um erro, e é preciso conferir o total ou a diferença.",
+            "alvo": "andre",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O André reescreveu a linha quatro: b dá menos dois, que não serve para latas; a nota tem um erro, e é preciso conferir o total ou a diferença.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique a condição que a soma e a diferença precisam cumprir para as duas quantidades fazerem sentido.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique a condição que a soma e a diferença precisam cumprir para as duas quantidades fazerem sentido.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique a condição que a soma e a diferença precisam cumprir para as duas quantidades fazerem sentido.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução do André com a linha quatro reescrita e a conta 15 − 17 = −2, parada, enquanto quem assiste diz a condição que soma e diferença precisam cumprir"
+      },
+      "bloco": "video-33-conferir"
+    }
+  ]
+}

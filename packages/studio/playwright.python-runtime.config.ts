@@ -4,6 +4,7 @@ const port = process.env.PYTHON_PROBE_PORT ?? '5297'
 process.env.PYTHON_PROBE_OUTPUT_DIR ??= `../../.cache/studio-python-runtime/runs/${new Date().toISOString().replaceAll(':', '-')}`
 const outputDirectory = process.env.PYTHON_PROBE_OUTPUT_DIR
 export default defineConfig({
+  captureGitInfo: { diff: false },
   testDir: './e2e-runtime',
   testMatch:
     process.env.PYTHON_PROBE_NETWORK === 'reference'

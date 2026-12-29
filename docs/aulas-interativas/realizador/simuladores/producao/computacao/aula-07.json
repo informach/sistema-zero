@@ -1,0 +1,379 @@
+{
+  "aula": 7,
+  "titulo": "Só os dados necessários",
+  "manifesto": "cursos/computacao/aula-7.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] O grupo de caminhada do bairro abriu inscrições numa planilha online. Os campos pedem nome, telefone, endereço, número do documento e os remédios que a pessoa usa, sem dizer para quê. E o link circula no grupo de mensagens, aberto para qualquer um ver. [curious] Para avisar o horário da caminhada, o número do documento ajuda em quê? Pense e responda. [short pause] [pleased, lively voice] Em nada. Para avisar, basta um jeito de contato. [engaging, energetic, conversational voice] A Lei Geral de Proteção de Dados, a LGPD, pede isto: que cada dado tenha uma finalidade, e que se colete só o necessário para ela. Remédio é dado de saúde, um dado sensível, que exige ainda mais cuidado. E proteger também é decidir quem consegue ver. [thoughtful] Quem precisa ver essa planilha, e quem não precisa? [short pause] [upbeat, encouraging voice] Na ficha da oficina, cada campo precisa ter uma razão para existir.",
+      "cena": {
+        "clipe": "computacao-realizador-a07-p01",
+        "aula": 7,
+        "titulo": "Cada dado com uma finalidade",
+        "duracaoEstimadaS": 67,
+        "elenco": [
+          "helena"
+        ],
+        "cenario": "praca-da-caminhada",
+        "objetos": [
+          "praca-da-caminhada",
+          "colunas-da-ficha",
+          "link-aberto",
+          "ficha-da-oficina"
+        ],
+        "planos": [
+          {
+            "ancora": "O grupo de caminhada do bairro abriu inscrições numa planilha online.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "nome, telefone, endereço, número do documento e os remédios que a pessoa usa,",
+            "plano": "detalhe",
+            "alvo": "colunas-da-ficha"
+          },
+          {
+            "ancora": "aberto para qualquer um ver.",
+            "plano": "detalhe",
+            "alvo": "link-aberto"
+          },
+          {
+            "ancora": "o número do documento ajuda em quê?",
+            "plano": "detalhe",
+            "alvo": "colunas-da-ficha"
+          },
+          {
+            "ancora": "Em nada.",
+            "plano": "detalhe",
+            "alvo": "colunas-da-ficha"
+          },
+          {
+            "ancora": "A Lei Geral de Proteção de Dados, a LGPD,",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "um dado sensível,",
+            "plano": "detalhe",
+            "alvo": "colunas-da-ficha"
+          },
+          {
+            "ancora": "Quem precisa ver essa planilha, e quem não precisa?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Na ficha da oficina, cada campo precisa ter uma razão para existir.",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O grupo de caminhada do bairro abriu inscrições numa planilha online.",
+            "alvo": "praca-da-caminhada",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma praça de manhã cedo com um grupo de caminhada ao fundo e, em primeiro plano, um celular com uma planilha de inscrição de cinco colunas"
+          },
+          {
+            "ancora": "O grupo de caminhada do bairro abriu inscrições numa planilha online.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "nome, telefone, endereço, número do documento e os remédios que a pessoa usa,",
+            "alvo": "colunas-da-ficha",
+            "mecanismo": "contar",
+            "detalhe": "As cinco colunas acendem uma de cada vez, cada uma com um ícone (crachá, telefone, casa, documento e frasco de remédio), sem nenhum dado escrito"
+          },
+          {
+            "ancora": "nome, telefone, endereço, número do documento e os remédios que a pessoa usa,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "aberto para qualquer um ver.",
+            "alvo": "link-aberto",
+            "mecanismo": "aparecer",
+            "detalhe": "O link da planilha sai do grupo e se espalha para vários balões de outros grupos, todos com um cadeado aberto"
+          },
+          {
+            "ancora": "aberto para qualquer um ver.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "o número do documento ajuda em quê? Pense e responda.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Em nada.",
+            "alvo": "colunas-da-ficha",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A coluna do documento esmaece, com textura de rascunho; a coluna do telefone continua acesa"
+          },
+          {
+            "ancora": "Em nada.",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Em nada.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Lei Geral de Proteção de Dados, a LGPD,",
+            "alvo": "helena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado da ficha, com dois ícones desenhados: um alvo, para a finalidade, e uma régua curta, para o necessário"
+          },
+          {
+            "ancora": "A Lei Geral de Proteção de Dados, a LGPD,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "um dado sensível,",
+            "alvo": "colunas-da-ficha",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A coluna do remédio ganha uma moldura dupla e um cadeado"
+          },
+          {
+            "ancora": "um dado sensível,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Quem precisa ver essa planilha, e quem não precisa?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 7
+          },
+          {
+            "ancora": "Na ficha da oficina, cada campo precisa ter uma razão para existir.",
+            "alvo": "ficha-da-oficina",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, uma ficha de presença em branco e uma senha impressa"
+          },
+          {
+            "ancora": "Na ficha da oficina, cada campo precisa ter uma razão para existir.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a ficha de presença em branco e a senha impressa na tela grande; Helena olha para quem assiste"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[engaging, energetic, conversational voice] A Débora recebe uma mensagem de um número novo, que diz ser o sobrinho dela: troquei de número e preciso de um Pix urgente. Vem com a foto dele e o jeito dele de escrever. [curious] Tem a foto do meu sobrinho, então posso fazer o Pix agora? [engaging, energetic, conversational voice] A pressa é parte do golpe: quem pede quer que você decida antes de conferir. [interested, animated voice] Uma foto de perfil prova quem está do outro lado? Pense e responda. [short pause] [pleased, lively voice] Não prova. Qualquer pessoa copia uma foto. [reassuring, encouraging voice] O seguro é conferir por um canal que você já conhecia antes da mensagem: ligar para o número antigo dele ou para alguém da família. Se for golpe, avise o banco pelo aplicativo oficial. [thoughtful] Por que conferir na própria conversa não serve, e ligar para o número antigo, sim? [short pause]\n\n[engaging, energetic, conversational voice] Se a equipe só precisa retornar uma ligação, a ficha dispensa o documento. Agora comparo a visão da equipe com a de quem visita a página. Depois dos dois casos, registre sua primeira tentativa e compare com a revisão.\n\n[upbeat, encouraging voice] Agora é a sua vez: monte a ficha de presença da oficina e, depois, responda a uma mensagem que pede um código.",
+      "cena": {
+        "clipe": "computacao-realizador-a07-p02",
+        "aula": 7,
+        "titulo": "Um pedido com pressa",
+        "duracaoEstimadaS": 86,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "cenario": "ponto-de-onibus",
+        "objetos": [
+          "mensagem-do-sobrinho",
+          "foto-de-perfil",
+          "canal-independente",
+          "ficha-da-oficina",
+          "computador-rl-0-7-3"
+        ],
+        "planos": [
+          {
+            "ancora": "A Débora recebe uma mensagem de um número novo,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "troquei de número e preciso de um Pix urgente.",
+            "plano": "detalhe",
+            "alvo": "mensagem-do-sobrinho"
+          },
+          {
+            "ancora": "Tem a foto do meu sobrinho, então posso fazer o Pix agora?",
+            "plano": "proximo",
+            "alvo": "debora"
+          },
+          {
+            "ancora": "A pressa é parte do golpe:",
+            "plano": "detalhe",
+            "alvo": "mensagem-do-sobrinho"
+          },
+          {
+            "ancora": "Uma foto de perfil prova quem está do outro lado?",
+            "plano": "detalhe",
+            "alvo": "foto-de-perfil"
+          },
+          {
+            "ancora": "Não prova.",
+            "plano": "detalhe",
+            "alvo": "foto-de-perfil"
+          },
+          {
+            "ancora": "conferir por um canal que você já conhecia antes da mensagem:",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "avise o banco pelo aplicativo oficial",
+            "plano": "detalhe",
+            "alvo": "canal-independente"
+          },
+          {
+            "ancora": "Por que conferir na própria conversa não serve,",
+            "plano": "comparacao"
+          },
+          {
+            "alvo": "computador-rl-0-7-3",
+            "ancora": "Se a equipe só precisa retornar uma ligação, a ficha dispensa o documento",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Débora recebe uma mensagem de um número novo,",
+            "alvo": "mensagem-do-sobrinho",
+            "mecanismo": "aparecer",
+            "detalhe": "A Débora no ponto de ônibus, com o celular; na tela, uma conversa nova com a foto de perfil de um rapaz desenhado e um balão com um cifrão e um relógio"
+          },
+          {
+            "ancora": "A Débora recebe uma mensagem de um número novo,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Débora recebe uma mensagem de um número novo,",
+            "alvo": "debora",
+            "pose": "surpresa",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "troquei de número e preciso de um Pix urgente.",
+            "alvo": "mensagem-do-sobrinho",
+            "mecanismo": "aparecer",
+            "detalhe": "O balão da mensagem cresce, com o relógio girando rápido ao lado do cifrão; nenhum valor escrito"
+          },
+          {
+            "ancora": "troquei de número e preciso de um Pix urgente.",
+            "alvo": "debora",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Tem a foto do meu sobrinho, então posso fazer o Pix agora?",
+            "alvo": "debora",
+            "pose": "falando",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "A pressa é parte do golpe:",
+            "alvo": "mensagem-do-sobrinho",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O relógio da mensagem para de girar, e a cena fica parada"
+          },
+          {
+            "ancora": "A pressa é parte do golpe:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Uma foto de perfil prova quem está do outro lado? Pense e responda.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Não prova.",
+            "alvo": "foto-de-perfil",
+            "mecanismo": "copiar",
+            "detalhe": "A foto de perfil se copia para outro celular, igualzinha; o original fica"
+          },
+          {
+            "ancora": "Não prova.",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Não prova.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "conferir por um canal que você já conhecia antes da mensagem:",
+            "alvo": "canal-independente",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Lado a lado: a conversa nova, com um xis redondo, e o contato antigo do sobrinho na agenda do celular, com um telefone de forma redonda"
+          },
+          {
+            "ancora": "conferir por um canal que você já conhecia antes da mensagem:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "avise o banco pelo aplicativo oficial",
+            "alvo": "canal-independente",
+            "mecanismo": "aparecer",
+            "detalhe": "O ícone do aplicativo do banco aparece ao lado do contato antigo, com um escudo"
+          },
+          {
+            "ancora": "avise o banco pelo aplicativo oficial",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Por que conferir na própria conversa não serve, e ligar para o número antigo, sim?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 7
+          },
+          {
+            "alvo": "computador-rl-0-7-3",
+            "ancora": "Se a equipe só precisa retornar uma ligação, a ficha dispensa o documento",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar Quem consegue ler a ficha?. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "ficha-da-oficina",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, a ficha de presença e um celular com uma mensagem fechada"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a ficha de presença e o celular com a mensagem fechada na tela grande; Helena olha para quem assiste"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

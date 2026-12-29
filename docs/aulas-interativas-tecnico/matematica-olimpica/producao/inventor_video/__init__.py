@@ -120,7 +120,11 @@ def montar(clipe):
         anterior = tag
         if s['linha'] is not None:
             linha = dict(s['linha'])
-            linha['ancora'] = linha['ancora'] or primeira_frase(s['texto'])
+            # A pausa vem depois de toda a pergunta, inclusive quando há duas frases.
+            if linha['pausaS']:
+                linha['ancora'] = s['texto']
+            else:
+                linha['ancora'] = linha['ancora'] or primeira_frase(s['texto'])
             if linha['ancora'] not in s['texto']:
                 raise ValueError(f'âncora fora do trecho: {linha["ancora"]!r}')
             if linha['pausaS']:
@@ -147,7 +151,7 @@ def na_tela(linhas):
 # Identidade: rosto, cabelo e óculos nunca mudam; a cor-assinatura continua (azul-marinho e tênis vermelho no
 # Dedé, rosa na Debinha). A roupa muda pela idade, pelo sexo e pela função da cena, como camada do rig.
 FIGURINOS = {
-    'helena-aula': ('Helena', 'Blusa transpassada em tom de amora com pingente dourado, calça grafite e sapatilha caramelo', 'existe'),
+    'helena-aula': ('Helena', 'Casaco leve ocre com lapelas coral, blusa clara e calça verde-petróleo do avatar oficial', 'existe'),
     'dede-inventor': ('Dedé', 'Camisa vermelha aberta sobre a camiseta azul-marinho, jeans e tênis vermelho (o figurino Inventor do acervo)', 'existe'),
     'debinha-inventor': ('Debinha', 'Jaqueta jeans clara sobre a camiseta rosa, saia rosa-escuro com legging e sapatilha rosa (o figurino Inventor do acervo)', 'existe'),
     'dede-inventor-escola': ('Dedé', 'Uniforme do 6º ano: camiseta branca da escola com gola e punhos azul-marinho e o escudo amarelo, calça jeans, tênis vermelho e mochila de uma alça no ombro', '**falta**'),

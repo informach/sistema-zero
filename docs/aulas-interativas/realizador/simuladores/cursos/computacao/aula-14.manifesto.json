@@ -1,0 +1,258 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador",
+  "lessonSlug": "computacao-realizador-aula-14",
+  "title": "Um aviso que pode circular",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Crédito não é permissão\n\nProduzir um aviso acessível, creditar recursos autorizados e comunicar uma correção.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a14-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Uma correção que chega a todos\n\nProduzir um aviso acessível, creditar recursos autorizados e comunicar uma correção.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a14-p02\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUma pessoa que lê o aviso sem a imagem precisa descobrir o dia e o horário. Vou testar a versão em texto, conferir o crédito da arte e corrigir o aviso no mesmo mural."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota. Depois dos dois casos, faça “Retificar o mural da oficina” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Crédito não é permissão: quem decide como uma obra pode ser usada é o autor, pela licença. Algumas licenças, como as Creative Commons, permitem o uso com o crédito da obra, do autor e da licença; outras não permitem. A foto do bazar da Débora vinha de uma busca, sem permissão conhecida.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha uma imagem para o aviso e dê o crédito dela.",
+                "hints": [
+                  "Qual material ainda não tem autorização de uso?",
+                  "A ficha de crédito descreve o mesmo material que você escolheu?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "autoria",
+                  "historia": "A Débora organiza um bazar beneficente na igreja e está montando o cartaz. Numa busca de imagens, encontrou uma foto linda de roupas penduradas. “Pego a foto da busca e escrevo imagem da internet embaixo.” Escrever o nome de quem fez a foto, ou de onde ela veio, já autoriza usar? Pense e responda. Não autoriza. Crédito não é permissão. Toda obra tem autor, e quem decide como ela pode ser usada é o autor, pela licença. Algumas licenças, como as Creative Commons, já dão permissão de uso, desde que você cite a obra, o autor e a licença. Outras não dão permissão nenhuma. E uma foto feita por alguém do bazar é de quem fez. Onde você procuraria uma imagem que pode usar, e o que anotaria junto dela? Guarde essa ideia, porque daqui a pouco é você quem vai escolher o que entra no aviso da oficina.",
+                  "titulo": "Crédito não é permissão",
+                  "quadro": "O gráfico é da associação. O ícone Banco, de Iara, tem licença CC BY 4.0. A foto não tem autorização de uso.",
+                  "grupos": [
+                    {
+                      "nome": "Recurso",
+                      "opcoes": ["Foto dos visitantes", "Gráfico próprio", "Ícone Banco"]
+                    },
+                    {
+                      "nome": "Crédito",
+                      "opcoes": ["Associação", "Banco, Iara, fonte e CC BY 4.0", "Sem autoria"]
+                    }
+                  ],
+                  "exemplo": [0, 2]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "autoria",
+                  "planos": [[1, 0], [2, 1]],
+                  "ajuste": "Quem aparece na foto autorizou o uso? Dar crédito resolve isso?",
+                  "tente": "O material pode ser usado. O crédito que você escolheu fala desse mesmo material?",
+                  "explanation": "O crédito corresponde ao material autorizado. Uma nova adaptação também precisa ser indicada."
+                }
+              },
+              "desafio": "Uma correção de horário aparece só no site, mas o aviso anterior circulou por mensagem. Que público ainda pode ficar sem a correção?",
+              "percursoRealizador": "1-14"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Apagar um aviso errado não avisa quem já repassou. Uma correção diz o que mudou, de quanto para quanto, quando e com base em quê, e vai pelos mesmos caminhos do erro, como no folheto da vacinação com o endereço trocado. Em texto, ela chega também a quem usa leitor de tela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Publique a correção do horário do evento.",
+                "hints": [
+                  "Qual documento diz o horário certo hoje?",
+                  "Quem não ouve áudio recebe a correção completa? E quem recebeu a primeira versão?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "boletim",
+                  "historia": "Um folheto da campanha de vacinação do bairro circulou com o endereço errado: dizia rua das Flores, 120, e o certo é 210. Quem fez o folheto apagou a imagem do grupo onde postou. Apagar o folheto errado avisa quem já tinha repassado? Responda em voz alta. Não avisa. Quem repassou continua com o endereço errado. Uma boa correção diz o que mudou, de quanto para quanto, quando e com base em quê, e vai pelos mesmos caminhos por onde o erro andou. E precisa chegar a todo mundo: o endereço escrito em texto, e não só dentro da imagem, chega também a quem usa leitor de tela, que lê o texto em voz alta. Que frase curta você mandaria para corrigir, sem deixar dúvida sobre qual endereço vale? Agora é a sua vez: monte o aviso com o material certo e, depois, publique a correção do horário da oficina.",
+                  "titulo": "Uma correção que chega a todos",
+                  "quadro": "A ata de hoje confirma 10 h. A versão de 9 h foi enviada em áudio ao grupo de inscritos, e uma das inscritas não ouve áudios. A autorização cobre só esse grupo.",
+                  "grupos": [
+                    {
+                      "nome": "Horário",
+                      "opcoes": ["9 h", "10 h"]
+                    },
+                    {
+                      "nome": "Formato",
+                      "opcoes": ["Voz e texto com fonte e data", "Só voz"]
+                    },
+                    {
+                      "nome": "Destino",
+                      "opcoes": ["Rede aberta", "Grupo original"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "boletim",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "O horário publicado é o da ata de hoje?",
+                  "tente": "O horário está certo. Agora confira quem a correção alcança e em que formato.",
+                  "explanation": "O grupo recebe a correção das dez horas, com texto, fonte e data. Esta é uma prévia local."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Retificar o mural da oficina",
+              "rever": "Mantenha o crédito e compare a leitura com e sem o cartaz.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o aviso, confira o texto sem imagem e retifique o horário após a mensagem da coordenação.",
+                "hints": ["Mantenha o crédito e compare a leitura com e sem o cartaz."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-0-14-3",
+                  "band": "realizador",
+                  "title": "Retificar o mural da oficina",
+                  "goal": "Monte o aviso, confira o texto sem imagem e retifique o horário após a mensagem da coordenação.",
+                  "help": "Mantenha o crédito e compare a leitura com e sem o cartaz.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que garante a leitura sem imagem?",
+                      "choices": ["Dia e hora no próprio texto", "Uma foto de um relógio"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira o pedido, monte a mensagem e envie a primeira proposta simulada.",
+                      "tip": "Mantenha o crédito e compare a leitura com e sem o cartaz.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Leia a resposta recebida. Revise os dados e a mensagem e envie a nova versão.",
+                      "tip": "Mantenha o crédito e compare a leitura com e sem o cartaz.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "O que garante a leitura sem imagem?",
+                      "tip": "Mantenha o crédito e compare a leitura com e sem o cartaz.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "treinoLivre": "Oficina de sábado",
+                  "estudo": "muralOficina"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-0-14-3",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Mantenha o crédito e compare a leitura com e sem o cartaz."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Dia e hora no próprio texto"],
+                      "hint": "Mantenha o crédito e compare a leitura com e sem o cartaz."
+                    }
+                  ],
+                  "example": [
+                    [
+                      "documentar",
+                      "{\"dados\":[10,1,1],\"texto\":\"Envio minha primeira versão.\"}"
+                    ],
+                    [
+                      "documentar",
+                      "{\"dados\":[11,1,1],\"texto\":\"Corrigi o horário conforme a agenda sem retirar o crédito.\"}"
+                    ],
+                    ["campo:fim", "Dia e hora no próprio texto"]
+                  ],
+                  "explanation": "Dia e hora no próprio texto. Mantenha o crédito e compare a leitura com e sem o cartaz."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Crédito não é permissão",
+      "objective": "Produzir um aviso acessível, creditar recursos autorizados e comunicar uma correção.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Uma correção que chega a todos",
+      "objective": "Produzir um aviso acessível, creditar recursos autorizados e comunicar uma correção.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Produzir um aviso acessível, creditar recursos autorizados e comunicar uma correção.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

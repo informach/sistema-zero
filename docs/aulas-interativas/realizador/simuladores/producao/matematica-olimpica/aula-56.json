@@ -1,0 +1,345 @@
+{
+  "aula": 56,
+  "titulo": "Dividir em etapas e interpretar o resto",
+  "manifesto": "cursos/matematica-olimpica/56-divisao-euclidiana.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Chegaram à loja mil cento e trinta parafusos soltos, e o André vai montar pacotes de seis para vender. Quantos pacotes saem, e quantos parafusos sobram? [engaging, energetic, conversational voice] Se faz tempo que você não divide à mão: dividir é perguntar quantos grupos completos cabem e o que sobra. Tire primeiro os grupos de cem, depois os de dez, depois os de um. Cem pacotes levam seiscentos parafusos; oito vezes dez pacotes, mais quatrocentos e oitenta; e oito pacotes, mais quarenta e oito. Na caixa ficam dois. [curious] Poderiam sobrar seis parafusos no fim? [short pause] [pleased, lively voice] Não: seis parafusos fazem mais um pacote. O resto é sempre menor que o divisor, senão caberia mais um grupo. [confident, clear, unhurried voice] O registro: mil cento e trinta é igual a seis vezes cento e oitenta e oito, mais dois. Em geral, a igual a b vezes q mais r: a é o total, b o tamanho do grupo, q o número de grupos e r o resto, maior ou igual a zero e menor que b. [engaging, energetic, conversational voice] No quadro de decisão, um caso da Débora: cento e quarenta pessoas de um treinamento vão em vans de quinze lugares. Os caminhos: grupos de quinze e o resto; só o quociente, nove vans; ou um ônibus grande. [curious] Qual caminho decide quantas vans contratar? [short pause] [pleased, lively voice] Grupos de quinze e o resto: cento e quarenta é quinze vezes nove, mais cinco. As nove vans lotam, e as cinco pessoas de fora pedem mais uma. O contexto decide o que fazer com o resto. [upbeat, encouraging voice] Identifique por que o resto dos parafusos não pode chegar a seis. [short pause] O resto precisa caber na divisão.",
+      "cena": {
+        "clipe": "video-56-ideia",
+        "aula": 56,
+        "titulo": "Parafusos em pacotes de seis",
+        "duracaoEstimadaS": 119,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "caixa-de-parafusos",
+          "tiradas-de-grupos",
+          "notacao-divisao",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "Chegaram à loja mil cento e trinta parafusos soltos, e o André vai montar pacotes de seis para vender.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Se faz tempo que você não divide à mão: dividir é perguntar quantos grupos completos cabem e o que sobra.",
+            "plano": "detalhe",
+            "alvo": "tiradas-de-grupos"
+          },
+          {
+            "ancora": "Identifique por que o resto dos parafusos não pode chegar a seis.",
+            "plano": "conjunto",
+            "alvo": "tiradas-de-grupos"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Chegaram à loja mil cento e trinta parafusos soltos, e o André vai montar pacotes de seis para vender.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Estoque da loja; André de uniforme diante de uma caixa com 1130 parafusos e saquinhos vazios. Helena à esquerda."
+          },
+          {
+            "ancora": "Chegaram à loja mil cento e trinta parafusos soltos, e o André vai montar pacotes de seis para vender.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Chegaram à loja mil cento e trinta parafusos soltos, e o André vai montar pacotes de seis para vender.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Se faz tempo que você não divide à mão: dividir é perguntar quantos grupos completos cabem e o que sobra.",
+            "alvo": "tiradas-de-grupos",
+            "mecanismo": "separar-juntar",
+            "detalhe": "A caixa esvazia em três etapas: 100 pacotes (− 600, restam 530); 8 tiradas de 10 pacotes (− 480, restam 50); 8 tiradas de 1 pacote (− 48, restam 2)."
+          },
+          {
+            "ancora": "Se faz tempo que você não divide à mão: dividir é perguntar quantos grupos completos cabem e o que sobra.",
+            "alvo": "andre",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Poderiam sobrar seis parafusos no fim?",
+            "alvo": "tiradas-de-grupos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A caixa com 2 parafusos; ao lado, um espaço vazio com “6?”."
+          },
+          {
+            "ancora": "Poderiam sobrar seis parafusos no fim?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Poderiam sobrar seis parafusos no fim?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Não: seis parafusos fazem mais um pacote.",
+            "alvo": "tiradas-de-grupos",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Seis parafusos se juntam num saquinho a mais; o selo “resto < divisor”."
+          },
+          {
+            "ancora": "Não: seis parafusos fazem mais um pacote.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O registro: mil cento e trinta é igual a seis vezes cento e oitenta e oito, mais dois.",
+            "alvo": "notacao-divisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: 1130 = 6 × 188 + 2; e a = b · q + r, com a legenda: a = total, b = tamanho do grupo, q = grupos, r = resto; e 0 ≤ r < b."
+          },
+          {
+            "ancora": "No quadro de decisão, um caso da Débora: cento e quarenta pessoas de um treinamento vão em vans de quinze lugares.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de decisão. Situação: “140 pessoas, vans de 15 lugares”. Caminhos: “Grupos de 15 e o resto”, “Só o quociente: 9 vans”, “Alugar um ônibus”."
+          },
+          {
+            "ancora": "No quadro de decisão, um caso da Débora: cento e quarenta pessoas de um treinamento vão em vans de quinze lugares.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro de decisão, um caso da Débora: cento e quarenta pessoas de um treinamento vão em vans de quinze lugares.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Qual caminho decide quantas vans contratar?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três caminhos parados, sem marca."
+          },
+          {
+            "ancora": "Qual caminho decide quantas vans contratar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho decide quantas vans contratar?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Grupos de quinze e o resto: cento e quarenta é quinze vezes nove, mais cinco.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Em Razão: 140 = 15 × 9 + 5, e uma van a mais para os 5; o quociente sozinho com as 5 pessoas de fora riscado."
+          },
+          {
+            "ancora": "Identifique por que o resto dos parafusos não pode chegar a seis.",
+            "alvo": "tiradas-de-grupos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Volta ao estoque com as tiradas, o registro e o quadro, parados."
+          },
+          {
+            "ancora": "Identifique por que o resto dos parafusos não pode chegar a seis.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique por que o resto dos parafusos não pode chegar a seis.",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "as tiradas de cem, de dez e de um, o registro a igual a b vezes q mais r e o quadro de decisão com a razão, parados, enquanto quem assiste explica por que o resto não chega a seis"
+      },
+      "bloco": "video-56-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No escritório, a Débora arquiva mil e quinze notas fiscais em pastas de oito. Quantas notas ficam na última pasta, incompleta? [curious] Na calculadora, o que vem depois da vírgula já é o resto, não é? [engaging, energetic, conversational voice] A calculadora mostra cento e vinte e seis vírgula oito sete cinco. Esse oito sete cinco não conta notas: é um pedaço de pasta. Para chegar às notas, volte ao inteiro: cento e vinte e seis pastas cheias guardam mil e oito notas, e mil e quinze menos mil e oito dá sete. O André fez como no estoque da loja: tirou cem pastas, oitocentas notas; duas vezes dez pastas, cento e sessenta; e seis pastas, quarenta e oito. Sobraram sete notas. [curious] Os dois acharam sete. O que cada método mostra, e onde cada um pode enganar? [short pause] [pleased, lively voice] A calculadora é rápida com números grandes, mas a vírgula mostra pedaço de pasta, não notas. As tiradas do André mostram cada grupo e por que o resto fica abaixo de oito. E as duas se conferem: oito vezes cento e vinte e seis, mais sete, volta a mil e quinze. [upbeat, encouraging voice] Agora é a sua vez, com o estoque. O plano tem três passos: grupos grandes, grupos menores e o que sobra. [engaging, energetic, conversational voice] Qual é o resto de mil trezentos e noventa dividido por oito? [curious] Antes de tirar, aposte: o número de grupos passa de duzentos? [short pause] [upbeat, encouraging voice] Teste sua previsão na atividade.",
+      "cena": {
+        "clipe": "video-56-aplicar",
+        "aula": 56,
+        "titulo": "A vírgula da calculadora e o estoque",
+        "duracaoEstimadaS": 103,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora-trabalho"
+        },
+        "cenario": "escritorio-da-debora",
+        "objetos": [
+          "notas-fiscais",
+          "calculadora-da-debora",
+          "tiradas-do-andre",
+          "cartao-do-plano",
+          "estoque-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "No escritório, a Débora arquiva mil e quinze notas fiscais em pastas de oito.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Na calculadora, o que vem depois da vírgula já é o resto, não é?",
+            "plano": "detalhe",
+            "alvo": "debora"
+          },
+          {
+            "ancora": "A calculadora mostra cento e vinte e seis vírgula oito sete cinco.",
+            "plano": "comparacao",
+            "alvo": "calculadora-da-debora"
+          },
+          {
+            "ancora": "Agora é a sua vez, com o estoque.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Qual é o resto de mil trezentos e noventa dividido por oito?",
+            "plano": "conjunto",
+            "alvo": "estoque-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No escritório, a Débora arquiva mil e quinze notas fiscais em pastas de oito.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Escritório de contabilidade; Débora sentada com a pilha de 1015 notas fiscais e pastas vazias; André de pé ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "No escritório, a Débora arquiva mil e quinze notas fiscais em pastas de oito.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No escritório, a Débora arquiva mil e quinze notas fiscais em pastas de oito.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No escritório, a Débora arquiva mil e quinze notas fiscais em pastas de oito.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na calculadora, o que vem depois da vírgula já é o resto, não é?",
+            "alvo": "debora",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Na calculadora, o que vem depois da vírgula já é o resto, não é?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na calculadora, o que vem depois da vírgula já é o resto, não é?",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A calculadora mostra cento e vinte e seis vírgula oito sete cinco.",
+            "alvo": "calculadora-da-debora",
+            "mecanismo": "aparecer",
+            "detalhe": "Metade esquerda: a calculadora com 126,875; embaixo, 126 × 8 = 1008 e 1015 − 1008 = 7."
+          },
+          {
+            "ancora": "O André fez como no estoque da loja: tirou cem pastas, oitocentas notas; duas vezes dez pastas, cento e sessenta; e seis pastas, quarenta e oito.",
+            "alvo": "tiradas-do-andre",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Metade direita, o mesmo 1015 de partida: as tiradas de 100, 10, 10 e 6 pastas, e o estoque que cai para 215, 55 e 7."
+          },
+          {
+            "ancora": "O que cada método mostra, e onde cada um pode enganar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que cada método mostra, e onde cada um pode enganar?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O que cada método mostra, e onde cada um pode enganar?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A calculadora é rápida com números grandes, mas a vírgula mostra pedaço de pasta, não notas.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da calculadora, o rótulo “Rápida, pede volta ao inteiro”; embaixo das tiradas, “Mostra cada grupo”; a linha 8 × 126 + 7 = 1015 liga as duas."
+          },
+          {
+            "ancora": "Agora é a sua vez, com o estoque.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 56; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Grupos grandes”, “Grupos menores”, “O que sobra”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com o estoque.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Qual é o resto de mil trezentos e noventa dividido por oito?",
+            "alvo": "estoque-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o estoque 1390, os botões de 100, 10 e 1 grupo de 8 e o registro vazio."
+          },
+          {
+            "ancora": "Qual é o resto de mil trezentos e noventa dividido por oito?",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de tirar, aposte: o número de grupos passa de duzentos?",
+            "alvo": "estoque-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum grupo sai do estoque."
+          },
+          {
+            "ancora": "Antes de tirar, aposte: o número de grupos passa de duzentos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o estoque do jogo, mil trezentos e noventa, com os botões de cem, de dez e de um grupo de oito e o cartão do plano ao lado, parados: a aposta fica com quem assiste"
+      },
+      "bloco": "video-56-aplicar"
+    }
+  ]
+}

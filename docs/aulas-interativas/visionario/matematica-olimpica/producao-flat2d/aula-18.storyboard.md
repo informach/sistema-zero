@@ -1,12 +1,12 @@
 # Aula 18 · Construções, vistas, planificações e volume
 
-Calcular o volume do prisma como área da base vezes altura, justificar que a pirâmide de mesma base e mesma altura tem um terço dele (o cubo dividido em três pirâmides e o princípio de Cavalieri, que vale para qualquer posição da ponta) e prever, pela proporção com a altura fixa, como o volume muda quando só a base muda. · Faça você: Monte o prisma de base 63 e altura 2, uma camada por vez. Previsão antes de começar: Uma camada do prisma tem 63 cubinhos. A pirâmide vai ter mais ou menos que uma camada? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora a base é 9 × 3 = 27, e a altura é 2. Monte o prisma. · Plano do jogo: O prisma · Encher com a pirâmide · O volume · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (prova ou contraexemplo, que fecha a aula).
+Calcular o volume do prisma como área da base vezes altura, justificar que a pirâmide de mesma base e mesma altura tem um terço dele (o cubo dividido em três pirâmides e o princípio de Cavalieri, que vale para qualquer posição da ponta) e prever, pela proporção com a altura fixa, como o volume muda quando só a base muda. · Faça você: Monte o prisma de base 63 e altura 2, uma camada por vez. Previsão antes de começar: Uma pirâmide tem base de 63 unidades de área e altura 2. Seu volume é maior ou menor que uma camada de 63 cubinhos unitários? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora a base é 9 × 3 = 27, e a altura é 2. Monte o prisma. · Plano do jogo: O prisma · Encher com a pirâmide · O volume · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (prova ou contraexemplo, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/18-espaco.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-18-ideia · Três pirâmides num prisma
 
-Duração estimada: 116 s (pela fala, com as pausas) · Elenco: Helena, Debinha Visionário, Dedé Visionário, Zappy · Cenário: `laboratorio-de-ciencias` · Figurino: Helena `helena-aula`, Debinha Visionário `debinha-visionario-escola`, Dedé Visionário `dede-visionario-escola`
+Duração estimada: 114 s (pela fala, com as pausas) · Elenco: Helena, Debinha Visionário, Dedé Visionário, Zappy · Cenário: `laboratorio-de-ciencias` · Figurino: Helena `helena-aula`, Debinha Visionário `debinha-visionario-escola`, Dedé Visionário `dede-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Duração estimada: 116 s (pela fala, com as pausas) · Elenco: Helena, Debinha 
 
 ## Clipe video-18-ideia-1 · Recalcular ou usar a proporção
 
-Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vis
 
 ## Clipe video-18-conferir · Prova ou contraexemplo: o pote com o dobro da largura
 
-Duração estimada: 97 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `barraca-de-pipoca-do-gremio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `barraca-de-pipoca-do-gremio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

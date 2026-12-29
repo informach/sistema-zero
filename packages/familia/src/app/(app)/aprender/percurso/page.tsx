@@ -24,7 +24,7 @@ export default async function PercursoPage() {
       <CabecalhoAprender
         atual="percurso"
         titulo="Seu percurso"
-        lead="O que você estudou, onde parou e o que já concluiu. Sem placar: o ritmo é seu."
+        lead="Relembre o que estudou, retome uma aula ou escolha uma ideia para experimentar no dia a dia."
         temCrianca={frame?.temCrianca ?? true}
       />
       <PageBody>

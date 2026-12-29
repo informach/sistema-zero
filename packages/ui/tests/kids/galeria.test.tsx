@@ -25,7 +25,7 @@ import {
   regrasDaGaleria,
 } from '../../src/kids/galeria'
 
-/** A galeria das quatro ferramentas: o que aparece em cada faixa. O toque é provado nas ferramentas. */
+/** A galeria das ferramentas: o que aparece em cada faixa. O toque é provado nas ferramentas. */
 const FERRAMENTAS = Object.keys(ASSUNTO) as FerramentaDeCriar[]
 const nada = () => {}
 const item = (id: string, nome: string, resto: Partial<ItemDaGaleria> = {}): ItemDaGaleria => ({
@@ -117,6 +117,27 @@ describe('A galeria nas sete faixas', () => {
         faixa,
         faixa === 'construtor' || faixa === 'inventor',
       ])
+  })
+
+  test('o fone toca sem abrir: na foto dos cartões e do Continuar, e na tabela com a palavra', () => {
+    const itens = [
+      item('a', 'Festa', { tocar: { tocando: true, aoTocar: nada } }),
+      item('b', 'Chuva', { tocar: { tocando: false, aoTocar: nada } }),
+    ]
+    for (const faixa of AGE_BANDS) {
+      const tela = galeria(faixa, { itens }, 'sonora')
+      const emTabela = faixa === 'construtor' || faixa === 'inventor'
+      expect([faixa, quantas(tela, 'aria-label="Ouvir a música Chuva"')]).toEqual([faixa, 1])
+      // Na Faísca o Continuar também tem o fone.
+      expect([faixa, quantas(tela, 'aria-label="Parar a música Festa"')]).toEqual([
+        faixa,
+        faixa === 'faisca' ? 2 : 1,
+      ])
+      expect([faixa, tela.includes('kz-tocar--na-foto')]).toEqual([faixa, !emTabela])
+      expect([faixa, tela.includes('>Som<')]).toEqual([faixa, emTabela])
+    }
+    expect(galeria('arquiteto', {}, 'sonora')).toContain('Mais antigas')
+    expect(galeria('arquiteto')).not.toContain('kz-tocar')
   })
 
   test('a lista que não veio não vira "a primeira vez": tentar de novo e uma saída', () => {

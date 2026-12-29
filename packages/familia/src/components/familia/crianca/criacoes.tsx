@@ -20,6 +20,7 @@ import {
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Escolha } from '@sistemazero/ui/band-controls'
 import { Box, Download, FileUp, Image as ImageIcon, Palette, X } from 'lucide-react'
+import Link from 'next/link'
 import { useRef, useState } from 'react'
 import { childHref } from '@/app/(app)/minha-familia/parent-routes'
 import {
@@ -61,6 +62,20 @@ export function CriacoesAba({ pagina }: { pagina: CriancaPagina }) {
   return (
     <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
       <div className="flex min-w-0 flex-col gap-5">
+        <section className="sz-cartao-parte sz-parte-criar flex flex-col gap-2 p-5">
+          <h2 className="sz-h3">Como essa ideia começou?</h2>
+          <p className="text-[0.95rem]">
+            Convide {crianca.name} a escolher uma criação e mostrar uma parte que mudou durante os
+            testes. O que ficou diferente da primeira tentativa?
+          </p>
+          <Link
+            prefetch={false}
+            href="/criar?ideia=juntos"
+            className="sz-link inline-flex self-start min-h-11 items-center text-[0.9rem]"
+          >
+            Ver uma proposta para criar juntos
+          </Link>
+        </section>
         {FERRAMENTAS.map((tool) => (
           <ListaDaFerramenta
             key={tool}

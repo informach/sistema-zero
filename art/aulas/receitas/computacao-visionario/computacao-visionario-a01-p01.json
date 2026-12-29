@@ -1,0 +1,527 @@
+{
+  "versao": 1,
+  "cenario": "pulso-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-visionario",
+      "x": 1576,
+      "y": 369,
+      "escala": 0.73
+    },
+    {
+      "id": "debinha-visionario",
+      "x": 1801,
+      "y": 416,
+      "escala": 0.69
+    },
+    {
+      "id": "zappy",
+      "x": 1614,
+      "y": 40,
+      "escala": 0.57
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "pulso-01-1-00",
+      "id": "pulso-01-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Sabe o aplicativo do banco que avisa quando o gasto passa do limite,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Comigo está o Zappy.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-01-1-01",
+      "id": "pulso-01-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "programar regras e testá-las,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Primeiro você assiste a uma situação,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-01-1-02",
+      "id": "pulso-01-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Eu acompanho a turma que cria o Pulso Verde,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Antes da horta, um caso de vestibular.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-01-1-03",
+      "id": "pulso-01-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Antes da horta, um caso de vestibular.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "uma função manda Matemática para a revisão",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-01-1-04",
+      "id": "pulso-01-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "uma função manda Matemática para a revisão",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Ela quer o mesmo alerta em Redação, Física e Química,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-01-1-05",
+      "id": "pulso-01-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Ela quer o mesmo alerta em Redação, Física e Química,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O Dedé sugeriu copiar a fórmula,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-01-1-06",
+      "id": "pulso-01-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O Dedé sugeriu copiar a fórmula,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Reaproveitar bem é manter uma função só e passar a meta como entrada.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-01-1-07",
+      "id": "pulso-01-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Reaproveitar bem é manter uma função só e passar a meta como entrada.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O que acontece com Química nessa lista?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-01-1-08",
+      "id": "pulso-01-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O que acontece com Química nessa lista?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Fica fora da revisão. Abaixo de 60 não inclui o 60.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-01-1-09",
+      "id": "pulso-01-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Fica fora da revisão. Abaixo de 60 não inclui o 60.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por que esse caso, igual à meta, é o primeiro teste a fazer?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-01-1-10",
+      "id": "pulso-01-1-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Por que esse caso, igual à meta, é o primeiro teste a fazer?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-01-1-11",
+      "id": "pulso-01-1-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.08,
+      "centroX": 960,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": {
+        "fala": "Sabe o aplicativo do banco que avisa quando o gasto passa do limite,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "dx": 742,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "zappy",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Eu entro como o colega que pergunta o que ninguém quis perguntar.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "programar regras e testá-las,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "zappy"
+          ],
+          "dx": -654,
+          "dy": 148,
+          "escala": 1
+        },
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-01-1-06",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "O Dedé sugeriu copiar a fórmula,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Reaproveitar bem é manter uma função só e passar a meta como entrada.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-01-1-07",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Reaproveitar bem é manter uma função só e passar a meta como entrada.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O que acontece com Química nessa lista?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-01-1-08",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "O que acontece com Química nessa lista?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Fica fora da revisão. Abaixo de 60 não inclui o 60.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-01-1-09",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Fica fora da revisão. Abaixo de 60 não inclui o 60.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por que esse caso, igual à meta, é o primeiro teste a fazer?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "aceno",
+      "segundos": 1.55
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "programar regras e testá-las,",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Antes da horta, um caso de vestibular.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Ela quer o mesmo alerta em Redação, Física e Química,",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "O que acontece com Química nessa lista?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que esse caso, igual à meta, é o primeiro teste a fazer?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Uma função, quatro metas",
+      "ilustracao": "pulso-01-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Eu entro como o colega que pergunta o que ninguém quis perguntar.",
+      "tomada": "fala-84930c8ddb8c17487223ebf7"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

@@ -1,4 +1,5 @@
 import 'server-only'
+import { setTimeout as delay } from 'node:timers/promises'
 import { preloadSessionKeys } from './session'
 
 type Area = 'kids' | 'familia'
@@ -33,6 +34,11 @@ export function createLoginWarmup(
         return -1
       }
     }
+    // A importação síncrona das rotas frias pode ocupar o processo por mais de 5 s,
+    // o prazo do JWKS. Dê à resposta da rede privada a chance de chegar antes.
+    // Se a rede demorar, as páginas seguem e a mesma consulta continua em paralelo.
+    const keys = step(prepareKeys)
+    await Promise.race([keys, delay(300, undefined, { ref: false })])
     const finished = Promise.all([
       step(async () => {
         const response = await request(`http://[::1]:${port}/login`, {
@@ -44,7 +50,7 @@ export function createLoginWarmup(
         await response.arrayBuffer()
         if (!response.ok) throw new Error('Login indisponível')
       }),
-      step(prepareKeys),
+      keys,
       preload ? step(() => preload(area)) : null,
     ])
     const timeout = new Promise<null>((resolve) => {

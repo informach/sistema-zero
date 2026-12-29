@@ -3,6 +3,7 @@ import base from './playwright.pinta-authority.config'
 
 const port = Number(process.env.PINTA_MINIMAP_PORT ?? 5495)
 export default defineConfig({
+  captureGitInfo: { diff: false },
   ...base,
   testMatch: 'pinta-minimap.flow.ts',
   outputDir: './.cache/pinta-minimap-results',

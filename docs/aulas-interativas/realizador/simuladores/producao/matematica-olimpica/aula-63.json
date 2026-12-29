@@ -1,0 +1,387 @@
+{
+  "aula": 63,
+  "titulo": "Duas condições precisam valer ao mesmo tempo",
+  "manifesto": "cursos/matematica-olimpica/63-sistemas.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Na loja, o André confere duas notas: dois sacos de cimento e um balde de argamassa, noventa e sete reais; um saco e um balde, cinquenta e nove. [confident, clear, unhurried voice] Se faz tempo que você não mexe com equação: a letra guarda um preço desconhecido, e o igual é uma balança em equilíbrio. Com s para o saco e b para o balde: dois s mais b igual a noventa e sete, e s mais b igual a cinquenta e nove. [curious] O que sobra quando a segunda nota sai da primeira? [short pause] [thoughtful] Sobra um saco. Tirar o mesmo valor dos dois lados mantém a igualdade, e a parte que as duas notas têm igual some: o saco custa trinta e oito reais, e o balde, vinte e um. Vale porque os preços são os mesmos nas duas notas. [pleased, lively voice] Setenta e seis mais vinte e um dá noventa e sete, e trinta e oito mais vinte e um dá cinquenta e nove. Confira o mesmo par nas duas condições. [thoughtful] No quadro de decisão, outra venda: tinta e rolo saem por cento e dez reais, e a tinta custa setenta a mais. Os caminhos: dividir por dois; juntar as duas condições; ou ver o preço da concorrência. [curious] Qual caminho acha o preço do rolo? [short pause] [pleased, lively voice] Juntar as condições: dois rolos mais setenta dão cento e dez, e o rolo sai a vinte reais. Cinquenta e cinco para cada um soma certo, mas não tem setenta de diferença: o atalho cumpre só uma condição. [upbeat, encouraging voice] Explique do seu jeito por que o par precisa valer nas duas notas. [short pause] As duas condições precisam valer.",
+      "cena": {
+        "clipe": "video-63-ideia",
+        "aula": 63,
+        "titulo": "A parte igual some na diferença",
+        "duracaoEstimadaS": 119,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho",
+          "debora": "debora"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "notas-do-balcao",
+          "formula-com-legenda",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "Na loja, o André confere duas notas: dois sacos de cimento e um balde de argamassa, noventa e sete reais; um saco e um balde, cinquenta e nove.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Se faz tempo que você não mexe com equação: a letra guarda um preço desconhecido, e o igual é uma balança em equilíbrio.",
+            "plano": "detalhe",
+            "alvo": "formula-com-legenda"
+          },
+          {
+            "ancora": "Explique do seu jeito por que o par precisa valer nas duas notas.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na loja, o André confere duas notas: dois sacos de cimento e um balde de argamassa, noventa e sete reais; um saco e um balde, cinquenta e nove.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; no balcão, duas notas: “2 sacos + 1 balde = R$ 97” e “1 saco + 1 balde = R$ 59”. André com as notas, Débora de visita ao lado do balcão; Helena à esquerda."
+          },
+          {
+            "ancora": "Na loja, o André confere duas notas: dois sacos de cimento e um balde de argamassa, noventa e sete reais; um saco e um balde, cinquenta e nove.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na loja, o André confere duas notas: dois sacos de cimento e um balde de argamassa, noventa e sete reais; um saco e um balde, cinquenta e nove.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na loja, o André confere duas notas: dois sacos de cimento e um balde de argamassa, noventa e sete reais; um saco e um balde, cinquenta e nove.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Se faz tempo que você não mexe com equação: a letra guarda um preço desconhecido, e o igual é uma balança em equilíbrio.",
+            "alvo": "formula-com-legenda",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo das notas: 2s + b = 97 e s + b = 59; a legenda: s = preço do saco; b = preço do balde; = é equilíbrio."
+          },
+          {
+            "ancora": "Se faz tempo que você não mexe com equação: a letra guarda um preço desconhecido, e o igual é uma balança em equilíbrio.",
+            "alvo": "andre",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O que sobra quando a segunda nota sai da primeira?",
+            "alvo": "formula-com-legenda",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas notas uma embaixo da outra; a parte “s + b” das duas pisca."
+          },
+          {
+            "ancora": "O que sobra quando a segunda nota sai da primeira?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que sobra quando a segunda nota sai da primeira?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O que sobra quando a segunda nota sai da primeira?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Sobra um saco.",
+            "alvo": "formula-com-legenda",
+            "mecanismo": "separar-juntar",
+            "detalhe": "(2s + b) − (s + b) = 97 − 59 ⇒ s = 38; b = 59 − 38 = 21; a parte igual riscada nas duas."
+          },
+          {
+            "ancora": "Sobra um saco.",
+            "alvo": "andre",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Setenta e seis mais vinte e um dá noventa e sete, e trinta e oito mais vinte e um dá cinquenta e nove.",
+            "alvo": "formula-com-legenda",
+            "mecanismo": "contorno",
+            "detalhe": "2 × 38 + 21 = 97 e 38 + 21 = 59, com um visto verde em cada nota."
+          },
+          {
+            "ancora": "Setenta e seis mais vinte e um dá noventa e sete, e trinta e oito mais vinte e um dá cinquenta e nove.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No quadro de decisão, outra venda: tinta e rolo saem por cento e dez reais, e a tinta custa setenta a mais.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de decisão. Situação: “Tinta + rolo = R$ 110; a tinta custa R$ 70 a mais.” Caminhos: “Dividir por 2: R$ 55 cada”; “Juntar as duas condições”; “Ver o preço da concorrência”. Razão: vazia."
+          },
+          {
+            "ancora": "No quadro de decisão, outra venda: tinta e rolo saem por cento e dez reais, e a tinta custa setenta a mais.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "No quadro de decisão, outra venda: tinta e rolo saem por cento e dez reais, e a tinta custa setenta a mais.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Qual caminho acha o preço do rolo?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três caminhos pulsam, um de cada vez."
+          },
+          {
+            "ancora": "Qual caminho acha o preço do rolo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho acha o preço do rolo?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Qual caminho acha o preço do rolo?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Juntar as condições: dois rolos mais setenta dão cento e dez, e o rolo sai a vinte reais.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Razão: r + (r + 70) = 110 ⇒ r = 20 e a tinta, 90; “55 e 55: diferença 0, não 70” riscado."
+          },
+          {
+            "ancora": "Juntar as condições: dois rolos mais setenta dão cento e dez, e o rolo sai a vinte reais.",
+            "alvo": "debora",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Explique do seu jeito por que o par precisa valer nas duas notas.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao balcão com as notas e o quadro de decisão completos, parados."
+          },
+          {
+            "ancora": "Explique do seu jeito por que o par precisa valer nas duas notas.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique do seu jeito por que o par precisa valer nas duas notas.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique do seu jeito por que o par precisa valer nas duas notas.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "as duas notas com o par conferido e o quadro de decisão completo, parados, enquanto quem assiste explica por que o par vale nas duas"
+      },
+      "bloco": "video-63-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No cursinho, a Débora comprou três apostilas e um simulado por noventa e cinco reais; o André, uma apostila e um simulado por quarenta e um. [confident, clear, unhurried voice] Divido os noventa e cinco reais pelos quatro itens e pronto. [reassuring, encouraging voice] Esse atalho supõe quatro preços iguais, e apostila e simulado custam diferente. [engaging, energetic, conversational voice] Na planilha, a Débora testou preços: com a apostila a vinte, o simulado sairia a vinte e um, e as três apostilas com o simulado dariam oitenta e um, longe. Foi ajustando até as duas compras fecharem: apostila a vinte e sete, simulado a catorze. [confident, clear, unhurried voice] O André tirou a compra dele da compra da Débora: a apostila e o simulado somem, e sobram duas apostilas, cinquenta e quatro reais. Uma apostila, vinte e sete; o simulado, catorze. [curious] Os dois chegaram ao mesmo par. O que cada método mostra que o outro não mostra? [short pause] [pleased, lively voice] A planilha da Débora mostra o par cumprindo as duas compras, mas pode levar muitas tentativas. A subtração do André vale para quaisquer números e mostra quando não há par nenhum. Cada condição é uma reta, e o par é o ponto onde as duas se cruzam; retas paralelas não se cruzam. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: primeiro, tirar a segunda da primeira; depois, achar o inteiro; e, por fim, achar o reduzido. [engaging, energetic, conversational voice] No jogo, dois inteiros e um reduzido custam setenta e quatro; um inteiro e um reduzido, quarenta e cinco. [curious] Faça a sua aposta: tirando a segunda barra da primeira, o que sobra vale mais ou menos que a segunda barra? [short pause] [upbeat, encouraging voice] Faça o teste e confira.",
+      "cena": {
+        "clipe": "video-63-aplicar",
+        "aula": 63,
+        "titulo": "Testar preços ou tirar uma da outra",
+        "duracaoEstimadaS": 116,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "sala-do-cursinho",
+        "objetos": [
+          "apostilas",
+          "planilha",
+          "formula-com-legenda",
+          "cartao-do-plano",
+          "cartao-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "No cursinho, a Débora comprou três apostilas e um simulado por noventa e cinco reais; o André, uma apostila e um simulado por quarenta e um.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Esse atalho supõe quatro preços iguais, e apostila e simulado custam diferente.",
+            "plano": "detalhe",
+            "alvo": "notas"
+          },
+          {
+            "ancora": "Na planilha, a Débora testou preços: com a apostila a vinte, o simulado sairia a vinte e um, e as três apostilas com o simulado dariam oitenta e um, longe.",
+            "plano": "comparacao",
+            "alvo": "metodo-da-debora"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "No jogo, dois inteiros e um reduzido custam setenta e quatro; um inteiro e um reduzido, quarenta e cinco.",
+            "plano": "conjunto",
+            "alvo": "barras-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No cursinho, a Débora comprou três apostilas e um simulado por noventa e cinco reais; o André, uma apostila e um simulado por quarenta e um.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do cursinho; duas notas na carteira: “3 apostilas + 1 simulado = R$ 95” e “1 apostila + 1 simulado = R$ 41”. Débora com o celular na planilha, André ao lado; Helena à esquerda."
+          },
+          {
+            "ancora": "No cursinho, a Débora comprou três apostilas e um simulado por noventa e cinco reais; o André, uma apostila e um simulado por quarenta e um.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No cursinho, a Débora comprou três apostilas e um simulado por noventa e cinco reais; o André, uma apostila e um simulado por quarenta e um.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No cursinho, a Débora comprou três apostilas e um simulado por noventa e cinco reais; o André, uma apostila e um simulado por quarenta e um.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Divido os noventa e cinco reais pelos quatro itens e pronto.",
+            "alvo": "debora",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Divido os noventa e cinco reais pelos quatro itens e pronto.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Divido os noventa e cinco reais pelos quatro itens e pronto.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Esse atalho supõe quatro preços iguais, e apostila e simulado custam diferente.",
+            "alvo": "notas",
+            "mecanismo": "troca-estado",
+            "detalhe": "A conta “95 ÷ 4” aparece em cinza e é riscada."
+          },
+          {
+            "ancora": "Esse atalho supõe quatro preços iguais, e apostila e simulado custam diferente.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Na planilha, a Débora testou preços: com a apostila a vinte, o simulado sairia a vinte e um, e as três apostilas com o simulado dariam oitenta e um, longe.",
+            "alvo": "metodo-da-debora",
+            "mecanismo": "aparecer",
+            "detalhe": "Metade esquerda: a planilha com linhas de tentativa: 20 e 21 → 81; …; 27 e 14 → 95, com um visto."
+          },
+          {
+            "ancora": "O André tirou a compra dele da compra da Débora: a apostila e o simulado somem, e sobram duas apostilas, cinquenta e quatro reais.",
+            "alvo": "metodo-do-andre",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Metade direita, as mesmas duas compras de partida: (3a + s) − (a + s) = 95 − 41 ⇒ 2a = 54 ⇒ a = 27; s = 41 − 27 = 14."
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A planilha da Débora mostra o par cumprindo as duas compras, mas pode levar muitas tentativas.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da Débora, o rótulo “Mostra o par nas duas”; embaixo do André, “Vale sempre e acha o ponto”; no centro, duas retas que se cruzam num ponto e duas paralelas."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 63; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tirar a 2ª da 1ª”, “Achar o inteiro”, “Achar o reduzido”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No jogo, dois inteiros e um reduzido custam setenta e quatro; um inteiro e um reduzido, quarenta e cinco.",
+            "alvo": "barras-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a 1ª barra (inteiro, inteiro, reduzido) com 74 e a 2ª barra (inteiro, reduzido) com 45, em escala."
+          },
+          {
+            "ancora": "No jogo, dois inteiros e um reduzido custam setenta e quatro; um inteiro e um reduzido, quarenta e cinco.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Faça a sua aposta: tirando a segunda barra da primeira, o que sobra vale mais ou menos que a segunda barra?",
+            "alvo": "barras-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma barra se move."
+          },
+          {
+            "ancora": "Faça a sua aposta: tirando a segunda barra da primeira, o que sobra vale mais ou menos que a segunda barra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "as duas barras do jogo, inteiras, e o cartão do plano ao lado, paradas: a aposta fica com quem assiste"
+      },
+      "bloco": "video-63-aplicar"
+    }
+  ]
+}

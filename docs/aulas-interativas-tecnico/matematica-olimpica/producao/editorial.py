@@ -231,7 +231,7 @@ RATIONAL=('inteiros-racionais','Sinais, frações e operações com significado'
 for _band in ['explorador','construtor','inventor','arquiteto','visionario']:
     SUPPLEMENTS.setdefault(_band,[])
     SUPPLEMENTS[_band].append(CODE)
-    if _band in ['inventor','arquiteto','visionario']:SUPPLEMENTS[_band]+=[STATS,RATIONAL]
+    if _band in ['inventor','arquiteto','visionario']:SUPPLEMENTS[_band]+=[STATS,RATIONAL if _band!='visionario' else ('inteiros-racionais','Dois números pela soma e pela diferença','Se a soma é S e a diferença é D, retirar o excesso D deixa duas parcelas iguais. O menor é (S − D)/2 e o maior é (S + D)/2. Verifique as duas condições e se os valores cabem no problema.','Compare as barras antes e depois de retirar a diferença.')]
     if _band in ['inventor','arquiteto','visionario']:SUPPLEMENTS[_band].append(SUPPLEMENTS['construtor'][0])
 
 from complementos import extend
