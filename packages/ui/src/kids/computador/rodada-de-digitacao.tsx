@@ -73,7 +73,8 @@ function enquadrarTreino(el: HTMLElement, mostrar: boolean) {
   const caixa = area.getBoundingClientRect()
   if (!caixa.height) return
   const alto = caixa.top + 6
-  const base = Math.min(caixa.bottom, pe?.getBoundingClientRect().top ?? caixa.bottom) - 10
+  const limite = Math.min(caixa.bottom, pe?.getBoundingClientRect().top ?? caixa.bottom)
+  const base = limite - 10
   // Precisa sobrar ao menos uma tecla inteira, com relevo e espaço para o toque.
   const alturaTecla =
     el.querySelector<HTMLElement>('button[data-tecla]:not([data-extra])')?.offsetHeight ?? 0
@@ -89,9 +90,12 @@ function enquadrarTreino(el: HTMLElement, mostrar: boolean) {
   const rodada = el.getBoundingClientRect()
   const fim = rodada.height <= base - alto ? rodada.bottom : (tecla?.bottom ?? guia.bottom)
   if (fixa && tecla && tecla.top < guia.bottom + 8) area.scrollTop += tecla.top - guia.bottom - 10
-  else if (guia.top < caixa.top || (!fixa && fim - guia.top > base - alto))
-    area.scrollTop += guia.top - alto
-  else if (fim > base) area.scrollTop += fim - base
+  else if (guia.top < caixa.top || (!fixa && fim - guia.top > base - alto)) {
+    // Se só as margens não couberem, encolha a de cima antes de cortar a tecla.
+    // O balão pode medir frações de pixel e o navegador arredonda a rolagem.
+    const topo = Math.max(caixa.top + 1, Math.min(alto, limite - (fim - guia.top) - 1))
+    area.scrollTop = Math.ceil(area.scrollTop + guia.top - topo)
+  } else if (fim > base) area.scrollTop += fim - base
 }
 
 /* ── Os sons das teclas: uma escolha só para a página inteira ── */
