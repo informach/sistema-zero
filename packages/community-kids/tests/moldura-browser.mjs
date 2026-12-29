@@ -53,6 +53,20 @@ await runKidsComponentBrowser(
           recolhido ? 0 : 1,
           `${faixa} ${largura} ${rota}: navegação`,
         )
+        if (!recolhido) {
+          const el = visivel(page.locator('.kids-menu .kz-menu__item')).first()
+          const { altura, compacta } = await el.evaluate((item) => {
+            const estilo = getComputedStyle(item)
+            return {
+              altura: parseFloat(estilo.lineHeight) / parseFloat(estilo.fontSize),
+              compacta: innerWidth < 640 && item.closest('.kz-menu--barra')?.children.length >= 6,
+            }
+          })
+          assert.ok(
+            Math.abs(altura - (compacta ? 1.15 : 1.35)) < 0.001,
+            `Entrelinha do menu em ${faixa} ${largura}`,
+          )
+        }
         if (recolhido) {
           await page.getByRole('button', { name: 'Mostrar menu' }).waitFor()
           assert.equal(await page.locator('#kids-app-sidebar').getAttribute('aria-hidden'), 'true')

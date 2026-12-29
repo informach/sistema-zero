@@ -1346,13 +1346,16 @@
       text-overflow: ellipsis;
     }
   }
+  /* As categorias do Quarto e do personagem têm o mesmo raio em todas as telas. */
+  .kz-montar .kz-familias:not([data-grandes]) > .kz-escolha.kz-em-pe {
+    border-radius: calc(var(--fx-raio) + 2px);
+  }
   /* Quarto em pé: a Grade fica por extenso embaixo das paredes. Os controles
      de câmera continuam só com os ícones. Durante o guia, reservar a linha da dica. */
   @media (height >= 46rem) {
     @container kz-montar (24rem <= width < 40rem) {
       .kz-montar[data-montando="quarto"] .kz-familias:not([data-grandes]) > .kz-escolha.kz-em-pe {
         line-height: normal;
-        border-radius: calc(var(--fx-raio) + 2px);
       }
       .kz-montar[data-montando="quarto"]
         .kz-montar__palco:has(.kz-montar__em-cima > .kz-montar__ferramentas):not(
@@ -1458,7 +1461,6 @@
         }
         & .kz-familias:not([data-grandes]) > .kz-escolha.kz-em-pe {
           line-height: normal;
-          border-radius: calc(var(--fx-raio) + 2px);
         }
       }
       :root[data-band="explorador"] .kz-montar[data-montando="quarto"] {

@@ -1672,8 +1672,25 @@
   .kz-lateral[data-band="faisca"] .kz-logo {
     --kz-logo: 13.25rem;
   }
-  .kids-menu.kz-menu--barra:not(:has(> :nth-child(6))) .kz-menu__nome {
+  /* A mesma entrelinha no menu lateral, na conta e na barra inferior. */
+  .kids-menu .kz-menu__item,
+  .kids-menu .kz-menu__quadrado {
     line-height: 1.35;
+  }
+  /* O ladrilho interno já desenha os cantos. */
+  .kids-menu .kz-menu__quadrado {
+    border-radius: 0;
+  }
+  .kz-lateral[data-band="faisca"] .kz-menu__item {
+    border-radius: 1.25rem;
+  }
+  .kz-ouvir.kz-ouvir--apoios {
+    border-radius: 99px;
+    line-height: normal;
+  }
+  .kz-abas > button,
+  .kz-dias > button {
+    line-height: normal;
   }
   @media (40rem <= width < 64rem) {
     .kz-topo[data-band="faisca"] {
