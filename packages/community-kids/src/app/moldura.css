@@ -2541,3 +2541,79 @@
     }
   }
 }
+
+/* Na régua da Faísca o símbolo ocupa 56% do ladrilho, arredondado em pixels inteiros. */
+[data-band="faisca"] {
+  & .kz-ladrilho > :where(svg.lucide) {
+    stroke-width: 2.5;
+  }
+  &
+    :where(.kids-menu, .kz-carta, .kz-comeco, .kz-botao, .kz-topo)
+    .kz-ladrilho
+    > :where(svg.lucide) {
+    width: round(nearest, 56%, 1px);
+    height: round(nearest, 56%, 1px);
+  }
+  & .kz-quadrado > svg {
+    width: 2rem;
+    height: 2rem;
+    stroke-width: 3.2;
+  }
+  & .kz-janela__fechar > svg {
+    stroke-width: 3.4;
+  }
+  & .kz-botao--branco:not(.kz-botao--em-pe-no-celular) > svg {
+    stroke-width: 2.8;
+  }
+  &
+    :is(.kz-novidade-acoes, .kz-solto, .kz-ferramentas__alto, .kz-conta__adultos)
+    > .kz-botao:is(.kz-botao--branco, .kz-botao--adulto)
+    > svg,
+  &
+    .kz-montar
+    :is(.kz-montar__pe, .kz-montar__painel, .kz-linha.justify-center)
+    > .kz-botao--branco
+    > svg {
+    width: 1.625rem;
+    height: 1.625rem;
+  }
+  & :is(.kz-destaque__acoes, .kz-acoes) > :is(.kz-botao--seguir, .kz-botao--adulto) > svg,
+  & .kz-carta > .kz-botao--terminar.kz-botao--cheio > svg {
+    width: 2rem;
+    height: 2rem;
+  }
+  /* Manter a caixa do botão, inclusive quando o desenho é menor. */
+  & :is(.kz-novidade-acoes, .kz-montar__painel .kz-linha.justify-center) > .kz-botao--branco > svg {
+    margin-inline: 1px;
+  }
+  & .kz-montar__pe .kz-ladrilho > svg {
+    width: 1.5625rem;
+    height: 1.5625rem;
+  }
+  @media (width < 40rem) {
+    & .sz-lesson-nav-next > svg {
+      margin-inline: 0.5px;
+    }
+    & .kz-eu-faisca__botoes .kz-botao--branco > svg {
+      width: 1.625rem;
+      height: 1.625rem;
+    }
+    & .kz-cabecalho:not(:has(.kz-quadrado)) .kz-ouvir--apoios > svg,
+    & .sz-lesson-nav-next > svg {
+      width: 1.6875rem;
+      height: 1.6875rem;
+    }
+  }
+}
+.kz-grade .kz-ver:not(.kz-botao) > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (width < 40rem) {
+  :is([data-band="faisca"], [data-band="explorador"]) .sz-lesson-nav-help .kz-ladrilho > svg {
+    width: 1.1875rem;
+    height: 1.1875rem;
+    stroke-width: 3;
+  }
+}

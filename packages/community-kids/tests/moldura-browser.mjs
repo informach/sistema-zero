@@ -129,6 +129,15 @@ await runKidsComponentBrowser(
       const menu = page.locator('#kids-app-sidebar')
       assert.equal(Math.round((await menu.boundingBox()).width), LARGURA_DO_MENU[faixa])
       if (faixa === 'faisca') {
+        const desenho = menu.locator('.kz-menu__item .kz-ladrilho > svg').first()
+        assert.deepEqual(
+          await desenho.evaluate((el) => {
+            const { width, height } = el.getBoundingClientRect()
+            return [width, height, getComputedStyle(el).strokeWidth]
+          }),
+          [29, 29, '2.5px'],
+          'Desenho do menu da Faísca',
+        )
         // A base do menu acompanha a janela, inclusive em páginas mais altas.
         for (const height of [1112, 900]) {
           await page.setViewportSize({ width: 1440, height })

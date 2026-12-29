@@ -2028,3 +2028,21 @@
     }
   }
 }
+
+@media (width < 40rem) {
+  :is(
+      [data-band="construtor"],
+      [data-band="inventor"],
+      [data-band="arquiteto"],
+      [data-band="visionario"],
+      [data-band="realizador"]
+    )
+    .kz-montar__em-baixo
+    .kz-montar__ferramentas
+    > .kz-botao--branco
+    > svg {
+    width: calc(var(--fx-toque) * 0.46);
+    height: calc(var(--fx-toque) * 0.46);
+    color: var(--sz-ink);
+  }
+}
