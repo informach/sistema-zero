@@ -121,7 +121,28 @@ function jsonOf(value: unknown): string {
   return text
 }
 
-const sameValue = (a: unknown, b: unknown): boolean => a === b || jsonOf(a) === jsonOf(b)
+/**
+ * O mesmo valor no JSON (chaves na mesma ordem, os mesmos números), sem escrever o JSON: a sala
+ * compara as partes de cada entidade a cada entrega. `-0` e `0` são iguais (o JSON escreve `0`).
+ */
+function sameValue(a: unknown, b: unknown): boolean {
+  if (a === b) return true
+  if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) return false
+  if (Array.isArray(a)) {
+    if (!Array.isArray(b) || a.length !== b.length) return false
+    for (let index = 0; index < a.length; index++) if (!sameValue(a[index], b[index])) return false
+    return true
+  }
+  if (Array.isArray(b)) return false
+  const left = Object.keys(a)
+  const right = Object.keys(b)
+  if (left.length !== right.length) return false
+  for (let index = 0; index < left.length; index++) {
+    const key = left[index]!
+    if (key !== right[index] || !sameValue((a as Json)[key], (b as Json)[key])) return false
+  }
+  return true
+}
 
 function sameKeys(a: Json, b: Json): boolean {
   const left = Object.keys(a)
@@ -205,13 +226,17 @@ function entityItem(
   if (!base) return known ? compactEntity(record) : record
   const previous = base as unknown as Json
   if (!sameKeys(previous, record)) return known ? compactEntity(record) : record
-  if (jsonOf(previous) === jsonOf(record)) return next.entityId
+  if (previous === record) return next.entityId
   for (const key of IDENTITY_KEYS)
     if (previous[key] !== record[key]) return known ? compactEntity(record) : record
   const partial: Json = { '@': next.entityId }
+  let changed = false
   for (const long of ENTITY_SHORT.keys())
-    if (!sameValue(previous[long], record[long])) putPart(partial, long, record[long])
-  return partial
+    if (!sameValue(previous[long], record[long])) {
+      putPart(partial, long, record[long])
+      changed = true
+    }
+  return changed ? partial : next.entityId
 }
 
 /**
@@ -252,6 +277,33 @@ function changedScalars(base: Json, next: Json): Json | null {
   return changed
 }
 
+type StatePart = readonly [Json, SnapshotDeltaEntity[] | undefined]
+
+/**
+ * A parte de um estado no delta (as chaves que mudaram e a lista de entidades), guardada pelo par
+ * (base, seguinte): a sala monta o estado público uma vez por tick e entrega o MESMO objeto às
+ * quatro pessoas, e quem recebeu a mesma entrega anterior tem a mesma base. A conta do público sai
+ * uma vez por tick, não uma por pessoa.
+ */
+const partCache = /* @__PURE__ */ new WeakMap<object, WeakMap<object, StatePart | null>>()
+function statePart(
+  base: { readonly entities: readonly EntityStateView[] },
+  next: { readonly entities: readonly EntityStateView[] },
+): StatePart | null {
+  let byBase = partCache.get(next)
+  const cached = byBase?.get(base)
+  if (cached !== undefined) return cached
+  const scalars = changedScalars(base as unknown as Json, next as unknown as Json)
+  const entities = scalars ? entityList(base.entities, next.entities) : null
+  const part: StatePart | null = scalars && entities !== null ? [scalars, entities] : null
+  if (!byBase) {
+    byBase = new WeakMap()
+    partCache.set(next, byBase)
+  }
+  byBase.set(base, part)
+  return part
+}
+
 /**
  * O delta de `next` sobre `base`, ou `null` quando só o retrato inteiro serve: outro envelope
  * (geração, simulação, kernel ou regras), outra rodada, um tick que não anda para a frente ou um
@@ -271,18 +323,11 @@ export function encodeSnapshotDelta(
     next.privateState.playerSlot !== base.privateState.playerSlot
   )
     return null
-  const publicScalars = changedScalars(
-    base.publicState as unknown as Json,
-    next.publicState as unknown as Json,
-  )
-  const privateScalars = changedScalars(
-    base.privateState as unknown as Json,
-    next.privateState as unknown as Json,
-  )
-  if (!publicScalars || !privateScalars) return null
-  const publicEntities = entityList(base.publicState.entities, next.publicState.entities)
-  const privateEntities = entityList(base.privateState.entities, next.privateState.entities)
-  if (publicEntities === null || privateEntities === null) return null
+  const publicPart = statePart(base.publicState, next.publicState)
+  const privatePart = statePart(base.privateState, next.privateState)
+  if (!publicPart || !privatePart) return null
+  const [publicScalars, publicEntities] = publicPart
+  const [privateScalars, privateEntities] = privatePart
   const delta: {
     -readonly [K in keyof SnapshotDelta]: SnapshotDelta[K]
   } = { b: baseIdentity(base) }
