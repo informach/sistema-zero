@@ -1,3 +1,4 @@
+import { documentoSonora } from '@sistemazero/core/activity-games/sonora'
 import 'server-only'
 import { createHash } from 'node:crypto'
 import {
@@ -40,7 +41,7 @@ import {
 const hash = z.string().regex(/^[a-f0-9]{64}$/),
   positive = z.number().int().positive(),
   target = z.strictObject({
-    tool: z.enum(['pinta', 'molda']),
+    tool: z.enum(['pinta', 'molda', 'sonora']),
     itemId: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/),
     operationId: z.uuid(),
   }),
@@ -96,6 +97,7 @@ function monolithic(ticket: NumberedCreationTicket) {
   if (
     ticket.parts.length ||
     ticket.totalBytes !== ticket.manifestBytes ||
+    (ticket.tool === 'sonora' && ticket.metadata.formatVersion !== 1) ||
     (ticket.tool === 'pinta' &&
       (ticket.itemId === PINTA_PALETTE_LIBRARY_ITEM_ID ||
         ticket.metadata.formatVersion > PINTA_INVENTORY_READER_VERSION)) ||
@@ -361,6 +363,17 @@ async function documentMatches(text: string, ticket: NumberedCreationTicket) {
     return verifiedPedagogicalContent('pinta', document.asset, text, document.authorial)
   }
   const raw: unknown = JSON.parse(text)
+  if (ticket.tool === 'sonora') {
+    const doc = documentoSonora.parse(raw)
+    if (
+      doc.musica.id !== ticket.itemId ||
+      'sonora-' + doc.musica.band !== ticket.metadata.kind ||
+      doc.musica.nome.trim() !== ticket.metadata.name ||
+      ticket.metadata.formatVersion !== 1
+    )
+      invalid()
+    return
+  }
   if (ticket.metadata.formatVersion === 1) {
     const asset = assetFromJson(raw)
     if (
@@ -426,14 +439,18 @@ export async function verifyNativeNumberedUpload(input: {
       {
         compressedBytes: 40 * 1024 * 1024,
         jsonBytes:
-          ticket.tool === 'pinta' ? MAX_PINTA_CAUSAL_DOCUMENT_BYTES : MOLDA_LIMITS.maxDocumentBytes,
+          ticket.tool === 'sonora'
+            ? 1024 * 1024
+            : ticket.tool === 'pinta'
+              ? MAX_PINTA_CAUSAL_DOCUMENT_BYTES
+              : MOLDA_LIMITS.maxDocumentBytes,
       },
       signal,
     )
     input.intent.assertIntentCurrent()
     try {
       const content = await documentMatches(verified.text, ticket)
-      input.onVerifiedContent?.(content)
+      if (content) input.onVerifiedContent?.(content)
     } catch {
       signal.throwIfAborted()
       throw new NativeNumberedFileInvalidError()

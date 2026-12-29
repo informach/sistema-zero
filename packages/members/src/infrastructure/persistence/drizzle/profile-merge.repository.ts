@@ -1216,6 +1216,7 @@ export class DrizzleProfileMergeRepository {
       'learning_creations',
       'learning_lesson_creation_objects',
       'learning_molda_objects',
+      'learning_sonora_objects',
       ...CREATION_COMPANIONS,
     ])
     const meta = (name: string) => {
@@ -1394,13 +1395,15 @@ export class DrizzleProfileMergeRepository {
       // a do Pinta causal (cada linha com a chave de F).
       const queue = MERGE_LESSON_TOOLS.has(tool)
         ? 'learning_lesson_creation_objects'
-        : tool === 'molda'
-          ? 'learning_molda_objects'
-          : tool === 'studio'
-            ? 'learning_studio_sealed_objects'
-            : tool === 'pinta'
-              ? 'learning_pinta_causal_objects'
-              : null
+        : tool === 'sonora'
+          ? 'learning_sonora_objects'
+          : tool === 'molda'
+            ? 'learning_molda_objects'
+            : tool === 'studio'
+              ? 'learning_studio_sealed_objects'
+              : tool === 'pinta'
+                ? 'learning_pinta_causal_objects'
+                : null
       if (!queue) continue
       const queued = rows<{ row: Json }>(
         await tx.execute(sql`select to_jsonb(q) as row from ${table(queue)} q
@@ -1419,7 +1422,7 @@ export class DrizzleProfileMergeRepository {
           locked_at: null,
           attempts: 0,
         }
-        if (queue !== 'learning_molda_objects') {
+        if (queue !== 'learning_molda_objects' && queue !== 'learning_sonora_objects') {
           copy.provenance = 'profile_merge'
           copy.import_admission_id = null
           copy.profile_merge_run_id = request.runId

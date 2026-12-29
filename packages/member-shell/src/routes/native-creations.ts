@@ -64,8 +64,8 @@ import { isPaletteDownloadKey, parsePalette } from './pinta-palette-writes'
 import { createCanonicalLessonCreationRoutes } from './school-lesson-creations'
 
 const NO_STORE = { 'cache-control': 'private, no-store' }
-const Tool = z.enum(['studio', 'pinta', 'molda'])
-const NumberedTool = z.enum(['pinta', 'molda'])
+const Tool = z.enum(['studio', 'pinta', 'molda', 'sonora'])
+const NumberedTool = z.enum(['pinta', 'molda', 'sonora'])
 const ItemId = z.string().regex(/^[A-Za-z0-9_-]{1,64}$/)
 const Cursor = z.string().min(1).max(512)
 const RemoveBody = z.strictObject({
@@ -120,7 +120,7 @@ const objectHash = (value: unknown) =>
  */
 function subjectOf(
   response: NativeFreeResponse<unknown>,
-  tool: 'studio' | 'pinta' | 'molda',
+  tool: 'studio' | 'pinta' | 'molda' | 'sonora',
   operation: FreeToolSelection['operation'],
   catalogAudience: 'kids' | 'adult',
 ) {

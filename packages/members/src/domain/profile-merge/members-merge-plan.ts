@@ -364,6 +364,7 @@ export const MEMBERS_MERGE_COPIED_TABLES: readonly string[] = [
   ...MERGE_CREATION_COMPANIONS,
   'learning_lesson_creation_objects',
   'learning_molda_objects',
+  'learning_sonora_objects',
 ]
 
 /** A gamificação: os totais andam pelos eventos movidos (`reward_adjust` no livro). */

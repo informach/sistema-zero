@@ -448,8 +448,23 @@ export function useStudioCreationLibraries(
     const perfil = audience === 'adult' ? `adult:${pessoaId}` : pessoaId
     return {
       open: () => openCreationTool('/sonora'),
-      list: async () => (await import('../sonora/galeria')).sonsDoPerfil(perfil, faixa),
+      list: async () => {
+        const { ContaSonora } = await import('../sonora/conta')
+        const sync = new ContaSonora(
+          faixa,
+          { viewerId: pessoaId, audience, source },
+          () => {},
+          () => {},
+          () => undefined,
+        )
+        try {
+          await sync.atualizar()
+          return (await import('../sonora/galeria')).sonsDoPerfil(perfil, faixa)
+        } finally {
+          sync.fechar()
+        }
+      },
     }
-  }, [faixa, localNamespace, pessoaId, audience])
+  }, [faixa, localNamespace, pessoaId, audience, source])
   return { pintaLibrary, moldaLibrary, sonoraLibrary }
 }

@@ -4,15 +4,32 @@ import type { Arranjo } from '@sistemazero/core/activity-games/sonora'
 import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import { useEffect, useState } from 'react'
 import type { ExploradorGameProps } from './activity-library/games/explorador/tipos'
+import type { Conta } from './sonora/conta'
 import { Editor } from './sonora/editor'
 
 /** Não ler a galeria local antes da hidratação. */
-export function SonoraLivre({ faixa, perfil }: { faixa: AgeBand; perfil: string }) {
+export function SonoraLivre({
+  faixa,
+  perfil,
+  conta,
+}: {
+  faixa: AgeBand
+  perfil: string
+  conta?: Conta
+}) {
   const [pronto, mostrar] = useState(false)
   useEffect(() => mostrar(true), [])
   return pronto ? (
     <div className="sonora-limites h-full min-h-0 overflow-auto">
-      <Editor band={faixa} perfil={perfil} missao={null} bloqueado={false} onArranjo={null} />
+      <Editor
+        key={perfil + ':' + faixa}
+        band={faixa}
+        perfil={perfil}
+        conta={conta}
+        missao={null}
+        bloqueado={false}
+        onArranjo={null}
+      />
     </div>
   ) : (
     <p role="status">Carregando o Sonora…</p>
@@ -33,6 +50,7 @@ export default function SonoraNaAtividade({
       <Editor
         band={config.band}
         perfil={null}
+        conta={undefined}
         missao={play}
         bloqueado={disabled}
         onArranjo={(arranjo: Arranjo) => onPlay({ ...play, arranjo })}

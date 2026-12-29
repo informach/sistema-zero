@@ -211,6 +211,7 @@ const CANONICAL_MEASURES: Record<CreationCutCanonicalTable, MeasureDefinition> =
   learning_pinta_causal_units: { bucket: canonicalBucket, inFlight: pintaUnitFlight },
   learning_pinta_causal_objects: { bucket: canonicalBucket },
   learning_molda_objects: { bucket: canonicalBucket },
+  learning_sonora_objects: { bucket: canonicalBucket },
   learning_lesson_creation_objects: { bucket: canonicalBucket },
   numbered_creation_intents: { bucket: canonicalBucket, inFlight: intentFlight },
   lesson_creation_intents: { bucket: canonicalBucket, inFlight: intentFlight },
