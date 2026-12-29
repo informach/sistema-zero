@@ -9,17 +9,12 @@ import { CREATIVE_TOOLS, type CreativeToolKey, type ToolLock } from '@/lib/tool-
 /** O recado de quem chegou a uma ferramenta fechada, pelo motivo. */
 function lockedCopy(name: string, lock: ToolLock | null | undefined) {
   if (lock?.reason === 'plan') {
-    // "O uso livre de Estúdio, Molda, Pensa e Pinta continua bloqueado" para quem tem só avulso:
-    // a criação livre é do pacote da família.
-    const pkg = `Criar à vontade no ${name} faz parte do pacote da família.`
-    return lock.earned
-      ? `${pkg} Com a assinatura, ele volta a abrir na sua conta, com o que você já fez.`
-      : `${pkg} Com ele, a ferramenta abre na sua conta.`
+    return `O uso livre do ${name} faz parte da assinatura. Você pode continuar estudando os cursos que já tem em Aprender.`
   }
   if (lock?.reason === 'band')
-    return `O ${name} não está liberado para a faixa Realizador agora. Fale com a equipe se precisar dele.`
+    return `O ${name} está indisponível para o seu perfil. Se precisar de ajuda, fale com a equipe.`
   if (lock?.reason === 'no-blocks')
-    return `O ${name} usa os blocos que você conquista nos cursos. Termine um curso para ganhar os primeiros.`
+    return `Você ainda precisa liberar blocos para usar o ${name}. Confira as atividades de programação disponíveis em Aprender.`
   return 'Esta ferramenta ainda não está liberada para sua conta. Consulte seus cursos ou fale com a equipe.'
 }
 
@@ -72,7 +67,7 @@ export function ToolNotice({
             // preço do Core, "Ver o pacote" e a volta). A página inteira do pacote segue em /pacote.
             <RecursoFechado
               nivel={2}
-              titulo="Esta ferramenta faz parte do pacote da família"
+              titulo="Crie seus próprios projetos com a assinatura"
               texto={lockedCopy(name, lock)}
               pacoteHref={packageLockHref({ kind: 'tool', tool })}
               voltarHref="/criar"

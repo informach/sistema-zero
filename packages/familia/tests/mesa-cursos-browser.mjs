@@ -654,6 +654,9 @@ await runFamiliaComponentBrowser(
           await tela
             .getByText(nome === 'vivi' ? 'Continue aqui' : 'Comece aqui', { exact: true })
             .waitFor()
+          const ideia = tela.getByRole('link', { name: 'Ver a ideia em Criar' })
+          if (nome === 'vivi') assert.equal(await ideia.getAttribute('href'), '/criar?ideia=vivi')
+          else assert.equal(await ideia.count(), 0)
           await tela
             .locator('header img[src^="/entrada/"]')
             .first()

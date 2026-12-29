@@ -14,11 +14,12 @@ import {
   FERRAMENTA,
   FERRAMENTAS,
   type FerramentaDeCriar,
+  hrefCriacao,
   type ItemCriado,
   JOGOS_NA_PREVIA,
   type ResumoDaFerramenta,
 } from '@/lib/criar'
-import { estudioProjetoHref, FAMILIA_ROUTES, trilhaHref } from '@/lib/familia-routes'
+import { cursoHref, FAMILIA_ROUTES, trilhaHref } from '@/lib/familia-routes'
 import { familyShowcaseHref, readFamilyShowcase } from '@/lib/family-showcase'
 import type { FrameChild } from '@/lib/frame-child'
 import { FALHOU, lido, type Read } from '@/lib/home-data'
@@ -35,7 +36,7 @@ import { getCreativeToolsState } from '@/server/creative-tools'
 import { readFrameChildren } from '@/server/family-children'
 import { readHomeChannels } from '@/server/home-channels'
 import { kidsBaseUrl } from '@/server/kids-url'
-import { listMyCourses } from '@/server/members'
+import { listMyCourses, listParentCourses } from '@/server/members'
 import { lerRota } from '@/server/pending-decisions'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
@@ -93,7 +94,7 @@ async function lerPintaCausal(
     id: item.itemId,
     nome: item.name,
     mudouEm: item.itemUpdatedAt,
-    href: FERRAMENTA.pinta.href,
+    href: hrefCriacao('pinta', item.itemId),
   }))
   return lido({ total: itens.length, mais: entries.length > itens.length || !!nextCursor, itens })
 }
@@ -133,7 +134,7 @@ async function lerCriacoes(
                 id: item.itemId,
                 nome: item.name,
                 mudouEm: item.itemUpdatedAt,
-                href: key === 'estudio' ? estudioProjetoHref(item.itemId) : FERRAMENTA[key].href,
+                href: hrefCriacao(key, item.itemId),
               },
             ]
           : [],
@@ -288,19 +289,31 @@ export type CriarRead = {
 export async function readCriar(): Promise<CriarRead> {
   const session = await getSession().catch(() => null)
   const parent = parentSessionOf(session)
-  const [state, mine, muralSpace, trilha, frame, pensa, pinta, molda, estudio, publicados] =
-    await Promise.all([
-      getCreativeToolsState(),
-      listMyCourses().catch(() => null),
-      shell.hub.getSpaceReadonly(CREATOR_SHOWCASE_SLUGS.adult).catch(() => null),
-      lerTrilhaDeJogos(),
-      readFrameChildren(session).catch(() => null),
-      lerPlanos(),
-      lerCriacoes('pinta', session),
-      lerCriacoes('molda', session),
-      lerCriacoes('estudio', session),
-      lerPublicados(),
-    ])
+  const [
+    state,
+    mine,
+    muralSpace,
+    trilha,
+    frame,
+    pensa,
+    pinta,
+    molda,
+    estudio,
+    publicados,
+    cursosPais,
+  ] = await Promise.all([
+    getCreativeToolsState(),
+    listMyCourses().catch(() => null),
+    shell.hub.getSpaceReadonly(CREATOR_SHOWCASE_SLUGS.adult).catch(() => null),
+    lerTrilhaDeJogos(),
+    readFrameChildren(session).catch(() => null),
+    lerPlanos(),
+    lerCriacoes('pinta', session),
+    lerCriacoes('molda', session),
+    lerCriacoes('estudio', session),
+    lerPublicados(),
+    listParentCourses().catch(() => null),
+  ])
   const criancas = frame?.criancas ?? []
   const [experimentos, mural] = await Promise.all([
     // Sem criança, o bloco some; sem a leitura das crianças (ou com o diretório fora: há criança,
@@ -325,10 +338,20 @@ export async function readCriar(): Promise<CriarRead> {
   // "Se um avulso já inclui Mural, oferecer um atalho direto 'Mural do meu curso'": criação livre
   // fechada pelo plano, curso comprado avulso e o Mural aberto no hub.
   const meus = mine?.status === 200 ? mine.body : null
+  const matriculas = [
+    ...(studyCoursesOf(meus) ?? []),
+    ...(studyCoursesOf(cursosPais?.status === 200 ? cursosPais.body : null) ?? []),
+  ]
+  const cursos: NonNullable<CriarDados['cursos']> = {}
+  for (const { courseSlug } of matriculas) {
+    if (courseSlug === 'transformando-o-vilao-em-aliado') cursos.helena = cursoHref(courseSlug)
+    if (courseSlug === 'como-ajudar-seu-filho-autista-nas-frustracoes')
+      cursos.vivi = cursoHref(courseSlug)
+  }
   const muralDoCurso =
     state.kind === 'ready' &&
     toolLockReason('estudio', state) === 'plan' &&
-    (studyCoursesOf(meus) ?? []).some((course) => course.accessReason === 'direct-purchase') &&
+    matriculas.some((course) => course.accessReason === 'direct-purchase') &&
     muralOpen(muralSpace)
 
   return {
@@ -345,6 +368,8 @@ export async function readCriar(): Promise<CriarRead> {
       mural,
       acessoFalhou: state.kind === 'unavailable',
       muralDoCurso,
+      cursos,
+      somenteLeitura: state.kind === 'readonly',
     },
     previa: meus?.viewMode === 'content_preview' ? meus.courses : null,
     aquecerEstudio: primeira?.key === 'estudio',

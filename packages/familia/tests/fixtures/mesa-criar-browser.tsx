@@ -14,6 +14,7 @@ import type {
   ItemCriado,
   ResumoDaFerramenta,
 } from '../../src/lib/criar'
+import { hrefCriacao } from '../../src/lib/criar'
 import { FALHOU, lido, type Read } from '../../src/lib/home-data'
 import type { TemaDoMesRead } from '../../src/lib/tema-do-mes'
 
@@ -59,7 +60,10 @@ const item = (
   id: `${ferramenta}-${n}`,
   nome,
   mudouEm,
-  href: ferramenta === 'estudio' ? `/estudio?projeto=${ferramenta}-${n}` : `/${ferramenta}`,
+  href:
+    ferramenta === 'pensa'
+      ? `/pensa?plano=pensa-${n}`
+      : hrefCriacao(ferramenta, `${ferramenta}-${n}`),
 })
 const resumo = (itens: ItemCriado[], extra: Partial<ResumoDaFerramenta> = {}) =>
   lido({ total: itens.length, mais: false, itens, ...extra })
@@ -71,7 +75,59 @@ const ABERTAS: Record<FerramentaDeCriar, AcessoDaFerramenta> = {
   estudio: { kind: 'aberta' },
 }
 
+const familia =
+  variacao === 'familia' || !variacao || variacao === 'fechado' || variacao === 'falha'
+const planos = {
+  vivi: '/cursos/como-ajudar-seu-filho-autista-nas-frustracoes',
+  helena: '/cursos/transformando-o-vilao-em-aliado',
+}
 function criar(): CriarDados {
+  if (
+    variacao &&
+    ['avulso', 'helena', 'rotina', 'familia', 'vivi', 'salvo', 'casa', 'blocos', 'chave'].includes(
+      variacao,
+    )
+  ) {
+    const bloqueio = { kind: 'fechada', motivo: 'plan' } as const
+    const avulso = variacao === 'avulso' || variacao === 'helena'
+    return {
+      acesso: avulso
+        ? { pensa: bloqueio, pinta: bloqueio, molda: bloqueio, estudio: bloqueio }
+        : variacao === 'blocos'
+          ? { ...ABERTAS, estudio: { kind: 'fechada', motivo: 'no-blocks' } }
+          : ABERTAS,
+      ideia:
+        variacao === 'vivi'
+          ? 'vivi'
+          : variacao === 'rotina'
+            ? 'rotina'
+            : variacao === 'casa'
+              ? 'casa'
+              : variacao === 'blocos' || variacao === 'chave'
+                ? 'helena'
+                : null,
+      cursos:
+        variacao === 'avulso'
+          ? { vivi: planos.vivi }
+          : variacao === 'helena'
+            ? { helena: planos.helena }
+            : planos,
+      resumos: {
+        pensa: resumo([]),
+        pinta: resumo(
+          variacao === 'salvo' ? [item('pinta', 1, 'Nossa manhã em três cenas', atras(0))] : [],
+        ),
+        molda: resumo([]),
+        estudio: resumo([]),
+      },
+      trilha: null,
+      experimentos: familia ? lido([]) : null,
+      mural: avulso ? null : lido([]),
+      acessoFalhou: false,
+      muralDoCurso: false,
+    }
+  }
+
   if (variacao === 'falha')
     return {
       acesso: {
@@ -96,7 +152,7 @@ function criar(): CriarDados {
         molda: resumo([]),
         estudio: resumo([], { publicados: 0 }),
       },
-      trilha: { href: '/aprender/trilhas/criacao-de-jogos' },
+      trilha: null,
       experimentos: null,
       mural: lido([]),
       acessoFalhou: false,
@@ -268,11 +324,15 @@ function Fixture() {
           <CommunityFrame
             user={user}
             banner={null}
-            temCrianca
-            criancas={[
-              { id: THEO, name: 'Theo', band: 'explorador' },
-              { id: SOFIA, name: 'Sofia', band: 'construtor' },
-            ]}
+            temCrianca={familia}
+            criancas={
+              familia
+                ? [
+                    { id: THEO, name: 'Theo', band: 'explorador' },
+                    { id: SOFIA, name: 'Sofia', band: 'construtor' },
+                  ]
+                : []
+            }
             nickname="Lua Criadora"
           >
             <Tela />

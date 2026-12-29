@@ -92,6 +92,9 @@ const TELAS_DA_PROVA = [
   ['criar-vazio', '/criar?variacao=vazio', 'Criar'],
   ['criar-falha', '/criar?variacao=falha', 'Criar'],
   ['criar-fechado', '/criar?variacao=fechado', 'Criar'],
+  ...['avulso', 'helena', 'rotina', 'familia', 'vivi', 'salvo', 'casa', 'blocos', 'chave'].map(
+    (v) => [`criar-${v}`, `/criar?variacao=${v}`, 'Criar'],
+  ),
   ['tema', '/comunidade/tema-do-mes', 'Luz no escuro'],
   ['tema-vazio', '/comunidade/tema-do-mes?variacao=vazio', 'Luz no escuro'],
   ['tema-falha', '/comunidade/tema-do-mes?variacao=falha', 'Tema do mês'],
@@ -122,7 +125,7 @@ await runFamiliaComponentBrowser(
   async ({ page, origin, artifacts, assertFonts }) => {
     let fontes = false
     for (const [nome, caminho, titulo] of TELAS_DA_PROVA) {
-      for (const largura of [1440, 390]) {
+      for (const largura of nome.startsWith('criar') ? [1440, 390, 320] : [1440, 390]) {
         await page.setViewportSize({ width: largura, height: largura === 390 ? 844 : 1000 })
         await page.goto(`${origin}${caminho}`)
         await page.getByRole('heading', { level: 1, name: titulo }).waitFor()
@@ -134,18 +137,52 @@ await runFamiliaComponentBrowser(
         const main = page.locator('main')
 
         if (nome.startsWith('criar')) {
-          // As quatro ferramentas, sempre, com "Abrir o …".
-          for (const ferramenta of ['Pensa', 'Pinta', 'Molda', 'Estúdio'])
-            await main.getByRole('link', { name: `Abrir o ${ferramenta}` }).waitFor()
+          for (const nomeFerramenta of ['Pensa', 'Pinta', 'Molda', 'Estúdio']) {
+            const botao = main.getByRole('button', { name: `Ampliar exemplo do ${nomeFerramenta}` })
+            await botao.waitFor()
+            await botao.locator('img').evaluate((img) => img.decode())
+          }
           await main.getByText('Para criar, use o computador.').waitFor()
-          await main.getByRole('heading', { name: 'Recentes' }).waitFor()
-          assert.equal(await main.getByText('Situação').count(), 0, `${onde}: sem Situação`)
+          assert.equal(await main.getByText('Situação').count(), 0)
+          if (nome === 'criar-avulso' || nome === 'criar-helena') {
+            assert.equal(
+              await main
+                .getByRole('link', { name: /Abrir o (Pinta|Pensa|Molda|Estúdio)|Começar no/ })
+                .count(),
+              0,
+            )
+            assert.equal(
+              await main.getByRole('link', { name: 'Conhecer a assinatura' }).getAttribute('href'),
+              '/pacote',
+            )
+            await main
+              .getByRole('link', {
+                name:
+                  nome === 'criar-avulso' ? 'Voltar ao curso da Vivi' : 'Voltar ao curso da Helena',
+              })
+              .waitFor()
+          }
+          if (nome === 'criar-rotina')
+            await main.getByRole('link', { name: 'Começar no Pinta' }).waitFor()
+          if (nome === 'criar-familia')
+            await main.getByText('Uma pista para você, outra para mim').waitFor()
+          if (nome === 'criar-salvo')
+            assert.equal(
+              await main.getByRole('link', { name: 'Continuar no Pinta' }).getAttribute('href'),
+              '/pinta?desenho=pinta-1',
+            )
+          if (nome === 'criar-chave')
+            await main.getByRole('link', { name: 'Começar no Estúdio' }).waitFor()
+          if (nome === 'criar-blocos') {
+            assert.equal(await main.getByRole('link', { name: 'Começar no Estúdio' }).count(), 0)
+            assert.equal(await main.getByRole('link', { name: 'Conhecer a assinatura' }).count(), 0)
+          }
         }
         if (nome === 'criar') {
           await main.getByRole('link', { name: 'Trilha Criação de Jogos' }).waitFor()
           assert.equal(
-            await main.getByRole('link', { name: 'Nova criação' }).getAttribute('href'),
-            '/pensa',
+            await main.getByRole('link', { name: 'Continuar no Estúdio' }).getAttribute('href'),
+            '/estudio?projeto=estudio-1',
           )
           await main.getByText('3 planos', { exact: true }).waitFor()
           await main.getByText('mais de 24 desenhos', { exact: true }).waitFor()
@@ -175,8 +212,7 @@ await runFamiliaComponentBrowser(
           await main.getByRole('heading', { name: 'Meus experimentos' }).waitFor()
           await main.getByText('Biblioteca de lógica · ', { exact: false }).waitFor()
           await main.getByRole('link', { name: 'Abrir o experimento Contar até três' }).waitFor()
-          await main.getByRole('heading', { name: 'Quer aprender a criar jogos?' }).waitFor()
-          await main.getByText('Sugerida, não obrigatória.', { exact: false }).waitFor()
+          await main.getByRole('link', { name: 'Ver minhas anotações' }).waitFor()
           await main.getByRole('heading', { name: 'Mural da família' }).waitFor()
           await main.getByText('Adulto · Mariana').waitFor()
           await main.getByText('Criança · Sofia').waitFor()
@@ -201,27 +237,33 @@ await runFamiliaComponentBrowser(
           }
         }
         if (nome === 'criar-vazio') {
-          await main.getByText('Nenhum plano ainda', { exact: true }).waitFor()
-          await main.getByText('Nenhum jogo ainda', { exact: true }).waitFor()
-          await main.getByText('Nada criado ainda.').waitFor()
+          assert.equal(await main.getByRole('heading', { name: 'Recentes' }).count(), 0)
           assert.equal(await main.getByRole('heading', { name: 'Meus experimentos' }).count(), 0)
-          await main.getByText('Quando alguém da família publicar um jogo no Mural').waitFor()
+          assert.equal(await main.getByRole('heading', { name: 'Mural da família' }).count(), 0)
+          await main.getByRole('button', { name: 'O desafio da chave' }).click()
+          assert.equal(
+            await main.getByRole('link', { name: 'Começar no Estúdio' }).getAttribute('href'),
+            '/estudio',
+          )
+          await main.getByRole('button', { name: 'Ampliar exemplo do Estúdio' }).click()
+          await main.getByRole('dialog').waitFor()
+          await page.keyboard.press('Escape')
+          await main.getByRole('button', { name: 'Minha ideia' }).click()
         }
         if (nome === 'criar-falha') {
-          await main.getByText('Não deu para ler o acesso às ferramentas agora.').waitFor()
+          await main.getByText(/Não foi possível carregar seus projetos/).waitFor()
           // Falha nunca vira zero nem "nada criado".
-          assert.equal((await main.getByText('Não deu para ler agora').count()) >= 7, true)
+          assert.equal(await main.getByRole('button', { name: 'Tentar de novo' }).count(), 1)
           assert.equal(await main.getByText(/^Nenhum /).count(), 0)
           assert.equal(await main.getByText(/Nada criado/).count(), 0)
           assert.equal(await main.getByRole('link', { name: 'Nova criação' }).count(), 0)
           assert.equal(await main.getByRole('link', { name: 'Trilha Criação de Jogos' }).count(), 0)
         }
         if (nome === 'criar-fechado') {
-          assert.equal(
-            await main.getByText('Criar à vontade faz parte do pacote da família.').count(),
-            3,
-          )
-          await main.getByText('Usa os blocos que você conquista nas trilhas.').waitFor()
+          assert.equal(await main.getByText('O uso livre faz parte da assinatura.').count(), 3)
+          await main
+            .getByText('Você ainda precisa liberar blocos de programação para criar jogos.')
+            .waitFor()
           assert.equal(await main.getByRole('link', { name: 'Nova criação' }).count(), 0)
           await main.getByRole('link', { name: 'Abrir o Mural do meu curso' }).waitFor()
           await main.getByText('Falta o que você criou no Molda.').waitFor()
@@ -297,9 +339,24 @@ await runFamiliaComponentBrowser(
             0,
           )
         }
-        if (largura === 390) await semRolagemLateral(page, onde)
+        if (largura <= 390) await semRolagemLateral(page, onde)
         await alvosDeToque(page, onde)
         await letraMinima(page, onde)
+        if (nome.startsWith('criar')) {
+          await page.evaluate(() =>
+            Promise.all(
+              Array.from(document.images)
+                .filter((img) => !img.loading || img.loading !== 'lazy')
+                .map((img) => img.decode()),
+            ),
+          )
+          if (largura < 768)
+            await page.setViewportSize({
+              width: largura,
+              height: await page.evaluate(() => document.documentElement.scrollHeight),
+            })
+          await page.evaluate(() => window.scrollTo(0, 0))
+        }
         await page.screenshot({ path: join(artifacts, `${nome}-${largura}.png`), fullPage: true })
       }
     }
