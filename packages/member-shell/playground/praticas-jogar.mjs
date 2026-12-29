@@ -115,8 +115,6 @@ async function oficina(pg, m, erro) {
   if (certa.linhas.includes('rever')) erro('certa com linha a rever')
   if (certa.botoes.includes('Conferir')) erro('Conferir continua depois de acertar')
   await naTela('certa')
-  // Na aula, o Fazer de novo é do cartão (`tests/duas-praticas-na-parte.test.tsx`), não da peça.
-  if (lugar === 'aula') return
   if (!(await apertar(pg, 'Fazer de novo'))) erro('sem Fazer de novo')
   await pg.waitForTimeout(80)
   const outra = await olhar(pg)
@@ -137,7 +135,7 @@ async function digitacao(pg, m, erro) {
   if (!(await chegou(pg, 'certa'))) erro('não passou')
   if ((await feitas()) !== letras.length) erro('faltou letra')
   const { botoes } = await olhar(pg)
-  if (lugar !== 'aula' && !botoes.includes('Fazer de novo')) erro('sem Fazer de novo')
+  if (!botoes.includes('Fazer de novo')) erro('sem Fazer de novo')
   if (botoes.includes('Conferir')) erro('tem Conferir')
   for (const x of await medir(pg, '.kz-dig', m.faixa)) erro(`fim: ${x}`)
 }
