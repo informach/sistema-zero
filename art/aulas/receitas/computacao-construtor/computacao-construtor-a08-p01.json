@@ -152,11 +152,7 @@
       "ate": "Um link é só o endereço do arquivo,",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
           "ocultar": true,
           "firme": true
         }

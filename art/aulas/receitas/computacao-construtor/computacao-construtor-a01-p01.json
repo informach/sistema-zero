@@ -202,9 +202,7 @@
       "ate": "Comigo está o Zappy, o vaga-lume.",
       "compor": [
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": 743,
           "dy": -66,
           "escala": 1
@@ -223,11 +221,7 @@
       "ate": "se chama matriz.",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca",
-            "zappy"
-          ],
+          "ids": ["helena", "debinha-crianca", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -245,11 +239,7 @@
       "ate": "É como achar a sua poltrona no cinema:",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca",
-            "zappy"
-          ],
+          "ids": ["helena", "debinha-crianca", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -267,11 +257,7 @@
       "ate": "por que o armário usa letra para a linha e número para a coluna, e não número para as duas?",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca",
-            "zappy"
-          ],
+          "ids": ["helena", "debinha-crianca", "zappy"],
           "ocultar": true,
           "firme": true
         }
