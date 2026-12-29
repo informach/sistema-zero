@@ -33,7 +33,7 @@ import {
 } from '@sistemazero/core/creations/studio-sealed-writer'
 import { z } from 'zod'
 
-const tool = z.enum(['studio', 'pinta', 'molda']),
+const tool = z.enum(['studio', 'pinta', 'molda', 'sonora']),
   audience = z.enum(['kids', 'adult']),
   itemId = z.string().regex(/^[A-Za-z0-9_-]{1,64}$/),
   revision = z.number().int().min(0).max(2_147_483_647),
@@ -104,7 +104,7 @@ export const NativeFreeInputs = {
   }),
   numberedIntent: z.strictObject({
     ...item,
-    tool: z.enum(['pinta', 'molda']),
+    tool: z.enum(['pinta', 'molda', 'sonora']),
     operationId: z.uuid(),
   }),
   paletteHead: z.strictObject({ catalogAudience: audience }),
@@ -179,6 +179,7 @@ export const NativeFreeReplies = {
         studio: revision,
         pinta: revision,
         molda: revision,
+        sonora: revision.default(0),
         'lesson-studio': revision,
         'lesson-pinta': revision,
         'lesson-molda': revision,

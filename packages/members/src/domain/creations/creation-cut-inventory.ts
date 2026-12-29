@@ -36,6 +36,7 @@ export const CREATION_CUT_CANONICAL_TABLES = [
   'learning_pinta_causal_units',
   'learning_pinta_causal_objects',
   'learning_molda_objects',
+  'learning_sonora_objects',
   'learning_lesson_creation_objects',
   'numbered_creation_intents',
   'lesson_creation_intents',

@@ -39,6 +39,7 @@ export const CANONICAL_CREATION_ERASURE_TABLES = [
   'lesson_creation_intents',
   'numbered_creation_intents',
   'learning_molda_objects',
+  'learning_sonora_objects',
   'learning_pinta_causal_objects',
   'learning_pinta_causal_units',
   'learning_studio_sealed_objects',

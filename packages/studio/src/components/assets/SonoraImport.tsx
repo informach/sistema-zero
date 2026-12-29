@@ -167,7 +167,7 @@ export function SonoraItems({
         </Button>
       </div>
       <p className="text-sm text-sz-fg-soft">
-        Sons deste perfil neste navegador.{' '}
+        Sons deste perfil.{' '}
         {pgzero ? 'Os sons em WAV ficam na pasta sounds.' : 'O jogo guarda uma cópia de cada som.'}
       </p>
       {error ? <p role="alert">{error}</p> : null}

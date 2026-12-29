@@ -72,7 +72,7 @@ describe('prefixos do apagamento das criações do sujeito', () => {
       profileId: P,
       creatorAccountSnapshotId: A,
     }
-    for (const tool of ['studio', 'pinta', 'molda'] as const) {
+    for (const tool of ['studio', 'pinta', 'molda', 'sonora'] as const) {
       const physical = creationStorageKey(P, tool, 'obra-1', 3)
       expect(physical.startsWith(`creations/${P}/${tool}/`)).toBe(true)
       expect(
@@ -151,6 +151,7 @@ describe('prefixos do apagamento das criações do sujeito', () => {
           'studio',
           'pinta',
           'molda',
+          'sonora',
           'lesson-studio',
           'lesson-pinta',
           'lesson-molda',
@@ -429,6 +430,7 @@ describe('eraseCanonicalSubjectCreationsOn (sem banco)', () => {
       'lesson_creation_intents',
       'numbered_creation_intents',
       'learning_molda_objects',
+      'learning_sonora_objects',
       'learning_pinta_causal_objects',
       'learning_pinta_causal_units',
       'learning_studio_sealed_objects',
