@@ -129,4 +129,39 @@ describe('MP-56: cobertura da assinatura encerrada a pedido', () => {
   test('sem período pago, nada a entregar', () => {
     expect(stoppedSubscriptionGrants(plan, command, [], 1)).toBeNull()
   })
+
+  test('MP-56: a criança extra que acompanha a mensalidade tem a mesma carência entre ciclos da base', () => {
+    // A extra de uma base vigente: na entrega de sempre ela termina no fim pago mais a carência.
+    // Depois do encerramento, refeita pelos períodos dela, a carência antes do buraco continua.
+    const baseLicense = randomUUID()
+    const extra = PurchasedOfferComponentSchema.parse({
+      ...monthly,
+      id: randomUUID(),
+      description: 'Criança extra mensal',
+      grossCents: 4990,
+      netCents: 4990,
+      delivery: {
+        kind: 'family_profile_extension',
+        parent: {
+          kind: 'existing_family_license',
+          licenseId: baseLicense,
+          expectedLicenseVersion: 2,
+        },
+        additionalProfiles: 1,
+        allocation: { kind: 'pending_selection' },
+      },
+      duration: {
+        kind: 'co_termed',
+        parentComponentId: baseLicense,
+        parentContractVersion: 2,
+        endsAt: '2027-04-20T12:05:00.000Z',
+      },
+      billingAgreementRef: null,
+      autoRenew: false,
+    })
+    const extraCommand = { ...command, componentId: extra.id, component: extra }
+    expect(windows(stoppedSubscriptionGrants(plan, extraCommand, periods, 4))).toEqual(
+      windows(stoppedSubscriptionGrants(plan, command, periods, 4)),
+    )
+  })
 })
