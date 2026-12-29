@@ -63,12 +63,22 @@ const MAX_EDITOR_ROUTE_JS_FILES = 20
  *   Blocos  4 550 926 cru · 1 260 373 gzip · 20 arquivos
  *   Ponte   4 554 358 cru · 1 261 400 gzip · 19 arquivos
  *
+ * Em 29/12/2026 (MP-51) o modo Ponte passou do teto cru por 975 bytes: o configurar do SDK do
+ * Multiplayer passou a conferir as metas e os valores aprovados (os bootstraps de cada motor o
+ * embutem) e a ponte do Jogo 2D Avançado ganhou o andar visto de cima, junto com o que a staging
+ * cresceu no mesmo fecho. Medido no CI (run 52526652484, job `ci-estudio`):
+ *
+ *   Ponte   4 750 975 cru · 1 283 250 gzip · 20 arquivos
+ *
+ * isto é, 88% do teto gzip, que é o que viaja até a criança. Os tetos crus de Blocos e Ponte (o
+ * mesmo fecho) vão a 5 000 000, a mesma folga de ~5% da regra acima, e o gzip fica onde estava.
+ *
  * O registro Multiplayer do documento e o esquema do manifesto entram no grupo da validação do
  * documento (`playground/vite.config.ts`); sozinhos, eram dois arquivos a mais em cada modo.
  */
 const MODE_BUDGETS = {
-  BlocksMode: { raw: 4_750_000, gzip: 1_450_000, files: 20 },
-  BridgeMode: { raw: 4_750_000, gzip: 1_450_000, files: 20 },
+  BlocksMode: { raw: 5_000_000, gzip: 1_450_000, files: 20 },
+  BridgeMode: { raw: 5_000_000, gzip: 1_450_000, files: 20 },
   CodeMode: { raw: 4_000_000, gzip: 1_300_000, files: 20 },
 } as const
 
