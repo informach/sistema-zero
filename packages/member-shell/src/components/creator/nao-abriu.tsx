@@ -56,6 +56,7 @@ const FORA_DO_KIDS: Readonly<Record<FerramentaDoEstado, readonly [string, string
   molda: ['O Molda não abriu agora', 'Seus modelos continuam guardados.'],
   cenarios: ['Os cenários não abriram agora', 'Eles continuam guardados.'],
   pensa: ['O Pensa não abriu agora', 'Suas ideias continuam guardadas.'],
+  sonora: ['O Sonora não abriu agora', 'Suas músicas continuam guardadas.'],
   jogo: ['O jogo não abriu agora', 'O que você fez continua guardado.'],
 }
 

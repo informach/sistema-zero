@@ -3,7 +3,7 @@ import { conferirTelas } from './fixtures/conferir-telas.mjs'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 
 /**
- * A galeria das quatro ferramentas nas sete faixas, no Chromium. `--fotos` guarda tudo em
+ * A galeria das ferramentas nas sete faixas, no Chromium. `--fotos` guarda tudo em
  * `.cache/fase1-familias/galerias/`; `--so=pinta` roda uma ferramenta, `--faixa=faisca`, uma faixa, e
  * `--nome=GalBusca`, uma tela.
  */

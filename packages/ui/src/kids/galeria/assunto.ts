@@ -1,5 +1,5 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
-import { Blocks, Box, Lightbulb, Palette } from 'lucide-react'
+import { Blocks, Box, Lightbulb, Music, Palette } from 'lucide-react'
 import type { FerramentaDeCriar } from '../figura-da-ferramenta'
 import { type CorDeFuncao, desde, passo } from '../regua'
 import type { Icone } from '../tipos'
@@ -34,6 +34,8 @@ interface Palavras {
   dica: string
   busca?: string
   abrir: string
+  /** O nome da coluna do tipo na tabela, quando não é "Tipo". */
+  coluna?: string
 }
 
 /** O que muda de uma ferramenta para a outra: a cor, o desenho e as palavras. */
@@ -189,9 +191,42 @@ export const ASSUNTO: Readonly<Record<FerramentaDeCriar, Palavras>> = {
     dica: 'Desenhe, escreva ou junte imagens.',
     abrir: 'Abrir quadro',
   },
+  sonora: {
+    nome: 'Sonora',
+    cor: 'rosa',
+    icone: Music,
+    feminino: true,
+    um: 'música',
+    varios: 'músicas',
+    sozinho: 'Tudo é guardado sozinho enquanto você cria.',
+    convite: 'Toque numa música para continuar. Ou faça uma nova!',
+    primeira: {
+      faisca: 'Vamos fazer a sua primeira música?',
+      explorador: 'Vamos fazer a sua primeira música? Cada cor é um som!',
+    },
+    vazia: {
+      construtor: ['Nenhuma música ainda', 'Comece em “Novo projeto” e faça a primeira.'],
+      arquiteto: ['Nenhuma música ainda', 'Use “Nova música” para começar.'],
+      visionario: ['Seu portfólio ainda está vazio', 'Crie a primeira música em “Nova música”.'],
+      realizador: ['Nada por aqui ainda', 'Toque em “Nova música” para começar a primeira.'],
+    },
+    nivel: { construtor: 'Melodia e ritmo', inventor: 'Duas partes' },
+    frase: 'Monte músicas e sons para os seus jogos.',
+    novo: {
+      faisca: 'Fazer música',
+      explorador: 'Fazer uma música nova',
+      construtor: 'Novo projeto',
+      arquiteto: 'Nova música',
+    },
+    mesmoAssim: { faisca: 'Fazer mesmo assim', explorador: 'Fazer uma música nova' },
+    dica: 'Melodia, ritmo e efeitos.',
+    busca: 'Procurar música',
+    abrir: 'Abrir',
+    coluna: 'Som',
+  },
 }
 
-/** As frases que são as mesmas nas quatro ferramentas, com a palavra e a concordância de cada uma. */
+/** As frases que são as mesmas em todas as ferramentas, com a palavra e a concordância de cada uma. */
 export function frasesDaGaleria(ferramenta: FerramentaDeCriar) {
   const { um, varios, feminino, tudo } = ASSUNTO[ferramenta]
   const [o, este, ele, nenhum] = feminino
@@ -212,14 +247,18 @@ export function frasesDaGaleria(ferramenta: FerramentaDeCriar) {
     apagou: `Apaguei ${este} ${um}.`,
     naoTirou: `Não deu para tirar agora. ${maiuscula(o)} ${um} continua aqui.`,
     voltou: `${maiuscula(o)} ${um} voltou.`,
-    naoCriou: `Não deu para criar ${feminino ? 'uma ideia nova' : `o ${um}`} agora`,
+    naoCriou: `Não deu para criar ${feminino ? `uma ${um} nova` : `o ${um}`} agora`,
     cheia: `Tire ${feminino ? 'uma' : 'um'} ${um} que você não usa mais. ${Ele} espera 30 dias na caixa.`,
     repetido: `Você já tem ${feminino ? 'uma' : 'um'} ${um} com esse nome. Escolha outro.`,
     mexeu: `Você mexeu n${ele} `,
     nenhum: `${maiuscula(nenhum)} ${um}`,
-    vieram: feminino ? 'as suas ideias' : `os seus ${varios}`,
+    vieram: `${feminino ? 'as suas' : 'os seus'} ${varios}`,
     verTodos: feminino ? 'Ver todas' : 'Ver todos',
     ultimos: feminino ? 'Últimas' : 'Últimos',
+    antigos: feminino ? 'Mais antigas' : 'Mais antigos',
+    /** O fone de cada música: toca sem abrir. */
+    ouvir: (nome: string) => `Ouvir ${o} ${um} ${nome}`,
+    parar: (nome: string) => `Parar ${o} ${um} ${nome}`,
     /** No fecho, do Construtor em diante. A conta só é citada quando ela já guardou tudo. */
     guardadas: (quantos: number, naConta: boolean) => {
       const onde = naConta ? 'na sua conta' : 'neste aparelho'
@@ -253,8 +292,12 @@ export function regrasDaGaleria(ferramenta: FerramentaDeCriar, faixa: AgeBand) {
         ]
     : ferramenta === 'estudio'
       ? [recentes, { id: 'nome', nome: 'Nome (A a Z)' }]
-      : emTabela || (ferramenta === 'pensa' && faixa === 'realizador')
-        ? [recentes, { id: 'nome', nome: 'Por nome' }, { id: 'antigos', nome: 'Mais antigos' }]
+      : emTabela || ferramenta === 'sonora' || (ferramenta === 'pensa' && faixa === 'realizador')
+        ? [
+            recentes,
+            { id: 'nome', nome: 'Por nome' },
+            { id: 'antigos', nome: frasesDaGaleria(ferramenta).antigos },
+          ]
         : []
   return {
     jovem,

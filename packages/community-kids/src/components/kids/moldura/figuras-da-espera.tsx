@@ -10,6 +10,7 @@ import {
   Gamepad2,
   type LucideIcon,
   Map as Mapa,
+  Music,
   Puzzle,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
@@ -267,6 +268,7 @@ const ESPERAS: Readonly<Record<MomentoDaEspera, Espera>> = {
   molda: { cor: 'teal', desenho: cubos },
   cenarios: { cor: 'teal', desenho: cubos },
   pensa: { cor: 'laranja', desenho: cartoes },
+  sonora: { cor: 'rosa', icone: Music },
   jogo: { cor: 'azul', icone: Gamepad2 },
   atividade: { cor: 'verde', desenho: estrelas },
   mapa: { cor: 'verde', icone: Mapa },

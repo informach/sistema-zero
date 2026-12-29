@@ -1,9 +1,9 @@
 import { clsx } from 'clsx'
 import type { ComponentProps, ReactNode } from 'react'
 
-export type FerramentaDeCriar = 'estudio' | 'pinta' | 'molda' | 'pensa'
-/** As que têm desenho próprio: as de cima, o Sonora e o Meu Computador. */
-export type FerramentaComFigura = FerramentaDeCriar | 'sonora' | 'computador'
+export type FerramentaDeCriar = 'estudio' | 'pinta' | 'molda' | 'pensa' | 'sonora'
+/** O Meu Computador também tem desenho, mas não tem galeria. */
+export type FerramentaComFigura = FerramentaDeCriar | 'computador'
 
 const ARTE: Readonly<Record<FerramentaComFigura, ReactNode>> = {
   pinta: (

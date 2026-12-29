@@ -177,8 +177,8 @@ test('sem a lista, os passos continuam; sem o assunto, dá para tentar de novo',
   await screen.findByText('Fica na barra.')
 })
 
-test('as quatro ferramentas têm três passos em todas as faixas com coluna', () => {
-  for (const ferramenta of ['estudio', 'pinta', 'molda', 'pensa'] as const)
+test('as cinco ferramentas têm três passos em todas as faixas com coluna', () => {
+  for (const ferramenta of ['estudio', 'pinta', 'molda', 'pensa', 'sonora'] as const)
     for (const faixa of ['explorador', 'construtor', 'realizador'] as const) {
       abrir(ferramenta, faixa)
       expect([ferramenta, faixa, passosDe().length]).toEqual([ferramenta, faixa, 3])

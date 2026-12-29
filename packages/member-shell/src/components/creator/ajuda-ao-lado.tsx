@@ -18,6 +18,7 @@ import {
   Hand,
   Lightbulb,
   Move,
+  Music,
   PaintBucket,
   Palette,
   Pencil,
@@ -50,10 +51,11 @@ import {
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { useFaiscaToolHost } from './faisca-tool-host'
 
-export type FerramentaComAjuda = 'estudio' | 'pinta' | 'molda' | 'pensa'
+export type FerramentaComAjuda = 'estudio' | 'pinta' | 'molda' | 'pensa' | 'sonora'
 
 const COMO_FAZER = '/como-fazer'
-const NA_BIBLIOTECA: Readonly<Record<FerramentaComAjuda, HelpToolRef>> = {
+/** De quem são os assuntos de "Como fazer". O Sonora ainda não tem os dele. */
+const NA_BIBLIOTECA: Readonly<Partial<Record<FerramentaComAjuda, HelpToolRef>>> = {
   estudio: 'estudio-completo',
   pinta: 'pinta',
   molda: 'molda',
@@ -149,6 +151,24 @@ const EXPLICACAO: Readonly<Record<FerramentaComAjuda, (faixa: AgeBand) => Explic
       ),
     ],
   }),
+  sonora: (faixa) =>
+    desde(faixa, 'construtor')
+      ? {
+          titulo: 'Montar a música',
+          passos: [
+            p(Music, 'rosa', 'Escolha um instrumento.'),
+            p(Pointer, 'azul', 'Toque nas casas da grade. Cada coluna é um passo.'),
+            p(Play, 'verde', 'Toque em Tocar e escute.'),
+          ],
+        }
+      : {
+          titulo: 'Vamos fazer uma música?',
+          passos: [
+            p(Music, 'rosa', 'Escolha o som'),
+            p(Pointer, 'azul', 'Toque nas cores'),
+            p(Play, 'verde', 'Aperte Tocar'),
+          ],
+        },
 }
 
 /** O que a barra da ferramenta recebe e o que o `ComAjudaAoLado` mostra. */
@@ -162,7 +182,7 @@ export interface AjudaAoLado {
 }
 
 /**
- * O "Me ajuda" e o "Como fazer" das quatro ferramentas (25/12/2026): abrem ao lado do trabalho, sem
+ * O "Me ajuda" e o "Como fazer" das ferramentas (25/12/2026): abrem ao lado do trabalho, sem
  * sair dele. `askHelp` vai no `hostChrome`, e o botão da barra chama o `onNavigate`; o `ajuda` vai no
  * `ComAjudaAoLado`, em volta da ferramenta. Fora do Kids não há ajuda na barra, como hoje.
  */
@@ -231,6 +251,11 @@ export function ComAjudaAoLado({
   )
 }
 
+const VOLTAR: Readonly<Partial<Record<FerramentaComAjuda, string>>> = {
+  pinta: 'Voltar ao desenho',
+  sonora: 'Voltar à música',
+}
+
 /** Na Faísca, uma janela com três figuras: ler uma coluna ainda é difícil. */
 function AjudaDaFaisca({ ferramenta, onFechar }: Pick<AjudaAoLado, 'ferramenta' | 'onFechar'>) {
   const chamarAdulto = useChamarAdulto()
@@ -246,7 +271,7 @@ function AjudaDaFaisca({ ferramenta, onFechar }: Pick<AjudaAoLado, 'ferramenta' 
       acoes={(fechar) => (
         <>
           <Botao papel="seguir" icone={Play} onClick={fechar}>
-            {ferramenta === 'pinta' ? 'Voltar ao desenho' : 'Voltar à mesa'}
+            {VOLTAR[ferramenta] ?? 'Voltar à mesa'}
           </Botao>
           {chamarAdulto?.({})}
         </>

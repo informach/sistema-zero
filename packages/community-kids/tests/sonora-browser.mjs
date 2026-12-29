@@ -1,5 +1,174 @@
 import assert from 'node:assert/strict'
+import { conferirTelas } from './fixtures/conferir-telas.mjs'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+
+/**
+ * O Sonora nas sete faixas, no Chromium: "Minhas músicas", a mesa, as janelas e o bloco da aula, e o
+ * que não pode se perder. `--fotos` guarda tudo em `.cache/fase1-familias/sonora/`; `--so=SonEd` roda
+ * uma tela, `--faixa=faisca`, uma faixa, e `--sem-telas`, só o comportamento.
+ */
+const opcao = (nome) =>
+  process.argv.find((arg) => arg.startsWith(`--${nome}=`))?.slice(nome.length + 3)
+const so = opcao('so')
+const soFaixa = opcao('faixa')
+
+const FAIXAS = [
+  'faisca',
+  'explorador',
+  'construtor',
+  'inventor',
+  'arquiteto',
+  'visionario',
+  'realizador',
+]
+const PEQUENOS = FAIXAS.slice(0, 2)
+const JOVENS = FAIXAS.slice(2)
+const MESA = [1440, '1366x650', '1024x768', 834, 390, 320]
+const TRES = [1440, 834, 390]
+
+const botao = (page, name) => page.getByRole('button', { name, exact: true })
+const tocar = (name) => (page) => botao(page, name).click()
+const aba = (name) => (page) => page.getByRole('tab', { name, exact: true }).click()
+/** Na tela estreita, o que não cabe na barra fica em "Mais opções". */
+const daBarra = (name) => async (page) => {
+  if (!(await botao(page, name).isVisible())) await botao(page, 'Mais opções').click()
+  await botao(page, name).click()
+}
+
+/** Todas as casas e todos os sons têm o tamanho do dedo, menos no celular de 320. */
+async function casasDoDedo(page) {
+  if (page.viewportSize().width < 380) return
+  const menor = await page
+    .locator('.son-casa, .son-barra, .son-guardado, .son-trilho')
+    .evaluateAll((casas) =>
+      Math.min(
+        ...casas.map((casa) => {
+          const { width, height } = casa.getBoundingClientRect()
+          return Math.min(width, height)
+        }),
+      ),
+    )
+  assert.ok(menor >= 43.5, `uma casa tem ${menor} px`)
+}
+/** O Tocar cabe na tela sem rolar no computador, até no notebook baixo. */
+async function tocarAVista(page) {
+  await casasDoDedo(page)
+  if (page.viewportSize().width < 1100) return
+  const { y, height } = await botao(page, 'Tocar').boundingBox()
+  assert.ok(y + height <= page.viewportSize().height, 'o Tocar ficou embaixo da dobra')
+}
+
+/** [cena, nome da foto, faixas, toques, larguras] */
+const TELAS = [
+  ['cheia', 'SonGal', FAIXAS],
+  ['vazia', 'SonGalVazia', FAIXAS],
+  ['falha', 'SonGalNao', ['faisca', 'construtor']],
+  ['aqui', 'SonGalAqui', ['explorador', 'arquiteto']],
+  ['cheia', 'SonPronta', ['faisca'], tocar('Começar de uma pronta'), TRES],
+  ['cheia', 'SonPronta', ['explorador'], tocar('Mudar uma pronta'), TRES],
+  ['mesa', 'SonEd', FAIXAS, tocarAVista, MESA],
+  ['mesa', 'SonRitmo', FAIXAS, comAba('Ritmo'), MESA],
+  ['mesa', 'SonEfeitos', FAIXAS, comAba('Efeitos'), MESA],
+  ['mesa', 'SonGrave', FAIXAS.slice(4), comAba('Baixo'), MESA],
+  ['mesa', 'SonMix', FAIXAS.slice(5), comAba('Mixagem'), MESA],
+  ['mesa', 'SonFim', FAIXAS, tocar('Pronto!'), TRES],
+  ['mesa', 'SonVersoes', JOVENS, daBarra('Versões'), TRES],
+  ['mesa', 'SonBaixar', JOVENS, daBarra('Baixar'), TRES],
+  ['mesa', 'SonAdulto', PEQUENOS, comFim('Baixar'), TRES],
+  ['mesa', 'SonNome', FAIXAS.slice(1, 3), tocar('Mudar o nome'), [1440]],
+  ['aula', 'SonAula', FAIXAS, casasDoDedo, TRES],
+]
+function comAba(name) {
+  return async (page) => {
+    await aba(name)(page)
+    await tocarAVista(page)
+  }
+}
+function comFim(name) {
+  return async (page) => {
+    await botao(page, 'Pronto!').click()
+    await botao(page, name).click()
+  }
+}
+
+async function guardarNaoPerde({ novaPagina, origin }) {
+  const page = await novaPagina()
+  page.setDefaultTimeout(8000)
+  await page.addInitScript(() => {
+    const gravar = Storage.prototype.setItem
+    Storage.prototype.setItem = function (chave, valor) {
+      if (window.cheio && chave.startsWith('sz-sonora-v1:'))
+        throw new DOMException('Sem espaço', 'QuotaExceededError')
+      return gravar.call(this, chave, valor)
+    }
+  })
+  const semEspaco = (cheio) =>
+    page.evaluate((valor) => {
+      window.cheio = valor
+    }, cheio)
+  const guardadas = () =>
+    page.evaluate(() => {
+      const chave = Object.keys(localStorage).find((k) => k.startsWith('sz-sonora-v1:'))
+      return chave ? JSON.parse(localStorage.getItem(chave)).lista.map((m) => m.nome) : []
+    })
+  await page.setViewportSize({ width: 1440, height: 960 })
+
+  // Uma música nova, com nome.
+  await page.goto(`${origin}/?faixa=realizador&cena=guarda`)
+  await botao(page, 'Nova música').first().click()
+  await page.getByRole('textbox', { name: 'Nome da música' }).fill('Minha trilha')
+  await botao(page, 'Criar').click()
+  await page.getByRole('button', { name: 'Dó, passo 1', exact: true }).click()
+
+  // A versão que não coube não aparece como guardada.
+  await botao(page, 'Versões').click()
+  await semEspaco(true)
+  await botao(page, 'Guardar esta versão').click()
+  await page.getByText('Esta versão não foi guardada. Tente de novo.').waitFor()
+  assert.equal(await botao(page, 'Voltar para esta').count(), 0)
+  await semEspaco(false)
+  await botao(page, 'Guardar esta versão').click()
+  await page.getByText('Versão guardada.').waitFor()
+  await page.reload()
+  await page.getByRole('button', { name: 'Abrir Minha trilha' }).first().click()
+  await botao(page, 'Versões').click()
+  assert.equal(await botao(page, 'Voltar para esta').count(), 1)
+  await page.keyboard.press('Escape')
+
+  // Sem espaço, voltar não pode deixar a única cópia na memória para trás.
+  await semEspaco(true)
+  await botao(page, 'Mudar o nome').click()
+  await page.getByRole('textbox', { name: 'Nome da música' }).fill('Minha edição')
+  await botao(page, 'Guardar').click()
+  await botao(page, 'Voltar para Minhas músicas').click()
+  await page.getByText('A música não foi guardada.').waitFor()
+  assert.equal(await page.locator('.son-mesa').count(), 1)
+  await semEspaco(false)
+  await botao(page, 'Voltar para Minhas músicas').click()
+  await page.getByRole('button', { name: 'Abrir Minha edição' }).first().waitFor()
+  assert.deepEqual(await guardadas(), ['Minha edição'])
+
+  // O endereço que Criar abre leva direto à música.
+  const id = await page.evaluate(() => {
+    const chave = Object.keys(localStorage).find((k) => k.startsWith('sz-sonora-v1:'))
+    return JSON.parse(localStorage.getItem(chave)).lista[0].id
+  })
+  await page.goto(`${origin}/?faixa=realizador&cena=guarda&musica=${id}`)
+  await page.locator('.son-mesa').waitFor()
+
+  // Na Faísca, quem entra e sai sem pôr nenhum som não deixa uma música vazia para trás.
+  await page.goto(`${origin}/?faixa=faisca&cena=vazia`)
+  await page.goto(`${origin}/?faixa=faisca&cena=guarda`)
+  await botao(page, 'Fazer música').first().click()
+  await page.locator('.son-mesa').waitFor()
+  await botao(page, 'Voltar para Minhas músicas').click()
+  assert.deepEqual(await guardadas(), [])
+  await botao(page, 'Fazer música').first().click()
+  await botao(page, 'Pôr Dó').click()
+  await botao(page, 'Voltar para Minhas músicas').click()
+  assert.equal((await guardadas()).length, 1)
+  await page.close()
+}
 
 await runKidsComponentBrowser(
   {
@@ -7,69 +176,25 @@ await runKidsComponentBrowser(
     artifacts: 'sonora',
     sessionId: '00000000-0000-4000-8000-0000000000aa',
     emPartes: true,
-    api: (_r, _u, send) => send({}, 404),
+    api: (_req, _url, send) => send({ error: { code: 'NOT_USED' } }, 404),
   },
-  async ({ page, origin }) => {
-    await page.addInitScript(() => {
-      window.escritas = 0
-      const gravar = Storage.prototype.setItem
-      Storage.prototype.setItem = function (chave, valor) {
-        if (chave.startsWith('sz-sonora-v1:')) {
-          if (window.cheio) throw new DOMException('Sem espaço', 'QuotaExceededError')
-          window.escritas++
-        }
-        return gravar.call(this, chave, valor)
-      }
+  async (navegador) => {
+    if (!so) await guardarNaoPerde(navegador)
+    if (process.argv.includes('--sem-telas')) return
+    await conferirTelas(navegador, {
+      fotos: process.argv.includes('--fotos'),
+      aoMesmoTempo: 3,
+      roteiros: TELAS.filter(([, nome]) => !so || nome === so).flatMap(
+        ([cena, nome, faixas, toques, larguras]) =>
+          faixas
+            .filter((faixa) => !soFaixa || faixa === soFaixa)
+            .map((faixa) => ({
+              nome: `${nome}-${faixa}`,
+              endereco: `faixa=${faixa}&cena=${cena}`,
+              toques,
+              larguras,
+            })),
+      ),
     })
-    await page.setViewportSize({ width: 1440, height: 960 })
-    page.setDefaultTimeout(5500)
-    const botao = (name) => page.getByRole('button', { name, exact: true })
-    const escritas = () => page.evaluate(() => window.escritas)
-    await page.goto(origin)
-    await botao('Abrir').waitFor()
-    assert.equal(await escritas(), 1)
-    await page.reload()
-    await botao('Abrir').click()
-    await botao('Versões').click()
-    assert.equal(await escritas(), 0)
-    await page.evaluate(() => {
-      window.cheio = true
-    })
-    await botao('Guardar versão').click()
-    await page.getByText('Não foi possível guardar esta versão.', { exact: false }).waitFor()
-    assert.equal(await botao('Restaurar').count(), 0)
-    await page.evaluate(() => {
-      window.cheio = false
-    })
-    await botao('Guardar versão').click()
-    await page.getByText('Versão guardada neste navegador.').waitFor()
-    assert.equal(await escritas(), 1)
-    await page.reload()
-    await botao('Abrir').click()
-    await botao('Versões').click()
-    assert.equal(await botao('Restaurar').count(), 1)
-    assert.equal(await escritas(), 0)
-    // Sem espaço, voltar não pode deixar a única cópia na memória para trás.
-    await page.keyboard.press('Escape')
-    await page.evaluate(() => {
-      window.cheio = true
-    })
-    await page.locator('[title="Mudar o nome"]').first().click()
-    const campo = page.getByRole('textbox', { name: 'Nome da música' })
-    await campo.fill('Minha edição')
-    await campo.press('Enter')
-    await page.locator('[title="Minhas músicas"]').first().click()
-    await botao('Tentar guardar de novo').waitFor()
-    assert.equal(await botao('Nova música').count(), 0)
-    await page.evaluate(() => {
-      window.cheio = false
-    })
-    await botao('Tentar guardar de novo').click()
-    await botao('Nova música').waitFor()
-    await page.reload()
-    await botao('Minha edição').waitFor()
-    await botao('Abrir').click()
-    await botao('Versões').click()
-    assert.equal(await botao('Restaurar').count(), 1)
   },
 )
