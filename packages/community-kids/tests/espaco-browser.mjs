@@ -91,6 +91,15 @@ async function conferirMesaDoPersonagem(page) {
       )
       assert.equal(primeiro.y, segundo.y)
       assert.ok(terceiro.y >= primeiro.y + primeiro.height)
+      const tipos = page.locator('.kz-filtros-personagem .kz-filtro--lista')
+      if (await tipos.count()) {
+        const grupo = await tipos.boundingBox()
+        const campo = await tipos.locator('select').boundingBox()
+        assert.ok(
+          Math.abs(grupo.height - campo.height) < 1,
+          'o seletor de tipos só ocupa uma linha',
+        )
+      }
     }
     return
   }

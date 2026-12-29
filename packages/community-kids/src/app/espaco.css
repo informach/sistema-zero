@@ -1507,6 +1507,8 @@
         display: contents;
       }
       & .kz-filtro--lista {
+        /* Na coluna, a base de 8rem usada para a largura passaria a ser altura. */
+        flex: none;
         order: 1;
       }
     }
