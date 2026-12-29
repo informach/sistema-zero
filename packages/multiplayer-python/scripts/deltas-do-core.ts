@@ -5,7 +5,8 @@
  * em Python e chega ao mesmo estado, e o delta que o Python escreve volta ao mesmo estado também.
  *
  * Os números saem como a física escreve: os de 32 bits (`Math.fround`), que vão em maiúscula, e os
- * de 64 bits (o giro do 2D, o que anda sem corpo), que vão inteiros.
+ * de 64 bits (o giro do 2D, o que anda sem corpo), que vão inteiros. Só aritmética exata (nada de
+ * seno, cosseno ou potência): o arquivo é conferido byte a byte nos três sistemas do CI.
  */
 import type {
   ConfirmedSnapshot,
@@ -30,7 +31,9 @@ function entidade(
   corpo: boolean,
 ): EntityStateView {
   const f32 = (valor: number) => Math.fround(valor)
-  const angulo = numero() * Math.PI
+  // O giro em 64 bits sem seno nem cosseno: o resultado delas muda no último algarismo entre
+  // sistemas, e o arquivo tem de sair igual no Windows, no Linux e no macOS.
+  const giro = numero() - 0.5
   return {
     entityId,
     generation,
@@ -39,7 +42,7 @@ function entidade(
     position: corpo
       ? [f32(numero() * 200 - 100), f32(numero() * 0.01), 0]
       : [numero() * 50, (numero() - 0.5) / 30, 0],
-    rotation: [0, 0, Math.sin(angulo / 2), Math.cos(angulo / 2)],
+    rotation: [0, 0, giro, 1 - giro / 3],
     fields: [
       { fieldId: 'pego', value: numero() > 0.5 },
       { fieldId: 'pontos', value: Math.round(numero() * 9) },

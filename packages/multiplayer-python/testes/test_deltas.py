@@ -202,13 +202,15 @@ class DownloadAnteriorNaRedeDeCasa(unittest.TestCase):
     """N/N-1: o pacote novo e o download anterior jogam juntos, nos dois sentidos."""
 
     def test_o_pacote_novo_entra_na_sala_do_download_anterior(self):
-        with tempfile.TemporaryDirectory() as temporario:
+        # No Windows, a pasta da sala que acabou de sair pode ficar presa por um instante (o
+        # antivírus lê os arquivos copiados): a limpeza da pasta temporária não decide o teste.
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporario:
             anterior = download_anterior(temporario)
             sala = subprocess.Popen(
                 [sys.executable, '-I', '-B', '-X', 'utf8', str(anterior / 'servidor_da_sala.py'),
                  '--porta', '0', '--so-este-computador', '--sem-terminal', '--anunciar',
                  '--comecar-com', '2'],
-                cwd=anterior, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                cwd=AQUI, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                 encoding='utf-8')
             conexoes = []
             try:
