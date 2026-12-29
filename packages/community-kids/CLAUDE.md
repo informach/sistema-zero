@@ -5120,3 +5120,14 @@ elas dividem em `convivio/`. A faixa vem de `useFaixa()` dentro da tela.
 - `server/voz-do-nome.ts`: o "Falar" do nome segue a escolha da família. Nome de criação só é lido pela voz do
   aparelho; a voz do Zappy, só em frases fixas.
 - Prova: `node tests/galerias-de-verdade-browser.mjs [--fotos] [--so=pinta] [--faixa=faisca]`, em 1280, 768 e 390.
+
+## Arquivos públicos dos mapas de Computação (29/12/2026)
+
+O Kids usa a mesma URL no preload e no quadro. No Railway, só os JSON públicos com a revisão
+do próprio build na URL recebem cache imutável. Uma URL sem revisão ou de outra versão continua
+sujeita a revalidação. A página, o acervo autorizado, as licenças e o progresso ficam fora da regra.
+
+Na Faísca, a v2 reúne os cinco retratos em uma única moldura. O gerador confere a igualdade das
+imagens dos três níveis e mantém os arquivos v1 para as abas anteriores. Uma mudança na arte
+exclusiva de um nível exige separar os recursos antes de publicar. A prova fica em
+`tests/bibliotecas/pacotes-computacao.test.ts` e `tests/bibliotecas/ler-pacotes.test.ts`.

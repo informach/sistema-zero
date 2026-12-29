@@ -115,3 +115,19 @@ test('não recuperar uma recusa nem continuar ao sair da página', async () => {
     },
   )
 })
+
+test('o jogo da Faísca recebe os retratos da moldura sem pedir um terceiro arquivo', async () => {
+  const retratos = [['debinha', 'arte']]
+  await simular(
+    async (url) =>
+      Response.json(
+        url === caminhos.moldura ? { retratos } : { images: [], nivel: 'intermediario' },
+      ),
+    async (pedidos, sair) => {
+      const [, jogo] = await Promise.all(lerPacotes('intermediario', sair.signal))
+      expect(jogo.nivel).toBe('intermediario')
+      expect(jogo.images).toEqual(retratos)
+      expect(pedidos).toEqual([caminhos.moldura, caminhos.jogo])
+    },
+  )
+})
