@@ -326,7 +326,7 @@ function Activity({
     kids && faisca && a.momentos.every((m) => m.interaction.config.mechanic === 'simulador')
   const rotulo = (
     <p
-      className="sz-lesson-chip inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary"
+      className={`sz-lesson-chip inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary${naBarra ? ' kids-unit-verde' : ''}`}
       data-chip={
         facaVoce ? 'faisca-game' : a.type === 'project-play' || faisca ? 'project-play' : 'html'
       }
