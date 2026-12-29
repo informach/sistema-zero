@@ -170,12 +170,12 @@
       "bloco": "video-1"
     },
     {
-      "voz": "[engaging, energetic, conversational voice] A associação de moradores fretou uma van de 16 lugares para um passeio. A planilha de inscrição tinha uma regra: aceita mais uma pessoa enquanto o número de inscritos for até 16. A Débora cuidou das inscrições, e a planilha nunca recusou ninguém. [curious] Com 16 inscritos, a regra até 16 deixa entrar mais um? Pense e responda. [short pause] [pleased, lively voice] Deixa, porque 16 ainda está dentro do até 16. A planilha aceitou a décima sétima pessoa, e no dia do passeio faltou um banco. [engaging, energetic, conversational voice] O erro mora no limite, onde a regra muda de resposta. Por isso o primeiro teste de uma regra de vagas é o caso de fronteira: com uma vaga e com nenhuma. [thoughtful] Que inscrições você testaria antes de abrir a planilha para o bairro, e por quê? [short pause]\n\n[engaging, energetic, conversational voice] Primeiro desconto os pedidos das vagas. Quando o saldo chega a zero, bloqueio o próximo pedido. Agora imagine duas pessoas tentando reservar a última vaga ao mesmo tempo. O estoque da tela segue essa mesma lógica. Se duas pessoas leem o mesmo saldo antes de salvar, uma alteração pode apagar a outra. No laboratório vou comparar essa ordem com uma leitura feita depois de salvar a primeira retirada. No fim da atividade, compare as suas duas versões e explique a diferença.\n\n[engaging, energetic, conversational voice] No Estúdio, você tem uma experiência opcional. Monte a regra do saldo uma vez e teste os dois turnos. Observe em que momento a última vaga se esgota.\n\n[upbeat, encouraging voice] Agora é a sua vez: calcule as vagas livres dos turnos e, depois, corrija a regra que aceitava pedido sem vaga.",
+      "voz": "[engaging, energetic, conversational voice] A associação de moradores fretou uma van de 16 lugares para um passeio. A planilha de inscrição tinha uma regra: aceita mais uma pessoa enquanto o número de inscritos for até 16. A Débora cuidou das inscrições, e a planilha aceitou todos os pedidos daquele grupo. [curious] Com 16 inscritos, a regra até 16 deixa entrar mais um? Pense e responda. [short pause] [pleased, lively voice] Deixa, porque 16 ainda está dentro do até 16. A planilha aceitou a décima sétima pessoa, e no dia do passeio faltou um banco. [engaging, energetic, conversational voice] O erro mora no limite, onde a regra muda de resposta. Por isso o primeiro teste de uma regra de vagas é o caso de fronteira: com uma vaga e com nenhuma. [thoughtful] Que inscrições você testaria antes de abrir a planilha para o bairro, e por quê? [short pause]\n\n[engaging, energetic, conversational voice] Primeiro desconto os pedidos das vagas. Quando o saldo chega a zero, bloqueio o próximo pedido. Agora imagine duas pessoas tentando reservar a última vaga ao mesmo tempo. O estoque da tela segue essa mesma lógica. Se duas pessoas leem o mesmo saldo antes de salvar, uma alteração pode apagar a outra. No laboratório vou comparar essa ordem com uma leitura feita depois de salvar a primeira retirada. No fim da atividade, compare as suas duas versões e explique a diferença.\n\n[engaging, energetic, conversational voice] No Estúdio, você tem uma experiência opcional. Monte a regra do saldo uma vez e teste os dois turnos. Observe em que momento a última vaga se esgota.\n\n[upbeat, encouraging voice] Agora é a sua vez: calcule as vagas livres dos turnos e, depois, corrija a regra que aceitava pedido sem vaga.",
       "cena": {
         "clipe": "computacao-realizador-a03-p02",
         "aula": 3,
         "titulo": "O lugar que não existia",
-        "duracaoEstimadaS": 116,
+        "duracaoEstimadaS": 117,
         "elenco": [
           "helena",
           "debora"
@@ -200,7 +200,7 @@
             "alvo": "regra-ate-16"
           },
           {
-            "ancora": "a planilha nunca recusou ninguém.",
+            "ancora": "a planilha aceitou todos os pedidos daquele grupo.",
             "plano": "detalhe",
             "alvo": "regra-ate-16"
           },
@@ -275,13 +275,13 @@
             "expressao": "atencao"
           },
           {
-            "ancora": "a planilha nunca recusou ninguém.",
+            "ancora": "a planilha aceitou todos os pedidos daquele grupo.",
             "alvo": "regra-ate-16",
             "mecanismo": "contar",
             "detalhe": "O contador sobe de um em um, e a regra deixa passar cada inscrição com um selo redondo; a Débora acompanha, tranquila"
           },
           {
-            "ancora": "a planilha nunca recusou ninguém.",
+            "ancora": "a planilha aceitou todos os pedidos daquele grupo.",
             "alvo": "debora",
             "pose": "apresentar",
             "expressao": "satisfeita"

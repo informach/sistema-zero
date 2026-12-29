@@ -29,6 +29,26 @@ OFICINA = (
 def contextualizar(curso, parte):
     voz = parte["voz"]
     cena = parte["cena"]
+    if curso == "computacao":
+        # Premissas e limites do exemplo, também nas marcações que dependem da fala.
+        ajustes = {
+            3: [("a planilha nunca recusou ninguém.", "a planilha aceitou todos os pedidos daquele grupo.")],
+            5: [("comparar cada nome com todos os outros.", "comparar cada nome com a lista inteira. Até a própria posição é visitada, mas ela não conta como repetição."),
+                ("vinte nomes, vinte olhadas.", "são vinte nomes lidos e dezenove pares de vizinhos.")],
+            8: [("Ao meio-dia, entram 18 e saem 6.", "Ao meio-dia, a sala está vazia. Entram 18 pessoas e saem 6."),
+                ("20 em cada meia hora, ninguém espera.", "20 em cada meia hora, a fila zera ao fim de cada intervalo.")],
+            10: [("Quem toca, depois, é o relógio do celular,", "Neste exemplo, cada alarme vira um comando com dia e hora. Quem toca, depois, é o relógio do celular,"),
+                 ("os sistemas usam um limite de tempo:", "alguns sistemas usam um limite de tempo:")],
+            14: [("Toda obra tem autor, e quem decide como ela pode ser usada é o autor, pela licença. Algumas licenças, como as Creative Commons, já dão permissão de uso, desde que você cite a obra, o autor e a licença. Outras não dão permissão nenhuma. E uma foto feita por alguém do bazar é de quem fez.", "Confira a licença e as condições para esse uso. Por exemplo, uma licença Creative Commons de atribuição permite usar a foto com o devido crédito. Guarde o nome de quem fez a foto, a fonte e o link da licença. Se alterar a foto, indique a mudança.")],
+        }
+        for antes, depois in ajustes.get(cena["aula"], []):
+            if antes not in voz:
+                continue
+            voz = voz.replace(antes, depois)
+            for evento in cena["planos"] + cena["eventos"]:
+                evento["ancora"] = evento["ancora"].replace(antes, depois)
+                if cena["aula"] == 14:
+                    evento["ancora"] = evento["ancora"].replace("Toda obra tem autor,", "Confira a licença").replace("desde que você cite a obra, o autor e a licença.", "Guarde o nome de quem fez a foto,")
     if curso == "computacao" and cena["clipe"].endswith("-p01"):
         fecho = OFICINA[cena["aula"] - 1]
         voz = re.sub(r"Guarde essa ideia, porque daqui a pouco [^.]+\.$", fecho, voz)

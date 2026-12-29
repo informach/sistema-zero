@@ -65,6 +65,10 @@ if not result.exists():
   '45':'k w a ɾ ẽ t a i s ĩ k u','49':'k w a ɾ ẽ t a i n ɔ v i',
   '50':'s ĩ k w ẽ t a','75':'s ɛ t ẽ t a i s ĩ k u','100':'s ẽ j',
   '200':'d u z ẽ t u s',
+  # Oficina do Bairro. Mantém os números e siglas nas legendas.
+  '26':'v ĩ tʃ i i s e j s','99':'n o v ẽ t a i n ɔ v i',
+  '120':'s ẽ t u i v ĩ tʃ i','210':'d u z ẽ t u s i d ɛ j s',
+  'lgpd':'ɛ l i ʒ e p e d e','pdf':'p e d e ɛ f i','pc':'p e s e',
   # Pulso Verde. Os valores continuam numéricos nas âncoras e legendas.
   'miliampères':'m i l i ɐ̃ p ɛ ɾ i s',
   '0':'z ɛ ɾ u','00':'z ɛ ɾ u','020':'v ĩ tʃ i','4g':'k w a t ɾ u ʒ e',

@@ -1,0 +1,388 @@
+{
+  "versao": 1,
+  "cenario": "oficina-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "debora",
+      "x": 1678,
+      "y": 263,
+      "escala": 1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "oficina-05-1-00",
+      "id": "oficina-05-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "comparar cada nome com a lista inteira. Até a própria posição é visitada, mas ela não conta como repetição.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-05-1-01",
+      "id": "oficina-05-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "comparar cada nome com a lista inteira. Até a própria posição é visitada, mas ela não conta como repetição.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Com dez nomes, são cem comparações.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-05-1-02",
+      "id": "oficina-05-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Com dez nomes, são cem comparações.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E se a lista dobrar para vinte nomes?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-05-1-03",
+      "id": "oficina-05-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "E se a lista dobrar para vinte nomes?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quatrocentas: vinte vezes vinte.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-05-1-04",
+      "id": "oficina-05-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quatrocentas: vinte vezes vinte.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olhando cada nome ao lado do vizinho:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-05-1-05",
+      "id": "oficina-05-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "olhando cada nome ao lado do vizinho:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a diferença cresce com o tamanho da lista.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-05-1-06",
+      "id": "oficina-05-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a diferença cresce com o tamanho da lista.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Para uma lista de cinco nomes,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-05-1-07",
+      "id": "oficina-05-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Para uma lista de cinco nomes,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A rotina que economiza tempo em uma inscrição pode dar trabalho quando chegam centenas.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-05-1-08",
+      "id": "oficina-05-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A rotina que economiza tempo em uma inscrição pode dar trabalho quando chegam centenas.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "oficina-05-1-01",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "comparar cada nome com a lista inteira. Até a própria posição é visitada, mas ela não conta como repetição.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Com dez nomes, são cem comparações.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debora"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-05-1-02",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Com dez nomes, são cem comparações.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E se a lista dobrar para vinte nomes?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debora"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-05-1-04",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Quatrocentas: vinte vezes vinte.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olhando cada nome ao lado do vizinho:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debora"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-05-1-05",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "olhando cada nome ao lado do vizinho:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a diferença cresce com o tamanho da lista.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debora"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "a diferença cresce com o tamanho da lista.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "E se a lista dobrar para vinte nomes? Diga quantas comparações.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Para uma lista de cinco nomes, vale a pena se preocupar com o jeito mais econômico? E para uma de quinhentos?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Quando a lista dobra",
+      "ilustracao": "oficina-05-1-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "d84667cd38b9c309c26fb0791148d9ef9d0d6868bd901c0ee99098d27914be46",
+    "tempos": [
+      [
+        22.2,
+        22.2
+      ],
+      [
+        22.49,
+        22.51
+      ],
+      [
+        23.49,
+        22.925
+      ],
+      [
+        23.93,
+        24.055
+      ],
+      [
+        24.14,
+        24.14
+      ],
+      [
+        53.3,
+        53.3
+      ],
+      [
+        54.27,
+        54.48
+      ],
+      [
+        54.87,
+        54.88
+      ],
+      [
+        55.5,
+        55.5
+      ]
+    ]
+  }
+}

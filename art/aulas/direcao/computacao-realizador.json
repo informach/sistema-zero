@@ -1136,7 +1136,7 @@
       "clipe": "computacao-realizador-a03-p02",
       "aula": 3,
       "titulo": "O lugar que não existia",
-      "duracaoEstimadaS": 116,
+      "duracaoEstimadaS": 117,
       "elenco": ["helena", "debora"],
       "cenario": "sede-da-associacao",
       "objetos": [
@@ -1160,7 +1160,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "a planilha nunca recusou ninguém.",
+          "ancora": "a planilha aceitou todos os pedidos daquele grupo.",
           "plano": "detalhe",
           "alvo": "regra-ate-16",
           "transicao": "continuidade"
@@ -1244,14 +1244,14 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "a planilha nunca recusou ninguém.",
+          "ancora": "a planilha aceitou todos os pedidos daquele grupo.",
           "alvo": "regra-ate-16",
           "mecanismo": "contar",
           "detalhe": "O contador sobe de um em um, e a regra deixa passar cada inscrição com um selo redondo; a Débora acompanha, tranquila",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "a planilha nunca recusou ninguém.",
+          "ancora": "a planilha aceitou todos os pedidos daquele grupo.",
           "alvo": "debora",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -1798,7 +1798,7 @@
       "clipe": "computacao-realizador-a05-p01",
       "aula": 5,
       "titulo": "Quando a lista dobra",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 75,
       "elenco": ["helena", "debora"],
       "cenario": "mesa-da-debora",
       "objetos": [
@@ -1815,7 +1815,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "comparar cada nome com todos os outros.",
+          "ancora": "comparar cada nome com a lista inteira. Até a própria posição é visitada, mas ela não conta como repetição.",
           "plano": "detalhe",
           "alvo": "grade-de-comparacoes",
           "transicao": "continuidade"
@@ -1878,13 +1878,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "comparar cada nome com todos os outros.",
+          "ancora": "comparar cada nome com a lista inteira. Até a própria posição é visitada, mas ela não conta como repetição.",
           "alvo": "grade-de-comparacoes",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A lista vira uma grade, com cada nome na linha e na coluna; um traço liga um nome a todos os outros, um de cada vez"
         },
         {
-          "ancora": "comparar cada nome com todos os outros.",
+          "ancora": "comparar cada nome com a lista inteira. Até a própria posição é visitada, mas ela não conta como repetição.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
@@ -3058,7 +3058,7 @@
       "clipe": "computacao-realizador-a08-p01",
       "aula": 8,
       "titulo": "O momento mais cheio",
-      "duracaoEstimadaS": 65,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena"],
       "cenario": "restaurante-por-quilo",
       "objetos": [
@@ -3081,7 +3081,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Ao meio-dia, entram 18 e saem 6.",
+          "ancora": "Ao meio-dia, a sala está vazia. Entram 18 pessoas e saem 6.",
           "plano": "detalhe",
           "alvo": "ocupacao-hora-a-hora",
           "transicao": "continuidade"
@@ -3157,14 +3157,14 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Ao meio-dia, entram 18 e saem 6.",
+          "ancora": "Ao meio-dia, a sala está vazia. Entram 18 pessoas e saem 6.",
           "alvo": "ocupacao-hora-a-hora",
           "mecanismo": "contar",
           "detalhe": "Dezoito figuras entram e ocupam cadeiras, uma a uma; depois, seis saem",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Ao meio-dia, entram 18 e saem 6.",
+          "ancora": "Ao meio-dia, a sala está vazia. Entram 18 pessoas e saem 6.",
           "alvo": "helena",
           "pose": "contar-dedos",
           "expressao": "atencao"
@@ -3286,7 +3286,7 @@
       "clipe": "computacao-realizador-a08-p02",
       "aula": 8,
       "titulo": "O mesmo total, outra fila",
-      "duracaoEstimadaS": 99,
+      "duracaoEstimadaS": 101,
       "elenco": ["helena"],
       "cenario": "loterica",
       "objetos": [
@@ -3963,7 +3963,7 @@
       "clipe": "computacao-realizador-a10-p01",
       "aula": 10,
       "titulo": "Um programa que cria alarmes",
-      "duracaoEstimadaS": 69,
+      "duracaoEstimadaS": 74,
       "elenco": ["helena", "debora"],
       "cenario": "cozinha-da-debora",
       "objetos": [
@@ -3986,7 +3986,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Quem toca, depois, é o relógio do celular,",
+          "ancora": "Neste exemplo, cada alarme vira um comando com dia e hora. Quem toca, depois, é o relógio do celular,",
           "plano": "detalhe",
           "alvo": "relogio-do-celular",
           "transicao": "continuidade"
@@ -4057,14 +4057,14 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Quem toca, depois, é o relógio do celular,",
+          "ancora": "Neste exemplo, cada alarme vira um comando com dia e hora. Quem toca, depois, é o relógio do celular,",
           "alvo": "relogio-do-celular",
           "mecanismo": "trajeto",
           "detalhe": "A lista de alarmes desliza para um relógio, que a recebe; uma seta liga a engrenagem ao relógio",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Quem toca, depois, é o relógio do celular,",
+          "ancora": "Neste exemplo, cada alarme vira um comando com dia e hora. Quem toca, depois, é o relógio do celular,",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
@@ -4198,11 +4198,10 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "os sistemas usam um limite de tempo:",
+          "ancora": "alguns sistemas usam um limite de tempo:",
           "plano": "detalhe",
           "alvo": "limite-de-tempo",
-          "transicao": "continuidade",
-          "ocorrencia": 1
+          "transicao": "continuidade"
         },
         {
           "ancora": "Põe um programa para vigiar o outro e avisar se travou!",
@@ -4307,18 +4306,16 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "os sistemas usam um limite de tempo:",
+          "ancora": "alguns sistemas usam um limite de tempo:",
           "alvo": "limite-de-tempo",
           "mecanismo": "aparecer",
-          "detalhe": "Uma ampulheta com uma linha de corte desenhada; quando a areia chega à linha, uma tesoura corta a barra",
-          "ocorrencia": 1
+          "detalhe": "Uma ampulheta com uma linha de corte desenhada; quando a areia chega à linha, uma tesoura corta a barra"
         },
         {
-          "ancora": "os sistemas usam um limite de tempo:",
+          "ancora": "alguns sistemas usam um limite de tempo:",
           "alvo": "helena",
           "pose": "apresentar",
-          "expressao": "descoberta",
-          "ocorrencia": 1
+          "expressao": "descoberta"
         },
         {
           "ancora": "Põe um programa para vigiar o outro e avisar se travou!",
@@ -5624,7 +5621,7 @@
       "clipe": "computacao-realizador-a14-p01",
       "aula": 14,
       "titulo": "Crédito não é permissão",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 64,
       "elenco": ["helena", "debora"],
       "cenario": "salao-da-igreja",
       "objetos": ["cartaz-do-bazar", "foto-da-busca", "tres-licencas", "aviso-da-oficina"],
@@ -5659,12 +5656,12 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Toda obra tem autor,",
+          "ancora": "Confira a licença",
           "plano": "comparacao",
           "transicao": "corte"
         },
         {
-          "ancora": "desde que você cite a obra, o autor e a licença.",
+          "ancora": "Guarde o nome de quem fez a foto,",
           "plano": "detalhe",
           "alvo": "tres-licencas",
           "transicao": "continuidade"
@@ -5751,25 +5748,25 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Toda obra tem autor,",
+          "ancora": "Confira a licença",
           "alvo": "tres-licencas",
           "mecanismo": "aparecer",
           "detalhe": "A cena vira esquema: três fotos lado a lado, cada uma com um selo de forma diferente (um cadeado fechado, um selo CC e um selo de casa)"
         },
         {
-          "ancora": "Toda obra tem autor,",
+          "ancora": "Confira a licença",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "descoberta"
         },
         {
-          "ancora": "desde que você cite a obra, o autor e a licença.",
+          "ancora": "Guarde o nome de quem fez a foto,",
           "alvo": "tres-licencas",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Sob a foto do selo CC, uma ficha com três linhas vazias se contorna: obra, autor e licença"
         },
         {
-          "ancora": "desde que você cite a obra, o autor e a licença.",
+          "ancora": "Guarde o nome de quem fez a foto,",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"

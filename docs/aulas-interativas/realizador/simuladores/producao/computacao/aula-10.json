@@ -6,12 +6,12 @@
   "praticarDepoisDaParte": 2,
   "partes": [
     {
-      "voz": "[engaging, energetic, conversational voice] O médico receitou à Débora um remédio de 8 em 8 horas, por 2 dias. No celular, ela abriu o aplicativo de lembretes, informou o horário da primeira dose, o intervalo e os dias, e ele criou sozinho a lista de alarmes. Quem toca, depois, é o relógio do celular, seguindo essa lista. [curious] De 8 em 8 horas, por 2 dias, quantos alarmes o aplicativo precisa criar? Diga o número. [short pause] [pleased, lively voice] Seis: três por dia, em dois dias. [engaging, energetic, conversational voice] Repare que um programa produziu instruções para outro programa executar. Isso tem nome, metaprogramação: um programa cuja saída é um programa. Já um bilhete com 8 em 8 horas, colado na geladeira, é só um dado, e não toca nada. [thoughtful] Por que conferir a lista de alarmes que o aplicativo criou, antes de confiar nela? [short pause] [upbeat, encouraging voice] Ao gerar as senhas da oficina, confira a primeira e a última da lista.",
+      "voz": "[engaging, energetic, conversational voice] O médico receitou à Débora um remédio de 8 em 8 horas, por 2 dias. No celular, ela abriu o aplicativo de lembretes, informou o horário da primeira dose, o intervalo e os dias, e ele criou sozinho a lista de alarmes. Neste exemplo, cada alarme vira um comando com dia e hora. Quem toca, depois, é o relógio do celular, seguindo essa lista. [curious] De 8 em 8 horas, por 2 dias, quantos alarmes o aplicativo precisa criar? Diga o número. [short pause] [pleased, lively voice] Seis: três por dia, em dois dias. [engaging, energetic, conversational voice] Repare que um programa produziu instruções para outro programa executar. Isso tem nome, metaprogramação: um programa cuja saída é um programa. Já um bilhete com 8 em 8 horas, colado na geladeira, é só um dado, e não toca nada. [thoughtful] Por que conferir a lista de alarmes que o aplicativo criou, antes de confiar nela? [short pause] [upbeat, encouraging voice] Ao gerar as senhas da oficina, confira a primeira e a última da lista.",
       "cena": {
         "clipe": "computacao-realizador-a10-p01",
         "aula": 10,
         "titulo": "Um programa que cria alarmes",
-        "duracaoEstimadaS": 69,
+        "duracaoEstimadaS": 74,
         "elenco": [
           "helena",
           "debora"
@@ -35,7 +35,7 @@
             "alvo": "gerador-de-alarmes"
           },
           {
-            "ancora": "Quem toca, depois, é o relógio do celular,",
+            "ancora": "Neste exemplo, cada alarme vira um comando com dia e hora. Quem toca, depois, é o relógio do celular,",
             "plano": "detalhe",
             "alvo": "relogio-do-celular"
           },
@@ -99,13 +99,13 @@
             "expressao": "atencao"
           },
           {
-            "ancora": "Quem toca, depois, é o relógio do celular,",
+            "ancora": "Neste exemplo, cada alarme vira um comando com dia e hora. Quem toca, depois, é o relógio do celular,",
             "alvo": "relogio-do-celular",
             "mecanismo": "trajeto",
             "detalhe": "A lista de alarmes desliza para um relógio, que a recebe; uma seta liga a engrenagem ao relógio"
           },
           {
-            "ancora": "Quem toca, depois, é o relógio do celular,",
+            "ancora": "Neste exemplo, cada alarme vira um comando com dia e hora. Quem toca, depois, é o relógio do celular,",
             "alvo": "helena",
             "pose": "apontar-d",
             "expressao": "atencao"
@@ -184,7 +184,7 @@
       "bloco": "video-1"
     },
     {
-      "voz": "[engaging, energetic, conversational voice] O celular do André está atualizando o sistema, e a barra parou em 99 por cento há vinte minutos. [curious] Dá para ter certeza de que travou? Pense e responda. [short pause] [pleased, lively voice] Não dá. Pode estar só demorando. [engaging, energetic, conversational voice] Por isso os sistemas usam um limite de tempo: passou do limite, interrompem. Mas parar no limite não prova que o programa nunca terminaria. [excited] Põe um programa para vigiar o outro e avisar se travou! [engaging, energetic, conversational voice] Muita gente já pensou nisso, Zappy. Só que está provado que não existe um vigia que acerte sempre, para qualquer programa e qualquer entrada. Esse é um limite da computação, e não falta de esforço. [thoughtful] Então, por que os sistemas usam um limite de tempo, mesmo sabendo que ele pode cortar um programa que ia terminar? [short pause]\n\n[engaging, energetic, conversational voice] Vou acompanhar uma entrada com Um passo e conferir a saída. Um teste pequeno ajuda a separar um erro na regra de um erro na ordem de execução.\n\n[engaging, energetic, conversational voice] Com início em dois e fim em três, meu gerador escreve dois comandos de emissão. Só quando executo esses comandos é que saem as duas senhas. Vou mudar o intervalo e conferir as pontas. Depois dos dois casos, registre sua primeira tentativa e compare com a revisão.\n\n[upbeat, encouraging voice] Agora é a sua vez: gere as senhas da oficina e, depois, interprete um teste que parou no limite.",
+      "voz": "[engaging, energetic, conversational voice] O celular do André está atualizando o sistema, e a barra parou em 99 por cento há vinte minutos. [curious] Dá para ter certeza de que travou? Pense e responda. [short pause] [pleased, lively voice] Não dá. Pode estar só demorando. [engaging, energetic, conversational voice] Por isso alguns sistemas usam um limite de tempo: passou do limite, interrompem. Mas parar no limite não prova que o programa nunca terminaria. [excited] Põe um programa para vigiar o outro e avisar se travou! [engaging, energetic, conversational voice] Muita gente já pensou nisso, Zappy. Só que está provado que não existe um vigia que acerte sempre, para qualquer programa e qualquer entrada. Esse é um limite da computação, e não falta de esforço. [thoughtful] Então, por que os sistemas usam um limite de tempo, mesmo sabendo que ele pode cortar um programa que ia terminar? [short pause]\n\n[engaging, energetic, conversational voice] Vou acompanhar uma entrada com Um passo e conferir a saída. Um teste pequeno ajuda a separar um erro na regra de um erro na ordem de execução.\n\n[engaging, energetic, conversational voice] Com início em dois e fim em três, meu gerador escreve dois comandos de emissão. Só quando executo esses comandos é que saem as duas senhas. Vou mudar o intervalo e conferir as pontas. Depois dos dois casos, registre sua primeira tentativa e compare com a revisão.\n\n[upbeat, encouraging voice] Agora é a sua vez: gere as senhas da oficina e, depois, interprete um teste que parou no limite.",
       "cena": {
         "clipe": "computacao-realizador-a10-p02",
         "aula": 10,
@@ -225,7 +225,7 @@
             "alvo": "atualizacao-do-celular"
           },
           {
-            "ancora": "os sistemas usam um limite de tempo:",
+            "ancora": "alguns sistemas usam um limite de tempo:",
             "plano": "detalhe",
             "alvo": "limite-de-tempo"
           },
@@ -318,13 +318,13 @@
             "expressao": "satisfeita"
           },
           {
-            "ancora": "os sistemas usam um limite de tempo:",
+            "ancora": "alguns sistemas usam um limite de tempo:",
             "alvo": "limite-de-tempo",
             "mecanismo": "aparecer",
             "detalhe": "Uma ampulheta com uma linha de corte desenhada; quando a areia chega à linha, uma tesoura corta a barra"
           },
           {
-            "ancora": "os sistemas usam um limite de tempo:",
+            "ancora": "alguns sistemas usam um limite de tempo:",
             "alvo": "helena",
             "pose": "apresentar",
             "expressao": "descoberta"

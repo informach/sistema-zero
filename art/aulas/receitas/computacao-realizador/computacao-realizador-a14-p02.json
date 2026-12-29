@@ -1,0 +1,444 @@
+{
+  "versao": 1,
+  "cenario": "oficina-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "oficina-14-2-00",
+      "id": "oficina-14-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "dizia rua das Flores, 120, e o certo é 210.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-14-2-01",
+      "id": "oficina-14-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "dizia rua das Flores, 120, e o certo é 210.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "apagou a imagem do grupo onde postou.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-14-2-02",
+      "id": "oficina-14-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "apagou a imagem do grupo onde postou.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Apagar o folheto errado avisa quem já tinha repassado?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-14-2-03",
+      "id": "oficina-14-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Apagar o folheto errado avisa quem já tinha repassado?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Não avisa.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-14-2-04",
+      "id": "oficina-14-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Não avisa.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o que mudou, de quanto para quanto, quando e com base em quê,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-14-2-05",
+      "id": "oficina-14-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o que mudou, de quanto para quanto, quando e com base em quê,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vai pelos mesmos caminhos por onde o erro andou.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-14-2-06",
+      "id": "oficina-14-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "vai pelos mesmos caminhos por onde o erro andou.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quem usa leitor de tela,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-14-2-07",
+      "id": "oficina-14-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "quem usa leitor de tela,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Que frase curta você mandaria para corrigir,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-14-2-08",
+      "id": "oficina-14-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Que frase curta você mandaria para corrigir,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Uma pessoa que lê o aviso sem a imagem precisa descobrir o dia e o horário",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-14-2-09",
+      "id": "oficina-14-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Uma pessoa que lê o aviso sem a imagem precisa descobrir o dia e o horário",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Vou testar a versão",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "oficina-14-2-10",
+      "id": "oficina-14-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Vou testar a versão",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Na simulação",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "oficina-14-2-11",
+      "id": "oficina-14-2-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na simulação",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-14-2-12",
+      "id": "oficina-14-2-12",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "oficina-14-2-01",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "dizia rua das Flores, 120, e o certo é 210.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "apagou a imagem do grupo onde postou.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-14-2-04",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Não avisa.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o que mudou, de quanto para quanto, quando e com base em quê,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-14-2-05",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "o que mudou, de quanto para quanto, quando e com base em quê,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vai pelos mesmos caminhos por onde o erro andou.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-14-2-09",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Uma pessoa que lê o aviso sem a imagem precisa descobrir o dia e o horário",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Vou testar a versão",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-14-2-10",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Vou testar a versão",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Na simulação",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "apagou a imagem do grupo onde postou.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "vai pelos mesmos caminhos por onde o erro andou.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Apagar o folheto errado avisa quem já tinha repassado? Pense na resposta.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Que frase curta você mandaria para corrigir, sem deixar dúvida sobre qual endereço vale?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Uma correção que chega a todos",
+      "ilustracao": "oficina-14-2-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

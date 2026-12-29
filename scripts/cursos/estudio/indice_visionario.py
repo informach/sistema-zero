@@ -1,12 +1,15 @@
-"""Índice local para revisar os MP4 do Pulso Verde sem servidor ou rede."""
+"""Índice local para revisar Pulso Verde ou Oficina do Bairro sem servidor ou rede."""
 
 import json
+import os
 from pathlib import Path
 from urllib.parse import quote
 
 BASE = Path.home() / "Videos/Sistema Zero - Estudio SVG"
-COURSE = "computacao-visionario"
-VIDEOS = BASE / "Visionário/Computação"
+
+FAIXA = "Realizador" if os.getenv("EDISVG_SOMENTE_REALIZADOR") == "1" else "Visionário"
+COURSE = "computacao-" + FAIXA.lower().replace("á", "a")
+VIDEOS = BASE / FAIXA / "Computação"
 PROJECTS = BASE / "Projetos" / COURSE
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -47,9 +50,17 @@ def build():
     if not data:
         raise ValueError("Ainda não há aulas conferidas.")
     payload = json.dumps(data, ensure_ascii=False).replace("<", r"\u003c")
-    csv = PROJECTS / "Cortes - Computacao do Visionário.csv"
+    csv = PROJECTS / f"Cortes - Computacao do {FAIXA}.csv"
     assert csv.is_file()
-    page = TEMPLATE.replace("@CSV@", relative(csv)).replace("@DATA@", payload)
+    template = TEMPLATE
+    if FAIXA == "Realizador":
+        template = template.replace("Pulso Verde", "Oficina do Bairro").replace("VISIONÁRIO", "REALIZADOR").replace("Visionário", FAIXA)
+        icon = template[template.index("<svg "):template.index("</svg>")+6]
+        template = template.replace(icon, '''<svg width="52" height="52" viewBox="0 0 56 56" aria-hidden="true">
+        <path d="M10 22V46H46V22M17 46V29H26V46M33 30H39V36H33Z" fill="none" stroke="white" stroke-width="3"/>
+        <path d="M5 17L11 7H45L51 17Q51 28 40 22Q34 28 28 22Q22 28 16 22Q5 28 5 17" fill="#64e4c5"/>
+        </svg>''')
+    page = template.replace("@CSV@", relative(csv)).replace("@DATA@", payload)
     (VIDEOS / "index.html").write_text(page, encoding="utf8")
 
 

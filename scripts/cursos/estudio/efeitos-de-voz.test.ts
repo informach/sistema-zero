@@ -1,6 +1,24 @@
 import { expect, test } from 'bun:test'
+import { readdirSync } from 'node:fs'
+import { join } from 'node:path'
 import { quedaDeVoz } from './conferir-mix'
+import { read, root, sha } from './kit'
 import { lengths, type Sound, samples } from './som'
+
+test('Realizador · os desenhos adultos usam as tomadas originais de André e Débora', () => {
+  const pasta = join(root, 'art/aulas/receitas/computacao-realizador')
+  const participantes = new Set<string>()
+  for (const arquivo of readdirSync(pasta).filter((nome) => nome.endsWith('.json'))) {
+    const { dialogos } = JSON.parse(read(join(pasta, arquivo)))
+    for (const { ator, fala, tomada } of dialogos) {
+      if (ator !== 'andre' && ator !== 'debora') continue
+      participantes.add(ator)
+      // Mesma chave de fala criada antes da montagem, sem cópias com o tom alterado.
+      expect(tomada, arquivo).toBe('fala-' + sha(ator + '\n' + fala).slice(0, 24))
+    }
+  }
+  expect([...participantes].sort()).toEqual(['andre', 'debora'])
+})
 
 for (const efeito of Object.keys(lengths) as Sound['efeito'][]) {
   test(`mixagem · ${efeito} produz amostras finitas e preserva a fala`, () => {

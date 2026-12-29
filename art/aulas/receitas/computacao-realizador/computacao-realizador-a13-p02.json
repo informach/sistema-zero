@@ -1,0 +1,311 @@
+{
+  "versao": 1,
+  "cenario": "oficina-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "andre",
+      "x": 1678,
+      "y": 263,
+      "escala": 1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "oficina-13-2-00",
+      "id": "oficina-13-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "Dorme mal e começa o dia cansado na cozinha.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-13-2-01",
+      "id": "oficina-13-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Dorme mal e começa o dia cansado na cozinha.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Um pedido para amanhã, mandado às onze da noite, precisa de resposta na hora?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-13-2-02",
+      "id": "oficina-13-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Um pedido para amanhã, mandado às onze da noite, precisa de resposta na hora?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Não precisa.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-13-2-03",
+      "id": "oficina-13-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Não precisa.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Estar disponível o tempo todo tem preço no sono,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-13-2-04",
+      "id": "oficina-13-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Estar disponível o tempo todo tem preço no sono,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "um horário de atendimento,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-13-2-05",
+      "id": "oficina-13-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "um horário de atendimento,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "uma resposta automática",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "oficina-13-2-06",
+      "id": "oficina-13-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "uma resposta automática",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "uma anotação do que",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "oficina-13-2-07",
+      "id": "oficina-13-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "uma anotação do que",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "como alguém consegue avisar sem que o André fique de plantão todas as noites?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-13-2-08",
+      "id": "oficina-13-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "como alguém consegue avisar sem que o André fique de plantão todas as noites?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-13-2-09",
+      "id": "oficina-13-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "oficina-13-2-05",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "um horário de atendimento,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "uma resposta automática",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "andre"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-13-2-06",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "uma resposta automática",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "uma anotação do que",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "andre"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Um pedido para amanhã, mandado às onze da noite, precisa de resposta na hora?",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "como alguém consegue avisar sem que o André fique de plantão todas as noites?",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Um pedido para amanhã, mandado às onze da noite, precisa de resposta na hora? Pense e responda.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "como alguém consegue avisar sem que o André fique de plantão todas as noites?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Nem tudo é para agora",
+      "ilustracao": "oficina-13-2-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

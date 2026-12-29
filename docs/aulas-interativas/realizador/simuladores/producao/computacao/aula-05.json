@@ -6,12 +6,12 @@
   "praticarDepoisDaParte": 2,
   "partes": [
     {
-      "voz": "[engaging, energetic, conversational voice] A Débora vai casar e quer achar nomes repetidos na lista de convidados antes de imprimir os convites. Um jeito é comparar cada nome com todos os outros. Com dez nomes, são cem comparações. [curious] E se a lista dobrar para vinte nomes? Diga quantas comparações. [short pause] [pleased, lively voice] Quatrocentas: vinte vezes vinte. O dobro de nomes deu quatro vezes o trabalho. [engaging, energetic, conversational voice] Outro jeito, com a lista em ordem alfabética, é passar uma vez só, olhando cada nome ao lado do vizinho: vinte nomes, vinte olhadas. Os dois dão o mesmo resultado, mas gastam recursos bem diferentes, e a diferença cresce com o tamanho da lista. [thoughtful] Para uma lista de cinco nomes, vale a pena se preocupar com o jeito mais econômico? E para uma de quinhentos? [short pause] [upbeat, encouraging voice] A rotina que economiza tempo em uma inscrição pode dar trabalho quando chegam centenas.",
+      "voz": "[engaging, energetic, conversational voice] A Débora vai casar e quer achar nomes repetidos na lista de convidados antes de imprimir os convites. Um jeito é comparar cada nome com a lista inteira. Até a própria posição é visitada, mas ela não conta como repetição. Com dez nomes, são cem comparações. [curious] E se a lista dobrar para vinte nomes? Diga quantas comparações. [short pause] [pleased, lively voice] Quatrocentas: vinte vezes vinte. O dobro de nomes deu quatro vezes o trabalho. [engaging, energetic, conversational voice] Outro jeito, com a lista em ordem alfabética, é passar uma vez só, olhando cada nome ao lado do vizinho: são vinte nomes lidos e dezenove pares de vizinhos. Os dois dão o mesmo resultado, mas gastam recursos bem diferentes, e a diferença cresce com o tamanho da lista. [thoughtful] Para uma lista de cinco nomes, vale a pena se preocupar com o jeito mais econômico? E para uma de quinhentos? [short pause] [upbeat, encouraging voice] A rotina que economiza tempo em uma inscrição pode dar trabalho quando chegam centenas.",
       "cena": {
         "clipe": "computacao-realizador-a05-p01",
         "aula": 5,
         "titulo": "Quando a lista dobra",
-        "duracaoEstimadaS": 68,
+        "duracaoEstimadaS": 75,
         "elenco": [
           "helena",
           "debora"
@@ -30,7 +30,7 @@
             "plano": "conjunto"
           },
           {
-            "ancora": "comparar cada nome com todos os outros.",
+            "ancora": "comparar cada nome com a lista inteira. Até a própria posição é visitada, mas ela não conta como repetição.",
             "plano": "detalhe",
             "alvo": "grade-de-comparacoes"
           },
@@ -85,13 +85,13 @@
             "expressao": "satisfeita"
           },
           {
-            "ancora": "comparar cada nome com todos os outros.",
+            "ancora": "comparar cada nome com a lista inteira. Até a própria posição é visitada, mas ela não conta como repetição.",
             "alvo": "grade-de-comparacoes",
             "mecanismo": "contorno-progressivo",
             "detalhe": "A lista vira uma grade, com cada nome na linha e na coluna; um traço liga um nome a todos os outros, um de cada vez"
           },
           {
-            "ancora": "comparar cada nome com todos os outros.",
+            "ancora": "comparar cada nome com a lista inteira. Até a própria posição é visitada, mas ela não conta como repetição.",
             "alvo": "helena",
             "pose": "apontar-d",
             "expressao": "atencao"
