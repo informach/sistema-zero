@@ -373,6 +373,8 @@ test('o Meu Computador usa os programas da faixa e exemplos próprios para os pa
     expect(c.apps).toContain('Digitação')
     expect(c.apps).toContain('Oficina de Ideias')
     for (const app of naMesa[band]) expect(c.apps).toContain(app)
+    // As duas práticas são ícones da mesa em todas as faixas, sem passar por Programas.
+    expect(naMesa[band].slice(-2)).toEqual(['Digitação', 'Oficina de Ideias'])
     expect(c.apps.includes('Texto')).toBe(band !== 'faisca')
     expect(c.apps.includes('Calculadora')).toBe(!['faisca', 'explorador'].includes(band))
     for (const app of c.apps) {

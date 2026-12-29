@@ -14,6 +14,7 @@ import {
 import { BarraDoComputador, Computador, ProgramasDaMesa } from '@sistemazero/ui/kids/computador'
 import {
   type ComponentType,
+  type ReactNode,
   useCallback,
   useContext,
   useEffect,
@@ -23,7 +24,7 @@ import {
 } from 'react'
 import { usePedidoDaVez } from '../activity-library/games/explorador/pedido-da-vez'
 import type { ExploradorGameProps } from '../activity-library/games/explorador/tipos'
-import { Botao, desde, Passos, Voltar } from '../kids'
+import { Botao, Cabecalho, desde, Passos } from '../kids'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { Arquivos, Lixeira } from './arquivos'
 import { Ajustes, Calculadora, Mensagens } from './avulsos'
@@ -106,6 +107,9 @@ export default function MesaVirtual(props: Props) {
   return <Mesa {...props} />
 }
 
+/** O que a página do Meu Computador põe no alto dela: a volta e os Apoios de cada plataforma. */
+export type AltoDoLivre = { voltar?: ReactNode; apoios?: ReactNode }
+
 function Mesa({
   config: c,
   play,
@@ -114,7 +118,7 @@ function Mesa({
   onPlay,
   onSay,
   livre,
-}: Props & { livre?: { perfil: string; aviso: string; paineis: Paineis } }) {
+}: Props & { livre?: { perfil: string; aviso: string; paineis: Paineis } & AltoDoLivre }) {
   const faixa = c.band
   const programas = useMemo(() => c.apps.map((app) => programaDe(faixa, app)), [c.apps, faixa])
   // A prática fica sempre no menu. Os ícones da mesa e a abertura automática seguem a missão.
@@ -251,8 +255,27 @@ function Mesa({
   const pedido = convite ?? pedidoDoPasso(c, s)?.pergunta ?? c.goal
   const dito = recado || pedido
   const orientacao = livre?.aviso || recado || (!emUso ? c.goal : '')
+  // Numa missão, a prática pega a tela inteira. No uso livre ela abre na página, como os outros
+  // programas, e quem aumenta é o botão da barra.
+  const praticaCheia = emPratica && !livre
   return (
     <div className="kz-missao-do-pc" data-band={faixa}>
+      {livre && !ampliado ? (
+        <Cabecalho
+          className="kz-alto-do-pc"
+          titulo={c.title}
+          frase={<span role="status">{orientacao}</span>}
+          ouvir={
+            <ZappyOuvirButton
+              key={orientacao}
+              compacto
+              textos={orientacao ? [c.title, orientacao] : [c.title]}
+            />
+          }
+          voltar={livre.voltar}
+          apoios={livre.apoios}
+        />
+      ) : null}
       {/* Até o Explorador é uma ação por vez, dita pelo Zappy: a fila dos passos começa no Construtor. */}
       {passos.length > 1 && duasJanelas ? (
         <Passos nomes={passos.map((p) => p.title)} atual={atual} />
@@ -261,12 +284,11 @@ function Mesa({
         faixa={faixa}
         rotulo={livre ? c.title : undefined}
         className={livre ? 'kz-pc-livre' : undefined}
-        ampliado={!naAula && (!!livre || ampliado || emPratica)}
-        onReduzir={livre || emPratica ? undefined : reduzir}
+        ampliado={!naAula && (ampliado || praticaCheia)}
+        onReduzir={praticaCheia ? undefined : reduzir}
         pedido={
-          emPratica ? undefined : livre ? (
+          praticaCheia ? undefined : livre ? (
             <>
-              <Voltar href="/criar" para="Criar" />
               <strong>{c.title}</strong>
               <span role="status">{orientacao}</span>
               {orientacao && <ZappyOuvirButton key={orientacao} compacto textos={[orientacao]} />}
@@ -307,12 +329,12 @@ function Mesa({
             onMenu={() => abrirMenu(!menu)}
             internet={faixa === 'faisca' ? undefined : !semInternet(s)}
             hora={duasJanelas ? hora : undefined}
-            ampliado={ampliado || emPratica}
+            ampliado={ampliado || praticaCheia}
             onAmpliar={
-              naAula || (livre && !emPratica)
+              naAula
                 ? undefined
                 : () => {
-                    if (emPratica && emUso) {
+                    if (praticaCheia && emUso) {
                       abrirMenu(false)
                       esconder(emUso)
                       reduzir()
@@ -431,11 +453,13 @@ export function ComputadorPessoal({
   config: c,
   perfil,
   paineis,
+  voltar,
+  apoios,
 }: {
   config: SimConfig
   perfil: string
   paineis: Paineis
-}) {
+} & AltoDoLivre) {
   const chave = chaveLivre(perfil, c.band)
   const [play, jogar] = useState<SimPlay>()
   const [aviso, avisar] = useState('')
@@ -451,7 +475,7 @@ export function ComputadorPessoal({
   return (
     <Mesa
       config={c}
-      livre={{ perfil, aviso, paineis }}
+      livre={{ perfil, aviso, paineis, voltar, apoios }}
       play={play}
       disabled={false}
       marks={new Set()}

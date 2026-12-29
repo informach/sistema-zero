@@ -172,7 +172,10 @@ await Bun.write(
 <meta name="viewport" content="width=device-width" /><title>O computador das atividades</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="kids.css" />
-<style>body{margin:0;font-family:Nunito,sans-serif;--font-display:"Baloo 2"}</style>
+<style>body{margin:0;font-family:Nunito,sans-serif;--font-display:"Baloo 2"}
+.pagina-do-pc{display:flex;width:100%}.pagina-do-pc>main{flex:1;min-width:0}
+.pagina-do-pc>aside{width:var(--fx-menu);flex:none;background:#0f1a33}
+@media (width<64rem){.pagina-do-pc{display:block;padding-block:var(--kids-topo) var(--kids-barra);background:#0f1a33}.pagina-do-pc>aside{display:none}}</style>
 <script>window.process={env:{NODE_ENV:"production"}}</script>
 </head><body><div id="app" style="display:flex;flex-direction:column;min-height:100dvh"></div>
 <script src="missoes.js"></script><script type="module" src="computador-entry.js"></script></body></html>`,

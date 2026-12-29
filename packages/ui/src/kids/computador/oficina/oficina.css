@@ -53,7 +53,7 @@
   }
   /* No Meu Computador a barra da janela e a dos programas também ocupam altura. */
   .kz-programa .kz-ofi {
-    --ofi-janela: 5.75rem;
+    --ofi-janela: calc(5.75rem + var(--pc-extra, 0rem));
   }
   /* O palco dos jogos não aparece em volta: a rodada já tem os próprios cartões. */
   .kz-palco:has(.kz-ofi) {

@@ -1761,6 +1761,57 @@
 }
 
 @layer components {
+  /*
+   * A página do Meu Computador: o alto, e o computador no resto da tela. Quem hospeda diz a altura em
+   * `--kz-alto-da-pagina` (o Kids tem o alto e a barra do celular); sem ela, vale a da caixa em volta.
+   */
+  .kz-pagina-do-pc {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: var(--kz-alto-da-pagina, 100%);
+    min-height: 34rem;
+    padding: 0.625rem calc(var(--fx-vao) * 0.8) 0.875rem;
+    background: var(--sz-ground);
+    > .kz-missao-do-pc {
+      min-height: 0;
+    }
+    @media (width < 40rem) {
+      padding: 0.5rem 0.5rem 0.875rem;
+    }
+  }
+  /* No celular o alto do app já diz onde a pessoa está: fica só a frase, com o Ouvir. */
+  .kz-alto-do-pc {
+    flex: none;
+    @media (width < 40rem) {
+      .kz-linha > .kz-quadrado {
+        display: none;
+      }
+      h1 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      .kz-cabecalho__frase {
+        order: -1;
+        flex: 1;
+        width: auto;
+        min-width: 0;
+        margin: 0;
+      }
+    }
+  }
+  .kz-pc-livre:not([data-ampliado]) {
+    /* O que a página gasta fora da tela cheia: o alto dela e o que a plataforma põe em volta. */
+    --pc-extra: calc(100dvh - var(--kz-alto-da-pagina, 100dvh - 4rem) + 2.5rem);
+    --pc-alto: calc(100dvh - 17rem - var(--pc-extra));
+    min-height: 0;
+    > .kz-computador__pe {
+      display: none;
+    }
+  }
   .kz-pc-livre {
     .kz-computador__pedido span {
       font-size: 0.88em;
