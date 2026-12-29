@@ -1944,6 +1944,11 @@
   .kz-escolhas:not(.kz-escolhas--figura)
   > .kz-escolha {
   font-weight: 900;
+  & .kz-escolha__marca > svg {
+    width: 0.9375rem;
+    height: 0.9375rem;
+    stroke-width: 4;
+  }
 }
 [data-band="faisca"] .kz-jeito__bloco .kz-chaves--lado .kz-nome {
   font-weight: 900;
@@ -2044,5 +2049,25 @@
     width: calc(var(--fx-toque) * 0.46);
     height: calc(var(--fx-toque) * 0.46);
     color: var(--sz-ink);
+  }
+}
+
+/* Sem a palavra, Desfazer tem o mesmo desenho dos controles quadrados de câmera.
+   Abaixo de 24rem, o Explorador conserva a legenda embaixo do desenho. */
+@container kz-montar (width < 56rem) {
+  [data-band]:not([data-band="faisca"], [data-band="explorador"])
+    .kz-montar
+    .kz-editor__fim
+    > .kz-botao--figura
+    .kz-ladrilho
+    > svg {
+    width: calc(var(--fx-toque) * 0.46);
+    height: calc(var(--fx-toque) * 0.46);
+  }
+}
+@container kz-montar (24rem <= width < 56rem) {
+  [data-band="explorador"] .kz-montar .kz-editor__fim > .kz-botao--figura .kz-ladrilho > svg {
+    width: calc(var(--fx-toque) * 0.46);
+    height: calc(var(--fx-toque) * 0.46);
   }
 }

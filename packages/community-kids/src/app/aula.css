@@ -473,6 +473,11 @@ body:has(.kz-internet--aula) .kz-internet:not(.kz-internet--aula) {
     & .sz-lesson-nav-next {
       padding-inline: var(--fx-icone);
     }
+    & .sz-lesson-nav-prev > .lucide-arrow-left {
+      width: 1.625rem;
+      height: 1.625rem;
+      margin-inline: 1px;
+    }
     & .sz-lesson-nav-next > .lucide-arrow-right {
       width: calc(var(--fx-icone) * 27 / 28);
       height: calc(var(--fx-icone) * 27 / 28);
