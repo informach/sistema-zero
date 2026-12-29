@@ -2336,9 +2336,13 @@
   }
 }
 
-/* Sem espaço para os cinco nomes do personagem ou as quatro peças do quarto. */
+/* No celular estreito, quatro ou seis categorias formam pares de botões.
+   Assim os nomes longos, como Acabamentos, cabem sem diminuir a letra. */
 @container kz-montar (width < 23rem) {
   .kz-montar .kz-familias:not([data-grandes]):has(> :nth-child(4)) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    &:has(> :is(:nth-child(4), :nth-child(6)):last-child) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 }
