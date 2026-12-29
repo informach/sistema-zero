@@ -1272,11 +1272,14 @@
 .kz-porta-galeria[data-band="faisca"] .kz-recado > .kz-foto > img {
   object-position: 74% center;
 }
-@media (width < 40rem) {
-  /* O editor precisa de 34rem. Enquanto abre, a espera cabe entre o menu e as abas. */
-  main > div:has(> .kz-porta-galeria) {
+/* A altura mínima de 34rem é do editor. Na galeria, a área rolável
+   termina acima da barra medida pelo MainContainer, mesmo com a tela deitada. */
+@media (width < 64rem) {
+  :is(main, main .overflow-hidden):has(.kz-galeria, .mcn-raiz .sz-tool-bands) {
     min-height: 0;
   }
+}
+@media (width < 40rem) {
   .kz-porta-galeria .kz-recado--pagina {
     min-height: fit-content;
   }
