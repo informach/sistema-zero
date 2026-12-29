@@ -12,16 +12,9 @@
         "aula": 3,
         "titulo": "Uma regra, dois tamanhos",
         "duracaoEstimadaS": 68,
-        "elenco": [
-          "helena"
-        ],
+        "elenco": ["helena"],
         "cenario": "estacionamento-do-mercado",
-        "objetos": [
-          "painel-de-vagas",
-          "regra-do-painel",
-          "dois-andares",
-          "turnos-da-oficina"
-        ],
+        "objetos": ["painel-de-vagas", "regra-do-painel", "dois-andares", "turnos-da-oficina"],
         "planos": [
           {
             "ancora": "Na entrada do estacionamento do mercado,",
@@ -176,10 +169,7 @@
         "aula": 3,
         "titulo": "O lugar que não existia",
         "duracaoEstimadaS": 117,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "cenario": "sede-da-associacao",
         "objetos": [
           "van-da-excursao",

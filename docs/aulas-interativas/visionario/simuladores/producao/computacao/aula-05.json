@@ -12,11 +12,7 @@
         "aula": 5,
         "titulo": "Mais de um caminho",
         "duracaoEstimadaS": 68,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "cenario": "sala-de-robotica",
         "objetos": [
           "simulador-de-robotica",
@@ -251,12 +247,7 @@
         "aula": 5,
         "titulo": "O sensor decide",
         "duracaoEstimadaS": 86,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
         "cenario": "sala-de-robotica",
         "objetos": [
           "pista-que-muda",

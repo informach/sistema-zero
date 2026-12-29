@@ -259,11 +259,6 @@
   },
   "tratamentoVoz": {
     "sha256": "5d38c1fda797daf2770eac3e7c3848e9d2ddcc02323a9c590d29d9d1c7862ed4",
-    "silenciar": [
-      [
-        45.18,
-        45.61
-      ]
-    ]
+    "silenciar": [[45.18, 45.61]]
   }
 }

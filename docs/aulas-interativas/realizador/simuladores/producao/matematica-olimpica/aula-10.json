@@ -12,21 +12,13 @@
         "aula": 10,
         "titulo": "Rotas de bicicleta até o cursinho",
         "duracaoEstimadaS": 118,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre"
         },
         "cenario": "apartamento-do-andre",
-        "objetos": [
-          "mapa-do-bairro",
-          "mapa-de-somas",
-          "notacao-entradas",
-          "quadro-de-decisao"
-        ],
+        "objetos": ["mapa-do-bairro", "mapa-de-somas", "notacao-entradas", "quadro-de-decisao"],
         "planos": [
           {
             "ancora": "O André vai de bicicleta do apartamento até o cursinho: três quadras para leste e três para norte.",
@@ -162,23 +154,14 @@
         "aula": 10,
         "titulo": "Listar as rotas ou escolher os passos",
         "duracaoEstimadaS": 98,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora-trabalho"
         },
         "cenario": "escritorio-da-debora",
-        "objetos": [
-          "rotas-desenhadas",
-          "passos-em-fila",
-          "cartao-do-plano",
-          "malha-do-jogo"
-        ],
+        "objetos": ["rotas-desenhadas", "passos-em-fila", "cartao-do-plano", "malha-do-jogo"],
         "planos": [
           {
             "ancora": "A Débora quer variar o caminho do escritório até a padaria: quatro quadras para leste e uma para norte.",
@@ -331,22 +314,14 @@
         "aula": 10,
         "titulo": "Conferir a solução: a rota com menos curvas",
         "duracaoEstimadaS": 103,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora-trabalho"
         },
         "cenario": "escritorio-da-debora",
-        "objetos": [
-          "mapa-do-centro",
-          "duas-rotas",
-          "solucao-em-linhas"
-        ],
+        "objetos": ["mapa-do-centro", "duas-rotas", "solucao-em-linhas"],
         "planos": [
           {
             "ancora": "Do escritório até a agência dos Correios, a Débora tem quatro quadras para leste e três para norte, e duas rotas no mapa: a rota A faz uma curva só; a rota B faz quatro.",

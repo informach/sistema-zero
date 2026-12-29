@@ -11,10 +11,7 @@
         "clipe": "olitef-realizador-fundamentos-a03-p01",
         "aula": 3,
         "duracaoEstimadaS": 111,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "cenario": "mercado-bairro",
         "objetos": [
           "pacote-1kg",
@@ -118,10 +115,7 @@
         "clipe": "olitef-realizador-fundamentos-a03-p02",
         "aula": 3,
         "duracaoEstimadaS": 130,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "cenario": "mesa-trabalho-debora",
         "objetos": [
           "computador-velho",

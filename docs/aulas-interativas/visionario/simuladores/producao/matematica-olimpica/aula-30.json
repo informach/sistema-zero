@@ -12,23 +12,14 @@
         "aula": 30,
         "titulo": "A lista que não fechava com a soma",
         "duracaoEstimadaS": 106,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
           "debinha-visionario": "debinha-visionario-escola"
         },
         "cenario": "sala-do-ensino-medio",
-        "objetos": [
-          "planilha-do-gremio",
-          "dois-aros",
-          "notacao-uniao",
-          "quadro-de-fronteira"
-        ],
+        "objetos": ["planilha-do-gremio", "dois-aros", "notacao-uniao", "quadro-de-fronteira"],
         "planos": [
           {
             "ancora": "O grêmio fez uma pesquisa: vinte e oito estudantes vão à oficina de robótica, vinte e dois ao clube de leitura, e nove vão aos dois.",
@@ -212,12 +203,7 @@
         "aula": 30,
         "titulo": "Dois jeitos de contar o simulado",
         "duracaoEstimadaS": 105,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",

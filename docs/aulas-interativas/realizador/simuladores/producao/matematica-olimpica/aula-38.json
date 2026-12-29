@@ -12,10 +12,7 @@
         "aula": 38,
         "titulo": "Uma fila para cada jeito",
         "duracaoEstimadaS": 113,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "debora": "debora-trabalho"
@@ -168,11 +165,7 @@
         "aula": 38,
         "titulo": "Pelo menos um em cada",
         "duracaoEstimadaS": 107,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
@@ -345,22 +338,14 @@
         "aula": 38,
         "titulo": "Conferir a solução: os plantões da equipe",
         "duracaoEstimadaS": 93,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora-trabalho"
         },
         "cenario": "escritorio-da-debora",
-        "objetos": [
-          "escala-de-plantoes",
-          "solucao-em-linhas",
-          "fila-de-bolinhas-e-barras"
-        ],
+        "objetos": ["escala-de-plantoes", "solucao-em-linhas", "fila-de-bolinhas-e-barras"],
         "planos": [
           {
             "ancora": "A Débora monta a escala de fim de ano: dez plantões extras iguais para ela e duas colegas, e cada uma faz pelo menos um.",

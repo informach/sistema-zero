@@ -12,20 +12,13 @@
         "aula": 49,
         "titulo": "As telhas em pacotes fechados",
         "duracaoEstimadaS": 115,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "pilha-de-telhas",
-          "notacao-da-divisao",
-          "quadro-de-decisao"
-        ],
+        "objetos": ["pilha-de-telhas", "notacao-da-divisao", "quadro-de-decisao"],
         "planos": [
           {
             "ancora": "Um cliente da loja precisa de cento e trinta e quatro telhas, e o André só vende telha em pacotes fechados de vinte e quatro.",
@@ -191,23 +184,14 @@
         "aula": 49,
         "titulo": "A calculadora e o resto",
         "duracaoEstimadaS": 98,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora"
         },
         "cenario": "mesa-de-estudo",
-        "objetos": [
-          "calculadora",
-          "notacao-da-divisao",
-          "cartao-do-plano",
-          "caixas-do-jogo"
-        ],
+        "objetos": ["calculadora", "notacao-da-divisao", "cartao-do-plano", "caixas-do-jogo"],
         "planos": [
           {
             "ancora": "Na mesa de estudo, a Débora tem trezentos e vinte reais da verba do escritório para comprar cadeiras dobráveis de quarenta e cinco reais cada uma.",

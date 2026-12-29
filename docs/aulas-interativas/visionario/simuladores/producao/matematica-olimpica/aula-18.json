@@ -12,12 +12,7 @@
         "aula": 18,
         "titulo": "Três pirâmides num prisma",
         "duracaoEstimadaS": 114,
-        "elenco": [
-          "helena",
-          "debinha-visionario",
-          "dede-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "debinha-visionario", "dede-visionario", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-visionario": "debinha-visionario-escola",
@@ -237,11 +232,7 @@
         "aula": 18,
         "titulo": "Recalcular ou usar a proporção",
         "duracaoEstimadaS": 93,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
@@ -385,22 +376,14 @@
         "aula": 18,
         "titulo": "Prova ou contraexemplo: o pote com o dobro da largura",
         "duracaoEstimadaS": 94,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
           "debinha-visionario": "debinha-visionario-escola"
         },
         "cenario": "barraca-de-pipoca-do-gremio",
-        "objetos": [
-          "potes",
-          "copos-redondos",
-          "prova-em-linhas"
-        ],
+        "objetos": ["potes", "copos-redondos", "prova-em-linhas"],
         "planos": [
           {
             "ancora": "Na barraca de pipoca do grêmio, o pote pequeno é uma caixa de base dez por oito centímetros e altura doze.",

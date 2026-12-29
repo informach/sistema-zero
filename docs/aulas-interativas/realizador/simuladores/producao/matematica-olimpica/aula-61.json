@@ -12,10 +12,7 @@
         "aula": 61,
         "titulo": "A planilha que calcula ao contrário",
         "duracaoEstimadaS": 114,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "debora": "debora-trabalho"
@@ -174,11 +171,7 @@
         "aula": 61,
         "titulo": "Testar notas ou desfazer",
         "duracaoEstimadaS": 110,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",

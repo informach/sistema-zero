@@ -11,10 +11,7 @@
         "clipe": "olitef-visionario-fundamentos-a14-p01",
         "aula": 14,
         "duracaoEstimadaS": 123,
-        "elenco": [
-          "helena",
-          "dede-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario"],
         "cenario": "quarto-dede-compra",
         "objetos": [
           "duas-lojas",
@@ -170,11 +167,7 @@
         "clipe": "olitef-visionario-fundamentos-a14-p02",
         "aula": 14,
         "duracaoEstimadaS": 126,
-        "elenco": [
-          "helena",
-          "debinha-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "debinha-visionario", "zappy"],
         "cenario": "mesa-prova",
         "objetos": [
           "cartao-questao",

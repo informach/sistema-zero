@@ -331,9 +331,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": 742,
           "dy": -66,
           "escala": 1
@@ -360,17 +358,13 @@
       },
       "compor": [
         {
-          "ids": [
-            "zappy"
-          ],
+          "ids": ["zappy"],
           "dx": -654,
           "dy": 148,
           "escala": 1
         },
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "ocultar": true,
           "firme": true
         }
@@ -396,10 +390,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "zappy"
-          ],
+          "ids": ["helena", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -425,10 +416,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "zappy"
-          ],
+          "ids": ["helena", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -453,10 +441,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "zappy"
-          ],
+          "ids": ["helena", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -482,10 +467,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "zappy"
-          ],
+          "ids": ["helena", "zappy"],
           "ocultar": true,
           "firme": true
         }

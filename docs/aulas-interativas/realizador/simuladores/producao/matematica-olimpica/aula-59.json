@@ -12,21 +12,13 @@
         "aula": 59,
         "titulo": "A tábua cortada em duas",
         "duracaoEstimadaS": 119,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "tabua-do-cliente",
-          "barras-da-soma",
-          "notacao-sistema",
-          "quadro-de-decisao"
-        ],
+        "objetos": ["tabua-do-cliente", "barras-da-soma", "notacao-sistema", "quadro-de-decisao"],
         "planos": [
           {
             "ancora": "Um cliente pede ao André para cortar uma tábua de trezentos e vinte centímetros em duas peças, uma com oitenta centímetros a mais que a outra.",
@@ -180,11 +172,7 @@
         "aula": 59,
         "titulo": "Testar pares ou usar a fórmula",
         "duracaoEstimadaS": 92,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",

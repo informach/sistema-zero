@@ -10,7 +10,7 @@
 <h1>O que o aluno já consegue fazer?</h1>
 <p>Revisão pedagógica e técnica dos três cursos. Onde vale trocar uma escolha de resposta pela oportunidade de criar, testar e explicar uma solução?</p></div>
 <svg viewBox="0 0 220 170" aria-hidden="true"><g fill="none" stroke="#727aab" stroke-width="1.5"><path d="M20 136H199M20 105H199M20 74H199M20 43H199M41 18V151M81 18V151M121 18V151M161 18V151"/></g><path fill="#8975fc" d="M41 136V43L81 18L121 43V136Z"/><path fill="#564bc2" d="M81 18L121 43V136H81Z"/><path fill="#8eefdb" d="M121 136V74L161 43L201 74V136Z"/><path fill="#46adac" d="M161 43L201 74V136H161Z"/><circle fill="#ffba65" cx="177" cy="18" r="11"/><path d="M10 116L55 86L96 101L157 54" stroke="#fff" stroke-width="4" fill="none"/><g fill="#fff"><circle cx="55" cy="86" r="6"/><circle cx="96" cy="101" r="6"/><circle cx="157" cy="54" r="6"/></g></svg></div></header>
-<nav><div><a href="#decisao">Decisão</a><a href="#guia">Didática</a><a href="#bncc">BNCC</a><a href="#olimpiadas">OBMEP e Canguru</a><a href="#olitef">OLITEF</a><a href="#recursos">Ferramentas</a><a href="#fontes">Fontes</a><button onclick="window.print()">Imprimir</button></div></nav>
+<nav><div><a href="#decisao">Decisão</a><a href="#guia">Didática</a><a href="#bncc">BNCC</a><a href="#olimpiadas">OBMEP e Canguru</a><a href="#olitef">OLITEF</a><a href="#recursos">Ferramentas</a><a href="#fontes">Fontes</a><button type="button" onclick="window.print()">Imprimir</button></div></nav>
 <main>
 <section id="decisao"><span class="label">01 &nbsp; Decisão de produção &nbsp; · &nbsp; 28 dez 2026</span>
 <h2>Três cursos, três prioridades</h2>
@@ -299,18 +299,18 @@
 </main><footer>Inventor &nbsp; · &nbsp; Sistema Zero &nbsp; / &nbsp; Material interno de planejamento</footer>
 <script>
 let opened=[]
-window.addEventListener("beforeprint",()=>{opened=[...document.querySelectorAll("details:not([open])")];opened.forEach(x=>x.open=true)})
-window.addEventListener("afterprint",()=>opened.forEach(x=>x.open=false))
+window.addEventListener("beforeprint",()=>{opened=[...document.querySelectorAll("details:not([open])")];opened.forEach(x=>{x.open=true})})
+window.addEventListener("afterprint",()=>opened.forEach(x=>{x.open=false}))
 
 function normal(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 for(const box of document.querySelectorAll('.filters')){
 const rows=[...box.nextElementSibling.querySelectorAll('tbody tr')],input=box.querySelector('input'),menus=[...box.querySelectorAll('select')],out=box.querySelector('span')
-function update(){
+const update=()=>{
 const parts=normal(input.value).trim().split(/\s+/)
 let total=0
 for(const r of rows){const s=normal(r.textContent);r.hidden=!parts.every(x=>s.includes(x))||menus.some(m=>m.value&&r.dataset[m.dataset.key]!==m.value);if(!r.hidden)total++}
 out.textContent=total+' de '+rows.length
 }
-box.addEventListener('input',update);box.addEventListener('change',update);box.querySelector('button').onclick=()=>{menus.forEach(m=>m.selectedIndex=0);input.value='';update()};update()
+box.addEventListener('input',update);box.addEventListener('change',update);box.querySelector('button').onclick=()=>{menus.forEach(m=>{m.selectedIndex=0});input.value='';update()};update()
 }
 </script></html>

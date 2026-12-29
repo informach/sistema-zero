@@ -9,11 +9,7 @@
       "aula": 1,
       "titulo": "Uma regra para o adversário",
       "duracaoEstimadaS": 126,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor"
@@ -250,11 +246,7 @@
       "aula": 1,
       "titulo": "A tabela e a regra",
       "duracaoEstimadaS": 95,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -402,11 +394,7 @@
       "aula": 1,
       "titulo": "Olho no raciocínio: setenta e cinco contra oito",
       "duracaoEstimadaS": 80,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-esporte",
@@ -559,10 +547,7 @@
       "aula": 2,
       "titulo": "O que sobrou vira o novo inteiro",
       "duracaoEstimadaS": 82,
-      "elenco": [
-        "helena",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-inventor": "debinha-inventor"
@@ -668,11 +653,7 @@
       "aula": 2,
       "titulo": "Se o começo dobra",
       "duracaoEstimadaS": 94,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -837,11 +818,7 @@
       "aula": 2,
       "titulo": "Olho no raciocínio: o terço de quê?",
       "duracaoEstimadaS": 69,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -988,10 +965,7 @@
       "aula": 3,
       "titulo": "Dez por cento de quê?",
       "duracaoEstimadaS": 84,
-      "elenco": [
-        "helena",
-        "dede-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor"
@@ -1140,11 +1114,7 @@
       "aula": 3,
       "titulo": "Passo a passo ou pela barra",
       "duracaoEstimadaS": 93,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -1281,11 +1251,7 @@
       "aula": 3,
       "titulo": "Olho no raciocínio: desconto em cima de desconto",
       "duracaoEstimadaS": 67,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -1432,11 +1398,7 @@
       "aula": 4,
       "titulo": "Um centímetro no mapa",
       "duracaoEstimadaS": 80,
-      "elenco": [
-        "helena",
-        "debinha-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-inventor": "debinha-inventor-esporte"
@@ -1571,11 +1533,7 @@
       "aula": 4,
       "titulo": "Quando a escala muda",
       "duracaoEstimadaS": 94,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -1742,11 +1700,7 @@
       "aula": 4,
       "titulo": "Olho no raciocínio: um quarto do tamanho de uma piscina",
       "duracaoEstimadaS": 68,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -1922,10 +1876,7 @@
       "aula": 5,
       "titulo": "O resto é menor que o grupo",
       "duracaoEstimadaS": 72,
-      "elenco": [
-        "helena",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-inventor": "debinha-inventor-escola"
@@ -2053,11 +2004,7 @@
       "aula": 5,
       "titulo": "Só o resto importa",
       "duracaoEstimadaS": 94,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-feira",
@@ -2198,11 +2145,7 @@
       "aula": 5,
       "titulo": "Olho no raciocínio: o último algarismo",
       "duracaoEstimadaS": 66,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -2364,23 +2307,14 @@
       "aula": 6,
       "titulo": "As sobras formam um par",
       "duracaoEstimadaS": 70,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-esporte",
         "debinha-inventor": "debinha-inventor-esporte"
       },
       "cenario": "quadra-da-escola",
-      "objetos": [
-        "quadro-de-investigacao",
-        "bolinha-de-pessoa",
-        "arco-de-dupla",
-        "numeral-grande"
-      ],
+      "objetos": ["quadro-de-investigacao", "bolinha-de-pessoa", "arco-de-dupla", "numeral-grande"],
       "planos": [
         {
           "ancora": "Na educação física, o professor pediu duplas.",
@@ -2495,11 +2429,7 @@
       "aula": 6,
       "titulo": "Tentar ou contar",
       "duracaoEstimadaS": 85,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -2660,11 +2590,7 @@
       "aula": 6,
       "titulo": "Olho no raciocínio: quadrado não é o motivo",
       "duracaoEstimadaS": 72,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -2831,11 +2757,7 @@
       "aula": 7,
       "titulo": "O primeiro número das duas listas",
       "duracaoEstimadaS": 70,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-banda",
@@ -2988,11 +2910,7 @@
       "aula": 7,
       "titulo": "As duas listas ou só a do maior",
       "duracaoEstimadaS": 92,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -3121,11 +3039,7 @@
       "aula": 7,
       "titulo": "Olho no raciocínio: somar os intervalos",
       "duracaoEstimadaS": 64,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-esporte",
@@ -3281,11 +3195,7 @@
       "aula": 8,
       "titulo": "Tirar a diferença primeiro",
       "duracaoEstimadaS": 75,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-skate",
@@ -3439,11 +3349,7 @@
       "aula": 8,
       "titulo": "A tabela e as barras",
       "duracaoEstimadaS": 90,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -3567,11 +3473,7 @@
       "aula": 8,
       "titulo": "Olho no raciocínio: o que sobra depois de tirar",
       "duracaoEstimadaS": 58,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -3701,10 +3603,7 @@
       "aula": 9,
       "titulo": "A cor do segundo cinquenta",
       "duracaoEstimadaS": 93,
-      "elenco": [
-        "helena",
-        "dede-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor"
@@ -3872,12 +3771,7 @@
       "aula": 9,
       "titulo": "Quando não sobra nada",
       "duracaoEstimadaS": 100,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -4060,11 +3954,7 @@
       "aula": 9,
       "titulo": "Olho no raciocínio: par não decide",
       "duracaoEstimadaS": 83,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-esporte",
@@ -4221,12 +4111,7 @@
       "aula": 10,
       "titulo": "O voo do drone",
       "duracaoEstimadaS": 94,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-maker",
@@ -4371,11 +4256,7 @@
       "aula": 10,
       "titulo": "O mesmo triângulo, maior",
       "duracaoEstimadaS": 93,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -4517,11 +4398,7 @@
       "aula": 10,
       "titulo": "Olho no raciocínio: a vareta da pipa grande",
       "duracaoEstimadaS": 70,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -4685,11 +4562,7 @@
       "aula": 11,
       "titulo": "Medir ou provar",
       "duracaoEstimadaS": 82,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -4866,11 +4739,7 @@
       "aula": 11,
       "titulo": "De um canto só",
       "duracaoEstimadaS": 95,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -5006,11 +4875,7 @@
       "aula": 11,
       "titulo": "Olho no raciocínio: a volta do meio",
       "duracaoEstimadaS": 70,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -5162,10 +5027,7 @@
       "aula": 12,
       "titulo": "Menos palco, mais fita",
       "duracaoEstimadaS": 87,
-      "elenco": [
-        "helena",
-        "dede-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola"
@@ -5327,11 +5189,7 @@
       "aula": 12,
       "titulo": "Dividir ou completar",
       "duracaoEstimadaS": 95,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -5462,11 +5320,7 @@
       "aula": 12,
       "titulo": "Olho no raciocínio: a borda que muda de lugar",
       "duracaoEstimadaS": 76,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -5612,12 +5466,7 @@
       "aula": 13,
       "titulo": "Camadas e uma rampa de areia",
       "duracaoEstimadaS": 89,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-feira",
@@ -5793,11 +5642,7 @@
       "aula": 13,
       "titulo": "Medir ou calcular",
       "duracaoEstimadaS": 93,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -5946,24 +5791,14 @@
       "aula": 13,
       "titulo": "Olho no raciocínio: faltou a altura",
       "duracaoEstimadaS": 66,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
         "debinha-inventor": "debinha-inventor"
       },
       "cenario": "cozinha-de-casa",
-      "objetos": [
-        "forma-de-vela",
-        "parafina",
-        "cubinho",
-        "balao-de-pensamento",
-        "numeral-grande"
-      ],
+      "objetos": ["forma-de-vela", "parafina", "cubinho", "balao-de-pensamento", "numeral-grande"],
       "planos": [
         {
           "ancora": "A Debinha vai fazer velas numa forma de pirâmide.",
@@ -6113,10 +5948,7 @@
       "aula": 14,
       "titulo": "Uniformes numa tabela",
       "duracaoEstimadaS": 75,
-      "elenco": [
-        "helena",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-inventor": "debinha-inventor-esporte"
@@ -6249,11 +6081,7 @@
       "aula": 14,
       "titulo": "A lista e a tabela",
       "duracaoEstimadaS": 84,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -6394,11 +6222,7 @@
       "aula": 14,
       "titulo": "Olho no raciocínio: somar não faz pares",
       "duracaoEstimadaS": 51,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -6550,11 +6374,7 @@
       "aula": 15,
       "titulo": "Meias no escuro",
       "duracaoEstimadaS": 84,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-acampamento"
@@ -6688,11 +6508,7 @@
       "aula": 15,
       "titulo": "Testar ou montar o pior caso",
       "duracaoEstimadaS": 84,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -6834,11 +6650,7 @@
       "aula": 15,
       "titulo": "Olho no raciocínio: uma regra que bateu por acaso",
       "duracaoEstimadaS": 65,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-esporte",
@@ -7002,11 +6814,7 @@
       "aula": 16,
       "titulo": "A urna muda",
       "duracaoEstimadaS": 70,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -7155,12 +6963,7 @@
       "aula": 16,
       "titulo": "Todos os casos ou uma fração da fração",
       "duracaoEstimadaS": 94,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -7328,11 +7131,7 @@
       "aula": 16,
       "titulo": "Olho no raciocínio: metade vezes metade",
       "duracaoEstimadaS": 62,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -7489,11 +7288,7 @@
       "aula": 17,
       "titulo": "O que a placa garante",
       "duracaoEstimadaS": 96,
-      "elenco": [
-        "helena",
-        "debinha-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-inventor": "debinha-inventor-escola"
@@ -7690,11 +7485,7 @@
       "aula": 17,
       "titulo": "Três testes ou um contraexemplo",
       "duracaoEstimadaS": 88,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -7843,24 +7634,14 @@
       "aula": 17,
       "titulo": "Olho no raciocínio: a seta ao contrário",
       "duracaoEstimadaS": 62,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-skate",
         "debinha-inventor": "debinha-inventor"
       },
       "cenario": "praca-com-pista-de-skate",
-      "objetos": [
-        "cartaz-do-passeio",
-        "capacete",
-        "skate",
-        "seta-da-regra",
-        "balao-de-pensamento"
-      ],
+      "objetos": ["cartaz-do-passeio", "capacete", "skate", "seta-da-regra", "balao-de-pensamento"],
       "planos": [
         {
           "ancora": "O clube de ciclismo do bairro tem uma regra: todo mundo que vai ao passeio de domingo usa capacete.",
@@ -8009,11 +7790,7 @@
       "aula": 18,
       "titulo": "O que nenhuma jogada muda",
       "duracaoEstimadaS": 91,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor"
@@ -8177,11 +7954,7 @@
       "aula": 18,
       "titulo": "Tentar muito ou achar o que não muda",
       "duracaoEstimadaS": 93,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -8328,23 +8101,14 @@
       "aula": 18,
       "titulo": "Olho no raciocínio: o invariante errado",
       "duracaoEstimadaS": 72,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
         "debinha-inventor": "debinha-inventor"
       },
       "cenario": "quarto-do-dede-inventor",
-      "objetos": [
-        "celular",
-        "balao-de-pensamento",
-        "numeral-grande",
-        "bolinhas-em-grupos-de-tres"
-      ],
+      "objetos": ["celular", "balao-de-pensamento", "numeral-grande", "bolinhas-em-grupos-de-tres"],
       "planos": [
         {
           "ancora": "No celular, o Dedé achou um jogo de números: começa no quatro, e cada jogada soma três.",
@@ -8483,11 +8247,7 @@
       "aula": 19,
       "titulo": "Tirar o que você já conhece",
       "duracaoEstimadaS": 91,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -8647,12 +8407,7 @@
       "aula": 19,
       "titulo": "Começar pela pista mais simples",
       "duracaoEstimadaS": 92,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -8827,11 +8582,7 @@
       "aula": 20,
       "titulo": "O valor do meio",
       "duracaoEstimadaS": 70,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -8967,11 +8718,7 @@
       "aula": 20,
       "titulo": "Uma ponta que cresce",
       "duracaoEstimadaS": 95,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -9099,11 +8846,7 @@
       "aula": 21,
       "titulo": "Duas condições ao mesmo tempo",
       "duracaoEstimadaS": 88,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-esporte",
@@ -9247,11 +8990,7 @@
       "aula": 21,
       "titulo": "Tabela de tentativas ou barras",
       "duracaoEstimadaS": 89,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -9388,11 +9127,7 @@
       "aula": 22,
       "titulo": "Contado duas vezes",
       "duracaoEstimadaS": 73,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -9541,12 +9276,7 @@
       "aula": 22,
       "titulo": "Tirar o meio uma vez só",
       "duracaoEstimadaS": 88,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -9714,10 +9444,7 @@
       "aula": 23,
       "titulo": "A troca não muda a quantidade",
       "duracaoEstimadaS": 86,
-      "elenco": [
-        "helena",
-        "dede-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor"
@@ -9836,11 +9563,7 @@
       "aula": 23,
       "titulo": "Conferir somando",
       "duracaoEstimadaS": 93,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -10001,10 +9724,7 @@
       "aula": 24,
       "titulo": "Cortar os lados",
       "duracaoEstimadaS": 92,
-      "elenco": [
-        "helena",
-        "dede-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola"
@@ -10125,11 +9845,7 @@
       "aula": 24,
       "titulo": "Os quatro pedaços",
       "duracaoEstimadaS": 82,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-horta",
@@ -10275,12 +9991,7 @@
       "aula": 25,
       "titulo": "Grupos grandes primeiro",
       "duracaoEstimadaS": 92,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-oficina",
@@ -10466,11 +10177,7 @@
       "aula": 25,
       "titulo": "Um resto grande demais",
       "duracaoEstimadaS": 92,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -10644,10 +10351,7 @@
       "aula": 26,
       "titulo": "Triângulos a partir de um canto",
       "duracaoEstimadaS": 76,
-      "elenco": [
-        "helena",
-        "dede-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor"
@@ -10795,11 +10499,7 @@
       "aula": 26,
       "titulo": "A tabela e o porquê",
       "duracaoEstimadaS": 87,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -10944,11 +10644,7 @@
       "aula": 27,
       "titulo": "A soma de todos, repartida",
       "duracaoEstimadaS": 83,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -11121,11 +10817,7 @@
       "aula": 27,
       "titulo": "Se cada número cresce",
       "duracaoEstimadaS": 77,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -11276,11 +10968,7 @@
       "aula": 28,
       "titulo": "Do último passo para o primeiro",
       "duracaoEstimadaS": 78,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -11427,11 +11115,7 @@
       "aula": 28,
       "titulo": "Testar entradas ou desfazer",
       "duracaoEstimadaS": 88,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -11613,11 +11297,7 @@
       "aula": 29,
       "titulo": "A sobra também viaja",
       "duracaoEstimadaS": 92,
-      "elenco": [
-        "helena",
-        "debinha-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-inventor": "debinha-inventor-escola"
@@ -11782,11 +11462,7 @@
       "aula": 29,
       "titulo": "De seis em seis ou pela tabuada",
       "duracaoEstimadaS": 88,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -11928,11 +11604,7 @@
       "aula": 30,
       "titulo": "Quilos e gramas na mesma conta",
       "duracaoEstimadaS": 76,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -12086,11 +11758,7 @@
       "aula": 30,
       "titulo": "Tirar ou completar",
       "duracaoEstimadaS": 91,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -12232,11 +11900,7 @@
       "aula": 31,
       "titulo": "O marco corta o intervalo",
       "duracaoEstimadaS": 81,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-inventor", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor"
@@ -12384,11 +12048,7 @@
       "aula": 31,
       "titulo": "Pelo fim ou pelo total",
       "duracaoEstimadaS": 94,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -12552,11 +12212,7 @@
       "aula": 32,
       "titulo": "Quando a lista está completa",
       "duracaoEstimadaS": 91,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -12710,11 +12366,7 @@
       "aula": 32,
       "titulo": "Dois testes ou a lista toda",
       "duracaoEstimadaS": 90,
-      "elenco": [
-        "helena",
-        "dede-inventor",
-        "debinha-inventor"
-      ],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-horta",

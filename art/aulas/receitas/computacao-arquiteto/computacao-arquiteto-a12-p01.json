@@ -239,17 +239,13 @@
       },
       "compor": [
         {
-          "ids": [
-            "dede-arquiteto"
-          ],
+          "ids": ["dede-arquiteto"],
           "dx": -718.0,
           "dy": -127.0,
           "escala": 1.0
         },
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "ocultar": true,
           "firme": true
         }
@@ -275,10 +271,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-arquiteto"
-          ],
+          "ids": ["helena", "dede-arquiteto"],
           "ocultar": true,
           "firme": true
         }

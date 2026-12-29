@@ -12,10 +12,7 @@
         "aula": 18,
         "titulo": "Todos os pares, menos os proibidos",
         "duracaoEstimadaS": 119,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
@@ -191,11 +188,7 @@
         "aula": 18,
         "titulo": "Listar e riscar ou multiplicar e tirar",
         "duracaoEstimadaS": 94,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -367,22 +360,14 @@
         "aula": 18,
         "titulo": "Conferir a solução: o par tirado duas vezes",
         "duracaoEstimadaS": 87,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora-trabalho"
         },
         "cenario": "escritorio-da-debora",
-        "objetos": [
-          "catalogo-de-uniformes",
-          "solucao-em-linhas",
-          "tabela-camisa-calca"
-        ],
+        "objetos": ["catalogo-de-uniformes", "solucao-em-linhas", "tabela-camisa-calca"],
         "planos": [
           {
             "ancora": "A Débora monta o catálogo de uniformes de um cliente do escritório: seis camisas e cinco calças.",

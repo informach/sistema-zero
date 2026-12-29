@@ -257,11 +257,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-visionario",
-            "debinha-visionario"
-          ],
+          "ids": ["helena", "dede-visionario", "debinha-visionario"],
           "ocultar": true,
           "firme": true
         }
@@ -287,18 +283,13 @@
       },
       "compor": [
         {
-          "ids": [
-            "debinha-visionario"
-          ],
+          "ids": ["debinha-visionario"],
           "dx": -1650.1449275362324,
           "dy": -466.89855072463774,
           "escala": 1.4492753623188408
         },
         {
-          "ids": [
-            "helena",
-            "dede-visionario"
-          ],
+          "ids": ["helena", "dede-visionario"],
           "ocultar": true,
           "firme": true
         }
@@ -324,11 +315,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-visionario",
-            "debinha-visionario"
-          ],
+          "ids": ["helena", "dede-visionario", "debinha-visionario"],
           "ocultar": true,
           "firme": true
         }
@@ -354,11 +341,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-visionario",
-            "debinha-visionario"
-          ],
+          "ids": ["helena", "dede-visionario", "debinha-visionario"],
           "ocultar": true,
           "firme": true
         }

@@ -12,10 +12,7 @@
         "aula": 41,
         "titulo": "A regra do próximo termo",
         "duracaoEstimadaS": 124,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre"
@@ -192,11 +189,7 @@
         "aula": 41,
         "titulo": "Termo a termo ou pelos dois do começo",
         "duracaoEstimadaS": 141,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -397,22 +390,14 @@
         "aula": 41,
         "titulo": "Conferir a solução: os minutos de estudo",
         "duracaoEstimadaS": 86,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora"
         },
         "cenario": "sala-do-cursinho",
-        "objetos": [
-          "plano-de-estudo",
-          "solucao-em-linhas",
-          "tabela-de-termos"
-        ],
+        "objetos": ["plano-de-estudo", "solucao-em-linhas", "tabela-de-termos"],
         "planos": [
           {
             "ancora": "Para o Enem, o André fez um plano: estudar quarenta minutos no dia um e aumentar cinco minutos por dia.",

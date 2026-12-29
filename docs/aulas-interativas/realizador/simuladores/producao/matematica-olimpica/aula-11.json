@@ -12,21 +12,13 @@
         "aula": 11,
         "titulo": "O piso da cozinha em L",
         "duracaoEstimadaS": 119,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "planta-da-cozinha",
-          "malha-de-metros",
-          "notacao-area",
-          "quadro-de-decisao"
-        ],
+        "objetos": ["planta-da-cozinha", "malha-de-metros", "notacao-area", "quadro-de-decisao"],
         "planos": [
           {
             "ancora": "Um cliente leva ao André a planta de uma cozinha em L: o retângulo de cinco metros por seis, menos um canto de dois por dois, onde fica a área de serviço.",
@@ -174,11 +166,7 @@
         "aula": 11,
         "titulo": "Cortar em partes ou tirar o que falta",
         "duracaoEstimadaS": 97,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -344,22 +332,14 @@
         "aula": 11,
         "titulo": "Conferir a solução: a tela da horta",
         "duracaoEstimadaS": 110,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora"
         },
         "cenario": "apartamento-do-andre",
-        "objetos": [
-          "quintal-com-horta",
-          "contorno-da-horta",
-          "solucao-em-linhas"
-        ],
+        "objetos": ["quintal-com-horta", "contorno-da-horta", "solucao-em-linhas"],
         "planos": [
           {
             "ancora": "O André vai cercar com tela a horta do quintal do prédio: um retângulo de quatro metros por seis.",

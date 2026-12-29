@@ -12,20 +12,13 @@
         "aula": 68,
         "titulo": "Entre dois quadrados",
         "duracaoEstimadaS": 118,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "debora": "debora"
         },
         "cenario": "apartamento-da-debora",
-        "objetos": [
-          "placas-de-grama",
-          "formula-com-legenda",
-          "quadro-de-decisao"
-        ],
+        "objetos": ["placas-de-grama", "formula-com-legenda", "quadro-de-decisao"],
         "planos": [
           {
             "ancora": "No condomínio, a Débora ganhou trinta metros quadrados de grama em placas para um canteiro quadrado, e quer saber quanto mede o lado.",
@@ -177,11 +170,7 @@
         "aula": 68,
         "titulo": "Calculadora ou quadrados vizinhos",
         "duracaoEstimadaS": 137,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",

@@ -12,23 +12,14 @@
         "aula": 5,
         "titulo": "Mesma unidade antes da conta",
         "duracaoEstimadaS": 118,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
           "debora": "debora"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "canos-no-balcao",
-          "trena",
-          "notacao-1m-100cm",
-          "quadro-de-decisao"
-        ],
+        "objetos": ["canos-no-balcao", "trena", "notacao-1m-100cm", "quadro-de-decisao"],
         "planos": [
           {
             "ancora": "No balcão, um cliente leva dois pedaços de cano: um de um metro e trinta, outro de cento e dezoito centímetros.",
@@ -193,11 +184,7 @@
         "aula": 5,
         "titulo": "Alinhar os começos",
         "duracaoEstimadaS": 114,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
@@ -386,22 +373,14 @@
         "aula": 5,
         "titulo": "Conferir a solução: o rodapé que faltou",
         "duracaoEstimadaS": 78,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora"
         },
         "cenario": "apartamento-do-andre",
-        "objetos": [
-          "parede-da-sala",
-          "pedaco-de-rodape",
-          "solucao-em-linhas"
-        ],
+        "objetos": ["parede-da-sala", "pedaco-de-rodape", "solucao-em-linhas"],
         "planos": [
           {
             "ancora": "O André vai pôr rodapé numa parede de quatro metros e meio do apartamento.",

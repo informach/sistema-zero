@@ -12,11 +12,7 @@
         "aula": 8,
         "titulo": "Uma pergunta aos dados",
         "duracaoEstimadaS": 69,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "cenario": "sala-de-aula",
         "objetos": [
           "planilha-do-simulado",
@@ -235,10 +231,7 @@
         "aula": 8,
         "titulo": "Tendência ou fotografia?",
         "duracaoEstimadaS": 78,
-        "elenco": [
-          "helena",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "debinha-visionario"],
         "cenario": "quarto-da-debinha",
         "objetos": [
           "taxas-de-acerto",

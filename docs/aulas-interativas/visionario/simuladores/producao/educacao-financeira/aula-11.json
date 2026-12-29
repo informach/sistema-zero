@@ -11,10 +11,7 @@
         "clipe": "olitef-visionario-fundamentos-a11-p01",
         "aula": 11,
         "duracaoEstimadaS": 110,
-        "elenco": [
-          "helena",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "debinha-visionario"],
         "cenario": "corretora-tela",
         "objetos": [
           "tela-corretora",
@@ -156,10 +153,7 @@
         "clipe": "olitef-visionario-fundamentos-a11-p02",
         "aula": 11,
         "duracaoEstimadaS": 129,
-        "elenco": [
-          "helena",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "debinha-visionario"],
         "cenario": "painel-escudo",
         "objetos": [
           "escudo-regua",

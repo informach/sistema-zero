@@ -12,11 +12,7 @@
         "aula": 20,
         "titulo": "Subiu, caiu e não voltou",
         "duracaoEstimadaS": 128,
-        "elenco": [
-          "helena",
-          "debora",
-          "zappy"
-        ],
+        "elenco": ["helena", "debora", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "debora": "debora"
@@ -201,11 +197,7 @@
         "aula": 20,
         "titulo": "Etiqueta por etiqueta ou o fator",
         "duracaoEstimadaS": 100,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
@@ -371,19 +363,13 @@
         "aula": 20,
         "titulo": "Conferir a solução: a conta de luz que caiu",
         "duracaoEstimadaS": 88,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "debora": "debora"
         },
         "cenario": "apartamento-da-debora",
-        "objetos": [
-          "contas-de-luz",
-          "solucao-em-linhas"
-        ],
+        "objetos": ["contas-de-luz", "solucao-em-linhas"],
         "planos": [
           {
             "ancora": "A conta de luz do apartamento da Débora caiu de duzentos para cento e cinquenta reais, depois que ela e a colega trocaram as lâmpadas e o chuveiro.",

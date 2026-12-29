@@ -12,10 +12,7 @@
         "aula": 36,
         "titulo": "O fator dos lados",
         "duracaoEstimadaS": 116,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre"
@@ -175,11 +172,7 @@
         "aula": 36,
         "titulo": "A área pelo fator ao quadrado",
         "duracaoEstimadaS": 115,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -363,22 +356,14 @@
         "aula": 36,
         "titulo": "Conferir a solução: a pizza uma vez e meia maior",
         "duracaoEstimadaS": 99,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora"
         },
         "cenario": "mesa-de-estudo",
-        "objetos": [
-          "cardapio-no-celular",
-          "solucao-em-linhas",
-          "duas-pizzas"
-        ],
+        "objetos": ["cardapio-no-celular", "solucao-em-linhas", "duas-pizzas"],
         "planos": [
           {
             "ancora": "Na mesa de estudo, a Débora e o André pedem pizza.",

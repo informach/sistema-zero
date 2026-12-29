@@ -12,11 +12,7 @@
         "aula": 38,
         "titulo": "Um canteiro bom não prova nada",
         "duracaoEstimadaS": 113,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
@@ -189,11 +185,7 @@
         "aula": 38,
         "titulo": "Testar tudo ou parar na raiz",
         "duracaoEstimadaS": 114,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",

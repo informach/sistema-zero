@@ -300,7 +300,8 @@ const PASSO: Readonly<
     certa: 0,
   },
   '21-1': {
-    prever: 'Uma regra descreve a textura de todos os triângulos. Ela determina a textura dos quadrados?',
+    prever:
+      'Uma regra descreve a textura de todos os triângulos. Ela determina a textura dos quadrados?',
     previsao: 1,
     caso: 2,
     certa: 0,

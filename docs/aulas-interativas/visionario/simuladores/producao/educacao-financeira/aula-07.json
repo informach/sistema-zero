@@ -11,11 +11,7 @@
         "clipe": "olitef-visionario-fundamentos-a07-p01",
         "aula": 7,
         "duracaoEstimadaS": 137,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "zappy"],
         "cenario": "sala-manchete",
         "objetos": [
           "celular-manchete",
@@ -151,10 +147,7 @@
         "clipe": "olitef-visionario-fundamentos-a07-p02",
         "aula": 7,
         "duracaoEstimadaS": 109,
-        "elenco": [
-          "helena",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "debinha-visionario"],
         "cenario": "mapa-cidade",
         "objetos": [
           "jornal-cidade",

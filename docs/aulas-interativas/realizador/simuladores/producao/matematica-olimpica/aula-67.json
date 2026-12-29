@@ -12,20 +12,13 @@
         "aula": 67,
         "titulo": "Uma fila para cada divisão",
         "duracaoEstimadaS": 115,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "paletes-de-tijolo",
-          "fila-de-bolinhas-e-barras",
-          "formula-com-legenda"
-        ],
+        "objetos": ["paletes-de-tijolo", "fila-de-bolinhas-e-barras", "formula-com-legenda"],
         "planos": [
           {
             "ancora": "Na loja, o André tem cinco paletes iguais de tijolo para mandar a três obras, a do centro, a do bairro e a da praia.",
@@ -166,11 +159,7 @@
         "aula": 67,
         "titulo": "Listar com ordem ou escolher lugares",
         "duracaoEstimadaS": 119,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",

@@ -12,22 +12,13 @@
         "aula": 34,
         "titulo": "Por cento de quê?",
         "duracaoEstimadaS": 125,
-        "elenco": [
-          "helena",
-          "andre",
-          "zappy"
-        ],
+        "elenco": ["helena", "andre", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "etiqueta-do-piso",
-          "barra-do-preco",
-          "notacao-fator",
-          "quadro-de-decisao"
-        ],
+        "objetos": ["etiqueta-do-piso", "barra-do-preco", "notacao-fator", "quadro-de-decisao"],
         "planos": [
           {
             "ancora": "Na loja, o André acompanha o preço de um piso: cinquenta reais o metro quadrado.",
@@ -213,11 +204,7 @@
         "aula": 34,
         "titulo": "De trás para frente",
         "duracaoEstimadaS": 118,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -405,22 +392,14 @@
         "aula": 34,
         "titulo": "Conferir a solução: o desconto maior",
         "duracaoEstimadaS": 88,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora"
         },
         "cenario": "apartamento-da-debora",
-        "objetos": [
-          "duas-lojas-online",
-          "solucao-em-linhas",
-          "precos-finais"
-        ],
+        "objetos": ["duas-lojas-online", "solucao-em-linhas", "precos-finais"],
         "planos": [
           {
             "ancora": "A Débora vai comprar uma cadeira de escritório para estudar em casa.",

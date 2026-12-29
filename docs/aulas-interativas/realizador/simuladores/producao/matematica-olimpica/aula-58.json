@@ -12,10 +12,7 @@
         "aula": 58,
         "titulo": "O prazo típico dos clientes",
         "duracaoEstimadaS": 119,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "debora": "debora-trabalho"
@@ -179,11 +176,7 @@
         "aula": 58,
         "titulo": "A média, a mediana e o cliente do cartão",
         "duracaoEstimadaS": 116,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",

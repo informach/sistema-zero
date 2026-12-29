@@ -12,11 +12,7 @@
         "aula": 10,
         "titulo": "O painel de azulejos",
         "duracaoEstimadaS": 99,
-        "elenco": [
-          "helena",
-          "debinha-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "debinha-visionario", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-visionario": "debinha-visionario"
@@ -195,11 +191,7 @@
         "aula": 10,
         "titulo": "Duas provas para a pirâmide de latas",
         "duracaoEstimadaS": 106,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
@@ -377,21 +369,14 @@
         "aula": 10,
         "titulo": "Prova ou contraexemplo: o passo sem a base",
         "duracaoEstimadaS": 97,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
           "debinha-visionario": "debinha-visionario"
         },
         "cenario": "quarto-do-dede-visionario",
-        "objetos": [
-          "planilha-da-gincana",
-          "prova-em-linhas"
-        ],
+        "objetos": ["planilha-da-gincana", "prova-em-linhas"],
         "planos": [
           {
             "ancora": "Na gincana, cada rodada vale o dobro do número dela: dois, quatro, seis pontos.",

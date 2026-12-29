@@ -12,11 +12,7 @@
         "aula": 33,
         "titulo": "Bolas iguais em caixas da robótica",
         "duracaoEstimadaS": 110,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario"
@@ -191,11 +187,7 @@
         "aula": 33,
         "titulo": "Listar com ordem ou escolher os lugares",
         "duracaoEstimadaS": 94,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",

@@ -12,11 +12,7 @@
         "aula": 37,
         "titulo": "Semanas inteiras não mudam o dia",
         "duracaoEstimadaS": 118,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
@@ -182,11 +178,7 @@
         "aula": 37,
         "titulo": "A linha do tempo ou os minutos do dia",
         "duracaoEstimadaS": 112,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",

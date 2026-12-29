@@ -12,21 +12,13 @@
         "aula": 12,
         "titulo": "O treino do dia vinte e oito",
         "duracaoEstimadaS": 93,
-        "elenco": [
-          "helena",
-          "debora",
-          "zappy"
-        ],
+        "elenco": ["helena", "debora", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "debora": "debora"
         },
         "cenario": "apartamento-da-debora",
-        "objetos": [
-          "ficha-da-academia",
-          "calendario-do-mes",
-          "notacao-n-4q-r"
-        ],
+        "objetos": ["ficha-da-academia", "calendario-do-mes", "notacao-n-4q-r"],
         "planos": [
           {
             "ancora": "A academia da Débora alterna quatro treinos, um por dia: perna, costas, peito e ombro.",
@@ -171,11 +163,7 @@
         "aula": 12,
         "titulo": "Contar de bloco em bloco ou olhar a diferença",
         "duracaoEstimadaS": 120,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -375,22 +363,14 @@
         "aula": 12,
         "titulo": "Conferir a solução: o boleto de trinta em trinta dias",
         "duracaoEstimadaS": 90,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora-trabalho"
         },
         "cenario": "escritorio-da-debora",
-        "objetos": [
-          "boleto",
-          "calendario-da-semana",
-          "solucao-em-linhas"
-        ],
+        "objetos": ["boleto", "calendario-da-semana", "solucao-em-linhas"],
         "planos": [
           {
             "ancora": "Um cliente do escritório paga um boleto que vence a cada trinta dias.",

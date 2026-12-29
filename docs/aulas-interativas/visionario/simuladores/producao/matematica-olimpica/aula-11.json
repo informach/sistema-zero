@@ -12,10 +12,7 @@
         "aula": 11,
         "titulo": "Dois avisos iguais em seis ganchos",
         "duracaoEstimadaS": 96,
-        "elenco": [
-          "helena",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-visionario": "debinha-visionario"
@@ -174,11 +171,7 @@
         "aula": 11,
         "titulo": "Sessões iguais, matérias com nome",
         "duracaoEstimadaS": 103,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
@@ -329,22 +322,14 @@
         "aula": 11,
         "titulo": "Prova ou contraexemplo: cada amigo com pelo menos uma",
         "duracaoEstimadaS": 101,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
           "debinha-visionario": "debinha-visionario-escola"
         },
         "cenario": "sala-do-ensino-medio",
-        "objetos": [
-          "pacote-de-balas",
-          "prova-em-linhas",
-          "fila-de-separadores"
-        ],
+        "objetos": ["pacote-de-balas", "prova-em-linhas", "fila-de-separadores"],
         "planos": [
           {
             "ancora": "No intervalo, o Dedé vai dividir balas iguais entre três amigos, e cada um precisa ganhar pelo menos uma.",

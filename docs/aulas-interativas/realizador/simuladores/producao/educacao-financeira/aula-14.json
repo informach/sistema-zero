@@ -11,10 +11,7 @@
         "clipe": "olitef-realizador-fundamentos-a14-p01",
         "aula": 14,
         "duracaoEstimadaS": 122,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "cenario": "reuniao-online",
         "objetos": [
           "duas-lojas",
@@ -158,11 +155,7 @@
         "clipe": "olitef-realizador-fundamentos-a14-p02",
         "aula": 14,
         "duracaoEstimadaS": 151,
-        "elenco": [
-          "helena",
-          "debora",
-          "zappy"
-        ],
+        "elenco": ["helena", "debora", "zappy"],
         "cenario": "sala-selecao",
         "objetos": [
           "cartao-questao",

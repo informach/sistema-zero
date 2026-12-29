@@ -12,11 +12,7 @@
         "aula": 27,
         "titulo": "O caminho pelas ruas e a linha reta",
         "duracaoEstimadaS": 122,
-        "elenco": [
-          "helena",
-          "andre",
-          "zappy"
-        ],
+        "elenco": ["helena", "andre", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre"
@@ -201,11 +197,7 @@
         "aula": 27,
         "titulo": "A planta na malha: quanto vale cada quadrado",
         "duracaoEstimadaS": 115,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -389,22 +381,14 @@
         "aula": 27,
         "titulo": "Conferir a solução: quando a rua não cruza em ângulo reto",
         "duracaoEstimadaS": 96,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora"
         },
         "cenario": "sala-do-cursinho",
-        "objetos": [
-          "mapa-do-centro",
-          "solucao-em-linhas",
-          "triangulo-de-canto-aberto"
-        ],
+        "objetos": ["mapa-do-centro", "solucao-em-linhas", "triangulo-de-canto-aberto"],
         "planos": [
           {
             "ancora": "Antes da aula, a Débora quer saber a distância em linha reta da estação de trem até o cursinho, para comparar com o caminho a pé.",

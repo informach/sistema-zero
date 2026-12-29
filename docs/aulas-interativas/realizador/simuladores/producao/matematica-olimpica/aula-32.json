@@ -12,10 +12,7 @@
         "aula": 32,
         "titulo": "A sobra que fica",
         "duracaoEstimadaS": 109,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre"
@@ -181,11 +178,7 @@
         "aula": 32,
         "titulo": "A soma que não muda",
         "duracaoEstimadaS": 105,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -379,22 +372,14 @@
         "aula": 32,
         "titulo": "Conferir a solução: a soma igual que não basta",
         "duracaoEstimadaS": 87,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora"
         },
         "cenario": "apartamento-da-debora",
-        "objetos": [
-          "app-do-banco",
-          "solucao-em-linhas",
-          "saltos-de-quarenta"
-        ],
+        "objetos": ["app-do-banco", "solucao-em-linhas", "saltos-de-quarenta"],
         "planos": [
           {
             "ancora": "A Débora quer reorganizar as caixinhas do banco: trezentos reais na viagem e quinhentos na reserva.",

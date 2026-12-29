@@ -11,10 +11,7 @@
         "clipe": "olitef-realizador-fundamentos-a05-p01",
         "aula": 5,
         "duracaoEstimadaS": 117,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "cenario": "apartamento-andre",
         "objetos": [
           "papel-acordo",
@@ -145,10 +142,7 @@
         "clipe": "olitef-realizador-fundamentos-a05-p02",
         "aula": 5,
         "duracaoEstimadaS": 141,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "cenario": "planilha-divida",
         "objetos": [
           "planilha-duas-colunas",

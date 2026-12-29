@@ -12,10 +12,7 @@
         "aula": 7,
         "titulo": "Torneiras, acabamentos e a casa que não existe",
         "duracaoEstimadaS": 118,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
@@ -180,11 +177,7 @@
         "aula": 7,
         "titulo": "Listar um por um ou contar pela tabela",
         "duracaoEstimadaS": 98,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -350,22 +343,14 @@
         "aula": 7,
         "titulo": "Conferir a solução: o kit de pintura",
         "duracaoEstimadaS": 94,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
           "debora": "debora"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "cartaz-dos-kits",
-          "solucao-em-linhas",
-          "tabela-de-pares"
-        ],
+        "objetos": ["cartaz-dos-kits", "solucao-em-linhas", "tabela-de-pares"],
         "planos": [
           {
             "ancora": "A loja vai montar kits de pintura: um rolo e uma tinta.",

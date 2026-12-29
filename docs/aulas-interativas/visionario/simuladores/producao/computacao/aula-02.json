@@ -12,11 +12,7 @@
         "aula": 2,
         "titulo": "Metade de cada vez",
         "duracaoEstimadaS": 69,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "cenario": "sala-do-dede",
         "objetos": [
           "lista-de-aprovados",
@@ -227,11 +223,7 @@
         "aula": 2,
         "titulo": "Rápido para quem?",
         "duracaoEstimadaS": 81,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "cenario": "sala-de-projetos",
         "objetos": [
           "site-do-cursinho",

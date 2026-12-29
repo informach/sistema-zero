@@ -12,23 +12,14 @@
         "aula": 23,
         "titulo": "A planilha que a banca confere",
         "duracaoEstimadaS": 105,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
           "debinha-visionario": "debinha-visionario"
         },
         "cenario": "bancada-de-projeto",
-        "objetos": [
-          "planilha-da-viagem",
-          "prova-em-linhas",
-          "notacao",
-          "quadro-de-fronteira"
-        ],
+        "objetos": ["planilha-da-viagem", "prova-em-linhas", "notacao", "quadro-de-fronteira"],
         "planos": [
           {
             "ancora": "Na planilha da viagem de formatura, o caixa do transporte tem cinco mil reais, e o da hospedagem, dezesseis mil.",
@@ -190,11 +181,7 @@
         "aula": 23,
         "titulo": "O elevador de três em três: a lista ou as linhas",
         "duracaoEstimadaS": 119,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
@@ -362,22 +349,14 @@
         "aula": 23,
         "titulo": "Prova ou contraexemplo: dois ímpares quaisquer",
         "duracaoEstimadaS": 79,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
           "debinha-visionario": "debinha-visionario-escola"
         },
         "cenario": "sala-do-ensino-medio",
-        "objetos": [
-          "caderno-da-olimpiada",
-          "prova-em-linhas",
-          "notacao"
-        ],
+        "objetos": ["caderno-da-olimpiada", "prova-em-linhas", "notacao"],
         "planos": [
           {
             "ancora": "No treino para a segunda fase da olimpíada, a Debinha me trouxe uma prova para conferir.",

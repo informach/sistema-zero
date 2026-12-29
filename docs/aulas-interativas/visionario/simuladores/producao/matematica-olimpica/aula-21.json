@@ -12,25 +12,14 @@
         "aula": 21,
         "titulo": "O regulamento da feira de ciências",
         "duracaoEstimadaS": 88,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
           "debinha-visionario": "debinha-visionario"
         },
         "cenario": "bancada-de-projeto",
-        "objetos": [
-          "regulamento",
-          "placa-solar",
-          "notacao",
-          "grupo-vazio",
-          "quadro-de-fronteira"
-        ],
+        "objetos": ["regulamento", "placa-solar", "notacao", "grupo-vazio", "quadro-de-fronteira"],
         "planos": [
           {
             "ancora": "O regulamento da feira de ciências diz: todo projeto que usa eletricidade precisa de um professor orientador.",
@@ -197,11 +186,7 @@
         "aula": 21,
         "titulo": "A porta aberta: tabela-verdade ou contraexemplo",
         "duracaoEstimadaS": 101,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
@@ -357,22 +342,14 @@
         "aula": 21,
         "titulo": "Prova ou contraexemplo: o livro da biblioteca",
         "duracaoEstimadaS": 81,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
           "debinha-visionario": "debinha-visionario-escola"
         },
         "cenario": "sala-do-ensino-medio",
-        "objetos": [
-          "regra-da-biblioteca",
-          "prova-em-linhas",
-          "notacao"
-        ],
+        "objetos": ["regra-da-biblioteca", "prova-em-linhas", "notacao"],
         "planos": [
           {
             "ancora": "A regra da biblioteca da escola: o livro sai se a pessoa tem a carteirinha ou se um professor assina o pedido.",
