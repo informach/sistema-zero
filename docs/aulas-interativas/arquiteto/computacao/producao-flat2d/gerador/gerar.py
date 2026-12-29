@@ -46,10 +46,11 @@ def cid(c):
 def historia(c):
     """A história do momento é a fala do vídeo sem tags; na página, a fala do Zappy, do Dedé e da Debinha vai
     entre aspas. A apresentação do curso (aula 1) não faz parte da situação da atividade."""
-    texto = c['limpa']
+    texto = limpa(c['fala'].rsplit('[thoughtful]', 1)[0])
     for _, f in falas_do_elenco(eventos_do_clipe(c)):
         texto = texto.replace(f, f'“{f}”')
-    return texto.split('Vamos começar? ', 1)[-1]
+    # Na atividade, recupere o caso e a previsão sem antecipar a resposta da discussão.
+    return texto.split('Vamos começar? ', 1)[-1].strip()
 
 
 def eventos_do_clipe(c):
@@ -181,7 +182,7 @@ def ler_manifesto(n):
 
 
 def momentos_de(m):
-    return m['blocks'][-1]['content']['activity']['momentos']
+    return next(b for b in m['blocks'] if b['key'] == 'faca-voce')['content']['activity']['momentos']
 
 
 # ---------------------------------------------------------------- manifestos
@@ -191,14 +192,17 @@ for n, clipes in por_aula.items():
     arq = CURSO / 'nativo' / f'aula-{n}.manifesto.json'
     m = ler_manifesto(n)
     for j, (mo, c) in enumerate(zip(momentos_de(m), clipes)):
+        chave = f'video-{j + 1}'
+        video = next(b for b in m['blocks'] if b['key'] == chave)
+        secao = next(s for s in m['sections'] if chave in s['blockKeys'])
         cfg = mo['interaction']['config']
         cfg['historia'] = historia(c)
         cfg['titulo'] = c['titulo']
         mo['rever'] = c['rever']
-        m['sections'][j]['title'] = c['titulo']
-        pv = m['blocks'][j]['plannedVideo']
+        secao['title'] = c['titulo']
+        pv = video['plannedVideo']
         pv = re.sub(r'^Título: [^\n]*\n', f"Título: {c['titulo']}\n", pv, count=1)
-        m['blocks'][j]['plannedVideo'] = pv
+        video['plannedVideo'] = pv
     arq.write_text(json.dumps(m, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
 
 # ---------------------------------------------------------------- roteiros

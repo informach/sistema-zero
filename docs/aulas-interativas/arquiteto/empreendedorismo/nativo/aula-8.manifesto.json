@@ -1,0 +1,222 @@
+{
+  "version": 5,
+  "courseSlug": "empreendedorismo-arquiteto",
+  "lessonSlug": "empreendedorismo-arquiteto-aula-8",
+  "title": "O limite de gasto",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O limite de gasto. Determinar o custo máximo. Mostre o bloco Faça você. Subtraia o lucro mínimo da receita para obter o limite de gastos. Mostre uma escolha na Oficina de Ideias e como usar a resposta do teste para decidir o que mudar."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Subtraia o lucro mínimo da receita para obter o limite de gastos."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Oficina de Ideias",
+        "instructions": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Subtraia o lucro mínimo da receita para obter o limite de gastos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "hints": ["Subtraia o lucro mínimo da receita para obter o limite de gastos."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-aq-s8-1",
+                  "band": "arquiteto",
+                  "title": "O limite de gasto",
+                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "help": "Subtraia o lucro mínimo da receita para obter o limite de gastos.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "O limite de gasto",
+                      "app": "Oficina de Ideias",
+                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "tip": "Subtraia o lucro mínimo da receita para obter o limite de gastos.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 1,
+                    "scenario": 8
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-aq-s8-1",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "0,2"]],
+                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outro pedido",
+              "rever": "Subtraia o lucro mínimo da receita para obter o limite de gastos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "hints": ["Subtraia o lucro mínimo da receita para obter o limite de gastos."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-aq-s8-2",
+                  "band": "arquiteto",
+                  "title": "O limite de gasto",
+                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "help": "Subtraia o lucro mínimo da receita para obter o limite de gastos.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "O limite de gasto",
+                      "app": "Oficina de Ideias",
+                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "tip": "Subtraia o lucro mínimo da receita para obter o limite de gastos.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 2,
+                    "scenario": 8
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-aq-s8-2",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "0,1"]],
+                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Subtraia o lucro mínimo da receita para obter o limite de gastos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "hints": ["Subtraia o lucro mínimo da receita para obter o limite de gastos."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-aq-s8-3",
+                  "band": "arquiteto",
+                  "title": "O limite de gasto",
+                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "help": "Subtraia o lucro mínimo da receita para obter o limite de gastos.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "O limite de gasto",
+                      "app": "Oficina de Ideias",
+                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "tip": "Subtraia o lucro mínimo da receita para obter o limite de gastos.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 3,
+                    "scenario": 8
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-aq-s8-3",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "1,1"]],
+                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Oficina de Ideias",
+      "objective": "Determinar o custo máximo.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

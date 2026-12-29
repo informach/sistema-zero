@@ -1,0 +1,429 @@
+{
+  "aula": 9,
+  "titulo": "Arquivo de missão",
+  "manifesto": "cursos/computacao/aula-9.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] A Debinha precisa mudar só o título do cartaz da feira. Na pasta, há três arquivos com quase o mesmo nome: cartaz final, cartaz final 2 e cartaz final de verdade. O nome não ajuda. [curious] O que ajuda são as informações sobre o arquivo, como a data de alteração e o formato. Elas se chamam metadados. O formato diz o que dá para fazer: o arquivo do editor guarda as camadas; a imagem pronta serve para mostrar, mas virou uma figura só. [interested, animated voice] Eu aprovei o cartaz na segunda-feira, e na terça o Dedé mexeu nas cores sem avisar. [curious] Olhe as datas e aponte o arquivo alterado por último. [short pause] [pleased, lively voice] Isso, o de terça, com as cores do Dedé. [thoughtful] Para mudar o título sem perder o cartaz aprovado, o que ela faz antes de começar a editar? [short pause] [upbeat, encouraging voice] Primeiro faça uma cópia. Na missão, confira também a data e o formato.",
+      "cena": {
+        "clipe": "computacao-inventor-a09-p01",
+        "aula": 9,
+        "titulo": "Cartaz final de verdade",
+        "duracaoEstimadaS": 65,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "cenario": "laboratorio-de-projetos",
+        "objetos": [
+          "bancada-tres-areas",
+          "pasta-de-arquivos",
+          "arquivo-final",
+          "arquivo-final-2",
+          "arquivo-final-de-verdade",
+          "colunas-de-metadados",
+          "camadas-do-cartaz",
+          "imagem-pronta",
+          "arquivo-da-missao"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha precisa mudar só o título do cartaz da feira.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "cartaz final, cartaz final 2 e cartaz final de verdade.",
+            "plano": "detalhe",
+            "alvo": "pasta-de-arquivos"
+          },
+          {
+            "ancora": "Elas se chamam metadados.",
+            "plano": "detalhe",
+            "alvo": "colunas-de-metadados"
+          },
+          {
+            "ancora": "o arquivo do editor guarda as camadas",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "a imagem pronta serve para mostrar,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "na terça o Dedé mexeu nas cores sem avisar.",
+            "plano": "proximo",
+            "alvo": "dede-inventor"
+          },
+          {
+            "ancora": "Olhe as datas e aponte o arquivo alterado por último.",
+            "plano": "detalhe",
+            "alvo": "colunas-de-metadados"
+          },
+          {
+            "ancora": "Isso, o de terça,",
+            "plano": "detalhe",
+            "alvo": "arquivo-final-de-verdade"
+          },
+          {
+            "ancora": "o que ela faz antes de começar a editar?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Primeiro faça uma cópia.",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha precisa mudar só o título do cartaz da feira.",
+            "alvo": "bancada-tres-areas",
+            "mecanismo": "aparecer",
+            "detalhe": "A Debinha no computador da bancada; ao lado, o cartaz da feira impresso, com o veículo lunar e um título grande"
+          },
+          {
+            "ancora": "A Debinha precisa mudar só o título do cartaz da feira.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Debinha precisa mudar só o título do cartaz da feira.",
+            "alvo": "debinha-inventor",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "cartaz final, cartaz final 2 e cartaz final de verdade.",
+            "alvo": "pasta-de-arquivos",
+            "mecanismo": "contar",
+            "detalhe": "Na tela, uma pasta com três ícones de arquivo e os três nomes, que acendem um a um"
+          },
+          {
+            "ancora": "cartaz final, cartaz final 2 e cartaz final de verdade.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "cartaz final, cartaz final 2 e cartaz final de verdade.",
+            "alvo": "debinha-inventor",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Elas se chamam metadados.",
+            "alvo": "colunas-de-metadados",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado dos nomes, três colunas aparecem: data, formato e tamanho, com um ícone de calendário, de camadas e de balança"
+          },
+          {
+            "ancora": "Elas se chamam metadados.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "o arquivo do editor guarda as camadas",
+            "alvo": "camadas-do-cartaz",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "O cartaz se abre em camadas que se afastam: fundo, desenho do veículo e título, cada uma solta"
+          },
+          {
+            "ancora": "o arquivo do editor guarda as camadas",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "a imagem pronta serve para mostrar,",
+            "alvo": "imagem-pronta",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Ao lado, a imagem pronta do mesmo cartaz: uma figura só, que não se separa quando tentam afastar o título"
+          },
+          {
+            "ancora": "a imagem pronta serve para mostrar,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "na terça o Dedé mexeu nas cores sem avisar.",
+            "alvo": "dede-inventor",
+            "mecanismo": "aparecer",
+            "detalhe": "O Dedé, num canto da bancada, mostra no celular o cartaz em cores neon, todo orgulhoso"
+          },
+          {
+            "ancora": "na terça o Dedé mexeu nas cores sem avisar.",
+            "alvo": "dede-inventor",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Olhe as datas e aponte o arquivo alterado por último.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Olhe as datas e aponte o arquivo alterado por último.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Isso, o de terça,",
+            "alvo": "arquivo-final-de-verdade",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A linha do arquivo de terça ganha contorno, e uma miniatura com as cores neon aparece ao lado"
+          },
+          {
+            "ancora": "Isso, o de terça,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "o que ela faz antes de começar a editar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 5
+          },
+          {
+            "ancora": "Primeiro faça uma cópia.",
+            "alvo": "arquivo-da-missao",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, uma pasta da missão lunar com várias versões, nenhuma aberta"
+          },
+          {
+            "ancora": "Primeiro faça uma cópia.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "o arquivo aprovado com o espaço vazio ao lado e a pasta da missão sem nenhuma versão aberta; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[curious] Na festa junina, o Dedé precisa mandar por mensagem as cores de um varal: amarela, amarela, amarela, amarela, vermelha, vermelha, vermelha, amarela, amarela. Escrever uma por uma dá trabalho. [engaging, energetic, conversational voice] Então ele escreveu cada grupo seguido da mesma cor: 4 amarelas, 3 vermelhas, 2 amarelas. As amarelas do fim são outro grupo, porque a vermelha ficou no meio. Isso é compactar: guardar a mesma informação com menos símbolos. E sem perda: quem recebe consegue montar o varal de novo. [curious] Quantas bandeirinhas tem o varal inteiro? Diga em voz alta. [short pause] [pleased, lively voice] Nove: quatro, mais três, mais duas. [thoughtful] E num varal em que cada bandeirinha tem uma cor diferente da vizinha, esse jeito ainda economiza símbolos? [short pause] [interested, animated voice] Não. Cada cor precisaria de um número um ao lado. O recado ficaria até maior.\n\n[engaging, energetic, conversational voice] Antes de editar, comparo autor e data. Copiar e colar deixa o original onde está. Dou um nome à cópia e abro de novo para conferir o conteúdo.\n\n[upbeat, encouraging voice] Agora é a sua vez: recupere a versão certa do arquivo da missão e, depois, compacte uma faixa de pixels sem perda. No computador da missão, recupere o arquivo da nuvem e faça uma cópia para editar.",
+      "cena": {
+        "clipe": "computacao-inventor-a09-p02",
+        "aula": 9,
+        "titulo": "Nove bandeirinhas em três grupos",
+        "duracaoEstimadaS": 93,
+        "elenco": ["helena", "dede-inventor"],
+        "cenario": "patio-festa-junina",
+        "objetos": [
+          "varal-de-bandeirinhas",
+          "celular-do-dede",
+          "mensagem-longa",
+          "grupos-de-cor",
+          "mensagem-curta",
+          "varal-remontado",
+          "varal-alternado",
+          "faixa-de-pixels",
+          "computador-iv-0-9-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Na festa junina,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "amarela, amarela, amarela, amarela, vermelha, vermelha, vermelha, amarela, amarela.",
+            "plano": "detalhe",
+            "alvo": "varal-de-bandeirinhas"
+          },
+          {
+            "ancora": "Escrever uma por uma dá trabalho.",
+            "plano": "detalhe",
+            "alvo": "mensagem-longa"
+          },
+          {
+            "ancora": "4 amarelas, 3 vermelhas, 2 amarelas.",
+            "plano": "detalhe",
+            "alvo": "grupos-de-cor"
+          },
+          {
+            "ancora": "As amarelas do fim são outro grupo,",
+            "plano": "detalhe",
+            "alvo": "grupos-de-cor"
+          },
+          {
+            "ancora": "quem recebe consegue montar o varal de novo",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Quantas bandeirinhas tem o varal inteiro? Diga em voz alta.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Nove: quatro, mais três, mais duas.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "num varal em que cada bandeirinha tem uma cor diferente da vizinha, esse jeito ainda economiza símbolos?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Não. Cada cor precisaria de um número um ao lado. O recado ficaria até maior.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Antes de editar, comparo autor e data",
+            "plano": "detalhe",
+            "alvo": "computador-iv-0-9-3"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na festa junina,",
+            "alvo": "varal-de-bandeirinhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Pátio enfeitado para a festa junina; o Dedé de celular na mão, embaixo de um varal de nove bandeirinhas"
+          },
+          {
+            "ancora": "Na festa junina,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Na festa junina,",
+            "alvo": "dede-inventor",
+            "pose": "repouso",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "amarela, amarela, amarela, amarela, vermelha, vermelha, vermelha, amarela, amarela.",
+            "alvo": "varal-de-bandeirinhas",
+            "mecanismo": "contar",
+            "detalhe": "As bandeirinhas acendem uma a uma quando a cor é dita; as amarelas são lisas e as vermelhas, listradas"
+          },
+          {
+            "ancora": "amarela, amarela, amarela, amarela, vermelha, vermelha, vermelha, amarela, amarela.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Escrever uma por uma dá trabalho.",
+            "alvo": "mensagem-longa",
+            "mecanismo": "aparecer",
+            "detalhe": "Na tela do celular, uma mensagem comprida com nove palavras; o polegar do Dedé cansado"
+          },
+          {
+            "ancora": "Escrever uma por uma dá trabalho.",
+            "alvo": "dede-inventor",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "4 amarelas, 3 vermelhas, 2 amarelas.",
+            "alvo": "grupos-de-cor",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "No varal, as bandeirinhas se juntam em três grupos com um arco em cada um, e a mensagem encolhe para três pares de número e cor"
+          },
+          {
+            "ancora": "4 amarelas, 3 vermelhas, 2 amarelas.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "As amarelas do fim são outro grupo,",
+            "alvo": "grupos-de-cor",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "O grupo de amarelas do fim ganha contorno próprio, separado do primeiro pela vermelha"
+          },
+          {
+            "ancora": "As amarelas do fim são outro grupo,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "quem recebe consegue montar o varal de novo",
+            "alvo": "varal-remontado",
+            "mecanismo": "copiar",
+            "detalhe": "Ao lado do varal, um segundo varal vazio recebe as bandeirinhas a partir da mensagem curta, grupo por grupo; o original fica"
+          },
+          {
+            "ancora": "quem recebe consegue montar o varal de novo",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Quantas bandeirinhas tem o varal inteiro? Diga em voz alta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Nove: quatro, mais três, mais duas.",
+            "alvo": "varal-remontado",
+            "mecanismo": "contar",
+            "detalhe": "Os três grupos do varal remontado acendem com 4, 3 e 2, e o 9 aparece ao lado"
+          },
+          {
+            "ancora": "Nove: quatro, mais três, mais duas.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "num varal em que cada bandeirinha tem uma cor diferente da vizinha, esse jeito ainda economiza símbolos?",
+            "alvo": "varal-alternado",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Um terceiro varal em que as cores se alternam a cada bandeirinha, ao lado da mensagem curta; nada é compactado"
+          },
+          {
+            "ancora": "num varal em que cada bandeirinha tem uma cor diferente da vizinha, esse jeito ainda economiza símbolos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Não. Cada cor precisaria de um número um ao lado. O recado ficaria até maior.",
+            "alvo": "varal-alternado",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Exibir três cores alternadas. Colocar um 1 junto de cada cor. Comparar três símbolos com seis"
+          },
+          {
+            "ancora": "Não. Cada cor precisaria de um número um ao lado. O recado ficaria até maior.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Antes de editar, comparo autor e data",
+            "alvo": "computador-iv-0-9-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Arquivos na mesa do Inventor. Mostrar Rota aprovada na nuvem. Demonstrar com outros dados. Antes de editar, comparo autor e data. Copiar e colar deixa o original onde está. Dou um nome à cópia e abro de novo para conferir o conteúdo. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "faixa-de-pixels",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, uma faixa de pixels do sensor lunar e a pasta da missão, parados"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "o varal alternado sem compactar e, ao fundo, a faixa de pixels do sensor e a pasta da missão; Helena em escuta"
+      }
+    }
+  ]
+}

@@ -28,21 +28,21 @@ footer{margin:25px 0;padding:20px;border-radius:22px;background:#fff3d4}footer a
 """
     topo='''<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Transformando o vilão em aliado • Percurso</title>'''
     h=[topo+'<style>'+css+'</style><main id="inicio"><header><img class="marca" src="'+logo+'" alt="Sistema Zero Família"><div class="rosto"><img src="'+portrait+'" alt=""></div>',
-       '''<h1>Transformando <em>o vilão em aliado</em></h1><p>Como aproveitar o tempo de tela que seu filho já tem pra ajudar ele a pensar, tomar decisões e mostrar as próprias ideias?</p>
+       '''<h1>Transformando <em>o vilão em aliado</em></h1><p>O que desperta a curiosidade do seu filho? Descubra como aproveitar esse interesse pra ajudar ele a pensar, fazer escolhas e mostrar as próprias ideias.</p>
        <nav><a href="ensaio.html#1">Começar pela aula 1</a><a href="../leitura.html">Ler o curso</a><a href="../index.html">Praticar</a></nav></header>
        <h2>Como uma ideia leva à outra</h2><p>Abra cada passo na fala da Helena. Se precisar parar, salve a página da cena nos favoritos. Nas práticas, experimente “E se a situação mudar?” para testar outra decisão.</p><ol>''']
-    for i,(label,alvo,t) in enumerate([('O que preocupa?','1','O passeio ficou pra depois'),('Riscos e limites','1-4','O que proteger na rotina'),('A tela é uma ferramenta','1-5','Duas tardes de mesma duração'),('Como a criança aprende?','2','O que ela precisa decidir'),('Cada uso na família','3','Assistir, jogar e criar')],1):
+    for i,(label,alvo,t) in enumerate([('A tela é mesmo a vilã?','1','Na cozinha do Júlio'),('Um mal necessário?','1-3','Um dia sem telas'),('A tela como ferramenta','1-5','O fogo e os cuidados com o uso'),('Como a criança aprende?','2','O que ela precisa decidir'),('Cada uso na família','3','Assistir, jogar e criar')],1):
         h.append(f'<li><a href="ensaio.html#{alvo}">{i}. {label}<span>{t}</span></a></li>')
     h.append('</ol><h2>Oito aulas pra experimentar em casa</h2><section>')
     casos=[
-     ('gato','O vídeo do gato terminou. Outro começou e escureceu antes do passeio. Compare essa tarde com a chamada em que Dedé ensina a avó a dobrar um avião.','Na dúvida, use as cinco perguntas pra escolher entre acompanhar, esperar ou guardar a tela.'),
+     ('panela','Júlio prepara o jantar enquanto Dedé assiste a um vídeo. O que a chama do fogão ajuda a entender sobre o celular?','Descubra uma pista do que interessa ao seu filho e leve o mapa para as próximas aulas.'),
      ('mochila','A toalha já está na mochila. O pai dá uma pista e ouve “não sei”. O que ele pode mudar na ajuda?','Experimente outra pista e veja quando esperar, mostrar ou deixar que a criança tente sem ajuda.'),
      ('volta','Na mesma curva, quem assiste pode prever o que vai acontecer. Quem dirige escolhe quando desacelerar. E quem desenha a pista?','Encaixe a peça indicada. Depois tente sem a marca. Em que momento você precisou planejar o caminho?'),
      ('aviao','Pra Júlio, os dois aviões parecem iguais. Dedé mostra onde olhar. Outra hora, Debinha quer ouvir a história em paz.','Se ele nunca chama pra assistir, experimente uma aproximação. Confira também uma promessa de um anúncio.'),
      ('jogar','Num dia, Dedé fica bravo depois de perder. No outro, ele já chega triste e pede pra jogar.','Compare duas tentativas na curva. Escolha quando conversar e quando proteger seu filho.'),
      ('desenho','O dinossauro ganhou asas. Uma seta ficou entre dois portões. Um gato de pelúcia precisa sumir.','Teste uma ideia no mapa. Veja qual portão alguém escolheria só de olhar a seta.'),
      ('dino','Debinha sabe o esconderijo, mas duas cartas servem. Dá pra acertar por sorte mesmo com uma pista ruim.','Invente duas pistas. Quantas cartas vão sobrar? Veja em que passo cada carta saiu e mude uma pista.'),
-     ('coracao','A bicicleta volta e o vídeo do gato também. Na próxima vez, pode ser que a criança não queira companhia.','Monte um cartão com a sua frase. Veja como ajustar o plano se o dia apertar ou seu filho mudar de ideia.')]
+     ('coracao','Depois de andar de bicicleta, Júlio pede pra ver outro vídeo do gato. Na próxima vez, pode ser que a criança não queira companhia.','Monte um cartão com a sua frase. Veja como ajustar o plano se o dia apertar ou seu filho mudar de ideia.')]
     for n,(a,(fig,hist,acao)) in enumerate(zip(aulas,casos,strict=True),1):
         s=sum(x['duracaoEstimadaS'] for x in clips if x['aula']==n)
         h.append(f'''<article id="a{n}"><div class="k">{icone(fig)} Aula {n} · cerca de {round(s/60)} min</div>

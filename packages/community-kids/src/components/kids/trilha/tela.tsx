@@ -2,7 +2,6 @@
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { LearnerTrackView } from '@sistemazero/core/band-tracks'
-import { kidsLearningGuidance } from '@sistemazero/core/kids-platform'
 import {
   Abas,
   AvisoCurto,
@@ -34,7 +33,7 @@ export interface DadosDaTrilha {
   /** A faixa da criança, para o nível de cada assunto. */
   readonly nivelPara: AgeBand | null
   readonly viewerId: string
-  /** A escolha guardada; sem ela, a da faixa (a Lista do Arquiteto em diante). */
+  /** A trilha abre em Caminho até o aluno escolher outra vista. */
   readonly vista?: Vista
   readonly readOnly: boolean
   readonly desafio: DesafioDaTrilha | null
@@ -58,7 +57,7 @@ export function Trilha({
   desafio,
   xpDaTrilha,
 }: DadosDaTrilha) {
-  const [vista, setVista] = useState<Vista>(guardada ?? kidsLearningGuidance(faixa).view)
+  const [vista, setVista] = useState<Vista>(guardada ?? 'path')
   const [falhou, setFalhou] = useState(false)
   async function escolher(nova: Vista) {
     setVista(nova)

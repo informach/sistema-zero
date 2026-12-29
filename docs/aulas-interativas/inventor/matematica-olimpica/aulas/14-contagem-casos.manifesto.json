@@ -2,7 +2,7 @@
   "version": 5,
   "courseSlug": "matematica-olimpica-inventor",
   "lessonSlug": "matematica-olimpica-inventor-14-contagem-casos",
-  "title": "Contagem em etapas e por casos",
+  "title": "Combinações com um par proibido",
   "blocks": [
     {
       "key": "video-14-ideia",
@@ -43,7 +43,7 @@
                   "plano": ["Todos os pares", "Tirar o proibido", "Contar"],
                   "tema": "#b5470a",
                   "previsao": {
-                    "pergunta": "5 símbolos e 4 molduras: há mais de 9 pares?",
+                    "pergunta": "Com 5 símbolos, 4 molduras e um par proibido, há mais de 9 pares possíveis?",
                     "opcoes": ["Mais de 9", "Até 9"]
                   },
                   "porque": {

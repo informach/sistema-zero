@@ -1,0 +1,461 @@
+{
+  "aula": 5,
+  "titulo": "Divisibilidade e o que sobra",
+  "manifesto": "cursos/matematica-olimpica/05-restos.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha está organizando o torneio de vôlei do grêmio: vinte e três pessoas se inscreveram, e cada time tem quatro jogadores. [curious] Quantos times completos dá para formar, e vai sobrar alguém? [short pause] [thoughtful] O primeiro rascunho da Debinha foi quatro times e sete pessoas sobrando. [curious] Esse rascunho pode estar certo? [short pause] [reassuring, encouraging voice] Não pode, porque com sete pessoas soltas ainda cabe mais um time de quatro. São cinco times, e sobram três. [confident, clear, unhurried voice] Repare na conta: vinte e três é igual a quatro vezes cinco, mais três. O vinte e três é o total, o quatro é o tamanho do time, o cinco é o número de times, e o três é o resto. [pleased, lively voice] E aqui está a condição que confere qualquer divisão: o resto precisa ser menor que o grupo, senão cabe mais um grupo. [upbeat, encouraging voice] Com trinta pessoas, quantos times de quatro dá para formar? Quantas ficam de fora? [short pause] Sete times. Sobram duas pessoas.",
+      "cena": {
+        "clipe": "video-5-ideia",
+        "aula": 5,
+        "titulo": "O resto é menor que o grupo",
+        "duracaoEstimadaS": 72,
+        "elenco": ["helena", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "debinha-inventor": "debinha-inventor-escola"
+        },
+        "cenario": "quadra-da-escola",
+        "objetos": [
+          "prancheta",
+          "quadro-de-investigacao",
+          "bolinha-de-pessoa",
+          "arco-de-grupo",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha está organizando o torneio de vôlei do grêmio: vinte e três pessoas se inscreveram, e cada time tem quatro jogadores.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Quantos times completos dá para formar, e vai sobrar alguém?",
+            "plano": "detalhe",
+            "alvo": "quadro-de-investigacao"
+          },
+          {
+            "ancora": "Com trinta pessoas, quantos times de quatro dá para formar? Quantas ficam de fora?",
+            "plano": "medio",
+            "alvo": "quadro-de-investigacao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha está organizando o torneio de vôlei do grêmio: vinte e três pessoas se inscreveram, e cada time tem quatro jogadores.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadra da escola; Debinha de uniforme, com a prancheta de inscrições, ao lado da rede de vôlei. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha está organizando o torneio de vôlei do grêmio: vinte e três pessoas se inscreveram, e cada time tem quatro jogadores.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha está organizando o torneio de vôlei do grêmio: vinte e três pessoas se inscreveram, e cada time tem quatro jogadores.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quantos times completos dá para formar, e vai sobrar alguém?",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de investigação com as três áreas fixas; na área Problema, 23 bolinhas e o rótulo “times de 4”."
+          },
+          {
+            "ancora": "Quantos times completos dá para formar, e vai sobrar alguém?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantos times completos dá para formar, e vai sobrar alguém?",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O primeiro rascunho da Debinha foi quatro times e sete pessoas sobrando.",
+            "alvo": "hipotese",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Hipótese, quatro grupos de 4 bolinhas cercados por arcos e 7 bolinhas soltas."
+          },
+          {
+            "ancora": "Esse rascunho pode estar certo?",
+            "alvo": "sobra",
+            "mecanismo": "contorno",
+            "detalhe": "Nada se mexe; as 7 bolinhas soltas pulsam."
+          },
+          {
+            "ancora": "Esse rascunho pode estar certo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Não pode, porque com sete pessoas soltas ainda cabe mais um time de quatro.",
+            "alvo": "teste",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Quatro das 7 bolinhas soltas ganham um arco e formam o quinto grupo; 3 ficam soltas."
+          },
+          {
+            "ancora": "Repare na conta: vinte e três é igual a quatro vezes cinco, mais três.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Teste, 23 = 4 × 5 + 3; cada número ganha o rótulo quando é falado: total, tamanho, times, resto."
+          },
+          {
+            "ancora": "E aqui está a condição que confere qualquer divisão: o resto precisa ser menor que o grupo, senão cabe mais um grupo.",
+            "alvo": "notacao",
+            "mecanismo": "contorno",
+            "detalhe": "O 3 do resto e o 4 do tamanho ganham contorno, com o sinal de menor entre eles."
+          },
+          {
+            "ancora": "Com trinta pessoas, quantos times de quatro dá para formar? Quantas ficam de fora?",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao quadro de investigação completo, parado; Helena ao lado."
+          },
+          {
+            "ancora": "Com trinta pessoas, quantos times de quatro dá para formar? Quantas ficam de fora?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Com trinta pessoas, quantos times de quatro dá para formar? Quantas ficam de fora?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de investigação com os cinco grupos de quatro, as três bolinhas soltas e a conta 23 = 4 × 5 + 3, parados, enquanto quem assiste divide trinta pessoas em times de quatro"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na feira de ciências, o Dedé e a Debinha montaram um truque: a pessoa pensa num número que deixa resto três na divisão por quatro, dobra esse número e soma um. [curious] Eles prometem dizer o resto do resultado na divisão por quatro sem saber o número pensado. Dá para ter certeza? [short pause] [engaging, energetic, conversational voice] A Debinha testou com sete: o dobro mais um dá quinze, que deixa resto três. Testou com onze: dá vinte e três, resto três de novo. [curious] Dois testes deram certo. Isso prova o truque para qualquer número? [short pause] [engaging, energetic, conversational voice] O Dedé pensou nos grupos: um número que deixa resto três é feito de grupos de quatro, mais três soltos. [confident, clear, unhurried voice] Dobrando, os grupos de quatro continuam grupos de quatro, e as três soltas viram seis. Somando um, ficam sete soltas: mais um grupo de quatro, e sobram três. [pleased, lively voice] Os grupos inteiros continuam grupos inteiros, então só o resto importa. Os testes da Debinha deram confiança, e o argumento do Dedé vale para todos os números.\n\n[engaging, energetic, conversational voice] Para testar um número pequeno, procure pares de fatores. Quando os pares começam a se repetir em ordem inversa, já testamos os menores.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: grupos de três, ver a sobra e registrar. [curious] São dezesseis peças, em grupos de três. Antes de agrupar, aposte: vai sobrar alguma peça? [short pause] [upbeat, encouraging voice] Forme os grupos e confira a sobra.",
+      "cena": {
+        "clipe": "video-5-ideia-1",
+        "aula": 5,
+        "titulo": "Só o resto importa",
+        "duracaoEstimadaS": 104,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-feira",
+          "debinha-inventor": "debinha-inventor-feira"
+        },
+        "cenario": "feira-de-ciencias",
+        "objetos": [
+          "cartaz-adivinho-o-resto",
+          "tabela-de-testes",
+          "bolinha",
+          "arco-de-grupo",
+          "cartao-do-plano",
+          "pecas-do-jogo",
+          "computador-iv-2-5-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Na feira de ciências, o Dedé e a Debinha montaram um truque: a pessoa pensa num número que deixa resto três na divisão por quatro, dobra esse número e soma um.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha testou com sete: o dobro mais um dá quinze, que deixa resto três.",
+            "plano": "comparacao",
+            "alvo": "testes-da-debinha"
+          },
+          {
+            "ancora": "Para testar um número pequeno, procure pares de fatores",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-5-3"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "São dezesseis peças, em grupos de três. Antes de agrupar, aposte: vai sobrar alguma peça?",
+            "plano": "conjunto",
+            "alvo": "pecas-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na feira de ciências, o Dedé e a Debinha montaram um truque: a pessoa pensa num número que deixa resto três na divisão por quatro, dobra esse número e soma um.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Estande da feira com o cartaz “Adivinho o resto”; Dedé e Debinha de jaleco atrás da mesa. Helena à esquerda."
+          },
+          {
+            "ancora": "Na feira de ciências, o Dedé e a Debinha montaram um truque: a pessoa pensa num número que deixa resto três na divisão por quatro, dobra esse número e soma um.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na feira de ciências, o Dedé e a Debinha montaram um truque: a pessoa pensa num número que deixa resto três na divisão por quatro, dobra esse número e soma um.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na feira de ciências, o Dedé e a Debinha montaram um truque: a pessoa pensa num número que deixa resto três na divisão por quatro, dobra esse número e soma um.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Eles prometem dizer o resto do resultado na divisão por quatro sem saber o número pensado. Dá para ter certeza?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Eles prometem dizer o resto do resultado na divisão por quatro sem saber o número pensado. Dá para ter certeza?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Eles prometem dizer o resto do resultado na divisão por quatro sem saber o número pensado. Dá para ter certeza?",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A Debinha testou com sete: o dobro mais um dá quinze, que deixa resto três.",
+            "alvo": "testes-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a tabela de testes da Debinha, uma linha de cada vez: 7 → 15 → resto 3; 11 → 23 → resto 3."
+          },
+          {
+            "ancora": "Dois testes deram certo. Isso prova o truque para qualquer número?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O Dedé pensou nos grupos: um número que deixa resto três é feito de grupos de quatro, mais três soltos.",
+            "alvo": "grupos-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura, um número desenhado como vários grupos de 4 bolinhas e 3 bolinhas soltas."
+          },
+          {
+            "ancora": "Dobrando, os grupos de quatro continuam grupos de quatro, e as três soltas viram seis.",
+            "alvo": "grupos-do-dede",
+            "mecanismo": "copiar",
+            "detalhe": "Os grupos se copiam e continuam grupos; as soltas viram 6 e depois 7; quatro delas fecham um grupo novo e 3 ficam soltas."
+          },
+          {
+            "ancora": "Os grupos inteiros continuam grupos inteiros, então só o resto importa.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da tabela, o rótulo “Dá confiança”; embaixo dos grupos, “Vale para todos”."
+          },
+          {
+            "ancora": "Para testar um número pequeno, procure pares de fatores",
+            "alvo": "computador-iv-2-5-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar Detetive de primos. Demonstrar com outros dados. Para testar um número pequeno, procure pares de fatores. Quando os pares começam a se repetir em ordem inversa, já testamos os menores. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 5; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Grupos de 3”, “Ver a sobra”, “Registrar”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "São dezesseis peças, em grupos de três. Antes de agrupar, aposte: vai sobrar alguma peça?",
+            "alvo": "pecas-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Visual do jogo: as 16 peças soltas, sem nenhum grupo formado."
+          },
+          {
+            "ancora": "São dezesseis peças, em grupos de três. Antes de agrupar, aposte: vai sobrar alguma peça?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "as dezesseis peças do jogo soltas, sem nenhum grupo formado, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na excursão ao parque de diversões, cada carrinho da montanha-russa leva três pessoas, e a turma tem vinte e dois alunos. [thoughtful] A Debinha nem fez conta. [confident, clear, unhurried voice] Vinte e dois termina em dois: sobram duas pessoas para o último carrinho. [curious] Onde está a falha nesse atalho? [short pause] [reassuring, encouraging voice] O último algarismo conta o que sobra em grupos de dez, e não de três. Em grupos de três, vinte e dois é igual a três vezes sete, mais um: sete carrinhos cheios, e sobra uma pessoa. [confident, clear, unhurried voice] O atalho funciona para grupos de dez, de cinco e de dois, porque esses grupos cabem certinho em dez. Para grupos de três, não cabem. [pleased, lively voice] No fim, a pessoa que sobrou foi no carrinho seguinte, com outra turma. [upbeat, encouraging voice] Como você explicaria à Debinha por que terminar em dois não diz a sobra em grupos de três? [short pause] Teste o resto pelo tamanho do grupo.",
+      "cena": {
+        "clipe": "video-5-conferir",
+        "aula": 5,
+        "titulo": "Olho no raciocínio: o último algarismo",
+        "duracaoEstimadaS": 66,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "parque-de-diversoes",
+        "objetos": [
+          "carrinho-de-tres-lugares",
+          "balao-de-pensamento",
+          "bolinha-de-pessoa",
+          "arco-de-grupo",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "Na excursão ao parque de diversões, cada carrinho da montanha-russa leva três pessoas, e a turma tem vinte e dois alunos.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O último algarismo conta o que sobra em grupos de dez, e não de três.",
+            "plano": "detalhe",
+            "alvo": "grupos"
+          },
+          {
+            "ancora": "No fim, a pessoa que sobrou foi no carrinho seguinte, com outra turma.",
+            "plano": "conjunto",
+            "alvo": "balao"
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que terminar em dois não diz a sobra em grupos de três?",
+            "plano": "medio",
+            "alvo": "grupos"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na excursão ao parque de diversões, cada carrinho da montanha-russa leva três pessoas, e a turma tem vinte e dois alunos.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Plataforma da montanha-russa; Dedé e Debinha na fila, com a turma desenhada como silhuetas atrás; os carrinhos de três lugares parados. Helena à esquerda."
+          },
+          {
+            "ancora": "Na excursão ao parque de diversões, cada carrinho da montanha-russa leva três pessoas, e a turma tem vinte e dois alunos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na excursão ao parque de diversões, cada carrinho da montanha-russa leva três pessoas, e a turma tem vinte e dois alunos.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na excursão ao parque de diversões, cada carrinho da montanha-russa leva três pessoas, e a turma tem vinte e dois alunos.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha nem fez conta.",
+            "alvo": "balao",
+            "mecanismo": "aparecer",
+            "detalhe": "Um balão de pensamento sobre a Debinha: 22 termina em 2 → sobram 2."
+          },
+          {
+            "ancora": "A Debinha nem fez conta.",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A Debinha nem fez conta.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Vinte e dois termina em dois: sobram duas pessoas para o último carrinho.",
+            "alvo": "debinha-inventor",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Vinte e dois termina em dois: sobram duas pessoas para o último carrinho.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Onde está a falha nesse atalho?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Onde está a falha nesse atalho?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Onde está a falha nesse atalho?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O último algarismo conta o que sobra em grupos de dez, e não de três.",
+            "alvo": "grupos",
+            "mecanismo": "separar-juntar",
+            "detalhe": "22 bolinhas se arrumam em 7 grupos de 3 e 1 solta; embaixo, 22 = 3 × 7 + 1."
+          },
+          {
+            "ancora": "O atalho funciona para grupos de dez, de cinco e de dois, porque esses grupos cabem certinho em dez.",
+            "alvo": "dezena",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Uma dezena de bolinhas: separa-se em 2 grupos de 5 e em 5 grupos de 2, sem sobra; em grupos de 3, sobra 1."
+          },
+          {
+            "ancora": "No fim, a pessoa que sobrou foi no carrinho seguinte, com outra turma.",
+            "alvo": "balao",
+            "mecanismo": "troca-estado",
+            "detalhe": "Debinha ri e aponta o último carrinho, com um lugar ocupado e dois vazios; Dedé acena."
+          },
+          {
+            "ancora": "No fim, a pessoa que sobrou foi no carrinho seguinte, com outra turma.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "No fim, a pessoa que sobrou foi no carrinho seguinte, com outra turma.",
+            "alvo": "debinha-inventor",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "No fim, a pessoa que sobrou foi no carrinho seguinte, com outra turma.",
+            "alvo": "dede-inventor",
+            "pose": "comemorar"
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que terminar em dois não diz a sobra em grupos de três?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que terminar em dois não diz a sobra em grupos de três?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que terminar em dois não diz a sobra em grupos de três?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "as vinte e duas bolinhas em sete grupos de três e uma solta, com a conta ao lado, enquanto quem assiste explica em voz alta"
+      }
+    }
+  ]
+}

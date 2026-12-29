@@ -1,0 +1,362 @@
+{
+  "aula": 19,
+  "titulo": "Códigos e números escondidos",
+  "manifesto": "cursos/matematica-olimpica/19-codigos.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O clube de enigmas da escola deixou um desafio na bancada: uma balança reta, com três caixas iguais e quatro pesinhos de um lado, e vinte e cinco pesinhos do outro. [curious] Quantos pesinhos tem em cada caixa? [short pause] [confident, clear, unhurried voice] É só repartir os vinte e cinco pesinhos pelas três caixas. [thoughtful] Só que vinte e cinco em três não dá um número inteiro. E, assim, os quatro pesinhos soltos também seriam repartidos, como se estivessem dentro das caixas. [confident, clear, unhurried voice] A Debinha fez diferente: primeiro tire dos dois lados o que você já conhece, depois reparta o que sobrou. Saem quatro pesinhos de cada prato, e a balança continua reta: três caixas contra vinte e um. Repartindo vinte e um em três grupos iguais, dá sete em cada caixa. [pleased, lively voice] E a conferência é na balança do começo: sete, mais sete, mais sete, mais quatro dá vinte e cinco. Os dois pratos batem. [engaging, energetic, conversational voice] Dá para escrever o enigma com uma letra, o c, que guarda o lugar do número escondido em cada caixa: três c mais quatro é igual a vinte e cinco. [upbeat, encouraging voice] Com o dedo no ar, desenhe a balança e mostre o que sai de cada prato primeiro. [short pause] Saem quatro unidades de cada prato. O equilíbrio continua.",
+      "cena": {
+        "clipe": "video-19-ideia",
+        "aula": 19,
+        "titulo": "Tirar o que você já conhece",
+        "duracaoEstimadaS": 91,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "laboratorio-maker",
+        "objetos": [
+          "balanca-de-pratos",
+          "caixa-misteriosa",
+          "pesinho",
+          "quadro-de-investigacao",
+          "balao-de-pensamento",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "O clube de enigmas da escola deixou um desafio na bancada: uma balança reta, com três caixas iguais e quatro pesinhos de um lado, e vinte e cinco pesinhos do outro.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha fez diferente: primeiro tire dos dois lados o que você já conhece, depois reparta o que sobrou.",
+            "plano": "detalhe",
+            "alvo": "pratos"
+          },
+          {
+            "ancora": "Com o dedo no ar, desenhe a balança e mostre o que sai de cada prato primeiro.",
+            "plano": "conjunto",
+            "alvo": "pratos"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O clube de enigmas da escola deixou um desafio na bancada: uma balança reta, com três caixas iguais e quatro pesinhos de um lado, e vinte e cinco pesinhos do outro.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Laboratório maker; na bancada, uma balança de pratos reta: à esquerda, 3 caixas fechadas iguais e 4 pesinhos; à direita, 25 pesinhos. Dedé e Debinha olhando. Helena à esquerda."
+          },
+          {
+            "ancora": "O clube de enigmas da escola deixou um desafio na bancada: uma balança reta, com três caixas iguais e quatro pesinhos de um lado, e vinte e cinco pesinhos do outro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O clube de enigmas da escola deixou um desafio na bancada: uma balança reta, com três caixas iguais e quatro pesinhos de um lado, e vinte e cinco pesinhos do outro.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O clube de enigmas da escola deixou um desafio na bancada: uma balança reta, com três caixas iguais e quatro pesinhos de um lado, e vinte e cinco pesinhos do outro.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quantos pesinhos tem em cada caixa?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantos pesinhos tem em cada caixa?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Quantos pesinhos tem em cada caixa?",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "É só repartir os vinte e cinco pesinhos pelas três caixas.",
+            "alvo": "dede-inventor",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé fala, apontando os pratos; um balão de pensamento sobre ele com 25 ÷ 3; nada mais se mexe."
+          },
+          {
+            "ancora": "É só repartir os vinte e cinco pesinhos pelas três caixas.",
+            "alvo": "dede-inventor",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "É só repartir os vinte e cinco pesinhos pelas três caixas.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Só que vinte e cinco em três não dá um número inteiro.",
+            "alvo": "pesinhos-soltos",
+            "mecanismo": "contorno",
+            "detalhe": "Os 4 pesinhos soltos piscam no prato."
+          },
+          {
+            "ancora": "Só que vinte e cinco em três não dá um número inteiro.",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Só que vinte e cinco em três não dá um número inteiro.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha fez diferente: primeiro tire dos dois lados o que você já conhece, depois reparta o que sobrou.",
+            "alvo": "pratos",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Quatro pesinhos saem da esquerda e quatro da direita, juntos; a balança continua reta: 3 caixas contra 21."
+          },
+          {
+            "ancora": "Repartindo vinte e um em três grupos iguais, dá sete em cada caixa.",
+            "alvo": "grupos",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Os 21 pesinhos se separam em três grupos de 7, um embaixo de cada caixa."
+          },
+          {
+            "ancora": "E a conferência é na balança do começo: sete, mais sete, mais sete, mais quatro dá vinte e cinco.",
+            "alvo": "balanca",
+            "mecanismo": "troca-estado",
+            "detalhe": "Cada caixa se abre e mostra 7 pesinhos; com os 4 soltos, são 25 contra 25, e a balança fica reta."
+          },
+          {
+            "ancora": "Dá para escrever o enigma com uma letra, o c, que guarda o lugar do número escondido em cada caixa: três c mais quatro é igual a vinte e cinco.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da balança, 3c + 4 = 25; uma seta liga o c a uma das caixas e o 4 aos pesinhos soltos."
+          },
+          {
+            "ancora": "Com o dedo no ar, desenhe a balança e mostre o que sai de cada prato primeiro.",
+            "alvo": "pratos",
+            "mecanismo": "contorno",
+            "detalhe": "A balança do começo de volta, com as caixas fechadas, parada."
+          },
+          {
+            "ancora": "Com o dedo no ar, desenhe a balança e mostre o que sai de cada prato primeiro.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Com o dedo no ar, desenhe a balança e mostre o que sai de cada prato primeiro.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Com o dedo no ar, desenhe a balança e mostre o que sai de cada prato primeiro.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a balança reta com as três caixas e os quatro pesinhos contra vinte e cinco, e a escrita 3c + 4 = 25 embaixo, enquanto quem assiste desenha a balança no ar"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O clube mandou para a Debinha uma mensagem cifrada com três pistas. Coração mais coração vale doze. Coração mais sol vale dez. E sol mais sol mais coração vale catorze. [engaging, energetic, conversational voice] A Debinha chutou os dois de uma vez: cinco e cinco. Deu certo na segunda pista, mas na primeira deu dez, e não doze. O Dedé começou pela primeira pista, que tem um símbolo só: dois corações valem doze, então cada coração vale seis. [curious] E o sol, quanto vale? [short pause] [confident, clear, unhurried voice] Na segunda pista, coração mais sol vale dez. Com o coração valendo seis, sobram quatro para o sol. [curious] Se já passou na segunda pista, precisa mesmo conferir a terceira? [confident, clear, unhurried voice] Precisa, Zappy: o chute da Debinha também passou numa pista só. Quatro, mais quatro, mais seis dá catorze. [pleased, lively voice] O chute pode até acertar uma pista por sorte. Por isso, comece pela pista que tem um símbolo só e confira os valores em todas as pistas.\n\n[engaging, energetic, conversational voice] Uma máquina aceita vários valores para x. Uma igualdade pode pedir só aquele que equilibra os pratos. Aplique a mesma transformação nos dois lados.\n\n[upbeat, encouraging voice] Agora é a sua vez, com a balança. O plano tem três passos: tirar o nove, repartir e conferir. [engaging, energetic, conversational voice] As duas peças são iguais, e com nove cubinhos elas equilibram dezessete. [curious] Antes de tirar qualquer cubinho, aposte: cada peça vale mais ou menos que nove? [short pause] [upbeat, encouraging voice] Retire os cubinhos dos dois pratos e confira.",
+      "cena": {
+        "clipe": "video-19-aplicar",
+        "aula": 19,
+        "titulo": "Começar pela pista mais simples",
+        "duracaoEstimadaS": 102,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "quarto-da-debinha-inventor",
+        "objetos": [
+          "mensagem-cifrada",
+          "simbolo-coracao",
+          "simbolo-sol",
+          "tabela-de-chutes",
+          "cartao-do-plano",
+          "balanca-do-jogo",
+          "cubinho",
+          "computador-iv-2-19-3"
+        ],
+        "planos": [
+          {
+            "ancora": "O clube mandou para a Debinha uma mensagem cifrada com três pistas.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha chutou os dois de uma vez: cinco e cinco.",
+            "plano": "comparacao",
+            "alvo": "tabela-da-debinha"
+          },
+          {
+            "ancora": "Se já passou na segunda pista, precisa mesmo conferir a terceira?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Precisa, Zappy: o chute da Debinha também passou numa pista só.",
+            "plano": "comparacao",
+            "alvo": "contas-do-dede"
+          },
+          {
+            "ancora": "Uma máquina aceita vários valores para x",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-19-3"
+          },
+          {
+            "ancora": "Agora é a sua vez, com a balança.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "As duas peças são iguais, e com nove cubinhos elas equilibram dezessete.",
+            "plano": "conjunto",
+            "alvo": "balanca-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O clube mandou para a Debinha uma mensagem cifrada com três pistas.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha; ela e o Dedé diante do notebook com a mensagem; as três pistas aparecem uma de cada vez, com os desenhos do coração e do sol. Helena à esquerda."
+          },
+          {
+            "ancora": "O clube mandou para a Debinha uma mensagem cifrada com três pistas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O clube mandou para a Debinha uma mensagem cifrada com três pistas.",
+            "alvo": "debinha-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O clube mandou para a Debinha uma mensagem cifrada com três pistas.",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha chutou os dois de uma vez: cinco e cinco.",
+            "alvo": "tabela-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a tabela de chutes da Debinha: coração 5, sol 5; a pista 2 com um sinal de certo e a pista 1 com um X."
+          },
+          {
+            "ancora": "O Dedé começou pela primeira pista, que tem um símbolo só: dois corações valem doze, então cada coração vale seis.",
+            "alvo": "contas-do-dede",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Na metade direita, na mesma altura: dois corações = 12 e, embaixo, um coração = 6."
+          },
+          {
+            "ancora": "E o sol, quanto vale?",
+            "alvo": "pista-2",
+            "mecanismo": "contorno",
+            "detalhe": "Nada se mexe; a pista 2 pulsa."
+          },
+          {
+            "ancora": "E o sol, quanto vale?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Na segunda pista, coração mais sol vale dez.",
+            "alvo": "contas-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, sol = 4."
+          },
+          {
+            "ancora": "Se já passou na segunda pista, precisa mesmo conferir a terceira?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Se já passou na segunda pista, precisa mesmo conferir a terceira?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Precisa, Zappy: o chute da Debinha também passou numa pista só.",
+            "alvo": "contas-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "A pista 3 acende com 4 + 4 + 6 = 14 e um sinal de certo."
+          },
+          {
+            "ancora": "Precisa, Zappy: o chute da Debinha também passou numa pista só.",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "O chute pode até acertar uma pista por sorte.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "As duas metades lado a lado: a tabela de chutes com um X e as contas do Dedé com três sinais de certo."
+          },
+          {
+            "ancora": "Uma máquina aceita vários valores para x",
+            "alvo": "computador-iv-2-19-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar Uma letra, dois papéis. Demonstrar com outros dados. Uma máquina aceita vários valores para x. Uma igualdade pode pedir só aquele que equilibra os pratos. Aplique a mesma transformação nos dois lados. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez, com a balança.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 19; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tirar o 9”, “Repartir”, “Conferir”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com a balança.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "As duas peças são iguais, e com nove cubinhos elas equilibram dezessete.",
+            "alvo": "balanca-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a balança reta com as duas peças iguais e nove cubinhos de um lado, dezessete do outro."
+          },
+          {
+            "ancora": "As duas peças são iguais, e com nove cubinhos elas equilibram dezessete.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de tirar qualquer cubinho, aposte: cada peça vale mais ou menos que nove?",
+            "alvo": "balanca-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum cubinho sai."
+          },
+          {
+            "ancora": "Antes de tirar qualquer cubinho, aposte: cada peça vale mais ou menos que nove?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a balança do jogo reta, com as duas peças iguais e nove cubinhos de um lado e dezessete do outro, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    }
+  ]
+}

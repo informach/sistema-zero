@@ -1,0 +1,332 @@
+{
+  "aula": 26,
+  "titulo": "Dos triângulos aos ângulos do polígono",
+  "manifesto": "cursos/matematica-olimpica/26-poligonos.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O Dedé está desenhando o emblema da guilda do jogo dele, e o emblema tem dez lados: é um decágono. [engaging, energetic, conversational voice] Ele quer saber quanto somam os dez ângulos de dentro do emblema, sem medir um por um. Lembra do pentágono? De um canto, as diagonais cortam o polígono em triângulos, e cada triângulo soma cento e oitenta graus. [confident, clear, unhurried voice] Aposto que cada lado faz um triângulo, então são dez. [curious] Você concorda? [short pause] [confident, clear, unhurried voice] O teste é traçar. Do canto amarelo saem diagonais para todos os cantos que não são vizinhos dele, e aparecem oito triângulos. [pleased, lively voice] Oito triângulos de cento e oitenta graus: oito vezes cento e oitenta, mil quatrocentos e quarenta graus. Os ângulos dos triângulos juntos cobrem exatamente os ângulos do emblema. [thoughtful] Só cuidado: cento e oitenta graus é a soma de um triângulo inteiro, e não o tamanho de um canto do emblema. [upbeat, encouraging voice] Com o dedo na tela, conte os triângulos que saem do canto amarelo e diga quantos são. [short pause] De um canto do decágono, são oito triângulos.",
+      "cena": {
+        "clipe": "video-26-ideia",
+        "aula": 26,
+        "titulo": "Triângulos a partir de um canto",
+        "duracaoEstimadaS": 76,
+        "elenco": ["helena", "dede-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor"
+        },
+        "cenario": "quarto-do-dede-inventor",
+        "objetos": [
+          "notebook",
+          "emblema-da-guilda",
+          "decagono",
+          "canto-amarelo",
+          "diagonal",
+          "arco-de-angulo",
+          "numeral-grande",
+          "quadro-de-investigacao"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé está desenhando o emblema da guilda do jogo dele, e o emblema tem dez lados: é um decágono.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele quer saber quanto somam os dez ângulos de dentro do emblema, sem medir um por um.",
+            "plano": "detalhe",
+            "alvo": "angulos"
+          },
+          {
+            "ancora": "Só cuidado: cento e oitenta graus é a soma de um triângulo inteiro, e não o tamanho de um canto do emblema.",
+            "plano": "medio",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Com o dedo na tela, conte os triângulos que saem do canto amarelo e diga quantos são.",
+            "plano": "detalhe",
+            "alvo": "triangulos"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé está desenhando o emblema da guilda do jogo dele, e o emblema tem dez lados: é um decágono.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; no notebook, o emblema azul-marinho de dez lados, grande, com uma estrela amarela no centro. Helena à esquerda."
+          },
+          {
+            "ancora": "O Dedé está desenhando o emblema da guilda do jogo dele, e o emblema tem dez lados: é um decágono.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé está desenhando o emblema da guilda do jogo dele, e o emblema tem dez lados: é um decágono.",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ele quer saber quanto somam os dez ângulos de dentro do emblema, sem medir um por um.",
+            "alvo": "angulos",
+            "mecanismo": "contorno",
+            "detalhe": "O decágono sozinho, com um arco pequeno em cada canto; na área Problema do quadro de investigação, “soma dos 10 ângulos”."
+          },
+          {
+            "ancora": "Lembra do pentágono?",
+            "alvo": "canto-amarelo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Um canto do decágono fica amarelo."
+          },
+          {
+            "ancora": "Aposto que cada lado faz um triângulo, então são dez.",
+            "alvo": "dede-inventor",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé fala, olhando o emblema; na área Hipótese aparece “10 lados → 10 triângulos?”; nada mais se mexe."
+          },
+          {
+            "ancora": "Aposto que cada lado faz um triângulo, então são dez.",
+            "alvo": "dede-inventor",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Você concorda?",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O decágono e a hipótese parados."
+          },
+          {
+            "ancora": "Você concorda?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Você concorda?",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O teste é traçar.",
+            "alvo": "triangulos",
+            "mecanismo": "contar",
+            "detalhe": "Do canto amarelo saem sete diagonais, uma de cada vez; os oito triângulos ganham cores diferentes e um número cada, de 1 a 8."
+          },
+          {
+            "ancora": "Oito triângulos de cento e oitenta graus: oito vezes cento e oitenta, mil quatrocentos e quarenta graus.",
+            "alvo": "conta",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo, 8 × 180° = 1440°; os arcos dos cantos do decágono acendem, cobertos pelos ângulos dos triângulos."
+          },
+          {
+            "ancora": "Só cuidado: cento e oitenta graus é a soma de um triângulo inteiro, e não o tamanho de um canto do emblema.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena de volta; ao lado, um triângulo com os três arcos juntos numa meia volta e, separado, um canto do emblema com um arco menor."
+          },
+          {
+            "ancora": "Só cuidado: cento e oitenta graus é a soma de um triângulo inteiro, e não o tamanho de um canto do emblema.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Só cuidado: cento e oitenta graus é a soma de um triângulo inteiro, e não o tamanho de um canto do emblema.",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Com o dedo na tela, conte os triângulos que saem do canto amarelo e diga quantos são.",
+            "alvo": "triangulos",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao decágono com as diagonais e os oito triângulos coloridos, parado."
+          },
+          {
+            "ancora": "Com o dedo na tela, conte os triângulos que saem do canto amarelo e diga quantos são.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o decágono com as diagonais do canto amarelo e os oito triângulos coloridos, parados, enquanto quem assiste conta os triângulos com o dedo"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na aula, a Debinha e o Dedé juntaram tudo o que já tinham traçado numa tabela: o número de lados e o número de triângulos de um canto. [engaging, energetic, conversational voice] Quatro lados, dois triângulos. Cinco lados, três. Seis lados, quatro. Oito lados, seis. Dez lados, oito. O Dedé olhou a tabela e viu um padrão: os triângulos são sempre dois a menos que os lados. [curious] Cinco casos deram certo. Isso prova que o padrão vale para qualquer polígono? [short pause] [confident, clear, unhurried voice] A Debinha procurou o porquê no desenho. Cada triângulo tem, do lado de lá do canto amarelo, um lado do polígono só dele. Os dois lados que encostam no canto não ganham triângulo próprio, por isso sobram os outros. [pleased, lively voice] A tabela do Dedé mostrou o padrão, e o desenho da Debinha explicou por que ele vale sempre. Uma hipótese vira certeza quando ganha uma justificativa.\n\n[engaging, energetic, conversational voice] Trace a base. Abra o compasso no tamanho do segundo lado e faça um arco a partir da esquerda. Repita da direita com o terceiro lado. Onde os arcos se cruzam temos um vértice. Desenhe um lado e gire sempre o mesmo ângulo externo. Para fechar uma volta simples, distribuo trezentos e sessenta graus entre os lados.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: as diagonais de um canto, contar os triângulos e cento e oitenta para cada um. [engaging, energetic, conversational voice] O polígono tem oito lados, e um dos cantos é amarelo. [curious] Antes de traçar, aposte: quantos triângulos vão sair do canto amarelo? [short pause] [upbeat, encouraging voice] Trace as diagonais e conte os triângulos.",
+      "cena": {
+        "clipe": "video-26-aplicar",
+        "aula": 26,
+        "titulo": "A tabela e o porquê",
+        "duracaoEstimadaS": 112,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-escola",
+          "debinha-inventor": "debinha-inventor-escola"
+        },
+        "cenario": "sala-de-aula-fundamental",
+        "objetos": [
+          "quadro-branco",
+          "tabela-de-poligonos",
+          "quadrilatero",
+          "pentagono",
+          "hexagono",
+          "octogono",
+          "decagono",
+          "diagonal",
+          "cartao-do-plano",
+          "poligono-do-jogo",
+          "computador-iv-2-26-3",
+          "computador-iv-2-26-4"
+        ],
+        "planos": [
+          {
+            "ancora": "Na aula, a Debinha e o Dedé juntaram tudo o que já tinham traçado numa tabela: o número de lados e o número de triângulos de um canto.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Quatro lados, dois triângulos.",
+            "plano": "detalhe",
+            "alvo": "tabela"
+          },
+          {
+            "ancora": "O Dedé olhou a tabela e viu um padrão: os triângulos são sempre dois a menos que os lados.",
+            "plano": "comparacao",
+            "alvo": "tabela"
+          },
+          {
+            "ancora": "Trace a base",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-26-3"
+          },
+          {
+            "ancora": "Desenhe um lado e gire sempre o mesmo ângulo externo",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-26-4"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O polígono tem oito lados, e um dos cantos é amarelo.",
+            "plano": "conjunto",
+            "alvo": "poligono-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na aula, a Debinha e o Dedé juntaram tudo o que já tinham traçado numa tabela: o número de lados e o número de triângulos de um canto.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do 6º ano; Debinha e Dedé de uniforme diante do quadro branco. Helena à esquerda."
+          },
+          {
+            "ancora": "Na aula, a Debinha e o Dedé juntaram tudo o que já tinham traçado numa tabela: o número de lados e o número de triângulos de um canto.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na aula, a Debinha e o Dedé juntaram tudo o que já tinham traçado numa tabela: o número de lados e o número de triângulos de um canto.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na aula, a Debinha e o Dedé juntaram tudo o que já tinham traçado numa tabela: o número de lados e o número de triângulos de um canto.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quatro lados, dois triângulos.",
+            "alvo": "tabela",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma tabela de duas colunas, lados e triângulos, cresce linha a linha: 4 e 2, 5 e 3, 6 e 4, 8 e 6, 10 e 8; ao lado de cada linha, o polígono pequeno com as diagonais de um canto."
+          },
+          {
+            "ancora": "O Dedé olhou a tabela e viu um padrão: os triângulos são sempre dois a menos que os lados.",
+            "alvo": "tabela",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a tabela com uma seta “− 2” ao lado de cada linha."
+          },
+          {
+            "ancora": "Cinco casos deram certo. Isso prova que o padrão vale para qualquer polígono?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A Debinha procurou o porquê no desenho.",
+            "alvo": "hexagono",
+            "mecanismo": "contorno",
+            "detalhe": "Na metade direita, o hexágono grande: cada lado longe do canto amarelo acende junto com o seu triângulo; os dois lados que encostam no canto ficam cinza."
+          },
+          {
+            "ancora": "A tabela do Dedé mostrou o padrão, e o desenho da Debinha explicou por que ele vale sempre.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "As duas metades acesas juntas; embaixo, “lados − 2 = triângulos”."
+          },
+          {
+            "ancora": "Trace a base",
+            "alvo": "computador-iv-2-26-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar Compasso de duas pontas. Demonstrar com outros dados. Trace a base. Abra o compasso no tamanho do segundo lado e faça um arco a partir da esquerda. Repita da direita com o terceiro lado. Onde os arcos se cruzam temos um vértice. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Desenhe um lado e gire sempre o mesmo ângulo externo",
+            "alvo": "computador-iv-2-26-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar O giro que fecha. Demonstrar com outros dados. Desenhe um lado e gire sempre o mesmo ângulo externo. Para fechar uma volta simples, distribuo trezentos e sessenta graus entre os lados. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 26; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Diagonais de um canto”, “Contar triângulos”, “180 cada”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O polígono tem oito lados, e um dos cantos é amarelo.",
+            "alvo": "poligono-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o polígono de oito lados com o canto amarelo, sem nenhuma diagonal."
+          },
+          {
+            "ancora": "O polígono tem oito lados, e um dos cantos é amarelo.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de traçar, aposte: quantos triângulos vão sair do canto amarelo?",
+            "alvo": "poligono-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma diagonal aparece."
+          },
+          {
+            "ancora": "Antes de traçar, aposte: quantos triângulos vão sair do canto amarelo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o polígono de oito lados do jogo com o canto amarelo marcado, sem nenhuma diagonal, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    }
+  ]
+}

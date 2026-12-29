@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/11-porcentagem-n2.roteiro.md
 
 ## Clipe video-11-ideia · Por cento de quê?
 
-Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-do-gremio` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
+Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-do-gremio` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arq
 
 ## Clipe video-11-conferir · Revisão com critério: a base do segundo mês
 
-Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Debinha Arquiteto, Dedé Arquiteto · Cenário: `horta-comunitaria` · Figurino: Helena `helena-aula`, Debinha Arquiteto `debinha-arquiteto`, Dedé Arquiteto `dede-arquiteto`
+Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Debinha Arquiteto, Dedé Arquiteto · Cenário: `horta-comunitaria` · Figurino: Helena `helena-aula`, Debinha Arquiteto `debinha-arquiteto`, Dedé Arquiteto `dede-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

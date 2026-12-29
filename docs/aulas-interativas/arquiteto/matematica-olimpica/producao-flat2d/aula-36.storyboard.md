@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/36-trocas-posicionais.roteir
 
 ## Clipe video-36-ideia · A troca que desce em cadeia
 
-Duração estimada: 107 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto, Zappy · Cenário: `sala-do-gremio` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
+Duração estimada: 109 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto, Zappy · Cenário: `sala-do-gremio` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

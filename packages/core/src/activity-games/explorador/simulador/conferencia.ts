@@ -81,6 +81,15 @@ export function fatos(c: SimConfig, s: Machine): Record<string, string> {
     v[`em:${f.origin}:${lugar}`] = 'sim'
     v[`tem:${norm(f.name).replaceAll(' ', '-')}:${lugar}`] = 'sim'
     v[`nome:${f.id}`] = f.name
+    if (
+      f.origin !== f.id &&
+      lugar === 'pc' &&
+      v[`reaberta:${f.id}`] === f.name &&
+      s.files.some(
+        (o) => o.id === f.origin && o.body === f.body && o.folder === 'nuvem' && o.name !== f.name,
+      )
+    )
+      v[`revisao:${f.origin}`] = f.name
     if (f.versions) v[`versao:${f.origin}`] ??= f.versions[0]?.id ?? ''
     // As chaves das missões que comparam pelo conteúdo do arquivo.
     const conhecida = pastas.find((p) => p.id === f.folder)
@@ -195,12 +204,14 @@ export function oQueFalta(
   const v = fatos(c, s)
   if (!c.steps && c.model === 'temperatura' && c.labels.some((_, i) => !v[`linha:${i}`]))
     return { hint: 'Abra todos os dias e compare a diferença entre a mínima e a máxima.' }
+  if (c.flow?.entradas.some((_, i) => v[`resultado:${i}`] === undefined))
+    return { hint: 'Teste o programa com cada entrada e observe os resultados.' }
   const falta = rules.find((r) => !r.accept.some((vale) => confere(r.key, vale, v[r.key])))
   // A rodada é obrigatória mesmo em uma missão com outras ações e perguntas.
-  if (!falta && c.workshop && v.oficina !== 'sim')
+  if (!falta && typeof c.workshop === 'object' && v.oficina !== 'sim')
     return { key: 'oficina', hint: 'Complete a rodada da Oficina de Ideias e volte à atividade.' }
   if (!falta && c.typing && v.digitou !== 'sim')
-    return { key: 'digitou', hint: 'Complete a rodada de digitação e volte à atividade.' }
+    return { key: 'digitou', hint: 'Digite o texto até a última letra.' }
   if (!falta) return undefined
   const tem = v[falta.key]
   const engano = falta.when?.find((w) => confere(falta.key, w.is, tem))

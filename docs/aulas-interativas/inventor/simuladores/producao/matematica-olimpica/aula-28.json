@@ -1,0 +1,356 @@
+{
+  "aula": 28,
+  "titulo": "Como desfazer as operações da máquina?",
+  "manifesto": "cursos/matematica-olimpica/28-algoritmos.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No jogo do Dedé, um poder faz duas coisas com os pontos: primeiro multiplica por três e depois dá um bônus de quatro. [engaging, energetic, conversational voice] Depois do poder, o placar marcou vinte e cinco. [curious] Com quantos pontos o Dedé estava antes do poder? [short pause] [confident, clear, unhurried voice] Para voltar, desfaça cada passo. Desfazer somar quatro é tirar quatro, e desfazer multiplicar por três é dividir por três: é a operação inversa. [interested, animated voice] E a ordem importa. O bônus foi o último passo, então ele sai primeiro: vinte e cinco menos quatro, vinte e um; vinte e um dividido por três, sete. [pleased, lively voice] Ou seja, desfazer é usar a operação inversa, do último passo para o primeiro. [engaging, energetic, conversational voice] É como tirar a meia e o tênis: quem calçou a meia e depois o tênis tira primeiro o tênis. [confident, clear, unhurried voice] Para ter certeza, confira voltando pela máquina: sete vezes três, vinte e um, mais quatro, vinte e cinco. [upbeat, encouraging voice] Explique do seu jeito por que o bônus de quatro precisa sair antes da divisão por três. [short pause] O bônus entrou por último. Por isso sai primeiro.",
+      "cena": {
+        "clipe": "video-28-ideia",
+        "aula": 28,
+        "titulo": "Do último passo para o primeiro",
+        "duracaoEstimadaS": 78,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "sala-de-estar-com-tv",
+        "objetos": [
+          "televisao",
+          "controle-de-videogame",
+          "placar-do-jogo",
+          "maquina-de-dois-passos",
+          "quadro-de-investigacao",
+          "numeral-grande",
+          "analogia-meia-e-tenis"
+        ],
+        "planos": [
+          {
+            "ancora": "No jogo do Dedé, um poder faz duas coisas com os pontos: primeiro multiplica por três e depois dá um bônus de quatro.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Depois do poder, o placar marcou vinte e cinco.",
+            "plano": "detalhe",
+            "alvo": "maquina"
+          },
+          {
+            "ancora": "Ou seja, desfazer é usar a operação inversa, do último passo para o primeiro.",
+            "plano": "medio",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "É como tirar a meia e o tênis: quem calçou a meia e depois o tênis tira primeiro o tênis.",
+            "plano": "proximo",
+            "alvo": "quadro-analogia",
+            "transicao": "corte"
+          },
+          {
+            "ancora": "Para ter certeza, confira voltando pela máquina: sete vezes três, vinte e um, mais quatro, vinte e cinco.",
+            "plano": "detalhe",
+            "alvo": "maquina",
+            "transicao": "corte"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No jogo do Dedé, um poder faz duas coisas com os pontos: primeiro multiplica por três e depois dá um bônus de quatro.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de estar; Dedé e Debinha no sofá, de controle na mão; na televisão, um poder brilhando com “× 3” e “+ 4”. Helena à esquerda."
+          },
+          {
+            "ancora": "No jogo do Dedé, um poder faz duas coisas com os pontos: primeiro multiplica por três e depois dá um bônus de quatro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No jogo do Dedé, um poder faz duas coisas com os pontos: primeiro multiplica por três e depois dá um bônus de quatro.",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No jogo do Dedé, um poder faz duas coisas com os pontos: primeiro multiplica por três e depois dá um bônus de quatro.",
+            "alvo": "debinha-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Depois do poder, o placar marcou vinte e cinco.",
+            "alvo": "maquina",
+            "mecanismo": "aparecer",
+            "detalhe": "O placar grande: 25; ao lado, a máquina desenhada com dois passos, × 3 e + 4, e uma entrada vazia com um ponto de interrogação."
+          },
+          {
+            "ancora": "Com quantos pontos o Dedé estava antes do poder?",
+            "alvo": "entrada",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a entrada vazia pulsa."
+          },
+          {
+            "ancora": "Com quantos pontos o Dedé estava antes do poder?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Para voltar, desfaça cada passo.",
+            "alvo": "setas-de-volta",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo de cada passo da máquina aparece uma seta de volta: “− 4” sob o “+ 4” e “÷ 3” sob o “× 3”."
+          },
+          {
+            "ancora": "E a ordem importa.",
+            "alvo": "setas-de-volta",
+            "mecanismo": "trajeto",
+            "detalhe": "O 25 anda pelas setas de volta, da direita para a esquerda: vira 21 e depois 7, que entra na caixa da entrada."
+          },
+          {
+            "ancora": "Ou seja, desfazer é usar a operação inversa, do último passo para o primeiro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Ou seja, desfazer é usar a operação inversa, do último passo para o primeiro.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ou seja, desfazer é usar a operação inversa, do último passo para o primeiro.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "É como tirar a meia e o tênis: quem calçou a meia e depois o tênis tira primeiro o tênis.",
+            "alvo": "quadro-analogia",
+            "mecanismo": "analogia",
+            "detalhe": "Desenho de 2 a 3 s no mesmo traço: um pé calça a meia e depois o tênis; em seguida, o tênis sai primeiro e a meia depois."
+          },
+          {
+            "ancora": "É como tirar a meia e o tênis: quem calçou a meia e depois o tênis tira primeiro o tênis.",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Para ter certeza, confira voltando pela máquina: sete vezes três, vinte e um, mais quatro, vinte e cinco.",
+            "alvo": "maquina",
+            "mecanismo": "trajeto",
+            "detalhe": "O 7 passa pela máquina para a frente: vira 21 e depois 25, igual ao placar."
+          },
+          {
+            "ancora": "Explique do seu jeito por que o bônus de quatro precisa sair antes da divisão por três.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a máquina desenhada com as setas de volta, menos quatro e dividir por três, e a conferência até vinte e cinco, paradas, enquanto quem assiste diz por que a ordem importa"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No laboratório, o desafio do quadro era uma máquina que soma dois e depois multiplica por quatro. A saída foi trinta e seis. [confident, clear, unhurried voice] Deixa comigo: desfaço na mesma ordem, primeiro o dois, depois o quatro. [thoughtful] Trinta e seis menos dois, trinta e quatro, dividido por quatro, oito e meio. [engaging, energetic, conversational voice] O Dedé fez uma tabela testando entradas: seis dá trinta e dois, sete dá trinta e seis. [curious] As duas respostas não batem. Como saber qual está certa? [short pause] [reassuring, encouraging voice] Confira voltando pela máquina. Oito e meio mais dois, dez e meio, vezes quatro, quarenta e dois: não é trinta e seis. A Debinha desfez o primeiro passo antes do último. [confident, clear, unhurried voice] Ela refez do último para o primeiro: trinta e seis dividido por quatro, nove; nove menos dois, sete. Agora as duas estratégias concordam. [pleased, lively voice] A tabela do Dedé acha a entrada testando, mas fica longa quando os números crescem. Desfazer vai direto, desde que a ordem esteja certa.\n\n[engaging, energetic, conversational voice] A última operação da ida vira a primeira na volta. Se a máquina somou três no fim, começo a volta tirando três.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: desfazer o último, desfazer o primeiro e conferir. [engaging, energetic, conversational voice] A máquina dobra e depois soma cinco. Saiu dezessete. [curious] Qual era a entrada? [short pause] [upbeat, encouraging voice] Desfaça a última operação e siga de trás para a frente.",
+      "cena": {
+        "clipe": "video-28-aplicar",
+        "aula": 28,
+        "titulo": "Testar entradas ou desfazer",
+        "duracaoEstimadaS": 98,
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "laboratorio-maker",
+        "objetos": [
+          "maquina-de-dois-passos",
+          "tabela-de-entradas",
+          "folha-de-contas",
+          "cartao-do-plano",
+          "maquina-do-jogo",
+          "computador-iv-2-28-3"
+        ],
+        "planos": [
+          {
+            "ancora": "No laboratório, o desafio do quadro era uma máquina que soma dois e depois multiplica por quatro.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Deixa comigo: desfaço na mesma ordem, primeiro o dois, depois o quatro.",
+            "plano": "comparacao",
+            "alvo": "debinha-inventor"
+          },
+          {
+            "ancora": "A tabela do Dedé acha a entrada testando, mas fica longa quando os números crescem.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A última operação da ida vira a primeira na volta",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-28-3"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "A máquina dobra e depois soma cinco.",
+            "plano": "conjunto",
+            "alvo": "maquina-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No laboratório, o desafio do quadro era uma máquina que soma dois e depois multiplica por quatro.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada do laboratório; no quadro, a máquina com “+ 2” e “× 4” e a saída 36; Debinha e Dedé de frente para ela. Helena à esquerda."
+          },
+          {
+            "ancora": "No laboratório, o desafio do quadro era uma máquina que soma dois e depois multiplica por quatro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No laboratório, o desafio do quadro era uma máquina que soma dois e depois multiplica por quatro.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No laboratório, o desafio do quadro era uma máquina que soma dois e depois multiplica por quatro.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Deixa comigo: desfaço na mesma ordem, primeiro o dois, depois o quatro.",
+            "alvo": "debinha-inventor",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Deixa comigo: desfaço na mesma ordem, primeiro o dois, depois o quatro.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Trinta e seis menos dois, trinta e quatro, dividido por quatro, oito e meio.",
+            "alvo": "contas-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a folha da Debinha: 36 − 2 = 34 e 34 ÷ 4 = 8,5."
+          },
+          {
+            "ancora": "Trinta e seis menos dois, trinta e quatro, dividido por quatro, oito e meio.",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O Dedé fez uma tabela testando entradas: seis dá trinta e dois, sete dá trinta e seis.",
+            "alvo": "tabela-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura, a tabela do Dedé: entrada 6 → 32, entrada 7 → 36, com um visto."
+          },
+          {
+            "ancora": "As duas respostas não batem. Como saber qual está certa?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Confira voltando pela máquina.",
+            "alvo": "contas-da-debinha",
+            "mecanismo": "trajeto",
+            "detalhe": "O 8,5 passa pela máquina para a frente e sai 42; o 42 fica com um contorno cinza ao lado do 36."
+          },
+          {
+            "ancora": "Ela refez do último para o primeiro: trinta e seis dividido por quatro, nove; nove menos dois, sete.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na folha da Debinha, 36 ÷ 4 = 9 e 9 − 2 = 7; o 7 acende nas duas metades."
+          },
+          {
+            "ancora": "Ela refez do último para o primeiro: trinta e seis dividido por quatro, nove; nove menos dois, sete.",
+            "alvo": "debinha-inventor",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "Ela refez do último para o primeiro: trinta e seis dividido por quatro, nove; nove menos dois, sete.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A tabela do Dedé acha a entrada testando, mas fica longa quando os números crescem.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A tabela do Dedé acha a entrada testando, mas fica longa quando os números crescem.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A tabela do Dedé acha a entrada testando, mas fica longa quando os números crescem.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A última operação da ida vira a primeira na volta",
+            "alvo": "computador-iv-2-28-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Fluxograma na mesa do Inventor. Mostrar Máquina ao contrário. Demonstrar com outros dados. A última operação da ida vira a primeira na volta. Se a máquina somou três no fim, começo a volta tirando três. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 28; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Desfazer o último”, “Desfazer o primeiro”, “Conferir”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A máquina dobra e depois soma cinco.",
+            "alvo": "maquina-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a máquina com os dois passos, a saída 17 e a entrada vazia."
+          },
+          {
+            "ancora": "A máquina dobra e depois soma cinco.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Qual era a entrada?",
+            "alvo": "maquina-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A entrada vazia pulsa; nada se desfaz."
+          },
+          {
+            "ancora": "Qual era a entrada?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a máquina do jogo com a saída 17 e a entrada vazia, com o cartão do plano ao lado: a pergunta fica com quem assiste"
+      }
+    }
+  ]
+}

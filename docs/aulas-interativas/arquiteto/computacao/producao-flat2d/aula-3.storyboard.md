@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-3.md). V
 
 ## Clipe computacao-arquiteto-a03-p01 · A regra que chama a si mesma
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cenário: `sala-de-projetos`
+Duração estimada: 73 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cenário: `sala-de-projetos`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,7 +20,8 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cená
 | 8 | “Com nível 2, quantos triângulos aparecem?” | detalhe | A regra e uma área de desenho vazia com a etiqueta "nível 2"; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | executar um caso pequeno |
 | 9 | “Quatro: o grande e os três do nível 1.” | detalhe | O triângulo grande aparece e, em seguida, os três do nível 1, cada um acendendo na contagem; os cantos do nível zero ficam vazios. | Helena `contar-dedos` | regra | confirmar o aquecimento |
 | 10 | “E se cada chamada recebesse o mesmo nível,” | comparação | Lado a lado: a regra com "nível menos 1" e a mesma regra com "mesmo nível", cada uma sobre uma área de desenho vazia; nada é desenhado. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | justificar a parada |
-| 11 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; ao fundo, na tela grande, a instalação de luz da feira apagada, só com o tronco. | Helena `apresentar` | tela | passar a vez |
+| 11 | “Não. O nível precisa diminuir até chegar a zero.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: Não. O nível precisa diminuir até chegar a zero. Repetir o mesmo nível deixa a chamada sem fim. | Helena `apresentar` | tela | conferir a hipótese |
+| 12 | “Na Estação Aberta, você vai” | médio da professora | Helena volta ao primeiro plano; ao fundo, na tela grande, a instalação de luz da feira apagada, só com o tronco. | Helena `apresentar` | tela | passar a vez |
 
 **Termina em:** as duas regras lado a lado e, ao fundo, a árvore de luz da feira apagada, só com o tronco; Helena em escuta.
 
@@ -28,7 +29,7 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cená
 
 ## Clipe computacao-arquiteto-a03-p02 · A volta das chamadas
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Debinha Arquiteto · Cenário: `corredor-da-escola`
+Duração estimada: 75 s (pela fala) · Elenco: Helena, Debinha Arquiteto · Cenário: `corredor-da-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -40,7 +41,8 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Debinha Arquiteto · Cen
 | 6 | “Que número a pessoa da frente devolveu para ela?” | superior | A fila vista de cima com a pessoa da frente da Debinha segurando um cartão em branco; câmera parada. **Pausa de 4 s.** | Helena `escuta`; Debinha `pensar`, boca em repouso | tudo | seguir a volta |
 | 7 | “Quatro, e ela somou 1.” | detalhe | O cartão em branco vira 4, e o da Debinha vira 5. | Helena `apresentar`; Debinha `comemorar` | fila | confirmar o aquecimento |
 | 8 | “E se cada pessoa só repassasse o número que recebeu,” | comparação | Lado a lado: a fila com mais 1 em cada pessoa e uma fila igual em que os cartões voltam sem conta nenhuma; a casa da Debinha fica vazia nas duas. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | justificar a volta |
-| 9 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o palco da feira com fileiras de cadeiras vazias e a instalação de luz apagada. | Helena `apresentar` | palco | passar a vez |
+| 9 | “Chegaria um.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: Chegaria um. Se ninguém acrescentar a própria posição, a fila inteira repete a resposta da primeira pessoa. | Helena `apresentar` | tela | conferir a hipótese |
+| 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o palco da feira com fileiras de cadeiras vazias e a instalação de luz apagada. | Helena `apresentar` | palco | passar a vez |
 
 **Voz da Debinha:** “Ei, você sabe a sua posição na fila?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 

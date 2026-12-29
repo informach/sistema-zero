@@ -116,7 +116,7 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
         plano: ['Maior na centena', 'Depois a dezena', 'Ler o número'],
         tema: TEMA_A,
         previsao: {
-          pergunta: 'Agora o 4 vira 7. O maior número muda?',
+          pergunta: 'Com 0, 7 e 8 no lugar de 0, 4 e 8, o maior número muda?',
           opcoes: ['Fica maior', 'Fica igual', 'Fica menor'],
         },
         porque: {
@@ -159,7 +159,7 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
         plano: ['Usar a metade', 'Terço do resto', 'Contar o que sobra'],
         tema: TEMA_A,
         previsao: {
-          pergunta: 'Vão sobrar mais ou menos que 9 peças?',
+          pergunta: 'De 18, tire metade e depois um terço do resto. Sobram mais ou menos que 9?',
           opcoes: ['Mais que 9', 'Menos que 9'],
         },
         porque: {
@@ -416,7 +416,7 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
         plano: ['Medir no mapa', 'Cada cm vale 8000', 'Passar a metros'],
         tema: TEMA_A,
         previsao: {
-          pergunta: '3 cm no mapa: na rua dá mais ou menos que 100 m?',
+          pergunta: 'Na escala 1 : 8000, 3 cm no mapa representam mais ou menos de 100 m?',
           opcoes: ['Mais de 100 m', 'Menos de 100 m'],
         },
         porque: {
@@ -543,7 +543,7 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
         plano: ['Achar o bloco', 'Pular blocos', 'Ver a sobra'],
         tema: TEMA_C,
         previsao: {
-          pergunta: 'A posição 52 cai no começo, no meio ou no fim de um bloco?',
+          pergunta: 'Em blocos de 3 figuras, a posição 52 fica no começo, no meio ou no fim?',
           opcoes: ['Começo', 'Meio', 'Fim'],
         },
         porque: {
@@ -887,7 +887,7 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
         plano: ['Ler a regra', 'Olhar o cartão', 'Concluir'],
         tema: TEMA_E,
         previsao: {
-          pergunta: 'A regra fala de todo quadrado. Ela diz algo dos círculos?',
+          pergunta: 'A regra diz que todo quadrado é liso. Ela diz algo dos círculos?',
           opcoes: ['Diz', 'Não diz'],
         },
         porque: {
@@ -953,7 +953,7 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
         plano: ['Montar cartões', 'Conferir a regra', 'Por quê?'],
         tema: TEMA_E,
         previsao: {
-          pergunta: 'Um cartão listrado precisa ser círculo?',
+          pergunta: 'Todo círculo é listrado. Isso obriga todo cartão listrado a ser círculo?',
           opcoes: ['Precisa', 'Não precisa'],
         },
         porque: {
@@ -999,7 +999,7 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
         plano: ['Pôr em ordem', 'Achar a do meio'],
         tema: TEMA_E,
         previsao: {
-          pergunta: 'A mediana vai ser um dos três números?',
+          pergunta: 'Os valores são 13, 6 e 8. A mediana vai ser um desses números?',
           opcoes: ['Sim, um deles', 'Outro número'],
         },
         porque: {
@@ -1058,7 +1058,7 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
         plano: ['Mudar uma medida', 'A mediana', 'A média'],
         tema: TEMA_E,
         previsao: {
-          pergunta: 'Se o 13 virar 31, o que muda mais?',
+          pergunta: 'Nos valores 6, 8 e 13, se o 13 virar 31, o que muda mais?',
           opcoes: ['A mediana', 'A média'],
         },
         porque: {

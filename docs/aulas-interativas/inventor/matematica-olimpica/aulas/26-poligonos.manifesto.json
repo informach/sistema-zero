@@ -2,7 +2,7 @@
   "version": 5,
   "courseSlug": "matematica-olimpica-inventor",
   "lessonSlug": "matematica-olimpica-inventor-26-poligonos",
-  "title": "Lados, cantos e decomposições de polígonos",
+  "title": "Dos triângulos aos ângulos do polígono",
   "blocks": [
     {
       "key": "video-26-ideia",
@@ -55,9 +55,9 @@
                   "porque": {
                     "pergunta": "Por que 6 triângulos?",
                     "itens": [
-                      "As diagonais de um canto pulam os 2 vizinhos: 8 − 2 = 6.",
+                      "De um canto, 5 diagonais separam a figura em 5 + 1 triângulos.",
                       "Cada lado faz um triângulo.",
-                      "Porque 1080 ÷ 180 = 6."
+                      "Porque cada uma das 5 diagonais forma um único triângulo."
                     ]
                   }
                 },
@@ -91,8 +91,8 @@
                     "certo": 0,
                     "falas": [
                       "Isso! 6 triângulos de 180°: 6 × 180 = 1080°.",
-                      "Os dois lados do canto ficam no mesmo triângulo: são 6.",
-                      "Isso usa a resposta para achar a resposta. Conte as diagonais."
+                      "Cada diagonal cria mais uma região. Comece com uma e conte os cinco cortes.",
+                      "Antes do primeiro corte já há uma região. Cada corte acrescenta mais uma."
                     ]
                   }
                 }

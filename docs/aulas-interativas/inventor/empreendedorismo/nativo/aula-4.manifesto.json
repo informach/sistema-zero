@@ -1,0 +1,222 @@
+{
+  "version": 5,
+  "courseSlug": "empreendedorismo-inventor",
+  "lessonSlug": "empreendedorismo-inventor-aula-4",
+  "title": "Caminhos acessíveis",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Caminhos acessíveis. Adaptar um mapa ao modo de uso. Mostre o bloco Faça você. Pense em como a pessoa vai ler as orientações e onde usará o mapa. Mostre uma escolha na Oficina de Ideias e como usar a resposta do teste para decidir o que mudar."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Pense em como a pessoa vai ler as orientações e onde usará o mapa."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Oficina de Ideias",
+        "instructions": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Pense em como a pessoa vai ler as orientações e onde usará o mapa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "hints": ["Pense em como a pessoa vai ler as orientações e onde usará o mapa."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-iv-s4-1",
+                  "band": "inventor",
+                  "title": "Caminhos acessíveis",
+                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "help": "Pense em como a pessoa vai ler as orientações e onde usará o mapa.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Caminhos acessíveis",
+                      "app": "Oficina de Ideias",
+                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "tip": "Pense em como a pessoa vai ler as orientações e onde usará o mapa.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 1,
+                    "scenario": 4
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-iv-s4-1",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "1,2"]],
+                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outro pedido",
+              "rever": "Pense em como a pessoa vai ler as orientações e onde usará o mapa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "hints": ["Pense em como a pessoa vai ler as orientações e onde usará o mapa."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-iv-s4-2",
+                  "band": "inventor",
+                  "title": "Caminhos acessíveis",
+                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "help": "Pense em como a pessoa vai ler as orientações e onde usará o mapa.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Caminhos acessíveis",
+                      "app": "Oficina de Ideias",
+                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "tip": "Pense em como a pessoa vai ler as orientações e onde usará o mapa.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 2,
+                    "scenario": 4
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-iv-s4-2",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "2,1"]],
+                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Pense em como a pessoa vai ler as orientações e onde usará o mapa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "hints": ["Pense em como a pessoa vai ler as orientações e onde usará o mapa."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-iv-s4-3",
+                  "band": "inventor",
+                  "title": "Caminhos acessíveis",
+                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "help": "Pense em como a pessoa vai ler as orientações e onde usará o mapa.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Caminhos acessíveis",
+                      "app": "Oficina de Ideias",
+                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "tip": "Pense em como a pessoa vai ler as orientações e onde usará o mapa.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 3,
+                    "scenario": 4
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-iv-s4-3",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "0,0"]],
+                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Oficina de Ideias",
+      "objective": "Adaptar um mapa ao modo de uso.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

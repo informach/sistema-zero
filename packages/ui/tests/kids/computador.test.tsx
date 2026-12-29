@@ -14,6 +14,9 @@ import {
   Programa,
   ProgramasDaMesa,
 } from '../../src/kids/computador'
+import { inicial } from '../../src/kids/computador/oficina/partida'
+import { Projeto } from '../../src/kids/computador/oficina/projeto'
+import { lerPedido } from '../../src/kids/computador/oficina/quitanda'
 
 const PROGRAMAS = [
   { id: 'arquivos', nome: 'Arquivos', icone: Folder, cor: 'azul' as const },
@@ -125,5 +128,35 @@ test('o visual do computador sai da régua: letra, canto e altura vêm das vari�
         expect(Number(letra)).toBeGreaterThanOrEqual(16)
       }
     expect([...css.matchAll(/font-family:(?!\s*var\()/g)].map(([m]) => m)).toEqual([])
+  }
+})
+
+test('o Zappy agrupa as frutas repetidas ao ler cada pedido', () => {
+  expect(lerPedido(['maçã', 'maçã', 'maçã'])).toBe('Quero três maçãs!')
+  expect(lerPedido(['uva', 'banana', 'uva'])).toBe('Quero dois cachos de uvas e uma banana!')
+  expect(lerPedido(['maçã', 'banana', 'uva'])).toBe('Quero uma fruta de cada tipo!')
+})
+
+test('a oficina do Inventor mostra e lê a mesma resposta da rodada da aula', () => {
+  // Os dias 0 a 2 são da partida livre. O dia 3 já usa outro protótipo.
+  for (const dia of [0, 3, 4, 5, 30, 54]) {
+    let fala = ''
+    const tela = html(
+      <Projeto
+        faixa="inventor"
+        ativo
+        dados={{ ...inicial('inventor'), dia, etapa: 'resultado' }}
+        imagens={{ happy: '/a', celebrating: '/b', thinking: '/c', speaking: '/d' }}
+        ouvir={(texto) => {
+          fala = texto
+          return null
+        }}
+        bip={nada}
+        proximo={nada}
+        atualiza={nada}
+      />,
+    )
+    expect(fala).toContain(dia === 0 ? 'mochila' : 'Agora funciona para mim')
+    expect(tela).toContain(fala)
   }
 })

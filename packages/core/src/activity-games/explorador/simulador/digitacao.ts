@@ -211,3 +211,9 @@ export const treinos: Record<
     ),
   ],
 }
+
+/** A frase da rodada: a que a atividade escreveu ou a do treino da faixa. */
+export const fraseDaDigitacao = (
+  faixa: AgeBand,
+  { level, round, phrase }: { level: number; round: number; phrase?: string },
+) => phrase ?? treinos[faixa][level - 1]?.lines[round - 1]

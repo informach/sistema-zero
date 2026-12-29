@@ -430,9 +430,23 @@ test('o mapa pede página e histórico juntos, sem misturar respostas parciais o
     'withProgress=true&withProgress=true',
     'withProgress=false',
     'withProgress=true&profileId=x',
+    'withAssessmentHint=true',
+    'withProgress=true&withAssessmentHint=false',
+    'withProgress=true&withAssessmentHint=true&withAssessmentHint=true',
+    'withProgress=true&withAssessmentHint=true&after=x',
   ])
     expect((await read(invalid)).status).toBe(400)
   expect(calls).toHaveLength(1)
+  const combinado = 'limit=100&withProgress=true&withAssessmentHint=true'
+  body = { page: empty, progress: [], hasAssessments: false }
+  expect(await (await read(combinado)).json()).toEqual(body)
+  expect(calls.at(-1)).toEqual([
+    `/members/activity-libraries/${library}/activities`,
+    { limit: '100', withProgress: 'true', withAssessmentHint: 'true' },
+  ])
+  expect((await read('withProgress=true')).status).toBe(503)
+  body = { page: empty, progress: [], hasAssessments: 'false' }
+  expect((await read(combinado)).status).toBe(503)
   body = empty
   expect((await read('withProgress=true')).status).toBe(503)
   expect((await read('limit=100')).status).toBe(200)

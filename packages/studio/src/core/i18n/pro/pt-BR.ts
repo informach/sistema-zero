@@ -135,6 +135,7 @@ export const ptBR: Record<string, string> = {
   'pro.materials.empty.models': 'Este jogo ainda não tem modelos 3D.',
   'pro.materials.empty.fonts': 'Este jogo ainda não tem fontes.',
   'pro.materials.fromPinta': 'Trazer do Pinta',
+  'pro.materials.fromSonora': 'Trazer do Sonora',
   'pro.materials.fromMolda': 'Trazer do Molda',
   'pro.materials.bringFrom': 'Trazer do computador ou da biblioteca',
   'pro.materials.filter': 'Filtrar materiais',

@@ -123,6 +123,13 @@ export interface KitWindowOptions {
   readonly runtime?: string
   /** Um aparelho de toque (`pointer: coarse`): o mundo desenha o próprio joystick. */
   readonly coarse?: boolean
+  /**
+   * O módulo das cenas (`window.SZScene3D`), como o documento do jogo o instala antes do motor
+   * (MP-38): o mundo que pede `loadScene` abre o cenário do Molda por ele.
+   */
+  readonly scene3d?: object
+  /** Roda a variante Multiplayer COMPLETA (com o cenário) em vez da sem o cenário (MP-38). */
+  readonly multiplayerVariant?: string
 }
 
 export function createKitWindow(options: KitWindowOptions = {}): KitWindow {
@@ -193,6 +200,8 @@ export function createKitWindow(options: KitWindowOptions = {}): KitWindow {
   }
   // A bancada do motor: o `three` (com o renderer falso) entra como parâmetro no lugar da linha
   // de import do módulo; o resto do runtime roda como é.
+  if (options.scene3d)
+    Object.defineProperty(windowObject, 'SZScene3D', { value: options.scene3d, configurable: true })
   if (options.multiplayerBootstrap)
     Object.defineProperty(windowObject, '__SZ_MULTIPLAYER_ENGINE_BOOTSTRAP', {
       value: options.multiplayerBootstrap,
@@ -201,7 +210,9 @@ export function createKitWindow(options: KitWindowOptions = {}): KitWindow {
   if (options.multiplayerBootstrap && options.runtime !== undefined)
     throw new Error('A janela Multiplayer roda só a variante com a porta nativa.')
   const runtime = options.multiplayerBootstrap
-    ? world3DMultiplayerRuntimeForVariant(WORLD_3D_MULTIPLAYER_VARIANTS[0]!)
+    ? world3DMultiplayerRuntimeForVariant(
+        options.multiplayerVariant ?? WORLD_3D_MULTIPLAYER_VARIANTS[0]!,
+      )
     : (options.runtime ?? world3DRuntime)
   const source = runtime.replace(/^import \* as THREE from 'three';\n/, '')
   new Function('THREE', 'window', 'document', 'console', source)(
@@ -301,8 +312,11 @@ export function createKitWindow(options: KitWindowOptions = {}): KitWindow {
  * A foto do mundo da fixture (o mapa publicado), tirada numa janela própria e descartada, com a
  * mesma medida do script da foto (a grade do chão, as fogueiras e as pontes; lote D).
  */
-export async function photographWorld(source = WORLD_3D_SOLO_SOURCE): Promise<World3dMapPhoto> {
-  const window = createKitWindow({ source })
+export async function photographWorld(
+  source = WORLD_3D_SOLO_SOURCE,
+  scene3d?: object,
+): Promise<World3dMapPhoto> {
+  const window = createKitWindow({ source, ...(scene3d ? { scene3d } : {}) })
   const measure = world3dPhotoMeasure(window.api)
   let result: ReturnType<KitWindow['api']['exportCollisionMap']>
   let measured: World3dMapPhoto | null = null
@@ -310,6 +324,12 @@ export async function photographWorld(source = WORLD_3D_SOLO_SOURCE): Promise<Wo
     await window.run()
     await window.loaded()
     result = window.api.exportCollisionMap()
+    // O cenário chega depois da cena (o `loadScene` é uma promessa): a foto espera o mundo pronto.
+    for (let index = 0; index < 400 && !result.ok; index++) {
+      await settle(1)
+      window.frame()
+      result = window.api.exportCollisionMap()
+    }
     if (result.ok) measured = measure.finish(result.map)
   } finally {
     window.api.disposeAll()

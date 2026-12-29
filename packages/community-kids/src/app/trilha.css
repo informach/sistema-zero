@@ -3,6 +3,66 @@
    O desenho é o mesmo nas sete faixas; o tamanho vem da régua (`--fx-selo`, `--fx-selo-agora`, `--fx-trilha`).
    ============================================================ */
 @layer components {
+  /* Na capa de Aprender, a contagem faz parte do desenho da trilha. */
+  :is([data-band="explorador"], [data-band="construtor"], [data-band="inventor"])
+    .kz-destaque[data-lugar="aprender"] {
+    & .kz-destaque__sobre > p {
+      font-size: calc(var(--fx-texto) * 1.1);
+    }
+    & .kz-etapas-da-capa {
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--fx-vao) * 0.35);
+      min-width: 0;
+      & > p {
+        margin: 0;
+        font-size: var(--fx-apoio);
+      }
+    }
+    & .kz-bolinhas {
+      --kz-escala: 1;
+      --kz-entre: 1.5rem;
+      --kz-lado: calc(var(--fx-ladrilho) * 0.84 * var(--kz-escala));
+      @media (width < 64rem) {
+        --kz-escala: 0.74;
+        --kz-entre: 0.1875rem;
+      }
+      flex-wrap: wrap;
+      row-gap: 0.625rem;
+      & > i {
+        flex: none;
+        font-size: var(--fx-apoio);
+      }
+      & > i[data-estado="feito"] {
+        color: #5c3b00;
+        box-shadow: 0 3px 0 var(--kz-amarelo-degrau);
+      }
+      & > i[data-estado="agora"] {
+        width: calc(var(--fx-ladrilho) * 1.08 * var(--kz-escala));
+        margin-inline: 0.25rem;
+      }
+      & > i[data-estado="depois"] {
+        background: rgb(255 255 255 / 0.2);
+      }
+      & > i[data-estado="feito"]:not(:last-child)::after {
+        background: rgb(255 255 255 / 0.5);
+      }
+      & > i[data-estado="agora"]:not(:last-child)::after {
+        margin-inline-start: 0.25rem;
+      }
+      & > i:not(:last-child)::after {
+        display: block;
+        width: 0.625rem;
+        border-radius: 3px;
+        inset-inline-start: calc(100% + 0.4375rem);
+        background: rgb(255 255 255 / 0.3);
+        @media (width < 64rem) {
+          display: none;
+        }
+      }
+    }
+  }
+
   /* As orientações usam a mesma régua no Aprender, no curso e na trilha. */
   .kz-passos-aprender {
     width: 100%;
@@ -35,6 +95,18 @@
   }
   [data-band="faisca"] .kz-trilha {
     gap: 1.625rem;
+  }
+  [data-band="faisca"] .kz-trilha [aria-labelledby="trilha-metas"] {
+    padding: 1.625rem min(1.875rem, 8vw);
+    gap: 1.125rem;
+    & > .kz-linha {
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    & #trilha-metas {
+      font-size: 1.875rem;
+      line-height: 1.08;
+    }
   }
   /* ── O bloco verde ── */
   .kz-trilha-alto {
@@ -922,5 +994,23 @@
 @media (width < 52rem) {
   .kz-avaliacoes-faisca {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Nas propostas compactas, o selo da matéria acompanha a figura e o texto.
+   O selo não é um botão e não precisa reservar o toque mínimo de Ouvir. */
+@media (width < 64rem) {
+  [data-band]:not([data-band="faisca"])
+    .kz-destaque:is([data-lugar="curso"], [data-lugar="aprender"])
+    .kz-destaque__titulo {
+    line-height: 1.12;
+  }
+  [data-band]:not([data-band="faisca"]) .kz-destaque[data-lugar="curso"] .kz-selo--materia {
+    min-height: 0;
+    padding: 0.3em 1em 0.3em 0.35em;
+    gap: 0.55em;
+    & > .kz-ladrilho {
+      --kz-lado: calc(var(--fx-ladrilho) * 0.7);
+    }
   }
 }

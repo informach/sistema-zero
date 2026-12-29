@@ -1,0 +1,222 @@
+{
+  "version": 5,
+  "courseSlug": "empreendedorismo-faisca",
+  "lessonSlug": "empreendedorismo-faisca-aula-7",
+  "title": "Posso trocar?",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Posso trocar?. Corrigir uma escolha. Mostre o bloco Faça você. Para trocar, toque na fruta que está na cesta. Mostre uma escolha na Oficina de Ideias e como usar a resposta do teste para decidir o que mudar."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Para trocar, toque na fruta que está na cesta."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Oficina de Ideias",
+        "instructions": "Entregue a cesta. Conclua a rodada e confira.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Para trocar, toque na fruta que está na cesta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Entregue a cesta. Conclua a rodada e confira.",
+                "hints": ["Para trocar, toque na fruta que está na cesta."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-fa-s7-1",
+                  "band": "faisca",
+                  "title": "Posso trocar?",
+                  "goal": "Entregue a cesta. Conclua a rodada e confira.",
+                  "help": "Para trocar, toque na fruta que está na cesta.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Posso trocar?",
+                      "app": "Oficina de Ideias",
+                      "say": "Entregue a cesta. Conclua a rodada e confira.",
+                      "tip": "Para trocar, toque na fruta que está na cesta.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 1,
+                    "scenario": 7
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-fa-s7-1",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "maçã,banana,banana"]],
+                  "explanation": "Você entregou a cesta certa!"
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outro pedido",
+              "rever": "Para trocar, toque na fruta que está na cesta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Entregue a cesta. Conclua a rodada e confira.",
+                "hints": ["Para trocar, toque na fruta que está na cesta."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-fa-s7-2",
+                  "band": "faisca",
+                  "title": "Posso trocar?",
+                  "goal": "Entregue a cesta. Conclua a rodada e confira.",
+                  "help": "Para trocar, toque na fruta que está na cesta.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Posso trocar?",
+                      "app": "Oficina de Ideias",
+                      "say": "Entregue a cesta. Conclua a rodada e confira.",
+                      "tip": "Para trocar, toque na fruta que está na cesta.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 2,
+                    "scenario": 7
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-fa-s7-2",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "maçã,maçã,uva"]],
+                  "explanation": "Você entregou a cesta certa!"
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Para trocar, toque na fruta que está na cesta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Entregue a cesta. Conclua a rodada e confira.",
+                "hints": ["Para trocar, toque na fruta que está na cesta."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-fa-s7-3",
+                  "band": "faisca",
+                  "title": "Posso trocar?",
+                  "goal": "Entregue a cesta. Conclua a rodada e confira.",
+                  "help": "Para trocar, toque na fruta que está na cesta.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Posso trocar?",
+                      "app": "Oficina de Ideias",
+                      "say": "Entregue a cesta. Conclua a rodada e confira.",
+                      "tip": "Para trocar, toque na fruta que está na cesta.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 3,
+                    "scenario": 7
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-fa-s7-3",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "banana,uva,uva"]],
+                  "explanation": "Você entregou a cesta certa!"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Oficina de Ideias",
+      "objective": "Corrigir uma escolha.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

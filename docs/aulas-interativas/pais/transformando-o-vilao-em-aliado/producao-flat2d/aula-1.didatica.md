@@ -1,22 +1,138 @@
-# Aula 1 · O que está ficando pra depois?
+# Aula 1 · A tela é mesmo a vilã?
 
-Proteger uma parte da rotina e reconhecer uma decisão que a criança pôde tomar com a tela.
+Descobrir como um interesse do seu filho pode virar uma oportunidade de conversar, pensar e experimentar com a ajuda da tecnologia.
 
 [Ensaiar a aula](ensaio.html#1)
 
-**Helena abre em plano médio.** Oi, eu sou a Helena. Seja bem-vindo ao curso Transformando o vilão em aliado. Sabe aquele tempo que seu filho já passa na tela? A gente vai ver quando ele atrapalha e como aproveitar uma parte dele pra ajudar seu filho a pensar, fazer escolhas e resolver problemas.
+## 1. Antes do jantar
 
-**Só na imagem, durante os primeiros 5 segundos**
+Parte 1 · Situação · faixa de 1.8 s · [Ensaiar](ensaio.html#1-1)
+
+**Dedé**
+
+Pai, posso assistir um pouquinho?
+
+**Júlio**
+
+Pode, filho. Quando o jantar ficar pronto, eu te chamo.
+
+## 2. A tela aí na sua casa
+
+Parte 1 · Apresentação · faixa de 2.2 s · [Ensaiar](ensaio.html#1-2)
+
+**Helena**
+
+Oi, eu sou a Helena. Seja bem-vindo ao curso Transformando o Vilão em Aliado.
+
+**Só na imagem, durante os primeiros 5 segundos da fala de Helena**
 
 Helena Oliveira<br>Educadora e engenheira de software
 
-## 1. No fim da tarde
+**Helena**
 
-Parte 1 · Situação · tela de 1.8 s · [Ensaiar](ensaio.html#1-1)
+Você já ouviu dizer que as telas são as grandes vilãs da infância? Talvez você mesmo já tenha pensado “Será que meu filho tá ficando tempo demais no celular?”
 
-**Helena narra**
+**Helena**
 
-Vê se isso já aconteceu aí na sua casa. O Júlio tá guardando as compras. Assim que terminar, vai descer com o Dedé pra andar de bicicleta.
+Ou talvez você tenha olhado pro Júlio e pensado “Ué, lá em casa é assim também. E tá tudo bem”.
+
+**Helena**
+
+De qualquer jeito, faz uma experiência comigo.
+
+**Helena**
+
+Como seria um dia inteiro do seu filho sem nenhuma tela?
+
+Esperar 4 segundos em silêncio.
+
+## 3. Um dia sem telas?
+
+Parte 1 · Exemplo · tela de 2.0 s · [Ensaiar](ensaio.html#1-3)
+
+**Helena**
+
+Amanhã, o celular fica guardado. Nada de TV, nada de videogame. Seu filho vai pra escola.
+
+**Helena**
+
+Na aula de História, a professora passa um trecho de um documentário. Na de Matemática, a turma usa o tablet pra resolver um problema.
+
+**Helena**
+
+No recreio, ele pede um lanche naquela tela grandona da lanchonete.
+
+**Helena**
+
+Chega em casa, tem uma atividade na plataforma da escola. E hoje é aniversário da avó, que mora longe. Como é que ele vai dar os parabéns pra ela?
+
+**Dedé**
+
+Parabéns, vó! Deixa eu ver o bolo!
+
+**Helena**
+
+E olha que ele nem pediu pra jogar! A tecnologia tá na escola, no trabalho, até no jeito que a gente mata a saudade.
+
+## 4. Um mal necessário?
+
+Parte 2 · Reflexão · tela de 2.0 s · [Ensaiar](ensaio.html#1-4)
+
+**Helena**
+
+Então, se a tela é essa vilã toda e vai continuar fazendo parte da vida dos nossos filhos, a gente vai ter que se conformar?
+
+**Helena**
+
+Será que a tela é um mal necessário?
+
+Esperar 4 segundos em silêncio.
+
+**Helena**
+
+Vamos voltar lá pra cozinha do Júlio.
+
+## 5. Na cozinha do Júlio
+
+Parte 2 · Comparação · faixa de 2.1 s · [Ensaiar](ensaio.html#1-5)
+
+**Helena**
+
+Repara no que ele tá usando pra cozinhar. O fogo.
+
+**Helena**
+
+O fogo é bom ou é ruim?
+
+Esperar 4 segundos em silêncio.
+
+**Helena**
+
+O fogo pode causar queimaduras. Um incêndio pode destruir uma casa, até uma floresta inteira.
+
+**Helena**
+
+E é com o fogo que o Júlio tá fazendo o jantar da família. É com ele que a gente ferve a água, faz o café, assa um bolo...
+
+**Helena**
+
+E aí, vilão ou aliado? Depende do uso que a gente faz e dos cuidados que a gente toma, né?
+
+## 6. Pra que a gente usa?
+
+Parte 2 · Explicação · faixa de 2.2 s · [Ensaiar](ensaio.html#1-6)
+
+**Helena**
+
+Com a tecnologia acontece algo parecido. O celular é uma ferramenta. Um aplicativo pode emendar um vídeo no outro sem o Dedé nem escolher. E, com esse mesmo celular, o Dedé pode cantar parabéns pra avó que mora longe.
+
+**Helena**
+
+A gente continua de olho no tempo, no conteúdo e em quem pode falar com o nosso filho. E tem uma escolha que a gente pode fazer junto com ele. Pra que vamos usar essa ferramenta?
+
+**Helena**
+
+Olha o que aconteceu quando o Júlio terminou o jantar e ouviu o Dedé rindo na sala.
 
 **Dedé**
 
@@ -24,174 +140,100 @@ Pai, olha onde esse gato foi dormir!
 
 **Júlio**
 
-E a caminha dele ali do lado, ó!
+Dentro do tênis? Com aquela caminha boa ali do lado?
 
-**Júlio**
+**Helena**
 
-Pronto, filho. Vamos descer?
+Um vídeo de gato virou assunto entre os dois. E tem dia que é só pra rir junto mesmo.
+
+## 7. O que ele adora?
+
+Parte 3 · Descoberta · tela de 1.9 s · [Ensaiar](ensaio.html#1-7)
+
+**Helena**
+
+Sabe quando você pensa “Ele vai adorar essa atividade”? Aí você separa tudo com o maior carinho, chama seu filho e escuta...
 
 **Dedé**
 
-Ah, só mais esse, pai. Tá acabando.
-
-## 2. Começou outro
-
-Parte 1 · Impasse · faixa de 1.8 s · [Ensaiar](ensaio.html#1-2)
-
-**Helena narra**
-
-O vídeo acabou. Sem o Dedé encostar no celular, já entrou outro. E o céu lá fora foi escurecendo.
-
-**Dedé**
-
-Ué, pai, a gente não ia andar de bicicleta?
-
-**Júlio**
-
-A gente ia. Agora já tá escuro lá embaixo.
+Ah, pai, agora não.
 
 **Helena**
 
-Vamos voltar um pouquinho. Ainda tá claro lá fora. Acabou o vídeo do gato e começou outro. O Júlio já guardou as compras.
+Agora, quando aparece um vídeo daquele assunto que ele adora, quem é que chama quem?
 
 **Helena**
 
-O que você faria pra esse passeio não ficar pra depois?
-
-Esperar 6 segundos em silêncio.
-
-## 3. Ainda dá tempo
-
-Parte 1 · Resposta · faixa de 1.8 s · [Ensaiar](ensaio.html#1-3)
-
-**Helena**
-
-Eu ia querer ver o gato também. Agora, olha o que o Júlio pode fazer quando o próximo vídeo começa.
-
-**Júlio**
-
-Filho, vamos aproveitar que tá claro? Na volta você me mostra o outro.
-
-**Helena**
-
-Se os dois quiserem ver um vídeo antes do passeio, dá pra escolher um só e desligar aquela opção que emenda um vídeo no outro. E no dia em que já tá ficando escuro? A bicicleta vem primeiro.
-
-## 4. O que o relógio conta?
-
-Parte 2 · Explicação · tela de 2.3 s · [Ensaiar](ensaio.html#1-4)
-
-**Helena**
-
-A Sociedade Brasileira de Pediatria orienta as famílias a limitar o tempo de tela conforme a idade e a acompanhar o que as crianças acessam. Mesmo uma atividade interessante pode atravessar a hora de dormir. Quando isso acontece com frequência, vale mexer no horário, na duração ou nos dois.
-
-**Helena**
-
-Tem um risco que o relógio nem vê. Uma mensagem de um desconhecido ou um vídeo que assusta pode aparecer no primeiro minuto. Cabe a nós escolher o que é adequado pra idade, cuidar de quem pode entrar em contato e garantir que o filho saiba que pode chamar a gente se alguma coisa incomodar.
-
-**Helena**
-
-Com uma criança de cinco anos, eu escolho junto e fico por perto. Com um filho mais velho, dá pra combinar o que precisa estar pronto antes de começar. Com adolescente, eu quero saber também quando a turma se encontra. O limite continua sendo responsabilidade nossa.
-
-**Helena**
-
-Pensa na última hora antes de dormir aí na sua casa. Como seria deixar esse tempo livre de telas? Eu tô incluindo o nosso celular também.
-
-**Helena**
-
-O que você gostaria de proteger nesse horário?
+Aí na sua casa, qual é o assunto que faz seu filho vir correndo te contar uma novidade?
 
 Esperar 5 segundos em silêncio.
 
 **Helena**
 
-Pode ser o banho com calma, a história ou só aquele tempinho em que seu filho deita e resolve contar o dia inteiro. Eu começaria pelo horário que eu quero deixar livre.
+Pode ser dinossauro, música, futebol... Tem criança que nem liga pra jogo, mas sabe o nome de tudo quanto é bicho.
 
 **Helena**
 
-Se às oito começa a história e agora já são dez pras oito, eu posso dizer “Esse desenho dura vinte minutos. Vamos guardar pra amanhã? Hoje você escolhe o livro”. Assim, antes de dar o play, os dois já sabem por que não vai dar tempo.
+Olha que oportunidade! A gente se desdobra pra despertar o interesse do filho. E, às vezes, o interesse já existe.
 
 **Helena**
 
-Aqui na primeira aula você pode baixar a apostila. Na página dois estão as referências por idade. E se o uso continuar atrapalhando o sono ou a rotina, vale conversar com o pediatra.
+Por exemplo, o que o Dedé achou tão divertido? Será que ele adora gatos? Ou será que a graça é tentar adivinhar onde o gato vai se esconder da próxima vez? Dá vontade de perguntar pra ele, né?
 
-## 5. Uma ferramenta, vários usos
+## 8. Uma pergunta pra levar
 
-Parte 3 · Explicação · tela de 2.7 s · [Ensaiar](ensaio.html#1-5)
-
-**Helena**
-
-Dá pra tirar o celular da hora de dormir. Agora, tirar a tecnologia da vida deles? A gente vê tela na escola, na conversa com a família, até no painel em que a gente pede um lanche. Já que ela tá presente, como é que a gente usa essa ferramenta a favor do nosso filho?
+Parte 3 · Proposta · tela de 2.3 s · [Ensaiar](ensaio.html#1-8)
 
 **Helena**
 
-Agora imagina duas tardes. Nas duas, o celular ficou ligado pelo mesmo tempo. Numa delas, o Dedé ficou passando de um vídeo pro outro. Na outra, mostrou pra avó, numa chamada, como se faz um avião de papel.
-
-**Júlio**
-
-Quer que eu segure o celular pra você mostrar com as duas mãos?
-
-**Dedé**
-
-Não, vó. Vira a folha. Isso! Agora junta as pontinhas.
+A gente ouve muito a pergunta “Como é que eu tiro meu filho dessa tela?” Hoje eu quero te propor outra.
 
 **Helena**
 
-Agora eu vou esconder as imagens e deixar só o tempo das duas tardes.
+Como eu posso usar o que meu filho já gosta de fazer na tela pra ajudar no desenvolvimento dele?
 
 **Helena**
 
-Pelo relógio, você descobriria em qual delas ele precisou explicar alguma coisa pra alguém?
-
-Esperar 4 segundos em silêncio.
-
-## 6. A avó virou a folha
-
-Parte 3 · Resposta · faixa de 2.1 s · [Ensaiar](ensaio.html#1-6)
-
-**Helena narra**
-
-Quando a avó dobrou pro outro lado, ele precisou descobrir onde ela se perdeu e achar um jeito de explicar melhor. O relógio ajuda a decidir quando parar. Pra saber o que ele teve a oportunidade de praticar, eu preciso olhar o que aconteceu ali.
-
-## 7. De que ajuda ele precisou?
-
-Parte 3 · Aplicação · tela de 2.6 s · [Ensaiar](ensaio.html#1-7)
+É isso que eu vou te ensinar. Quando vocês assistem a um vídeo, o que ele percebeu que passou batido pra você? Quando ele joga e uma ideia dá errado, o que ele tenta depois? E quando ele cria um desenho, que escolhas ele faz?
 
 **Helena**
 
-Reparou no que o Júlio fez? Ele segurou o celular. Quem teve que pensar num jeito de explicar a dobra foi o Dedé. Às vezes, com uma ajuda tão pequena a gente dá ao filho uma chance de resolver alguma coisa por conta própria.
+São oportunidades de exercitar a atenção, a memória, a criatividade. E você vai descobrir como dar uma força sem resolver tudo por ele.
 
 **Helena**
 
-E se ele largou a mochila no canto e já pediu o celular? Antes de decidir, eu quero saber como foi o dia dele. Pode ser só vontade de ver um vídeo. Pode ter acontecido alguma coisa. A gente ainda vai voltar a essa mochila.
+Dá pra fazer isso sem entender do jogo, sem aumentar o tempo de tela e sem transformar toda brincadeira em aula.
+
+## 9. O mapa do seu filho
+
+Parte 3 · Aplicação · faixa de 2.1 s · [Ensaiar](ensaio.html#1-9)
 
 **Helena**
 
-Na sua casa, o que seu filho costuma fazer na tela? E nessa hora, o que você faz?
-
-Esperar 5 segundos em silêncio.
-
-## 8. Uma cena da sua casa
-
-Parte 3 · Aplicação · faixa de 2.2 s · [Ensaiar](ensaio.html#1-8)
+Pra começar, abre a prática “Mapa de interesses do meu filho”. Pensa no que ele adora ver, no que te chama pra mostrar e no que gosta de fazer longe da tela.
 
 **Helena**
 
-Na prática Minha tarde em casa, escolha uma cena e o que mais te preocupa. Se estiver em dúvida, abra as cinco perguntas. Na página três da apostila, guarde como costuma ser aí na sua casa e o que você gostaria de mudar. Vale só pensar.
+E se você pensou “Eu só chego perto pra mandar desligar”, tudo bem. Da próxima vez, chega perto só pra ver o que chamou a atenção dele.
 
 **Helena**
 
-Por exemplo, “Eu só chego perto pra mandar desligar. Queria saber o que ele vê de tão engraçado”. Se esse for o seu caso, guarda essa ideia.
-
-## 9. Uma pergunta pra levar
-
-Parte 3 · Fechamento · faixa de 2.3 s · [Ensaiar](ensaio.html#1-9)
+Quer guardar esse mapa pra usar nas próximas aulas? Baixa a apostila aqui mesmo. Na página dois eu deixei um exemplo.
 
 **Helena**
 
-Ao longo do curso eu vou te mostrar como aproveitar um vídeo que seu filho adora, uma partida e até um desenho que ele inventou. Você vai aprender a perceber quando ele tá comparando, planejando ou tentando de outro jeito. E como dar uma força sem resolver tudo por ele.
+Na página três, anota uma cena da sua casa. Vale até uma coisa que ele apontou. Se preferir, só guarde na memória. No fim do curso a gente volta a essa cena.
+
+## 10. E como ele aprende?
+
+Parte 3 · Fechamento · faixa de 2.1 s · [Ensaiar](ensaio.html#1-10)
 
 **Helena**
 
-E como é que a gente percebe isso no dia a dia? Na próxima aula eu vou começar com uma mochila e uma toalha molhada.
+Quando eu descubro o que deixa meu filho curioso, fica muito mais fácil aproveitar aquela tela a favor dele. É aí que ela pode virar uma aliada.
 
-[Prática · Minha tarde em casa](../index.html#1)
+**Helena**
+
+Mas como é que uma criança aprende a prestar atenção, lembrar de uma coisa e mudar de plano? Na próxima aula, eu vou te mostrar o que uma toalha molhada tem a ver com isso.
+
+[Prática · Mapa de interesses do meu filho](../index.html#1)

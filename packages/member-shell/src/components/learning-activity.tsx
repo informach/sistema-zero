@@ -13,6 +13,7 @@ import { Button } from '@sistemazero/ui/button'
 import { usePecasDoKids } from '@sistemazero/ui/kids'
 import { CheckCircle2, Gamepad2, Hand, Lightbulb } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
+import { ehFacaVoce } from '../lib/passos-da-parte'
 import type { LessonBlockView } from '../lib/types'
 import { FaiscaGameMomentos } from './faisca-game-lesson'
 import { useLearningExecution } from './learning-execution-context'
@@ -95,6 +96,7 @@ function Activity({
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const queue = useRef<Promise<void>>(Promise.resolve())
   const current = useRef({ answers, hintsUsed, dirty: false })
+  const pendingDraft = useRef<{ key: string | null; replaced: boolean } | null>(null)
   const callback = useRef(execution?.onProgress)
   callback.current = execution?.onProgress
   const requestId = useRef<string | null>(null)
@@ -145,21 +147,31 @@ function Activity({
   const persistRef = useRef<() => void>(() => {})
   persistRef.current = () => {
     if (!execution || !block.blockRevision || !current.current.dirty) return
+    // Cada rascunho contém a resposta completa. Substituir só o que ainda não saiu
+    // para o mesmo perfil, aula, bloco e revisão. A tentativa continua aguardando a fila.
+    const draft = current.current
     const snapshot = {
       revision: block.blockRevision,
-      answers: current.current.answers,
-      hintsUsed: current.current.hintsUsed,
+      answers: draft.answers,
+      hintsUsed: draft.hintsUsed,
       positionSeconds: null,
     }
-    current.current.dirty = false
+    draft.dirty = false
+    if (key && pendingDraft.current?.key === key) pendingDraft.current.replaced = true
+    const entry = { key, replaced: false }
+    pendingDraft.current = entry
     queue.current = queue.current.then(async () => {
+      if (entry.replaced) return
+      if (pendingDraft.current === entry) pendingDraft.current = null
       try {
         const data = await execution.saveProgress(block.id, snapshot)
+        if (current.current !== draft) return
         callback.current?.(data)
         setStatus('Respostas salvas.')
         setError('')
       } catch (e) {
-        current.current.dirty = true
+        if (current.current !== draft) return
+        draft.dirty = true
         setError(erroDoServidor(e, NAO_SALVOU))
         setStatus('Salvo neste navegador.')
       }
@@ -313,17 +325,16 @@ function Activity({
   const set = (value: LearningAnswers) => change(value)
   /** O jogo da Faísca (seção "Faça você"): a rodada tem Zappy, dica e conferência próprios. */
   const faisca = a.type === 'faisca-game'
-  const facaVoce =
-    faisca &&
-    !(
-      kids &&
-      a.momentos.some(({ interaction }) =>
-        /^aula_(exp|ct|iv|aq|vs|rl)_/.test(interaction.config.mechanic),
-      )
-    )
-  // A missão usa o próprio rótulo Faça você na barra que acompanha a expansão.
+  const facaVoce = faisca && (!kids || ehFacaVoce(a))
+  // A missão usa o próprio rótulo Faça você na barra que acompanha a expansão. Quando só um dos
+  // momentos é no computador, quem escolhe entre a barra e o cabeçalho é o momento aberto.
   const naBarra =
-    kids && faisca && a.momentos.every((m) => m.interaction.config.mechanic === 'simulador')
+    kids &&
+    faisca &&
+    a.momentos.some(
+      (m) =>
+        m.interaction.config.mechanic === 'simulador' || m.interaction.config.mechanic === 'sonora',
+    )
   const rotulo = (
     <p
       className={`sz-lesson-chip inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary${naBarra ? ' kids-unit-verde' : ''}`}
@@ -385,6 +396,7 @@ function Activity({
       {a.type === 'faisca-game' && (
         <FaiscaGameMomentos
           rotulo={naBarra ? rotulo : undefined}
+          cabecalho={naBarra ? header : undefined}
           activity={a}
           answers={answers}
           result={result}

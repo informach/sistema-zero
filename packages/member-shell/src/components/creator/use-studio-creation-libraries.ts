@@ -1,6 +1,11 @@
 'use client'
 
-import type { StudioMoldaLibraryAdapter, StudioPintaLibraryAdapter } from '@sistemazero/studio'
+import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
+import type {
+  StudioMoldaLibraryAdapter,
+  StudioPintaLibraryAdapter,
+  StudioSonoraLibraryAdapter,
+} from '@sistemazero/studio'
 import { useLayoutEffect, useMemo } from 'react'
 import type { ServerCreationSource } from '../../lib/canonical-creations-cloud'
 import type { MoldaHiddenModels } from '../../lib/molda-hidden-models'
@@ -11,7 +16,7 @@ import { readLibrary } from './read-creation-library'
 import { savePintaStudioBundle } from './save-pinta-studio-bundle'
 
 /** Abre a ferramenta de criação do próprio app numa aba nova, sem dar acesso a esta janela. */
-function openCreationTool(path: '/pinta' | '/molda'): void {
+function openCreationTool(path: '/pinta' | '/molda' | '/sonora'): void {
   window.open(path, '_blank', 'noopener')
 }
 
@@ -25,7 +30,11 @@ export function useStudioCreationLibraries(
   hiddenPinta?: PintaHiddenDrawings,
   /** As criações tiradas da galeria do Molda (19/12/2026): a gaveta também não as mostra. */
   hiddenMolda?: MoldaHiddenModels,
-  account?: { audience: 'kids' | 'adult'; creationSource?: ServerCreationSource },
+  account?: {
+    sonoraBand?: AgeBand | null
+    audience: 'kids' | 'adult'
+    creationSource?: ServerCreationSource
+  },
 ) {
   const audience = account?.audience
   const source = account?.creationSource
@@ -433,5 +442,14 @@ export function useStudioCreationLibraries(
     }
   }, [moldaOwner, hiddenMolda, scope])
 
-  return { pintaLibrary, moldaLibrary }
+  const faixa = audience === 'adult' ? 'realizador' : account?.sonoraBand
+  const sonoraLibrary = useMemo<StudioSonoraLibraryAdapter | undefined>(() => {
+    if (!faixa || !localNamespace || !pessoaId || !audience) return
+    const perfil = audience === 'adult' ? `adult:${pessoaId}` : pessoaId
+    return {
+      open: () => openCreationTool('/sonora'),
+      list: async () => (await import('../sonora/galeria')).sonsDoPerfil(perfil, faixa),
+    }
+  }, [faixa, localNamespace, pessoaId, audience])
+  return { pintaLibrary, moldaLibrary, sonoraLibrary }
 }

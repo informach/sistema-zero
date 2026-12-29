@@ -8,7 +8,7 @@
  * da cena individual naquele (x, z). Quem chama decide de que jogo vem a cena individual (o Jogo 3D
  * ou o Jogo 3D Avançado), e a tolerância.
  */
-import { type KernelSeed, validateRules } from '@sistemazero/core/multiplayer'
+import { type KernelSeed, type RulesArtifact, validateRules } from '@sistemazero/core/multiplayer'
 import { createSimulation } from '@sistemazero/multiplayer-sim/session'
 import { Box3, Vector3 } from 'three'
 import { type MoldaSceneCollision, withMoldaSceneCollision } from '../../moldaScene'
@@ -219,10 +219,17 @@ export interface MoldaSceneParityRow {
   readonly maxDiferencaM: number
 }
 
+/** Como o cenário entra nas regras da medida: o `withMoldaSceneCollision` (padrão) ou o mapa do Mundo 3D. */
+export type MoldaSceneMerge = (rules: RulesArtifact) => Promise<{
+  readonly rules: RulesArtifact
+  readonly scene: { readonly meshes: number; readonly plates: number; readonly triangles: number }
+}>
+
 /**
  * Mede o kernel contra a colisão da cena individual (`solo`), com a colisão lida pelo leitor da
  * partida (`collision`). Uma grade de 7 × 7 sondas sobre o cenário, fora dos vértices (+0,37 m e
- * +0,21 m); até 64 corpos dinâmicos no kernel.
+ * +0,21 m); até 64 corpos dinâmicos no kernel. `merge` põe o cenário nas regras (padrão: os corpos
+ * `cenario-molda-` do Jogo 3D; no Mundo 3D, o mapa publicado).
  */
 export async function measureMoldaSceneParity(
   name: string,
@@ -230,6 +237,7 @@ export async function measureMoldaSceneParity(
   collision: MoldaSceneCollision,
   sceneName: string | null,
   area: { origem?: { x: number; z: number }; colunas?: number; passo?: number } = {},
+  merge?: MoldaSceneMerge,
 ): Promise<MoldaSceneParityRow> {
   const origem = area.origem ?? { x: -32, z: -32 }
   const span = (area.colunas ?? 64) * (area.passo ?? 1)
@@ -245,8 +253,12 @@ export async function measureMoldaSceneParity(
     }
   const checked = validateRules(probeRules(probes))
   if (!checked.ok) throw new Error(JSON.stringify(checked.diagnostics))
-  const merged = await withMoldaSceneCollision(checked.value, collision, sceneName)
-  if (!merged.ok) throw new Error(merged.issue.message)
+  const merged = merge
+    ? await merge(checked.value)
+    : await withMoldaSceneCollision(checked.value, collision, sceneName).then((result) => {
+        if (!result.ok) throw new Error(result.issue.message)
+        return result
+      })
   const found = await samples(merged.rules, 8, 4)
   let worst = 0
   for (const list of found.values())

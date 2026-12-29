@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/17-geometria-plana.roteiro.m
 
 ## Clipe video-17-ideia · Um triângulo por lado?
 
-Duração estimada: 106 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto · Cenário: `quarto-do-dede-arquiteto` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`
+Duração estimada: 108 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto · Cenário: `quarto-do-dede-arquiteto` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -50,7 +50,7 @@ Duração estimada: 108 s (pela fala, com as pausas) · Elenco: Helena, Dedé Ar
 
 ## Clipe video-17-conferir · Revisão com critério: a volta do centro
 
-Duração estimada: 80 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `horta-comunitaria` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
+Duração estimada: 83 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `horta-comunitaria` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

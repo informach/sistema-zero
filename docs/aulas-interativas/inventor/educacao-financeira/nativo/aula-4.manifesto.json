@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Mostre a parte do som em reais e em porcentagem.",
+                "prompt": "Encontre o valor de uma parte. Depois mostre a verba do som em reais e em porcentagem. Uma peça sobra.",
                 "hints": [
                   "Quanto vale uma das oito partes? Para a porcentagem, pense em quanto seria em cada cem.",
                   "Um terço depende da verba inteira, assim como três oitavos."
@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 7,
-                  "depois": "Qual conta confirma a comparação?",
+                  "depois": "Como a verba do som se compara a um terço do total?",
                   "titulo": "Verba do festival",
                   "consulta": "O festival recebeu R$ 240. A equipe separou três oitavos para o som. Cada uma das oito partes tem o mesmo valor.",
                   "painel": {
@@ -79,7 +79,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Coloque o preço depois de cada mudança e o desconto em reais.",
+                "prompt": "Complete o preço com aumento, o desconto em reais e o preço final. Uma peça sobra.",
                 "hints": [
                   "Calcule um quinto do valor que aparece em cada etapa.",
                   "Sobre qual preço foi calculado o aumento? E o desconto?"

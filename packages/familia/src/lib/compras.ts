@@ -379,7 +379,7 @@ export function fimDoCiclo(sub: Ciclo) {
 
 export function efeitoDaSaida(sub: Ciclo, agora: number) {
   const fim = fimDoCiclo(sub)
-  if (!fim) return 'O cancelamento preserva o período já pago. Confira a validade em Compras.'
+  if (!fim) return 'O período já pago fica preservado. Confira a validade em Compras.'
   if (fim.instante <= agora)
     return (
       'O período pago terminou em ' +

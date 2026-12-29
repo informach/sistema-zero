@@ -1,0 +1,289 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-inventor",
+  "lessonSlug": "educacao-financeira-inventor-aula-6",
+  "title": "Compromissos e preços",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O que a prestação paga?\n\nSeparar a prestação de um empréstimo em juros do mês e amortização e explicar por que só a amortização diminui a dívida.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a06-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O mesmo dinheiro compra a mesma coisa?\n\nComparar um aumento de renda com um aumento de preço, reconhecer a perda de poder de compra e distinguir o preço de uma cesta da inflação medida por um índice.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a06-p02\n\nAntes do Faça você, mostre Banco no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nAmortizar é reduzir o que se deve. Dos reais de cada parcela, só parte reduz a dívida. O restante paga juros. Vou avançar até uma despesa já marcada."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "A primeira prestação de um empréstimo foi paga, e falta saber o que ela fez com a dívida. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Separe os juros e a parte que reduz a dívida. Indique quanto ainda falta pagar. Uma peça sobra.",
+                "hints": [
+                  "Ache primeiro os juros do mês sobre o saldo. Que parte da prestação sobra depois deles?",
+                  "A prestação tem duas funções. Some suas duas partes."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 11,
+                  "depois": "Por que só parte da prestação reduz o principal?",
+                  "titulo": "Quanto abate a dívida?",
+                  "consulta": "Um empréstimo de R$ 300 cobra 5% de juros sobre o saldo no primeiro mês. A primeira prestação é R$ 95. Não há outros custos.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "alvos": ["Juros do mês", "Amortização", "Dívida restante"],
+                    "itens": ["R$ 205", "R$ 80", "R$ 220", "R$ 15"]
+                  },
+                  "respostas": [
+                    "Os juros são dinheiro emprestado de novo.",
+                    "R$ 15 pagam juros e R$ 80 abatem a dívida.",
+                    "A taxa vale sobre R$ 95."
+                  ],
+                  "leituras": [
+                    "Um empréstimo de R$ 300 cobra 5% de juros sobre o saldo no primeiro mês. A primeira prestação é R$ 95. Não há outros custos. Destinos. Juros do mês, Amortização, Dívida restante. Peças. R$ 205, R$ 80, R$ 220, R$ 15.",
+                    "Opção 1. Os juros são dinheiro emprestado de novo. Opção 2. R$ 15 pagam juros e R$ 80 abatem a dívida. Opção 3. A taxa vale sobre R$ 95."
+                  ],
+                  "previsao": {
+                    "pergunta": "Quanto da primeira prestação deve reduzir a dívida?",
+                    "opcoes": ["R$ 95", "R$ 80", "R$ 15"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 11,
+                  "inicio": [[3, 1, 2]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "ajuste": "Revise o registro. Ache primeiro os juros do mês sobre o saldo. Que parte da prestação sobra depois deles?",
+                  "tente": "Teste a explicação. A prestação tem duas funções. Some suas duas partes.",
+                  "explanation": "A prestação cobre R$ 15 de juros e amortiza R$ 80. O saldo devedor passa a R$ 220. Não se descontam os R$ 95 inteiros do principal."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "A cesta subiu de preço e o orçamento também, mas cada um subiu de um jeito. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare o novo orçamento com o novo preço e indique quanto falta. Uma peça sobra.",
+                "hints": [
+                  "Calcule cada aumento sobre os R$ 200 de antes. Depois compare os dois.",
+                  "Compare o que a verba consegue comprar antes e depois."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 12,
+                  "depois": "O que se pode concluir com esses dados?",
+                  "titulo": "O mesmo carrinho",
+                  "consulta": "Antes, R$ 200 pagavam uma cesta. A cesta subiu 10% e o orçamento de R$ 200 cresceu 5%.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Novo orçamento", "Novo preço", "Quanto falta"],
+                    "itens": ["R$ 220", "R$ 20", "R$ 10", "R$ 210"]
+                  },
+                  "respostas": [
+                    "A verba cresceu, mas perdeu poder de compra nessa cesta.",
+                    "Todo produto subiu 10%.",
+                    "A renda diminuiu em reais."
+                  ],
+                  "leituras": [
+                    "Antes, R$ 200 pagavam uma cesta. A cesta subiu 10% e o orçamento de R$ 200 cresceu 5%. Destinos. Novo orçamento, Novo preço, Quanto falta. Peças. R$ 220, R$ 20, R$ 10, R$ 210.",
+                    "Opção 1. A verba cresceu, mas perdeu poder de compra nessa cesta. Opção 2. Todo produto subiu 10%. Opção 3. A renda diminuiu em reais."
+                  ],
+                  "previsao": {
+                    "pergunta": "O orçamento novo cobre a mesma cesta?",
+                    "opcoes": ["Cobre", "Não cobre"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 12,
+                  "inicio": [[3, 0, 2]],
+                  "fim": 0,
+                  "previsao": 1,
+                  "ajuste": "Revise o registro. Calcule cada aumento sobre os R$ 200 de antes. Depois compare os dois.",
+                  "tente": "Teste a explicação. Compare o que a verba consegue comprar antes e depois.",
+                  "explanation": "O orçamento foi a R$ 210, a cesta a R$ 220. Faltam R$ 10. Essa comparação não mede sozinha a inflação de todo o país."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "O caixa no mês seguinte",
+              "rever": "Caixa de R$ 100. À vista, R$ 90. Três parcelas de R$ 33 incluem R$ 3 de juros cada. No segundo mês saem mais R$ 8.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Caixa de R$ 100. Compra de R$ 90 e despesa de R$ 8 no mês dois. Veja à vista no mês três. Compare os testes antes de concluir.",
+                "hints": [
+                  "Caixa de R$ 100. À vista, R$ 90. Três parcelas de R$ 33 incluem R$ 3 de juros cada. No segundo mês saem mais R$ 8."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-1-6-3",
+                  "band": "inventor",
+                  "title": "O caixa no mês seguinte",
+                  "goal": "Caixa de R$ 100. Compra de R$ 90 e despesa de R$ 8 no mês dois. Veja à vista no mês três. Compare os testes antes de concluir.",
+                  "help": "Caixa de R$ 100. À vista, R$ 90. Três parcelas de R$ 33 incluem R$ 3 de juros cada. No segundo mês saem mais R$ 8.",
+                  "apps": ["Banco"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Qual plano terminou sem faltar dinheiro?",
+                      "choices": ["O pagamento à vista", "O parcelado, pois cada prestação é menor"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Banco",
+                      "say": "Caixa de R$ 100. Compra de R$ 90 e despesa de R$ 8 no mês dois. Veja à vista no mês três. Use Testar.",
+                      "tip": "Caixa de R$ 100. À vista, R$ 90. Três parcelas de R$ 33 incluem R$ 3 de juros cada. No segundo mês saem mais R$ 8.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,3"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Banco",
+                      "say": "Compare o primeiro mês parcelado. Cada uma das três parcelas de R$ 33 inclui R$ 3 de juros. Use Testar.",
+                      "tip": "Caixa de R$ 100. À vista, R$ 90. Três parcelas de R$ 33 incluem R$ 3 de juros cada. No segundo mês saem mais R$ 8.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 3",
+                      "app": "Banco",
+                      "say": "Avance o parcelamento até o terceiro mês. Use Testar.",
+                      "tip": "Caixa de R$ 100. À vista, R$ 90. Três parcelas de R$ 33 incluem R$ 3 de juros cada. No segundo mês saem mais R$ 8.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,3"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Caixa de R$ 100. À vista, R$ 90. Três parcelas de R$ 33 incluem R$ 3 de juros cada. No segundo mês saem mais R$ 8.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "credito"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-1-6-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:0,3",
+                      "accept": ["sim"],
+                      "hint": "Caixa de R$ 100. Compra de R$ 90 e despesa de R$ 8 no mês dois. Veja à vista no mês três."
+                    },
+                    {
+                      "key": "ensaio:1,1",
+                      "accept": ["sim"],
+                      "hint": "Compare o primeiro mês parcelado. Cada uma das três parcelas de R$ 33 inclui R$ 3 de juros."
+                    },
+                    {
+                      "key": "ensaio:1,3",
+                      "accept": ["sim"],
+                      "hint": "Avance o parcelamento até o terceiro mês."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["O pagamento à vista"],
+                      "hint": "Caixa de R$ 100. À vista, R$ 90. Três parcelas de R$ 33 incluem R$ 3 de juros cada. No segundo mês saem mais R$ 8."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "0,3"],
+                    ["ensaiar", "1,1"],
+                    ["ensaiar", "1,3"],
+                    ["campo:fim", "O pagamento à vista"]
+                  ],
+                  "explanation": "Cada prestação abate trinta reais de dívida. O total parcelado mais a despesa supera o caixa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O que a prestação paga?",
+      "objective": "Separar a prestação de um empréstimo em juros do mês e amortização e explicar por que só a amortização diminui a dívida.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O mesmo dinheiro compra a mesma coisa?",
+      "objective": "Comparar um aumento de renda com um aumento de preço, reconhecer a perda de poder de compra e distinguir o preço de uma cesta da inflação medida por um índice.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Separar dívida e custo do crédito e investigar perda de poder de compra.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

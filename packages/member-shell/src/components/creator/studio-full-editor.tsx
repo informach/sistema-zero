@@ -19,6 +19,7 @@ import type {
   StudioPensaIdea,
   StudioPintaLibraryAdapter,
   StudioShareAdapter,
+  StudioSonoraLibraryAdapter,
   StudioTaskSession,
   StudioTeamLibraryAdapter,
   StudioTutorConfig,
@@ -71,6 +72,7 @@ export function StudioFullEditor({
   taskSession,
   pensaIdea,
   pintaLibrary,
+  sonoraLibrary,
   moldaLibrary,
   teamLibrary,
   onCompletionControlChange,
@@ -110,6 +112,7 @@ export function StudioFullEditor({
   /** A faixa "Minha ideia" do Pensa Faísca (o projeto aberto por "Fazer no Estúdio"). */
   pensaIdea?: StudioPensaIdea
   pintaLibrary: StudioPintaLibraryAdapter | undefined
+  sonoraLibrary?: StudioSonoraLibraryAdapter
   moldaLibrary: StudioMoldaLibraryAdapter | undefined
   /**
    * "Trazer da equipe" (Pensa em equipe): chega DEPOIS de o jogo abrir, quando o servidor
@@ -366,6 +369,7 @@ export function StudioFullEditor({
             {...(moldaLibrary ? { onEditCreation: openCreationInMolda } : {})}
             pintaLibrary={pintaLibrary}
             moldaLibrary={moldaLibrary}
+            sonoraLibrary={sonoraLibrary}
             teamLibrary={teamLibrary}
             showExamples={showExamples}
             multiplayerLab={multiplayerLab}

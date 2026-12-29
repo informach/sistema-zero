@@ -7,7 +7,6 @@
   "public/sz-ext/game-2d-advanced.js": [
     "535877b899d76bba6c42695b5d1b3ccef268aa6c564848d210381259bcb8f3ea",
     "b1e541e3c5916997e43c13cfe0b7b78ce7c276e16c2091d1d1d49d8b740753dc",
-    "698d97bea215e706922e07634eb9f85177ed4445ddc760dfa170ed25ccfe1c16",
     "bfe6cdaab2695b0d4a0ab1adb6d6e51d87f55f9acbcb3381cd06d97e4696e01b"
   ],
   "src/converted/sz-ext/game-3d.js": [
@@ -35,6 +34,8 @@
   "src/converted/sz-ext/world-3d.js": [
     "f06bef7733366832bc067ba11d1ed1986a5a9946d57d99f55f5a86c221eb1648",
     "c531212d004d8d8ff577a878998c620471b23b51ab29f0bf8d53bb9f84d57ca0",
+    "3cc2cc4300dd8a012ef222c5052405e6d02bbc6a0dc1e632abab0fb551afa5e2",
+    "1d44f9f2d43daf5fc5bb413c84b4de2d3f57898a3f5388b15c19b0fb028946fc",
     "85d3e5bea66dc9b008c116108c31d6134dc1be08c2fafcc8dcccdd21823a6499"
   ]
 }

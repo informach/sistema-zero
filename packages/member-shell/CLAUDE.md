@@ -7224,10 +7224,19 @@ cor feita à mão. O pedido, a dica, a devolutiva e o Ouvir moram só no balão 
 - `index.tsx` junta a mesa, as janelas e a barra; cada programa é um arquivo (`arquivos`, `navegador`, `editores`, `planilha`,
   `dinheiro`, `laboratorios`, `avulsos`) e `desenhos.tsx` tem as figuras citadas em `art`.
 - Só aparecem os comandos do que está escolhido. Com arquivo na mão, Copiar e Recortar viram Colar.
-- **Na aula** (`na-aula.tsx`) os comandos entram no pé da própria aula por portal. O verde é um só: Conferir, depois a próxima
-  missão (`aoAcertar` do `FaiscaGameStage`) e, na última, o botão da aula. A ordem no pé e a missão sem cartão em volta estão em
-  `community-kids/src/app/aula.css`, fora de camada, senão as regras da aula vencem. No Admin e na Família o pé fica embaixo do
-  computador.
+- **Na aula** (`na-aula.tsx`) os comandos ficam no cartão da atividade, numa fileira só, no centro (`.kz-pe-da-missao`,
+  `ui/src/kids/computador/moldura.css`): Dica, Recomeçar (Fazer de novo no fim), Desfazer e Conferir. **O pé da aula é só da
+  aula**, nas sete faixas (pedido dela, 29/12/2026): uma parte pode ter mais de uma atividade, e cada uma recomeça e confere a
+  sua. Com o computador mais alto que a tela, a fileira fica presa logo acima do pé. Nada de levar botão de atividade para lá:
+  `tests/botoes-no-cartao.test.ts` reprova.
+- O selo do cartão e o do pé da aula são o mesmo (`ehFacaVoce`, `lib/passos-da-parte.ts`): basta um momento no computador para a
+  atividade inteira ser "Faça você". O momento que não é no computador mostra o cabeçalho de sempre, sem um segundo selo.
+- **Digitação** (`rodada.tsx` e `digitacao.tsx`, 29/12/2026): a última letra certa grava e confere sozinha (`praticaDireta`,
+  `hasCheckButton` e `decides` do core dizem isso à aula, à biblioteca e ao Admin). O verde aparece na hora, antes de a resposta
+  voltar. Sem internet, a frase continua verde e o cartão oferece o Conferir. As rodadas da aula ficam na linha do selo, e "Próxima
+  rodada" é a do cartão. Na biblioteca da Faísca, os programas do computador não abrem a janela da estrela
+  (`partida-do-jogo.tsx`): o que a criança fez continua à vista. `paraTreinarMais` leva ao fim da atividade as teclas que trocaram.
+  Provas: `tests/digitacao-na-aula.test.ts`, com as sete faixas, o teclado de verdade e a queda da internet.
 - **Página solta**, com o CSS do Kids e sem servidor: `bun playground/computador.mjs` monta `.cache/computador/index.html`.
   `?m=<arquivo>&a=<chave>&r=<rodada>&n=<ações|tudo>&faixa=<faixa>` abre uma rodada; `?aula=computacao/aula-8&parte=3&feitos=1`, a aula.
 - `node playground/computador-jogar.mjs 1280x800` joga cada rodada com toques de verdade: conferir sem fazer nada, pela metade e

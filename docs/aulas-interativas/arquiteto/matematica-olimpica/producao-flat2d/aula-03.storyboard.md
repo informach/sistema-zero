@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/03-padroes.roteiro.md). As �
 
 ## Clipe video-3-ideia · Do desenho à regra: n igual a quatro q mais r
 
-Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto · Cenário: `quarto-do-dede-arquiteto` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`
+Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto · Cenário: `quarto-do-dede-arquiteto` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arq
 | 6 | “Toda posição pode ser escrita como n igual a quatro vezes q mais r.” | detalhe | Embaixo da fila, n = 4q + r; sob o q, “blocos inteiros”; sob o r, “lugar no bloco seguinte, de 0 a 3”. | só a voz da Helena | fila | notação com significado |
 | 7 | “Trinta é quatro vezes sete mais dois: sete blocos inteiros e mais dois golpes.” | detalhe | A notação vira 30 = 4 · 7 + 2; sete molduras de bloco se empilham, compactas; o segundo ícone, o soco, acende. | só a voz da Helena | notação | aplicar a notação |
 | 8 | “E a última casa do número não serve de atalho: catorze e vinte e quatro terminam em quatro, mas o catorze cai no soco, e o vinte e quatro, no giro.” | medio | Helena de frente; ao lado dela, 14 = 4 · 3 + 2 e 24 = 4 · 6 + 0, cada um com o golpe dele; o 4 final dos dois números pisca e é riscado. | Helena `apresentar` (atencao); Dedé `repouso` | notação | contraexemplo |
-| 9 | “Diga em voz alta qual golpe cai na posição quarenta e um e escreva a conta com q e r.” | detalhe | Volta ao quadro com a fila e a notação, parados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 9 | “Diga em voz alta qual golpe cai na posição quarenta e um e explique a conta com quociente e resto.” | detalhe | Volta ao quadro com a fila e a notação, parados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
 **Último quadro:** os oito golpes desenhados, a notação n = 4q + r e a conta trinta igual a quatro vezes sete mais dois, parados, enquanto quem assiste faz a posição quarenta e um.
 
@@ -50,7 +50,7 @@ Duração estimada: 114 s (pela fala, com as pausas) · Elenco: Helena, Dedé Ar
 
 ## Clipe video-3-conferir · Revisão com critério: onde termina o bloco
 
-Duração estimada: 85 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-esporte`, Debinha Arquiteto `debinha-arquiteto-esporte`
+Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-esporte`, Debinha Arquiteto `debinha-arquiteto-esporte`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ Duração estimada: 85 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arq
 | 5 | “A linha três.” | detalhe | A linha 3 ganha contorno; ao lado, a fila dos dias 1 a 5 com o 5 no alongamento e o rótulo “fecha o bloco”. | só a voz da Helena | linhas 1 e 2 | explicar o engano |
 | 6 | “Então o dia vinte, que fecha o quarto bloco, também é alongamento.” | detalhe | A fila dos dias 20 a 23: alongamento, corrida, prancha e agachamento, acesos um de cada vez. | só a voz da Helena | linhas | aplicar o critério |
 | 7 | “O Dedé refez a linha três: vinte e três é cinco vezes quatro mais três, o terceiro do bloco, agachamento.” | conjunto | Dedé risca a linha 3 e escreve 23 = 5 · 4 + 3; a resposta troca flexão por agachamento; Debinha faz sinal de positivo. | Helena `apresentar` (satisfeita); Dedé `apontar-d`; Debinha `repouso` | ficha | corrigir |
-| 8 | “Diga em voz alta qual é o exercício do dia trinta e dois e mostre a conta com q e r.” | medio | A cena parada na solução corrigida, com a fila ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 8 | “Qual é o exercício do dia trinta e dois?” | medio | A cena parada na solução corrigida, com a fila ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “Quero achar o exercício do dia vinte e três sem contar no dedo.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/05-gavetas.roteiro.md). As �
 
 ## Clipe video-5-ideia · Sorte não é garantia
 
-Duração estimada: 89 s (pela fala, com as pausas) · Elenco: Helena, Debinha Arquiteto, Dedé Arquiteto · Cenário: `sala-do-gremio` · Figurino: Helena `helena-aula`, Debinha Arquiteto `debinha-arquiteto-escola`, Dedé Arquiteto `dede-arquiteto-escola`
+Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, Debinha Arquiteto, Dedé Arquiteto · Cenário: `sala-do-gremio` · Figurino: Helena `helena-aula`, Debinha Arquiteto `debinha-arquiteto-escola`, Dedé Arquiteto `dede-arquiteto-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ Duração estimada: 106 s (pela fala, com as pausas) · Elenco: Helena, Dedé Ar
 
 ## Clipe video-5-conferir · Revisão com critério: quem garante não escolhe
 
-Duração estimada: 79 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-de-aula-9-ano` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
+Duração estimada: 82 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-de-aula-9-ano` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

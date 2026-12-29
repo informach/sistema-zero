@@ -58,9 +58,26 @@ const ROSTOS: Partial<Record<SectionPendingKind, Rosto>> = {
   'submission-outdated': ENVIAR,
 }
 
+/**
+ * "Faça você" ou "Jogue": o mesmo selo no cartão e no pé da aula. Basta um momento no computador para a
+ * atividade inteira ser "Faça você"; o selo não troca no meio dela.
+ */
+export function ehFacaVoce(activity: {
+  type?: string
+  momentos?: readonly { interaction: { config: { mechanic: string } } }[]
+}): boolean {
+  if (activity.type !== 'faisca-game') return false
+  const mecanicas = (activity.momentos ?? []).map((m) => m.interaction.config.mechanic)
+  return (
+    mecanicas.includes('sonora') ||
+    mecanicas.includes('simulador') ||
+    !mecanicas.some((m) => /^aula_(exp|ct|iv|aq|vs|rl)_/.test(m))
+  )
+}
+
 function rostoDe(passo: SectionStep, bloco: Bloco | undefined): Rosto | undefined {
-  const { activity } = (bloco?.content ?? {}) as { activity?: { type?: string } }
-  if (activity?.type === 'faisca-game') return FACA_VOCE
+  const { activity } = (bloco?.content ?? {}) as { activity?: Parameters<typeof ehFacaVoce>[0] }
+  if (activity && ehFacaVoce(activity)) return FACA_VOCE
   if (bloco?.kind === 'ebook') return { icone: BookOpenText, cor: 'azul', nome: 'Leia o livro' }
   return ROSTOS[passo.kind]
 }

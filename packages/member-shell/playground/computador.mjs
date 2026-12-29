@@ -1,10 +1,11 @@
 /**
  * A página solta do computador das atividades, com o CSS de verdade do Kids.
  * `bun playground/computador.mjs [arquivos.json...]`: escreve `.cache/computador/index.html`. Sem
- * arquivos, usa as bibliotecas do Construtor.
+ * arquivos, usa as bibliotecas do Construtor. Aceita também manifesto de aula e de desafio.
  *
  * `--aulas=<faixa>=<glob dos manifestos>` (pode repetir) monta, em `.cache/aulas`, uma página por
- * atividade do "Faça você" de qualquer curso: é o que o `palavras.mjs` percorre.
+ * atividade do "Faça você" de qualquer curso: é o que o `palavras.mjs` percorre. Com `--inteiras`, uma
+ * página por aula, com todas as rodadas, e `<faixa>/dois`: as duas primeiras aulas na mesma parte.
  */
 import { mkdir } from 'node:fs/promises'
 import { createRequire } from 'node:module'
@@ -17,6 +18,7 @@ const kids = resolve(pacote, '../community-kids')
 const deAulas = process.argv
   .filter((a) => a.startsWith('--aulas='))
   .map((a) => a.slice(8).split('='))
+const inteiras = process.argv.includes('--inteiras')
 const saida = resolve(pacote, deAulas.length ? '.cache/aulas' : '.cache/computador')
 await mkdir(saida, { recursive: true })
 const pedidos = process.argv.slice(2).filter((a) => !a.startsWith('--'))
@@ -27,8 +29,14 @@ const arquivos = pedidos.length
 
 const missoes = []
 for (const arquivo of deAulas.length ? [] : arquivos) {
-  const { activities } = await Bun.file(arquivo).json()
-  for (const a of activities)
+  const { activities, blocks = [] } = await Bun.file(arquivo).json()
+  // As rodadas de uma aula entram soltas, como as da biblioteca.
+  const nome = arquivo.replaceAll('\\', '/').split('/').slice(-4).join('-').replace(/\..*$/, '')
+  for (const b of blocks)
+    for (const [i, { interaction }] of (b.content?.activity?.momentos ?? []).entries())
+      if (interaction.config?.mechanic === 'simulador')
+        missoes.push({ ...interaction, arquivo: nome, chave: b.key, rodada: i + 1 })
+  for (const a of activities ?? [])
     for (const variante of a.content.variants)
       for (const [i, passo] of variante.steps.entries()) {
         const { interaction } = passo.workspace ?? {}
@@ -55,6 +63,20 @@ for (const [faixa, glob] of deAulas)
   ].sort()) {
     const { title, blocks, sections } = await Bun.file(resolve(pacote, '../..', arquivo)).json()
     const curso = arquivo.replaceAll('\\', '/').replace('.manifesto.json', '').split('/').slice(-3)
+    if (inteiras) {
+      const b = blocks.find((x) => x.content?.activity?.momentos)
+      const parte = sections.findIndex((x) => x.blockKeys.includes(b?.key)) + 1
+      if (b)
+        aulas.push({
+          aula: `${faixa}/${curso.join('/')}`,
+          parte,
+          faixa,
+          title,
+          blocks: [b],
+          sections,
+        })
+      continue
+    }
     for (const b of blocks)
       for (const [i, momento] of (b.content?.activity?.momentos ?? []).entries()) {
         const parte = sections.findIndex((x) => x.blockKeys.includes(b.key)) + 1
@@ -65,6 +87,21 @@ for (const [faixa, glob] of deAulas)
         const aula = `${faixa}/${curso.join('/')}/${b.key}/${i + 1}`
         aulas.push({ aula, parte, faixa, title, blocks: [so], sections })
       }
+  }
+if (inteiras)
+  for (const faixa of new Set(deAulas.map(([f]) => f))) {
+    const [a, b] = aulas.filter((x) => x.faixa === faixa)
+    if (!b) continue
+    const [um, dois] = [a.blocks[0], { ...b.blocks[0], key: `${b.blocks[0].key}-2` }]
+    const sections = [{ key: 'dois', title: a.title, blockKeys: [um.key, dois.key] }]
+    aulas.push({
+      aula: `${faixa}/dois`,
+      parte: 1,
+      faixa,
+      title: a.title,
+      blocks: [um, dois],
+      sections,
+    })
   }
 for (const arquivo of deAulas.length
   ? []

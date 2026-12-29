@@ -171,7 +171,7 @@ const FUNDOS = {
     ),
   sala: () =>
     R(0, 0, 1160, 600, 0, '#e6f4ee') +
-    estante(44, 82, '#9ec7b3') +
+    `<g class="kz-palco__estante">${estante(44, 82, '#9ec7b3')}</g>` +
     quadros(842, 24) +
     P('M0 506h1160v94H0z', '#cfe5da') +
     R(0, 502, 1160, 8, 0, '#b3d4c4'),

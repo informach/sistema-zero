@@ -1,0 +1,222 @@
+{
+  "version": 5,
+  "courseSlug": "empreendedorismo-inventor",
+  "lessonSlug": "empreendedorismo-inventor-aula-9",
+  "title": "Bicicletas na escola",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Bicicletas na escola. Testar a solução completa. Mostre o bloco Faça você. Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga. Mostre uma escolha na Oficina de Ideias e como usar a resposta do teste para decidir o que mudar."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Oficina de Ideias",
+        "instructions": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "hints": ["Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-iv-s9-1",
+                  "band": "inventor",
+                  "title": "Bicicletas na escola",
+                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "help": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Bicicletas na escola",
+                      "app": "Oficina de Ideias",
+                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "tip": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 1,
+                    "scenario": 9
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-iv-s9-1",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "0,1"]],
+                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outro pedido",
+              "rever": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "hints": ["Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-iv-s9-2",
+                  "band": "inventor",
+                  "title": "Bicicletas na escola",
+                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "help": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Bicicletas na escola",
+                      "app": "Oficina de Ideias",
+                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "tip": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 2,
+                    "scenario": 9
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-iv-s9-2",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "1,0"]],
+                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "hints": ["Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-iv-s9-3",
+                  "band": "inventor",
+                  "title": "Bicicletas na escola",
+                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "help": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Bicicletas na escola",
+                      "app": "Oficina de Ideias",
+                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "tip": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 3,
+                    "scenario": 9
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-iv-s9-3",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "2,2"]],
+                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Oficina de Ideias",
+      "objective": "Testar a solução completa.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

@@ -82,16 +82,18 @@ describe('laboratório do Multiplayer: insumos', () => {
 
   test('MP-50: o Pro com as cópias do Estúdio abre as quatro telas; o resto diz por quê', async () => {
     const { proProject } = await import('../../../../tests/multiplayer/proTarget')
-    for (const engine of ['game-2d', 'game-2d-advanced', 'game-3d', 'game-3d-advanced'] as const)
+    // MP-44 (29/12/2026): o Mundo 3D do Pro também (a foto do mundo sai da árvore do Pro).
+    for (const engine of [
+      'game-2d',
+      'game-2d-advanced',
+      'game-3d',
+      'game-3d-advanced',
+      'world-3d',
+    ] as const)
       expect(labSupport(await proProject('cooperative', engine))).toEqual({
         ok: true,
         engineId: engine,
       })
-    // O Mundo 3D do Pro: a foto do mundo da partida ainda é do Clássico.
-    expect(labSupport(await proProject('cooperative', 'world-3d'))).toEqual({
-      ok: false,
-      code: 'pro-world',
-    })
     const project = await proProject('cooperative', 'game-2d')
     const copy = project.tree['public/sz-ext/game-2d.js']
     if (copy?.kind !== 'file') throw new Error('Sem a cópia do motor.')

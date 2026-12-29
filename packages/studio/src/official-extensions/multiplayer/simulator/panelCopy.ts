@@ -86,8 +86,6 @@ const ptBR = {
     'No modo Profissional, as quatro telas e a sala online só abrem com as cópias do motor e do Multiplayer que o Estúdio escreveu. Seu projeto foi preservado.',
   'lab.problem.pro-page':
     'No modo Profissional, o index.html tem código que roda antes do motor do jogo, e a partida não abre assim. Seu projeto foi preservado.',
-  'lab.problem.pro-world':
-    'No modo Profissional, o Mundo 3D ainda não abre as quatro telas nem a sala online: a foto do mundo da partida ainda sai só do modo Blocos ou Ponte. Seu projeto foi preservado.',
   'lab.problem.pro-host':
     'Este projeto Profissional precisa do compilador do Sistema Zero para abrir as quatro telas, e ele não está disponível neste editor. Seu projeto foi preservado.',
   'lab.problem.pro-build':
@@ -186,8 +184,6 @@ const ptBR = {
     'No modo Profissional, a sala online só abre com as cópias do motor e do Multiplayer que o Estúdio escreveu. Seu projeto foi preservado.',
   'online.problem.pro-page':
     'No modo Profissional, o index.html tem código que roda antes do motor do jogo, e a sala online não abre assim. Seu projeto foi preservado.',
-  'online.problem.pro-world':
-    'No modo Profissional, o Mundo 3D ainda não abre a sala online. Seu projeto foi preservado.',
   'online.problem.pro-host':
     'O jogo desta sala é do modo Profissional e precisa do compilador do Sistema Zero, que não está disponível aqui.',
   'online.problem.pro-build':
@@ -347,8 +343,6 @@ const en: Record<SimulatorCopyKey, string> = {
     'In Professional mode, the four screens and the online room open only with the engine and Multiplayer copies that the Studio wrote. Your project was kept.',
   'lab.problem.pro-page':
     'In Professional mode, index.html has code that runs before the game engine, and the match does not open like that. Your project was kept.',
-  'lab.problem.pro-world':
-    'In Professional mode, 3D World does not open the four screens or the online room yet: the world photo for the match still comes only from Blocks or Bridge mode. Your project was kept.',
   'lab.problem.pro-host':
     'This Professional project needs the Sistema Zero compiler to open the four screens, and it is not available in this editor. Your project was kept.',
   'lab.problem.pro-build':
@@ -450,8 +444,6 @@ const en: Record<SimulatorCopyKey, string> = {
     'In Professional mode, the online room opens only with the engine and Multiplayer copies that the Studio wrote. Your project was kept.',
   'online.problem.pro-page':
     'In Professional mode, index.html has code that runs before the game engine, and the online room does not open like that. Your project was kept.',
-  'online.problem.pro-world':
-    'In Professional mode, 3D World does not open the online room yet. Your project was kept.',
   'online.problem.pro-host':
     'The game of this room is in Professional mode and needs the Sistema Zero compiler, which is not available here.',
   'online.problem.pro-build':

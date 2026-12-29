@@ -1,0 +1,287 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-inventor",
+  "lessonSlug": "educacao-financeira-inventor-aula-11",
+  "title": "Quem deve e quem protege",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Quem recebe o empréstimo?\n\nSeguir o dinheiro até quem emitiu cada papel, separar a dívida do banco ou da empresa da ação, que é participação, e não confundir quem emite com quem oferece.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a11-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Proteção tem cobertura e limite\n\nReconhecer o FGC como uma proteção com regras e limite, que cobre alguns produtos e não outros, e aplicar o limite por pessoa em cada grupo de bancos.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a11-p02\n\nAntes do Faça você, mostre Investimentos no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nO Fundo Garantidor de Créditos, ou FGC, tem regras e limites. Um Certificado de Depósito Bancário é um CDB. Um fundo de investimento imobiliário é um FII. Vou separar risco de preço e risco do emissor."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Um banco, uma cooperativa e uma empresa recebem dinheiro de quem aplica. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue cada aplicação a quem deve o dinheiro. Uma peça sobra.",
+                "hints": [
+                  "A empresa oferece duas relações diferentes. Separe a participação.",
+                  "Ser credor e ser dono de uma parte são relações diferentes."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 21,
+                  "depois": "Por que a ação ficou de fora?",
+                  "titulo": "De quem é a dívida?",
+                  "consulta": "Um banco emite CDB. Uma cooperativa recebe depósito por RDC. Uma empresa emite debêntures e ações. Uma dessas opções dá participação na empresa.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Dívida do banco", "Depósito na cooperativa", "Dívida da empresa"],
+                    "itens": ["Ação", "Debênture", "RDC", "CDB"]
+                  },
+                  "respostas": [
+                    "Ela representa uma parcela da empresa.",
+                    "Toda ação tem juros prefixados.",
+                    "O banco deve recomprá-la por um valor fixo."
+                  ],
+                  "leituras": [
+                    "Um banco emite CDB. Uma cooperativa recebe depósito por RDC. Uma empresa emite debêntures e ações. Uma dessas opções dá participação na empresa. Destinos. Dívida do banco, Depósito na cooperativa, Dívida da empresa. Peças. Ação, Debênture, RDC, CDB.",
+                    "Opção 1. Ela representa uma parcela da empresa. Opção 2. Toda ação tem juros prefixados. Opção 3. O banco deve recomprá-la por um valor fixo."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual instrumento torna a pessoa sócia da empresa?",
+                    "opcoes": ["Debênture", "Ação", "CDB"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 21,
+                  "inicio": [[3, 2, 1]],
+                  "fim": 0,
+                  "previsao": 1,
+                  "ajuste": "Revise o registro. A empresa oferece duas relações diferentes. Separe a participação.",
+                  "tente": "Teste a explicação. Ser credor e ser dono de uma parte são relações diferentes.",
+                  "explanation": "Na debênture, existe uma dívida da empresa. A ação representa participação, com possibilidade de valorização e de perda."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Uma pessoa tem dinheiro em dois bancos do mesmo grupo e confere a garantia. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Some os depósitos. Separe o valor coberto no exemplo e o que fica acima do limite. Uma peça sobra.",
+                "hints": [
+                  "Confira se os dois bancos são do mesmo grupo antes de aplicar o limite.",
+                  "Compare o grupo financeiro, além das marcas comerciais."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 22,
+                  "depois": "Por que dois bancos não duplicaram o limite do exemplo?",
+                  "titulo": "Dois bancos, um grupo",
+                  "consulta": "Dois bancos do mesmo conglomerado, um titular. CDB de R$ 170 mil e RDB de R$ 95 mil, com juros. Limite ordinário do FGC de R$ 250 mil nesse grupo. Ignore outras restrições.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "alvos": ["Soma dos depósitos", "Dentro do limite", "Acima do limite"],
+                    "itens": ["R$ 15 mil", "R$ 250 mil", "R$ 265 mil", "R$ 95 mil"]
+                  },
+                  "respostas": [
+                    "Porque RDB nunca tem cobertura.",
+                    "Porque os juros ficaram fora da conta.",
+                    "Porque são do mesmo conglomerado e o titular é o mesmo."
+                  ],
+                  "leituras": [
+                    "Dois bancos do mesmo conglomerado, um titular. CDB de R$ 170 mil e RDB de R$ 95 mil, com juros. Limite ordinário do FGC de R$ 250 mil nesse grupo. Ignore outras restrições. Destinos. Soma dos depósitos, Dentro do limite, Acima do limite. Peças. R$ 15 mil, R$ 250 mil, R$ 265 mil, R$ 95 mil.",
+                    "Opção 1. Porque RDB nunca tem cobertura. Opção 2. Porque os juros ficaram fora da conta. Opção 3. Porque são do mesmo conglomerado e o titular é o mesmo."
+                  ],
+                  "previsao": {
+                    "pergunta": "Quanto fica acima do limite do FGC?",
+                    "opcoes": ["Nada", "R$ 95 mil", "R$ 15 mil"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 22,
+                  "inicio": [[2, 1, 0]],
+                  "fim": 2,
+                  "previsao": 2,
+                  "ajuste": "Revise o registro. Confira se os dois bancos são do mesmo grupo antes de aplicar o limite.",
+                  "tente": "Teste a explicação. Compare o grupo financeiro, além das marcas comerciais.",
+                  "explanation": "R$ 265 mil ultrapassam o limite em R$ 15 mil. Existem outros critérios e um teto global. O FGCoop segue regulamento próprio."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Quem responde pelo contrato?",
+              "rever": "Confira produto e evento juntos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Teste a quebra do emissor de um CDB elegível. Compare os testes antes de concluir.",
+                "hints": ["Confira produto e evento juntos."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-1-11-3",
+                  "band": "inventor",
+                  "title": "Quem responde pelo contrato?",
+                  "goal": "Teste a quebra do emissor de um CDB elegível. Compare os testes antes de concluir.",
+                  "help": "Confira produto e evento juntos.",
+                  "apps": ["Investimentos"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que deve ser verificado para investigar a cobertura?",
+                      "choices": ["Só a existência de uma perda", "Produto, evento e limites"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Investimentos",
+                      "say": "Teste a quebra do emissor de um CDB elegível. Use Testar.",
+                      "tip": "Confira produto e evento juntos.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Investimentos",
+                      "say": "Compare com o título do Tesouro na mesma hipótese. Use Testar.",
+                      "tip": "Confira produto e evento juntos.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 3",
+                      "app": "Investimentos",
+                      "say": "Veja o caso de queda no preço de uma cota de FII. Use Testar.",
+                      "tip": "Confira produto e evento juntos.",
+                      "done": [
+                        {
+                          "key": "ensaio:2,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Confira produto e evento juntos.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "garantia"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-1-11-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:0,0",
+                      "accept": ["sim"],
+                      "hint": "Teste a quebra do emissor de um CDB elegível."
+                    },
+                    {
+                      "key": "ensaio:1,0",
+                      "accept": ["sim"],
+                      "hint": "Compare com o título do Tesouro na mesma hipótese."
+                    },
+                    {
+                      "key": "ensaio:2,1",
+                      "accept": ["sim"],
+                      "hint": "Veja o caso de queda no preço de uma cota de FII."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Produto, evento e limites"],
+                      "hint": "Confira produto e evento juntos."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "0,0"],
+                    ["ensaiar", "1,0"],
+                    ["ensaiar", "2,1"],
+                    ["campo:fim", "Produto, evento e limites"]
+                  ],
+                  "explanation": "O FGC não garante preço de mercado. Produtos e emissores diferentes têm riscos diferentes."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Quem recebe o empréstimo?",
+      "objective": "Seguir o dinheiro até quem emitiu cada papel, separar a dívida do banco ou da empresa da ação, que é participação, e não confundir quem emite com quem oferece.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Proteção tem cobertura e limite",
+      "objective": "Reconhecer o FGC como uma proteção com regras e limite, que cobre alguns produtos e não outros, e aplicar o limite por pessoa em cada grupo de bancos.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Localizar o emissor e somar valores elegíveis por conglomerado financeiro.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

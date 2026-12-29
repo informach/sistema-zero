@@ -1,0 +1,304 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-inventor",
+  "lessonSlug": "educacao-financeira-inventor-aula-9",
+  "title": "Conhecer a renda fixa",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O que fica combinado na renda fixa?\n\nClassificar regras de renda fixa em prefixada, pós-fixada e híbrida e explicar que o que fica fixo é a regra de cálculo, não o resultado nem a garantia de receber.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a09-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Cento e dez por cento de quê?\n\nCalcular a porcentagem de uma taxa de referência, aplicando-a à taxa e não ao dinheiro aplicado, e manter separado o índice de preços.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a09-p02\n\nAntes do Faça você, mostre Investimentos no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUm contrato fixa a taxa. Outro acompanha um indicador. Aqui somamos um ponto percentual ao índice só para comparar dois cenários fictícios."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Três contratos de renda fixa combinam o rendimento de jeitos diferentes. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue cada contrato ao tipo de regra que define o rendimento.",
+                "hints": [
+                  "Procure o que é definido hoje e o que acompanha um índice ao longo do tempo.",
+                  "Separe a regra do contrato dos números que ela ainda vai usar."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 17,
+                  "depois": "Por que se usa o termo renda fixa mesmo quando o resultado muda?",
+                  "titulo": "O que foi combinado?",
+                  "consulta": "A tem taxa fixa de 8% ao ano. B acompanha 100% do CDI. C paga a variação do IPCA combinada com 4% ao ano. Compare até o vencimento.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Prefixada", "Pós-fixada", "Híbrida"],
+                    "itens": ["C · inflação e taxa", "A · taxa fixa", "B · referência variável"]
+                  },
+                  "respostas": [
+                    "A regra é conhecida, mas o índice futuro pode variar.",
+                    "O valor em reais é sempre o mesmo.",
+                    "A taxa nunca muda e não existe risco."
+                  ],
+                  "leituras": [
+                    "A tem taxa fixa de 8% ao ano. B acompanha 100% do CDI. C paga a variação do IPCA combinada com 4% ao ano. Compare até o vencimento. Destinos. Prefixada, Pós-fixada, Híbrida. Peças. C · inflação e taxa, A · taxa fixa, B · referência variável.",
+                    "Opção 1. A regra é conhecida, mas o índice futuro pode variar. Opção 2. O valor em reais é sempre o mesmo. Opção 3. A taxa nunca muda e não existe risco."
+                  ],
+                  "previsao": {
+                    "pergunta": "Em qual contrato a taxa já é conhecida desde o começo?",
+                    "opcoes": ["Contrato B", "Contrato A", "Contrato C"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 17,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 0,
+                  "previsao": 1,
+                  "ajuste": "Revise o registro. Procure o que é definido hoje e o que acompanha um índice ao longo do tempo.",
+                  "tente": "Teste a explicação. Separe a regra do contrato dos números que ela ainda vai usar.",
+                  "explanation": "O contrato estabelece como calcular. O CDI e o IPCA futuros ainda podem mudar. Mesmo uma taxa prefixada não elimina o risco de crédito."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Dois contratos pagam uma parte do CDI: um fica abaixo dele e outro acima. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Encontre as duas taxas ligadas ao CDI e identifique o índice de preços. Uma peça sobra.",
+                "hints": [
+                  "Comece pela taxa de referência do período. O IPCA mede outra coisa.",
+                  "Pergunte de qual grandeza se tomaram 110%."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 18,
+                  "depois": "Por que 110% do CDI dá 11% aqui?",
+                  "titulo": "Uma fração do CDI",
+                  "consulta": "Para uma estimativa simples de um período, use CDI de 10% e IPCA de 6%. Compare 90% e 110% do CDI. Ignore taxas e tributos.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["90% do CDI", "110% do CDI", "Índice de preços"],
+                    "itens": ["6%", "110%", "11%", "9%"]
+                  },
+                  "respostas": [
+                    "Somamos 110 pontos percentuais.",
+                    "Aplicamos 1,1 à taxa de 10%, não ao capital.",
+                    "Subtraímos o IPCA do CDI."
+                  ],
+                  "leituras": [
+                    "Para uma estimativa simples de um período, use CDI de 10% e IPCA de 6%. Compare 90% e 110% do CDI. Ignore taxas e tributos. Destinos. 90% do CDI, 110% do CDI, Índice de preços. Peças. 6%, 110%, 11%, 9%.",
+                    "Opção 1. Somamos 110 pontos percentuais. Opção 2. Aplicamos 1,1 à taxa de 10%, não ao capital. Opção 3. Subtraímos o IPCA do CDI."
+                  ],
+                  "previsao": {
+                    "pergunta": "110% do CDI rende mais que 10% no período?",
+                    "opcoes": ["Sim", "Não"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 18,
+                  "inicio": [[3, 2, 0]],
+                  "fim": 1,
+                  "previsao": 0,
+                  "ajuste": "Revise o registro. Comece pela taxa de referência do período. O IPCA mede outra coisa.",
+                  "tente": "Teste a explicação. Pergunte de qual grandeza se tomaram 110%.",
+                  "explanation": "A base é a taxa de 10%. Nesta estimativa, 1,1 vezes 10% dá 11%. Um contrato real pode acumular fatores diários e ter custos."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "O que muda com o índice?",
+              "rever": "Use o mesmo capital de cem reais e o mesmo período.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Com R$ 100 e índice de dois por cento, teste o contrato fixo. Compare os testes antes de concluir.",
+                "hints": ["Use o mesmo capital de cem reais e o mesmo período."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-1-9-3",
+                  "band": "inventor",
+                  "title": "O que muda com o índice?",
+                  "goal": "Com R$ 100 e índice de dois por cento, teste o contrato fixo. Compare os testes antes de concluir.",
+                  "help": "Use o mesmo capital de cem reais e o mesmo período.",
+                  "apps": ["Investimentos"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Qual saldo bruto mudou junto com o indicador?",
+                      "choices": ["O vinculado ao índice", "O prefixado"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Investimentos",
+                      "say": "Com R$ 100 e índice de dois por cento, teste o contrato fixo. Use Testar.",
+                      "tip": "Use o mesmo capital de cem reais e o mesmo período.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Investimentos",
+                      "say": "Mude só o contrato para índice mais um ponto percentual. Use Testar.",
+                      "tip": "Use o mesmo capital de cem reais e o mesmo período.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 3",
+                      "app": "Investimentos",
+                      "say": "Mantenha esse contrato e eleve o índice para seis por cento. Use Testar.",
+                      "tip": "Use o mesmo capital de cem reais e o mesmo período.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 4",
+                      "app": "Investimentos",
+                      "say": "Confira a taxa fixa com o índice maior. Use Testar.",
+                      "tip": "Use o mesmo capital de cem reais e o mesmo período.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Use o mesmo capital de cem reais e o mesmo período.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "indice"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-1-9-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:0,0",
+                      "accept": ["sim"],
+                      "hint": "Com R$ 100 e índice de dois por cento, teste o contrato fixo."
+                    },
+                    {
+                      "key": "ensaio:0,1",
+                      "accept": ["sim"],
+                      "hint": "Mude só o contrato para índice mais um ponto percentual."
+                    },
+                    {
+                      "key": "ensaio:1,1",
+                      "accept": ["sim"],
+                      "hint": "Mantenha esse contrato e eleve o índice para seis por cento."
+                    },
+                    {
+                      "key": "ensaio:1,0",
+                      "accept": ["sim"],
+                      "hint": "Confira a taxa fixa com o índice maior."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["O vinculado ao índice"],
+                      "hint": "Use o mesmo capital de cem reais e o mesmo período."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "0,0"],
+                    ["ensaiar", "0,1"],
+                    ["ensaiar", "1,1"],
+                    ["ensaiar", "1,0"],
+                    ["campo:fim", "O vinculado ao índice"]
+                  ],
+                  "explanation": "Conhecer a regra de cálculo é diferente de saber o saldo futuro. Os valores são brutos."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O que fica combinado na renda fixa?",
+      "objective": "Classificar regras de renda fixa em prefixada, pós-fixada e híbrida e explicar que o que fica fixo é a regra de cálculo, não o resultado nem a garantia de receber.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Cento e dez por cento de quê?",
+      "objective": "Calcular a porcentagem de uma taxa de referência, aplicando-a à taxa e não ao dinheiro aplicado, e manter separado o índice de preços.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Identificar regras de renda fixa e interpretar uma porcentagem de uma referência.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

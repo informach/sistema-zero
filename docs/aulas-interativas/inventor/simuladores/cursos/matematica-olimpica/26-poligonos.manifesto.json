@@ -1,0 +1,435 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-26-poligonos",
+  "title": "Dos triângulos aos ângulos do polígono",
+  "blocks": [
+    {
+      "key": "video-26-ideia",
+      "plannedVideo": "Título: Triângulos a partir de um canto\n\nFala integral e direção visual no roteiro 26-poligonos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-26-aplicar",
+      "plannedVideo": "Título: A tabela e o porquê\n\nFala integral e direção visual no roteiro 26-poligonos.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nTrace a base. Abra o compasso no tamanho do segundo lado e faça um arco a partir da esquerda. Repita da direita com o terceiro lado. Onde os arcos se cruzam temos um vértice.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nDesenhe um lado e gire sempre o mesmo ângulo externo. Para fechar uma volta simples, distribuo trezentos e sessenta graus entre os lados."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: de um canto, as diagonais cortam o polígono em triângulos, e cada triângulo soma cento e oitenta graus.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Qual é a soma dos ângulos de um polígono de 8 lados? Do canto amarelo, trace as diagonais.",
+                "hints": ["Do canto amarelo, toque nos cantos que não são vizinhos."],
+                "config": {
+                  "mechanic": "aula_con_diagonais",
+                  "momento": 1,
+                  "lados": 8,
+                  "lacunas": [
+                    {
+                      "caixas": 1,
+                      "max": 2
+                    },
+                    {
+                      "caixas": 4,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "De um canto do polígono de 8 lados saem quantos triângulos?",
+                    "opcoes": ["8", "6", "5"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que 6 triângulos?",
+                    "itens": [
+                      "De um canto, 5 diagonais separam a figura em 5 + 1 triângulos.",
+                      "Cada lado faz um triângulo.",
+                      "Porque cada uma das 5 diagonais forma um único triângulo."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_diagonais",
+                  "registro": [
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 5,
+                          "fala": "5 são as diagonais. Conte os triângulos pintados."
+                        }
+                      ],
+                      "outro": "Conte os triângulos pintados."
+                    },
+                    {
+                      "certo": 1080,
+                      "erros": [
+                        {
+                          "valor": 1440,
+                          "fala": "1440 usa os 8 lados. Use os triângulos pintados."
+                        }
+                      ],
+                      "outro": "Confira: cada triângulo vale 180°."
+                    }
+                  ],
+                  "explanation": "Isso! 6 triângulos de 180°: 6 × 180 = 1080°.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 6 triângulos de 180°: 6 × 180 = 1080°.",
+                      "Cada diagonal cria mais uma região. Comece com uma e conte os cinco cortes.",
+                      "Antes do primeiro corte já há uma região. Cada corte acrescenta mais uma."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: os dois lados que encostam no canto não ganham triângulo próprio.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora um polígono de 12 lados. Trace as diagonais do canto amarelo.",
+                "hints": ["Trace todas as diagonais do canto amarelo.", "Cada triângulo tem 180°."],
+                "config": {
+                  "mechanic": "aula_con_diagonais",
+                  "momento": 2,
+                  "lados": 12,
+                  "lacunas": [
+                    {
+                      "caixas": 4,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Com 12 lados, a soma fica menor, igual ou maior que 1080?",
+                    "opcoes": ["Menor", "Igual", "Maior"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que 1800?",
+                    "itens": [
+                      "Cada ângulo vale 180°.",
+                      "4 lados a mais: 1080 + 4.",
+                      "12 lados dão 10 triângulos: 10 × 180 = 1800."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_diagonais",
+                  "registro": [
+                    {
+                      "certo": 1800,
+                      "erros": [
+                        {
+                          "valor": 2160,
+                          "fala": "12 × 180 conta um por lado. Conte os triângulos pintados."
+                        },
+                        {
+                          "valor": 1440,
+                          "fala": "1440 é para 10 lados."
+                        },
+                        {
+                          "valor": 1620,
+                          "fala": "9 são as diagonais. Conte os triângulos pintados."
+                        }
+                      ],
+                      "outro": "Conte os triângulos pintados. Cada um tem 180°."
+                    }
+                  ],
+                  "explanation": "Isso! 10 triângulos de 180°: 1800°.",
+                  "previsao": 2,
+                  "porque": {
+                    "certo": 2,
+                    "falas": [
+                      "180° é a soma de um triângulo, não um ângulo do polígono.",
+                      "Cada lado a mais põe um triângulo: 180°, não 1.",
+                      "Isso! 10 triângulos de 180°: 1800°."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Compasso de duas pontas",
+              "rever": "Com as pontas apenas se tocando sobre a base, a figura fica achatada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Teste base cinco e lados três e dois. Compare os testes antes de concluir.",
+                "hints": ["Com as pontas apenas se tocando sobre a base, a figura fica achatada."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-2-26-3",
+                  "band": "inventor",
+                  "title": "Compasso de duas pontas",
+                  "goal": "Teste base cinco e lados três e dois. Compare os testes antes de concluir.",
+                  "help": "Com as pontas apenas se tocando sobre a base, a figura fica achatada.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Quando o triângulo fecha com área positiva?",
+                      "choices": [
+                        "Basta que a soma seja igual ao maior",
+                        "A soma dos dois menores lados supera o maior"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Laboratório",
+                      "say": "Teste base cinco e lados três e dois. Use Testar.",
+                      "tip": "Com as pontas apenas se tocando sobre a base, a figura fica achatada.",
+                      "done": [
+                        {
+                          "key": "ensaio:5,3,2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Laboratório",
+                      "say": "Mude só o lado direito para quatro. Use Testar.",
+                      "tip": "Com as pontas apenas se tocando sobre a base, a figura fica achatada.",
+                      "done": [
+                        {
+                          "key": "ensaio:5,3,4"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 3",
+                      "app": "Laboratório",
+                      "say": "Construa um equilátero de lado cinco. Use Testar.",
+                      "tip": "Com as pontas apenas se tocando sobre a base, a figura fica achatada.",
+                      "done": [
+                        {
+                          "key": "ensaio:5,5,5"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Com as pontas apenas se tocando sobre a base, a figura fica achatada.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "triangulo"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-2-26-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:5,3,2",
+                      "accept": ["sim"],
+                      "hint": "Teste base cinco e lados três e dois."
+                    },
+                    {
+                      "key": "ensaio:5,3,4",
+                      "accept": ["sim"],
+                      "hint": "Mude só o lado direito para quatro."
+                    },
+                    {
+                      "key": "ensaio:5,5,5",
+                      "accept": ["sim"],
+                      "hint": "Construa um equilátero de lado cinco."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["A soma dos dois menores lados supera o maior"],
+                      "hint": "Com as pontas apenas se tocando sobre a base, a figura fica achatada."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "5,3,2"],
+                    ["ensaiar", "5,3,4"],
+                    ["ensaiar", "5,5,5"],
+                    ["campo:fim", "A soma dos dois menores lados supera o maior"]
+                  ],
+                  "explanation": "Os arcos localizam o terceiro vértice. O triângulo de lados três, quatro e cinco tem um ângulo reto."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "O giro que fecha",
+              "rever": "Compare o giro com o ângulo interno.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Construa um quadrado com quatro avanços e giros de noventa graus. Compare os testes antes de concluir.",
+                "hints": ["Compare o giro com o ângulo interno."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-2-26-4",
+                  "band": "inventor",
+                  "title": "O giro que fecha",
+                  "goal": "Construa um quadrado com quatro avanços e giros de noventa graus. Compare os testes antes de concluir.",
+                  "help": "Compare o giro com o ângulo interno.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que três desses hexágonos encaixam em um vértice?",
+                      "choices": [
+                        "Os três ângulos internos completam uma volta",
+                        "Os três giros externos completam uma volta"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Laboratório",
+                      "say": "Construa um quadrado com quatro avanços e giros de noventa graus. Use Testar.",
+                      "tip": "Compare o giro com o ângulo interno.",
+                      "done": [
+                        {
+                          "key": "ensaio:4,90"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Laboratório",
+                      "say": "Desenhe seis lados com giros de sessenta graus. Use Testar.",
+                      "tip": "Compare o giro com o ângulo interno.",
+                      "done": [
+                        {
+                          "key": "ensaio:6,60"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Compare o giro com o ângulo interno.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "poligono"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-2-26-4",
+                  "rules": [
+                    {
+                      "key": "ensaio:4,90",
+                      "accept": ["sim"],
+                      "hint": "Construa um quadrado com quatro avanços e giros de noventa graus."
+                    },
+                    {
+                      "key": "ensaio:6,60",
+                      "accept": ["sim"],
+                      "hint": "Desenhe seis lados com giros de sessenta graus."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Os três ângulos internos completam uma volta"],
+                      "hint": "Compare o giro com o ângulo interno."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "4,90"],
+                    ["ensaiar", "6,60"],
+                    ["campo:fim", "Os três ângulos internos completam uma volta"]
+                  ],
+                  "explanation": "Cada ângulo interno mede cento e vinte graus. Três deles preenchem o entorno do vértice."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Triângulos a partir de um canto",
+      "objective": "Somar os ângulos de um polígono cortando-o em triângulos com as diagonais de um canto e explicar, pelos lados que encostam nesse canto, por que os triângulos são sempre dois a menos que os lados.",
+      "intent": "explanation",
+      "blockKeys": ["video-26-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-26-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "A tabela e o porquê",
+      "objective": "Somar os ângulos de um polígono cortando-o em triângulos com as diagonais de um canto e explicar, pelos lados que encostam nesse canto, por que os triângulos são sempre dois a menos que os lados.",
+      "intent": "explanation",
+      "blockKeys": ["video-26-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-26-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Somar os ângulos de um polígono cortando-o em triângulos com as diagonais de um canto e explicar, pelos lados que encostam nesse canto, por que os triângulos são sempre dois a menos que os lados.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

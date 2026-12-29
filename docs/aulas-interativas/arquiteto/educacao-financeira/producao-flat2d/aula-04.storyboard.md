@@ -27,7 +27,7 @@ Duração estimada: 85 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé
 **Acervo usado:** elenco `helena`, `dede-arquiteto`, `zappy`; cenário `feira-ciencias`; objetos `faixa-verba`, `faixa-oitavos`, `cartao-relacao`, `meme-pizza-quatro`, `cartao-fracao`, `cartao-decimal`, `cartao-porcento`, `marca-trinta-e-cinco`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-arquiteto-fundamentos-a04-p02 · Desconto, aumento e nova base
-Duração estimada: 84 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cenário: mural da comissão com a etiqueta do ingresso e o painel das bases
+Duração estimada: 94 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cenário: mural da comissão com a etiqueta do ingresso e o painel das bases
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,9 +39,10 @@ Duração estimada: 84 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cen
 | 6 | “por cento de quê?” | detalhe | Um cartão grande com a pergunta por cento de quê, ao lado das duas setas. | Helena `pensar` | etiquetas | regra para guardar |
 | 7 | “Agora uma câmera de quatrocentos e oitenta reais” | comparação | O cartão da câmera com a etiqueta 480, uma seta +25% e uma seta −25%; as etiquetas depois de cada seta ficam vazias. | Helena sai do quadro; câmera parada | ingresso pequeno no canto | nova situação |
 | 8 | “O preço final fica acima, igual ou abaixo dos quatrocentos e oitenta?” | comparação | As duas etiquetas vazias pulsando e uma linha tracejada na altura de 480. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 9 | “Volte ao fundo de som e confira como a verba foi dividida” | comparação | Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas. | Helena indica cada objeto no momento da fala | os dois exemplos | passar a vez |
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** A câmera de 480 com as setas de +25% e −25% e as etiquetas seguintes vazias, ao lado da linha tracejada de 480.
+**Último quadro:** Os dois casos na ordem da atividade, com o primeiro em destaque.
 
 **Acervo usado:** elenco `helena`; cenário `vitrine-ingresso`; objetos `etiqueta-cinquenta`, `etiqueta-sessenta`, `etiqueta-quarenta-e-oito`, `seta-aumento`, `seta-desconto`, `cartao-base`, `cartao-camera`, `etiquetas-vazias`. O que ainda falta desenhar está no [README](README.md).

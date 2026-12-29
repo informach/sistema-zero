@@ -1,0 +1,1240 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-4",
+  "title": "Uma pergunta ou um caminho?",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Perguntas que abrem ramos\n\nModelar decisões com uma árvore e deslocamentos com um grafo, comparando caminhos possíveis.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a04-p01"
+    },
+    {
+      "key": "fala-crie",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Monte as duas perguntas do totem e teste com três visitantes."
+      }
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Pontos e ligações\n\nModelar decisões com uma árvore e deslocamentos com um grafo, comparando caminhos possíveis.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a04-p02\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nVeja o mapa. Sem interrupção, consigo chegar a D passando por B. Para investigar uma falha, mantenho o destino e mudo uma ligação de cada vez.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nVou desenhar uma ligação e simular o caminho. Se a praça fechar, o mapa ainda precisa oferecer outra saída."
+    },
+    {
+      "key": "crie",
+      "content": {
+        "kind": "studio",
+        "purpose": "experiment",
+        "level": "avancado-2d",
+        "allowedModes": ["blocks", "bridge"],
+        "allowLevelReveal": false,
+        "allowBlocks": [
+          "sz_css_body_background",
+          "sz_css_body_text_color",
+          "sz_css_border_radius",
+          "sz_css_decl",
+          "sz_css_font_size",
+          "sz_css_padding",
+          "sz_css_rule",
+          "sz_css_text_color",
+          "sz_frame_appearance",
+          "sz_frame_start",
+          "sz_frame_structure",
+          "sz_html_h3",
+          "sz_html_p",
+          "sz_js_function",
+          "sz_js_if_else",
+          "sz_js_return",
+          "sz_js_set_property",
+          "sz_val_arg",
+          "sz_val_call_function",
+          "sz_val_compare",
+          "sz_val_text"
+        ],
+        "initialProject": {
+          "formatVersion": 2,
+          "projectTools": [],
+          "id": "01MAW4ZV7JM77WSN17QAPWSZE0",
+          "name": "O totem da feira",
+          "createdAt": 1798388575475,
+          "updatedAt": 1798388575475,
+          "mode": "blocks",
+          "files": {
+            "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O totem da feira</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h3 id=\"caso0\">Sem oficina</h3>\n    <p id=\"linha0\">Teste o programa</p>\n    <h3 id=\"caso1\">Com som</h3>\n    <p id=\"linha1\">Teste o programa</p>\n    <h3 id=\"caso2\">Sem som</h3>\n    <p id=\"linha2\">Teste o programa</p>\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+            "style.css": "body {\n  margin: 0;\n  padding: 18px;\n  background: #e9eef6;\n  color: #0f1a33;\n  font-family: system-ui, sans-serif;\n}\n\nh3 {\n  margin: 0 0 6px;\n  font-size: 16px;\n}\n\np {\n  margin: 0 0 16px;\n  padding: 12px;\n  background: #fff;\n  border-radius: 12px;\n  color: #1b5cf3;\n  font-weight: 700;\n}\n",
+            "script.js": "(function __szProjectRun() {\n  // Ao iniciar\n  function visitante(oficina, som) {\n    if (oficina === \"não\") {\n      return \"Pátio\";\n    } else {\n      if (som === \"sim\") {\n        return \"Estúdio\";\n      }\n    }\n    return \"Escolha um destino\";\n  }\n  {\n    const el = document.getElementById(\"linha0\");\n    if (el) el.textContent = visitante(\"não\", \"não\");\n  }\n  {\n    const el = document.getElementById(\"linha1\");\n    if (el) el.textContent = visitante(\"sim\", \"sim\");\n  }\n  {\n    const el = document.getElementById(\"linha2\");\n    if (el) el.textContent = visitante(\"sim\", \"não\");\n  }\n  // Quando acontecer\n  // Enquanto estiver rodando\n})();\n"
+          },
+          "extraFiles": [],
+          "assets": [],
+          "ir": {
+            "version": 2,
+            "html": [
+              {
+                "type": "element",
+                "tag": "h3",
+                "id": "caso0",
+                "text": "Sem oficina",
+                "__id": "example_html_0"
+              },
+              {
+                "type": "element",
+                "tag": "p",
+                "id": "linha0",
+                "text": "Teste o programa",
+                "__id": "example_html_1"
+              },
+              {
+                "type": "element",
+                "tag": "h3",
+                "id": "caso1",
+                "text": "Com som",
+                "__id": "example_html_2"
+              },
+              {
+                "type": "element",
+                "tag": "p",
+                "id": "linha1",
+                "text": "Teste o programa",
+                "__id": "example_html_3"
+              },
+              {
+                "type": "element",
+                "tag": "h3",
+                "id": "caso2",
+                "text": "Sem som",
+                "__id": "example_html_4"
+              },
+              {
+                "type": "element",
+                "tag": "p",
+                "id": "linha2",
+                "text": "Teste o programa",
+                "__id": "example_html_5"
+              }
+            ],
+            "css": [
+              {
+                "selector": "body",
+                "declarations": {
+                  "margin": "0",
+                  "padding": "18px",
+                  "background": "#e9eef6",
+                  "color": "#0f1a33",
+                  "font-family": "system-ui, sans-serif"
+                },
+                "__id": "example_css_0"
+              },
+              {
+                "selector": "h3",
+                "declarations": {
+                  "margin": "0 0 6px",
+                  "font-size": "16px"
+                },
+                "__id": "example_css_1"
+              },
+              {
+                "selector": "p",
+                "declarations": {
+                  "margin": "0 0 16px",
+                  "padding": "12px",
+                  "background": "#fff",
+                  "border-radius": "12px",
+                  "color": "#1b5cf3",
+                  "font-weight": "700"
+                },
+                "__id": "example_css_2"
+              }
+            ],
+            "behavior": {
+              "start": [
+                {
+                  "type": "funcDecl",
+                  "name": "visitante",
+                  "params": ["oficina", "som"],
+                  "body": [
+                    {
+                      "type": "if",
+                      "cond": {
+                        "type": "binop",
+                        "op": "===",
+                        "left": {
+                          "type": "var",
+                          "name": "oficina",
+                          "__id": "example_start_0_body_0_cond_left"
+                        },
+                        "right": {
+                          "type": "str",
+                          "value": "não",
+                          "__id": "example_start_0_body_0_cond_right"
+                        },
+                        "__id": "example_start_0_body_0_cond"
+                      },
+                      "then": [
+                        {
+                          "type": "return",
+                          "value": {
+                            "type": "str",
+                            "value": "Pátio",
+                            "__id": "example_start_0_body_0_then_0_value"
+                          },
+                          "__id": "example_start_0_body_0_then_0"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "type": "if",
+                          "cond": {
+                            "type": "binop",
+                            "op": "===",
+                            "left": {
+                              "type": "var",
+                              "name": "som",
+                              "__id": "example_start_0_body_0_else_0_cond_left"
+                            },
+                            "right": {
+                              "type": "str",
+                              "value": "sim",
+                              "__id": "example_start_0_body_0_else_0_cond_right"
+                            },
+                            "__id": "example_start_0_body_0_else_0_cond"
+                          },
+                          "then": [
+                            {
+                              "type": "return",
+                              "value": {
+                                "type": "str",
+                                "value": "Estúdio",
+                                "__id": "example_start_0_body_0_else_0_then_0_value"
+                              },
+                              "__id": "example_start_0_body_0_else_0_then_0"
+                            }
+                          ],
+                          "__id": "example_start_0_body_0_else_0"
+                        }
+                      ],
+                      "__id": "example_start_0_body_0"
+                    },
+                    {
+                      "type": "return",
+                      "value": {
+                        "type": "str",
+                        "value": "Escolha um destino",
+                        "__id": "example_start_0_body_1_value"
+                      },
+                      "__id": "example_start_0_body_1"
+                    }
+                  ],
+                  "__id": "example_start_0"
+                },
+                {
+                  "type": "setText",
+                  "targetId": "linha0",
+                  "value": {
+                    "type": "call",
+                    "name": "visitante",
+                    "args": [
+                      {
+                        "type": "str",
+                        "value": "não",
+                        "__id": "example_start_1_value_args_0"
+                      },
+                      {
+                        "type": "str",
+                        "value": "não",
+                        "__id": "example_start_1_value_args_1"
+                      }
+                    ],
+                    "__id": "example_start_1_value"
+                  },
+                  "__id": "example_start_1"
+                },
+                {
+                  "type": "setText",
+                  "targetId": "linha1",
+                  "value": {
+                    "type": "call",
+                    "name": "visitante",
+                    "args": [
+                      {
+                        "type": "str",
+                        "value": "sim",
+                        "__id": "example_start_2_value_args_0"
+                      },
+                      {
+                        "type": "str",
+                        "value": "sim",
+                        "__id": "example_start_2_value_args_1"
+                      }
+                    ],
+                    "__id": "example_start_2_value"
+                  },
+                  "__id": "example_start_2"
+                },
+                {
+                  "type": "setText",
+                  "targetId": "linha2",
+                  "value": {
+                    "type": "call",
+                    "name": "visitante",
+                    "args": [
+                      {
+                        "type": "str",
+                        "value": "sim",
+                        "__id": "example_start_3_value_args_0"
+                      },
+                      {
+                        "type": "str",
+                        "value": "não",
+                        "__id": "example_start_3_value_args_1"
+                      }
+                    ],
+                    "__id": "example_start_3_value"
+                  },
+                  "__id": "example_start_3"
+                }
+              ],
+              "events": [],
+              "loops": []
+            },
+            "extensions": []
+          },
+          "blocksState": {
+            "blocks": {
+              "languageVersion": 0,
+              "blocks": [
+                {
+                  "type": "sz_frame_structure",
+                  "inputs": {
+                    "CHILDREN": {
+                      "block": {
+                        "type": "sz_html_h3",
+                        "id": "example_html_0",
+                        "fields": {
+                          "TEXT": "Sem oficina"
+                        },
+                        "data": "{\"id\":\"caso0\"}",
+                        "next": {
+                          "block": {
+                            "type": "sz_html_p",
+                            "id": "example_html_1",
+                            "fields": {
+                              "TEXT": "Teste o programa"
+                            },
+                            "data": "{\"id\":\"linha0\"}",
+                            "next": {
+                              "block": {
+                                "type": "sz_html_h3",
+                                "id": "example_html_2",
+                                "fields": {
+                                  "TEXT": "Com som"
+                                },
+                                "data": "{\"id\":\"caso1\"}",
+                                "next": {
+                                  "block": {
+                                    "type": "sz_html_p",
+                                    "id": "example_html_3",
+                                    "fields": {
+                                      "TEXT": "Teste o programa"
+                                    },
+                                    "data": "{\"id\":\"linha1\"}",
+                                    "next": {
+                                      "block": {
+                                        "type": "sz_html_h3",
+                                        "id": "example_html_4",
+                                        "fields": {
+                                          "TEXT": "Sem som"
+                                        },
+                                        "data": "{\"id\":\"caso2\"}",
+                                        "next": {
+                                          "block": {
+                                            "type": "sz_html_p",
+                                            "id": "example_html_5",
+                                            "fields": {
+                                              "TEXT": "Teste o programa"
+                                            },
+                                            "data": "{\"id\":\"linha2\"}"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "x": 18,
+                  "y": 1050
+                },
+                {
+                  "type": "sz_frame_appearance",
+                  "inputs": {
+                    "CHILDREN": {
+                      "block": {
+                        "type": "sz_css_body_background",
+                        "fields": {
+                          "COLOR": "#e9eef6"
+                        },
+                        "id": "example_css_0",
+                        "next": {
+                          "block": {
+                            "type": "sz_css_body_text_color",
+                            "fields": {
+                              "COLOR": "#0f1a33"
+                            },
+                            "next": {
+                              "block": {
+                                "type": "sz_css_padding",
+                                "fields": {
+                                  "SELECTOR": "body",
+                                  "VALUE": 18
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "sz_css_rule",
+                                    "fields": {
+                                      "SELECTOR": "body"
+                                    },
+                                    "inputs": {
+                                      "CHILDREN": {
+                                        "block": {
+                                          "type": "sz_css_decl",
+                                          "fields": {
+                                            "PROP": "margin",
+                                            "VALUE": "0"
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "sz_css_decl",
+                                              "fields": {
+                                                "PROP": "font-family",
+                                                "VALUE": "system-ui, sans-serif"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "sz_css_font_size",
+                                        "fields": {
+                                          "SELECTOR": "h3",
+                                          "VALUE": 16
+                                        },
+                                        "id": "example_css_1",
+                                        "next": {
+                                          "block": {
+                                            "type": "sz_css_rule",
+                                            "fields": {
+                                              "SELECTOR": "h3"
+                                            },
+                                            "inputs": {
+                                              "CHILDREN": {
+                                                "block": {
+                                                  "type": "sz_css_decl",
+                                                  "fields": {
+                                                    "PROP": "margin",
+                                                    "VALUE": "0 0 6px"
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "next": {
+                                              "block": {
+                                                "type": "sz_css_padding",
+                                                "fields": {
+                                                  "SELECTOR": "p",
+                                                  "VALUE": 12
+                                                },
+                                                "id": "example_css_2",
+                                                "next": {
+                                                  "block": {
+                                                    "type": "sz_css_text_color",
+                                                    "fields": {
+                                                      "SELECTOR": "p",
+                                                      "COLOR": "#1b5cf3"
+                                                    },
+                                                    "next": {
+                                                      "block": {
+                                                        "type": "sz_css_border_radius",
+                                                        "fields": {
+                                                          "SELECTOR": "p",
+                                                          "VALUE": 12
+                                                        },
+                                                        "next": {
+                                                          "block": {
+                                                            "type": "sz_css_rule",
+                                                            "fields": {
+                                                              "SELECTOR": "p"
+                                                            },
+                                                            "inputs": {
+                                                              "CHILDREN": {
+                                                                "block": {
+                                                                  "type": "sz_css_decl",
+                                                                  "fields": {
+                                                                    "PROP": "margin",
+                                                                    "VALUE": "0 0 16px"
+                                                                  },
+                                                                  "next": {
+                                                                    "block": {
+                                                                      "type": "sz_css_decl",
+                                                                      "fields": {
+                                                                        "PROP": "background",
+                                                                        "VALUE": "#fff"
+                                                                      },
+                                                                      "next": {
+                                                                        "block": {
+                                                                          "type": "sz_css_decl",
+                                                                          "fields": {
+                                                                            "PROP": "font-weight",
+                                                                            "VALUE": "700"
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "x": 18,
+                  "y": 1850
+                },
+                {
+                  "type": "sz_frame_start",
+                  "inputs": {
+                    "CHILDREN": {
+                      "block": {
+                        "type": "sz_js_function",
+                        "id": "example_start_0",
+                        "fields": {
+                          "NAME": "visitante"
+                        },
+                        "inputs": {
+                          "BODY": {
+                            "block": {
+                              "type": "sz_js_if_else",
+                              "id": "example_start_0_body_0",
+                              "inputs": {
+                                "THEN": {
+                                  "block": {
+                                    "type": "sz_js_return",
+                                    "id": "example_start_0_body_0_then_0",
+                                    "inputs": {
+                                      "VALUE": {
+                                        "block": {
+                                          "type": "sz_val_text",
+                                          "fields": {
+                                            "TEXT": "Pátio"
+                                          },
+                                          "id": "example_start_0_body_0_then_0_value"
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "ELSE": {
+                                  "block": {
+                                    "type": "sz_js_if_else",
+                                    "id": "example_start_0_body_0_else_0",
+                                    "inputs": {
+                                      "THEN": {
+                                        "block": {
+                                          "type": "sz_js_return",
+                                          "id": "example_start_0_body_0_else_0_then_0",
+                                          "inputs": {
+                                            "VALUE": {
+                                              "block": {
+                                                "type": "sz_val_text",
+                                                "fields": {
+                                                  "TEXT": "Estúdio"
+                                                },
+                                                "id": "example_start_0_body_0_else_0_then_0_value"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "COND": {
+                                        "block": {
+                                          "type": "sz_val_compare",
+                                          "fields": {
+                                            "OP": "==="
+                                          },
+                                          "inputs": {
+                                            "LEFT": {
+                                              "block": {
+                                                "type": "sz_val_arg",
+                                                "fields": {
+                                                  "NAME": "som"
+                                                },
+                                                "id": "example_start_0_body_0_else_0_cond_left"
+                                              }
+                                            },
+                                            "RIGHT": {
+                                              "block": {
+                                                "type": "sz_val_text",
+                                                "fields": {
+                                                  "TEXT": "sim"
+                                                },
+                                                "id": "example_start_0_body_0_else_0_cond_right"
+                                              }
+                                            }
+                                          },
+                                          "id": "example_start_0_body_0_else_0_cond"
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "COND": {
+                                  "block": {
+                                    "type": "sz_val_compare",
+                                    "fields": {
+                                      "OP": "==="
+                                    },
+                                    "inputs": {
+                                      "LEFT": {
+                                        "block": {
+                                          "type": "sz_val_arg",
+                                          "fields": {
+                                            "NAME": "oficina"
+                                          },
+                                          "id": "example_start_0_body_0_cond_left"
+                                        }
+                                      },
+                                      "RIGHT": {
+                                        "block": {
+                                          "type": "sz_val_text",
+                                          "fields": {
+                                            "TEXT": "não"
+                                          },
+                                          "id": "example_start_0_body_0_cond_right"
+                                        }
+                                      }
+                                    },
+                                    "id": "example_start_0_body_0_cond"
+                                  }
+                                }
+                              },
+                              "extraState": {
+                                "hasElse": true
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "sz_js_return",
+                                  "id": "example_start_0_body_1",
+                                  "inputs": {
+                                    "VALUE": {
+                                      "block": {
+                                        "type": "sz_val_text",
+                                        "fields": {
+                                          "TEXT": "Escolha um destino"
+                                        },
+                                        "id": "example_start_0_body_1_value"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "extraState": {
+                          "params": [
+                            {
+                              "name": "oficina",
+                              "id": "p0"
+                            },
+                            {
+                              "name": "som",
+                              "id": "p1"
+                            }
+                          ]
+                        },
+                        "next": {
+                          "block": {
+                            "type": "sz_js_set_property",
+                            "id": "example_start_1",
+                            "fields": {
+                              "PROP": "textContent",
+                              "TARGET_KIND": "id",
+                              "TARGET": "linha0"
+                            },
+                            "inputs": {
+                              "VALUE": {
+                                "block": {
+                                  "type": "sz_val_call_function",
+                                  "fields": {
+                                    "NAME": "visitante"
+                                  },
+                                  "inputs": {
+                                    "ARG0": {
+                                      "block": {
+                                        "type": "sz_val_text",
+                                        "fields": {
+                                          "TEXT": "não"
+                                        },
+                                        "id": "example_start_1_value_args_0"
+                                      }
+                                    },
+                                    "ARG1": {
+                                      "block": {
+                                        "type": "sz_val_text",
+                                        "fields": {
+                                          "TEXT": "não"
+                                        },
+                                        "id": "example_start_1_value_args_1"
+                                      }
+                                    }
+                                  },
+                                  "extraState": {
+                                    "items": 2
+                                  },
+                                  "id": "example_start_1_value"
+                                }
+                              }
+                            },
+                            "next": {
+                              "block": {
+                                "type": "sz_js_set_property",
+                                "id": "example_start_2",
+                                "fields": {
+                                  "PROP": "textContent",
+                                  "TARGET_KIND": "id",
+                                  "TARGET": "linha1"
+                                },
+                                "inputs": {
+                                  "VALUE": {
+                                    "block": {
+                                      "type": "sz_val_call_function",
+                                      "fields": {
+                                        "NAME": "visitante"
+                                      },
+                                      "inputs": {
+                                        "ARG0": {
+                                          "block": {
+                                            "type": "sz_val_text",
+                                            "fields": {
+                                              "TEXT": "sim"
+                                            },
+                                            "id": "example_start_2_value_args_0"
+                                          }
+                                        },
+                                        "ARG1": {
+                                          "block": {
+                                            "type": "sz_val_text",
+                                            "fields": {
+                                              "TEXT": "sim"
+                                            },
+                                            "id": "example_start_2_value_args_1"
+                                          }
+                                        }
+                                      },
+                                      "extraState": {
+                                        "items": 2
+                                      },
+                                      "id": "example_start_2_value"
+                                    }
+                                  }
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "sz_js_set_property",
+                                    "id": "example_start_3",
+                                    "fields": {
+                                      "PROP": "textContent",
+                                      "TARGET_KIND": "id",
+                                      "TARGET": "linha2"
+                                    },
+                                    "inputs": {
+                                      "VALUE": {
+                                        "block": {
+                                          "type": "sz_val_call_function",
+                                          "fields": {
+                                            "NAME": "visitante"
+                                          },
+                                          "inputs": {
+                                            "ARG0": {
+                                              "block": {
+                                                "type": "sz_val_text",
+                                                "fields": {
+                                                  "TEXT": "sim"
+                                                },
+                                                "id": "example_start_3_value_args_0"
+                                              }
+                                            },
+                                            "ARG1": {
+                                              "block": {
+                                                "type": "sz_val_text",
+                                                "fields": {
+                                                  "TEXT": "não"
+                                                },
+                                                "id": "example_start_3_value_args_1"
+                                              }
+                                            }
+                                          },
+                                          "extraState": {
+                                            "items": 2
+                                          },
+                                          "id": "example_start_3_value"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "x": 18,
+                  "y": 18
+                }
+              ]
+            }
+          },
+          "installedExtensions": []
+        }
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota. Por fim, abra o computador e siga as etapas da missão.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Numa árvore de decisão, cada resposta abre um ramo e cada ponta é um destino; quem sai por um ramo não passa pelas perguntas do outro, como no atendimento do jogo do Dedé, em que quem fala de pagamento não vê a pergunta do travamento.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Programe o totem para levar cada visitante ao lugar certo.",
+                "hints": [
+                  "Siga a árvore com cada visitante. Que pergunta ele responde primeiro? Ele chega a ver a segunda?",
+                  "Uma oficina com som precisa de que tipo de lugar? Leia o que cada lugar oferece."
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "arvore",
+                  "historia": "O atendimento automático do jogo do Dedé primeiro pergunta se o problema é com pagamento. Se é, manda para uma pessoa da equipe. Se não é, faz outra pergunta: o jogo trava? Se trava, mostra a página de atualização; se não trava, manda para o fórum. Desenhado, isso parece uma árvore de cabeça para baixo: a primeira pergunta é a raiz, cada resposta abre um ramo, e cada ponta é um destino. Por isso se chama árvore de decisão. “E se for pagamento e o jogo também travar?” Boa, Zappy. O Dedé perdeu uma skin, não pagou nada e o jogo não trava. Para onde ele vai? Aponte. Para o fórum, depois de duas perguntas.",
+                  "titulo": "Perguntas que abrem ramos",
+                  "quadro": "Pátio • exposições abertas. Estúdio • sala com isolamento acústico. Bancada • mesas de montagem, sem isolamento.",
+                  "grupos": [
+                    {
+                      "nome": "Sem oficina",
+                      "opcoes": ["Pátio", "Estúdio", "Bancada"]
+                    },
+                    {
+                      "nome": "Com oficina e som",
+                      "opcoes": ["Bancada", "Estúdio", "Pátio"]
+                    },
+                    {
+                      "nome": "Com oficina sem som",
+                      "opcoes": ["Estúdio", "Pátio", "Bancada"]
+                    }
+                  ],
+                  "exemplo": [1, 0, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "arvore",
+                  "planos": [[0, 1, 2]],
+                  "ajuste": "Uma pessoa sem oficina foi encaminhada a uma atividade.",
+                  "tente": "Quem veio passear está no lugar certo. Siga o ramo de quem tem oficina: o lugar escolhido combina com som ou sem som?",
+                  "explanation": "Os três perfis chegaram a seus destinos. A segunda pergunta só foi necessária em duas rotas."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Um grafo tem pontos e ligações que valem nos dois sentidos, e pode haver mais de um caminho entre dois pontos, como no mapa do bairro da Debinha: da casa ao cinema dá para ir pelo terminal ou pela praça, e a padaria só se liga à casa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue a Entrada ao Palco em dois trechos.",
+                "hints": [
+                  "Quais lugares têm ligação direta com a Entrada?",
+                  "Depois do teste, confira onde o segundo trecho terminou."
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "grafo",
+                  "historia": "A Debinha quer ir de casa até o cinema e abriu o mapa do bairro. Ela desenhou cada lugar como um ponto e cada rua como uma linha: da casa saem linhas para o terminal, para a praça e para a padaria, e o terminal e a praça também se ligam ao cinema. Uma rua vale nos dois sentidos, e dá para passar duas vezes pelo mesmo lugar. Um desenho de pontos e ligações assim se chama grafo. Na árvore, cada resposta só leva adiante; no grafo, pode haver mais de um caminho. Quantos lugares estão a um trecho da casa? Mostre com os dedos. Três: terminal, praça e padaria.",
+                  "titulo": "Pontos e ligações",
+                  "quadro": "Entrada e Palco ligam-se ao Jardim e à Praça. O Café só se liga ao Jardim.",
+                  "grupos": [
+                    {
+                      "nome": "Primeiro trecho",
+                      "opcoes": ["Jardim", "Café", "Praça"]
+                    },
+                    {
+                      "nome": "Segundo trecho",
+                      "opcoes": ["Café", "Palco", "Entrada"]
+                    }
+                  ],
+                  "exemplo": [1, 2],
+                  "previsao": {
+                    "nome": "Quantas rotas de dois trechos atendem?",
+                    "opcoes": ["1", "2", "3"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "grafo",
+                  "planos": [[0, 1], [2, 1]],
+                  "ajuste": "O Café não tem ligação direta com a Entrada.",
+                  "tente": "O primeiro trecho está certo. Agora confira onde o segundo trecho termina.",
+                  "explanation": "A rota tem dois trechos. Troque Jardim por Praça, ou o contrário, para testar outro caminho."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "O desvio funciona?",
+              "rever": "Siga os dois trechos de cada rota e confira onde a linha para.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Passe por B com a ligação de B até D interrompida. Compare os testes antes de concluir.",
+                "hints": ["Siga os dois trechos de cada rota e confira onde a linha para."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-0-4-3",
+                  "band": "arquiteto",
+                  "title": "O desvio funciona?",
+                  "goal": "Passe por B com a ligação de B até D interrompida. Compare os testes antes de concluir.",
+                  "help": "Siga os dois trechos de cada rota e confira onde a linha para.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que o segundo caminho funciona?",
+                      "choices": [
+                        "Ele evita o trecho interrompido",
+                        "A escolha conserta a ligação quebrada"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Laboratório",
+                      "say": "Passe por B com a ligação de B até D interrompida. Use Testar.",
+                      "tip": "Siga os dois trechos de cada rota e confira onde a linha para.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Laboratório",
+                      "say": "Mantenha a interrupção e passe por C. Use Testar.",
+                      "tip": "Siga os dois trechos de cada rota e confira onde a linha para.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Siga os dois trechos de cada rota e confira onde a linha para.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "rotas"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-0-4-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:0,1",
+                      "accept": ["sim"],
+                      "hint": "Passe por B com a ligação de B até D interrompida."
+                    },
+                    {
+                      "key": "ensaio:1,1",
+                      "accept": ["sim"],
+                      "hint": "Mantenha a interrupção e passe por C."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Ele evita o trecho interrompido"],
+                      "hint": "Siga os dois trechos de cada rota e confira onde a linha para."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "0,1"],
+                    ["ensaiar", "1,1"],
+                    ["campo:fim", "Ele evita o trecho interrompido"]
+                  ],
+                  "explanation": "A falha continua em B até D. A rota por C liga a mesma origem ao mesmo destino sem usar esse trecho."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Duas rotas até a feira",
+              "rever": "Monte as ligações primeiro. Entre os testes, limpe só o caminho e alterne a saída de A.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue A a B e C por rotas diferentes. Em B e C, a rota dois vai a D. Registre os dois caminhos até D, sem mudar o mapa.",
+                "hints": [
+                  "Monte as ligações primeiro. Entre os testes, limpe só o caminho e alterne a saída de A."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-0-4-4",
+                  "band": "arquiteto",
+                  "title": "Duas rotas até a feira",
+                  "goal": "Ligue A a B e C por rotas diferentes. Em B e C, a rota dois vai a D. Registre os dois caminhos até D, sem mudar o mapa.",
+                  "help": "Monte as ligações primeiro. Entre os testes, limpe só o caminho e alterne a saída de A.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que preserva o acesso quando a praça fecha?",
+                      "choices": [
+                        "Uma rota que não passe pela praça",
+                        "Dois nomes para a mesma rota"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar a primeira versão",
+                      "app": "Laboratório",
+                      "say": "Ligue A a B e C por rotas diferentes. Em B e C, a rota dois vai a D. Registre os dois caminhos até D, sem mudar o mapa.",
+                      "tip": "Monte as ligações primeiro. Entre os testes, limpe só o caminho e alterne a saída de A.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Comparar versões",
+                      "app": "Laboratório",
+                      "say": "Ligue A a B e C por rotas diferentes. Em B e C, a rota dois vai a D. Registre os dois caminhos até D, sem mudar o mapa.",
+                      "tip": "Monte as ligações primeiro. Entre os testes, limpe só o caminho e alterne a saída de A.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar",
+                      "app": "Laboratório",
+                      "say": "Abra Minhas versões. Selecione sua explicação ou escreva o que mudou. Salve a explicação.",
+                      "tip": "Monte as ligações primeiro. Entre os testes, limpe só o caminho e alterne a saída de A.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Use os dados das versões para responder à pergunta abaixo.",
+                      "tip": "Monte as ligações primeiro. Entre os testes, limpe só o caminho e alterne a saída de A.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "grafo"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-0-4-4",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "Monte as ligações primeiro. Entre os testes, limpe só o caminho e alterne a saída de A."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Abra Minhas versões e salve sua justificativa."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Uma rota que não passe pela praça"],
+                      "hint": "Monte as ligações primeiro. Entre os testes, limpe só o caminho e alterne a saída de A."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[[1,2,0,3,0,3,3,3],[0,1]]"],
+                    ["investigar", "[[1,2,0,3,0,3,3,3],[1,1]]"],
+                    ["revisarLab", "V1 → V2 · Uma rota que não passe pela praça"],
+                    ["campo:fim", "Uma rota que não passe pela praça"]
+                  ],
+                  "explanation": "Uma rota que não passe pela praça. Monte as ligações primeiro. Entre os testes, limpe só o caminho e alterne a saída de A."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Perguntas que abrem ramos",
+      "objective": "Modelar decisões com uma árvore e deslocamentos com um grafo, comparando caminhos possíveis.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Pontos e ligações",
+      "objective": "Modelar decisões com uma árvore e deslocamentos com um grafo, comparando caminhos possíveis.",
+      "intent": "explanation",
+      "blockKeys": ["fala-crie", "video-2", "crie"],
+      "workspaceKey": "crie",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"],
+        "projectChecks": [
+          {
+            "id": "arquiteto-crie-1",
+            "label": "Sem oficina vai para o Pátio",
+            "hint": "Quem não tem oficina precisa responder à segunda pergunta?",
+            "rule": {
+              "type": "functionReturns",
+              "name": "visitante",
+              "cases": [
+                {
+                  "args": ["não", "não"],
+                  "expected": "Pátio"
+                },
+                {
+                  "args": ["não", "sim"],
+                  "expected": "Pátio"
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
+            "id": "arquiteto-crie-2",
+            "label": "Oficina com som vai para o Estúdio",
+            "hint": "O Estúdio tem isolamento de som.",
+            "rule": {
+              "type": "functionReturns",
+              "name": "visitante",
+              "cases": [
+                {
+                  "args": ["sim", "sim"],
+                  "expected": "Estúdio"
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
+            "id": "arquiteto-crie-3",
+            "label": "Oficina sem som vai para a Bancada",
+            "hint": "Falta o último senão. O que mostrar para quem tem oficina e não precisa de som?",
+            "rule": {
+              "type": "functionReturns",
+              "name": "visitante",
+              "cases": [
+                {
+                  "args": ["sim", "não"],
+                  "expected": "Bancada"
+                }
+              ]
+            },
+            "optional": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Modelar decisões com uma árvore e deslocamentos com um grafo, comparando caminhos possíveis.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

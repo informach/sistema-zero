@@ -1,0 +1,439 @@
+{
+  "aula": 5,
+  "titulo": "A frota em fichas",
+  "manifesto": "cursos/computacao/aula-5.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] A dupla está criando um jogo, e cada personagem tem uma ficha com dois campos: vida e velocidade. As fichas ficam numa lista, cada uma na sua posição: na primeira, o Raio; na segunda, a Brisa; na terceira, o Tora. [pleased, lively voice] Vou dar 8 de vida para a Brisa, rapidinho. [interested, animated voice] Para isso, o Dedé toma duas decisões: qual posição da lista e qual campo da ficha. [curious] Aponte onde fica a vida da Brisa. [short pause] [pleased, lively voice] Isso: segunda posição, campo vida. [interested, animated voice] Na pressa, ele mudou a coluna inteira, e todo mundo ficou com 8 de vida. O jogo perdeu a graça: o Raio, que era o mais fraco, virou tão forte quanto a Brisa. Mudar um item é uma coisa; mudar a lista toda é outra. [thoughtful] Depois de mudar uma ficha, o que você conferiria para ter certeza de que só ela mudou? [short pause] [upbeat, encouraging voice] Compare as outras fichas antes e depois. Faça isso também na frota.",
+      "cena": {
+        "clipe": "computacao-inventor-a05-p01",
+        "aula": 5,
+        "titulo": "A ficha certa",
+        "duracaoEstimadaS": 65,
+        "elenco": ["helena", "dede-inventor"],
+        "cenario": "laboratorio-de-projetos",
+        "objetos": [
+          "bancada-tres-areas",
+          "tabela-de-personagens",
+          "ficha-raio",
+          "ficha-brisa",
+          "ficha-tora",
+          "numeros-da-posicao",
+          "coluna-vida",
+          "frota-lunar"
+        ],
+        "planos": [
+          {
+            "ancora": "A dupla está criando um jogo,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "cada uma na sua posição:",
+            "plano": "detalhe",
+            "alvo": "tabela-de-personagens"
+          },
+          {
+            "ancora": "na primeira, o Raio; na segunda, a Brisa; na terceira, o Tora.",
+            "plano": "detalhe",
+            "alvo": "numeros-da-posicao"
+          },
+          {
+            "ancora": "Vou dar 8 de vida para a Brisa, rapidinho.",
+            "plano": "proximo",
+            "alvo": "dede-inventor"
+          },
+          {
+            "ancora": "qual posição da lista e qual campo da ficha.",
+            "plano": "detalhe",
+            "alvo": "tabela-de-personagens"
+          },
+          {
+            "ancora": "Aponte onde fica a vida da Brisa.",
+            "plano": "detalhe",
+            "alvo": "tabela-de-personagens"
+          },
+          {
+            "ancora": "Isso: segunda posição, campo vida.",
+            "plano": "detalhe",
+            "alvo": "ficha-brisa"
+          },
+          {
+            "ancora": "ele mudou a coluna inteira,",
+            "plano": "detalhe",
+            "alvo": "coluna-vida"
+          },
+          {
+            "ancora": "Mudar um item é uma coisa; mudar a lista toda é outra.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "o que você conferiria para ter certeza de que só ela mudou?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Compare as outras fichas antes e depois.",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A dupla está criando um jogo,",
+            "alvo": "bancada-tres-areas",
+            "mecanismo": "aparecer",
+            "detalhe": "O Dedé no computador da bancada; na tela, três personagens do jogo da dupla: um raio, uma nuvem de vento e um tatu"
+          },
+          {
+            "ancora": "A dupla está criando um jogo,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A dupla está criando um jogo,",
+            "alvo": "dede-inventor",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "cada uma na sua posição:",
+            "alvo": "tabela-de-personagens",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma tabela com três linhas, uma ficha por personagem, e duas colunas, vida e velocidade; os números 1, 2 e 3 à esquerda"
+          },
+          {
+            "ancora": "cada uma na sua posição:",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "na primeira, o Raio; na segunda, a Brisa; na terceira, o Tora.",
+            "alvo": "numeros-da-posicao",
+            "mecanismo": "contar",
+            "detalhe": "Cada número de posição acende junto com o nome quando é dito"
+          },
+          {
+            "ancora": "na primeira, o Raio; na segunda, a Brisa; na terceira, o Tora.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Vou dar 8 de vida para a Brisa, rapidinho.",
+            "alvo": "dede-inventor",
+            "pose": "falando",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "qual posição da lista e qual campo da ficha.",
+            "alvo": "tabela-de-personagens",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Primeiro uma linha ganha contorno, depois uma coluna; as duas somem antes de se cruzarem"
+          },
+          {
+            "ancora": "qual posição da lista e qual campo da ficha.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Aponte onde fica a vida da Brisa.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Aponte onde fica a vida da Brisa.",
+            "alvo": "dede-inventor",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Isso: segunda posição, campo vida.",
+            "alvo": "ficha-brisa",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A célula da vida da Brisa ganha contorno e passa a 8; o resto não se mexe"
+          },
+          {
+            "ancora": "Isso: segunda posição, campo vida.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "ele mudou a coluna inteira,",
+            "alvo": "coluna-vida",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A coluna vida inteira vira 8 de uma vez; o personagem do Raio na tela incha de músculos"
+          },
+          {
+            "ancora": "ele mudou a coluna inteira,",
+            "alvo": "dede-inventor",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Mudar um item é uma coisa; mudar a lista toda é outra.",
+            "alvo": "coluna-vida",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Duas tabelas lado a lado, com o mesmo estado inicial: numa, só a célula da Brisa mudou; na outra, a coluna inteira"
+          },
+          {
+            "ancora": "Mudar um item é uma coisa; mudar a lista toda é outra.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "o que você conferiria para ter certeza de que só ela mudou?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 5
+          },
+          {
+            "ancora": "Compare as outras fichas antes e depois.",
+            "alvo": "frota-lunar",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, três miniaturas de veículos lunares numa prateleira, cada uma com uma etiqueta de posição"
+          },
+          {
+            "ancora": "Compare as outras fichas antes e depois.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a tabela antes e depois lado a lado e as três miniaturas de veículos ao fundo; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[curious] A dupla quer uma fonte de cura no jogo: cada personagem com vida até 3 ganha mais 4. A Debinha percorre a lista e, em cada posição, faz a mesma pergunta: a vida está em até 3? Se estiver, soma 4; se não, deixa como está. É a mesma decisão, repetida ficha por ficha. [curious] Então todo mundo fica com 4? [engaging, energetic, conversational voice] Cuidado, Zappy: é somar, e não trocar. O Raio tinha 2 e fica com 6, porque o que já tinha continua contando. A Brisa, com 8, passa direto. [curious] E o Tora, que tinha exatamente 3: com quanto ele fica? Diga em voz alta. [short pause] [pleased, lively voice] Fica com 7, porque até 3 inclui o próprio 3. [thoughtful] Imagine que alguém troque a pergunta para vida menor que 3. Quem ficaria sem cura sem merecer, e por quê? [short pause] [interested, animated voice] O Tora. Três é igual a três. A regra nova deixaria ele de fora.\n\n[engaging, energetic, conversational voice] No fluxograma de cura, quero aumentar em quatro a vida de quem tem menos de quatro pontos. Adiciono o teste Menor que e o bloco Somar. Ligo o Sim ao segundo bloco. A seta do Não vai direto ao fim. Testo com três e com quatro. Só a primeira ficha muda.\n\n[upbeat, encouraging voice] Agora é a sua vez: atualize a ficha certa da frota e, depois, recarregue só os veículos que precisam de energia. Use o fluxograma para conferir quem ficou com a mesma carga.",
+      "cena": {
+        "clipe": "computacao-inventor-a05-p02",
+        "aula": 5,
+        "titulo": "A fonte de cura",
+        "duracaoEstimadaS": 99,
+        "elenco": ["helena", "debinha-inventor", "zappy"],
+        "cenario": "laboratorio-de-projetos",
+        "objetos": [
+          "bancada-tres-areas",
+          "tabela-de-personagens",
+          "ficha-brisa",
+          "ficha-tora",
+          "fonte-de-cura",
+          "seta-de-posicao",
+          "losango-ate-tres",
+          "valor-anterior",
+          "regra-menor-que",
+          "estacao-de-recarga",
+          "computador-iv-0-5-3"
+        ],
+        "planos": [
+          {
+            "ancora": "uma fonte de cura no jogo:",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "em cada posição, faz a mesma pergunta:",
+            "plano": "detalhe",
+            "alvo": "seta-de-posicao"
+          },
+          {
+            "ancora": "É a mesma decisão, repetida ficha por ficha.",
+            "plano": "detalhe",
+            "alvo": "losango-ate-tres"
+          },
+          {
+            "ancora": "Então todo mundo fica com 4?",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "O Raio tinha 2 e fica com 6,",
+            "plano": "detalhe",
+            "alvo": "valor-anterior"
+          },
+          {
+            "ancora": "A Brisa, com 8, passa direto.",
+            "plano": "detalhe",
+            "alvo": "ficha-brisa"
+          },
+          {
+            "ancora": "com quanto ele fica? Diga em voz alta.",
+            "plano": "detalhe",
+            "alvo": "ficha-tora"
+          },
+          {
+            "ancora": "Fica com 7,",
+            "plano": "detalhe",
+            "alvo": "ficha-tora"
+          },
+          {
+            "ancora": "troque a pergunta para vida menor que 3. Quem ficaria sem cura sem merecer, e por quê?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "O Tora. Três é igual a três. A regra nova deixaria ele de fora.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "No fluxograma de cura, quero aumentar em quatro a vida de quem tem menos de quatro pontos",
+            "plano": "detalhe",
+            "alvo": "computador-iv-0-5-3"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "uma fonte de cura no jogo:",
+            "alvo": "fonte-de-cura",
+            "mecanismo": "aparecer",
+            "detalhe": "Na tela do jogo, uma fonte brilhante no meio do cenário; a Debinha aponta para ela, e a tabela dos personagens fica ao lado, com vida 2, 8 e 3"
+          },
+          {
+            "ancora": "uma fonte de cura no jogo:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "uma fonte de cura no jogo:",
+            "alvo": "debinha-inventor",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "em cada posição, faz a mesma pergunta:",
+            "alvo": "seta-de-posicao",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma seta de posição desce pela tabela, linha por linha; em cada linha, um losango com até 3 aparece ao lado"
+          },
+          {
+            "ancora": "em cada posição, faz a mesma pergunta:",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "É a mesma decisão, repetida ficha por ficha.",
+            "alvo": "losango-ate-tres",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "O losango ganha contorno e volta a cada linha, sempre igual"
+          },
+          {
+            "ancora": "É a mesma decisão, repetida ficha por ficha.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Então todo mundo fica com 4?",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "O Raio tinha 2 e fica com 6,",
+            "alvo": "valor-anterior",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "Na célula do Raio, o 2 continua visível e um mais 4 se junta a ele, formando o 6"
+          },
+          {
+            "ancora": "O Raio tinha 2 e fica com 6,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "A Brisa, com 8, passa direto.",
+            "alvo": "ficha-brisa",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O losango da Brisa mostra um x, e o 8 fica como está"
+          },
+          {
+            "ancora": "A Brisa, com 8, passa direto.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "com quanto ele fica? Diga em voz alta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "com quanto ele fica? Diga em voz alta.",
+            "alvo": "debinha-inventor",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Fica com 7,",
+            "alvo": "ficha-tora",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "O losango do Tora ganha visto, e o 3 se junta ao mais 4, formando o 7"
+          },
+          {
+            "ancora": "Fica com 7,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "troque a pergunta para vida menor que 3. Quem ficaria sem cura sem merecer, e por quê?",
+            "alvo": "regra-menor-que",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Ao lado do losango até 3, um segundo losango, menor que 3, sobre a tabela original com 2, 8 e 3; nenhum resultado aparece"
+          },
+          {
+            "ancora": "troque a pergunta para vida menor que 3. Quem ficaria sem cura sem merecer, e por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "O Tora. Três é igual a três. A regra nova deixaria ele de fora.",
+            "alvo": "regra-menor-que",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O mesmo Tora com 3 aparece em cada teste. Até 3 leva a 7. Menor que 3 deixa a vida em 3"
+          },
+          {
+            "ancora": "O Tora. Três é igual a três. A regra nova deixaria ele de fora.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "No fluxograma de cura, quero aumentar em quatro a vida de quem tem menos de quatro pontos",
+            "alvo": "computador-iv-0-5-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Fluxograma na mesa do Inventor. Mostrar Só quem precisa de carga. Demonstrar com outros dados. No fluxograma de cura, quero aumentar em quatro a vida de quem tem menos de quatro pontos. Adiciono o teste Menor que e o bloco Somar. Ligo o Sim ao segundo bloco. A seta do Não vai direto ao fim. Testo com três e com quatro. Só a primeira ficha muda. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "estacao-de-recarga",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, uma estação de recarga lunar e a lista da frota com as cargas, sem nenhuma alterada"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a estação de recarga e a lista da frota sem nenhuma carga alterada; Helena em escuta"
+      }
+    }
+  ]
+}

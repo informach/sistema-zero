@@ -24,8 +24,13 @@
  *   nos limites do kernel é recusado com o lugar e o que mudar.
  * - ÁGUA: a regra do jogo individual (resgate a 1,1 m de fundura) entra como regra do kernel
  *   (`multiplayerWater.ts`). A ponte é uma malha parada do kernel (`multiplayerBridge.ts`, MP-38).
- * - CENÁRIO DO MOLDA: recusado com a frase própria e o que trocar (o kernel não tem a colisão dos
- *   cenários do Molda, que é malha de triângulos).
+ * - CENÁRIO DO MOLDA (MP-38, 29/12/2026): o mundo que abre um cenário do Molda anda no chão do
+ *   cenário (o `importedScene` do motor), sem grade, sem as quatro paredes dos limites (com o cenário
+ *   o motor não prende a pessoa neles) e com a água e a queda do cenário. O chão do mapa é o do
+ *   cenário, lido dos arquivos dele pelo MESMO leitor do Jogo 3D (`moldaScenePieces`): o
+ *   `terreno-<hash>` e os `map-chao-…` levam as malhas e as placas do cenário. A foto confere que o
+ *   mundo abriu o MESMO cenário (os `loadScene` anotados) e mede as pontes, as fogueiras e o centro
+ *   no chão do motor; as telas conferem o mundo pelas 65 × 65 amostras da foto (`terrainCheck`).
  */
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations/content-fingerprint'
 import {
@@ -41,13 +46,16 @@ import {
   validateRules,
 } from '@sistemazero/core/multiplayer'
 import { z } from 'zod'
+import type { MoldaSceneCollision } from '../multiplayer/moldaScene'
 import { world3dBridgeDeck, world3dBridgeTriangles } from './multiplayerBridge'
 import {
   WORLD_3D_BRIDGE_MAX,
   WORLD_3D_CAMPFIRE_MAX,
   WORLD_3D_FIELD_MAX_SEG,
+  WORLD_3D_SCENE_CALLS_MAX,
   type World3dPhotoMeasures,
 } from './multiplayerField'
+import type { World3dSceneWaterPlan } from './multiplayerSceneWater'
 import {
   WORLD_3D_TILE_CELLS,
   type World3dTerrainField,
@@ -100,6 +108,7 @@ export type World3dMapIssueCode =
   | 'MAP_ENTITIES_EXCEEDED'
   | 'MAP_GEOMETRY_EXCEEDED'
   | 'MAP_TERRAIN_DETAIL_EXCEEDED'
+  | 'MAP_SCENE_MISMATCH'
   | 'MAP_INVALID'
 
 /** Onde o mapa está mais cheio: o centro do quadro de 80 m e a posição dele na grade. */
@@ -140,10 +149,22 @@ export interface World3dPublishedMap {
    */
   readonly colliders: readonly World3dMapCollider[]
   /**
-   * Só no chão em placas (lote D): as 65 x 65 amostras da foto, para a tela conferir que abriu o
-   * mesmo mundo (no mapa de uma placa só, a conferência usa a própria placa).
+   * Só no chão em placas (lote D) e no cenário do Molda (MP-38): as 65 x 65 amostras da foto, para
+   * a tela conferir que abriu o mesmo mundo (no mapa de uma placa só, a conferência usa a própria
+   * placa).
    */
   readonly terrainCheck?: World3dTerrainSamples
+  /** Só com o cenário do Molda: o nome do cenário no projeto e o hash das peças do chão dele. */
+  readonly scene?: { readonly id: string; readonly hash: string }
+}
+
+/** O cenário do Molda que o compilador leu do projeto (o `loadScene` do código). */
+export interface World3dMapScene {
+  /** O nome do cenário no projeto (o texto do `loadScene`). */
+  readonly id: string
+  readonly name: string | null
+  /** O que o leitor da cena devolveu (`readMoldaSceneCollision`). */
+  readonly collision: MoldaSceneCollision
 }
 
 export type World3dMapResult =
@@ -152,6 +173,13 @@ export type World3dMapResult =
       readonly map: World3dPublishedMap
       /** A água que entra nas regras (só quando o chão desce mais de 1,1 m abaixo dela). */
       readonly water?: World3dWaterPlan
+      /** Com o cenário do Molda: a água e a queda do cenário (`multiplayerSceneWater.ts`). */
+      readonly sceneWater?: World3dSceneWaterPlan
+      /** As instâncias paradas do chão do mapa (o cenário e as pontes). */
+      readonly groundInstances?: readonly {
+        readonly entityId: number
+        readonly generation: number
+      }[]
     }
   | { readonly ok: false; readonly issues: readonly World3dMapIssue[] }
 
@@ -164,16 +192,19 @@ export interface World3dMapOptions {
   readonly entityBudget?: number
   /** Bytes de geometria que sobram para o mapa depois das regras. */
   readonly geometryBudget?: number
+  /** O cenário do Molda do código (MP-38): o chão do mapa é o dele. */
+  readonly scene?: World3dMapScene
 }
 
-type Box = { center: [number, number, number]; halfExtents: [number, number, number] }
+export type Box = { center: [number, number, number]; halfExtents: [number, number, number] }
 
 const limits = MULTIPLAYER_LIMITS_V1
 const number = z.number().finite()
 const snapshotSchema = z
   .object({
     version: z.literal(1),
-    worldSize: number.min(40).max(600),
+    // Com o cenário do Molda o mundo tem o tamanho do cenário (até 8 km de base no Molda).
+    worldSize: number.min(40).max(16_384),
     bounds: z.object({ minX: number, maxX: number, minZ: number, maxZ: number }).strict(),
     terrain: z
       .object({
@@ -198,17 +229,32 @@ const snapshotSchema = z
       .strict()
       .optional(),
     campfires: z
-      .array(z.object({ x: number, z: number }).strict())
+      .array(z.object({ x: number, z: number, ground: number.optional() }).strict())
       .max(WORLD_3D_CAMPFIRE_MAX)
       .optional(),
     bridges: z
-      .array(z.object({ x1: number, z1: number, x2: number, z2: number, w: number }).strict())
+      .array(
+        z
+          .object({
+            x1: number,
+            z1: number,
+            x2: number,
+            z2: number,
+            w: number,
+            ground1: number.optional(),
+            ground2: number.optional(),
+          })
+          .strict(),
+      )
       .max(WORLD_3D_BRIDGE_MAX)
       .optional(),
+    scenes: z.array(z.string().max(200)).max(WORLD_3D_SCENE_CALLS_MAX).optional(),
+    originGround: number.optional(),
   })
   .strict()
   .refine(
     (map) =>
+      (map.scene === 'molda' || map.worldSize <= 600) &&
       map.terrain.heights.length === map.terrain.rows * map.terrain.columns &&
       map.terrain.sizeX === map.worldSize &&
       map.terrain.sizeZ === map.worldSize &&
@@ -227,7 +273,7 @@ const captureSchema = z.union([
     .object({ ok: z.literal(false), code: z.enum(['MAP_NOT_READY', 'MAP_MODELS_PENDING']) })
     .strict(),
 ])
-const PHYSICS = Object.freeze({
+export const PHYSICS = Object.freeze({
   sensor: false,
   gravityScale: 0,
   friction: 0.8,
@@ -241,7 +287,7 @@ const PHYSICS = Object.freeze({
 
 const mm = (value: number) => Math.round(value * 1000) / 1000
 
-function issue(
+export function issue(
   code: World3dMapIssueCode,
   message: string,
   suggestion: string,
@@ -250,7 +296,7 @@ function issue(
   return Object.freeze({ code, message, suggestion, location })
 }
 
-function refuse(...issues: World3dMapIssue[]): World3dMapResult {
+export function refuse(...issues: World3dMapIssue[]): World3dMapResult {
   return Object.freeze({ ok: false, issues: Object.freeze(issues) })
 }
 
@@ -290,7 +336,7 @@ export function densestWorld3dCell(
   })
 }
 
-function obstacleBoxes(map: World3dCollisionMapExport): Box[] {
+export function obstacleBoxes(map: World3dCollisionMapExport, walls = true): Box[] {
   const boxes: Box[] = []
   const minimum = 1 / limits.collisionExtentScale
   for (const c of map.colliders) {
@@ -301,6 +347,8 @@ function obstacleBoxes(map: World3dCollisionMapExport): Box[] {
       halfExtents: [r, half, r],
     })
   }
+  // Com o cenário do Molda o motor não prende a pessoa nos limites: sem as quatro paredes.
+  if (!walls) return boxes
   const heights = map.terrain.heights
   let low = Number.POSITIVE_INFINITY
   let high = Number.NEGATIVE_INFINITY
@@ -335,7 +383,7 @@ function kernelHeights(terrain: World3dCollisionMapExport['terrain']): number[] 
   return out
 }
 
-function deepFreeze<T>(value: T): T {
+export function deepFreeze<T>(value: T): T {
   if (value && typeof value === 'object' && !Object.isFrozen(value)) {
     for (const item of Object.values(value)) deepFreeze(item)
     Object.freeze(value)
@@ -385,15 +433,9 @@ export async function compileWorld3dMap(
       ),
     )
   }
-  if (exported.scene === 'molda') {
-    return refuse(
-      issue(
-        'MAP_SCENE_UNSUPPORTED',
-        'Este mundo usa um cenário do Molda (o bloco de cenário, loadScene), que ainda não entra na partida com quatro jogadores: o jogo junto ainda não tem o chão e as paredes dos cenários do Molda.',
-        'Para jogar junto, troque o cenário pelo terreno do próprio Mundo 3D (os blocos de terreno, água e natureza). O original foi preservado.',
-      ),
-    )
-  }
+  // O mundo com o cenário do Molda (MP-38): o módulo dele só carrega aqui.
+  if (exported.scene === 'molda' || options.scene)
+    return (await import('./multiplayerSceneMap')).compileSceneMap(exported, options)
   const { terrain } = exported
   if (
     terrain.rows < 2 ||
@@ -655,7 +697,7 @@ function terrainDetailIssue(place: World3dMapLocation | null, where: string): Wo
   )
 }
 
-type Ground = {
+export type Ground = {
   readonly terrainHash: string
   readonly assets: CollisionAsset[]
   readonly entities: EntityDefinition[]
@@ -775,7 +817,7 @@ async function tiledGround(
  * As pontes (MP-38): uma malha por ponte, até 16 por corpo parado `map-ponte-<hash>-<n>` (o
  * prefixo `map-` é do mapa: a apresentação não as desenha, o próprio motor desenha a ponte).
  */
-async function bridgeGround(
+export async function bridgeGround(
   meshes: readonly ReturnType<typeof encodePackedTrimesh>[],
   firstEntityId: number,
 ): Promise<{
@@ -830,7 +872,11 @@ export type World3dRulesResult =
  * com ids depois do maior id do estado inicial, e o orçamento do mapa é o que as regras deixam.
  * O resultado passa pelo validador do Core.
  */
-export async function withWorld3dMap(rules: unknown, input: unknown): Promise<World3dRulesResult> {
+export async function withWorld3dMap(
+  rules: unknown,
+  input: unknown,
+  scene?: World3dMapScene,
+): Promise<World3dRulesResult> {
   const parsed = validateRules(rules)
   if (!parsed.ok) {
     return refuse(
@@ -875,8 +921,11 @@ export async function withWorld3dMap(rules: unknown, input: unknown): Promise<Wo
     colliderBudget: limits.maxColliders - cost.maxColliders,
     entityBudget: limits.maxEntities - cost.maxEntities,
     geometryBudget: limits.maxCollisionGeometryBytes - cost.collisionGeometryBytes,
+    ...(scene ? { scene } : {}),
   })
   if (!compiled.ok) return compiled
+  if (compiled.sceneWater)
+    return (await import('./multiplayerSceneMap')).withSceneWater(base, compiled.map, compiled)
   const { map, water } = compiled
   // A água (lote D): o resgate a 1,1 m de fundura, para os corpos dinâmicos dos jogadores.
   const bodies = water ? world3dWaterBodies(base.entities, base.assets) : []

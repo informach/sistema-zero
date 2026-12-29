@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "arquivo",
-                  "historia": "Na mesma semana, o Dedé perdeu um pen drive e a Debinha esqueceu o celular no ônibus. No pen drive, as fotos da turma estavam numa pasta com nome de disfarce: trabalho de geografia. “Relaxa, ninguém abre pasta de geografia.” Quem achar abre a pasta e vê tudo, porque o nome não muda o conteúdo. O celular da Debinha guarda tudo embaralhado com criptografia: sem a chave, quem copia vê só uma sopa de letras. Quando ela desbloqueia, o sistema usa a chave e mostra tudo a quem está usando. Quem achar o pen drive consegue ver as fotos? Responda com o polegar. Consegue: o disfarce não protege nada. E se o celular criptografado ficar desbloqueado na mesa, o que a criptografia ainda protege? O que falta? Guarde essa ideia, porque daqui a pouco é você quem vai proteger uma lista num aparelho da feira.",
+                  "historia": "Na mesma semana, o Dedé perdeu um pen drive e a Debinha esqueceu o celular no ônibus. No pen drive, as fotos da turma estavam numa pasta com nome de disfarce: trabalho de geografia. “Relaxa, ninguém abre pasta de geografia.” Quem achar abre a pasta e vê tudo, porque o nome não muda o conteúdo. O celular da Debinha guarda tudo embaralhado com criptografia: sem a chave, quem copia vê só uma sopa de letras. Quando ela desbloqueia, o sistema usa a chave e mostra tudo a quem está usando. Quem achar o pen drive consegue ver as fotos? Responda com o polegar. Consegue: o disfarce não protege nada.",
                   "titulo": "Guardado no aparelho",
                   "quadro": "Modelo de aparelho bloqueado. O sistema oferece proteção de disco e perfis de acesso.",
                   "grupos": [
@@ -78,7 +78,7 @@
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "canal",
-                  "historia": "No wi-fi aberto da praça, a Debinha entrou no site do jogo para trocar a senha. No endereço, apareceu um cadeado. Ele quer dizer que a conexão usa TLS, um protocolo que embaralha o caminho entre o celular e o site. Quem está na mesma rede da praça vê que ela acessou o site, mas não vê a senha. Do outro lado, o site lê a senha normalmente: ela é para ele. E um site falso também pode ter cadeado: o cadeado protege o caminho, não diz se o destino é o certo. Alguém na rede da praça consegue ler a senha nova? Responda com o polegar. Não consegue. Se ela mandasse uma foto da turma ao grupo errado, por um aplicativo com cadeado, o cadeado resolveria? Agora é a sua vez: proteja uma lista no aparelho e, depois, mande um relatório da feira pelo caminho protegido para quem pode recebê-lo.",
+                  "historia": "No wi-fi aberto da praça, a Debinha entrou no site do jogo para trocar a senha. Nesse navegador, a conexão segura aparece com um cadeado. Ele quer dizer que a conexão usa TLS, um protocolo que protege os dados em trânsito entre o celular e o site. Quem só observa o tráfego nessa rede não consegue ler a senha nessa conexão. Do outro lado, o site lê a senha normalmente: ela é para ele. E um site falso também pode ter cadeado: o cadeado protege o caminho, não diz se o destino é o certo. Alguém na rede da praça consegue ler a senha nova? Responda com o polegar. Não consegue.",
                   "titulo": "Protegido no caminho",
                   "quadro": "O relatório só pode chegar à equipe da escola. Nenhuma transmissão real será feita.",
                   "grupos": [

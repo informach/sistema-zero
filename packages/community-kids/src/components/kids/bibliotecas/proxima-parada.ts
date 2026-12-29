@@ -17,6 +17,7 @@ import {
   faiscaTrilhaDaBiblioteca,
 } from '@/lib/faisca-biblioteca'
 import { jogosDoAno, NIVEIS_COM_JOGOS_DO_ANO } from '../construtor/matematica/jogos-do-ano'
+import { ordemDaPratica } from './catalogo-praticas'
 import { tentativas } from './estrelas'
 import { separarLaboratorios } from './etapa-com-mapa'
 
@@ -105,6 +106,25 @@ export function paradaDepois(
   return missao(0) ?? (proxima ? abrir(proxima) : 'fim')
 }
 
+/** Digitação e Oficina de Ideias: as três paradas do nível, na ordem do mapa. */
+export function praticaDepois(
+  itens: readonly FaiscaParada['item'][],
+  cartoes: readonly Pick<ActivityAttemptCard, 'activityId' | 'state' | 'sharedSessionId'>[],
+  titulo: string,
+): ProximaParada | null {
+  const paradas = ordemDaPratica(itens)?.items
+  const atual = paradas?.findIndex(({ title }) => title === titulo) ?? -1
+  if (!paradas || atual < 0) return null
+  const proxima = paradas[atual + 1]
+  if (proxima) return { nome: proxima.title, item: proxima }
+  const prontas = new Set(
+    cartoes.filter((c) => !c.sharedSessionId && FEITA.has(c.state)).map((c) => c.activityId),
+  )
+  return paradas.every((p) => p.title === titulo || p.done || prontas.has(p.activityId))
+    ? 'fim'
+    : 'mapa'
+}
+
 /** `null` enquanto não vem; se não vier, o fim do jogo leva ao mapa. */
 export function useProximaParada(
   libraryId: string,
@@ -119,6 +139,8 @@ export function useProximaParada(
       tentativas(libraryId, pedido.signal).catch(() => []),
     ])
       .then(([itens, cartoes]) => {
+        const pratica = praticaDepois(itens, cartoes, titulo)
+        if (pratica) return pratica
         const { paradas, laboratorios } = separarLaboratorios(itens)
         return paradaDepois(
           paradasDaBiblioteca(paradas),

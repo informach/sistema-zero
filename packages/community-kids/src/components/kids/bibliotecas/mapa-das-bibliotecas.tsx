@@ -42,6 +42,7 @@ import {
   Coins,
   Compass,
   Keyboard,
+  Lightbulb,
   List,
   type LucideIcon,
   Monitor,
@@ -85,6 +86,7 @@ const ICONE: Record<Materia, LucideIcon> = {
   matematica: Blocks,
   financas: Coins,
   digitacao: Keyboard,
+  empreendedorismo: Lightbulb,
   computacao: Monitor,
 }
 const semAcento = (texto: string) =>
@@ -223,7 +225,7 @@ export function MapaDasBibliotecas({
   const fim: Fim | null =
     partes && parte === 0
       ? { tipo: 'parte', nome: partes[1] }
-      : final && (faixa !== 'faisca' || materia === 'digitacao')
+      : final && (faixa !== 'faisca' || materia === 'digitacao' || materia === 'empreendedorismo')
         ? { tipo: 'final', nome: final.nome || nomeDoFinal, feito: final.feito }
         : null
   const larguraDoMapa = Math.min(largura, LARGURA_MAXIMA)
@@ -253,7 +255,7 @@ export function MapaDasBibliotecas({
     !semEstrelas &&
     final &&
     !final.feito &&
-    (faixa !== 'faisca' || materia === 'digitacao')
+    (faixa !== 'faisca' || materia === 'digitacao' || materia === 'empreendedorismo')
   const primeira = paradas[0]
   const convidada =
     agora ?? (semEstrelas ? paradas.find((p) => p.jogo === ultimo) : null) ?? primeira

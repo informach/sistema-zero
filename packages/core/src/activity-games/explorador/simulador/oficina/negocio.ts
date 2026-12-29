@@ -1,3 +1,4 @@
+import { barraca, eventoDoDia } from './cenarios'
 export const pedidos: string[][] = [
   ['maçã', 'maçã'],
   ['banana', 'uva'],
@@ -52,6 +53,8 @@ export const eventos = [
     nota: 'A procura aumentou para 100 aluguéis a R$ 5. O fornecedor reajustou a higienização para R$ 3 por copo preparado.',
   },
 ]
+export const pistaDoDia = (dia: number) => (dia < 3 ? pistas[dia]! : barraca(dia))
+export const eventoDaVez = (dia: number) => (dia < 3 ? eventos[dia]! : eventoDoDia(dia))
 export const dinheiro = (n: number) => (n < 0 ? `−R$ ${-n}` : `R$ ${n}`)
 export type Plano = { quantidade: number; preco: number; divulgar: boolean }
 export type Resultado = ReturnType<typeof simular>
@@ -62,11 +65,11 @@ export function demanda(pista: (typeof eventos)[number], preco: number, divulgar
 }
 export function simular(vision: boolean, dia: number, plano: Plano, caixa: number) {
   const { quantidade, preco, divulgar } = plano
-  const pista = (vision ? eventos : pistas)[dia]!
+  const pista = vision ? eventoDaVez(dia) : pistaDoDia(dia)
   const extras = vision ? 40 + (divulgar ? 50 : 0) : 0
   const custo = quantidade * pista.taxa + extras
   const procura = vision
-    ? demanda(eventos[dia]!, preco, divulgar)
+    ? demanda(eventoDaVez(dia), preco, divulgar)
     : Math.max(0, pista.base + (3 - preco) * 2)
   const vendas = Math.min(quantidade, procura)
   const sobra = quantidade - vendas
@@ -82,6 +85,8 @@ export function leitura(v: boolean, r: Resultado) {
     return r.lucro === 0
       ? 'Você cobriu os custos. Para ter lucro, a receita precisa superar os gastos.'
       : 'A receita ficou abaixo do custo. Teste um lote menor ou um preço que cubra os gastos.'
+  if (!r.meta && r.vendas === r.procura && !r.sobra && v && !r.divulgar)
+    return 'Todos os copos foram alugados, mas faltou atingir a meta. Compare o custo de divulgar o evento com o de reduzir o preço e ajuste a capacidade.'
   if (r.sobra)
     return v
       ? 'Parte do lote ficou parada. Reduza a capacidade ou atraia mais clientes para aproveitar melhor os recursos.'

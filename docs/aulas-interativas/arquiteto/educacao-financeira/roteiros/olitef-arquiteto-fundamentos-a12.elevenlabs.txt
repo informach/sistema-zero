@@ -11,3 +11,5 @@
 [engaging, energetic, conversational voice] E esse placar tem um detalhe que engana: nem toda ação pesa igual. Imagine um índice de exemplo com duas empresas. Na Gigante estão novecentos reais, e ela sobe dois por cento, dezoito reais. Na Pequena estão cem, e ela cai dez por cento, dez reais. Sobe dois, cai dez, então o grupo caiu oito por cento! Calma, Zappy: a queda foi maior em porcentagem, só que sobre uma base pequena, e o grupo termina com oito reais a mais. Por isso, antes de juntar porcentagens, vale passar cada mudança para reais. Na bolsa também há fundos, cestas que juntam vários investimentos: o ETF tenta acompanhar um índice, e o FII junta imóveis, como prédios e galpões, e paga conforme os aluguéis. Nenhum desses nomes é promessa de ganho.
 
 [curious] Agora uma carteira de exemplo com trezentos reais na ação A e cem na ação B. A sobe dez por cento, e B cai vinte por cento. Antes de calcular, um palpite: a carteira termina em alta, em queda ou sem variação?
+
+[upbeat, encouraging voice] Primeiro, reconstrua o caixa com o que saiu e o que voltou. Depois, compare o peso das duas ações no resultado da carteira.

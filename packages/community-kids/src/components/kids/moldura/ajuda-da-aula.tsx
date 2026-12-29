@@ -17,6 +17,7 @@ import {
 import {
   Blocks,
   CircleHelp,
+  Hand,
   type LucideIcon,
   MessageCircle,
   MessagesSquare,
@@ -245,6 +246,12 @@ export function AjudaDaAula({
           desligada={form.sending}
           className={faisca ? 'kz-ajuda__figuras' : undefined}
         />
+      ) : null}
+      {faisca && !falar ? (
+        <p className="kz-ajuda__orientacao" role="status">
+          <Hand aria-hidden="true" />
+          {motivo ? 'Agora toque em Pedir ajuda.' : 'Toque em uma figura.'}
+        </p>
       ) : null}
       {/* A Faísca ainda não escreve: o que ela falou aparece escrito, para um adulto conferir. */}
       {faisca && !form.text ? null : (

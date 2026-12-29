@@ -947,7 +947,7 @@ export const invBarrasFala = {
       ? `Juntos são ${config.soma}; o maior tem o pedaço ${config.diferenca} a mais. Tire o pedaço: arraste, toque nele ou no botão.`
       : config.diferenca
         ? `Agora somam ${config.soma} e a diferença é ${config.diferenca}. Tire o pedaço e descubra o maior.`
-        : `Agora somam ${config.soma} e a diferença é 0. Comece tirando a diferença.`,
+        : `Agora somam ${config.soma} e a diferença é 0. Toque em “Comparar barras” e descubra quanto vale cada uma.`,
 }
 
 const barras = defineExplorador(
@@ -1010,7 +1010,7 @@ const barras = defineExplorador(
             return xnotYet(
               D
                 ? 'Sem o pedaço, as duas barras são iguais. Quanto é o maior?'
-                : 'A diferença é 0: as barras já são iguais. Quanto é o maior?',
+                : 'A diferença é 0. As barras são iguais. Quanto vale cada uma?',
               summary,
               ['etapa-2'],
             )

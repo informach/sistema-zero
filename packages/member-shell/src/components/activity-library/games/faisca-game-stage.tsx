@@ -11,7 +11,8 @@ import {
   isFaiscaGameAnswered,
   leituraDasCartas,
 } from '@sistemazero/core/activity-games'
-import { Palco, PeDoJogo, TelaDoJogo } from '@sistemazero/ui/kids/jogo'
+import { juntaALetra, noLugarDoPedido } from '@sistemazero/ui/kids/computador/fala'
+import { ConfereSozinho, Palco, PeDoJogo, TelaDoJogo } from '@sistemazero/ui/kids/jogo'
 import { ArrowLeft, Check, Lightbulb, RotateCcw, ToyBrick } from 'lucide-react'
 import {
   type CSSProperties,
@@ -35,8 +36,9 @@ import {
 import { ZappyStill } from '../../lesson-ui/mascot'
 import { DiarioDoComputador, temDiario } from '../../simulador/diario'
 import { MissaoNaAula } from '../../simulador/na-aula'
-import { praticaDireta } from '../../simulador/programas'
+import { OFICINA, praticaDireta } from '../../simulador/programas'
 import { semAUltima, usePedidoDoComputador } from '../../simulador/registro'
+import { ConferirSozinho, frasePronta, pedidoDe, RodadaDoPrograma } from '../../simulador/rodada'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { AreaDoJogo } from './area-do-jogo'
 import { DecisaoStage } from './decisao-stage'
@@ -144,8 +146,9 @@ export type GameStageProps = Readonly<{
   onDecide: (state: ActivityFaiscaGameState) => void
   /** A tela da biblioteca no Kids. Sem ela, o jogo está dentro de uma aula. */
   naAula?: boolean
+  aoAlternarDica?: () => void
   /** O computador na aula: o que vem depois de acertar, no pé, onde estava o Conferir. */
-  aoAcertar?: Readonly<{ comandos?: ReactNode; acao?: ReactNode }>
+  aoAcertar?: Readonly<{ comandos?: ReactNode; acao?: ReactNode; texto?: string }>
   tela?: TelaDoPlayer
 }>
 export function FaiscaGameStage(props: GameStageProps) {
@@ -162,7 +165,7 @@ function GameStage({
   hints,
   config,
   state,
-  result,
+  result: conferido,
   disabled,
   readOnly,
   canCheck,
@@ -174,11 +177,31 @@ function GameStage({
   onCheck,
   onDecide,
   naAula = false,
+  aoAlternarDica,
   aoAcertar,
   tela,
 }: GameStageProps) {
   const [said, falar] = useState<string | null>(null)
   const [mesa, reiniciarMesa] = useState(0)
+  const noPrograma = config.mechanic === 'simulador' || config.mechanic === 'sonora'
+  const programa =
+    config.mechanic === 'sonora'
+      ? 'Sonora'
+      : config.mechanic === 'simulador'
+        ? praticaDireta(config)
+        : null
+  /** A frase de digitar confere sozinha na última letra: não há Conferir. */
+  const digitando = programa === 'Digitação'
+  const faixaDoPrograma = config.mechanic === 'simulador' ? config.band : 'faisca'
+  const certo = digitando
+    ? (aoAcertar?.texto ?? (config.mechanic === 'simulador' ? frasePronta(config) : ''))
+    : null
+  const result = useMemo(
+    () => (certo && conferido?.result === 'passed' ? { ...conferido, feedback: certo } : conferido),
+    [certo, conferido],
+  )
+  /** "Fazer de novo" na biblioteca: a rodada já valeu, e esta vez é só treino. */
+  const [repetindo, repetir] = useState(false)
   /** O que o Zappy disse por último: a pista e o que falta contam como recado marcado. */
   const [tipo, setTipo] = useState<'dica' | 'quase' | undefined>()
   /**
@@ -249,11 +272,12 @@ function GameStage({
       : falaDaRodada(
           doCon?.pergunta ?? prever ?? mudar ?? (segundoGesto ? (depois ?? prompt) : prompt),
         )
-  const passed = !delayed && result?.result === 'passed'
+  const passed = !delayed && !repetindo && result?.result === 'passed'
   // A missão que já estava certa ao abrir a aula não solta as estrelas de novo.
   const [jaCerta, setJaCerta] = useState(passed)
   if (jaCerta && !passed) setJaCerta(false)
-  const checked = !delayed && (result?.result === 'passed' || result?.result === 'not_yet')
+  const checked =
+    !delayed && !repetindo && (result?.result === 'passed' || result?.result === 'not_yet')
   useEffect(() => {
     if (checked && result?.feedback) falar(null)
   }, [checked, result?.feedback])
@@ -292,8 +316,19 @@ function GameStage({
     config.mechanic === 'ninhos' &&
     state.play.mechanic === 'ninhos' &&
     state.play.nestOf.filter((n) => n !== null).length < Math.min(config.birds, config.nests)
+  const escrita = (t: string) => (digitando ? juntaALetra(t) : t)
+  /** Na digitação, a segunda linha da resposta vem depois da quebra. */
+  const lida = (t: string) => t.replace('\n', ' ')
+  const responder = (tipo: 'dica' | 'certa' | 'quase' | undefined, texto: string) =>
+    digitando && (tipo === 'certa' || tipo === 'quase')
+      ? noLugarDoPedido(tipo, texto.split('\n'))
+      : { tipo, texto: escrita(texto) }
+  // Enquanto o programa carrega, o balão já diz o pedido dele.
+  const daFrase = digitando && config.mechanic === 'simulador' ? pedidoDe(config) : null
+  const apoio = pedidos.parte === null ? daFrase?.[1] : pedidos.apoio
   const pergunta =
     (doComputador && pedidos.parte) ??
+    daFrase?.[0] ??
     doComputador?.pergunta ??
     etapa?.pergunta ??
     falaDaRodada(montandoNinhos ? prompt.replace(/([.!])\s+Quantos? [^?]+\?$/u, '$1') : prompt)
@@ -404,16 +439,18 @@ function GameStage({
     setAntes(null)
     if (
       !confirmar &&
-      !delayed &&
+      (!delayed || digitando) &&
       !toy &&
       (decided || deNovo || faiscaGameDecides(config, state, next))
     )
       onDecide(next)
     else onChange(next)
   }
+  const praticaEmAndamento =
+    programa === OFICINA && state.play.mechanic === 'simulador' && state.play.steps.length === 0
   const temConferir =
     confirmar ||
-    delayed ||
+    (delayed && !digitando) ||
     (faiscaGameHasCheckButton(config) &&
       !(config.mechanic === 'aula_exp_ano' && segundoGesto) &&
       // A estimativa, o registro e as cartas conferem no próprio toque.
@@ -441,12 +478,23 @@ function GameStage({
     setSaid((segundoGesto ? hints : dicas)[index] ?? null, 'dica')
   }
   function recomecar() {
-    if (config.mechanic === 'simulador') reiniciarMesa((n) => n + 1)
+    if (noPrograma) reiniciarMesa((n) => n + 1)
     setTeste(null)
     setSaid(null)
     setView('cartao')
-    onReset()
+    if (!repetindo) onReset()
   }
+  const fazerDeNovo = () => {
+    reiniciarMesa((n) => n + 1)
+    setSaid(null)
+    repetir(true)
+  }
+  /** Um só objeto por vez, para a frase não ser desenhada a cada fala. */
+  const dicaAVista = tipo === 'dica' && said !== null
+  const rodada = useMemo(
+    () => ({ ajuda: dicaAVista, repetindo, aoTerminar: () => repetir(false) }),
+    [dicaAVista, repetindo],
+  )
   /** Do Construtor em diante, o computador volta uma ação de cada vez. */
   const desfazer =
     config.mechanic === 'simulador' &&
@@ -482,103 +530,105 @@ function GameStage({
     ? [...(recado ? [recado] : []), ...(passed ? [] : [pergunta]), ...leituras]
     : [balloon]
   const pecas = (
-    <PedidoDaVez.Provider value={fixa ? pedir : null}>
-      {card ? (
-        <div
-          className="fg-cartao flex flex-col gap-4"
-          data-fg-expedicao={comandosJuntos && !toy ? '' : undefined}
-          data-fg-brinquedo={comandosJuntos && toy ? '' : undefined}
-          style={
-            medidasDoCartao
-              ? ({
-                  '--fg-ouvir': 'max(56px, calc(56px / var(--fg-escala, 1)))',
-                  '--fg-letra': 'calc(17px / var(--fg-escala, 1))',
-                } as CSSProperties)
-              : undefined
-          }
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="rounded-full bg-violet-100 px-4 py-1 text-base font-black text-violet-700">
-              {toy ? 'Brinquedo do cartão' : 'Cartão de desafio'}
-            </span>
-            {toy ? (
-              <GameButton
-                label="Voltar ao cartão"
-                tone="violet"
-                style={alvoDoCartao}
-                onClick={() => setView('cartao')}
-              >
-                <ArrowLeft className="size-6" aria-hidden="true" /> Voltar ao cartão
-              </GameButton>
-            ) : (
-              <GameButton
-                label="Testar no brinquedo"
-                tone="violet"
-                style={alvoDoCartao}
-                disabled={locked}
-                onClick={() => {
-                  setSaid(null)
-                  setView('brinquedo')
-                  if (!state.tested) {
-                    onChange({ ...state, tested: true })
-                    onHint()
-                  }
-                }}
-              >
-                <ToyBrick className="size-6" aria-hidden="true" />{' '}
-                {comandosJuntos ? 'Testar' : 'Testar no brinquedo'}
-              </GameButton>
-            )}
-            {comandosJuntos && !toy ? (
-              <CartaoOuvir config={config} card={card} style={alvoDoCartao} />
-            ) : null}
-          </div>
-          <div data-fg-view={toy ? 'brinquedo' : 'cartao'}>
-            {(!toy && faiscaCardFigure(config)) || (
-              <FaiscaGameFields
-                id={stepId}
+    <RodadaDoPrograma.Provider value={rodada}>
+      <PedidoDaVez.Provider value={fixa ? pedir : null}>
+        {card ? (
+          <div
+            className="fg-cartao flex flex-col gap-4"
+            data-fg-expedicao={comandosJuntos && !toy ? '' : undefined}
+            data-fg-brinquedo={comandosJuntos && toy ? '' : undefined}
+            style={
+              medidasDoCartao
+                ? ({
+                    '--fg-ouvir': 'max(56px, calc(56px / var(--fg-escala, 1)))',
+                    '--fg-letra': 'calc(17px / var(--fg-escala, 1))',
+                  } as CSSProperties)
+                : undefined
+            }
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="rounded-full bg-violet-100 px-4 py-1 text-base font-black text-violet-700">
+                {toy ? 'Brinquedo do cartão' : 'Cartão de desafio'}
+              </span>
+              {toy ? (
+                <GameButton
+                  label="Voltar ao cartão"
+                  tone="violet"
+                  style={alvoDoCartao}
+                  onClick={() => setView('cartao')}
+                >
+                  <ArrowLeft className="size-6" aria-hidden="true" /> Voltar ao cartão
+                </GameButton>
+              ) : (
+                <GameButton
+                  label="Testar no brinquedo"
+                  tone="violet"
+                  style={alvoDoCartao}
+                  disabled={locked}
+                  onClick={() => {
+                    setSaid(null)
+                    setView('brinquedo')
+                    if (!state.tested) {
+                      onChange({ ...state, tested: true })
+                      onHint()
+                    }
+                  }}
+                >
+                  <ToyBrick className="size-6" aria-hidden="true" />{' '}
+                  {comandosJuntos ? 'Testar' : 'Testar no brinquedo'}
+                </GameButton>
+              )}
+              {comandosJuntos && !toy ? (
+                <CartaoOuvir config={config} card={card} style={alvoDoCartao} />
+              ) : null}
+            </div>
+            <div data-fg-view={toy ? 'brinquedo' : 'cartao'}>
+              {(!toy && faiscaCardFigure(config)) || (
+                <FaiscaGameFields
+                  id={stepId}
+                  config={config}
+                  state={state}
+                  disabled={locked}
+                  marks={toy ? new Set() : marks}
+                  mode={toy ? 'toy' : 'still'}
+                  onChange={(next) => {
+                    setSaid(null)
+                    onChange(next)
+                  }}
+                  onDecide={(next) => {
+                    setSaid(null)
+                    onChange(next)
+                  }}
+                  onSay={setSaid}
+                />
+              )}
+            </div>
+            {toy ? null : (
+              <FaiscaCardOptions
                 config={config}
-                state={state}
+                choice={state.choice ?? null}
                 disabled={locked}
-                marks={toy ? new Set() : marks}
-                mode={toy ? 'toy' : 'still'}
-                onChange={(next) => {
-                  setSaid(null)
-                  onChange(next)
-                }}
-                onDecide={(next) => {
-                  setSaid(null)
-                  onChange(next)
-                }}
-                onSay={setSaid}
+                marks={marks}
+                onChoose={(choice) => play({ ...state, choice })}
+                semOuvir={comandosJuntos}
               />
             )}
           </div>
-          {toy ? null : (
-            <FaiscaCardOptions
-              config={config}
-              choice={state.choice ?? null}
-              disabled={locked}
-              marks={marks}
-              onChoose={(choice) => play({ ...state, choice })}
-              semOuvir={comandosJuntos}
-            />
-          )}
-        </div>
-      ) : (
-        <FaiscaGameFields
-          key={config.mechanic === 'simulador' ? mesa : undefined}
-          id={stepId}
-          config={config}
-          state={state}
-          disabled={locked}
-          marks={marks}
-          onChange={(next) => play(next)}
-          onDecide={(next) => play(next, true)}
-          onSay={setSaid}
-        />
-      )}
-    </PedidoDaVez.Provider>
+        ) : (
+          <FaiscaGameFields
+            key={noPrograma ? mesa : undefined}
+            id={stepId}
+            config={config}
+            state={state}
+            disabled={locked}
+            marks={marks}
+            onChange={(next) => play(next)}
+            onDecide={(next) => play(next, true)}
+            onSay={setSaid}
+          />
+        )}
+      </PedidoDaVez.Provider>
+    </RodadaDoPrograma.Provider>
   )
   if (tela && exemplo && vendo)
     return <TelaDoExemplo tela={tela} exemplo={exemplo} onMinhaVez={() => setVendo(false)} />
@@ -621,11 +671,17 @@ function GameStage({
             ouvir={
               tela.falha
                 ? [tela.falha.texto]
-                : [...(texto ? [texto] : []), ...(passed ? [] : [perguntaAVista]), ...leituras]
+                : [
+                    ...(texto ? [lida(texto)] : []),
+                    ...(passed ? [] : [perguntaAVista]),
+                    ...(apoio && !texto ? [apoio] : []),
+                    ...leituras,
+                  ]
             }
-            resposta={texto ? { tipo: tipoDaResposta, texto } : null}
+            apoio={apoio && escrita(apoio)}
+            resposta={texto ? responder(tipoDaResposta, texto) : null}
           >
-            {perguntaAVista}
+            {escrita(perguntaAVista)}
           </BalaoDaRodada>
         }
         pe={
@@ -642,24 +698,29 @@ function GameStage({
                     }
               }
               recomecar={() => {
-                if (tela.comDesfazer) setAntes(state)
+                if (tela.comDesfazer && !digitando) setAntes(state)
                 recomecar()
               }}
+              deNovo={digitando && passed && !readOnly ? fazerDeNovo : undefined}
               verComo={verComo}
               desligado={locked}
               acao={
-                <AcaoDaRodada
-                  tela={tela}
-                  passou={passed || readOnly}
-                  quase={quase && !dito}
-                  onTentar={largar}
-                  desligado={disabled || toy}
-                  onConferir={temConferir ? conferir : undefined}
-                />
+                digitando && !tela.adiante && !tela.falha && !readOnly && !tela.conferindo ? (
+                  <ConfereSozinho faixa={faixaDoPrograma} />
+                ) : (
+                  <AcaoDaRodada
+                    tela={tela}
+                    passou={passed || readOnly}
+                    quase={quase && !dito}
+                    onTentar={largar}
+                    desligado={disabled || toy || praticaEmAndamento}
+                    onConferir={temConferir ? conferir : undefined}
+                  />
+                )
               }
             >
-              {desfazer ? <BotaoComFigura acao="desfazer" {...desfazer} /> : null}
-              {diario && config.mechanic === 'simulador' && temDiario(config) ? (
+              {desfazer && !digitando ? <BotaoComFigura acao="desfazer" {...desfazer} /> : null}
+              {diario && !digitando && config.mechanic === 'simulador' && temDiario(config) ? (
                 <DiarioDoComputador guardado={diario} faixa={config.band} />
               ) : null}
             </PeDaRodada>
@@ -667,8 +728,8 @@ function GameStage({
         }
       >
         <Palco
-          lugar={tela.lugar}
-          solto={config.mechanic === 'simulador'}
+          lugar={digitando ? undefined : tela.lugar}
+          solto={noPrograma}
           aviso={
             antes ? (
               <AvisoCurto
@@ -691,7 +752,8 @@ function GameStage({
         >
           {/* A balança e o encaixe já medem as peças pela largura disponível (M3Quadro).
               As cartas se reorganizam por largura, sem encolher os botões de áudio. */}
-          {config.mechanic === 'simulador' ||
+          {config.mechanic === 'sonora' ||
+          config.mechanic === 'simulador' ||
           config.mechanic === 'pesos' ||
           config.mechanic === 'cobrir' ||
           escolherCarta ? (
@@ -704,14 +766,15 @@ function GameStage({
       </TelaDoJogo>
     )
   }
-  if (config.mechanic === 'simulador') {
-    const programa = praticaDireta(config)
+  if (noPrograma) {
     // As edições anteriores à prática embutida ainda citam o botão da biblioteca.
-    const pedido = programa
-      ? asked
-          .replace('Voltar à atividade', 'Concluir rodada')
-          .replace('Volte e confira.', 'Conclua a rodada e confira.')
-      : asked
+    const pedido = digitando
+      ? pergunta
+      : programa
+        ? asked
+            .replace('Voltar à atividade', 'Concluir rodada')
+            .replace('Volte e confira.', 'Conclua a rodada e confira.')
+        : asked
     const quase = checked && !passed && !largou
     const texto = passed || quase || dito ? balloon : null
     const respondido = texto === asked ? null : texto
@@ -721,14 +784,14 @@ function GameStage({
         faixa={config.band}
         fala={{
           pose: passed ? 'celebrating' : respondido && !quase ? 'speaking' : 'thinking',
-          ouvir: respondido ? [respondido, ...(passed ? [] : [pedido])] : [pedido],
+          ouvir: respondido
+            ? [lida(respondido), ...(passed ? [] : [pedido])]
+            : [pedido, ...(apoio ? [apoio] : [])],
+          apoio: apoio && escrita(apoio),
           resposta: respondido
-            ? {
-                tipo: passed ? 'certa' : (tipo ?? (quase ? 'quase' : undefined)),
-                texto: respondido,
-              }
+            ? responder(passed ? 'certa' : (tipo ?? (quase ? 'quase' : undefined)), respondido)
             : null,
-          children: pedido,
+          children: escrita(pedido),
         }}
         comandos={
           passed ? (
@@ -741,35 +804,45 @@ function GameStage({
                   emPeNoCelular
                   aria-pressed={tipo === 'dica' && said !== null}
                   disabled={locked}
-                  onClick={() => (tipo === 'dica' && said !== null ? setSaid(null) : pedirDica())}
+                  onClick={() => {
+                    aoAlternarDica?.()
+                    if (tipo === 'dica' && said !== null) setSaid(null)
+                    else pedirDica()
+                  }}
                 />
               ) : null}
-              <BotaoComFigura
-                acao="recomecar"
-                emPeNoCelular
-                disabled={locked}
-                onClick={recomecar}
-              />
+              {!praticaEmAndamento && (
+                <BotaoComFigura
+                  acao="recomecar"
+                  emPeNoCelular
+                  disabled={locked}
+                  onClick={recomecar}
+                />
+              )}
+              {desfazer && !programa ? (
+                <BotaoComFigura acao="desfazer" emPeNoCelular {...desfazer} />
+              ) : null}
             </>
           )
         }
         acao={
           passed ? (
             aoAcertar?.acao
-          ) : readOnly ? null : quase && !dito ? (
+          ) : readOnly ? null : digitando ? (
+            <ConferirSozinho
+              faixa={config.band}
+              pronta={state.play.mechanic === 'simulador' && state.play.steps.length > 0}
+              conferindo={disabled}
+              onConferir={conferir}
+            />
+          ) : quase && !dito ? (
             <Botao papel="denovo" onClick={largar}>
               Tentar de novo
             </Botao>
           ) : (
             <Botao
               papel="terminar"
-              disabled={
-                disabled ||
-                !canCheck ||
-                (programa !== null &&
-                  state.play.mechanic === 'simulador' &&
-                  state.play.steps.length === 0)
-              }
+              disabled={disabled || !canCheck || praticaEmAndamento}
               onClick={conferir}
             >
               Conferir

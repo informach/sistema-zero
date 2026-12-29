@@ -158,9 +158,45 @@ const faiscaManifests = {
   'financas-avancado': createFaiscaFinancasAvancadoManifest(),
   'financas-intermediario': createFaiscaFinancasIntermediarioManifest(),
 }
-const nivelDa = (url: URL): keyof typeof faiscaManifests => {
+// Digitação e Oficina de Ideias, nas sete faixas: `&materia=digitacao&perfil=visionario&nivel=avancado`
+// (`?jogo=1` a `?jogo=3`), do manifesto publicado; `&nivel=final` é o desafio da trilha.
+const praticas = new Map<string, ReturnType<typeof ActivityManifestSchema.parse>>()
+function manifestoDaPratica(chave: string) {
+  const [, materia, faixa, nivel] = DA_PRATICA.exec(chave) ?? []
+  if (!materia) return null
+  const pronto =
+    praticas.get(chave) ??
+    ActivityManifestSchema.parse(
+      JSON.parse(
+        readFileSync(
+          resolve(
+            workspace,
+            'docs/aulas-interativas',
+            faixa ?? '',
+            nivel === 'final'
+              ? `${materia}/avaliacoes/${materia}-${faixa}-desafio-final.json`
+              : `bibliotecas/${materia}/${nivel}.json`,
+          ),
+          'utf8',
+        ),
+      ),
+    )
+  praticas.set(chave, pronto)
+  return pronto
+}
+const DA_PRATICA =
+  /^(digitacao|empreendedorismo):(faisca|explorador|construtor|inventor|arquiteto|visionario|realizador):(basico|intermediario|avancado|final)$/
+type Nivel = keyof typeof faiscaManifests | `${'digitacao' | 'empreendedorismo'}:${string}`
+const manifestoDo = (nivel: Nivel) =>
+  nivel in faiscaManifests
+    ? faiscaManifests[nivel as keyof typeof faiscaManifests]
+    : manifestoDaPratica(nivel)
+const nivelDa = (url: URL): Nivel => {
   const nivel = url.searchParams.get('nivel')
   const perfil = url.searchParams.get('perfil')
+  const materia = url.searchParams.get('materia')
+  if (materia === 'digitacao' || materia === 'empreendedorismo')
+    return `${materia}:${perfil ?? 'faisca'}:${nivel ?? 'basico'}`
   if (perfil === 'explorador' || perfil === 'construtor')
     return nivel === 'intermediario' || nivel === 'avancado' ? `${perfil}-${nivel}` : perfil
   return nivel === 'intermediario' ||
@@ -173,14 +209,14 @@ const nivelDa = (url: URL): keyof typeof faiscaManifests => {
 }
 /** A trilha pública de cada chave da prévia (`explorador` é o Básico do perfil Explorador). */
 const DO_PERFIL = /^(explorador|construtor)(?:-(.+))?$/
-const trilhaDa = (nivel: keyof typeof faiscaManifests) => {
+const trilhaDa = (nivel: Nivel) => {
   const [, perfil = 'faisca', deQual = perfil === 'faisca' ? nivel : 'basico'] =
     DO_PERFIL.exec(nivel) ?? []
   return FAISCA_TRAILS.find((trail) => trail.perfil === perfil && trail.level === deQual)
 }
-const paradasDo = (nivel: keyof typeof faiscaManifests) => trilhaDa(nivel)?.stops.length ?? 13
-function faiscaPublication(number: number, nivel: keyof typeof faiscaManifests = 'basico') {
-  const faiscaManifest = faiscaManifests[nivel]
+const paradasDo = (nivel: Nivel) => trilhaDa(nivel)?.stops.length ?? 13
+function faiscaPublication(number: number, nivel: Nivel = 'basico') {
+  const faiscaManifest = manifestoDo(nivel)
   if (faiscaManifest?.kind !== 'library') return null
   // Pela chave (`….NN`): no Explorador, os jogos podem chegar fora de ordem.
   const suffix = `.${String(number).padStart(2, '0')}`
@@ -204,8 +240,8 @@ const interactionsOf = (publication: ReturnType<typeof faiscaPublication>) =>
  * As paradas de um nível, como o acervo da biblioteca as entrega. No Explorador, enquanto um jogo
  * não chega ao catálogo, a parada leva o título da trilha pública (o mapa só precisa do título).
  */
-function trilhaDoNivel(nivel: keyof typeof faiscaManifests) {
-  const manifest = faiscaManifests[nivel]
+function trilhaDoNivel(nivel: Nivel) {
+  const manifest = manifestoDo(nivel)
   const total =
     nivel === 'explorador'
       ? paradasDo(nivel)
@@ -242,7 +278,6 @@ const AVALIACOES = [
   estimatedMinutes,
   novelty,
 }))
-let ultimoNivel: keyof typeof faiscaManifests = 'basico'
 // O Simulado do Explorador (`?simulado=mirim-1-fase-1`, também `mirim-1-fase-2` e
 // `adaptado-canguru-p` quando o `.v2.json` existir) e o do Construtor
 // (`?simulado=construtor/mirim-2-fase-1`, `construtor/mirim-2-fase-2`, `construtor/canguru-p` e
@@ -319,9 +354,14 @@ const server = Bun.serve({
     // As poses do Zappy e o baú aberto (chestOpen) preservam a caixa do nome do arquivo.
     if (/^\/edisvg\/[a-zA-Z]+\.[0-9a-f]+\.webp$/.test(path))
       return new Response(Bun.file(resolve(workspace, `packages/edisvg/assets${path.slice(7)}`)))
-    // A tela de fim busca a trilha e as tentativas, como no Kids: o acervo do nível aberto por último.
+    // A tela de fim busca a trilha e as tentativas, como no Kids: o acervo do nível aberto.
     if (path.startsWith('/api/bibliotecas/acervo/'))
-      return Response.json({ items: trilhaDoNivel(ultimoNivel), hasMore: false, nextCursor: null })
+      return Response.json({
+        // A página que pediu diz o nível: várias podem estar abertas ao mesmo tempo.
+        items: trilhaDoNivel(nivelDa(new URL(request.headers.get('referer') ?? url))),
+        hasMore: false,
+        nextCursor: null,
+      })
     if (path === '/api/bibliotecas/tentativas') return Response.json([])
     // "Simulados": `?vazia=1` e `?falha=1` valem pela página que pediu.
     if (path === '/api/bibliotecas/avaliacoes') {
@@ -402,7 +442,6 @@ const server = Bun.serve({
     }
     if (path === '/__preview/initial') {
       const jogo = url.searchParams.get('jogo')
-      ultimoNivel = nivelDa(url)
       const templateId = url.searchParams.get('template') ?? MISSAO_SABER_PILOT_ACTIVITIES[0]!.id
       if (!jogo && !MISSAO_SABER_PILOT_ACTIVITIES.some((item) => item.id === templateId))
         return new Response('Modelo inexistente', { status: 404 })

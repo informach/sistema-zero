@@ -1,0 +1,378 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-21-inteiros-racionais",
+  "title": "Como conferir a soma e a diferença?",
+  "blocks": [
+    {
+      "key": "video-21-ideia",
+      "plannedVideo": "Título: Duas condições ao mesmo tempo\n\nFala integral e direção visual no roteiro 21-inteiros-racionais.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-21-aplicar",
+      "plannedVideo": "Título: Tabela de tentativas ou barras\n\nFala integral e direção visual no roteiro 21-inteiros-racionais.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nEm uma receita de uma parte para três, a primeira cor ocupa um quarto do total. Vou somar as partes antes de repartir."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: tire a diferença primeiro, e as duas barras ficam iguais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Juntos são 11; o maior tem o pedaço 1 a mais. Tire o pedaço: arraste, toque nele ou no botão.",
+                "hints": ["Tire o pedaço da diferença. As duas barras que sobram são iguais."],
+                "config": {
+                  "mechanic": "aula_inv_barras",
+                  "momento": 1,
+                  "soma": 11,
+                  "diferenca": 1,
+                  "plano": ["Tirar a diferença", "Repartir", "Achar o maior"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "Soma 11, diferença 1: os dois números são quase iguais?",
+                    "opcoes": ["Quase iguais", "Bem diferentes"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que o maior é 6?",
+                    "itens": [
+                      "Sem a diferença sobram 10, 5 em cada; o maior tem 1 a mais: 6.",
+                      "Porque 11 ÷ 2 = 5,5, e arredonda.",
+                      "Porque 6 + 6 = 12, quase 11."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_barras",
+                  "maior": 6,
+                  "registro": [
+                    {
+                      "certo": 10,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "Tirar o pedaço é subtrair, não somar."
+                        }
+                      ],
+                      "outro": "Tire o pedaço da soma. Quanto fica?"
+                    },
+                    {
+                      "certo": 5,
+                      "outro": "Reparta em 2 barras iguais."
+                    },
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 5,
+                          "fala": "5 é o menor. O maior tem o pedaço 1 a mais."
+                        },
+                        {
+                          "valor": 1,
+                          "fala": "1 é só o pedaço. Some o menor e o pedaço."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "11 é a soma dos dois."
+                        }
+                      ],
+                      "outro": "Some o menor e o pedaço."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 12,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "chave"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "iguais"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 5,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 1,
+                      "marca": "iguais"
+                    }
+                  ],
+                  "explanation": "Isso! O maior é 6: 6 + 5 = 11 e 6 − 5 = 1.",
+                  "previsao": 0,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Isso! O maior é 6: 6 + 5 = 11 e 6 − 5 = 1.",
+                      "Não se arredonda: o maior é 5 + 1, exato.",
+                      "Os dois não são iguais: 6 + 5 = 11 e 6 − 5 = 1."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: depois de repartir, devolva a diferença ao maior. Confira as duas condições.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora somam 14 e a diferença é 4. Tire o pedaço e descubra o maior.",
+                "hints": ["Tire o pedaço, reparta o resto e junte o pedaço ao maior."],
+                "config": {
+                  "mechanic": "aula_inv_barras",
+                  "momento": 2,
+                  "soma": 14,
+                  "diferenca": 4,
+                  "plano": ["Tirar a diferença", "Achar o maior"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "Soma 14, diferença 4. O maior passa de 7?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que 9?",
+                    "itens": [
+                      "Porque 14 − 4 = 10, quase 9.",
+                      "14 − 4 = 10, 5 em cada; o maior é 5 + 4 = 9.",
+                      "Porque basta somar a diferença inteira à metade de 14."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_barras",
+                  "maior": 9,
+                  "registro": [
+                    {
+                      "certo": 9,
+                      "erros": [
+                        {
+                          "valor": 7,
+                          "fala": "7 é a metade da soma; o maior tem 4 a mais que o menor."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "10 são as duas barras iguais juntas."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "5 é o menor."
+                        },
+                        {
+                          "valor": 14,
+                          "fala": "14 é a soma dos dois."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 é a diferença, o pedaço."
+                        }
+                      ],
+                      "outro": "Reparta as barras iguais e junte o pedaço ao maior."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 7,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 10,
+                      "marca": "iguais"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 5,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 4,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "iguais"
+                    }
+                  ],
+                  "explanation": "O maior é 9: 9 + 5 = 14 e 9 − 5 = 4.",
+                  "previsao": 0,
+                  "porque": {
+                    "certo": 1,
+                    "falas": [
+                      "10 são as duas barras iguais; cada uma tem 5.",
+                      "O maior é 9: 9 + 5 = 14 e 9 − 5 = 4.",
+                      "A metade é 7. Se um ganha 2 e o outro perde 2, a diferença já é 4."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Mistura na proporção certa",
+              "rever": "Divida os vinte e quatro litros pela soma das partes.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Use uma parte azul e duas verdes. Compare os testes antes de concluir.",
+                "hints": ["Divida os vinte e quatro litros pela soma das partes."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-2-21-3",
+                  "band": "inventor",
+                  "title": "Mistura na proporção certa",
+                  "goal": "Use uma parte azul e duas verdes. Compare os testes antes de concluir.",
+                  "help": "Divida os vinte e quatro litros pela soma das partes.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que a cor não mudou?",
+                      "choices": [
+                        "Cada parte vale sempre um litro",
+                        "A razão entre as partes foi preservada"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Laboratório",
+                      "say": "Use uma parte azul e duas verdes. Use Testar.",
+                      "tip": "Divida os vinte e quatro litros pela soma das partes.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Laboratório",
+                      "say": "Dobre as duas quantidades de partes. Use Testar.",
+                      "tip": "Divida os vinte e quatro litros pela soma das partes.",
+                      "done": [
+                        {
+                          "key": "ensaio:2,4"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Divida os vinte e quatro litros pela soma das partes.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "razao"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-2-21-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:1,2",
+                      "accept": ["sim"],
+                      "hint": "Use uma parte azul e duas verdes."
+                    },
+                    {
+                      "key": "ensaio:2,4",
+                      "accept": ["sim"],
+                      "hint": "Dobre as duas quantidades de partes."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["A razão entre as partes foi preservada"],
+                      "hint": "Divida os vinte e quatro litros pela soma das partes."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "1,2"],
+                    ["ensaiar", "2,4"],
+                    ["campo:fim", "A razão entre as partes foi preservada"]
+                  ],
+                  "explanation": "A mistura usa oito litros azuis e dezesseis verdes em ambas as divisões."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Duas condições ao mesmo tempo",
+      "objective": "Achar dois números conhecendo a soma e a diferença: tirar a diferença, repartir o que sobra e devolver a diferença ao maior, conferindo as duas condições.",
+      "intent": "explanation",
+      "blockKeys": ["video-21-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-21-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Tabela de tentativas ou barras",
+      "objective": "Achar dois números conhecendo a soma e a diferença: tirar a diferença, repartir o que sobra e devolver a diferença ao maior, conferindo as duas condições.",
+      "intent": "explanation",
+      "blockKeys": ["video-21-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-21-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Achar dois números conhecendo a soma e a diferença: tirar a diferença, repartir o que sobra e devolver a diferença ao maior, conferindo as duas condições.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

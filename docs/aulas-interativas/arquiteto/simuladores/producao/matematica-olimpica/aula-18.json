@@ -1,0 +1,527 @@
+{
+  "aula": 18,
+  "titulo": "Construções, vistas, planificações e volume",
+  "manifesto": "cursos/matematica-olimpica/18-espaco.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] A impressora do laboratório vai imprimir o troféu do interclasse, uma pirâmide maciça, e a Debinha quer saber quanto material ele gasta. [confident, clear, unhurried voice] Volume é quantos cubinhos cabem. Numa caixa, o prisma é a base repetida em camadas: a área da base vezes a altura. A área da base é quantos cubinhos tem uma camada; a altura, quantas camadas. [thoughtful] A hipótese da Debinha: a pirâmide de mesma base e mesma altura parece meio bloco, então gasta metade. [curious] Como testar isso antes de imprimir? [short pause] [engaging, energetic, conversational voice] O Dedé montou uma pirâmide de degraus com os cubinhos: uma camada de três por três, uma de dois por dois e um cubinho no alto. São nove, mais quatro, mais um: catorze cubinhos, de vinte e sete da caixa. [curious] Catorze de vinte e sete passa da metade, então a hipótese venceu? [thoughtful] Boa tentativa, Zappy. Os degraus sobram para fora da pirâmide lisa; com degraus mais finos, a sobra diminui, e a fração cai abaixo da metade. [pleased, lively voice] A hipótese da metade não se sustenta: a pirâmide ocupa menos que meio bloco. Quanto menos, só um teste com a pirâmide lisa diz. [upbeat, encouraging voice] Diga em voz alta: para esse teste valer, o que a pirâmide e a caixa precisam ter igual? [short pause] Mesma área da base e mesma altura perpendicular.",
+      "cena": {
+        "clipe": "video-18-ideia",
+        "aula": 18,
+        "titulo": "A pirâmide de degraus",
+        "duracaoEstimadaS": 93,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "laboratorio-maker",
+        "objetos": [
+          "impressora-3d",
+          "trofeu-em-piramide",
+          "cubinho",
+          "caixa-de-camadas",
+          "piramide-de-degraus",
+          "quadro-de-investigacao",
+          "notacao"
+        ],
+        "planos": [
+          {
+            "ancora": "A impressora do laboratório vai imprimir o troféu do interclasse, uma pirâmide maciça, e a Debinha quer saber quanto material ele gasta.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Volume é quantos cubinhos cabem.",
+            "plano": "detalhe",
+            "alvo": "notacao"
+          },
+          {
+            "ancora": "Catorze de vinte e sete passa da metade, então a hipótese venceu?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Boa tentativa, Zappy.",
+            "plano": "comparacao",
+            "alvo": "teste"
+          },
+          {
+            "ancora": "A hipótese da metade não se sustenta: a pirâmide ocupa menos que meio bloco.",
+            "plano": "medio",
+            "alvo": "hipotese"
+          },
+          {
+            "ancora": "Diga em voz alta: para esse teste valer, o que a pirâmide e a caixa precisam ter igual?",
+            "plano": "conjunto",
+            "alvo": "teste"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A impressora do laboratório vai imprimir o troféu do interclasse, uma pirâmide maciça, e a Debinha quer saber quanto material ele gasta.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Laboratório; a impressora 3D com o desenho de um troféu em forma de pirâmide de base quadrada na tela; Debinha e Dedé na bancada. Helena à esquerda."
+          },
+          {
+            "ancora": "A impressora do laboratório vai imprimir o troféu do interclasse, uma pirâmide maciça, e a Debinha quer saber quanto material ele gasta.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A impressora do laboratório vai imprimir o troféu do interclasse, uma pirâmide maciça, e a Debinha quer saber quanto material ele gasta.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A impressora do laboratório vai imprimir o troféu do interclasse, uma pirâmide maciça, e a Debinha quer saber quanto material ele gasta.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Volume é quantos cubinhos cabem.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma caixa de 3 × 3 cubinhos de base e 3 camadas se monta camada por camada; embaixo, V = B × h; sob o B, “cubinhos de uma camada”; sob o h, “quantas camadas”; sob o V, “cubinhos ao todo”."
+          },
+          {
+            "ancora": "A hipótese da Debinha: a pirâmide de mesma base e mesma altura parece meio bloco, então gasta metade.",
+            "alvo": "hipotese",
+            "mecanismo": "aparecer",
+            "detalhe": "No quadro de investigação, área Hipótese: “pirâmide = metade da caixa?”; ao lado, a caixa e uma pirâmide de mesma base e altura, transparentes."
+          },
+          {
+            "ancora": "A hipótese da Debinha: a pirâmide de mesma base e mesma altura parece meio bloco, então gasta metade.",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Como testar isso antes de imprimir?",
+            "alvo": "teste",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Teste pulsa."
+          },
+          {
+            "ancora": "Como testar isso antes de imprimir?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O Dedé montou uma pirâmide de degraus com os cubinhos: uma camada de três por três, uma de dois por dois e um cubinho no alto.",
+            "alvo": "teste",
+            "mecanismo": "contar",
+            "detalhe": "Ao lado da caixa, a pirâmide de degraus: 9 cubinhos embaixo, 4 no meio e 1 no alto, contados camada por camada; embaixo, 9 + 4 + 1 = 14 de 27."
+          },
+          {
+            "ancora": "O Dedé montou uma pirâmide de degraus com os cubinhos: uma camada de três por três, uma de dois por dois e um cubinho no alto.",
+            "alvo": "dede-arquiteto",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Catorze de vinte e sete passa da metade, então a hipótese venceu?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Catorze de vinte e sete passa da metade, então a hipótese venceu?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Catorze de vinte e sete passa da metade, então a hipótese venceu?",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Catorze de vinte e sete passa da metade, então a hipótese venceu?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Boa tentativa, Zappy.",
+            "alvo": "teste",
+            "mecanismo": "comparar",
+            "detalhe": "Lado a lado, na mesma escala: a pirâmide de degraus de 3 camadas e uma de 6 camadas mais finas, cada uma com a pirâmide lisa desenhada por dentro; as quinas que sobram ficam em laranja e diminuem."
+          },
+          {
+            "ancora": "Boa tentativa, Zappy.",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "A hipótese da metade não se sustenta: a pirâmide ocupa menos que meio bloco.",
+            "alvo": "hipotese",
+            "mecanismo": "troca-estado",
+            "detalhe": "Helena de frente; no quadro, “metade?” riscado e “menos da metade” escrito ao lado."
+          },
+          {
+            "ancora": "A hipótese da metade não se sustenta: a pirâmide ocupa menos que meio bloco.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A hipótese da metade não se sustenta: a pirâmide ocupa menos que meio bloco.",
+            "alvo": "debinha-arquiteto",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "Diga em voz alta: para esse teste valer, o que a pirâmide e a caixa precisam ter igual?",
+            "alvo": "teste",
+            "mecanismo": "contorno",
+            "detalhe": "Volta à caixa e à pirâmide de degraus, paradas."
+          },
+          {
+            "ancora": "Diga em voz alta: para esse teste valer, o que a pirâmide e a caixa precisam ter igual?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga em voz alta: para esse teste valer, o que a pirâmide e a caixa precisam ter igual?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga em voz alta: para esse teste valer, o que a pirâmide e a caixa precisam ter igual?",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a pirâmide de degraus ao lado da caixa de três por três por três, com “menos da metade” no quadro, parada enquanto quem assiste diz o que o teste precisa ter"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na viagem de formatura, a turma vai dormir em barracas em forma de pirâmide, todas com a mesma base de dois por dois metros. Uma tem um metro de altura; a outra, dois. [confident, clear, unhurried voice] As bases são iguais, então aposto que as duas têm o mesmo ar. [engaging, energetic, conversational voice] O Dedé pôs cada barraca dentro da caixa de mesma base e mesma altura e escreveu em linhas: caixa baixa, dois por dois por um, quatro metros cúbicos; caixa alta, dois por dois por dois, oito; a pirâmide é sempre a mesma fração da caixa de mesma base e mesma altura; então a alta tem o dobro de ar. [curious] A linha três vale para as duas barracas? Que critério confere? [short pause] [reassuring, encouraging voice] O critério: cada pirâmide precisa ter a mesma base e a mesma altura da sua caixa. As duas têm, então a fração é a mesma, e a linha três vale. [pleased, lively voice] A comparação da Debinha olha só a base e deixa a altura de fora. A do Dedé leva a altura para a conta e serve para qualquer barraca, mesmo antes de saber a fração.\n\n[engaging, energetic, conversational voice] Vista de frente, uma caixa pode esconder faces. Vou girar o modelo e abrir a planificação para conferir quantas superfícies formam o sólido. Agora vamos testar uma segunda ideia. A vista superior circular mostra o raio. Para descobrir a capacidade, também preciso da altura. Multiplico a área da base pela altura.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: o prisma, encher com a pirâmide e o volume. [engaging, energetic, conversational voice] No jogo, a base tem quarenta e dois cubinhos, e a altura é dois. [curious] Antes de montar, faça a sua aposta: a pirâmide cabe quantas vezes no prisma de mesma base e altura? [short pause] [upbeat, encouraging voice] Compare sua previsão com o resultado. No desafio de Geometria, registre duas versões e explique o que mudou.",
+      "cena": {
+        "clipe": "video-18-ideia-1",
+        "aula": 18,
+        "titulo": "Barracas de mesma base",
+        "duracaoEstimadaS": 132,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "sala-de-aula-9-ano",
+        "objetos": [
+          "folheto-da-viagem",
+          "barraca-em-piramide",
+          "caixa-transparente",
+          "solucao-em-linhas",
+          "cartao-do-plano",
+          "prisma-do-jogo",
+          "piramide-oca",
+          "computador-aq-2-18-3",
+          "computador-aq-2-18-4"
+        ],
+        "planos": [
+          {
+            "ancora": "Na viagem de formatura, a turma vai dormir em barracas em forma de pirâmide, todas com a mesma base de dois por dois metros.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "As bases são iguais, então aposto que as duas têm o mesmo ar.",
+            "plano": "comparacao",
+            "alvo": "debinha-arquiteto"
+          },
+          {
+            "ancora": "Vista de frente, uma caixa pode esconder faces",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-18-3"
+          },
+          {
+            "ancora": "A vista superior circular mostra o raio",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-18-4"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "No jogo, a base tem quarenta e dois cubinhos, e a altura é dois.",
+            "plano": "conjunto",
+            "alvo": "prisma-do-jogo"
+          },
+          {
+            "ancora": "No desafio de Geometria, registre duas versões e explique o que mudou.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na viagem de formatura, a turma vai dormir em barracas em forma de pirâmide, todas com a mesma base de dois por dois metros.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do 9º ano; no projetor, o folheto da viagem com duas barracas em pirâmide de mesma base, uma baixa e uma alta; Dedé e Debinha nas carteiras. Helena à esquerda."
+          },
+          {
+            "ancora": "Na viagem de formatura, a turma vai dormir em barracas em forma de pirâmide, todas com a mesma base de dois por dois metros.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na viagem de formatura, a turma vai dormir em barracas em forma de pirâmide, todas com a mesma base de dois por dois metros.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na viagem de formatura, a turma vai dormir em barracas em forma de pirâmide, todas com a mesma base de dois por dois metros.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "As bases são iguais, então aposto que as duas têm o mesmo ar.",
+            "alvo": "debinha-arquiteto",
+            "mecanismo": "aparecer",
+            "detalhe": "Debinha fala, da carteira; na metade esquerda, as duas bases vistas de cima, iguais, com um sinal de igual entre elas; nada mais se mexe."
+          },
+          {
+            "ancora": "As bases são iguais, então aposto que as duas têm o mesmo ar.",
+            "alvo": "debinha-arquiteto",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "O Dedé pôs cada barraca dentro da caixa de mesma base e mesma altura e escreveu em linhas",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma escala, as duas barracas dentro das suas caixas transparentes; embaixo, a solução em linhas: “1. Caixa baixa: 2 × 2 × 1 = 4 m³.” “2. Caixa alta: 2 × 2 × 2 = 8 m³.” “3. Cada barraca é a mesma fração da sua caixa.” “4. A alta tem o dobro de ar.”"
+          },
+          {
+            "ancora": "A linha três vale para as duas barracas?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a linha 3 pulsa."
+          },
+          {
+            "ancora": "A linha três vale para as duas barracas?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A linha três vale para as duas barracas?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha três vale para as duas barracas?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O critério: cada pirâmide precisa ter a mesma base e a mesma altura da sua caixa.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "As bases e as alturas de cada barraca e da sua caixa se acendem aos pares; a linha 3 ganha um visto verde."
+          },
+          {
+            "ancora": "A comparação da Debinha olha só a base e deixa a altura de fora.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo das duas metades: “só a base” com um traço e “base × altura, e a mesma fração” com contorno verde."
+          },
+          {
+            "ancora": "Vista de frente, uma caixa pode esconder faces",
+            "alvo": "computador-aq-2-18-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Arquiteto. Mostrar O topo conta tudo?. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Veja o prisma triangular pelo topo. Use Testar. Abra a planificação desse prisma. Use Testar. Abrir a Oficina de peças e alternar a vista para conferir uma camada escondida. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "A vista superior circular mostra o raio",
+            "alvo": "computador-aq-2-18-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Geometria na mesa do Arquiteto. Mostrar Quanto cabe no recipiente?. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Registre um cilindro e mova C para mudar a altura. Mantenha AB e compare a capacidade em litros. Registre um cilindro e mova C para mudar a altura. Mantenha AB e compare a capacidade em litros. Registrar a versão, mudar um parâmetro e mostrar os resultados lado a lado em Minhas versões. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 18; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “O prisma”, “Encher com a pirâmide”, “O volume”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No jogo, a base tem quarenta e dois cubinhos, e a altura é dois.",
+            "alvo": "prisma-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a base de 7 × 6 cubinhos ainda sem camadas e, ao lado, a pirâmide oca de mesma base e mesma altura."
+          },
+          {
+            "ancora": "No jogo, a base tem quarenta e dois cubinhos, e a altura é dois.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de montar, faça a sua aposta: a pirâmide cabe quantas vezes no prisma de mesma base e altura?",
+            "alvo": "prisma-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma camada aparece."
+          },
+          {
+            "ancora": "Antes de montar, faça a sua aposta: a pirâmide cabe quantas vezes no prisma de mesma base e altura?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "No desafio de Geometria, registre duas versões e explique o que mudou.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na horta comunitária, a composteira nova tem forma de pirâmide: base de seis por quatro decímetros e cinco decímetros de altura. A Debinha calculou quantos litros cabem e escreveu em linhas. [confident, clear, unhurried voice] Linha um: a área da base é vinte e quatro. Linha dois: a pirâmide é um terço do prisma. Linha três: um terço de vinte e quatro, oito. Linha quatro: cabem oito litros. [curious] Em que linha está a falha? [short pause] [reassuring, encouraging voice] Na linha três. A linha dois está certa, mas a conta divide só a base. Um critério pega isso: a unidade. Vinte e quatro decímetros quadrados é área, quadradinhos de uma camada; volume conta cubinhos, e sem a altura não há camadas. [confident, clear, unhurried voice] A Debinha refez: o prisma tem cinco camadas de vinte e quatro, cento e vinte decímetros cúbicos, e a pirâmide é um terço disso, quarenta. Como cada decímetro cúbico é um litro, cabem quarenta litros. [upbeat, encouraging voice] Explique em voz alta, como se fosse a Debinha, o que cada número da conta mede: o vinte e quatro, o cinco e o três. [short pause] Vinte e quatro é a área da base. Cinco é a altura. A pirâmide ocupa um terço do prisma.",
+      "cena": {
+        "clipe": "video-18-conferir",
+        "aula": 18,
+        "titulo": "Revisão com critério: área ou volume?",
+        "duracaoEstimadaS": 86,
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "horta-comunitaria",
+        "objetos": ["composteira-em-piramide", "celular", "caixa-de-camadas", "solucao-em-linhas"],
+        "planos": [
+          {
+            "ancora": "Na horta comunitária, a composteira nova tem forma de pirâmide: base de seis por quatro decímetros e cinco decímetros de altura.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Linha um: a área da base é vinte e quatro.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Explique em voz alta, como se fosse a Debinha, o que cada número da conta mede: o vinte e quatro, o cinco e o três.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na horta comunitária, a composteira nova tem forma de pirâmide: base de seis por quatro decímetros e cinco decímetros de altura.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Horta; uma composteira de madeira em forma de pirâmide de base retangular; Debinha com o celular e Dedé segurando um balde. Helena à esquerda."
+          },
+          {
+            "ancora": "Na horta comunitária, a composteira nova tem forma de pirâmide: base de seis por quatro decímetros e cinco decímetros de altura.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na horta comunitária, a composteira nova tem forma de pirâmide: base de seis por quatro decímetros e cinco decímetros de altura.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na horta comunitária, a composteira nova tem forma de pirâmide: base de seis por quatro decímetros e cinco decímetros de altura.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Linha um: a área da base é vinte e quatro.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A tela do celular da Debinha; a solução em linhas: “1. Base: 6 × 4 = 24 dm².” “2. Pirâmide = 1/3 do prisma.” “3. 24 ÷ 3 = 8.” “4. Resposta: 8 litros.”"
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Na linha três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 3 ganha um contorno laranja; ao lado, “dm²” sob o 24 e “dm³” sob um ponto de interrogação; uma camada de 24 quadradinhos aparece achatada."
+          },
+          {
+            "ancora": "A Debinha refez: o prisma tem cinco camadas de vinte e quatro, cento e vinte decímetros cúbicos, e a pirâmide é um terço disso, quarenta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado da linha 3 riscada, a caixa de 5 camadas de 24 se monta: 24 × 5 = 120 dm³; depois 120 ÷ 3 = 40 dm³ = 40 litros, com contorno verde."
+          },
+          {
+            "ancora": "A Debinha refez: o prisma tem cinco camadas de vinte e quatro, cento e vinte decímetros cúbicos, e a pirâmide é um terço disso, quarenta.",
+            "alvo": "debinha-arquiteto",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "A Debinha refez: o prisma tem cinco camadas de vinte e quatro, cento e vinte decímetros cúbicos, e a pirâmide é um terço disso, quarenta.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta, como se fosse a Debinha, o que cada número da conta mede: o vinte e quatro, o cinco e o três.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique em voz alta, como se fosse a Debinha, o que cada número da conta mede: o vinte e quatro, o cinco e o três.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta, como se fosse a Debinha, o que cada número da conta mede: o vinte e quatro, o cinco e o três.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução da Debinha com a linha três riscada e a conta nova ao lado, parada enquanto quem assiste explica o que cada número mede"
+      }
+    }
+  ]
+}

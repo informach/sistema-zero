@@ -1,0 +1,484 @@
+{
+  "aula": 11,
+  "titulo": "O que os dados sustentam",
+  "manifesto": "cursos/computacao/aula-11.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] O Dedé fez uma enquete no grupo do time de futsal: treino no sábado de manhã? Nove dos doze jogadores votaram sim. Ele pediu para uma ferramenta de inteligência artificial resumir, e veio a frase: 75% dos alunos da escola preferem treinar no sábado. [curious] A conta está certa: 9 de 12 é 75%. O problema é quem foi ouvido. Só o time viu a pergunta, e o resumo falou da escola inteira. O grupo de pessoas que respondeu se chama amostra, e uma conclusão só vale para quem a amostra representa. [interested, animated voice] Quem respondeu à enquete do Dedé? Aponte. [short pause] [pleased, lively voice] Só os doze do time. [thoughtful] Que informação você pediria antes de repassar essa frase? E por que uma resposta bem escrita não prova que está certa? [short pause] [pleased, lively voice] Peça a pergunta original e veja quem respondeu. Um texto convincente pode ter trocado doze jogadores pela escola inteira. [upbeat, encouraging voice] Com essa ideia, você vai revisar o resumo de uma consulta sobre a feira.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a11-p01",
+        "aula": 11,
+        "titulo": "Quem foi ouvido?",
+        "duracaoEstimadaS": 73,
+        "elenco": ["helena", "dede-arquiteto"],
+        "cenario": "quadra-da-escola",
+        "objetos": [
+          "celular-do-dede",
+          "enquete-do-time",
+          "votos-do-time",
+          "balao-de-resumo",
+          "conta-certa",
+          "time-e-escola",
+          "resumo-da-consulta"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé fez uma enquete no grupo do time de futsal:",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Nove dos doze jogadores votaram sim.",
+            "plano": "detalhe",
+            "alvo": "votos-do-time"
+          },
+          {
+            "ancora": "75% dos alunos da escola preferem treinar no sábado.",
+            "plano": "detalhe",
+            "alvo": "balao-de-resumo"
+          },
+          {
+            "ancora": "A conta está certa: 9 de 12 é 75%.",
+            "plano": "detalhe",
+            "alvo": "conta-certa"
+          },
+          {
+            "ancora": "Só o time viu a pergunta, e o resumo falou da escola inteira.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "se chama amostra,",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Quem respondeu à enquete do Dedé?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Só os doze do time.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Que informação você pediria antes de repassar essa frase?",
+            "plano": "detalhe",
+            "alvo": "balao-de-resumo"
+          },
+          {
+            "ancora": "Peça a pergunta original e veja quem respondeu.",
+            "plano": "detalhe",
+            "alvo": "balao-de-resumo"
+          },
+          {
+            "ancora": "Com essa ideia, você vai",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé fez uma enquete no grupo do time de futsal:",
+            "alvo": "enquete-do-time",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadra da escola depois do treino: o Dedé sentado na arquibancada baixa, de moletom e bola no pé, mexendo no celular"
+          },
+          {
+            "ancora": "O Dedé fez uma enquete no grupo do time de futsal:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé fez uma enquete no grupo do time de futsal:",
+            "alvo": "dede-arquiteto",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "Nove dos doze jogadores votaram sim.",
+            "alvo": "votos-do-time",
+            "mecanismo": "contar",
+            "detalhe": "Na tela, a enquete com doze bolinhas de voto; nove acendem no sim, uma de cada vez, e três ficam no não"
+          },
+          {
+            "ancora": "Nove dos doze jogadores votaram sim.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "75% dos alunos da escola preferem treinar no sábado.",
+            "alvo": "balao-de-resumo",
+            "mecanismo": "aparecer",
+            "detalhe": "Um balão de resumo com um ícone genérico de assistente, sem marca, mostra a frase em dois pedaços: 75% e a escola inteira"
+          },
+          {
+            "ancora": "75% dos alunos da escola preferem treinar no sábado.",
+            "alvo": "dede-arquiteto",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A conta está certa: 9 de 12 é 75%.",
+            "alvo": "conta-certa",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "As doze bolinhas se arrumam em quatro grupos de três; três grupos estão no sim. Ao lado, 9 de 12 igual a 75%"
+          },
+          {
+            "ancora": "A conta está certa: 9 de 12 é 75%.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Só o time viu a pergunta, e o resumo falou da escola inteira.",
+            "alvo": "time-e-escola",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "A câmera abre: o círculo pequeno dos doze do time dentro de um círculo grande com a escola inteira em silhuetas; o balão aponta para o círculo grande"
+          },
+          {
+            "ancora": "Só o time viu a pergunta, e o resumo falou da escola inteira.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "se chama amostra,",
+            "alvo": "helena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado dos dois círculos, com a etiqueta \"amostra\" sobre o círculo pequeno"
+          },
+          {
+            "ancora": "se chama amostra,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Quem respondeu à enquete do Dedé?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quem respondeu à enquete do Dedé?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Só os doze do time.",
+            "alvo": "time-e-escola",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "O círculo pequeno ganha contorno; o grande fica como está"
+          },
+          {
+            "ancora": "Só os doze do time.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Que informação você pediria antes de repassar essa frase?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Peça a pergunta original e veja quem respondeu.",
+            "alvo": "balao-de-resumo",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Peça a pergunta original e veja quem respondeu. Um texto convincente pode ter trocado doze jogadores pela escola inteira"
+          },
+          {
+            "ancora": "Peça a pergunta original e veja quem respondeu.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Com essa ideia, você vai",
+            "alvo": "resumo-da-consulta",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, um resumo de consulta sobre a feira com o mesmo ícone genérico de assistente, ainda fechado"
+          },
+          {
+            "ancora": "Com essa ideia, você vai",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "o balão de resumo diante dos dois círculos e o resumo da consulta da feira fechado ao fundo; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[curious] A Debinha viu um vídeo com cara de teste sério: um fone gamer cuja bateria dura três dias. No canto, uma hashtag publi pequena, e no fim, um link de compra com desconto. [engaging, energetic, conversational voice] Publicidade paga não quer dizer mentira; quer dizer que quem fala tem interesse na venda. Por isso a pergunta muda: como essa bateria foi medida, por quanto tempo e por quem? [playful] Mas mil comentários elogiando não provam nada? [engaging, energetic, conversational voice] Provam outra coisa, Zappy: quantas pessoas gostaram, não quantas horas a bateria aguentou. [interested, animated voice] Qual pista mostra que o vídeo é um anúncio? Aponte. [short pause] [pleased, lively voice] A hashtag publi e o link de compra. [thoughtful] Patrocínio quer dizer que a promessa é falsa? Que teste mostraria se a bateria dura mesmo três dias? [short pause] [pleased, lively voice] Não. Compare a duração da bateria com o mesmo uso e o mesmo brilho, repetindo o teste. Depoimentos não medem horas.\n\n[engaging, energetic, conversational voice] Consultei a turma inteira sobre oficinas. Agora imagina que eu ouça só um clube. Vou manter a pergunta e o tipo de gráfico para isolar o efeito da amostra. Agora vamos testar uma segunda ideia. Duas respostas simuladas analisam os mesmos tempos da feira. Uma fala de todos. Outra declara quais registros usou. Vou conferir o alcance de cada frase.\n\n[upbeat, encouraging voice] Agora é a sua vez: revise o resumo de uma consulta e, depois, avalie a promessa de um vídeo patrocinado. No desafio de Planilha, registre duas versões e explique o que mudou.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a11-p02",
+        "aula": 11,
+        "titulo": "Anúncio ou teste?",
+        "duracaoEstimadaS": 106,
+        "elenco": ["helena", "debinha-arquiteto", "zappy"],
+        "cenario": "sala-de-casa",
+        "objetos": [
+          "celular-da-debinha",
+          "video-do-fone",
+          "marca-de-publi",
+          "link-de-compra",
+          "tres-perguntas-da-medida",
+          "comentarios-elogiando",
+          "teste-da-bateria",
+          "video-da-catraca",
+          "computador-aq-0-11-3",
+          "computador-aq-0-11-4"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha viu um vídeo com cara de teste sério:",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "No canto, uma hashtag publi pequena,",
+            "plano": "detalhe",
+            "alvo": "marca-de-publi"
+          },
+          {
+            "ancora": "e no fim, um link de compra com desconto.",
+            "plano": "detalhe",
+            "alvo": "link-de-compra"
+          },
+          {
+            "ancora": "Publicidade paga não quer dizer mentira;",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "como essa bateria foi medida, por quanto tempo e por quem?",
+            "plano": "detalhe",
+            "alvo": "tres-perguntas-da-medida"
+          },
+          {
+            "ancora": "Mas mil comentários elogiando não provam nada?",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "quantas pessoas gostaram,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Qual pista mostra que o vídeo é um anúncio?",
+            "plano": "detalhe",
+            "alvo": "video-do-fone"
+          },
+          {
+            "ancora": "A hashtag publi e o link de compra.",
+            "plano": "detalhe",
+            "alvo": "marca-de-publi"
+          },
+          {
+            "ancora": "Patrocínio quer dizer que a promessa é falsa?",
+            "plano": "detalhe",
+            "alvo": "teste-da-bateria"
+          },
+          {
+            "ancora": "Não. Compare a duração da bateria com o mesmo uso e o mesmo brilho, repetindo o teste.",
+            "plano": "detalhe",
+            "alvo": "teste-da-bateria"
+          },
+          {
+            "ancora": "Consultei a turma inteira sobre oficinas",
+            "plano": "detalhe",
+            "alvo": "computador-aq-0-11-3"
+          },
+          {
+            "ancora": "Duas respostas simuladas analisam os mesmos tempos da feira",
+            "plano": "detalhe",
+            "alvo": "computador-aq-0-11-4"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "No desafio de Planilha, registre duas versões e explique o que mudou.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha viu um vídeo com cara de teste sério:",
+            "alvo": "video-do-fone",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de casa: a Debinha no sofá com o celular na horizontal; na tela, um vídeo com um apresentador em silhueta segurando um fone desenhado, sem marca real"
+          },
+          {
+            "ancora": "A Debinha viu um vídeo com cara de teste sério:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha viu um vídeo com cara de teste sério:",
+            "alvo": "debinha-arquiteto",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No canto, uma hashtag publi pequena,",
+            "alvo": "marca-de-publi",
+            "mecanismo": "aparecer",
+            "detalhe": "No canto do vídeo, uma etiqueta pequena com o símbolo de hashtag e a palavra publi"
+          },
+          {
+            "ancora": "No canto, uma hashtag publi pequena,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "e no fim, um link de compra com desconto.",
+            "alvo": "link-de-compra",
+            "mecanismo": "aparecer",
+            "detalhe": "No fim do vídeo, um botão de compra com um carrinho e uma porcentagem de desconto"
+          },
+          {
+            "ancora": "e no fim, um link de compra com desconto.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Publicidade paga não quer dizer mentira;",
+            "alvo": "helena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado do vídeo parado, com as duas pistas visíveis"
+          },
+          {
+            "ancora": "Publicidade paga não quer dizer mentira;",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "como essa bateria foi medida, por quanto tempo e por quem?",
+            "alvo": "tres-perguntas-da-medida",
+            "mecanismo": "contar",
+            "detalhe": "No quadro de hipótese, três cartões acendem um por vez: uma régua, uma ampulheta e uma pessoa com prancheta"
+          },
+          {
+            "ancora": "como essa bateria foi medida, por quanto tempo e por quem?",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Mas mil comentários elogiando não provam nada?",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Mas mil comentários elogiando não provam nada?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "quantas pessoas gostaram,",
+            "alvo": "comentarios-elogiando",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Lado a lado: uma pilha de balões de comentário com corações e uma bateria com um relógio ao lado, sem números"
+          },
+          {
+            "ancora": "quantas pessoas gostaram,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Qual pista mostra que o vídeo é um anúncio?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual pista mostra que o vídeo é um anúncio?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A hashtag publi e o link de compra.",
+            "alvo": "marca-de-publi",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "A etiqueta e o botão de compra ganham contorno, um depois do outro"
+          },
+          {
+            "ancora": "A hashtag publi e o link de compra.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Patrocínio quer dizer que a promessa é falsa?",
+            "alvo": "teste-da-bateria",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "Os três cartões de pergunta ao lado de um espaço vazio pulsando onde ficaria o teste da bateria"
+          },
+          {
+            "ancora": "Patrocínio quer dizer que a promessa é falsa?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Não. Compare a duração da bateria com o mesmo uso e o mesmo brilho, repetindo o teste.",
+            "alvo": "teste-da-bateria",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Não. Compare a duração da bateria com o mesmo uso e o mesmo brilho, repetindo o teste. Depoimentos não medem horas"
+          },
+          {
+            "ancora": "Não. Compare a duração da bateria com o mesmo uso e o mesmo brilho, repetindo o teste.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Consultei a turma inteira sobre oficinas",
+            "alvo": "computador-aq-0-11-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Planilha na mesa do Arquiteto. Mostrar Uma maioria fabricada?. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Pergunte qual oficina preferem no clube de futebol. Use colunas. Use Testar. Mantenha a pergunta e as colunas. Ouça uma parte de cada sala. Use Testar. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Duas respostas simuladas analisam os mesmos tempos da feira",
+            "alvo": "computador-aq-0-11-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Planilha na mesa do Arquiteto. Mostrar Duas respostas da IA. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Registre as primeiras quatro linhas e depois o censo, com intervalo de três minutos. Mantenha os tempos. Compare a média dos dois grupos. Registre as primeiras quatro linhas e depois o censo, com intervalo de três minutos. Mantenha os tempos. Compare a média dos dois grupos. Registrar a versão, mudar um parâmetro e mostrar os resultados lado a lado em Minhas versões. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "video-da-catraca",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, o resumo da consulta da feira e um vídeo patrocinado sobre uma catraca, parado no primeiro quadro"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "No desafio de Planilha, registre duas versões e explique o que mudou.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

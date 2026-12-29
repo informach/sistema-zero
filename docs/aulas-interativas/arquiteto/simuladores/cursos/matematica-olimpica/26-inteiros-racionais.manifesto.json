@@ -1,0 +1,545 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-26-inteiros-racionais",
+  "title": "Sinais, frações e operações com significado",
+  "blocks": [
+    {
+      "key": "video-26-ideia",
+      "plannedVideo": "Título: Duas condições, duas equações\n\nFala integral e direção visual no roteiro 26-inteiros-racionais.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-26-aplicar",
+      "plannedVideo": "Título: Tabela ou equações\n\nFala integral e direção visual no roteiro 26-inteiros-racionais.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nAgora troco comprimentos por saldos. A soma é um e a diferença é quatro. Tirando a diferença, sobra menos três para repartir em dois. O menor saldo vale menos três meios. Como voltar ao valor antes da divisão?\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nSe um algarismo se repete, multiplico por dez e subtraio o original. A parte repetida desaparece. Para duas casas, multiplico por cem."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Por fim, abra o computador e siga as etapas da missão.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: depois de repartir, o pedaço volta ao maior.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Juntos são 23; o maior tem o pedaço 5 a mais. Tire o pedaço: arraste, toque nele ou no botão.",
+                "hints": ["Tire o pedaço da diferença. As duas barras que sobram são iguais."],
+                "config": {
+                  "mechanic": "aula_inv_barras",
+                  "momento": 1,
+                  "soma": 23,
+                  "diferenca": 5,
+                  "plano": ["Tirar a diferença", "Repartir", "Achar o maior"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Soma 23 e diferença 5. O menor fica abaixo de 10?",
+                    "opcoes": ["Fica abaixo", "Passa de 10"]
+                  },
+                  "revisao": {
+                    "titulo": "Um colega resolveu: soma 23, diferença 5",
+                    "linhas": [
+                      "Dois números somam 23; a diferença é 5.",
+                      "Tiro a diferença: 23 − 5 = 18.",
+                      "Reparto 18 em 2: o maior é 9.",
+                      "Resposta: o maior é 9."
+                    ],
+                    "pergunta": "Como fica a linha 3 certa?",
+                    "itens": [
+                      "Reparto 23 em 2: 11,5, e arredondo para 12.",
+                      "Reparto 18 em 2: 9 é o menor; o maior é 9 + 5 = 14.",
+                      "Reparto 18 em 2 e junto a soma: 9 + 23 = 32."
+                    ]
+                  },
+                  "apoio": {
+                    "estrategias": [
+                      "Para x = 0,272727…, compare 100x e x. Subtraia e veja o que resta de 99x. Simplifique a fração."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_barras",
+                  "maior": 14,
+                  "registro": [
+                    {
+                      "certo": 18,
+                      "erros": [
+                        {
+                          "valor": 28,
+                          "fala": "Tire o pedaço: 23 menos 5, não mais."
+                        }
+                      ],
+                      "outro": "Tire a diferença da soma: 23 menos o pedaço."
+                    },
+                    {
+                      "certo": 9,
+                      "outro": "Reparta em 2 barras iguais."
+                    },
+                    {
+                      "certo": 14,
+                      "erros": [
+                        {
+                          "valor": 9,
+                          "fala": "9 é o menor. O maior tem o pedaço 5 a mais."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "O pedaço volta para o maior: some, não tire."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "5 é só o pedaço. Some o menor e o pedaço."
+                        },
+                        {
+                          "valor": 23,
+                          "fala": "23 é a soma dos dois."
+                        }
+                      ],
+                      "outro": "Some o menor e o pedaço."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 28,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "chave"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "iguais"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 9,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 4,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 5,
+                      "marca": "iguais"
+                    }
+                  ],
+                  "explanation": "Isso! O maior é 14: 14 + 9 = 23 e 14 − 9 = 5.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: são os dados do problema.",
+                      "Esta está certa: sem o pedaço, sobram duas barras iguais.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 1,
+                    "falas": [
+                      "Arredondar não vale: o pedaço da diferença tem que voltar ao maior.",
+                      "Isso! O maior é 14: 14 + 9 = 23 e 14 − 9 = 5.",
+                      "32 passa da soma. Ao maior volta só o pedaço 5."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: um par só vale quando confere as duas condições.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora somam 29 e a diferença é 13. Tire o pedaço e descubra o maior.",
+                "hints": ["Tire o pedaço, reparta o resto e junte o pedaço ao maior."],
+                "config": {
+                  "mechanic": "aula_inv_barras",
+                  "momento": 2,
+                  "soma": 29,
+                  "diferenca": 13,
+                  "plano": ["Tirar a diferença", "Achar o maior"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Soma 29 e diferença 13. A diferença é maior que o menor dos dois?",
+                    "opcoes": ["É maior", "É menor"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para soma 29 e diferença 13",
+                    "linhas": [
+                      "Dois números somam 29; a diferença é 13.",
+                      "Testei 20 e 9: 20 + 9 = 29. Serve!",
+                      "Confiro a soma: 20 + 9 = 29.",
+                      "Resposta: o maior é 20."
+                    ],
+                    "pergunta": "O que está errado na linha 2?",
+                    "itens": [
+                      "Nada: 20 + 9 = 29 confere a soma.",
+                      "Faltou somar a diferença: 20 + 13 = 33.",
+                      "Tem que servir nas duas condições: 29 − 13 = 16, 8 e 8; o maior é 21."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_barras",
+                  "maior": 21,
+                  "registro": [
+                    {
+                      "certo": 21,
+                      "erros": [
+                        {
+                          "valor": 15,
+                          "fala": "Metade da soma não confere a diferença: o maior tem 13 a mais que o menor."
+                        },
+                        {
+                          "valor": 16,
+                          "fala": "16 são as duas barras iguais juntas."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "8 é o menor."
+                        },
+                        {
+                          "valor": 29,
+                          "fala": "29 é a soma dos dois."
+                        },
+                        {
+                          "valor": 13,
+                          "fala": "13 é a diferença, o pedaço."
+                        },
+                        {
+                          "valor": 42,
+                          "fala": "Somou o pedaço à soma. Tire o pedaço antes de repartir."
+                        }
+                      ],
+                      "outro": "Reparta as barras iguais e junte o pedaço ao maior."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 15,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 16,
+                      "marca": "iguais"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 8,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 29,
+                      "marca": "chave"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 13,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 42,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "iguais"
+                    }
+                  ],
+                  "explanation": "O maior é 21: 21 + 8 = 29 e 21 − 8 = 13.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: são os dados do problema.",
+                      "",
+                      "A soma confere, mas e a diferença? O erro começou antes: procure.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "Confere só a soma. 20 − 9 = 11, e a diferença tem que ser 13.",
+                      "Com 33 e 9 a soma dá 42. Tire o pedaço 13 antes de repartir.",
+                      "O maior é 21: 21 + 8 = 29 e 21 − 8 = 13."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Mais perto ou mais longe de zero?",
+              "rever": "Use menos três meios nas duas contas. Observe o sinal e o tamanho do resultado em valor absoluto.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha menos três meios e multiplique por meio. Compare os testes antes de concluir.",
+                "hints": [
+                  "Use menos três meios nas duas contas. Observe o sinal e o tamanho do resultado em valor absoluto."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-2-26-3",
+                  "band": "arquiteto",
+                  "title": "Mais perto ou mais longe de zero?",
+                  "goal": "Escolha menos três meios e multiplique por meio. Compare os testes antes de concluir.",
+                  "help": "Use menos três meios nas duas contas. Observe o sinal e o tamanho do resultado em valor absoluto.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Qual operação recupera o valor antes de repartir o saldo?",
+                      "choices": ["Multiplicar por meio", "Dividir por meio"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Laboratório",
+                      "say": "Escolha menos três meios e multiplique por meio. Use Testar.",
+                      "tip": "Use menos três meios nas duas contas. Observe o sinal e o tamanho do resultado em valor absoluto.",
+                      "done": [
+                        {
+                          "key": "ensaio:-3,0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Laboratório",
+                      "say": "Mantenha menos três meios e divida por meio. Use Testar.",
+                      "tip": "Use menos três meios nas duas contas. Observe o sinal e o tamanho do resultado em valor absoluto.",
+                      "done": [
+                        {
+                          "key": "ensaio:-3,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Use menos três meios nas duas contas. Observe o sinal e o tamanho do resultado em valor absoluto.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "fracao"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-2-26-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:-3,0",
+                      "accept": ["sim"],
+                      "hint": "Escolha menos três meios e multiplique por meio."
+                    },
+                    {
+                      "key": "ensaio:-3,1",
+                      "accept": ["sim"],
+                      "hint": "Mantenha menos três meios e divida por meio."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Dividir por meio"],
+                      "hint": "Use menos três meios nas duas contas. Observe o sinal e o tamanho do resultado em valor absoluto."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "-3,0"],
+                    ["ensaiar", "-3,1"],
+                    ["campo:fim", "Dividir por meio"]
+                  ],
+                  "explanation": "Dividir por meio equivale a multiplicar por dois. Isso recupera menos três. Multiplicar por meio daria menos três quartos."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Do período à fração",
+              "rever": "O denominador vem da potência de dez menos um. Compare nove e noventa e nove.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Registre um período de um algarismo e outro de dois. Confira os denominadores. Os parênteses marcam o trecho que se repete.",
+                "hints": [
+                  "O denominador vem da potência de dez menos um. Compare nove e noventa e nove."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-2-26-4",
+                  "band": "arquiteto",
+                  "title": "Do período à fração",
+                  "goal": "Registre um período de um algarismo e outro de dois. Confira os denominadores. Os parênteses marcam o trecho que se repete.",
+                  "help": "O denominador vem da potência de dez menos um. Compare nove e noventa e nove.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que subtrair o original?",
+                      "choices": [
+                        "Para arredondar o resultado",
+                        "Para cancelar a parte que se repete"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar a primeira versão",
+                      "app": "Laboratório",
+                      "say": "Registre um período de um algarismo e outro de dois. Confira os denominadores. Os parênteses marcam o trecho que se repete.",
+                      "tip": "O denominador vem da potência de dez menos um. Compare nove e noventa e nove.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Comparar versões",
+                      "app": "Laboratório",
+                      "say": "Registre um período de um algarismo e outro de dois. Confira os denominadores. Os parênteses marcam o trecho que se repete.",
+                      "tip": "O denominador vem da potência de dez menos um. Compare nove e noventa e nove.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar",
+                      "app": "Laboratório",
+                      "say": "Abra Minhas versões. Selecione sua explicação ou escreva o que mudou. Salve a explicação.",
+                      "tip": "O denominador vem da potência de dez menos um. Compare nove e noventa e nove.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Use os dados das versões para responder à pergunta abaixo.",
+                      "tip": "O denominador vem da potência de dez menos um. Compare nove e noventa e nove.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "dizima"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-2-26-4",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "O denominador vem da potência de dez menos um. Compare nove e noventa e nove."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Abra Minhas versões e salve sua justificativa."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Para cancelar a parte que se repete"],
+                      "hint": "O denominador vem da potência de dez menos um. Compare nove e noventa e nove."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[3,1]"],
+                    ["investigar", "[27,2]"],
+                    ["revisarLab", "V1 → V2 · Para cancelar a parte que se repete"],
+                    ["campo:fim", "Para cancelar a parte que se repete"]
+                  ],
+                  "explanation": "Para cancelar a parte que se repete. O denominador vem da potência de dez menos um. Compare nove e noventa e nove."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Duas condições, duas equações",
+      "objective": "Achar dois números pela soma e pela diferença tirando a diferença, repartindo e devolvendo o pedaço ao maior, ligar as barras às duas equações e conferir o par nas duas condições.",
+      "intent": "explanation",
+      "blockKeys": ["video-26-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-26-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Tabela ou equações",
+      "objective": "Achar dois números pela soma e pela diferença tirando a diferença, repartindo e devolvendo o pedaço ao maior, ligar as barras às duas equações e conferir o par nas duas condições.",
+      "intent": "explanation",
+      "blockKeys": ["video-26-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-26-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Achar dois números pela soma e pela diferença tirando a diferença, repartindo e devolvendo o pedaço ao maior, ligar as barras às duas equações e conferir o par nas duas condições.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

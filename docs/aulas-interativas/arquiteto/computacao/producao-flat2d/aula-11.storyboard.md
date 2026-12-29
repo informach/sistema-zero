@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-11.md). 
 
 ## Clipe computacao-arquiteto-a11-p01 · Quem foi ouvido?
 
-Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cenário: `quadra-da-escola`
+Duração estimada: 73 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cenário: `quadra-da-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,8 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cená
 | 7 | “Quem respondeu à enquete do Dedé?” | comparação | Os dois círculos, sem nenhum destaque; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | identificar a amostra |
 | 8 | “Só os doze do time.” | comparação | O círculo pequeno ganha contorno; o grande fica como está. | Helena `apontar-d` | escola | confirmar o aquecimento |
 | 9 | “Que informação você pediria antes de repassar essa frase?” | detalhe | O balão de resumo parado ao lado dos dois círculos, sem marca de certo ou errado. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | limite da conclusão |
-| 10 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; ao fundo, um resumo de consulta sobre a feira com o mesmo ícone genérico de assistente, ainda fechado. | Helena `apresentar` | resumo | passar a vez |
+| 10 | “Peça a pergunta original e veja quem respondeu.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: Peça a pergunta original e veja quem respondeu. Um texto convincente pode ter trocado doze jogadores pela escola inteira. | Helena `apresentar` | tela | conferir a hipótese |
+| 11 | “Com essa ideia, você vai” | médio da professora | Helena volta ao primeiro plano; ao fundo, um resumo de consulta sobre a feira com o mesmo ícone genérico de assistente, ainda fechado. | Helena `apresentar` | resumo | passar a vez |
 
 **Termina em:** o balão de resumo diante dos dois círculos e o resumo da consulta da feira fechado ao fundo; Helena em escuta.
 
@@ -27,7 +28,7 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cená
 
 ## Clipe computacao-arquiteto-a11-p02 · Anúncio ou teste?
 
-Duração estimada: 66 s (pela fala) · Elenco: Helena, Debinha Arquiteto, Zappy · Cenário: `sala-de-casa`
+Duração estimada: 75 s (pela fala) · Elenco: Helena, Debinha Arquiteto, Zappy · Cenário: `sala-de-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -41,7 +42,8 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Debinha Arquiteto, Zappy
 | 8 | “Qual pista mostra que o vídeo é um anúncio?” | detalhe | O vídeo parado com a etiqueta e o botão de compra no lugar; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `pensar`, boca em repouso | tudo | reconhecer a finalidade |
 | 9 | “A hashtag publi e o link de compra.” | detalhe | A etiqueta e o botão de compra ganham contorno, um depois do outro. | Helena `apontar-d` | vídeo | confirmar o aquecimento |
 | 10 | “Patrocínio quer dizer que a promessa é falsa?” | detalhe | Os três cartões de pergunta ao lado de um espaço vazio pulsando onde ficaria o teste da bateria. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | verificar a promessa |
-| 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o resumo da consulta da feira e um vídeo patrocinado sobre uma catraca, parado no primeiro quadro. | Helena `apresentar` | vídeo | passar a vez |
+| 11 | “Não. Compare a duração da bateria com o mesmo uso e o mesmo brilho, repetindo o teste.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: Não. Compare a duração da bateria com o mesmo uso e o mesmo brilho, repetindo o teste. Depoimentos não medem horas. | Helena `apresentar` | tela | conferir a hipótese |
+| 12 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o resumo da consulta da feira e um vídeo patrocinado sobre uma catraca, parado no primeiro quadro. | Helena `apresentar` | vídeo | passar a vez |
 
 **Voz do Zappy:** “Mas mil comentários elogiando não provam nada?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

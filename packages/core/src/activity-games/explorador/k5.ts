@@ -241,6 +241,7 @@ const divisao = defineExplorador(
       return null
     },
     answered: (config, play) =>
+      play.direta != null ||
       play.tiradas.length === aulaDivisaoEtapas(config.dividendo, config.divisor).length ||
       play.registro.some((v) => v !== null),
     evaluate(config, solution, play) {

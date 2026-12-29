@@ -26,7 +26,7 @@ Duração estimada: 102 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debi
 **Acervo usado:** elenco `helena`, `debinha-arquiteto`; cenário `extrato-viagem`; objetos `notebook`, `extrato-quatro-linhas`, `cofrinho`, `cartao-investir`, `coluna-decisao`, `coluna-aplicacao`, `bilhete-bonus`, `barra-saldo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-arquiteto-fundamentos-a08-p02 · Risco, retorno, prazo e liquidez
-Duração estimada: 115 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Arquiteto · Cenário: quarto de Dedé com o pôster da banda e os três lugares do dinheiro
+Duração estimada: 124 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Arquiteto · Cenário: quarto de Dedé com o pôster da banda e os três lugares do dinheiro
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -40,11 +40,12 @@ Duração estimada: 115 s (pela fala, com 7 s de pausas) · Elenco: Helena, Ded�
 | 8 | “vale perguntar quando o dinheiro fica disponível” | detalhe | Uma linha do tempo até sexta; uma moeda grande chega depois da data e bate na linha do show. | Helena `pensar` | cartões | critério |
 | 9 | “Agora a turma precisa pagar o transporte no dia dezoito” | comparação | Um calendário com o dia 18 circulado e três cartões: A, 410 no dia 17; B, 425 no dia 21; C, venda antes com o preço em branco. | Helena sai do quadro; câmera parada | quarto pequeno no canto | nova situação |
 | 10 | “qual resgate previsto atende ao prazo?” | comparação | O calendário e os três cartões parados, nenhum ligado ao dia 18. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 11 | “No extrato do projeto, separe o rendimento das entradas e saídas” | comparação | Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas. | Helena indica cada objeto no momento da fala | os dois exemplos | passar a vez |
 
 **Voz do Dedé:** “Eu vendo a camiseta e pronto, ingresso garantido!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** O calendário com o dia 18 circulado e os cartões A, B e C fora dele, sem ligação.
+**Último quadro:** Os dois casos na ordem da atividade, com o primeiro em destaque.
 
 **Acervo usado:** elenco `helena`, `dede-arquiteto`; cenário `quarto-dede-show`; objetos `poster-banda`, `calendario-sexta`, `figurante-amigo`, `camiseta-limitada`, `caixinha-um-mes`, `cartao-credito`, `cartao-mercado`, `cartao-liquidez`, `calendario-dezoito`, `cartoes-abc`. O que ainda falta desenhar está no [README](README.md).
