@@ -2,7 +2,7 @@
 
 [Fonte curricular](../../../../familias-e-escolas/especificacao/bncc-computacao-anexo-parecer-cne-ceb-2-2022.txt) · Anexo ao Parecer CNE/CEB nº 2/2022, BNCC Computação, páginas 62 a 70.
 
-O quadro relaciona as aulas às habilidades do Ensino Médio da BNCC Computação. Use as observações para distinguir o que o estudante fez sozinho, com apoio ou ainda precisa experimentar. Concluir a tela não comprova domínio. Em dupla, alternem quem monta, quem prevê e quem testa.
+O quadro relaciona as aulas às habilidades do Ensino Médio da BNCC Computação. Use as observações para distinguir o que o estudante fez sozinho, com apoio ou ainda precisa experimentar. Concluir a tela não comprova domínio. No caderno, registre a previsão, o teste e a revisão individual. Os demais papéis são simulados.
 
 ## EM13CO01 · Aula 1 · Três canteiros, uma regra
 
@@ -74,7 +74,7 @@ Projete o saldo diário com e sem reposição e teste uma hipótese de mudança 
 
 Produzir, analisar, gerir e compartilhar informações a partir de dados, utilizando princípios de ciência de dados.
 
-Filtre dados válidos, calcule a média e descreva a limitação da amostra. Compartilhe o resultado com a dupla.
+Filtre dados válidos, calcule a média e descreva a limitação da amostra. Escreva o que o conselho da horta precisa saber sobre a amostra.
 
 ## EM13CO13 · Aula 8 · O que a planilha esconde
 
@@ -92,7 +92,7 @@ Examine autoria, propósito e escala. Mostre como a linha de base muda a impress
 
 Analisar a interação entre usuários e artefatos computacionais, abordando aspectos da experiência do usuário e promovendo reflexão sobre a qualidade do uso dos artefatos nas esferas do trabalho, do lazer e do estudo.
 
-Observe outra pessoa tentando salvar com teclado e proponha uma revisão com base nessa observação.
+Compare os percursos simulados até Salvar com teclado e proponha uma revisão a partir das barreiras encontradas.
 
 ## EM13CO16 · Aula 5 · Robô de inspeção
 
@@ -110,13 +110,13 @@ Com autorização, configure um espaço privado de trabalho com papéis, coment�
 
 Planejar e gerenciar projetos integrados às áreas de conhecimento de forma colaborativa, solucionando problemas, usando diversos artefatos computacionais.
 
-Em dupla, distribua seis horas entre construção, teste e reserva. Anote responsáveis e revise o plano depois de um teste.
+Distribua as oito horas do cenário entre construção, teste e reserva. Anote as funções da equipe simulada e revise o plano depois de um teste.
 
 ## EM13CO19 · Aula 14 · Uma proposta negociável
 
 Expor, argumentar e negociar propostas, produtos e serviços, utilizando diferentes mídias e ferramentas digitais.
 
-Apresente o piloto a um colega que representa o conselho. Registre uma objeção e um acordo que preserve os dois critérios.
+Leia a objeção do conselho virtual. Registre uma contraproposta que preserve os dois critérios e deixe uma hora de reserva.
 
 ## EM13CO20 · Aula 10 · Da fonte à correção
 

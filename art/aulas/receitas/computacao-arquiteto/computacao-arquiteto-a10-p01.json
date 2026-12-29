@@ -1,0 +1,328 @@
+{
+  "versao": 1,
+  "cenario": "aberta-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-arquiteto",
+      "x": 1678,
+      "y": 263,
+      "escala": 1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aberta-10-1-00",
+      "id": "aberta-10-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O Dedé baixou um aplicativo de teste:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a câmera, para montar a foto com o personagem,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-10-1-01",
+      "id": "aberta-10-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a câmera, para montar a foto com o personagem,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na feira, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-10-1-02",
+      "id": "aberta-10-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a localização o tempo todo",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e a lista de contatos.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-10-1-03",
+      "id": "aberta-10-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "e a lista de contatos.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A localização contínua mostra a sua rotina inteira:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-10-1-04",
+      "id": "aberta-10-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A localização contínua mostra a sua rotina inteira:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E os contatos entregam gente que nunca baixou o aplicativo.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-10-1-05",
+      "id": "aberta-10-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "E os contatos entregam gente que nunca baixou o aplicativo.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Qual dos três pedidos tem a ver com montar a foto?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-10-1-06",
+      "id": "aberta-10-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Qual dos três pedidos tem a ver com montar a foto?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A câmera.",
+        "offset": 0.24,
+        "vez": 2
+      }
+    },
+    {
+      "arte": "aberta-10-1-07",
+      "id": "aberta-10-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A câmera.",
+        "offset": 0.24,
+        "vez": 2
+      },
+      "ate": {
+        "fala": "Por que dar os contatos expõe pessoas",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-10-1-08",
+      "id": "aberta-10-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Por que dar os contatos expõe pessoas",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na lista há nomes e números de outras pessoas.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-10-1-09",
+      "id": "aberta-10-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na lista há nomes e números de outras pessoas.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na feira, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-10-1-10",
+      "id": "aberta-10-1-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na feira, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aberta-10-1-01",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "a câmera, para montar a foto com o personagem,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na feira, você vai",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Na feira, você vai",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Qual dos três pedidos tem a ver com montar a foto? Aponte.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que dar os contatos expõe pessoas que nem sabem que o aplicativo existe?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Só o dado necessário",
+      "ilustracao": "aberta-10-1-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "fa8c570676a2708f879fe8c476cd06303117ffe4824959c9f74b89adb07ac8bc",
+    "tempos": [
+      [
+        39.99,
+        39.99
+      ],
+      [
+        40.41,
+        40.52
+      ],
+      [
+        41.66,
+        41.42
+      ],
+      [
+        41.69,
+        41.67
+      ],
+      [
+        42.18,
+        42.18
+      ]
+    ]
+  }
+}

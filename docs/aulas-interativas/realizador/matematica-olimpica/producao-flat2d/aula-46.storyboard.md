@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/46-logica-em.roteiro.md). As
 
 ## Clipe video-46-ideia · O que uma regra com todo garante
 
-Duração estimada: 122 s (pela fala, com as pausas) · Elenco: Helena, Débora, Zappy · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, Débora `debora-trabalho`
+Duração estimada: 121 s (pela fala, com as pausas) · Elenco: Helena, Débora, Zappy · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, Débora `debora-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -21,7 +21,7 @@ Duração estimada: 122 s (pela fala, com as pausas) · Elenco: Helena, Débora,
 | 9 | “Três caminhos: concluir que não pode, porque não é do bloco A; ver que o aviso não fala do bloco B e procurar a regra dele; ou ir à piscina e ver se deixam.” | detalhe | Na área Caminhos, um de cada vez: “Não pode: não é do A”, “O aviso não fala do B: procurar a regra”, “Ir e ver se deixam”. | só a voz da Helena | situação | mostrar os caminhos |
 | 10 | “Qual caminho lê o aviso do jeito certo?” | detalhe | Os três caminhos parados; a área Razão vazia, tracejada. **pausa de 3 s** | Helena `escuta` (curiosa); Débora `pensar` | tudo | escolher o caminho |
 | 11 | “O do meio.” | detalhe | O caminho 2 ganha contorno verde; na área Razão: “A regra fala do grupo A; sobre o B, não diz nada”. | Helena `apresentar` (satisfeita); Débora `repouso` | caminhos | dar a razão |
-| 12 | “Diga em voz alta o que a regra das notas garante e o que ela não garante.” | medio | Volta ao quadro de decisão completo, parado, com os círculos ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
+| 12 | “Identifique o que a regra das notas garante e o que ela não garante.” | medio | Volta ao quadro de decisão completo, parado, com os círculos ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
 
 **Voz do Zappy:** “Então essa de oitocentos não vai para a sócia, certo?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -52,7 +52,7 @@ Duração estimada: 108 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-46-conferir · Conferir a solução: a volta usada como regra
 
-Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 3 | “Procure a linha que não se sustenta.” | detalhe | As quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); André `repouso`; Débora `pensar` | tudo | procurar a linha |
 | 4 | “É a linha três.” | detalhe | A linha 3 ganha contorno; ao lado, o círculo “aprovados” dentro do círculo maior “inscritos até o dia 10”, e a colega no círculo maior, fora do pequeno, com “?”. | Helena `apresentar` (atencao); André `repouso`; Débora `pensar` | linhas 1, 2 e 4 | explicar sem julgar e nomear a condição |
 | 5 | “A Débora reescreveu as linhas três e quatro: a inscrição no prazo é necessária, mas não garante a aprovação.” | conjunto | A Débora risca as linhas 3 e 4 e escreve “A regra não garante a aprovação” e “Esperar o resultado”. O André confere. | Helena `apresentar` (satisfeita); André `repouso`; Débora `apontar-d` | mural | reescrever com a condição |
-| 6 | “Diga em voz alta o que a regra garante sobre alguém que se inscreveu no dia oito, e o que ela garante sobre um aprovado.” | medio | A solução reescrita parada, com os dois círculos ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 6 | “Identifique o que a regra garante sobre alguém que se inscreveu no dia oito, e o que ela garante sobre um aprovado.” | medio | A solução reescrita parada, com os dois círculos ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução da Débora com as linhas três e quatro reescritas e os dois círculos do edital, parada, enquanto quem assiste diz o que a regra garante sobre quem se inscreveu no dia oito.
 

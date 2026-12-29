@@ -1,12 +1,12 @@
 # Aula 2 · Frações com um inteiro de referência
 
-Tirar uma fração e depois uma fração do que restou dizendo qual é o inteiro de cada passo, escrever o que sobra como produto de frações do total e justificar por que, quando todo passo é uma fração do que restou, o que sobra é proporcional ao total. · Faça você: Use a metade: corte a barra em 2 partes iguais. Previsão antes de começar: Que fração da barra vai sobrar no fim? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora são 18 peças. Comece usando a metade. · Plano do jogo: Usar a metade · Terço do resto · Contar o que sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (prova ou contraexemplo, que fecha a aula).
+Tirar uma fração e depois uma fração do que restou dizendo qual é o inteiro de cada passo, escrever o que sobra como produto de frações do total e justificar por que, quando todo passo é uma fração do que restou, o que sobra é proporcional ao total. · Faça você: Use a metade: corte a barra em 2 partes iguais. Previsão antes de começar: Da barra inteira, use metade e depois um terço do que restou. Que fração do inteiro sobra? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora são 18 peças. Comece usando a metade. · Plano do jogo: Usar a metade · Terço do resto · Contar o que sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (prova ou contraexemplo, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/02-fracoes.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-2-ideia · O inteiro muda a cada passo
 
-Duração estimada: 111 s (pela fala, com as pausas) · Elenco: Helena, Debinha Visionário · Cenário: `quarto-da-debinha-visionario` · Figurino: Helena `helena-aula`, Debinha Visionário `debinha-visionario`
+Duração estimada: 109 s (pela fala, com as pausas) · Elenco: Helena, Debinha Visionário · Cenário: `quarto-da-debinha-visionario` · Figurino: Helena `helena-aula`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Duração estimada: 111 s (pela fala, com as pausas) · Elenco: Helena, Debinha 
 
 ## Clipe video-2-ideia-1 · Duas rifas, uma proporção
 
-Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 99 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vis
 
 ## Clipe video-2-conferir · Prova ou contraexemplo: o desconto que volta
 
-Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-da-debinha-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-da-debinha-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

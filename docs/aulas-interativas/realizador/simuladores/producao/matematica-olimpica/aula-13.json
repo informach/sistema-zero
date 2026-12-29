@@ -1,0 +1,621 @@
+{
+  "aula": 13,
+  "titulo": "Garantir exige olhar o pior caso",
+  "manifesto": "cursos/matematica-olimpica/13-gavetas.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O André separa tampas de lata de tinta no estoque da loja. Numa caixa fechada há tampas de três cores misturadas: branca, cinza e azul. [thoughtful] Um cliente quer quatro tampas da mesma cor, e ele vai tirar sem olhar. Quantas precisa tirar para ter certeza? [curious] Tirei quatro tampas da mesma cor de primeira. Quatro já bastam, então? [reassuring, encouraging voice] Boa tentativa, Zappy. A sorte mostra que é possível; garantir é dar certo até no pior caso. [engaging, energetic, conversational voice] O pior caso é o sorteio mais teimoso: ele espalha as tampas sem deixar nenhuma cor chegar a quatro. Cabem três de cada cor, nove tampas, e ainda nenhuma cor tem quatro. [curious] E a próxima tampa, o que ela faz? [short pause] [pleased, lively voice] Qualquer cor que ela tenha, completa quatro. Dez tampas garantem. [confident, clear, unhurried voice] Em geral, com n caixas e a meta k: o pior caso põe k menos um em cada caixa, n vezes k menos um; mais um garante. [thoughtful] Por que vale: se nenhuma caixa chegasse à meta, cada uma teria no máximo k menos um, e o total não passaria do pior caso. Garante pelo menos k, não exatamente k. [engaging, energetic, conversational voice] Na portaria do prédio do escritório, os visitantes chegam de quatro empresas, e a recepção quer garantir dois visitantes da mesma empresa para dividir um táxi. [curious] Três caminhos: esperar dois visitantes, porque podem ser da mesma empresa; pensar no pior caso, um de cada empresa, e mais um; ou perguntar qual empresa manda mais gente. Qual responde? [short pause] [pleased, lively voice] O do pior caso. Com quatro, ainda pode ser um de cada empresa; o quinto repete uma delas. Dois visitantes só dão certo com sorte. [upbeat, encouraging voice] Identifique o que muda se forem seis empresas. [short pause] Procure o último caso sem garantia.",
+      "cena": {
+        "clipe": "video-13-ideia",
+        "aula": 13,
+        "titulo": "Sorte não é garantia",
+        "duracaoEstimadaS": 125,
+        "elenco": [
+          "helena",
+          "andre",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "caixa-de-tampas",
+          "tampa-de-tinta",
+          "notacao-pior-caso",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "O André separa tampas de lata de tinta no estoque da loja.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Um cliente quer quatro tampas da mesma cor, e ele vai tirar sem olhar.",
+            "plano": "medio",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O pior caso é o sorteio mais teimoso: ele espalha as tampas sem deixar nenhuma cor chegar a quatro.",
+            "plano": "detalhe",
+            "alvo": "pior-caso"
+          },
+          {
+            "ancora": "Identifique o que muda se forem seis empresas.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O André separa tampas de lata de tinta no estoque da loja.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; André no balcão com uma caixa de papelão fechada e um furo por onde passa a mão. Helena à esquerda."
+          },
+          {
+            "ancora": "O André separa tampas de lata de tinta no estoque da loja.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O André separa tampas de lata de tinta no estoque da loja.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Um cliente quer quatro tampas da mesma cor, e ele vai tirar sem olhar.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado da caixa, três rótulos de cor: branca, cinza e azul; embaixo, “quero 4 iguais”."
+          },
+          {
+            "ancora": "Um cliente quer quatro tampas da mesma cor, e ele vai tirar sem olhar.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Um cliente quer quatro tampas da mesma cor, e ele vai tirar sem olhar.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Tirei quatro tampas da mesma cor de primeira. Quatro já bastam, então?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Tirei quatro tampas da mesma cor de primeira. Quatro já bastam, então?",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Tirei quatro tampas da mesma cor de primeira. Quatro já bastam, então?",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Boa tentativa, Zappy.",
+            "alvo": "cena",
+            "mecanismo": "comparar",
+            "detalhe": "Quatro tampas brancas aparecem com o rótulo “uma vez”; ao lado, um ponto de interrogação sobre “sempre?”."
+          },
+          {
+            "ancora": "Boa tentativa, Zappy.",
+            "alvo": "helena",
+            "pose": "palma",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Boa tentativa, Zappy.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Boa tentativa, Zappy.",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "O pior caso é o sorteio mais teimoso: ele espalha as tampas sem deixar nenhuma cor chegar a quatro.",
+            "alvo": "pior-caso",
+            "mecanismo": "contar",
+            "detalhe": "Três colunas, uma por cor; as tampas entram uma de cada vez, em rodízio, até três em cada; contador “9”."
+          },
+          {
+            "ancora": "E a próxima tampa, o que ela faz?",
+            "alvo": "pior-caso",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As três colunas cheias até três, paradas; uma tampa solta acima delas."
+          },
+          {
+            "ancora": "E a próxima tampa, o que ela faz?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E a próxima tampa, o que ela faz?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Qualquer cor que ela tenha, completa quatro.",
+            "alvo": "pior-caso",
+            "mecanismo": "troca-estado",
+            "detalhe": "A tampa cai na coluna cinza, que acende com “4”; o contador passa a “10”."
+          },
+          {
+            "ancora": "Qualquer cor que ela tenha, completa quatro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Qualquer cor que ela tenha, completa quatro.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Em geral, com n caixas e a meta k: o pior caso põe k menos um em cada caixa, n vezes k menos um; mais um garante.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo das colunas: n · (k − 1) + 1; sob n, “caixas”; sob k, “a meta”; sob o + 1, “a que garante”."
+          },
+          {
+            "ancora": "Por que vale: se nenhuma caixa chegasse à meta, cada uma teria no máximo k menos um, e o total não passaria do pior caso.",
+            "alvo": "notacao",
+            "mecanismo": "contorno",
+            "detalhe": "A desigualdade “total ≤ n · (k − 1)” aparece riscada quando o total é n · (k − 1) + 1; ao lado, “pelo menos k”."
+          },
+          {
+            "ancora": "Na portaria do prédio do escritório, os visitantes chegam de quatro empresas, e a recepção quer garantir dois visitantes da mesma empresa para dividir um táxi.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão aparece com as três áreas fixas; em Situação: “visitantes de 4 empresas; garantir 2 da mesma”."
+          },
+          {
+            "ancora": "Na portaria do prédio do escritório, os visitantes chegam de quatro empresas, e a recepção quer garantir dois visitantes da mesma empresa para dividir um táxi.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Na portaria do prédio do escritório, os visitantes chegam de quatro empresas, e a recepção quer garantir dois visitantes da mesma empresa para dividir um táxi.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: esperar dois visitantes, porque podem ser da mesma empresa; pensar no pior caso, um de cada empresa, e mais um; ou perguntar qual empresa manda mais gente.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Em Caminhos: “Dois: podem ser da mesma”; “Pior caso: 1 de cada, e mais 1”; “Ver qual empresa manda mais”."
+          },
+          {
+            "ancora": "Três caminhos: esperar dois visitantes, porque podem ser da mesma empresa; pensar no pior caso, um de cada empresa, e mais um; ou perguntar qual empresa manda mais gente. Qual responde?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Três caminhos: esperar dois visitantes, porque podem ser da mesma empresa; pensar no pior caso, um de cada empresa, e mais um; ou perguntar qual empresa manda mais gente.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O do pior caso.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "O segundo caminho ganha contorno; em Razão: “com 4, pode ser 1 de cada; o 5º repete”. O primeiro caminho fica com a etiqueta “só com sorte”."
+          },
+          {
+            "ancora": "O do pior caso.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O do pior caso.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique o que muda se forem seis empresas.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique o que muda se forem seis empresas.",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão com a portaria, os três caminhos e a razão, parado, enquanto quem assiste diz o que muda com seis empresas"
+      },
+      "bloco": "video-13-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No escritório, a Débora confere notas fiscais de oito fornecedores, misturadas numa pasta. O André passou para buscá-la depois do trabalho. [engaging, energetic, conversational voice] A auditoria pede três notas do mesmo fornecedor, tiradas sem escolher. Quantas notas ela precisa separar para garantir? O André desenha oito colunas e distribui duas notas em cada, sem chegar a três: dezesseis notas. A seguinte completa três numa coluna: dezessete. A Débora não desenha. Oito caixas, meta três: oito vezes dois, mais um. Também dá dezessete. [curious] E se a pasta tivesse notas de trinta fornecedores? Qual dos dois métodos você usaria? [short pause] [reassuring, encouraging voice] O desenho funciona, mas trinta colunas cansam e convidam ao erro. A conta da Débora chega na hora: trinta vezes dois, mais um, sessenta e um. [pleased, lively voice] O desenho mostra por que o pior caso é aquele; a conta generaliza para qualquer número de caixas. O pior caso espalha o máximo, sem chegar à meta em nenhuma caixa. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: pior caso, duas em cada caixa; mais uma; contar. [engaging, energetic, conversational voice] São três caixas e um montinho de nove peças. [curious] Antes de pôr a primeira peça, aposte: com três caixas, bastam quatro peças para garantir três numa caixa? [short pause] [upbeat, encouraging voice] Faça o teste e confira.",
+      "cena": {
+        "clipe": "video-13-ideia-1",
+        "aula": 13,
+        "titulo": "Mais caixas, a mesma meta",
+        "duracaoEstimadaS": 90,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora-trabalho"
+        },
+        "cenario": "escritorio-da-debora",
+        "objetos": [
+          "pasta-de-notas-fiscais",
+          "colunas-de-fornecedores",
+          "notacao-pior-caso",
+          "cartao-do-plano",
+          "caixas-e-pecas"
+        ],
+        "planos": [
+          {
+            "ancora": "No escritório, a Débora confere notas fiscais de oito fornecedores, misturadas numa pasta.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A auditoria pede três notas do mesmo fornecedor, tiradas sem escolher.",
+            "plano": "medio",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O André desenha oito colunas e distribui duas notas em cada, sem chegar a três: dezesseis notas.",
+            "plano": "comparacao",
+            "alvo": "metodo-do-andre"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "São três caixas e um montinho de nove peças.",
+            "plano": "conjunto",
+            "alvo": "caixas-e-pecas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No escritório, a Débora confere notas fiscais de oito fornecedores, misturadas numa pasta.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Escritório de contabilidade; Débora à mesa com uma pasta grossa; André em pé ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "No escritório, a Débora confere notas fiscais de oito fornecedores, misturadas numa pasta.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No escritório, a Débora confere notas fiscais de oito fornecedores, misturadas numa pasta.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No escritório, a Débora confere notas fiscais de oito fornecedores, misturadas numa pasta.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A auditoria pede três notas do mesmo fornecedor, tiradas sem escolher.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Na tela da Débora: “8 fornecedores; garantir 3 do mesmo”."
+          },
+          {
+            "ancora": "A auditoria pede três notas do mesmo fornecedor, tiradas sem escolher.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A auditoria pede três notas do mesmo fornecedor, tiradas sem escolher.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A auditoria pede três notas do mesmo fornecedor, tiradas sem escolher.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O André desenha oito colunas e distribui duas notas em cada, sem chegar a três: dezesseis notas.",
+            "alvo": "metodo-do-andre",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, o método do André: oito colunas com duas marcas cada, contador 16, e a 17ª marca acesa numa coluna."
+          },
+          {
+            "ancora": "A Débora não desenha.",
+            "alvo": "metodo-da-debora",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: 8 · (3 − 1) + 1 = 17, com “caixas = fornecedores” embaixo."
+          },
+          {
+            "ancora": "E se a pasta tivesse notas de trinta fornecedores?",
+            "alvo": "dois-metodos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; o 8 pisca e vira 30."
+          },
+          {
+            "ancora": "E se a pasta tivesse notas de trinta fornecedores? Qual dos dois métodos você usaria?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se a pasta tivesse notas de trinta fornecedores?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se a pasta tivesse notas de trinta fornecedores?",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O desenho funciona, mas trinta colunas cansam e convidam ao erro.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Na esquerda, as colunas ficam pequenas demais, com reticências; na direita, 30 · 2 + 1 = 61."
+          },
+          {
+            "ancora": "O desenho mostra por que o pior caso é aquele; a conta generaliza para qualquer número de caixas.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, “mostra o porquê”; embaixo da direita, “vale para qualquer n e k”."
+          },
+          {
+            "ancora": "O desenho mostra por que o pior caso é aquele; a conta generaliza para qualquer número de caixas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "O desenho mostra por que o pior caso é aquele; a conta generaliza para qualquer número de caixas.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O desenho mostra por que o pior caso é aquele; a conta generaliza para qualquer número de caixas.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 13; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Pior caso: 2 em cada”, “Mais uma”, “Contar”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "São três caixas e um montinho de nove peças.",
+            "alvo": "caixas-e-pecas",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: três caixas abertas e as peças no montinho, aparecendo quando nomeadas."
+          },
+          {
+            "ancora": "São três caixas e um montinho de nove peças.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de pôr a primeira peça, aposte: com três caixas, bastam quatro peças para garantir três numa caixa?",
+            "alvo": "caixas-e-pecas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma peça entra nas caixas."
+          },
+          {
+            "ancora": "Antes de pôr a primeira peça, aposte: com três caixas, bastam quatro peças para garantir três numa caixa?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "três caixas vazias e um montinho de nove peças, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-13-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na loja, uma caixa fechada tem parafusos de três tamanhos: muitos pequenos, muitos médios e um só grande. Um cliente quer três do mesmo tamanho, tirados sem olhar. [engaging, energetic, conversational voice] O André escreveu em linhas. Um: três tamanhos, meta três. Dois: pior caso, dois de cada tamanho. Três: três vezes dois, mais um, sete. Quatro: com seis, ainda posso não ter três iguais; então o menor número que garante é sete. [curious] Procure a linha que não se sustenta nesta caixa. [short pause] [reassuring, encouraging voice] A linha dois supõe dois parafusos grandes, mas só existe um. O pior caso de verdade é dois pequenos, dois médios e o único grande: cinco. Com seis, sobram cinco entre pequenos e médios, e um deles chega a três. [confident, clear, unhurried voice] A conta n vezes k menos um, mais um, vale quando cada caixa pode receber k menos um. O pior caso só põe numa caixa o que existe dela. [pleased, lively voice] O André reescreveu a linha dois e a quatro: pior caso, dois, dois e um; o menor número que garante é seis. [upbeat, encouraging voice] Pense no seguinte: se a caixa tivesse dois parafusos grandes, quantos garantiriam três iguais? [short pause] Que detalhe decidiu o caso?",
+      "cena": {
+        "clipe": "video-13-conferir",
+        "aula": 13,
+        "titulo": "Conferir a solução: o parafuso que faltava",
+        "duracaoEstimadaS": 84,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho",
+          "debora": "debora"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "caixa-de-parafusos",
+          "solucao-em-linhas",
+          "colunas-de-tamanhos"
+        ],
+        "planos": [
+          {
+            "ancora": "Na loja, uma caixa fechada tem parafusos de três tamanhos: muitos pequenos, muitos médios e um só grande.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O André escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O André reescreveu a linha dois e a quatro: pior caso, dois, dois e um; o menor número que garante é seis.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Pense no seguinte: se a caixa tivesse dois parafusos grandes, quantos garantiriam três iguais?",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na loja, uma caixa fechada tem parafusos de três tamanhos: muitos pequenos, muitos médios e um só grande.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; André com a caixa de parafusos no balcão; Débora encostada no balcão. Helena à esquerda."
+          },
+          {
+            "ancora": "Na loja, uma caixa fechada tem parafusos de três tamanhos: muitos pequenos, muitos médios e um só grande.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na loja, uma caixa fechada tem parafusos de três tamanhos: muitos pequenos, muitos médios e um só grande.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na loja, uma caixa fechada tem parafusos de três tamanhos: muitos pequenos, muitos médios e um só grande.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O André escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “3 tamanhos, meta 3.” 2. “Pior caso: 2 de cada.” 3. “3 · 2 + 1 = 7.” 4. “Com 6, posso não ter 3 iguais: o menor é 7.”"
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta nesta caixa.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta nesta caixa.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta nesta caixa.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta nesta caixa.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha dois supõe dois parafusos grandes, mas só existe um.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado, três colunas: pequenos 2, médios 2, grande 1 (com “só existe 1”); a linha 2 ganha contorno; embaixo, “6 → 1 grande + 5 → um tamanho com 3”."
+          },
+          {
+            "ancora": "A linha dois supõe dois parafusos grandes, mas só existe um.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A linha dois supõe dois parafusos grandes, mas só existe um.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha dois supõe dois parafusos grandes, mas só existe um.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A conta n vezes k menos um, mais um, vale quando cada caixa pode receber k menos um.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo das linhas: “n · (k − 1) + 1 vale se cada tipo tem pelo menos k − 1”."
+          },
+          {
+            "ancora": "O André reescreveu a linha dois e a quatro: pior caso, dois, dois e um; o menor número que garante é seis.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "André risca as linhas 2 e 4 e escreve “Pior caso: 2, 2 e 1.” e “O menor que garante é 6.”; Débora confere."
+          },
+          {
+            "ancora": "O André reescreveu a linha dois e a quatro: pior caso, dois, dois e um; o menor número que garante é seis.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O André reescreveu a linha dois e a quatro: pior caso, dois, dois e um; o menor número que garante é seis.",
+            "alvo": "andre",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O André reescreveu a linha dois e a quatro: pior caso, dois, dois e um; o menor número que garante é seis.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Pense no seguinte: se a caixa tivesse dois parafusos grandes, quantos garantiriam três iguais?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Pense no seguinte: se a caixa tivesse dois parafusos grandes, quantos garantiriam três iguais?",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Pense no seguinte: se a caixa tivesse dois parafusos grandes, quantos garantiriam três iguais?",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução do André com a linha quatro reescrita e as colunas dos tamanhos ao lado, enquanto quem assiste diz a conta com dois parafusos grandes"
+      },
+      "bloco": "video-13-conferir"
+    }
+  ]
+}

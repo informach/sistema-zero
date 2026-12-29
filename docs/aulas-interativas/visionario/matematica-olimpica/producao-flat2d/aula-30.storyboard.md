@@ -1,12 +1,12 @@
 # Aula 30 · Conjuntos que se sobrepõem
 
-Separar dois grupos que se sobrepõem em só A, os dois e só B, escrever n de A união B como n de A mais n de B menos n de A interseção B, justificar por que o meio sai uma vez e reconhecer quando a fórmula não se aplica: dados já exclusivos e um grupo dentro do outro. · Faça você: 47 usam A, 39 usam B e 14 usam os dois. Onde ficam os 14? Toque na região. Previsão antes de começar: Quem usa pelo menos um: o total é 47 + 39? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora: 85 usam A, 72 usam B e 38 usam os dois. Quantos usam pelo menos um? · Plano do jogo: Os dois juntos · Só A e só B · Todos · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Separar dois grupos que se sobrepõem em só A, os dois e só B, escrever n de A união B como n de A mais n de B menos n de A interseção B, justificar por que o meio sai uma vez e reconhecer quando a fórmula não se aplica: dados já exclusivos e um grupo dentro do outro. · Faça você: 47 usam A, 39 usam B e 14 usam os dois. Onde ficam os 14? Toque na região. Previsão antes de começar: Dos inscritos, 47 usam A, 39 usam B e 14 usam ambos. Quem usa pelo menos um totaliza 47 + 39? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora: 85 usam A, 72 usam B e 38 usam os dois. Quantos usam pelo menos um? · Plano do jogo: Os dois juntos · Só A e só B · Todos · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/30-conjuntos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-30-ideia · A lista que não fechava com a soma
 
-Duração estimada: 108 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 106 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Duração estimada: 108 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 
 ## Clipe video-30-aplicar · Dois jeitos de contar o simulado
 
-Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário, Zappy · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 105 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário, Zappy · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

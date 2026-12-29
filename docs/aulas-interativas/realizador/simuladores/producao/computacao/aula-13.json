@@ -1,0 +1,337 @@
+{
+  "aula": 13,
+  "titulo": "Convivência e disponibilidade",
+  "manifesto": "cursos/computacao/aula-13.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] No grupo de mensagens do trabalho do André, alguém manda uma figurinha zombando do sotaque de uma colega que veio do Nordeste. Algumas pessoas riem, outras ficam quietas, e a colega sai do grupo. [curious] Encaminhar o print para outros grupos, para mostrar o absurdo, ajuda a colega ou espalha a piada? O que você acha? [short pause] [pleased, lively voice] Espalha. Mais gente vê, e ela é exposta de novo. [engaging, energetic, conversational voice] Zombar de alguém pela origem é discriminação, também no mundo digital. Uma resposta que protege tem duas partes: apoiar a pessoa em particular, sem pedir que ela se explique, e levar o caso a quem pode agir, como quem administra o grupo ou o canal da empresa, com só o necessário. [thoughtful] O que você diria a ela em particular, numa mensagem curta? [short pause] [upbeat, encouraging voice] Na reunião da oficina, pense em como intervir sem expor quem precisa de apoio.",
+      "cena": {
+        "clipe": "computacao-realizador-a13-p01",
+        "aula": 13,
+        "titulo": "Uma piada que fere",
+        "duracaoEstimadaS": 68,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "cenario": "intervalo-do-trabalho",
+        "objetos": [
+          "grupo-do-trabalho",
+          "print-espalhado",
+          "resposta-que-protege",
+          "reuniao-da-oficina"
+        ],
+        "planos": [
+          {
+            "ancora": "No grupo de mensagens do trabalho do André,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "a colega sai do grupo.",
+            "plano": "detalhe",
+            "alvo": "grupo-do-trabalho"
+          },
+          {
+            "ancora": "ajuda a colega ou espalha a piada?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Espalha.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Zombar de alguém pela origem é discriminação,",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "apoiar a pessoa em particular,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "com só o necessário.",
+            "plano": "detalhe",
+            "alvo": "resposta-que-protege"
+          },
+          {
+            "ancora": "O que você diria a ela em particular, numa mensagem curta?",
+            "plano": "detalhe",
+            "alvo": "resposta-que-protege"
+          },
+          {
+            "ancora": "Na reunião da oficina, pense em como intervir sem expor quem precisa de apoio.",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No grupo de mensagens do trabalho do André,",
+            "alvo": "grupo-do-trabalho",
+            "mecanismo": "aparecer",
+            "detalhe": "O André no intervalo do trabalho, com o celular; na tela, um grupo com balões ilegíveis e uma figurinha com ondas de riso, sem o rosto de ninguém"
+          },
+          {
+            "ancora": "No grupo de mensagens do trabalho do André,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No grupo de mensagens do trabalho do André,",
+            "alvo": "andre",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "a colega sai do grupo.",
+            "alvo": "grupo-do-trabalho",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Um ícone de pessoa sai da lista do grupo, com uma seta de saída"
+          },
+          {
+            "ancora": "a colega sai do grupo.",
+            "alvo": "andre",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "ajuda a colega ou espalha a piada? O que você acha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Espalha.",
+            "alvo": "print-espalhado",
+            "mecanismo": "copiar",
+            "detalhe": "O print se copia para vários grupos, que acendem um por um; o original fica"
+          },
+          {
+            "ancora": "Espalha.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Zombar de alguém pela origem é discriminação,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "apoiar a pessoa em particular,",
+            "alvo": "resposta-que-protege",
+            "mecanismo": "aparecer",
+            "detalhe": "Dois quadros entram: uma conversa particular com um balão de cuidado e um escudo com o ícone de quem administra o grupo"
+          },
+          {
+            "ancora": "apoiar a pessoa em particular,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "com só o necessário.",
+            "alvo": "resposta-que-protege",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Do print, só o trecho e o horário seguem para o escudo; o resto da conversa fica para trás, esmaecido"
+          },
+          {
+            "ancora": "com só o necessário.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "O que você diria a ela em particular, numa mensagem curta?",
+            "alvo": "resposta-que-protege",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "A conversa particular com um balão vazio pulsando"
+          },
+          {
+            "ancora": "O que você diria a ela em particular, numa mensagem curta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 7
+          },
+          {
+            "ancora": "Na reunião da oficina, pense em como intervir sem expor quem precisa de apoio.",
+            "alvo": "reuniao-da-oficina",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, uma reunião virtual com quadradinhos sem rosto e um balão escondido"
+          },
+          {
+            "ancora": "Na reunião da oficina, pense em como intervir sem expor quem precisa de apoio.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a reunião virtual com quadradinhos sem rosto e o balão escondido; Helena olha para quem assiste"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[engaging, energetic, conversational voice] O André recebe pedidos de marmita pelo celular a qualquer hora, e responde até meia-noite. Dorme mal e começa o dia cansado na cozinha. [curious] Um pedido para amanhã, mandado às onze da noite, precisa de resposta na hora? Pense e responda. [short pause] [pleased, lively voice] Não precisa. Pode esperar a manhã. [engaging, energetic, conversational voice] Estar disponível o tempo todo tem preço no sono, na atenção e na saúde. Um jeito de cuidar disso é combinar regras claras: um horário de atendimento, uma resposta automática que diz quando os pedidos serão lidos e uma anotação do que ficou pendente, para retomar de manhã sem depender da memória. [thoughtful] E se aparecer um caso que não pode esperar, como alguém consegue avisar sem que o André fique de plantão todas as noites? [short pause] [upbeat, encouraging voice] Agora é a sua vez: apoie a pessoa atingida na reunião e, depois, organize os avisos da equipe fora do horário.",
+      "cena": {
+        "clipe": "computacao-realizador-a13-p02",
+        "aula": 13,
+        "titulo": "Nem tudo é para agora",
+        "duracaoEstimadaS": 70,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "cenario": "quarto-do-andre",
+        "objetos": [
+          "quarto-do-andre",
+          "pedido-da-noite",
+          "regras-de-disponibilidade",
+          "reuniao-da-oficina"
+        ],
+        "planos": [
+          {
+            "ancora": "O André recebe pedidos de marmita pelo celular a qualquer hora,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Dorme mal e começa o dia cansado na cozinha.",
+            "plano": "detalhe",
+            "alvo": "quarto-do-andre"
+          },
+          {
+            "ancora": "Um pedido para amanhã, mandado às onze da noite, precisa de resposta na hora?",
+            "plano": "detalhe",
+            "alvo": "pedido-da-noite"
+          },
+          {
+            "ancora": "Não precisa.",
+            "plano": "detalhe",
+            "alvo": "pedido-da-noite"
+          },
+          {
+            "ancora": "Estar disponível o tempo todo tem preço no sono,",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "um horário de atendimento,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "como alguém consegue avisar sem que o André fique de plantão todas as noites?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O André recebe pedidos de marmita pelo celular a qualquer hora,",
+            "alvo": "quarto-do-andre",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do André à noite, luz apagada: o celular aceso na mesa de cabeceira, com balões chegando; um relógio marca 23 h"
+          },
+          {
+            "ancora": "O André recebe pedidos de marmita pelo celular a qualquer hora,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "O André recebe pedidos de marmita pelo celular a qualquer hora,",
+            "alvo": "andre",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Dorme mal e começa o dia cansado na cozinha.",
+            "alvo": "quarto-do-andre",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Corte rápido para a cozinha de manhã: o André com olheiras desenhadas, devagar diante da panela"
+          },
+          {
+            "ancora": "Dorme mal e começa o dia cansado na cozinha.",
+            "alvo": "andre",
+            "pose": "repouso",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Um pedido para amanhã, mandado às onze da noite, precisa de resposta na hora? Pense e responda.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Não precisa.",
+            "alvo": "pedido-da-noite",
+            "mecanismo": "mover",
+            "detalhe": "O balão desliza para uma caixinha com um sol desenhado, a de amanhã"
+          },
+          {
+            "ancora": "Não precisa.",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Não precisa.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Estar disponível o tempo todo tem preço no sono,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "um horário de atendimento,",
+            "alvo": "regras-de-disponibilidade",
+            "mecanismo": "contar",
+            "detalhe": "Três quadros entram, um por item: um relógio com uma faixa de horário, um balão de resposta automática e um caderno de pendências"
+          },
+          {
+            "ancora": "um horário de atendimento,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "como alguém consegue avisar sem que o André fique de plantão todas as noites?",
+            "alvo": "regras-de-disponibilidade",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "Os três quadros parados e um quarto quadro vazio, com um sino, pulsando"
+          },
+          {
+            "ancora": "como alguém consegue avisar sem que o André fique de plantão todas as noites?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 7
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "reuniao-da-oficina",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, a reunião virtual e três avisos noturnos virados"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a reunião virtual e os três avisos noturnos virados; Helena olha para quem assiste"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

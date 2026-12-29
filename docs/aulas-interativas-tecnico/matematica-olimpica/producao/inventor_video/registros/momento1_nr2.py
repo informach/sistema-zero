@@ -339,14 +339,14 @@ C[26] = ("  // I26 · Triângulos no polígono (base C25). Caso do Inventor: 8 l
         pergunta: 'Por que 6 triângulos?',
         certo: 0,
         cartoes: [
-          ['As diagonais de um canto pulam os 2 vizinhos: 8 − 2 = 6.', ''],
+          ['De um canto, 5 diagonais separam a figura em 5 + 1 triângulos.', ''],
           [
             'Cada lado faz um triângulo.',
-            'Os dois lados do canto ficam no mesmo triângulo: são 6.',
+            'Cada diagonal cria mais uma região. Comece com uma e conte os cinco cortes.',
           ],
           [
-            'Porque 1080 ÷ 180 = 6.',
-            'Isso usa a resposta para achar a resposta. Conte as diagonais.',
+            'Porque cada uma das 5 diagonais forma um único triângulo.',
+            'Antes do primeiro corte já há uma região. Cada corte acrescenta mais uma.',
           ],
         ],
       },

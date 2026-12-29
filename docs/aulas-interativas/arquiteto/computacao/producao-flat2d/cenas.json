@@ -5988,7 +5988,7 @@
           "alvo": "potencia-cinquenta"
         },
         {
-          "ancora": "em 24 horas são 1.200 watts-hora,",
+          "ancora": "em 24 horas são mil e duzentos watts-hora,",
           "plano": "detalhe",
           "alvo": "barra-de-24-horas"
         },
@@ -6061,13 +6061,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "em 24 horas são 1.200 watts-hora,",
+          "ancora": "em 24 horas são mil e duzentos watts-hora,",
           "alvo": "barra-de-24-horas",
           "mecanismo": "barra-em-escala-fixa",
           "detalhe": "No painel de estado, uma barra em escala fixa de um dia inteiro se enche de hora em hora até 1.200 Wh; um pequeno trecho do intervalo fica marcado nela"
         },
         {
-          "ancora": "em 24 horas são 1.200 watts-hora,",
+          "ancora": "em 24 horas são mil e duzentos watts-hora,",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
@@ -6660,7 +6660,7 @@
           "plano": "superior"
         },
         {
-          "ancora": "e o patinete parou antes da secretaria em todas as rotas.",
+          "ancora": "e o patinete não chegou ao pódio. Pela rota direta, faltou carga até para chegar à secretaria. Pela tomada, chegou à secretaria com zero.",
           "plano": "superior"
         },
         {
@@ -6737,13 +6737,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "e o patinete parou antes da secretaria em todas as rotas.",
+          "ancora": "e o patinete não chegou ao pódio. Pela rota direta, faltou carga até para chegar à secretaria. Pela tomada, chegou à secretaria com zero.",
           "alvo": "mapa-do-patinete",
           "mecanismo": "trajeto",
-          "detalhe": "O patinete tenta a rota direta e para no meio; tenta a da tomada e para de novo antes da secretaria. O Dedé cai para trás na cadeira"
+          "detalhe": "O patinete tenta a rota direta e para no meio; pela tomada, chega à secretaria com a barra zerada e não consegue seguir até o pódio. O Dedé cai para trás na cadeira"
         },
         {
-          "ancora": "e o patinete parou antes da secretaria em todas as rotas.",
+          "ancora": "e o patinete não chegou ao pódio. Pela rota direta, faltou carga até para chegar à secretaria. Pela tomada, chegou à secretaria com zero.",
           "alvo": "dede-arquiteto",
           "pose": "surpresa",
           "expressao": "duvida"

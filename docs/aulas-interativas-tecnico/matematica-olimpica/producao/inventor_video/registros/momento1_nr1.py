@@ -82,7 +82,7 @@ NOVO[2] = r"""    {
         plano: ['Usar a metade', 'Terço do resto', 'Contar o que sobra'],
         tema: TEMA_A,
         previsao: {
-          pergunta: 'Vão sobrar mais ou menos que 9 peças?',
+          pergunta: 'De 18, tire metade e depois um terço do resto. Sobram mais ou menos que 9?',
           opcoes: ['Mais que 9', 'Menos que 9'],
         },
         porque: {
@@ -217,7 +217,7 @@ NOVO[4] = r"""    {
         plano: ['Medir no mapa', 'Cada cm vale 8000', 'Passar a metros'],
         tema: TEMA_A,
         previsao: {
-          pergunta: '3 cm no mapa: na rua dá mais ou menos que 100 m?',
+          pergunta: 'Na escala 1 : 8000, 3 cm no mapa representam mais ou menos de 100 m?',
           opcoes: ['Mais de 100 m', 'Menos de 100 m'],
         },
         porque: {
@@ -279,7 +279,7 @@ NOVO[9] = r"""    {
         plano: ['Achar o bloco', 'Pular blocos', 'Ver a sobra'],
         tema: TEMA_C,
         previsao: {
-          pergunta: 'A posição 52 cai no começo, no meio ou no fim de um bloco?',
+          pergunta: 'Em blocos de 3 figuras, a posição 52 fica no começo, no meio ou no fim?',
           opcoes: ['Começo', 'Meio', 'Fim'],
         },
         porque: {
@@ -401,7 +401,7 @@ NOVO[17] = r"""    {
         plano: ['Ler a regra', 'Olhar o cartão', 'Concluir'],
         tema: TEMA_E,
         previsao: {
-          pergunta: 'A regra fala de todo quadrado. Ela diz algo dos círculos?',
+          pergunta: 'A regra diz que todo quadrado é liso. Ela diz algo dos círculos?',
           opcoes: ['Diz', 'Não diz'],
         },
         porque: {

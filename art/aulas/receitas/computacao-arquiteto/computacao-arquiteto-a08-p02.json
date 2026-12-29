@@ -1,0 +1,332 @@
+{
+  "versao": 1,
+  "cenario": "aberta-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-arquiteto",
+      "x": 1682,
+      "y": 391,
+      "escala": 0.86
+    },
+    {
+      "id": "zappy",
+      "x": 1614,
+      "y": 40,
+      "escala": 0.57
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aberta-08-2-00",
+      "id": "aberta-08-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A Debinha instalou um aplicativo de papel de parede no tablet.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a página inicial do navegador mudou sozinha",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-08-2-01",
+      "id": "aberta-08-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a página inicial do navegador mudou sozinha",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "começaram a pular anúncios.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-08-2-02",
+      "id": "aberta-08-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "começaram a pular anúncios.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "É vírus, então apaga tudo, né?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-08-2-03",
+      "id": "aberta-08-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Calma, Zappy",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "parar de usar, não digitar senha nenhuma e chamar quem cuida do aparelho,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-08-2-04",
+      "id": "aberta-08-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "parar de usar, não digitar senha nenhuma e chamar quem cuida do aparelho,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-08-2-05",
+      "id": "aberta-08-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Qual destas frases é o que ela viu:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A primeira.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-08-2-06",
+      "id": "aberta-08-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A primeira.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por que contar o que você viu ajuda mais",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-08-2-07",
+      "id": "aberta-08-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Por que contar o que você viu ajuda mais",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A mudança da página é uma pista.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-08-2-08",
+      "id": "aberta-08-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A mudança da página é uma pista.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-08-2-09",
+      "id": "aberta-08-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "zappy",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "É vírus, então apaga tudo, né?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Calma, Zappy",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": [
+            "zappy"
+          ],
+          "dx": -654,
+          "dy": 148,
+          "escala": 1
+        },
+        {
+          "ids": [
+            "helena",
+            "debinha-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "aberta-08-2-04",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "parar de usar, não digitar senha nenhuma e chamar quem cuida do aparelho,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-arquiteto",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Qual destas frases é o que ela viu: a página inicial mudou sozinha, ou o tablet pegou vírus? Aponte.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que contar o que você viu ajuda mais do que um diagnóstico com certeza?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O que você viu",
+      "ilustracao": "aberta-08-2-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "É vírus, então apaga tudo, né?",
+      "tomada": "fala-2c6c6f505e848055df44c03c"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

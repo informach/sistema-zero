@@ -19,7 +19,7 @@ Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 7 | “Três caminhos: tirar o menor do maior em cada ordem; trocar e conferir somando; ou ver o trajeto no mapa.” | medio | Na área Caminhos, três cartões: “O menor do maior em cada ordem”; “Trocar e conferir somando”; “Ver o trajeto no mapa”. | só a voz da Helena | situação | mostrar os caminhos |
 | 8 | “Qual caminho dá os quilômetros, e por quê?” | medio | Nada se mexe; a área Razão, vazia, pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 9 | “O segundo: dá oitocentos e oitenta e três, e a soma de volta dá o painel da chegada.” | medio | Na área Razão: “41 003 − 40 120 = 883; 883 + 40 120 = 41 003”; no primeiro cartão, “0 − 2 virou 2 − 0”; no terceiro, “outra pergunta”. | Helena `apontar-d` (satisfeita) | caminhos | justificar o caminho |
-| 10 | “Explique em voz alta por que trocar um milhar por dez centenas não muda o número.” | conjunto | Volta ao quadro de ordens do fio e ao quadro de decisão, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 10 | “Explique do seu jeito por que trocar um milhar por dez centenas não muda o número.” | conjunto | Volta ao quadro de ordens do fio e ao quadro de decisão, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de ordens com as trocas do fio e o quadro de decisão com o painel do carro, parados, enquanto quem assiste explica por que a troca não muda o número.
 
@@ -27,7 +27,7 @@ Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, André �
 
 ## Clipe video-54-aplicar · Arredondar ou trocar
 
-Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

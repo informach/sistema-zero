@@ -46,7 +46,7 @@
                   "plano": ["Ler a regra", "Olhar o cartão", "Concluir"],
                   "tema": "#0b6e8a",
                   "previsao": {
-                    "pergunta": "A regra fala de todo triângulo. Ela diz algo dos quadrados?",
+                    "pergunta": "Uma regra descreve a textura de todos os triângulos. Ela determina a textura dos quadrados?",
                     "opcoes": ["Diz", "Não diz"]
                   },
                   "fronteira": {
@@ -132,7 +132,7 @@
                   "plano": ["Montar cartões", "Conferir a regra", "Concluir"],
                   "tema": "#0b6e8a",
                   "previsao": {
-                    "pergunta": "Um cartão liso precisa ser quadrado?",
+                    "pergunta": "A única regra é que todo quadrado é liso. Um cartão liso precisa ser quadrado?",
                     "opcoes": ["Precisa", "Não precisa"]
                   },
                   "fronteira": {

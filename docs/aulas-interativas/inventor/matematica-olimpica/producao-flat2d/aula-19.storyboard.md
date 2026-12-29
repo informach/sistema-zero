@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/19-codigos.roteiro.md). As �
 
 ## Clipe video-19-ideia · Tirar o que você já conhece
 
-Duração estimada: 89 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Duração estimada: 89 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-19-aplicar · Começar pela pista mais simples
 
-Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor, Zappy · Cenário: `quarto-da-debinha-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor, Zappy · Cenário: `quarto-da-debinha-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

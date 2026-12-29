@@ -1,0 +1,474 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-35-funcoes",
+  "title": "Ligar tabelas, expressões e gráficos",
+  "blocks": [
+    {
+      "key": "video-35-ideia",
+      "plannedVideo": "Título: Entrada, saída e empate\n\nFala integral e direção visual no roteiro 35-funcoes.roteiro.md, Parte 1.\n\nNa primeira parte, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUm orçamento inclui uma taxa fixa e um preço por unidade. Vou aumentar a quantidade em uma unidade e observar qual parcela da conta acompanha esse aumento."
+    },
+    {
+      "key": "video-35-ideia-1",
+      "plannedVideo": "Título: A distância que encolhe\n\nFala integral e direção visual no roteiro 35-funcoes.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUma franquia inclui as primeiras unidades na mensalidade. Na última unidade incluída, o preço ainda está na parte horizontal. A inclinação começa com o consumo extra."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Depois dos dois casos, faça “O preço de mais uma unidade” e depois “Quando a conta começa a subir” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: no empate, as duas regras dão a mesma saída; a resposta é a entrada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Em x = 0, f dá 3 e g dá 9. Avance x, um passo por vez.",
+                "hints": ["Avance x e acompanhe a distância entre as duas saídas."],
+                "config": {
+                  "mechanic": "aula_arq_regras",
+                  "momento": 1,
+                  "fMais": 3,
+                  "gMais": 9,
+                  "plano": ["Avançar x", "Achar o empate", "Pela regra"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "f começa em 3 e g em 9. Quando as saídas empatarem, vão passar de 12?",
+                    "opcoes": ["Passam de 12", "Não passam"]
+                  },
+                  "situacao": {
+                    "contexto": "Um frete cobra R$ 40 mais R$ 3 por km; outro, R$ 70 mais R$ 2 por km. Com quantos km os dois custam igual?",
+                    "metodos": [
+                      "Igualar 40 + 3x = 70 + 2x",
+                      "Responder o preço do empate",
+                      "Ficar com o frete que um vizinho usa"
+                    ],
+                    "pergunta": "O que garante que 30 km é o empate?",
+                    "razoes": [
+                      "Porque 70 − 40 = 30 já é a resposta.",
+                      "Com x = 30: 40 + 90 = 130 e 70 + 60 = 130. As duas saídas batem.",
+                      "Porque o 1º frete cobra mais por km."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_arq_regras",
+                  "entrada": 6,
+                  "saida": 15,
+                  "registro": [
+                    {
+                      "certo": 9,
+                      "erros": [
+                        {
+                          "valor": 15,
+                          "fala": "Esse número é a saída. Aqui é o lado direito sem o x: x + 9 menos x."
+                        },
+                        {
+                          "valor": 18,
+                          "fala": "Tire x dos dois lados, não some."
+                        }
+                      ],
+                      "outro": "Do lado direito, x + 9 menos x: o que sobra?"
+                    },
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 15,
+                          "fala": "Esse número é a saída. A pergunta pede a entrada x."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "Tire 3 dos dois lados; não some."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "9 é o lado direito. Agora tire 3 dos dois lados."
+                        }
+                      ],
+                      "outro": "Tire 3 dos dois lados da igualdade e leia o x."
+                    }
+                  ],
+                  "explanation": "Isso! x = 6: as duas regras dão 15. A resposta é a entrada.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: x = 30 km. Os dois cobram R$ 130.",
+                      "O preço é a saída. A pergunta pede a entrada: quantos km.",
+                      "Faz sentido na mudança, mas não responde: a pergunta é em que distância os preços empatam."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Aqui coincide porque cada km encurta a distância em 1. Com R$ 4 por km no 1º, seriam 15 km.",
+                      "Isso! x = 6: as duas regras dão 15. A resposta é a entrada.",
+                      "Isso diz quem sobe mais rápido, não onde empatam: em 20 km, um dá 100 e o outro, 110."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Um plano custa 12 mais 2 por uso e outro custa 6 mais 3 por uso. O que representa o cruzamento no gráfico?",
+              "percursoRealizador": "3-35"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a distância entre as saídas cai pela diferença das taxas a cada passo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora f(x) = 2x + 1 e g(x) = x + 6. Avance x e ache o empate.",
+                "hints": ["f sobe 2 por passo e g sobe 1: a distância cai 1 a cada passo."],
+                "config": {
+                  "mechanic": "aula_arq_regras",
+                  "momento": 2,
+                  "fMais": 1,
+                  "gMais": 6,
+                  "plano": ["Avançar x", "Achar o empate", "Responder x"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "Agora 2x + 1 e x + 6. O empate vem antes de x = 6?",
+                    "opcoes": ["Vem antes", "Em x = 6", "Vem depois"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma diarista cobra R$ 50 mais R$ 30 por hora; outra, R$ 90 mais R$ 25 por hora. Com quantas horas o preço é igual?",
+                    "metodos": [
+                      "Escolher a taxa fixa mais barata",
+                      "Dividir a diferença das taxas fixas por 25",
+                      "Igualar 50 + 30h = 90 + 25h"
+                    ],
+                    "pergunta": "Por que dá para confiar nas 8 horas?",
+                    "razoes": [
+                      "Com h = 8: 50 + 240 = 290 e 90 + 200 = 290. Os preços batem.",
+                      "Porque 8 horas é um dia de trabalho.",
+                      "Porque depois de 8 horas os preços seguem iguais."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_arq_regras",
+                  "entrada": 5,
+                  "saida": 11,
+                  "registro": [
+                    {
+                      "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 11,
+                          "fala": "Esse número é a saída das duas regras. A pergunta pede a entrada x."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "6 é a saída de g em x = 0. Leia o x da coluna do empate."
+                        },
+                        {
+                          "valor": 1,
+                          "fala": "1 é a saída de f em x = 0. Leia o x da coluna do empate."
+                        }
+                      ],
+                      "outro": "Leia o x da coluna onde f e g dão o mesmo."
+                    }
+                  ],
+                  "explanation": "x = 5: as duas regras dão 11. O 11 é a saída; a resposta é a entrada.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido no orçamento, mas não responde: a pergunta é com quantas horas os preços empatam.",
+                      "Cada hora aproxima os preços pela diferença 30 − 25, não por 25.",
+                      "É a mesma matemática da aula: 5h = 40, então h = 8. Em 8 horas, as duas cobram R$ 290."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "x = 5: as duas regras dão 11. O 11 é a saída; a resposta é a entrada.",
+                      "Ser comum não prova: em 7 horas, uma cobra 260 e a outra, 265.",
+                      "Não seguem: em 9 horas, uma cobra 320 e a outra, 315. Empatam só em 8."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "O preço de mais uma unidade",
+              "rever": "Subtraia o custo inicial do novo custo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha coeficiente 2, termo fixo 1 e valor de x igual a 0. Mude apenas x para 1. Compare os valores de y.",
+                "hints": ["Subtraia o custo inicial do novo custo."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-2-35-3",
+                  "band": "realizador",
+                  "title": "O preço de mais uma unidade",
+                  "goal": "Escolha coeficiente 2, termo fixo 1 e valor de x igual a 0. Mude apenas x para 1. Compare os valores de y.",
+                  "help": "Subtraia o custo inicial do novo custo.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que determina o acréscimo a cada unidade?",
+                      "choices": ["O termo fixo", "O coeficiente que multiplica a quantidade"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Primeira medida",
+                      "app": "Laboratório",
+                      "say": "Escolha coeficiente 2, termo fixo 1 e valor de x igual a 0. Use Registrar versão.",
+                      "tip": "Subtraia o custo inicial do novo custo.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste de comparação",
+                      "app": "Laboratório",
+                      "say": "Mude apenas x para 1. Compare os valores de y. Registre a nova versão.",
+                      "tip": "Subtraia o custo inicial do novo custo.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar a diferença",
+                      "app": "Laboratório",
+                      "say": "Abra Minhas versões. Compare os resultados, escolha ou escreva uma explicação e use Salvar explicação.",
+                      "tip": "Subtraia o custo inicial do novo custo.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Responda à pergunta com base nas duas versões.",
+                      "tip": "Subtraia o custo inicial do novo custo.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "inclinar",
+                  "comparacaoOrientada": true
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-2-35-3",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "Subtraia o custo inicial do novo custo."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Compare as versões e salve sua explicação."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["O coeficiente que multiplica a quantidade"],
+                      "hint": "Subtraia o custo inicial do novo custo."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[2,1,0]"],
+                    ["investigar", "[2,1,1]"],
+                    ["revisarLab", "V1 → V2 · O coeficiente que multiplica a quantidade"],
+                    ["campo:fim", "O coeficiente que multiplica a quantidade"]
+                  ],
+                  "explanation": "O coeficiente que multiplica a quantidade. Subtraia o custo inicial do novo custo."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Quando a conta começa a subir",
+              "rever": "A mensalidade é de R$ 20. Conte só o que excede a franquia.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare 9, 10 e 11 GB. Termine em 11 sem alterar a franquia de 10 ou o preço de R$ 3 por GB extra.",
+                "hints": ["A mensalidade é de R$ 20. Conte só o que excede a franquia."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-2-35-4",
+                  "band": "realizador",
+                  "title": "Quando a conta começa a subir",
+                  "goal": "Compare 9, 10 e 11 GB. Termine em 11 sem alterar a franquia de 10 ou o preço de R$ 3 por GB extra.",
+                  "help": "A mensalidade é de R$ 20. Conte só o que excede a franquia.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Quantos GB são cobrados à parte no último teste?",
+                      "choices": ["Todo o consumo", "Apenas um"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "A mensalidade é de R$ 20. Conte só o que excede a franquia.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Compare 9, 10 e 11 GB. Termine em 11 sem alterar a franquia de 10 ou o preço de R$ 3 por GB extra. Salve a revisão.",
+                      "tip": "A mensalidade é de R$ 20. Conte só o que excede a franquia.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Quantos GB são cobrados à parte no último teste?",
+                      "tip": "A mensalidade é de R$ 20. Conte só o que excede a franquia.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "franquia"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-2-35-4",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "A mensalidade é de R$ 20. Conte só o que excede a franquia."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Apenas um"],
+                      "hint": "A mensalidade é de R$ 20. Conte só o que excede a franquia."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[9,10,3],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[11,10,3],\"texto\":\"\"}"],
+                    ["campo:fim", "Apenas um"]
+                  ],
+                  "explanation": "Apenas um. A mensalidade é de R$ 20. Conte só o que excede a franquia."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-35-conferir",
+      "plannedVideo": "Título: Conferir a solução: quem começa mais barato\n\nFala integral e direção visual no roteiro 35-funcoes.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Entrada, saída e empate",
+      "objective": "Montar a tabela de duas regras afins, achar a entrada em que as saídas empatam pela tabela e pela equação, distinguir a entrada da saída e explicar pela diferença das taxas quanto a distância entre as saídas cai a cada passo.",
+      "intent": "explanation",
+      "blockKeys": ["video-35-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-35-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "A distância que encolhe",
+      "objective": "Montar a tabela de duas regras afins, achar a entrada em que as saídas empatam pela tabela e pela equação, distinguir a entrada da saída e explicar pela diferença das taxas quanto a distância entre as saídas cai a cada passo.",
+      "intent": "explanation",
+      "blockKeys": ["video-35-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-35-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Montar a tabela de duas regras afins, achar a entrada em que as saídas empatam pela tabela e pela equação, distinguir a entrada da saída e explicar pela diferença das taxas quanto a distância entre as saídas cai a cada passo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Conferir a solução: quem começa mais barato",
+      "objective": "Montar a tabela de duas regras afins, achar a entrada em que as saídas empatam pela tabela e pela equação, distinguir a entrada da saída e explicar pela diferença das taxas quanto a distância entre as saídas cai a cada passo.",
+      "intent": "explanation",
+      "blockKeys": ["video-35-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-35-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-35-ideia-2",
+    "video-35-ideia-3",
+    "video-35-ideia-4",
+    "video-35-ideia-5"
+  ]
+}

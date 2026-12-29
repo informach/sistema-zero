@@ -1,0 +1,398 @@
+{
+  "versao": 1,
+  "cenario": "pulso-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-visionario",
+      "x": 1678,
+      "y": 263,
+      "escala": 1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "pulso-08-2-00",
+      "id": "pulso-08-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "em março, 40%; em abril, 55%; em maio, 50%.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-08-2-01",
+      "id": "pulso-08-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "em março, 40%; em abril, 55%; em maio, 50%.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "os meses ficaram embaralhados no gráfico.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-08-2-02",
+      "id": "pulso-08-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "os meses ficaram embaralhados no gráfico.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o eixo segue o calendário,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-08-2-03",
+      "id": "pulso-08-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o eixo segue o calendário,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Isso é uma série no tempo.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-08-2-04",
+      "id": "pulso-08-2-04",
+      "x": 591,
+      "y": 517,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o eixo segue o calendário,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Isso é uma série no tempo.",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "o eixo segue o calendário,",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 1214,
+          "y": 411,
+          "duracao": 2.4,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "pulso-08-2-05",
+      "id": "pulso-08-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Isso é uma série no tempo.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "De março a maio, quanto a taxa mudou?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-08-2-06",
+      "id": "pulso-08-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "De março a maio, quanto a taxa mudou?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Subiu 10 pontos percentuais,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-08-2-07",
+      "id": "pulso-08-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Subiu 10 pontos percentuais,",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por que dizer que subiu 10 pontos é diferente de dizer que subiu 10%?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-08-2-08",
+      "id": "pulso-08-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Por que dizer que subiu 10 pontos é diferente de dizer que subiu 10%?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na fila da feira, o tempo de espera passou de dez para doze minutos",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-08-2-09",
+      "id": "pulso-08-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na fila da feira, o tempo de espera passou de dez para doze minutos",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-08-2-10",
+      "id": "pulso-08-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "pulso-08-2-02",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "os meses ficaram embaralhados no gráfico.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o eixo segue o calendário,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-08-2-03",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "o eixo segue o calendário,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Isso é uma série no tempo.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-08-2-07",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Subiu 10 pontos percentuais,",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por que dizer que subiu 10 pontos é diferente de dizer que subiu 10%?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-08-2-09",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Na fila da feira, o tempo de espera passou de dez para doze minutos",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Isso é uma série no tempo.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "De março a maio, quanto a taxa mudou? Pode responder falando ou escrever no caderno da atividade.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que dizer que subiu 10 pontos é diferente de dizer que subiu 10%?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Tendência ou fotografia?",
+      "ilustracao": "pulso-08-2-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

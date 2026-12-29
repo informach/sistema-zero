@@ -1,0 +1,160 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-visionario",
+  "lessonSlug": "computacao-visionario-aula-4",
+  "title": "Previsão não é promessa",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Quanto dura a reserva?\n\nConstruir um modelo de saldo e reconhecer limites de uma simulação e de uma decisão automática.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a04-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O que o teste prova\n\nConstruir um modelo de saldo e reconhecer limites de uma simulação e de uma decisão automática.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a04-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Um modelo repete uma regra sobre hipóteses e mostra o que pode acontecer, como a planilha da geladeira solidária: entram 15, saem 20, e o saldo cai 5 por dia. A previsão vale enquanto as hipóteses valem.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o modelo do tanque para os três dias.",
+                "hints": [
+                  "Quanto o tanque ganha ou perde por dia com a sua escolha?",
+                  "Depois do teste, leia o saldo de cada dia. As plantas receberam o combinado e o fim ficou em 6 L ou mais?"
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "tanque",
+                  "historia": "A Debinha é voluntária numa geladeira solidária do bairro. Na segunda, ela começa com 40 marmitas. A cada dia, primeiro chegam 15 doações, depois saem 20 marmitas. A coordenação quer saber se a reserva aguenta até sexta sem ficar abaixo de 10. “Dá para saber antes, sem esperar a semana passar.” Ela montou um modelo: uma planilha que repete a mesma regra, dia após dia, e mostra o saldo num gráfico. Simular é isso, usar um modelo para prever o que pode acontecer. No fim do segundo dia, quantas marmitas sobram? Diga em voz alta. 30: cada dia perde 5, então 35 e depois 30. O modelo diz que a sexta termina acima de 10. Isso é uma promessa? Que hipótese do modelo, se mudar, tira a realidade da previsão? Guarde essa ideia, porque daqui a pouco é você quem vai montar o modelo do tanque da horta.",
+                  "titulo": "Quanto dura a reserva?",
+                  "quadro": "Começo • 12 L. As plantas precisam de 3 L de rega por dia. Reposição diária de até 1 L. No fim do terceiro dia, pelo menos 6 L. Sem chuva e sem perdas.",
+                  "grupos": [
+                    {
+                      "nome": "Reposição diária",
+                      "opcoes": ["0 L", "1 L"]
+                    },
+                    {
+                      "nome": "Rega diária",
+                      "opcoes": ["2 L", "3 L", "4 L"]
+                    }
+                  ],
+                  "exemplo": [0, 2],
+                  "previsao": {
+                    "nome": "Se apenas a segunda reposição faltar, qual será o saldo final?",
+                    "opcoes": ["5 L", "6 L", "7 L"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "tanque",
+                  "planos": [[1, 1]],
+                  "ajuste": "Sem reposição, três regas de três litros deixam só três.",
+                  "tente": "A reposição está certa. Agora a rega: quanto as plantas precisam por dia, segundo o quadro?",
+                  "explanation": "Com entrada de um e saída de três, o saldo passa por 10, 8 e 6 litros."
+                }
+              },
+              "desafio": "Um teste parou após mil passos. Descreva um programa que terminaria no passo seguinte e um que continuaria indefinidamente."
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Um teste com limite de tempo pode acabar antes do programa: tempo esgotado não prova repetição infinita, como no programa da Debinha, que precisava de 7 segundos num corretor de 5. E nenhum algoritmo decide, para todo programa e toda entrada, se ele vai parar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Classifique a interrupção e o alcance de um verificador de parada.",
+                "hints": [
+                  "Um passo a mais mudaria este teste?",
+                  "Analisar este contador é o mesmo que decidir, para qualquer programa e qualquer entrada, se ele para?"
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "limite",
+                  "historia": "Na aula de programação do Dedé, um corretor automático roda cada programa por até 5 segundos. Se o programa não termina, o corretor marca loop infinito. O programa da Debinha precisava de 7 segundos e foi marcado assim. O programa dela ficava repetindo para sempre? Não. Só precisava de mais tempo. O Zappy entra na conversa. “E se eu esperar para sempre? Uma hora eu descubro, não?” Esperar só responde quando o programa termina. E existe um limite mais fundo: está provado que nenhum algoritmo decide, para todo programa e toda entrada, se ele vai parar. É o problema da parada. Por que aumentar o limite do corretor para 10 segundos não resolve o problema de vez? Agora é a sua vez: modele o tanque da horta e, depois, classifique o que um teste interrompido prova.",
+                  "titulo": "O que o teste prova",
+                  "quadro": "O teste para após 3 passos. O contador precisa de 4. Considere também programas arbitrários e qualquer entrada.",
+                  "grupos": [
+                    {
+                      "nome": "Após 3 passos",
+                      "opcoes": ["Nunca termina", "Tempo esgotado"]
+                    },
+                    {
+                      "nome": "Verificador universal",
+                      "opcoes": ["Sempre possível", "Impossível em geral"]
+                    }
+                  ],
+                  "exemplo": [0, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "limite",
+                  "planos": [[1, 1]],
+                  "ajuste": "O limite do teste chegou antes do quarto passo.",
+                  "tente": "Este teste acabou por tempo, certo. Agora: decidir isso para qualquer programa e qualquer entrada é a mesma coisa?",
+                  "explanation": "Faltou tempo neste teste. A impossibilidade de um verificador universal é outra questão."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Quanto dura a reserva?",
+      "objective": "Construir um modelo de saldo e reconhecer limites de uma simulação e de uma decisão automática.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O que o teste prova",
+      "objective": "Construir um modelo de saldo e reconhecer limites de uma simulação e de uma decisão automática.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Construir um modelo de saldo e reconhecer limites de uma simulação e de uma decisão automática.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

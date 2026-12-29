@@ -1,0 +1,283 @@
+{
+  "versao": 1,
+  "cenario": "aurora-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-inventor",
+      "x": 1682,
+      "y": 391,
+      "escala": 0.86
+    },
+    {
+      "id": "zappy",
+      "x": 1614,
+      "y": 40,
+      "escala": 0.57
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aurora-12-2-00",
+      "id": "aurora-12-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "Eu jogava no lixo de casa e pronto, ué!",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-12-2-01",
+      "id": "aurora-12-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Eu jogava no lixo de casa e pronto, ué!",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Uma são as informações:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-12-2-02",
+      "id": "aurora-12-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Uma são as informações:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "materiais que podem ser recuperados no lugar certo.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-12-2-03",
+      "id": "aurora-12-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a bateria pode pegar fogo se for amassada,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "materiais que podem ser recuperados no lugar certo.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-12-2-04",
+      "id": "aurora-12-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "materiais que podem ser recuperados no lugar certo.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Não é, porque a bateria e os metais precisam de tratamento especial.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-12-2-05",
+      "id": "aurora-12-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Não é, porque a bateria e os metais precisam de tratamento especial.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o que precisa sair dele, e quem deveria fazer isso com a Debinha?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-12-2-06",
+      "id": "aurora-12-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o que precisa sair dele, e quem deveria fazer isso com a Debinha?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Compare o mesmo tempo de uso",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-12-2-07",
+      "id": "aurora-12-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Compare o mesmo tempo de uso",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-12-2-08",
+      "id": "aurora-12-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aurora-12-2-07",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Compare o mesmo tempo de uso",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-inventor",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Eu jogava no lixo de casa e pronto, ué!",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "cara-preocupada",
+      "segundos": 2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "o lixo comum é um bom destino para ele?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "o que precisa sair dele, e quem deveria fazer isso com a Debinha?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O notebook sem conserto",
+      "ilustracao": "aurora-12-2-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Eu jogava no lixo de casa e pronto, ué!",
+      "tomada": "fala-9b740fc250d9724c0906e545"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

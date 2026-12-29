@@ -1,0 +1,433 @@
+{
+  "versao": 1,
+  "cenario": "pulso-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-visionario",
+      "x": 1576,
+      "y": 369,
+      "escala": 0.73
+    },
+    {
+      "id": "debinha-visionario",
+      "x": 1801,
+      "y": 416,
+      "escala": 0.69
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "pulso-06-2-00",
+      "id": "pulso-06-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "O link de envio da escola aguenta 10 megabits por segundo.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-06-2-01",
+      "id": "pulso-06-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O link de envio da escola aguenta 10 megabits por segundo.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A transmissão precisa de 6,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-06-2-02",
+      "id": "pulso-06-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A transmissão precisa de 6,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "que pedem mais 6.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-06-2-03",
+      "id": "pulso-06-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "que pedem mais 6.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Juntas, quanto as duas pedem?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-06-2-04",
+      "id": "pulso-06-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Juntas, quanto as duas pedem?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "12, acima dos 10 que o link aguenta.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-06-2-05",
+      "id": "pulso-06-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "12, acima dos 10 que o link aguenta.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Toda rede tem uma capacidade,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-06-2-06",
+      "id": "pulso-06-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Toda rede tem uma capacidade,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "as fotos sobem depois da festa,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-06-2-07",
+      "id": "pulso-06-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "as fotos sobem depois da festa,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E se as fotos não pudessem esperar,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-06-2-08",
+      "id": "pulso-06-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "E se as fotos não pudessem esperar,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O pedido sai do computador e passa por um enlace até o servidor",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-06-2-09",
+      "id": "pulso-06-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O pedido sai do computador e passa por um enlace até o servidor",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-06-2-10",
+      "id": "pulso-06-2-10",
+      "x": 1252,
+      "y": 528,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Vou desligar o servidor.",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-06-2-11",
+      "id": "pulso-06-2-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "pulso-06-2-03",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "que pedem mais 6.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Juntas, quanto as duas pedem?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-06-2-05",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "12, acima dos 10 que o link aguenta.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Toda rede tem uma capacidade,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-06-2-07",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "as fotos sobem depois da festa,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E se as fotos não pudessem esperar,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-06-2-09",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "O pedido sai do computador e passa por um enlace até o servidor",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "A transmissão precisa de 6,",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Toda rede tem uma capacidade,",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Juntas, quanto as duas pedem? Pode responder falando ou escrever no caderno da atividade.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "E se as fotos não pudessem esperar, o que mais mudaria o resultado, e o que isso custaria?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Hora de pico",
+      "ilustracao": "pulso-06-2-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

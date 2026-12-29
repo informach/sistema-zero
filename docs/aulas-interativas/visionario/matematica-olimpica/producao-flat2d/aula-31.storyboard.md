@@ -1,12 +1,12 @@
 # Aula 31 · Duas condições precisam valer ao mesmo tempo
 
-Escrever duas condições sobre dois preços como duas equações, subtrair uma da outra para eliminar uma incógnita, conferir o par nas duas e explicar, pelas duas retas do plano, por que só o ponto comum resolve e quando a subtração não deixa uma incógnita só. · Faça você: 2 inteiros e 1 reduzido custam 63; 1 inteiro e 1 reduzido, 39. Leve a 2ª barra até a 1ª. Previsão antes de começar: Se os três custassem igual, seriam 21 cada. O inteiro custa mais que 21? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora 73 e 46. Tire a 2ª da 1ª e ache os dois preços. · Plano do jogo: Tirar a 2ª da 1ª · Achar o inteiro · Achar o reduzido · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Escrever duas condições sobre dois preços como duas equações, subtrair uma da outra para eliminar uma incógnita, conferir o par nas duas e explicar, pelas duas retas do plano, por que só o ponto comum resolve e quando a subtração não deixa uma incógnita só. · Faça você: 2 inteiros e 1 reduzido custam 63; 1 inteiro e 1 reduzido, 39. Leve a 2ª barra até a 1ª. Previsão antes de começar: Dois inteiros e um reduzido custam 63. Um inteiro e um reduzido custam 39. O inteiro custa mais que 21? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora 73 e 46. Tire a 2ª da 1ª e ache os dois preços. · Plano do jogo: Tirar a 2ª da 1ª · Achar o inteiro · Achar o reduzido · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/31-sistemas.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-31-ideia · O lanche da festa do grêmio
 
-Duração estimada: 106 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

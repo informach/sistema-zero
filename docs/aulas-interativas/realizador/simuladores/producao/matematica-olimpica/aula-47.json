@@ -1,0 +1,548 @@
+{
+  "aula": 47,
+  "titulo": "Escrever para que outra pessoa possa conferir",
+  "manifesto": "cursos/matematica-olimpica/47-argumentacao-em.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] A Débora tem trezentos reais na conta corrente e quinhentos na poupança, e só move dinheiro de uma para a outra. [thoughtful] A colega acha que dá para ficar com quatrocentos e cinquenta em cada. A Débora quer responder de um jeito que ela possa conferir. [confident, clear, unhurried voice] Chame de a a corrente e de b a poupança. Passar x reais deixa a mais x e b menos x, e a soma continua a mais b. [pleased, lively voice] Com letras, vale para qualquer transferência: o total fica em oitocentos, e o alvo soma novecentos. Não dá. [confident, clear, unhurried voice] Uma prova para outra pessoa conferir tem cinco partes: o que se quer provar, o que não muda, por que não muda, o alvo comparado com isso e a resposta. [pleased, lively voice] Quem confere precisa ver o que a jogada não muda e o alvo comparado com isso. Sem o porquê, sobra uma opinião. [curious] Qual das cinco partes a conta com letras mostra? [short pause] [thoughtful] O porquê. Agora, no quadro: uma loja só passa dinheiro entre as duas caixas registradoras, e o gerente pergunta se dá para fechar com um total maior. [engaging, energetic, conversational voice] Caminhos: mostrar o total antes e depois de uma troca qualquer; fazer três trocas que não deram; ou pedir para alguém contar o dinheiro. [curious] Qual caminho o gerente consegue conferir? [short pause] [pleased, lively voice] O primeiro: o que sai de uma caixa entra na outra, em qualquer troca. Três trocas não falam das outras, e contar responde outra pergunta. [upbeat, encouraging voice] Escreva em três frases, para alguém conferir, por que as contas da Débora nunca ficam com quatrocentos e cinquenta cada. [short pause] Escreva o motivo de cada passo.",
+      "cena": {
+        "clipe": "video-47-ideia",
+        "aula": 47,
+        "titulo": "Uma prova que outra pessoa confere",
+        "duracaoEstimadaS": 117,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debora": "debora"
+        },
+        "cenario": "apartamento-da-debora",
+        "objetos": [
+          "app-do-banco",
+          "duas-contas",
+          "notacao-soma-que-fica",
+          "prova-em-cinco-passos",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "A Débora tem trezentos reais na conta corrente e quinhentos na poupança, e só move dinheiro de uma para a outra.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A colega acha que dá para ficar com quatrocentos e cinquenta em cada.",
+            "plano": "detalhe",
+            "alvo": "duas-contas"
+          },
+          {
+            "ancora": "Escreva em três frases, para alguém conferir, por que as contas da Débora nunca ficam com quatrocentos e cinquenta cada.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Débora tem trezentos reais na conta corrente e quinhentos na poupança, e só move dinheiro de uma para a outra.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala da Débora; ela com o celular no aplicativo do banco: “Corrente R$ 300”, “Poupança R$ 500”. Helena à esquerda."
+          },
+          {
+            "ancora": "A Débora tem trezentos reais na conta corrente e quinhentos na poupança, e só move dinheiro de uma para a outra.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Débora tem trezentos reais na conta corrente e quinhentos na poupança, e só move dinheiro de uma para a outra.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A colega acha que dá para ficar com quatrocentos e cinquenta em cada.",
+            "alvo": "duas-contas",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado das contas, o alvo: “R$ 450 e R$ 450?”, com um ponto de interrogação."
+          },
+          {
+            "ancora": "Chame de a a corrente e de b a poupança.",
+            "alvo": "notacao-soma-que-fica",
+            "mecanismo": "aparecer",
+            "detalhe": "A notação aparece: (a + x) + (b − x) = a + b; sob cada letra, o nome: “corrente”, “poupança”, “o que passou”."
+          },
+          {
+            "ancora": "Com letras, vale para qualquer transferência: o total fica em oitocentos, e o alvo soma novecentos.",
+            "alvo": "notacao-soma-que-fica",
+            "mecanismo": "contorno",
+            "detalhe": "O total 800 ganha contorno verde e o rótulo “nunca muda”; o alvo 450 + 450 = 900 aparece com um X."
+          },
+          {
+            "ancora": "Uma prova para outra pessoa conferir tem cinco partes: o que se quer provar, o que não muda, por que não muda, o alvo comparado com isso e a resposta.",
+            "alvo": "prova-em-cinco-passos",
+            "mecanismo": "aparecer",
+            "detalhe": "As cinco partes aparecem numeradas, uma de cada vez, ao lado da conta da Débora."
+          },
+          {
+            "ancora": "Quem confere precisa ver o que a jogada não muda e o alvo comparado com isso.",
+            "alvo": "prova-em-cinco-passos",
+            "mecanismo": "contorno",
+            "detalhe": "As partes 2, 3 e 4 ganham contorno; a parte 3 pisca com o rótulo “sem o porquê, opinião”."
+          },
+          {
+            "ancora": "Qual das cinco partes a conta com letras mostra?",
+            "alvo": "prova-em-cinco-passos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As cinco partes paradas; a conta (a + x) + (b − x) ao lado."
+          },
+          {
+            "ancora": "Qual das cinco partes a conta com letras mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual das cinco partes a conta com letras mostra?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Agora, no quadro: uma loja só passa dinheiro entre as duas caixas registradoras, e o gerente pergunta se dá para fechar com um total maior.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão aparece com as três áreas fixas; na área Situação: “Duas caixas, só trocas entre elas: fechar com um total maior que o do começo?”."
+          },
+          {
+            "ancora": "Agora, no quadro: uma loja só passa dinheiro entre as duas caixas registradoras, e o gerente pergunta se dá para fechar com um total maior.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Agora, no quadro: uma loja só passa dinheiro entre as duas caixas registradoras, e o gerente pergunta se dá para fechar com um total maior.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Caminhos: mostrar o total antes e depois de uma troca qualquer; fazer três trocas que não deram; ou pedir para alguém contar o dinheiro.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Caminhos, um de cada vez: “Total antes e depois de uma troca qualquer”, “Três trocas que não deram”, “Outra pessoa contar”."
+          },
+          {
+            "ancora": "Qual caminho o gerente consegue conferir?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três caminhos parados; a área Razão vazia, tracejada."
+          },
+          {
+            "ancora": "Qual caminho o gerente consegue conferir?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho o gerente consegue conferir?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O primeiro: o que sai de uma caixa entra na outra, em qualquer troca.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "O caminho 1 ganha contorno verde; na área Razão: “o que sai de uma entra na outra: o total fica, em qualquer troca”."
+          },
+          {
+            "ancora": "O primeiro: o que sai de uma caixa entra na outra, em qualquer troca.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O primeiro: o que sai de uma caixa entra na outra, em qualquer troca.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Escreva em três frases, para alguém conferir, por que as contas da Débora nunca ficam com quatrocentos e cinquenta cada.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Escreva em três frases, para alguém conferir, por que as contas da Débora nunca ficam com quatrocentos e cinquenta cada.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão completo, com as duas caixas da loja, os três caminhos e a razão, parado, enquanto quem assiste escreve a prova em três frases"
+      },
+      "bloco": "video-47-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No estoque da loja, as luvas entram e saem só em pares. O estoque começou com trinta e uma. O dono pergunta ao André se, algum dia, dá para ficar com quarenta. [engaging, energetic, conversational voice] O André faz dez movimentos na planilha, entrando e saindo pares: trinta e três, trinta e uma, vinte e nove. Nenhum deu quarenta. A Débora escreve uma prova. Trinta e uma é ímpar. Somar ou tirar dois não muda a paridade: um ímpar mais dois é ímpar, menos dois também. Quarenta é par: nunca dá. [pleased, lively voice] Tentar e não chegar não convence ninguém. Convence o que nunca muda. A planilha mostra dez movimentos; a prova da Débora vale para todos. [curious] E se, um dia, chegasse uma luva avulsa? A prova da Débora ainda vale? [short pause] [reassuring, encouraging voice] Não vale mais: uma luva sozinha muda a paridade. A prova depende da condição só pares, e precisa dizê-la.\n\n[engaging, energetic, conversational voice] Ao transferir uma unidade, um monte ganha exatamente o que o outro perde. Se o alvo exige um total diferente do início, essa única ideia descarta qualquer sequência de tentativas. Depois dos dois casos, registre sua primeira tentativa e compare com a revisão.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: jogar, olhar o histórico e concluir. [engaging, energetic, conversational voice] Dois montes: a tem três, e b tem catorze. Cada jogada passa um de b para a, três vezes. O alvo é seis, doze. [curious] Antes de jogar, aposte: de três e catorze, passando um de b para a, dá para chegar a seis e doze? [short pause] [upbeat, encouraging voice] Compare sua ideia com o resultado.",
+      "cena": {
+        "clipe": "video-47-ideia-1",
+        "aula": 47,
+        "titulo": "Testar ou provar",
+        "duracaoEstimadaS": 112,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho",
+          "debora": "debora"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "estoque-de-luvas",
+          "planilha-do-andre",
+          "prova-da-debora",
+          "cartao-do-plano",
+          "montes-do-jogo",
+          "computador-rl-2-47-3"
+        ],
+        "planos": [
+          {
+            "ancora": "No estoque da loja, as luvas entram e saem só em pares.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O André faz dez movimentos na planilha, entrando e saindo pares: trinta e três, trinta e uma, vinte e nove.",
+            "plano": "comparacao",
+            "alvo": "planilha-do-andre"
+          },
+          {
+            "alvo": "computador-rl-2-47-3",
+            "ancora": "Ao transferir uma unidade, um monte ganha exatamente o que o outro perde",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Dois montes: a tem três, e b tem catorze.",
+            "plano": "conjunto",
+            "alvo": "montes-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No estoque da loja, as luvas entram e saem só em pares.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; o André no estoque diante da prateleira de luvas, o cartaz “31 luvas”; a Débora ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "No estoque da loja, as luvas entram e saem só em pares.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No estoque da loja, as luvas entram e saem só em pares.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No estoque da loja, as luvas entram e saem só em pares.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O André faz dez movimentos na planilha, entrando e saindo pares: trinta e três, trinta e uma, vinte e nove.",
+            "alvo": "planilha-do-andre",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, a planilha do André com 10 linhas: 31, 33, 31, 29, 31, 33…; nenhuma com 40."
+          },
+          {
+            "ancora": "A Débora escreve uma prova.",
+            "alvo": "prova-da-debora",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: “31 ímpar”; “ímpar ± 2 = ímpar”; “40 par”; “nunca dá”."
+          },
+          {
+            "ancora": "Tentar e não chegar não convence ninguém.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, “10 movimentos”; embaixo da direita, “todos os movimentos”."
+          },
+          {
+            "ancora": "E se, um dia, chegasse uma luva avulsa?",
+            "alvo": "prova-da-debora",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; uma luva solta aparece na porta do estoque, com um ponto de interrogação."
+          },
+          {
+            "ancora": "E se, um dia, chegasse uma luva avulsa? A prova da Débora ainda vale?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se, um dia, chegasse uma luva avulsa?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se, um dia, chegasse uma luva avulsa?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Não vale mais: uma luva sozinha muda a paridade.",
+            "alvo": "prova-da-debora",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na direita, a linha “ímpar ± 2” ganha a etiqueta “só se tudo anda em pares”; a luva solta faz o 31 virar 32."
+          },
+          {
+            "alvo": "computador-rl-2-47-3",
+            "ancora": "Ao transferir uma unidade, um monte ganha exatamente o que o outro perde",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar Uma prova por conservação. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 47; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Jogar”, “Olhar o histórico”, “Concluir”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Dois montes: a tem três, e b tem catorze.",
+            "alvo": "montes-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: os montes a = 3 e b = 14 e a bandeira do alvo (6, 12)."
+          },
+          {
+            "ancora": "Dois montes: a tem três, e b tem catorze.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de jogar, aposte: de três e catorze, passando um de b para a, dá para chegar a seis e doze?",
+            "alvo": "montes-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma peça se mexe."
+          },
+          {
+            "ancora": "Antes de jogar, aposte: de três e catorze, passando um de b para a, dá para chegar a seis e doze?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "os dois montes do jogo, a com 3 e b com 14, e a bandeira do alvo (6, 12), com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-47-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Os parafusos chegam em caixas de oito e de catorze, e a loja não abre caixa. Um cliente pede exatamente quarenta e quatro parafusos. [confident, clear, unhurried voice] Testei três jeitos e nenhum deu. Vou recusar o pedido. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: caixas de oito e de catorze; o pedido é de quarenta e quatro. Dois: testei três de catorze, quarenta e dois; três de oito e uma de catorze, trinta e oito; duas de catorze e uma de oito, trinta e seis. Três: nenhum teste deu quarenta e quatro. Quatro: logo, nunca dá. [curious] Procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] É a linha quatro. Alguns testes que não deram não provam nunca: falta algo que nunca muda. Aqui, oito e catorze são pares, então toda soma é par; mas quarenta e quatro também é par, e a paridade não barra o pedido. [confident, clear, unhurried voice] E dá: duas caixas de oito, dezesseis, mais duas de catorze, vinte e oito. Quarenta e quatro. [pleased, lively voice] O André reescreveu a linha quatro: duas caixas de oito e duas de catorze. E anotou o que a paridade prova de verdade: pedido ímpar nunca sai. [upbeat, encouraging voice] Registre, se quiser, para alguém conferir: com caixas de oito e de catorze, que pedidos dá para recusar com uma prova, e por quê? [short pause] Volte ao motivo da escolha.",
+      "cena": {
+        "clipe": "video-47-conferir",
+        "aula": 47,
+        "titulo": "Conferir a solução: três testes não provam nunca",
+        "duracaoEstimadaS": 95,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho",
+          "debora": "debora"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "caixas-de-parafusos",
+          "solucao-em-linhas",
+          "prova-da-paridade"
+        ],
+        "planos": [
+          {
+            "ancora": "Os parafusos chegam em caixas de oito e de catorze, e a loja não abre caixa.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O André reescreveu a linha quatro: duas caixas de oito e duas de catorze.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Registre, se quiser, para alguém conferir: com caixas de oito e de catorze, que pedidos dá para recusar com uma prova, e por quê?",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Os parafusos chegam em caixas de oito e de catorze, e a loja não abre caixa.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; no balcão, caixas de 8 e de 14 parafusos e o pedido “44 parafusos”; o André com o caderno, a Débora ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "Os parafusos chegam em caixas de oito e de catorze, e a loja não abre caixa.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Os parafusos chegam em caixas de oito e de catorze, e a loja não abre caixa.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Os parafusos chegam em caixas de oito e de catorze, e a loja não abre caixa.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Testei três jeitos e nenhum deu. Vou recusar o pedido.",
+            "alvo": "andre",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Testei três jeitos e nenhum deu. Vou recusar o pedido.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Testei três jeitos e nenhum deu. Vou recusar o pedido.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “Caixas de 8 e de 14; pedido: 44.” 2. “14 + 14 + 14 = 42; 8 + 8 + 8 + 14 = 38; 14 + 14 + 8 = 36.” 3. “Nenhum deu 44.” 4. “Logo, nunca dá.”"
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As quatro linhas paradas."
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "É a linha quatro.",
+            "alvo": "prova-da-paridade",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 4 ganha contorno; ao lado, “8 e 14 pares → soma par”; o 44 com a etiqueta “par: a prova não barra”."
+          },
+          {
+            "ancora": "É a linha quatro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "É a linha quatro.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "É a linha quatro.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "E dá: duas caixas de oito, dezesseis, mais duas de catorze, vinte e oito.",
+            "alvo": "caixas-de-parafusos",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Duas caixas de 8 e duas de 14 se juntam no balcão: 16 + 28 = 44."
+          },
+          {
+            "ancora": "O André reescreveu a linha quatro: duas caixas de oito e duas de catorze.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "O André risca a linha 4 e escreve “2 × 8 + 2 × 14 = 44”; embaixo, “Pedido ímpar: nunca, porque toda soma é par”. A Débora confere."
+          },
+          {
+            "ancora": "O André reescreveu a linha quatro: duas caixas de oito e duas de catorze.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O André reescreveu a linha quatro: duas caixas de oito e duas de catorze.",
+            "alvo": "andre",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O André reescreveu a linha quatro: duas caixas de oito e duas de catorze.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Registre, se quiser, para alguém conferir: com caixas de oito e de catorze, que pedidos dá para recusar com uma prova, e por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Registre, se quiser, para alguém conferir: com caixas de oito e de catorze, que pedidos dá para recusar com uma prova, e por quê?",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Registre, se quiser, para alguém conferir: com caixas de oito e de catorze, que pedidos dá para recusar com uma prova, e por quê?",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução do André com a linha quatro reescrita e a montagem de duas caixas de oito e duas de catorze, parada, enquanto quem assiste diz que pedidos dá para recusar com uma prova"
+      },
+      "bloco": "video-47-conferir"
+    }
+  ]
+}

@@ -350,7 +350,7 @@ export const aulas: AulaDoAluno[] = [
     jogo: ['basico', 'Duas peças a menos'],
   },
   {
-    titulo: 'Fatores, primos, representações e relações',
+    titulo: 'Quando dois ritmos se encontram',
     assunto: 'Múltiplos',
     ideia:
       'Dois sinais que se repetem se encontram nos números que estão **nas duas listas** de múltiplos. O primeiro desses números é o **mínimo múltiplo comum**.',
@@ -480,7 +480,7 @@ export const aulas: AulaDoAluno[] = [
     jogo: ['basico', 'Luz azul, luz verde'],
   },
   {
-    titulo: 'Transformar relações em equações',
+    titulo: 'Dois números escondidos nas barras',
     assunto: 'Soma e diferença',
     ideia:
       'Às vezes você sabe a soma de dois valores e a diferença entre eles. **Tire a diferença**: as partes ficam iguais. Reparta e devolva a diferença ao maior.',

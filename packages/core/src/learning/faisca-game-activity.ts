@@ -23,6 +23,9 @@ export interface FaiscaGameMomento {
   title: string
   /** A frase-chave do vídeo que o Zappy repete no botão Rever. */
   rever?: string
+  /** Pergunta opcional de transferência. As anotações não determinam a nota. */
+  desafio?: string
+  percursoRealizador?: string
   /** A rodada completa, com a solução (só no servidor). */
   interaction: Extract<ActivityInteractionDefinition, { kind: 'faisca_game' }>
 }
@@ -61,12 +64,21 @@ function momentosBase(value: unknown): value is Record<string, unknown>[] {
         typeof momento.title === 'string' &&
         momento.title.trim().length > 0 &&
         momento.title.length <= 60 &&
+        (momento.percursoRealizador === undefined ||
+          (typeof momento.percursoRealizador === 'string' &&
+            /^(?:1-(?:[1-9]|1[0-5])|2-(?:[1-9]|1[0-4])|3-(?:[1-9]|[1-5][0-9]|6[0-8]))$/.test(
+              momento.percursoRealizador,
+            ))) &&
+        (momento.desafio === undefined ||
+          (typeof momento.desafio === 'string' &&
+            momento.desafio.trim().length > 0 &&
+            momento.desafio.length <= 360)) &&
         (momento.rever === undefined ||
           (typeof momento.rever === 'string' &&
             momento.rever.trim().length > 0 &&
             momento.rever.length <= 600)) &&
         Object.keys(momento).every((campo) =>
-          ['key', 'title', 'rever', 'interaction'].includes(campo),
+          ['key', 'title', 'rever', 'interaction', 'desafio', 'percursoRealizador'].includes(campo),
         ),
     ) && new Set(keys).size === keys.length
   )
@@ -145,6 +157,8 @@ export function publicFaiscaGameActivity(activity: FaiscaGameActivity): PublicFa
       return {
         key: momento.key,
         title: momento.title,
+        ...(momento.percursoRealizador ? { percursoRealizador: momento.percursoRealizador } : {}),
+        ...(momento.desafio ? { desafio: momento.desafio } : {}),
         ...(momento.rever ? { rever: momento.rever } : {}),
         interaction: publica as unknown as PublicFaiscaGameMomento['interaction'],
       }

@@ -27,6 +27,9 @@ def publish_json(path, data):
  biome=root/'node_modules/@biomejs/biome/bin/biome'
  runtime=which('node') or which('bun')
  if path.parent==dest and biome.is_file() and runtime:
+  # A leitura por stdin pode descartar a barra combinante da média em x̄.
+  # Preserve o símbolo na string JSON e verifique o objeto inteiro após a formatação.
+  content=content.replace('\u0304', r'\u0304')
   formatted=run(
    [runtime,str(biome),'format','--stdin-file-path='+path.relative_to(root).as_posix()],
    cwd=root,input=content.encode('utf8'),stdout=PIPE,check=True,
@@ -85,6 +88,18 @@ def normalize(c):
     e['espera']={'apos':'fim-da-ancora','camara':'fixa','boca':'rest','revelar':False,'somDeResposta':False}
    if e.get('mecanismo') in ('trajeto','copiar','mover','contar'):
     e['manterOrigemVisivel']=True
+def fechar_perguntas(c,voz):
+ # O plano começa com a pergunta. Só espere a resposta após a última
+ # palavra do convite, mesmo se houver mais de uma frase no mesmo plano.
+ perguntas=voz.split('[short pause]')[:-1]
+ esperas=[e for e in c['eventos'] if e.get('pausaS')]
+ for e,trecho in zip(esperas,perguntas,strict=True):
+  fala=spoken(trecho)
+  inicio=fala.rfind(e['ancora'])
+  if inicio<0:raise ValueError((c['clipe'],e['ancora']))
+  e['ancora']=fala[inicio:]
+  e.pop('ocorrencia',None)
+
 somente_faisca=os.environ.get('EDISVG_SOMENTE_FAISCA')=='1'
 somente_pais=os.environ.get('EDISVG_CURSO_PAIS')
 cursos_pais=('computacao','educacao-financeira','apoiar-a-preparacao-matematica','pensar-tambem-se-treina','transformando-o-vilao-em-aliado')
@@ -96,6 +111,67 @@ if somente_explorador and (somente_faisca or os.environ.get('EDISVG_CURSO_PAIS')
 somente_construtor=os.environ.get('EDISVG_SOMENTE_CONSTRUTOR')=='1'
 if somente_construtor and (somente_faisca or somente_explorador or somente_pais):
  raise SystemExit('Escolha apenas uma faixa de produção.')
+somente_inventor=os.environ.get('EDISVG_SOMENTE_INVENTOR')=='1'
+somente_arquiteto=os.environ.get('EDISVG_SOMENTE_ARQUITETO')=='1'
+somente_visionario=os.environ.get('EDISVG_SOMENTE_VISIONARIO')=='1'
+integradas=[('visionario', somente_visionario), ('arquiteto', somente_arquiteto), ('inventor', somente_inventor)]
+somente_realizador=os.environ.get('EDISVG_SOMENTE_REALIZADOR')=='1'
+if sum(bool(f) for _,f in integradas)+sum(map(bool,[somente_realizador,somente_construtor,somente_faisca,somente_explorador,somente_pais]))>1:
+ raise SystemExit('Escolha apenas uma faixa de produção.')
+
+# O Realizador aluno tem três cursos com cadernos integrados. Os cursos dos pais
+# usam outros identificadores. A revisão de Matemática fica depois da prática.
+if somente_realizador:
+ for disciplina,curso,total in [
+   ('computacao','computacao-realizador',15),
+   ('educacao-financeira','olitef-realizador-fundamentos',14),
+   ('matematica-olimpica','matematica-olimpica-realizador',68),
+ ]:
+  clipes=[]
+  for aula in range(1,total+1):
+   src=base/'realizador/simuladores/producao'/disciplina/f'aula-{aula:02}.json'
+   doc=json.loads(read(src))
+   quantidade=3 if disciplina=='matematica-olimpica' and aula<=47 else 2
+   if (doc['aula'],len(doc['partes']),doc['praticarDepoisDaParte'],doc['pausaEntrePartesS'])!=(aula,quantidade,2,3):
+    raise ValueError(f'Confira a sequência em {src}')
+   for parte in doc['partes']:
+    c=parte['cena']
+    register(curso,c,parte['voz'],src)
+    c.update(origem=source(src),direcao=c['terminaEm'],locutor='helena')
+    fechar_perguntas(c,parte['voz'])
+    normalize(c)
+    clipes.append(c)
+  write(clipes,curso,'aluno','realizador')
+ cache=root/'.cache/estudio-aulas'
+ cache.mkdir(parents=True,exist_ok=True)
+ publish_json(cache/'catalogo-realizador.json',catalog)
+ raise SystemExit(0)
+
+# O caderno integrado inclui a demonstração do computador e o convite completo.
+for faixa_integrada, exclusiva in integradas:
+ if not exclusiva and (somente_visionario or somente_arquiteto or somente_inventor or somente_construtor or somente_faisca or somente_explorador or somente_pais): continue
+ curso='computacao-'+faixa_integrada
+ clipes=[]
+ pasta=base/faixa_integrada/'simuladores/producao/computacao'
+ for aula in range(1,16):
+  src=pasta/f'aula-{aula:02}.json'
+  doc=json.loads(read(src))
+  assert doc['aula']==aula and len(doc['partes'])==2 and doc['pausaEntrePartesS']==3
+  for indice,parte in enumerate(doc['partes'],1):
+   c=parte['cena']
+   assert c['clipe']==f'{curso}-a{aula:02}-p{indice:02}'
+   register(curso,c,parte['voz'],src)
+   c.update(origem=source(src),direcao=c['terminaEm'],locutor='helena')
+   if faixa_integrada in ('arquiteto','visionario'):fechar_perguntas(c,parte['voz'])
+   normalize(c)
+   clipes.append(c)
+ write(clipes,curso,'aluno',faixa_integrada)
+ if exclusiva:
+  cache=root/'.cache/estudio-aulas'
+  cache.mkdir(parents=True,exist_ok=True)
+  publish_json(cache/f'catalogo-{faixa_integrada}.json',catalog)
+  raise SystemExit(0)
+
 def rever_elenco(p):
  # As etiquetas desenhadas em curvas no SVG também precisam de revisão visual.
  nome=re.search(r'\b(?:Lia|Léo|Ana|Beto|Caio)\b',read(p))

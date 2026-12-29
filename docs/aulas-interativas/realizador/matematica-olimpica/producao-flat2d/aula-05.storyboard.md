@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/05-medir-e-comparar.roteiro.
 
 ## Clipe video-5-ideia · Mesma unidade antes da conta
 
-Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
+Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André, 
 | 8 | “Os caminhos: comparar um vírgula seis com cento e cinquenta e cinco; passar a janela para centímetros e comparar; ou escolher a cor.” | medio | Na área Caminhos, três cartões: “Comparar 1,6 com 155”, “Passar para cm e comparar”, “Escolher a cor”. | só a voz da Helena | situação | mostrar os caminhos |
 | 9 | “Qual caminho diz se a cortina cobre a janela?” | medio | Os três cartões parados. **pausa de 3 s** | Helena `escuta` (curiosa); Débora `pensar` | tudo | escolher o caminho |
 | 10 | “Passar para centímetros: a janela tem cento e sessenta, e a cortina fica cinco centímetros curta.” | medio | O cartão do meio ganha um visto; na área Razão: “Só na mesma unidade o número compara a medida.” | Helena `apresentar` (satisfeita); Débora `repouso` | caminhos | dar a razão |
-| 11 | “Diga em voz alta qual é maior, um metro e meio ou cento e quarenta centímetros, e por quanto.” | medio | Volta ao quadro de decisão completo, parado, com a notação ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
+| 11 | “Identifique qual é maior, um metro e meio ou cento e quarenta centímetros, e por quanto.” | medio | Volta ao quadro de decisão completo, parado, com a notação ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão com a cortina, os três caminhos e a razão, parados, enquanto quem assiste compara um metro e meio com cento e quarenta centímetros.
 
@@ -51,7 +51,7 @@ Duração estimada: 114 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-5-conferir · Conferir a solução: o rodapé que faltou
 
-Duração estimada: 80 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ Duração estimada: 80 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 4 | “A linha três comparou números de unidades diferentes, como se fossem a mesma.” | detalhe | A linha 3 ganha contorno e o rótulo “m e cm”; ao lado, 4,5 m = 450 cm e 450 − 430 = 20 cm, faltando. | Helena `apresentar` (atencao); André `pensar`; Débora `repouso` | linhas 1, 2 e 4 | explicar sem julgar e nomear a condição |
 | 5 | “Com os começos alinhados na parede, a sobra é da parede, não do rodapé.” | detalhe | Embaixo, o rodapé alinhado no começo da parede; a parte da parede sem rodapé acende: 20 cm; o “não comprar” da linha 4 é riscado. | só a voz da Helena | linhas | mostrar o limite da resposta |
 | 6 | “O André reescreveu a linha três: em centímetros, quatrocentos e trinta é menos que quatrocentos e cinquenta; faltam vinte.” | conjunto | André risca a linha 3 e escreve “430 cm < 450 cm: faltam 20 cm.”; Débora mede a sobra da parede com a trena. | Helena `apresentar` (satisfeita); André `apontar-d`; Débora `repouso` | parede | reescrever a linha |
-| 7 | “Diga em voz alta quantos centímetros tem uma parede de um metro e oitenta, e por que a unidade vem antes da comparação.” | medio | A solução reescrita parada, com a conta embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 7 | “Identifique quantos centímetros tem uma parede de um metro e oitenta, e por que a unidade vem antes da comparação.” | medio | A solução reescrita parada, com a conta embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução do André com a linha três reescrita e a conta 450 − 430 = 20, parada, enquanto quem assiste converte um metro e oitenta.
 

@@ -1,0 +1,527 @@
+{
+  "aula": 39,
+  "titulo": "Dedução em cadeia e análise de procedimentos",
+  "manifesto": "cursos/matematica-olimpica/39-logica-n2.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No escritório da Débora, a regra é: toda nota fiscal acima de mil reais vai para a pasta da auditoria. Chegou uma nota de mil e duzentos reais. [confident, clear, unhurried voice] Escreva a regra como: se A, então B. A é ser uma nota acima de mil reais; B é ir para a pasta da auditoria. A seta quer dizer: todo caso de A é caso de B. [pleased, lively voice] Por que a conclusão é garantida: a regra fala de todas as notas acima de mil, sem exceção, e a nota de mil e duzentos é uma delas. Se a regra vale para todos, ela vale para o caso que você tem na mão. A condição: a regra é de todos, não da maioria. [curious] E uma nota de setecentos reais? A regra diz para onde ela vai? [short pause] [reassuring, encouraging voice] Não diz nada. A regra só fala das notas acima de mil; essa vai para onde outras regras mandarem. [thoughtful] Agora uma decisão no quadro. No condomínio da Débora, todo morador com animal cadastrado recebe a etiqueta do elevador. A vizinha do quinto andar tem um gato cadastrado. [engaging, energetic, conversational voice] Três caminhos: ela recebe, porque a regra vale para todo morador com animal cadastrado; não dá para saber sem ver a etiqueta; ou ver se o gato é bravo. [curious] Qual caminho dá uma conclusão garantida? [short pause] [pleased, lively voice] O primeiro. A regra cobre todos os moradores com animal cadastrado, e ela é um deles. Ver a etiqueta só confirmaria o que a regra já garante. [upbeat, encouraging voice] Identifique a conclusão garantida: todo boleto vencido gera multa, e o boleto da internet venceu. [short pause] Procure uma condição que faltou.",
+      "cena": {
+        "clipe": "video-39-ideia",
+        "aula": 39,
+        "titulo": "Quando a regra vale para todos",
+        "duracaoEstimadaS": 118,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debora": "debora-trabalho"
+        },
+        "cenario": "escritorio-da-debora",
+        "objetos": [
+          "nota-fiscal",
+          "pasta-da-auditoria",
+          "notacao-se-entao",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "No escritório da Débora, a regra é: toda nota fiscal acima de mil reais vai para a pasta da auditoria.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Escreva a regra como: se A, então B.",
+            "plano": "detalhe",
+            "alvo": "notacao-se-entao"
+          },
+          {
+            "ancora": "Identifique a conclusão garantida: todo boleto vencido gera multa, e o boleto da internet venceu.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No escritório da Débora, a regra é: toda nota fiscal acima de mil reais vai para a pasta da auditoria.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Escritório de contabilidade; Débora com uma nota fiscal na mão; na parede, o aviso da regra; na mesa, a pasta vermelha “Auditoria”. Helena à esquerda."
+          },
+          {
+            "ancora": "No escritório da Débora, a regra é: toda nota fiscal acima de mil reais vai para a pasta da auditoria.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No escritório da Débora, a regra é: toda nota fiscal acima de mil reais vai para a pasta da auditoria.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Escreva a regra como: se A, então B.",
+            "alvo": "notacao-se-entao",
+            "mecanismo": "aparecer",
+            "detalhe": "No quadro: A → B; sob o A, “nota acima de R$ 1.000”; sob o B, “vai para a auditoria”; embaixo, “todo A é B”."
+          },
+          {
+            "ancora": "Por que a conclusão é garantida: a regra fala de todas as notas acima de mil, sem exceção, e a nota de mil e duzentos é uma delas.",
+            "alvo": "notacao-se-entao",
+            "mecanismo": "mover",
+            "detalhe": "A nota de R$ 1.200 entra no círculo “acima de R$ 1.000”, que está dentro do círculo “vai para a auditoria”."
+          },
+          {
+            "ancora": "E uma nota de setecentos reais?",
+            "alvo": "notacao-se-entao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Uma nota de R$ 700 aparece fora do círculo menor, com um ponto de interrogação."
+          },
+          {
+            "ancora": "E uma nota de setecentos reais? A regra diz para onde ela vai?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E uma nota de setecentos reais?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Não diz nada.",
+            "alvo": "notacao-se-entao",
+            "mecanismo": "troca-estado",
+            "detalhe": "A nota de R$ 700 fica fora dos dois círculos, com o rótulo “a regra não fala dela”."
+          },
+          {
+            "ancora": "Não diz nada.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Não diz nada.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora uma decisão no quadro.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão com as três áreas fixas; na área Situação, a regra do condomínio e o gato cadastrado."
+          },
+          {
+            "ancora": "Agora uma decisão no quadro.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Agora uma decisão no quadro.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: ela recebe, porque a regra vale para todo morador com animal cadastrado; não dá para saber sem ver a etiqueta; ou ver se o gato é bravo.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Caminhos, três cartões: “Recebe: a regra vale para todos”, “Só vendo a etiqueta”, “O gato é bravo?”."
+          },
+          {
+            "ancora": "Qual caminho dá uma conclusão garantida?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três cartões parados; a área Razão vazia, tracejada."
+          },
+          {
+            "ancora": "Qual caminho dá uma conclusão garantida?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho dá uma conclusão garantida?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O primeiro.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Razão: “a regra cobre todos, e ela é um deles”; o cartão “Só vendo a etiqueta” ganha o rótulo “confirma, não deduz”."
+          },
+          {
+            "ancora": "O primeiro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O primeiro.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique a conclusão garantida: todo boleto vencido gera multa, e o boleto da internet venceu.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique a conclusão garantida: todo boleto vencido gera multa, e o boleto da internet venceu.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão da etiqueta do elevador, com os três caminhos e a razão, parado, enquanto quem assiste diz a conclusão sobre o boleto vencido"
+      },
+      "bloco": "video-39-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na loja, a regra é: todo cliente com o cartão da loja ganha frete grátis. Um cliente ganhou frete grátis. Ele tem o cartão? [engaging, energetic, conversational voice] O André olha o histórico do balcão: nos últimos pedidos com frete grátis, quase todos eram de clientes com cartão. Para ele, deve ter. [confident, clear, unhurried voice] A Débora procura um caso que cumpre a regra e quebra a volta: uma compra grande, sem cartão, com frete grátis pela promoção. A regra continua cumprida, e a volta cai. Um único caso que cumpre a regra e quebra a volta derruba a volta. [curious] E se a loja dissesse: só quem tem o cartão ganha frete grátis? A volta passaria a valer? [short pause] [reassuring, encouraging voice] Passaria: só quem tem é outra regra, que fala justamente da volta. Com ela, a promoção sem cartão não existiria. [pleased, lively voice] O histórico mostra o que costuma acontecer e ajuda a estimar, mas não garante. O contraexemplo decide com um caso só: a volta não está garantida, a não ser que a regra diga só. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: ler a regra, olhar o cartão e concluir. [engaging, energetic, conversational voice] Na placa, uma regra sobre os quadrados. O cartão virado mostra só o contorno de um quadrado. [curious] Antes de virar, aposte: a regra basta para saber como o cartão é por dentro? [short pause] [upbeat, encouraging voice] Experimente e revise sua previsão.",
+      "cena": {
+        "clipe": "video-39-ideia-1",
+        "aula": 39,
+        "titulo": "A volta da regra",
+        "duracaoEstimadaS": 98,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho",
+          "debora": "debora"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "cartao-da-loja",
+          "historico-do-balcao",
+          "contraexemplo",
+          "cartao-do-plano",
+          "placa-e-cartao"
+        ],
+        "planos": [
+          {
+            "ancora": "Na loja, a regra é: todo cliente com o cartão da loja ganha frete grátis.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O André olha o histórico do balcão: nos últimos pedidos com frete grátis, quase todos eram de clientes com cartão.",
+            "plano": "comparacao",
+            "alvo": "historico-do-balcao"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Na placa, uma regra sobre os quadrados.",
+            "plano": "conjunto",
+            "alvo": "placa-e-cartao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na loja, a regra é: todo cliente com o cartão da loja ganha frete grátis.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; André no caixa com o pedido “frete grátis”; Débora no balcão. No cartaz, “Cartão da loja: frete grátis”. Helena à esquerda."
+          },
+          {
+            "ancora": "Na loja, a regra é: todo cliente com o cartão da loja ganha frete grátis.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na loja, a regra é: todo cliente com o cartão da loja ganha frete grátis.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na loja, a regra é: todo cliente com o cartão da loja ganha frete grátis.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O André olha o histórico do balcão: nos últimos pedidos com frete grátis, quase todos eram de clientes com cartão.",
+            "alvo": "historico-do-balcao",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, o histórico do André: uma lista de pedidos com frete grátis, quase todos com o ícone do cartão."
+          },
+          {
+            "ancora": "A Débora procura um caso que cumpre a regra e quebra a volta: uma compra grande, sem cartão, com frete grátis pela promoção.",
+            "alvo": "contraexemplo",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: A → B e, riscada, B → A; embaixo, o contraexemplo “compra grande, sem cartão, frete grátis”."
+          },
+          {
+            "ancora": "E se a loja dissesse: só quem tem o cartão ganha frete grátis?",
+            "alvo": "contraexemplo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; a regra do cartaz muda para “Só com o cartão: frete grátis”, com um ponto de interrogação."
+          },
+          {
+            "ancora": "E se a loja dissesse: só quem tem o cartão ganha frete grátis? A volta passaria a valer?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se a loja dissesse: só quem tem o cartão ganha frete grátis?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se a loja dissesse: só quem tem o cartão ganha frete grátis?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Passaria: só quem tem é outra regra, que fala justamente da volta.",
+            "alvo": "contraexemplo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na direita, “só quem tem” ganha contorno e B → A deixa de estar riscada; o contraexemplo some."
+          },
+          {
+            "ancora": "O histórico mostra o que costuma acontecer e ajuda a estimar, mas não garante.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, “Mostra o costume”; embaixo da direita, “Um caso decide: a volta não vale, sem o só”."
+          },
+          {
+            "ancora": "O histórico mostra o que costuma acontecer e ajuda a estimar, mas não garante.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "O histórico mostra o que costuma acontecer e ajuda a estimar, mas não garante.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O histórico mostra o que costuma acontecer e ajuda a estimar, mas não garante.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 39; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Ler a regra”, “Olhar o cartão”, “Concluir”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na placa, uma regra sobre os quadrados.",
+            "alvo": "placa-e-cartao",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a placa da regra e o cartão virado, só com o contorno do quadrado."
+          },
+          {
+            "ancora": "Na placa, uma regra sobre os quadrados.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de virar, aposte: a regra basta para saber como o cartão é por dentro?",
+            "alvo": "placa-e-cartao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Ninguém toca a placa nem o cartão."
+          },
+          {
+            "ancora": "Antes de virar, aposte: a regra basta para saber como o cartão é por dentro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a placa “todo quadrado é listrado” e o cartão virado só com o contorno do quadrado, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-39-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O André ajuda na portaria do cursinho numa noite de simulado. A regra do prédio: todo aluno matriculado tem crachá. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: todo aluno matriculado tem crachá. Dois: uma pessoa mostrou um crachá na portaria. Três: quem tem crachá é aluno matriculado. Quatro: então ela é aluna e pode entrar na sala do simulado. [curious] Procure a linha que ninguém garantiu. [short pause] [reassuring, encouraging voice] A linha três é a volta da regra. Professores e funcionários também têm crachá e cumprem a regra da linha um sem ser alunos. Basta um caso desses para a linha três cair. [pleased, lively voice] O André reescreveu a linha três: ter crachá não garante ser aluno; confiro o nome na lista do simulado. A conclusão da linha quatro só vem depois da lista. [upbeat, encouraging voice] Identifique o que a regra todo aluno matriculado tem crachá garante, e o que ela não garante. [short pause] Confira o argumento, linha por linha.",
+      "cena": {
+        "clipe": "video-39-conferir",
+        "aula": 39,
+        "titulo": "Conferir a solução: o crachá da portaria",
+        "duracaoEstimadaS": 68,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "sala-do-cursinho",
+        "objetos": [
+          "portaria-do-cursinho",
+          "solucao-em-linhas",
+          "cracha"
+        ],
+        "planos": [
+          {
+            "ancora": "O André ajuda na portaria do cursinho numa noite de simulado.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O André reescreveu a linha três: ter crachá não garante ser aluno; confiro o nome na lista do simulado.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Identifique o que a regra todo aluno matriculado tem crachá garante, e o que ela não garante.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O André ajuda na portaria do cursinho numa noite de simulado.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do cursinho, perto da porta; André com a lista do simulado; Débora sentada numa carteira. Helena à esquerda."
+          },
+          {
+            "ancora": "O André ajuda na portaria do cursinho numa noite de simulado.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O André ajuda na portaria do cursinho numa noite de simulado.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O André ajuda na portaria do cursinho numa noite de simulado.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “Todo aluno matriculado tem crachá.” 2. “A pessoa mostrou um crachá.” 3. “Quem tem crachá é aluno.” 4. “Logo, é aluna: entra no simulado.”"
+          },
+          {
+            "ancora": "Procure a linha que ninguém garantiu.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Procure a linha que ninguém garantiu.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Procure a linha que ninguém garantiu.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Procure a linha que ninguém garantiu.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha três é a volta da regra.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado da linha 3, um crachá de professora, com um X sobre “quem tem crachá é aluno”; a linha 3 ganha contorno e o rótulo “a volta”."
+          },
+          {
+            "ancora": "A linha três é a volta da regra.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A linha três é a volta da regra.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha três é a volta da regra.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O André reescreveu a linha três: ter crachá não garante ser aluno; confiro o nome na lista do simulado.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "André risca a linha 3 e escreve “Crachá não garante: conferir na lista.”; Débora confere."
+          },
+          {
+            "ancora": "O André reescreveu a linha três: ter crachá não garante ser aluno; confiro o nome na lista do simulado.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O André reescreveu a linha três: ter crachá não garante ser aluno; confiro o nome na lista do simulado.",
+            "alvo": "andre",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O André reescreveu a linha três: ter crachá não garante ser aluno; confiro o nome na lista do simulado.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique o que a regra todo aluno matriculado tem crachá garante, e o que ela não garante.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique o que a regra todo aluno matriculado tem crachá garante, e o que ela não garante.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique o que a regra todo aluno matriculado tem crachá garante, e o que ela não garante.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução do André com a linha três reescrita, parada, enquanto quem assiste diz o que a regra garante e o que não garante"
+      },
+      "bloco": "video-39-conferir"
+    }
+  ]
+}

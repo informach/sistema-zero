@@ -2114,6 +2114,10 @@
 @media (width >= 64rem) {
   /* O cartão de boas-vindas e a grade de assuntos do Explorador. */
   [data-band="explorador"] .kz-carta[aria-labelledby="clube-respeito"] {
+    /* O Ouvir do cabeçalho já lê o combinado e o aviso da equipe. */
+    & #clube-respeito + .kz-ouvir {
+      display: none;
+    }
     padding: calc(var(--fx-vao) * 0.7);
     & > div:has(> .kz-apoio) {
       gap: 0;
@@ -2746,5 +2750,28 @@
     .kz-cabecalho
     > .kz-linha {
     gap: 0 0.75rem;
+  }
+}
+
+/* Faísca usa relevo de 6 px nas ações principais e de 4 px nos apoios. */
+[data-band="faisca"] {
+  & .kz-minhas-aulas__avaliar .kz-botao {
+    --fx-relevo: 0.375rem;
+  }
+  @media (width >= 64rem) {
+    & :is(.kz-novidade-inicio, .kz-passo-guiado, .kz-destaque__acoes) .kz-botao {
+      --fx-relevo: 0.375rem;
+    }
+    & .kz-cabecalho .kz-ouvir--apoios {
+      --fx-relevo: 0.25rem;
+    }
+  }
+  @media (width < 40rem) {
+    & .sz-lesson-nav-help {
+      --fx-relevo: 0.25rem;
+    }
+    & .sz-lesson-nav-next:disabled {
+      box-shadow: 0 0.375rem 0 var(--sz-card-step);
+    }
   }
 }

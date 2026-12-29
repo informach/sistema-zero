@@ -1,19 +1,19 @@
 # Aula 22 · Conjuntos que se sobrepõem
 
-Contar quem está em pelo menos um de dois grupos pondo no meio quem está nos dois, e explicar por que a soma dos dois grupos conta o meio duas vezes. · Faça você: 26 usam A, 18 usam B e 6 usam os dois. Onde ficam os 6? Toque na região. Aposta antes de começar: Quem usa pelo menos um: dá 26 + 18 = 44? Depois, outro caso: Agora: 21 usam A, 16 usam B e 9 usam os dois. Quantos usam pelo menos um? · Plano do jogo: Os dois juntos · Só A e só B · Todos · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Contar quem está em pelo menos um de dois grupos pondo no meio quem está nos dois, e explicar por que a soma dos dois grupos conta o meio duas vezes. · Faça você: 26 usam A, 18 usam B e 6 usam os dois. Onde ficam os 6? Toque na região. Aposta antes de começar: 26 usam A, 18 usam B e 6 usam ambos. Há 44 pessoas diferentes? Depois, outro caso: Agora: 21 usam A, 16 usam B e 9 usam os dois. Quantos usam pelo menos um? · Plano do jogo: Os dois juntos · Só A e só B · Todos · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/22-conjuntos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-22-ideia · Contado duas vezes
 
-Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `patio-do-gremio` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-escola`, Debinha Inventor `debinha-inventor-escola`
+Duração estimada: 73 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `patio-do-gremio` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-escola`, Debinha Inventor `debinha-inventor-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O grêmio da escola fez uma pesquisa sobre o intervalo: dezessete colegas jogam futebol, oito jogam xadrez, e seis fazem as duas coisas.” | conjunto | Pátio; mesa do grêmio com a faixa; Dedé e Debinha de uniforme com uma prancheta; no mural, 17 ao lado de uma bola, 8 ao lado de um peão de xadrez e 6 ao lado dos dois juntos, cada um quando é falado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | mural | situar |
 | 2 | “O Dedé já começou o relatório.” | detalhe | Dedé escreve na prancheta; o quadro de investigação aparece ao lado do mural. | Dedé `repouso`; Debinha `repouso` | mural | situar |
 | 3 | “Fechou: dezessete mais oito, vinte e cinco colegas em alguma atividade.” | detalhe | Dedé fala, batendo a caneta na prancheta; na área Hipótese aparece 17 + 8 = 25; nada mais se mexe. | Dedé `falando`; Debinha `repouso` | mural | apostar numa hipótese |
-| 4 | “São mesmo vinte e cinco pessoas diferentes?” | detalhe | Nada se mexe. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | pôr a hipótese à prova |
+| 4 | “São mesmo vinte e cinco pessoas diferentes? O que você acha?” | detalhe | Nada se mexe. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | pôr a hipótese à prova |
 | 5 | “A Debinha testou com um desenho: dois aros que se cruzam, um para o futebol e outro para o xadrez.” | detalhe | Na área Teste, dois aros que se cruzam aparecem, com a bola sobre um e o peão sobre o outro. | só a voz da Helena | hipótese | testar |
 | 6 | “Quem está nos dois grupos fica no meio, dentro dos dois aros.” | detalhe | Seis bolinhas entram na região do meio; depois piscam uma vez dentro do aro do futebol e outra vez dentro do aro do xadrez. | só a voz da Helena | aros | nomear a ideia |
 | 7 | “Então só futebol são onze, só xadrez são dois, e o meio tem seis: dezenove pessoas diferentes.” | detalhe | Onze bolinhas entram na parte só do futebol e duas na parte só do xadrez; as três regiões acendem com 11, 2 e 6; um 19 aparece embaixo. | só a voz da Helena | o meio | contar junto |

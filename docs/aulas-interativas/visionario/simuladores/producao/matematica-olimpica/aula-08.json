@@ -1,0 +1,518 @@
+{
+  "aula": 8,
+  "titulo": "Estrutura algébrica para economizar contas",
+  "manifesto": "cursos/matematica-olimpica/08-polinomios.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha treina para a OBMEP e encontra uma divisão comprida: x ao cubo menos dois x mais quatro, dividido por x menos três. [engaging, energetic, conversational voice] Ela fez a divisão pelo dispositivo de Briot-Ruffini e achou resto vinte e cinco. Depois, por curiosidade, trocou x por três no polinômio: vinte e sete menos seis mais quatro, vinte e cinco de novo. [curious] Coincidência, ou vale sempre? [short pause] [confident, clear, unhurried voice] Toda divisão se escreve assim: P de x é igual a x menos a, vezes Q de x, mais r. O P é o dividendo, x menos a é o divisor, o Q é o quociente e o r é o resto. Como o divisor tem grau um, o resto tem grau zero: é um número. Agora troque x por a. Em x igual a a, a parcela com o quociente vale zero e sobra o resto. [pleased, lively voice] Então o resto da divisão por x menos a é o valor do polinômio em a, para qualquer polinômio e qualquer número a. A divisão comprida virou uma substituição. [thoughtful] Repare na condição que a prova usou: o divisor tem grau um, da forma x menos a. Foi ela que deixou o resto ser um número só. [upbeat, encouraging voice] Calcule de cabeça o resto de x ao cubo menos dois x mais quatro por x menos um e diga ou escreva como chegou. [short pause]",
+      "cena": {
+        "clipe": "video-8-ideia",
+        "aula": 8,
+        "titulo": "A divisão que vira substituição",
+        "duracaoEstimadaS": 98,
+        "elenco": [
+          "helena",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "quarto-da-debinha-visionario",
+        "objetos": [
+          "caderno-do-treino",
+          "dispositivo-de-briot-ruffini",
+          "notacao-divisao",
+          "cartao-do-resto"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha treina para a OBMEP e encontra uma divisão comprida: x ao cubo menos dois x mais quatro, dividido por x menos três.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela fez a divisão pelo dispositivo de Briot-Ruffini e achou resto vinte e cinco.",
+            "plano": "detalhe",
+            "alvo": "dispositivo-de-briot-ruffini"
+          },
+          {
+            "ancora": "Repare na condição que a prova usou: o divisor tem grau um, da forma x menos a.",
+            "plano": "medio",
+            "alvo": "cartao-do-resto"
+          },
+          {
+            "ancora": "Calcule de cabeça o resto de x ao cubo menos dois x mais quatro por x menos um e diga ou escreva como chegou.",
+            "plano": "conjunto",
+            "alvo": "notacao-divisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha treina para a OBMEP e encontra uma divisão comprida: x ao cubo menos dois x mais quatro, dividido por x menos três.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha; ela à escrivaninha com o caderno do treino: (x³ − 2x + 4) ÷ (x − 3). Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha treina para a OBMEP e encontra uma divisão comprida: x ao cubo menos dois x mais quatro, dividido por x menos três.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha treina para a OBMEP e encontra uma divisão comprida: x ao cubo menos dois x mais quatro, dividido por x menos três.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ela fez a divisão pelo dispositivo de Briot-Ruffini e achou resto vinte e cinco.",
+            "alvo": "dispositivo-de-briot-ruffini",
+            "mecanismo": "aparecer",
+            "detalhe": "O dispositivo de Briot-Ruffini com 1, 0, −2, 4 e o 3 do divisor, terminando no resto 25; ao lado, P(3) = 27 − 6 + 4 = 25."
+          },
+          {
+            "ancora": "Coincidência, ou vale sempre?",
+            "alvo": "dispositivo-de-briot-ruffini",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os dois 25 lado a lado, com um ponto de interrogação entre eles."
+          },
+          {
+            "ancora": "Coincidência, ou vale sempre?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Coincidência, ou vale sempre?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Toda divisão se escreve assim: P de x é igual a x menos a, vezes Q de x, mais r.",
+            "alvo": "notacao-divisao",
+            "mecanismo": "aparecer",
+            "detalhe": "P(x) = (x − a) · Q(x) + r; embaixo de cada parte, o nome escrito: “dividendo”, “divisor”, “quociente”, “resto”."
+          },
+          {
+            "ancora": "Como o divisor tem grau um, o resto tem grau zero: é um número.",
+            "alvo": "notacao-divisao",
+            "mecanismo": "troca-estado",
+            "detalhe": "Embaixo: P(a) = (a − a) · Q(a) + r = 0 · Q(a) + r = r; a parcela (a − a) · Q(a) fica cinza."
+          },
+          {
+            "ancora": "Então o resto da divisão por x menos a é o valor do polinômio em a, para qualquer polinômio e qualquer número a.",
+            "alvo": "cartao-do-resto",
+            "mecanismo": "contorno",
+            "detalhe": "Um cartão: “resto de P por (x − a) = P(a)”."
+          },
+          {
+            "ancora": "Repare na condição que a prova usou: o divisor tem grau um, da forma x menos a.",
+            "alvo": "cartao-do-resto",
+            "mecanismo": "contorno",
+            "detalhe": "Helena de frente; ao lado dela, o cartão do resto com “divisor de grau 1” sublinhado."
+          },
+          {
+            "ancora": "Repare na condição que a prova usou: o divisor tem grau um, da forma x menos a.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Repare na condição que a prova usou: o divisor tem grau um, da forma x menos a.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Calcule de cabeça o resto de x ao cubo menos dois x mais quatro por x menos um e diga ou escreva como chegou.",
+            "alvo": "notacao-divisao",
+            "mecanismo": "contorno",
+            "detalhe": "Volta à identidade e ao cartão, parados."
+          },
+          {
+            "ancora": "Calcule de cabeça o resto de x ao cubo menos dois x mais quatro por x menos um e diga ou escreva como chegou.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Calcule de cabeça o resto de x ao cubo menos dois x mais quatro por x menos um e diga ou escreva como chegou.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a identidade da divisão com a parcela do quociente apagada em x = a e o cartão “resto = P(a)”, parados, enquanto quem assiste calcula de cabeça"
+      },
+      "bloco": "video-8-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na equipe de robótica, a dupla calibra um sensor pela curva P de x igual a dois x ao cubo menos três x ao quadrado mais quatro x menos um. Eles precisam do resto por x menos três. [curious] O resto é P de três. Como fazer essa conta com menos esforço? [short pause] [engaging, energetic, conversational voice] O Dedé trocou x por três em cada parcela: cinquenta e quatro menos vinte e sete mais doze menos um, trinta e oito. A Debinha usou a forma encaixada: dois vezes três, menos três; vezes três, mais quatro; vezes três, menos um. Também trinta e oito, e os números do meio formam o quociente. [pleased, lively voice] As parcelas do Dedé mostram de onde vem cada pedaço. A forma encaixada da Debinha usa só multiplicações e somas, dá o quociente junto e serve para qualquer grau. [thoughtful] No quadro de fronteira, uma afirmação sobre raízes: todo polinômio de grau três tem três raízes reais. [confident, clear, unhurried voice] O x ao cubo menos x é x vezes x menos um vezes x mais um: três raízes, confirma. Já x ao cubo mais x é x vezes x ao quadrado mais um, que nunca zera. [pleased, lively voice] A afirmação cai. Ela vale quando o polinômio se fatora em três fatores de grau um.\n\n[engaging, energetic, conversational voice] Quando a regra tem xis ao quadrado e nenhum termo de grau maior, o gráfico é uma parábola. Com o coeficiente do quadrado negativo, a curva abre para baixo. Vou marcar dois pontos com a mesma altura. O máximo fica a meio caminho entre eles.\n\n[upbeat, encouraging voice] Agora é a sua vez, com uma tabela de valores. O plano tem três passos: zerar o divisor, somar as parcelas e ler o resto. [engaging, energetic, conversational voice] O polinômio é x ao cubo mais três x mais nove, dividido por x menos dois. [curious] Antes de tocar a tabela, aposte: o resto vai passar de vinte? [short pause] [upbeat, encouraging voice] Confira o resto na expressão.",
+      "cena": {
+        "clipe": "video-8-ideia-1",
+        "aula": 8,
+        "titulo": "Parcela por parcela ou encaixado",
+        "duracaoEstimadaS": 134,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "robo-da-equipe",
+          "metodo-do-dede",
+          "metodo-da-debinha",
+          "quadro-de-fronteira",
+          "cartao-do-plano",
+          "tabela-do-jogo",
+          "computador-vi-2-8-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Na equipe de robótica, a dupla calibra um sensor pela curva P de x igual a dois x ao cubo menos três x ao quadrado mais quatro x menos um.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O resto é P de três.",
+            "plano": "detalhe",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé trocou x por três em cada parcela: cinquenta e quatro menos vinte e sete mais doze menos um, trinta e oito.",
+            "plano": "comparacao",
+            "alvo": "metodo-do-dede"
+          },
+          {
+            "ancora": "No quadro de fronteira, uma afirmação sobre raízes: todo polinômio de grau três tem três raízes reais.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "alvo": "computador-vi-2-8-3",
+            "ancora": "Quando a regra tem xis ao quadrado e nenhum termo de grau maior, o gráfico é uma parábola",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez, com uma tabela de valores.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O polinômio é x ao cubo mais três x mais nove, dividido por x menos dois.",
+            "plano": "conjunto",
+            "alvo": "tabela-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na equipe de robótica, a dupla calibra um sensor pela curva P de x igual a dois x ao cubo menos três x ao quadrado mais quatro x menos um.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada de projeto; o robô da equipe com um sensor aberto; no notebook, P(x) = 2x³ − 3x² + 4x − 1 e “÷ (x − 3)”. Dedé e Debinha nas banquetas. Helena à esquerda."
+          },
+          {
+            "ancora": "Na equipe de robótica, a dupla calibra um sensor pela curva P de x igual a dois x ao cubo menos três x ao quadrado mais quatro x menos um.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na equipe de robótica, a dupla calibra um sensor pela curva P de x igual a dois x ao cubo menos três x ao quadrado mais quatro x menos um.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na equipe de robótica, a dupla calibra um sensor pela curva P de x igual a dois x ao cubo menos três x ao quadrado mais quatro x menos um.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O resto é P de três.",
+            "alvo": "cena",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Embaixo do polinômio: “resto = P(3) = ?”."
+          },
+          {
+            "ancora": "O resto é P de três. Como fazer essa conta com menos esforço?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O resto é P de três.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O resto é P de três.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O Dedé trocou x por três em cada parcela: cinquenta e quatro menos vinte e sete mais doze menos um, trinta e oito.",
+            "alvo": "metodo-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda: 2 · 27 − 3 · 9 + 4 · 3 − 1 = 54 − 27 + 12 − 1 = 38."
+          },
+          {
+            "ancora": "A Debinha usou a forma encaixada: dois vezes três, menos três; vezes três, mais quatro; vezes três, menos um.",
+            "alvo": "metodo-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: ((2 · 3 − 3) · 3 + 4) · 3 − 1 = 38; embaixo, a linha de Briot-Ruffini 2, 3, 13 e o resto 38, com “quociente 2x² + 3x + 13”."
+          },
+          {
+            "ancora": "As parcelas do Dedé mostram de onde vem cada pedaço.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo das parcelas, “Cada pedaço”; embaixo da forma encaixada, “Quociente junto, qualquer grau”."
+          },
+          {
+            "ancora": "No quadro de fronteira, uma afirmação sobre raízes: todo polinômio de grau três tem três raízes reais.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira com as três áreas fixas; na área Afirmação: “Todo polinômio de grau 3 tem 3 raízes reais.”"
+          },
+          {
+            "ancora": "O x ao cubo menos x é x vezes x menos um vezes x mais um: três raízes, confirma.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Casos: “x³ − x = x(x − 1)(x + 1): três raízes” com um visto verde; “x³ + x = x(x² + 1): só o 0” com um x vermelho."
+          },
+          {
+            "ancora": "A afirmação cai.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Condição: “se fatora em três fatores (x − a)”."
+          },
+          {
+            "alvo": "computador-vi-2-8-3",
+            "ancora": "Quando a regra tem xis ao quadrado e nenhum termo de grau maior, o gráfico é uma parábola",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Visionário. Mostrar Uma curva com ponto máximo. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez, com uma tabela de valores.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 8; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Zerar o divisor”, “Somar as parcelas”, “Ler o resto”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com uma tabela de valores.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O polinômio é x ao cubo mais três x mais nove, dividido por x menos dois.",
+            "alvo": "tabela-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: P(x) = x³ + 3x + 9 dividido por x − 2, a linha P(x) = (x − 2) · Q(x) + r e a tabela de x = −2 a 3, com x − 2 ainda escondido."
+          },
+          {
+            "ancora": "O polinômio é x ao cubo mais três x mais nove, dividido por x menos dois.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de tocar a tabela, aposte: o resto vai passar de vinte?",
+            "alvo": "tabela-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum x tocado."
+          },
+          {
+            "ancora": "Antes de tocar a tabela, aposte: o resto vai passar de vinte?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o polinômio do jogo, a linha da divisão e a tabela de x com x − 2 escondido, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-8-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No jogo que o Dedé publica no Estúdio, uma plataforma segue a curva de um polinômio P, que vale zero em x igual a dois e em x igual a três. [confident, clear, unhurried voice] Zera em dois e em três, então já sei a fórmula da curva. [engaging, energetic, conversational voice] Ele escreveu a prova em linhas. Linha um: P de dois é zero, então P de x é x menos dois vezes Q de x. Linha dois: P de três é zero, e três menos dois não é zero, então Q de três é zero. Linha três: Q de x é x menos três vezes R de x. Linha quatro: logo, P de x é x menos dois vezes x menos três. [curious] Que polinômio zera em dois e em três e derruba a linha quatro? [short pause] [reassuring, encouraging voice] Por exemplo, x vezes x menos dois vezes x menos três. Ele zera em dois e em três, tem grau três e não é x menos dois vezes x menos três. [thoughtful] As linhas um a três estão certas. A linha quatro fez R de x igual a um sem dizer. Isso só vale quando P tem grau dois e o coeficiente de x ao quadrado é um. [pleased, lively voice] O Dedé reescreveu a linha quatro: logo, P de x é x menos dois vezes x menos três vezes R de x, para algum polinômio R. Vale para qualquer grau. [upbeat, encouraging voice] Responda falando ou por escrito: se P tem grau dois, zera em dois e em três, e P de zero é doze, quem é R? [short pause]",
+      "cena": {
+        "clipe": "video-8-conferir",
+        "aula": 8,
+        "titulo": "Prova ou contraexemplo: a curva que zera em dois pontos",
+        "duracaoEstimadaS": 110,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "quarto-do-dede-visionario",
+        "objetos": [
+          "notebook",
+          "curva-da-plataforma",
+          "prova-em-linhas"
+        ],
+        "planos": [
+          {
+            "ancora": "No jogo que o Dedé publica no Estúdio, uma plataforma segue a curva de um polinômio P, que vale zero em x igual a dois e em x igual a três.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu a prova em linhas.",
+            "plano": "detalhe",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: logo, P de x é x menos dois vezes x menos três vezes R de x, para algum polinômio R.",
+            "plano": "conjunto",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "Responda falando ou por escrito: se P tem grau dois, zera em dois e em três, e P de zero é doze, quem é R?",
+            "plano": "medio",
+            "alvo": "prova-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No jogo que o Dedé publica no Estúdio, uma plataforma segue a curva de um polinômio P, que vale zero em x igual a dois e em x igual a três.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; ele ao notebook com o editor do jogo, a curva da plataforma tocando o eixo em 2 e em 3; Debinha olhando por cima do ombro. Helena à esquerda."
+          },
+          {
+            "ancora": "No jogo que o Dedé publica no Estúdio, uma plataforma segue a curva de um polinômio P, que vale zero em x igual a dois e em x igual a três.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No jogo que o Dedé publica no Estúdio, uma plataforma segue a curva de um polinômio P, que vale zero em x igual a dois e em x igual a três.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No jogo que o Dedé publica no Estúdio, uma plataforma segue a curva de um polinômio P, que vale zero em x igual a dois e em x igual a três.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Zera em dois e em três, então já sei a fórmula da curva.",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Zera em dois e em três, então já sei a fórmula da curva.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Zera em dois e em três, então já sei a fórmula da curva.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele escreveu a prova em linhas.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Prova em linhas numeradas, uma de cada vez: 1. P(2) = 0: P(x) = (x − 2) · Q(x). 2. P(3) = 0 e 3 − 2 ≠ 0: Q(3) = 0. 3. Q(x) = (x − 3) · R(x). 4. Logo, P(x) = (x − 2)(x − 3)."
+          },
+          {
+            "ancora": "Que polinômio zera em dois e em três e derruba a linha quatro?",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As quatro linhas paradas."
+          },
+          {
+            "ancora": "Que polinômio zera em dois e em três e derruba a linha quatro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que polinômio zera em dois e em três e derruba a linha quatro?",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Que polinômio zera em dois e em três e derruba a linha quatro?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Por exemplo, x vezes x menos dois vezes x menos três.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado das linhas: x(x − 2)(x − 3), com P(2) = 0 e P(3) = 0 conferidos e “≠ (x − 2)(x − 3)” em vermelho."
+          },
+          {
+            "ancora": "As linhas um a três estão certas.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 4 ganha contorno; ao lado, “R(x) = 1 só se P tem grau 2 e coeficiente líder 1”."
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: logo, P de x é x menos dois vezes x menos três vezes R de x, para algum polinômio R.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Dedé risca a linha 4 e escreve “4. Logo, P(x) = (x − 2)(x − 3) · R(x).”; Debinha confere."
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: logo, P de x é x menos dois vezes x menos três vezes R de x, para algum polinômio R.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: logo, P de x é x menos dois vezes x menos três vezes R de x, para algum polinômio R.",
+            "alvo": "dede-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: logo, P de x é x menos dois vezes x menos três vezes R de x, para algum polinômio R.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Responda falando ou por escrito: se P tem grau dois, zera em dois e em três, e P de zero é doze, quem é R?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Responda falando ou por escrito: se P tem grau dois, zera em dois e em três, e P de zero é doze, quem é R?",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Responda falando ou por escrito: se P tem grau dois, zera em dois e em três, e P de zero é doze, quem é R?",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a prova do Dedé com a linha quatro reescrita e o polinômio de grau três ao lado, enquanto quem assiste responde falando ou por escrito"
+      },
+      "bloco": "video-8-conferir"
+    }
+  ]
+}

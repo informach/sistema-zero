@@ -35,7 +35,7 @@ Duração estimada: 126 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debi
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Faltam poucas semanas para a OLITEF” | conjunto | Mesa de estudos: Debinha com o cartão de uma questão antiga e um lápis; nenhuma calculadora na mesa. Helena entra pela esquerda. | Helena `apresentar`; Debinha, expressão `atencao` | mesa | situar |
+| 1 | “Debinha está se preparando para a OLITEF” | conjunto | Mesa de estudos: Debinha com o cartão de uma questão antiga e um lápis; nenhuma calculadora na mesa. Helena entra pela esquerda. | Helena `apresentar`; Debinha, expressão `atencao` | mesa | situar |
 | 2 | “ela sublinha a pergunta” | detalhe | No cartão, a palavra anual ganha um sublinhado; dois anos ganha um círculo. | Debinha sublinha | cartão | ler a pergunta |
 | 3 | “O saldo final dividido pelo inicial dá o fator do período inteiro” | comparação | Régua: 1.440 sobre 1.000 dá 1,44; ao lado, um quadrado de lado 1,2 com área 1,44. | Helena `apontar-d` para o quadrado | cartão | modelar |
 | 4 | “é o engano de quem divide como se os juros fossem simples” | comparação | As alternativas 20% e 22% lado a lado; a 22% ganha a etiqueta metade de 44. | Helena `pensar` | régua | o engano comum |

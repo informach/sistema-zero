@@ -1,4 +1,4 @@
-# Aula 31 · Semanas, meses e intervalos de tempo
+# Aula 31 · Quanto tempo passa da hora marcada?
 
 Achar quanto de um intervalo passa de uma hora marcada cortando o tempo no marco: primeiro quanto falta até ele, depois o que sobra do total. · Faça você: O ensaio das 8h30 dura 150 minutos. Quantos minutos passam das 9h? Ande até as 9h. Aposta antes de começar: O ensaio passa das 9h por mais ou menos de 1 hora? Depois, outro caso: O filme das 14h45 dura 120 minutos. Quantos minutos passam das 15h? · Plano do jogo: Até as 9h · O que passa das 9h · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/31-calendario.roteiro.md). A
 
 ## Clipe video-31-ideia · O marco corta o intervalo
 
-Duração estimada: 80 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Zappy · Cenário: `quarto-do-dede-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`
+Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Zappy · Cenário: `quarto-do-dede-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Duração estimada: 80 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-31-aplicar · Pelo fim ou pelo total
 
-Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `sala-de-aula-fundamental` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-escola`, Debinha Inventor `debinha-inventor-escola`
+Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `sala-de-aula-fundamental` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-escola`, Debinha Inventor `debinha-inventor-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

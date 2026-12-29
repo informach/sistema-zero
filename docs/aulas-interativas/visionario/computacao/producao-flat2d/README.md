@@ -4,6 +4,7 @@ Pasta de produção dos 30 vídeos do curso de Computação do Visionário (15 a
 
 | Arquivo | Para quê |
 | --- | --- |
+| [ENTREGA.md](ENTREGA.md) | Montagem dos MP4 por aula, projetos editáveis, pausas, cortes e verificação final |
 | [REVIEW.md](REVIEW.md) | Review pedagógico do curso e o que foi corrigido na fonte, nos vídeos e na atividade |
 | [ALINHAMENTO.md](ALINHAMENTO.md) | O que cada aula trabalha da BNCC Computação do Ensino Médio e do Guia, com o alcance |
 | `aula-1.storyboard.md` … `aula-15.storyboard.md` | Os dois clipes de cada aula, plano a plano, com âncoras na fala |
@@ -11,7 +12,7 @@ Pasta de produção dos 30 vídeos do curso de Computação do Visionário (15 a
 | [conferir.py](conferir.py) | Conferência de clipes, âncoras, voz, manifestos, atividade, elenco, Zappy, pausas e do fecho de cada vídeo |
 | [gerador/](gerador/README.md) | Fonte única das falas e das cenas e o gerador de tudo o que está acima |
 
-A fala manda e mora nos [roteiros](../roteiros/), que são gerados a partir do [gerador](gerador/README.md). O storyboard cita a fala exata e nunca a reescreve. A voz da professora está em [aulas-visionario.elevenlabs.txt](../vozes/aulas-visionario.elevenlabs.txt), as 30 partes na ordem dos manifestos, com as tags de voz e `[long pause]` entre elas. As oito falas do Zappy nos vídeos estão em [zappy-videos.elevenlabs.txt](../vozes/zappy-videos.elevenlabs.txt), para a voz dele, e as frases curtas do Dedé e da Debinha, em [dede-videos.elevenlabs.txt](../vozes/dede-videos.elevenlabs.txt) (oito) e [debinha-videos.elevenlabs.txt](../vozes/debinha-videos.elevenlabs.txt) (quatro), para a voz de cada um, com uma fala por bloco. Os textos que o Zappy lê na atividade (história, pedido, pistas, retomada e retornos) ficam à parte, em [zappy-atividades.elevenlabs.txt](../vozes/zappy-atividades.elevenlabs.txt); não entram no áudio da professora.
+A fala manda e mora nos [roteiros](../roteiros/), que são gerados a partir do [gerador](gerador/README.md). O storyboard cita a fala exata e nunca a reescreve. A voz da professora está em [aulas-visionario.elevenlabs.txt](../vozes/aulas-visionario.elevenlabs.txt), as 30 partes na ordem dos manifestos, com as tags de voz e `[long pause]` entre elas. As nove falas do Zappy nos vídeos estão em [zappy-videos.elevenlabs.txt](../vozes/zappy-videos.elevenlabs.txt), para a voz dele, e as frases curtas do Dedé e da Debinha, em [dede-videos.elevenlabs.txt](../vozes/dede-videos.elevenlabs.txt) (oito) e [debinha-videos.elevenlabs.txt](../vozes/debinha-videos.elevenlabs.txt) (quatro), para a voz de cada um, com uma fala por bloco. Os textos que o Zappy lê na atividade (história, pedido, pistas, retomada e retornos) ficam à parte, em [zappy-atividades.elevenlabs.txt](../vozes/zappy-atividades.elevenlabs.txt); não entram no áudio da professora.
 
 A conferência roda na raiz do repositório:
 

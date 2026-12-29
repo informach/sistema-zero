@@ -1,0 +1,370 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-visionario",
+  "lessonSlug": "computacao-visionario-aula-9",
+  "title": "Quando a IA erra",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Dois modos de decidir\n\nComparar uma regra explícita com um modelo treinado e avaliar erros por condição de luz.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a09-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O placar por grupo\n\nComparar uma regra explícita com um modelo treinado e avaliar erros por condição de luz.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a09-p02\n\nAntes do Faça você, mostre Planilha no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nSe o aplicativo só foi testado na rede mais rápida, falta observar as outras conexões. Na planilha da feira, o mesmo problema aparece quando eu uso só o começo da fila para estimar a espera do dia inteiro.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNeste modelo simples, uma mensagem vira um número. O vizinho mais próximo é o exemplo de treino com o sinal mais parecido. Uso a classe dele como previsão. Se dois empatarem, uso o primeiro. Vou separar os erros por grupo antes de incluir novos exemplos."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Resolva os dois casos e faça as experiências no computador. Compare o resultado antes de concluir.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Uma regra explícita faz o que alguém escreveu; um modelo de inteligência artificial aprende padrões com exemplos e erra quando os exemplos enganam, como o filtro do Dedé, que bloqueou o elogio ficou monstro. Quando os dois discordam, procure outra evidência antes de decidir.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare a resposta da regra com a do modelo.",
+                "hints": [
+                  "A regra olha a medida. O modelo olha a maioria dos exemplos da sombra. O que cada um responde?",
+                  "Se as duas saídas discordam, regar na hora tira a dúvida ou só escolhe uma delas?"
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "modelo",
+                  "historia": "O canal de vídeos do Dedé tem dois filtros de comentários. O primeiro é uma regra escrita por ele: comentário com link vai para revisão. O segundo é um modelo de inteligência artificial, treinado com milhares de comentários marcados como ofensivos ou não. O modelo aprendeu padrões com os exemplos. Aí alguém comentou: esse vídeo ficou monstro. A regra deixou passar. O modelo bloqueou. Por que esse comentário passa pelo filtro? Porque ele não tem link. O que você acha, Zappy? “Esse modelo é inteligente ou só viu muito comentário?” Nos exemplos, monstro quase sempre vinha num xingamento. Uma pessoa entende a gíria pelo contexto. Quando os dois discordam, o que fazer antes de decidir? Guarde essa ideia, porque daqui a pouco é você quem vai comparar a regra e o modelo da horta.",
+                  "titulo": "Dois modos de decidir",
+                  "quadro": "Sensor • 40%. Regra alerta abaixo de 30%. O modelo vota pela maioria na sombra • 3 secas e 1 úmida.",
+                  "grupos": [
+                    {
+                      "nome": "Regra",
+                      "opcoes": ["Alerta", "Sem alerta"]
+                    },
+                    {
+                      "nome": "Modelo",
+                      "opcoes": ["Seca", "Úmida"]
+                    },
+                    {
+                      "nome": "Revisão",
+                      "opcoes": ["Regar sem verificar", "Conferir solo e sensor"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "modelo",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "Compare 40% com o limite da regra. Ele está abaixo?",
+                  "tente": "A saída da regra está certa. Agora conte os exemplos da sombra e pense no que fazer quando as duas discordam.",
+                  "explanation": "A regra não alertou e o modelo indicou seca. A equipe precisa investigar as duas fontes."
+                }
+              },
+              "desafio": "Um grupo tem nove acertos em dez e outro só um em dois. Por que a taxa geral pode esconder o problema?"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O desempenho de um classificador se olha grupo por grupo, porque a média geral pode esconder um grupo em que ele erra muito, como o filtro do Dedé: 95% sem gíria e 75% com gíria. E o teste usa exemplos que o modelo nunca viu no treino.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare o acerto nos dois grupos e proponha um teste novo.",
+                "hints": [
+                  "Calcule a proporção de acertos em cada grupo.",
+                  "Uma prova com as mesmas questões que você já estudou mede o quanto você aprendeu?"
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "vies",
+                  "historia": "O filtro de comentários do Dedé é um classificador: separa ofensivo de não ofensivo. Ele testou em 32 comentários: 20 sem gíria e 12 cheios de gíria. Sem gíria, acertou 19; com gíria, 9. No total, 28 de 32, quase 90%. Parece ótimo. Só que essa média junta dois grupos diferentes. Com gíria, qual foi a taxa de acerto? Diga em voz alta. 75%: 9 de 12. Sem gíria, 95%. A média geral escondia uma diferença de vinte pontos. Por isso, o desempenho de um modelo se olha grupo por grupo, e vale investigar se faltaram exemplos de algum grupo no treino. “Vou testar de novo com os comentários do treino.” Por que usar comentários que o modelo já viu no treino daria uma nota boa demais? Agora é a sua vez: compare a regra e o modelo da horta e, depois, ache o grupo em que o classificador mais erra.",
+                  "titulo": "O placar por grupo",
+                  "quadro": "Sol • 9 acertos em 10. Sombra • 3 acertos em 6. As imagens são simuladas e não identificam pessoas.",
+                  "grupos": [
+                    {
+                      "nome": "Grupo prioritário",
+                      "opcoes": ["Sombra", "Sol"]
+                    },
+                    {
+                      "nome": "Acerto no grupo",
+                      "opcoes": ["30%", "50%", "75%"]
+                    },
+                    {
+                      "nome": "Nova avaliação",
+                      "opcoes": ["Mesmas fotos do treino", "Fotos inéditas nas duas condições"]
+                    }
+                  ],
+                  "exemplo": [1, 0, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "vies",
+                  "planos": [[0, 1, 1]],
+                  "ajuste": "Compare 9 em 10 com 3 em 6.",
+                  "tente": "O grupo está certo. Agora divida os acertos pelo total na sombra. E as fotos do novo teste, o modelo já viu?",
+                  "explanation": "O acerto caiu de 90% no sol para 50% na sombra. Testar fotos novas mede melhor a generalização."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Quem entrou no teste?",
+              "rever": "Mantenha as doze medições. Confira quais linhas entraram em cada cálculo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Na Planilha, use Conveniência para selecionar as primeiras quatro medições. Com os mesmos dados, selecione Censo e ajuste Intervalo para 3 minutos.",
+                "hints": [
+                  "Mantenha as doze medições. Confira quais linhas entraram em cada cálculo."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "vi-0-9-3",
+                  "band": "visionario",
+                  "title": "Quem entrou no teste?",
+                  "goal": "Na Planilha, use Conveniência para selecionar as primeiras quatro medições. Com os mesmos dados, selecione Censo e ajuste Intervalo para 3 minutos.",
+                  "help": "Mantenha as doze medições. Confira quais linhas entraram em cada cálculo.",
+                  "apps": ["Planilha"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Os primeiros registros representam necessariamente todos os demais?",
+                      "choices": [
+                        "A ordem garante representatividade",
+                        "O recorte pode excluir perfis"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Primeira medida",
+                      "app": "Planilha",
+                      "say": "Na Planilha, use Conveniência para selecionar as primeiras quatro medições. Use Registrar versão.",
+                      "tip": "Mantenha as doze medições. Confira quais linhas entraram em cada cálculo.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste de comparação",
+                      "app": "Planilha",
+                      "say": "Com os mesmos dados, selecione Censo e ajuste Intervalo para 3 minutos. Registre a nova versão.",
+                      "tip": "Mantenha as doze medições. Confira quais linhas entraram em cada cálculo.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar a diferença",
+                      "app": "Planilha",
+                      "say": "Abra Minhas versões. Compare os resultados, escolha ou escreva uma explicação e use Salvar explicação.",
+                      "tip": "Mantenha as doze medições. Confira quais linhas entraram em cada cálculo.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Responda à pergunta com base nas duas versões.",
+                      "tip": "Mantenha as doze medições. Confira quais linhas entraram em cada cálculo.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "pesquisa",
+                  "comparacaoOrientada": true
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "vi-0-9-3",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "Mantenha as doze medições. Confira quais linhas entraram em cada cálculo."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Compare as versões e salve sua explicação."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["O recorte pode excluir perfis"],
+                      "hint": "Mantenha as doze medições. Confira quais linhas entraram em cada cálculo."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[[2,5,4,7,6,8,9,10,13,15,18,17],1,3,0,0]"],
+                    ["investigar", "[[2,5,4,7,6,8,9,10,13,15,18,17],0,3,0,0]"],
+                    ["revisarLab", "V1 → V2 · O recorte pode excluir perfis"],
+                    ["campo:fim", "O recorte pode excluir perfis"]
+                  ],
+                  "explanation": "O recorte pode excluir perfis. Mantenha as doze medições. Confira quais linhas entraram em cada cálculo."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Quem o modelo deixa de fora?",
+              "rever": "Compare a coluna Real com Modelo. A regra fixa ignora o treino.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare os grupos A e B. Acrescente exemplos ao treino e salve o resultado com todos os testes e o vizinho mais próximo.",
+                "hints": ["Compare a coluna Real com Modelo. A regra fixa ignora o treino."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "vi-0-9-4",
+                  "band": "visionario",
+                  "title": "Quem o modelo deixa de fora?",
+                  "goal": "Compare os grupos A e B. Acrescente exemplos ao treino e salve o resultado com todos os testes e o vizinho mais próximo.",
+                  "help": "Compare a coluna Real com Modelo. A regra fixa ignora o treino.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que olhar os grupos separadamente?",
+                      "choices": [
+                        "A média pode esconder falhas em um grupo",
+                        "Os grupos precisam ter a mesma previsão"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Compare a coluna Real com Modelo. A regra fixa ignora o treino.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Compare os grupos A e B. Acrescente exemplos ao treino e salve o resultado com todos os testes e o vizinho mais próximo. Salve a revisão.",
+                      "tip": "Compare a coluna Real com Modelo. A regra fixa ignora o treino.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Por que olhar os grupos separadamente?",
+                      "tip": "Compare a coluna Real com Modelo. A regra fixa ignora o treino.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "ia"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "vi-0-9-4",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Compare a coluna Real com Modelo. A regra fixa ignora o treino."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["A média pode esconder falhas em um grupo"],
+                      "hint": "Compare a coluna Real com Modelo. A regra fixa ignora o treino."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[0,0,0],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[2,0,0],\"texto\":\"\"}"],
+                    ["campo:fim", "A média pode esconder falhas em um grupo"]
+                  ],
+                  "explanation": "A média pode esconder falhas em um grupo. Compare a coluna Real com Modelo. A regra fixa ignora o treino."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Dois modos de decidir",
+      "objective": "Comparar uma regra explícita com um modelo treinado e avaliar erros por condição de luz.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O placar por grupo",
+      "objective": "Comparar uma regra explícita com um modelo treinado e avaliar erros por condição de luz.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar uma regra explícita com um modelo treinado e avaliar erros por condição de luz.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

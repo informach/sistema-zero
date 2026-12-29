@@ -1,0 +1,470 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-28-estatistica",
+  "title": "Média, mediana e conclusões sustentadas pelos dados",
+  "blocks": [
+    {
+      "key": "video-28-ideia",
+      "plannedVideo": "Título: O tempo típico do aplicativo\n\nFala integral e direção visual no roteiro 28-estatistica.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-28-aplicar",
+      "plannedVideo": "Título: O vídeo que viralizou\n\nFala integral e direção visual no roteiro 28-estatistica.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Planilha no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nSe uma pessoa espera muito mais que as outras na fila, o que acontece com o tempo típico? Na planilha vou mudar uma única medição e conferir a média e a mediana.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nVou investigar se mais pessoas na feira acompanham filas maiores. Cada ponto liga o público e a espera de um horário. Se eu pegar só o início da manhã, perco a tarde. Vou comparar dois planos de amostragem e agrupar os tempos em intervalos."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Resolva os dois casos e faça as experiências no computador. Compare o resultado antes de concluir.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: A mediana é o valor do meio, com a lista em ordem.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ponha as barras em ordem: a menor à esquerda.",
+                "hints": [
+                  "A menor vai à esquerda e a maior à direita.",
+                  "Toque numa barra e depois no lugar dela."
+                ],
+                "config": {
+                  "mechanic": "aula_con_mediana",
+                  "momento": 1,
+                  "medidas": [15, 4, 11],
+                  "lacunas": ["ordem", "mediana"],
+                  "plano": ["Pôr em ordem", "Achar a do meio"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "Com 15, 4 e 11, a média fica acima ou abaixo da mediana?",
+                    "opcoes": ["Acima", "Abaixo"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "A média de três medidas fica sempre abaixo da mediana.",
+                    "casos": ["4, 11 e 15", "2, 3 e 13", "só 11 e 15"],
+                    "pergunta": "Quando a média de três medidas fica abaixo da mediana?",
+                    "condicoes": [
+                      "Quando a mediana passa de 10.",
+                      "Quando a menor fica mais longe da mediana que a maior.",
+                      "Quando as três medidas são diferentes."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_mediana",
+                  "registro": [
+                    {
+                      "certo": 11,
+                      "outro": "Olhe as barras em ordem: qual fica entre o 4 e o 15?"
+                    },
+                    {
+                      "certo": 11,
+                      "erros": [
+                        {
+                          "valor": 10,
+                          "fala": "10 é a média, a conta dividida. A mediana é a do meio, em ordem."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "Essa é uma ponta. A mediana fica no meio."
+                        },
+                        {
+                          "valor": 15,
+                          "fala": "Essa é uma ponta. A mediana fica no meio."
+                        }
+                      ],
+                      "outro": "A mediana é uma das medidas: a do meio, com a fila em ordem."
+                    }
+                  ],
+                  "falas": [
+                    "Ponha as barras em ordem: a menor à esquerda.",
+                    "Em ordem! Complete o registro: 4, quanto, 15?",
+                    "A fila em ordem está completa. E qual é a mediana?"
+                  ],
+                  "maior": "Essa é maior que a do lado. Ela vai mais para a direita.",
+                  "menor": "Essa é menor que a do lado. Ela vai mais para a esquerda.",
+                  "explanation": "Isso! Em ordem, 4, 11, 15. A mediana é 11, e a média, 10, fica abaixo dela.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "Média 10, mediana 11: abaixo. É o caso do jogo: só confirma.",
+                      "Média 6, mediana 3: a média passou da mediana. A afirmação cai!",
+                      "São duas medidas, não três: nem testa a afirmação."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Em 11, 12 e 40 a mediana passa de 10, e a média é 21.",
+                      "Isso! Em ordem, 4, 11, 15. A mediana é 11, e a média, 10, fica abaixo dela.",
+                      "2, 3 e 13 são diferentes, e a média 6 passou da mediana 3."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Organize quatro tempos e dobre só o maior. O que acontece com a mediana e a média?"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: Enquanto a ordem não muda, o meio não muda.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A fila já está em ordem. Toque em “O 13 virou 34” e veja a barra mudar.",
+                "hints": [
+                  "Olhe a barra do meio. Para a média, some as três de agora e reparta em 3."
+                ],
+                "config": {
+                  "mechanic": "aula_con_mediana",
+                  "momento": 2,
+                  "medidas": [2, 12, 13],
+                  "muda": {
+                    "barra": 2,
+                    "para": 34
+                  },
+                  "lacunas": ["mediana", "media"],
+                  "plano": ["Mudar uma medida", "A mediana", "A média"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "O maior dos três valores é 13. Os outros dois somam 14. Se o maior subir para 34, a média...",
+                    "opcoes": ["Passa da mediana", "Continua abaixo"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Mudar só a maior medida nunca muda a mediana.",
+                    "casos": ["o 13 vira 34", "o 13 vira 10", "o 2 vira 1"],
+                    "pergunta": "Quando mudar a maior medida deixa a mediana igual?",
+                    "condicoes": [
+                      "Quando o valor novo não fica abaixo da mediana.",
+                      "Quando o valor novo é menor que o antigo.",
+                      "Quando a média muda pouco."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_mediana",
+                  "registro": [
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 34,
+                          "fala": "34 é a ponta. A mediana fica no meio."
+                        },
+                        {
+                          "valor": 16,
+                          "fala": "A mediana não é uma conta: é a barra do meio, com a fila em ordem."
+                        },
+                        {
+                          "valor": 13,
+                          "fala": "O 13 virou 34. Olhe a barra do meio."
+                        }
+                      ],
+                      "outro": "A mediana é uma das medidas: a do meio, com a fila em ordem."
+                    },
+                    {
+                      "certo": 16,
+                      "erros": [
+                        {
+                          "valor": 48,
+                          "fala": "48 é a soma. Reparta em 3."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "9 era a média de antes. Agora a ponta é 34, não 13."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "12 é a mediana. A média é a soma repartida em 3."
+                        }
+                      ],
+                      "outro": "Confira: some as três medidas de agora e divida por 3."
+                    }
+                  ],
+                  "falas": [
+                    "A fila já está em ordem. Toque em “O 13 virou 34” e veja a barra mudar.",
+                    "O 13 virou 34! A fila continua em ordem. Qual é a mediana agora?",
+                    "A mediana ficou 12. E a média das três medidas de agora?"
+                  ],
+                  "explanation": "A mediana ficou 12. A média foi de 9 para 16 e passou da mediana.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "Em ordem, 2, 12, 34: a mediana fica 12. Só confirma.",
+                      "Em ordem, 2, 10, 12: a mediana cai para 10. A afirmação cai!",
+                      "O 2 não é a maior medida: nem testa a afirmação."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "A mediana ficou 12. A média foi de 9 para 16 e passou da mediana.",
+                      "O 13 virou 10, menor que antes, e a mediana caiu para 10.",
+                      "Com o 13 virando 10, a média só vai de 9 para 8, e a mediana cai para 10."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Um atraso fora do padrão",
+              "rever": "Compare a posição central, a média e a amplitude nas duas versões.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Registre as doze medições originais. Aumente só o maior tempo. Use Censo e Frequência por intervalo.",
+                "hints": ["Compare a posição central, a média e a amplitude nas duas versões."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "vi-2-28-3",
+                  "band": "visionario",
+                  "title": "Um atraso fora do padrão",
+                  "goal": "Registre as doze medições originais. Aumente só o maior tempo. Use Censo e Frequência por intervalo.",
+                  "help": "Compare a posição central, a média e a amplitude nas duas versões.",
+                  "apps": ["Planilha"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Se só o maior tempo aumenta, qual medida mantém seu valor?",
+                      "choices": ["A mediana", "A média"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Primeira medida",
+                      "app": "Planilha",
+                      "say": "Registre as doze medições originais. Use Registrar versão.",
+                      "tip": "Compare a posição central, a média e a amplitude nas duas versões.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste de comparação",
+                      "app": "Planilha",
+                      "say": "Aumente só o maior tempo. Use Censo e Frequência por intervalo. Registre a nova versão.",
+                      "tip": "Compare a posição central, a média e a amplitude nas duas versões.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar a diferença",
+                      "app": "Planilha",
+                      "say": "Abra Minhas versões. Compare os resultados, escolha ou escreva uma explicação e use Salvar explicação.",
+                      "tip": "Compare a posição central, a média e a amplitude nas duas versões.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Responda à pergunta com base nas duas versões.",
+                      "tip": "Compare a posição central, a média e a amplitude nas duas versões.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "dispersao",
+                  "comparacaoOrientada": true
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "vi-2-28-3",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "Compare a posição central, a média e a amplitude nas duas versões."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Compare as versões e salve sua explicação."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["A mediana"],
+                      "hint": "Compare a posição central, a média e a amplitude nas duas versões."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[[2,5,4,7,6,8,9,10,13,15,18,17],0,3,0,0]"],
+                    ["investigar", "[[2,5,4,7,6,8,9,10,13,15,45,17],0,3,2,0]"],
+                    ["revisarLab", "V1 → V2 · A mediana"],
+                    ["campo:fim", "A mediana"]
+                  ],
+                  "explanation": "A mediana. Compare a posição central, a média e a amplitude nas duas versões."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "O público e a fila",
+              "rever": "Confira o censo e depois uma amostra de cada turno. Associação não demonstra causa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Inclua dois horários de cada turno com intervalos de três minutos. Mostre o dia inteiro e escreva o limite da sua conclusão.",
+                "hints": [
+                  "Confira o censo e depois uma amostra de cada turno. Associação não demonstra causa."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "vi-2-28-4",
+                  "band": "visionario",
+                  "title": "O público e a fila",
+                  "goal": "Inclua dois horários de cada turno com intervalos de três minutos. Mostre o dia inteiro e escreva o limite da sua conclusão.",
+                  "help": "Confira o censo e depois uma amostra de cada turno. Associação não demonstra causa.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que planejar a amostra?",
+                      "choices": [
+                        "Os horários escolhidos afetam a conclusão",
+                        "Uma amostra sempre representa a população"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Confira o censo e depois uma amostra de cada turno. Associação não demonstra causa.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Inclua dois horários de cada turno com intervalos de três minutos. Mostre o dia inteiro e escreva o limite da sua conclusão. Salve a revisão.",
+                      "tip": "Confira o censo e depois uma amostra de cada turno. Associação não demonstra causa.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Por que planejar a amostra?",
+                      "tip": "Confira o censo e depois uma amostra de cada turno. Associação não demonstra causa.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "amostra"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "vi-2-28-4",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Confira o censo e depois uma amostra de cada turno. Associação não demonstra causa."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Os horários escolhidos afetam a conclusão"],
+                      "hint": "Confira o censo e depois uma amostra de cada turno. Associação não demonstra causa."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[0,3,0],\"texto\":\"\"}"],
+                    [
+                      "documentar",
+                      "{\"dados\":[1,3,0],\"texto\":\"Os horários cobrem os dois turnos, mas a equipe também pode influenciar a espera.\"}"
+                    ],
+                    ["campo:fim", "Os horários escolhidos afetam a conclusão"]
+                  ],
+                  "explanation": "Os horários escolhidos afetam a conclusão. Confira o censo e depois uma amostra de cada turno. Associação não demonstra causa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O tempo típico do aplicativo",
+      "objective": "Pôr três medidas em ordem e achar a mediana, o valor do meio, distinguindo-a da média, a soma repartida; dizer quando a mediana é o termo do meio da lista ordenada; e prever o que muda em cada uma quando uma ponta cresce muito.",
+      "intent": "explanation",
+      "blockKeys": ["video-28-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-28-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "O vídeo que viralizou",
+      "objective": "Pôr três medidas em ordem e achar a mediana, o valor do meio, distinguindo-a da média, a soma repartida; dizer quando a mediana é o termo do meio da lista ordenada; e prever o que muda em cada uma quando uma ponta cresce muito.",
+      "intent": "explanation",
+      "blockKeys": ["video-28-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-28-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Pôr três medidas em ordem e achar a mediana, o valor do meio, distinguindo-a da média, a soma repartida; dizer quando a mediana é o termo do meio da lista ordenada; e prever o que muda em cada uma quando uma ponta cresce muito.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

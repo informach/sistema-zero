@@ -1,0 +1,334 @@
+{
+  "aula": 35,
+  "titulo": "Escolher e conferir as quatro operações",
+  "manifesto": "cursos/matematica-olimpica/35-operacoes.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Na viagem de formatura, trinta e oito estudantes vão de van, e cada van leva oito. [engaging, energetic, conversational voice] A Debinha fez a conta: quatro vans cheias levam trinta e dois estudantes, e sobram seis. [curious] Quantas vans a escola precisa contratar? [short pause] [confident, clear, unhurried voice] Escreva n igual a c vezes q mais r: n são as pessoas, c os lugares de cada van, q as vans cheias e r o resto, de zero até c menos um. [pleased, lively voice] As q vans cheias levam c vezes q. Se r é zero, bastam. Se não é, faltam r pessoas, e r cabe numa van, porque é menor que c. Em qualquer problema de guardar, se a divisão deixa resto, a sobra pede uma caixa a mais. Aqui, cinco vans. [thoughtful] No quadro, uma afirmação: duas turmas que viajam separadas usam as mesmas vans que juntas. Trinta e oito e quarenta confirmam. Mas trinta e três e trinta e três usam cinco mais cinco separadas, e juntas, sessenta e seis, só nove. [pleased, lively voice] Uma condição que a salva: uma das turmas sem resto, enchendo as vans certinho. [upbeat, encouraging voice] Diga ou escreva quantas vans levam cinquenta e sete estudantes, e qual linha da regra você usou. [short pause]",
+      "cena": {
+        "clipe": "video-35-ideia",
+        "aula": 35,
+        "titulo": "As vans da viagem de formatura",
+        "duracaoEstimadaS": 86,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-ensino-medio",
+        "objetos": [
+          "planilha-da-viagem",
+          "vans-em-fila",
+          "notacao-divisao",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "Na viagem de formatura, trinta e oito estudantes vão de van, e cada van leva oito.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha fez a conta: quatro vans cheias levam trinta e dois estudantes, e sobram seis.",
+            "plano": "detalhe",
+            "alvo": "vans-em-fila"
+          },
+          {
+            "ancora": "Diga ou escreva quantas vans levam cinquenta e sete estudantes, e qual linha da regra você usou.",
+            "plano": "conjunto",
+            "alvo": "vans-em-fila"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na viagem de formatura, trinta e oito estudantes vão de van, e cada van leva oito.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala da 2ª série; Dedé e Debinha de uniforme com a planilha da viagem no notebook: 38 estudantes, vans de 8 lugares. Helena à esquerda."
+          },
+          {
+            "ancora": "Na viagem de formatura, trinta e oito estudantes vão de van, e cada van leva oito.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na viagem de formatura, trinta e oito estudantes vão de van, e cada van leva oito.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na viagem de formatura, trinta e oito estudantes vão de van, e cada van leva oito.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha fez a conta: quatro vans cheias levam trinta e dois estudantes, e sobram seis.",
+            "alvo": "vans-em-fila",
+            "mecanismo": "contar",
+            "detalhe": "Quatro vans cheias em fila com 8 cada; seis estudantes de fora, na calçada."
+          },
+          {
+            "ancora": "A Debinha fez a conta: quatro vans cheias levam trinta e dois estudantes, e sobram seis.",
+            "alvo": "dede-visionario",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "A Debinha fez a conta: quatro vans cheias levam trinta e dois estudantes, e sobram seis.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quantas vans a escola precisa contratar?",
+            "alvo": "vans-em-fila",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As quatro vans e os seis de fora, parados."
+          },
+          {
+            "ancora": "Quantas vans a escola precisa contratar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantas vans a escola precisa contratar?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Quantas vans a escola precisa contratar?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Escreva n igual a c vezes q mais r: n são as pessoas, c os lugares de cada van, q as vans cheias e r o resto, de zero até c menos um.",
+            "alvo": "notacao-divisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo das vans: n = c · q + r, com 0 ≤ r < c; sob cada letra, o nome: “pessoas”, “lugares”, “vans cheias”, “resto”; ao lado, 38 = 8 · 4 + 6."
+          },
+          {
+            "ancora": "As q vans cheias levam c vezes q.",
+            "alvo": "notacao-divisao",
+            "mecanismo": "aparecer",
+            "detalhe": "A regra em duas sentenças: vans = q, se r = 0; vans = q + 1, se r > 0. Uma quinta van chega para os seis de fora."
+          },
+          {
+            "ancora": "No quadro, uma afirmação: duas turmas que viajam separadas usam as mesmas vans que juntas.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "troca-estado",
+            "detalhe": "Quadro de fronteira: em Afirmação, “Separadas ou juntas, as mesmas vans”; em Casos, 38 e 40 com um visto e 33 e 33: 5 + 5 = 10 contra 66 = 8 · 8 + 2, nove vans."
+          },
+          {
+            "ancora": "No quadro, uma afirmação: duas turmas que viajam separadas usam as mesmas vans que juntas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro, uma afirmação: duas turmas que viajam separadas usam as mesmas vans que juntas.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No quadro, uma afirmação: duas turmas que viajam separadas usam as mesmas vans que juntas.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Uma condição que a salva: uma das turmas sem resto, enchendo as vans certinho.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Em Condição: “uma das turmas com r = 0”."
+          },
+          {
+            "ancora": "Diga ou escreva quantas vans levam cinquenta e sete estudantes, e qual linha da regra você usou.",
+            "alvo": "vans-em-fila",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Volta à sala com as vans, a regra e o quadro, parados."
+          },
+          {
+            "ancora": "Diga ou escreva quantas vans levam cinquenta e sete estudantes, e qual linha da regra você usou.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga ou escreva quantas vans levam cinquenta e sete estudantes, e qual linha da regra você usou.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga ou escreva quantas vans levam cinquenta e sete estudantes, e qual linha da regra você usou.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "as vans em fila, a divisão com resto, a regra em duas sentenças e o quadro de fronteira com a condição, parados, enquanto quem assiste diz quantas vans e por quê"
+      },
+      "bloco": "video-35-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O grêmio vai imprimir cento e três crachás, e cada folha tem lugar para doze. [engaging, energetic, conversational voice] A Debinha escreveu os múltiplos de doze até passar: doze, vinte e quatro, e assim até noventa e seis, ainda pouco, e cento e oito, que passa. São nove folhas. O Dedé dividiu com resto: cento e três é doze vezes oito mais sete. O resto não é zero, então oito mais uma. [curious] O que a fila de múltiplos mostra que a divisão esconde, e o contrário? [short pause] [pleased, lively voice] A fila mostra onde a impressão passa do pedido, mas cresce com o número. A divisão do Dedé vale para qualquer pedido e explica a folha extra pelo resto. E o resto é sempre menor que o divisor; se não fosse, caberia mais um grupo cheio. [upbeat, encouraging voice] Agora é a sua vez, com as caixas. O plano tem três passos: encher caixas, ver a sobra e contar caixas. [engaging, energetic, conversational voice] São cinquenta peças, e cabem seis em cada caixa. [curious] Antes de guardar, aposte: cinquenta dividido por seis dá cerca de oito vírgula três, que arredonda para oito. Bastam oito caixas? [short pause] [upbeat, encouraging voice] Distribua as peças nas caixas.",
+      "cena": {
+        "clipe": "video-35-aplicar",
+        "aula": 35,
+        "titulo": "Múltiplos em fila ou divisão com resto",
+        "duracaoEstimadaS": 83,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "crachas-do-gremio",
+          "fila-de-multiplos",
+          "notacao-divisao",
+          "cartao-do-plano",
+          "caixas-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "O grêmio vai imprimir cento e três crachás, e cada folha tem lugar para doze.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha escreveu os múltiplos de doze até passar: doze, vinte e quatro, e assim até noventa e seis, ainda pouco, e cento e oito, que passa.",
+            "plano": "comparacao",
+            "alvo": "fila-de-multiplos"
+          },
+          {
+            "ancora": "Agora é a sua vez, com as caixas.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "São cinquenta peças, e cabem seis em cada caixa.",
+            "plano": "conjunto",
+            "alvo": "caixas-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O grêmio vai imprimir cento e três crachás, e cada folha tem lugar para doze.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada de projeto; Dedé e Debinha com uma pilha de folhas de crachá, 12 por folha, e o pedido: 103 crachás. Helena à esquerda."
+          },
+          {
+            "ancora": "O grêmio vai imprimir cento e três crachás, e cada folha tem lugar para doze.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O grêmio vai imprimir cento e três crachás, e cada folha tem lugar para doze.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O grêmio vai imprimir cento e três crachás, e cada folha tem lugar para doze.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha escreveu os múltiplos de doze até passar: doze, vinte e quatro, e assim até noventa e seis, ainda pouco, e cento e oito, que passa.",
+            "alvo": "fila-de-multiplos",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a fila de múltiplos da Debinha: 12, 24, 36, 48, 60, 72, 84, 96 e 108, que passa de 103 em vermelho."
+          },
+          {
+            "ancora": "O Dedé dividiu com resto: cento e três é doze vezes oito mais sete.",
+            "alvo": "notacao-divisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura, 103 = 12 · 8 + 7 e a regra: r > 0, folhas = 8 + 1."
+          },
+          {
+            "ancora": "O que a fila de múltiplos mostra que a divisão esconde, e o contrário?",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "As duas metades paradas, lado a lado."
+          },
+          {
+            "ancora": "O que a fila de múltiplos mostra que a divisão esconde, e o contrário?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que a fila de múltiplos mostra que a divisão esconde, e o contrário?",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O que a fila de múltiplos mostra que a divisão esconde, e o contrário?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A fila mostra onde a impressão passa do pedido, mas cresce com o número.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da fila, o rótulo “Onde passa”; embaixo da divisão, “Qualquer pedido”; ao lado, 103 = 12 · 7 + 19 riscado, porque 19 ainda enche outra folha."
+          },
+          {
+            "ancora": "Agora é a sua vez, com as caixas.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 35; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Encher caixas”, “Ver a sobra”, “Contar caixas”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com as caixas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "São cinquenta peças, e cabem seis em cada caixa.",
+            "alvo": "caixas-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o montinho de 50 peças e as caixas vazias de 6 lugares."
+          },
+          {
+            "ancora": "São cinquenta peças, e cabem seis em cada caixa.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de guardar, aposte: cinquenta dividido por seis dá cerca de oito vírgula três, que arredonda para oito.",
+            "alvo": "caixas-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma caixa enche."
+          },
+          {
+            "ancora": "Antes de guardar, aposte: cinquenta dividido por seis dá cerca de oito vírgula três, que arredonda para oito. Bastam oito caixas?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "as caixas vazias do jogo e o montinho de cinquenta peças, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-35-aplicar"
+    }
+  ]
+}

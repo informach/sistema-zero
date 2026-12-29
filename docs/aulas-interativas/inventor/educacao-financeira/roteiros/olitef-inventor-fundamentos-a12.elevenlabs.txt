@@ -11,3 +11,5 @@
 [engaging, energetic, conversational voice] Nas notícias aparece também o Ibovespa. Ele não é um lugar: é um índice, um número que resume como foi um grupo grande de ações, como o placar de um time. O placar conta como o time foi no jogo, mas não conta o que cada jogador fez. Na bolsa também se negociam fundos, que são como cestas que juntam vários investimentos. O ETF é um fundo que tenta acompanhar um índice. O FII junta imóveis, como prédios e galpões, e o que ele paga e o preço da cota mudam conforme esses imóveis. Nenhum desses nomes é promessa de ganho.
 
 [thoughtful] Agora a manchete do dia diz que o Ibovespa subiu. Só com essa notícia, dá para dizer que todas as ações do grupo subiram?
+
+[upbeat, encouraging voice] Marque o que entrou e saiu na negociação. Depois, ligue cada sigla ao que representa.

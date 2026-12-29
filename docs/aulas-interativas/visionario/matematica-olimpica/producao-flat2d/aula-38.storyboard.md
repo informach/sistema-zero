@@ -1,12 +1,12 @@
 # Aula 38 · Como saber que não existe uma escolha melhor
 
-Listar todos os retângulos de lados inteiros com uma área dada, testando as larguras só até a raiz quadrada, medir os contornos e justificar que nenhum é menor, sabendo que o contorno nunca fica abaixo de quatro vezes a raiz da área. · Faça você: Que retângulos dá para fazer com 9 quadradinhos? Mude as linhas e guarde. Previsão antes de começar: O 3 × 3 é um retângulo que entra na lista? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora 22 quadradinhos. Teste as linhas e guarde cada retângulo. · Plano do jogo: Listar todos · Medir o contorno · Escolher o menor · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Listar todos os retângulos de lados inteiros com uma área dada, testando as larguras só até a raiz quadrada, medir os contornos e justificar que nenhum é menor, sabendo que o contorno nunca fica abaixo de quatro vezes a raiz da área. · Faça você: Que retângulos dá para fazer com 9 quadradinhos? Mude as linhas e guarde. Previsão antes de começar: Queremos listar todos os retângulos com 9 quadradinhos, sem sobras. O quadrado de 3 × 3 entra na lista? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora 22 quadradinhos. Teste as linhas e guarde cada retângulo. · Plano do jogo: Listar todos · Medir o contorno · Escolher o menor · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/38-extremos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-38-ideia · Um canteiro bom não prova nada
 
-Duração estimada: 115 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 113 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Duração estimada: 115 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 
 ## Clipe video-38-aplicar · Testar tudo ou parar na raiz
 
-Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

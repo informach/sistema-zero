@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/04-problemas-com-desenho.rot
 
 ## Clipe video-4-ideia · A barra que guarda a relação
 
-Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, Débora `debora`
+Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, Débora 
 | 8 | “Os caminhos: tirar o material e repartir o resto; dividir por dois e depois tirar o material; ou perguntar a diária no bairro.” | medio | Na área Caminhos, três cartões: “Tirar o material, depois repartir”, “Dividir, depois tirar”, “Perguntar no bairro”. | só a voz da Helena | situação | mostrar os caminhos |
 | 9 | “Qual caminho dá o valor da diária?” | medio | Os três cartões parados. **pausa de 3 s** | Helena `escuta` (curiosa); Débora `pensar` | tudo | escolher o caminho |
 | 10 | “Tirar o material e repartir o resto em dois: cento e vinte por diária.” | medio | O primeiro cartão ganha um visto; na área Razão: “O material foi somado por último: sai primeiro.” | Helena `apresentar` (satisfeita); Débora `repouso` | caminhos | dar a razão |
-| 11 | “Desenhe e diga em voz alta a relação: dois ingressos iguais e mais nove reais de taxa deram oitenta e nove reais.” | medio | Volta ao quadro de decisão completo, parado, com as barras ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
+| 11 | “Desenhe e identifique a relação: dois ingressos iguais e mais nove reais de taxa deram oitenta e nove reais.” | medio | Volta ao quadro de decisão completo, parado, com as barras ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão com as diárias do pedreiro, os três caminhos e a razão, parados, enquanto quem assiste desenha a relação dos dois ingressos.
 
@@ -48,7 +48,7 @@ Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, André, D
 
 ## Clipe video-4-conferir · Conferir a solução: o aluguel dividido
 
-Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 90 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 4 | “Novecentos mais setecentos e oitenta dá mil seiscentos e oitenta, mais que o aluguel.” | detalhe | Ao lado das linhas: 900 + 780 = 1.680 ≠ 1.560, com um X; a linha 2 ganha contorno e o rótulo “as partes não são iguais”. | Helena `apresentar` (atencao); André `repouso`; Débora `pensar` | linhas 1, 3 e 4 | explicar sem julgar e nomear a condição |
 | 5 | “No desenho: a barra do aluguel, embaixo duas peças iguais e o bloco de cento e vinte.” | detalhe | A barra “1.560” sobre duas peças iguais e o bloco “120”; o bloco sai: 1.440 ÷ 2 = 720; a peça da Débora ganha o bloco de volta: 840. | só a voz da Helena | linhas | mostrar o limite da resposta |
 | 6 | “A Débora reescreveu a linha dois: primeiro tiro os cento e vinte, depois divido por dois.” | conjunto | Débora risca a linha 2 e escreve “1.560 − 120 = 1.440; 1.440 ÷ 2 = 720.”; embaixo, 720 + 840 = 1.560 com um visto; André confere. | Helena `apresentar` (satisfeita); André `repouso`; Débora `apontar-d` | mesa | reescrever a linha |
-| 7 | “Diga em voz alta como o desenho mostra que a conta fecha, sem refazer a divisão.” | medio | A solução reescrita parada, com a barra embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 7 | “Identifique como o desenho mostra que a conta fecha, sem refazer a divisão.” | medio | A solução reescrita parada, com a barra embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução da Débora com a linha dois reescrita e a barra do aluguel embaixo, parada, enquanto quem assiste diz como conferir no desenho.
 

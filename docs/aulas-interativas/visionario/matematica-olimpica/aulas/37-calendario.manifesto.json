@@ -53,7 +53,7 @@
                   "plano": ["Até as 21h", "O que passa das 21h"],
                   "tema": "#6b4fa0",
                   "previsao": {
-                    "pergunta": "O campeonato passa das 21h por mais de 2 horas?",
+                    "pergunta": "O campeonato começa às 20h48 e dura 144 minutos sem pausa. Termina mais de duas horas depois das 21h?",
                     "opcoes": ["Mais de 2 horas", "Menos de 2 horas"]
                   },
                   "fronteira": {
@@ -152,7 +152,7 @@
                   "plano": ["Até as 18h", "O que passa das 18h"],
                   "tema": "#6b4fa0",
                   "previsao": {
-                    "pergunta": "O trajeto passa das 18h por mais, por menos ou por exatamente 3 horas?",
+                    "pergunta": "O trajeto começa às 17h42 e dura 198 minutos. Termina mais, menos ou exatamente três horas depois das 18h?",
                     "opcoes": ["Mais de 3 horas", "Menos de 3 horas", "Exatamente 3 horas"]
                   },
                   "fronteira": {

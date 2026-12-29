@@ -355,7 +355,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-21",
+                  "skillKey": "inventor-aula-02",
                   "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-03:3pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -869,7 +869,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-01",
+                  "skillKey": "inventor-aula-20",
                   "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-23:3pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -942,7 +942,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-26",
+                  "skillKey": "inventor-aula-12",
                   "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-17:4pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1748,7 +1748,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-27",
+                  "skillKey": "inventor-aula-28",
                   "problemFamilyKey": "simulado-inventor:canguru-e:treino-intermediario-12:5pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1967,7 +1967,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-07",
+                  "skillKey": "inventor-aula-01",
                   "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-06:5pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -2091,9 +2091,9 @@
           "sourceKind": "assessment-bank",
           "skillKeys": [
             "inventor-aula-01",
+            "inventor-aula-02",
             "inventor-aula-04",
             "inventor-aula-05",
-            "inventor-aula-07",
             "inventor-aula-08",
             "inventor-aula-09",
             "inventor-aula-10",
@@ -2104,10 +2104,8 @@
             "inventor-aula-17",
             "inventor-aula-18",
             "inventor-aula-19",
-            "inventor-aula-21",
+            "inventor-aula-20",
             "inventor-aula-23",
-            "inventor-aula-26",
-            "inventor-aula-27",
             "inventor-aula-28",
             "inventor-aula-31"
           ],

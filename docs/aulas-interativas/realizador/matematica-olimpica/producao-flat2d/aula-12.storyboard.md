@@ -17,7 +17,7 @@ Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, Débora, 
 | 5 | “Sobra zero, então o dia vinte e oito volta ao primeiro treino?” | detalhe | O Zappy aparece no canto do calendário, longe do dia 28, que mostra “28 = 4 · 7 + 0”. | Zappy `falando`; Helena `escuta` (curiosa); Débora `pensar` | calendário | tentar o engano comum |
 | 6 | “Boa tentativa, Zappy.” | detalhe | O sétimo bloco acende do dia 25 ao 28; o 28 ganha a cor do ombro; o 29 ganha a cor da perna, com a etiqueta “recomeça”. | Helena `apresentar` (atencao); Débora `repouso`; Zappy `pensando` | notação | explicar o engano |
 | 7 | “A condição: o bloco começa no dia um.” | detalhe | A etiqueta “o bloco começa no dia 1” sob a notação. | só a voz da Helena | notação | nomear a condição |
-| 8 | “Diga em voz alta o treino da Débora no dia quarenta, pelo resto.” | conjunto | Volta à geladeira com o calendário, a notação e o dia 28 marcado, parados. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
+| 8 | “Identifique o treino da Débora no dia quarenta, pelo resto.” | conjunto | Volta à geladeira com o calendário, a notação e o dia 28 marcado, parados. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
 
 **Voz do Zappy:** “Sobra zero, então o dia vinte e oito volta ao primeiro treino?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -48,7 +48,7 @@ Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-12-conferir · Conferir a solução: o boleto de trinta em trinta dias
 
-Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
+Duração estimada: 90 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 4 | “A linha três.” | detalhe | Ao lado da linha 3: 30 = 7 · 4 + 2; no calendário, 4 semanas se fecham e mais 2 dias levam da segunda à quarta; a linha 3 ganha contorno. | Helena `apresentar` (atencao); André `repouso`; Débora `pensar` | linhas 1, 2 e 4 | explicar sem julgar e nomear a condição |
 | 5 | “O dia da semana só se repete quando a distância é múltiplo de sete.” | detalhe | Embaixo, a etiqueta “mesmo dia da semana: distância múltipla de 7”. | só a voz da Helena | linhas | nomear o limite |
 | 6 | “A Débora reescreveu as linhas três e quatro: trinta é sete vezes quatro, mais dois; o próximo vence dois dias da semana depois, na quarta-feira.” | conjunto | Débora risca as linhas 3 e 4 e escreve “30 = 7 · 4 + 2: o próximo vence na quarta.”; André confere no calendário. | Helena `apresentar` (satisfeita); André `repouso`; Débora `apontar-d` | mesa | reescrever a linha |
-| 7 | “Diga em voz alta de quantos em quantos dias o boleto teria de vencer para cair sempre na segunda.” | medio | A solução reescrita parada, com a conta embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 7 | “Identifique de quantos em quantos dias o boleto teria de vencer para cair sempre na segunda.” | medio | A solução reescrita parada, com a conta embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução da Débora com a linha três reescrita e a conta trinta igual a sete vezes quatro mais dois, parada, enquanto quem assiste diz de quantos em quantos dias o boleto cairia sempre na segunda.
 

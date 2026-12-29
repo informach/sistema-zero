@@ -1,0 +1,314 @@
+{
+  "aula": 3,
+  "titulo": "Comparar e planejar",
+  "manifesto": "cursos/educacao-financeira/aula-3.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[curious] A banda de Dedé precisa ensaiar cinco horas antes do festival, e dois estúdios responderam. O Estúdio Norte cobra trinta e cinco reais por hora nas duas primeiras horas e vinte por hora depois disso. O Estúdio Sul cobra trinta por hora, mais uma taxa de limpeza de vinte por ensaio. Cinco horas a vinte dá cem reais, fechado! Calma, Zappy. Será que é isso? [short pause]\n\n[confident, clear, unhurried voice] Não é, porque o preço do Norte muda de regra no meio do caminho. As duas primeiras horas custam trinta e cinco cada, setenta reais, e só as três horas seguintes custam vinte, mais sessenta: o ensaio sai por cento e trinta. No Sul, cinco horas a trinta dão cento e cinquenta, e a taxa entra uma vez só: cento e setenta. Uma regra por faixas, como a do Norte, é uma função definida por partes: cada faixa tem a sua conta, e o total soma as faixas. Já a taxa por ensaio pesa mais quando o ensaio é curto, porque se divide por menos horas. E antes de comparar preço, vale conferir se o serviço é o mesmo: a mesma sala, o mesmo equipamento e o mesmo horário.\n\n[curious] Agora as impressões do cartaz do festival, cento e cinquenta folhas, com o mesmo papel e o mesmo prazo. A gráfica A cobra oitenta centavos por folha até cem folhas e cinquenta centavos só nas folhas que passarem disso. A gráfica B cobra sessenta e cinco centavos por folha, mais dez reais por pedido. Antes de separar as faixas, um palpite: qual gráfica tem o menor total? [short pause]",
+      "cena": {
+        "clipe": "olitef-visionario-fundamentos-a03-p01",
+        "aula": 3,
+        "duracaoEstimadaS": 120,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "zappy"
+        ],
+        "cenario": "estudio-ensaio",
+        "objetos": [
+          "placa-norte",
+          "placa-sul",
+          "faixas-norte",
+          "bloco-taxa",
+          "barras-estudios",
+          "cartaz-festival",
+          "cartao-grafica-a",
+          "cartao-grafica-b"
+        ],
+        "planos": [
+          {
+            "ancora": "A banda de Dedé precisa ensaiar cinco horas antes do festival",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "O Estúdio Norte cobra trinta e cinco reais por hora nas duas primeiras horas e vinte por hora depois disso",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Cinco horas a vinte dá cem reais, fechado!",
+            "plano": "médio"
+          },
+          {
+            "ancora": "porque o preço do Norte muda de regra no meio do caminho",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "é uma função definida por partes",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora as impressões do cartaz do festival, cento e cinquenta folhas",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A banda de Dedé precisa ensaiar cinco horas antes do festival",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Corredor de dois estúdios: Dedé com o baixo nas costas entre duas portas, Norte e Sul. Helena entra pela direita."
+          },
+          {
+            "ancora": "A banda de Dedé precisa ensaiar cinco horas antes do festival",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "O Estúdio Norte cobra trinta e cinco reais por hora nas duas primeiras horas e vinte por hora depois disso",
+            "alvo": "placa-norte",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "As duas placas lado a lado: Norte com 35 nas horas 1 e 2 e 20 depois; Sul com 30 por hora e taxa 20 por ensaio."
+          },
+          {
+            "ancora": "Cinco horas a vinte dá cem reais, fechado!",
+            "alvo": "faixas-norte",
+            "mecanismo": "troca de estado",
+            "detalhe": "O Zappy aparece na placa do Norte e pinta as cinco horas com a cor do 20."
+          },
+          {
+            "ancora": "Cinco horas a vinte dá cem reais, fechado!",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Cinco horas a vinte dá cem reais, fechado!",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Será que é isso?",
+            "alvo": "faixas-norte",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As cinco horas pintadas de uma cor só, paradas; o Zappy se afasta da placa. Pausa de 3 s."
+          },
+          {
+            "ancora": "Será que é isso?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "porque o preço do Norte muda de regra no meio do caminho",
+            "alvo": "faixas-norte",
+            "mecanismo": "separar e juntar",
+            "detalhe": "A faixa das cinco horas se divide: as duas primeiras voltam à cor do 35 e somam 70; as três seguintes ficam na cor do 20 e somam 60."
+          },
+          {
+            "ancora": "porque o preço do Norte muda de regra no meio do caminho",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "a taxa entra uma vez só",
+            "alvo": "barras-estudios",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "No Sul, cinco blocos de 30 e um único bloco de taxa, 20, no fim da barra; as duas barras, 130 do Norte e 170 do Sul, na mesma escala."
+          },
+          {
+            "ancora": "a taxa entra uma vez só",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "é uma função definida por partes",
+            "alvo": "faixas-norte",
+            "mecanismo": "contorno progressivo",
+            "detalhe": "Um gráfico simples do Norte: dois segmentos de reta com inclinações diferentes, emendados na hora 2."
+          },
+          {
+            "ancora": "é uma função definida por partes",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Agora as impressões do cartaz do festival, cento e cinquenta folhas",
+            "alvo": "cartao-grafica-a",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Fusão para o cartaz do festival e dois cartões: A com 0,80 até 100 e 0,50 acima; B com 0,65 por folha e 10 por pedido. Uma pilha de 150 folhas ao lado."
+          },
+          {
+            "ancora": "qual gráfica tem o menor total?",
+            "alvo": "cartao-grafica-a",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os dois cartões e a pilha parados, sem total e sem faixa pintada. Pausa de 4 s."
+          },
+          {
+            "ancora": "qual gráfica tem o menor total?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "Os cartões das gráficas A e B e a pilha de 150 folhas, sem faixa pintada e sem total.",
+        "titulo": "Comparar o que realmente se compra"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Debinha conseguiu um estágio de meio período e decidiu juntar para a matrícula do cursinho: mil e duzentos reais, daqui a cinco meses. Ela já tem trezentos e vai depositar o mesmo valor no fim de cada mês, numa conta sem rendimento. Cinco meses de estágio e a matrícula está paga. Quanto precisa guardar por mês? [short pause]\n\n[confident, clear, unhurried voice] Primeiro, o que falta: de trezentos até mil e duzentos, novecentos. Depois, em quantos depósitos: cinco, um no fim de cada mês até a matrícula. Novecentos divididos por cinco dão cento e oitenta por mês, e dá para conferir somando: trezentos, mais cinco depósitos de cento e oitenta, chegam a mil e duzentos certinho. Só que, no quarto mês, os óculos quebraram e o depósito foi para a ótica. O que já foi guardado continua lá: depois de três depósitos, ela tem oitocentos e quarenta. Faltam trezentos e sessenta, e agora resta um único depósito. Se esse valor não cabe no que ela recebe, a conta não decide sozinha: Debinha pode adiar a matrícula, procurar um cursinho mais barato ou cortar outra despesa. A matemática mostra o tamanho do problema, e a decisão leva em conta a vida real.\n\n[curious] Agora a meta do grupo: novecentos e cinquenta reais em seis meses. O grupo já tem duzentos e trinta, e os depósitos iguais entram no fim de cada mês, sem juros nem retiradas. Antes de calcular, um palpite: cento e quinze reais por mês bastam? [short pause]",
+      "cena": {
+        "clipe": "olitef-visionario-fundamentos-a03-p02",
+        "aula": 3,
+        "duracaoEstimadaS": 111,
+        "elenco": [
+          "helena",
+          "debinha-visionario"
+        ],
+        "cenario": "mesa-cursinho",
+        "objetos": [
+          "folheto-cursinho",
+          "barra-meta",
+          "blocos-deposito",
+          "oculos-quebrados",
+          "linha-meses",
+          "barra-meta-grupo"
+        ],
+        "planos": [
+          {
+            "ancora": "Debinha conseguiu um estágio de meio período e decidiu juntar para a matrícula do cursinho",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Quanto precisa guardar por mês?",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Primeiro, o que falta",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "no quarto mês, os óculos quebraram",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "agora resta um único depósito",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "A matemática mostra o tamanho do problema",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Agora a meta do grupo: novecentos e cinquenta reais em seis meses",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Debinha conseguiu um estágio de meio período e decidiu juntar para a matrícula do cursinho",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Mesa de estudos: Debinha com o crachá do estágio e o folheto do cursinho, 1.200, preso na luminária. Helena entra pela esquerda."
+          },
+          {
+            "ancora": "Debinha conseguiu um estágio de meio período e decidiu juntar para a matrícula do cursinho",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Cinco meses de estágio e a matrícula está paga.",
+            "alvo": "debinha-visionario",
+            "mecanismo": "troca de estado",
+            "detalhe": "Debinha fala, prendendo o folheto do cursinho na luminária."
+          },
+          {
+            "ancora": "Cinco meses de estágio e a matrícula está paga.",
+            "alvo": "debinha-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Quanto precisa guardar por mês?",
+            "alvo": "barra-meta",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A barra da meta de 1.200 com o trecho de 300 preenchido e cinco casas vazias abaixo. Pausa de 3 s."
+          },
+          {
+            "ancora": "Quanto precisa guardar por mês?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Primeiro, o que falta",
+            "alvo": "blocos-deposito",
+            "mecanismo": "separar e juntar",
+            "detalhe": "O trecho vazio da barra, 900, ganha um colchete; ele se divide em cinco blocos iguais de 180, um por casa."
+          },
+          {
+            "ancora": "Primeiro, o que falta",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "dá para conferir somando",
+            "alvo": "barra-meta",
+            "mecanismo": "contar",
+            "detalhe": "Os cinco blocos sobem e completam a barra até 1.200, um por vez."
+          },
+          {
+            "ancora": "dá para conferir somando",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "no quarto mês, os óculos quebraram",
+            "alvo": "oculos-quebrados",
+            "mecanismo": "troca de estado",
+            "detalhe": "Meme vetorial de 2 s: os óculos de Debinha caem e trincam; o quarto bloco sai voando para a ótica."
+          },
+          {
+            "ancora": "agora resta um único depósito",
+            "alvo": "barra-meta",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "A barra mostra 840 preenchidos; o que falta, 360, fica sobre a única casa restante, maior que as outras."
+          },
+          {
+            "ancora": "agora resta um único depósito",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A matemática mostra o tamanho do problema",
+            "alvo": "barra-meta",
+            "mecanismo": "aparecer",
+            "detalhe": "Três cartões aparecem ao lado: adiar, outro cursinho, cortar uma despesa."
+          },
+          {
+            "ancora": "Agora a meta do grupo: novecentos e cinquenta reais em seis meses",
+            "alvo": "barra-meta-grupo",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Fusão para a barra do grupo, 950, com 230 preenchidos e seis casas vazias abaixo; nenhum bloco desenhado."
+          },
+          {
+            "ancora": "cento e quinze reais por mês bastam?",
+            "alvo": "barra-meta-grupo",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A barra do grupo parada, as seis casas vazias e uma etiqueta 115 fora da barra. Pausa de 4 s."
+          },
+          {
+            "ancora": "cento e quinze reais por mês bastam?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "A barra de 950 com 230 preenchidos, as seis casas vazias e a etiqueta 115 fora da barra, sem nenhum depósito somado.",
+        "titulo": "Quanto falta e em quanto tempo?"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

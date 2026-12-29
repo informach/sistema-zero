@@ -5,11 +5,11 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja, siglas e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-inventor-fundamentos-a01-p01 · Para que existe dinheiro?
-Duração estimada: 127 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor, Zappy · Cenário: sala do clube de criação: bancada de projeto, painel de comparação e a barra do caixa
+Duração estimada: 125 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor, Zappy · Cenário: sala do clube de criação: bancada de projeto, painel de comparação e a barra do caixa
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Oi, eu sou a Helena” | médio | Abertura do curso: Helena na bancada de projeto, sobre fundo azul; atrás dela, quatro ícones aparecem um por vez, presos às palavras da fala: o cofrinho da mesada, o lanche, um carrinho de compras e a caixa do clube. | Helena `apresentar` | fundo | apresentar o curso |
+| 1 | “Oi, eu sou a Helena” | médio | Abertura do curso: Helena na bancada de projeto, sobre fundo azul; atrás dela, quatro ícones aparecem um por vez, presos às palavras da fala: o cofrinho, o lanche, um carrinho de compras e a caixa do clube. | Helena `apresentar` | fundo | apresentar o curso |
 | 2 | “Eu dou o palpite, e você confere a conta!” | médio | O Zappy entra voando e pousa na bancada, longe dos ícones, e fala. | Zappy fala; Helena sorri, de boca parada | ícones | apresentar o companheiro |
 | 3 | “Você vai prever antes de calcular” | comparação | Três desenhos entram um por vez, cada um quando é falado: um balão com ponto de interrogação (prever), duas barras lado a lado (comparar) e uma seta que volta com um visto (explicar), sem nenhum caso da atividade. | Helena `contar-dedos`, um a três | Zappy | o que o estudante vai fazer |
 | 4 | “Primeiro você assiste, e depois é você quem testa no Faça você” | médio | Os três desenhos se juntam num quadro do Faça você, sem nenhum caso da atividade. | Helena `apontar-d` para o quadro | desenhos | como as aulas funcionam |
@@ -34,7 +34,7 @@ Duração estimada: 127 s (pela fala, com 7 s de pausas) · Elenco: Helena, Ded�
 **Acervo usado:** elenco `helena`, `dede-inventor`, `debinha-inventor`, `zappy`; cenário `sala-clube`; objetos `paginas-fanzine`, `meme-ilustracao-balcao`, `etiquetas-reais`, `barra-caixa`, `cadeado-reserva`, `moeda-centavos`, `bloco-materiais`, `cartao-espiral`, `cartao-grampo`, `figurante-papeleiro`, `figurantes-clube`, `abertura-curso`, `desenho-prever`, `desenho-comparar`, `desenho-explicar`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-inventor-fundamentos-a01-p02 · O que já está na conta hoje?
-Duração estimada: 105 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha Inventor · Cenário: quarto de Debinha com o celular desenhado e o painel do extrato
+Duração estimada: 111 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha Inventor · Cenário: quarto de Debinha com o celular desenhado e o painel do extrato
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -51,11 +51,12 @@ Duração estimada: 105 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debi
 | 11 | “um pagamento agendado para amanhã” | comparação | Um cartão com um reloginho fica preso na folha de amanhã do calendário, fora da caixa. | sem gesto novo | caixa e etiqueta | o que ainda não aconteceu |
 | 12 | “Agora o extrato do clube” | superior | Extrato desenhado com cinco linhas na ordem da fala, cada uma com o seu valor e nenhuma marcada; sem saldo final. | Helena sai do quadro | linhas | nova situação |
 | 13 | “o saldo de hoje passa de cem reais?” | superior | Nenhuma linha marcada e o lugar do saldo vazio. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+| 14 | “Monte uma tiragem do fanzine sem tocar na reserva.” | médio | Na bancada, mostrar o caixa de R$ 120, a reserva separada e os cinco gastos disponíveis. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução. | Helena `apresentar` | quadro | passar a vez |
 
 **Voz da Debinha:** “Aposto que dá para gastar cento e cinquenta e dois!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** O extrato do clube com as cinco linhas e o lugar do saldo vazio; nenhuma linha marcada.
+**Último quadro:** O primeiro pedido da atividade com o caixa de R$ 120, a reserva separada e os cinco gastos disponíveis, sem resposta marcada.
 
-**Acervo usado:** elenco `helena`, `debinha-inventor`; cenário `quarto-debinha`; objetos `celular`, `caixa-conta`, `seta-pix`, `notas`, `cantina`, `predio-banco`, `etiqueta-limite`, `calendario`, `cartao-agendado`, `extrato-cinco-linhas`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `debinha-inventor`; cenário `quarto-debinha`; objetos `primeiro-desafio-01`, `celular`, `caixa-conta`, `seta-pix`, `notas`, `cantina`, `predio-banco`, `etiqueta-limite`, `calendario`, `cartao-agendado`, `extrato-cinco-linhas`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).

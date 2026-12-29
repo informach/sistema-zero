@@ -19,7 +19,7 @@ Duração estimada: 117 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 7 | “Três caminhos: somar os quilômetros de todas as ordens; ir sempre à entrega mais perto; ou escolher a rua com menos trânsito.” | medio | Na área Caminhos, três cartões: “Somar todas as ordens”; “Sempre a mais perto”; “Rua com menos trânsito”. | só a voz da Helena | situação | mostrar os caminhos |
 | 8 | “Qual caminho garante a menor, e por quê?” | medio | Nada se mexe; a área Razão, vazia, pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 9 | “O primeiro: com três entregas há só seis ordens, e somar todas garante a menor.” | medio | Na área Razão: as seis ordens em lista, com a menor marcada; no segundo cartão, “a última pode ficar longe”; no terceiro, “outra pergunta”. | Helena `apontar-d` (satisfeita) | caminhos | justificar o caminho |
-| 10 | “Explique em voz alta por que a lista da horta pode parar quando o lado menor passaria do maior.” | conjunto | Volta à lista da horta e ao quadro de decisão, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 10 | “Explique do seu jeito por que a lista da horta pode parar quando o lado menor passaria do maior.” | conjunto | Volta à lista da horta e ao quadro de decisão, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** a lista dos retângulos da horta e o quadro de decisão com as entregas, parados, enquanto quem assiste explica por que a lista pode parar.
 

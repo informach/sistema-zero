@@ -1,0 +1,312 @@
+{
+  "aula": 14,
+  "titulo": "Ler situações e continuar a preparação",
+  "manifesto": "cursos/educacao-financeira/aula-14.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] Dedé achou o fone que queria em duas lojas. Na primeira, cento e cinquenta reais, mais vinte de frete. Na segunda, cento e trinta, com entrega grátis e um asterisco: a compra exige assinar o clube da loja por pelo menos dois meses, a vinte e cinco por mês. Cento e trinta com entrega grátis, essa é a minha loja. O preço da vitrine é o preço da compra? [short pause]\n\n[confident, clear, unhurried voice] Não é. O custo mínimo junta tudo o que é obrigatório: na segunda loja, cento e trinta mais duas mensalidades, cento e oitenta, contra cento e setenta da primeira. E, se ele esquecer de cancelar, a assinatura continua cobrando. Aí chega uma mensagem: cinquenta reais de desconto, é só responder com o código que chegou por SMS. Pare aí. Um código de acesso pode autorizar operações na sua conta, como uma senha, e nenhuma loja ou banco pede esse código por mensagem. Não mande o código e não clique no link. Para saber se a promoção existe, procure a loja pelo site ou pelo aplicativo oficial, digitando o endereço você mesmo. E, se o código já foi enviado, conte a um adulto de confiança e avise a instituição pelos canais oficiais na hora, porque quanto mais cedo, melhor.\n\n[curious] Agora duas ofertas. A cobra duzentos e sessenta reais, mais dezoito de frete. B cobra duzentos e quarenta, com entrega, mas exige pelo menos três mensalidades de catorze. E chega uma mensagem que promete trinta reais de desconto em troca de um código de acesso. Antes de montar o custo mínimo de B, um palpite: qual oferta confirmada custa menos? [short pause]",
+      "cena": {
+        "clipe": "olitef-visionario-fundamentos-a14-p01",
+        "aula": 14,
+        "duracaoEstimadaS": 123,
+        "elenco": [
+          "helena",
+          "dede-visionario"
+        ],
+        "cenario": "quarto-dede-compra",
+        "objetos": [
+          "duas-lojas",
+          "asterisco-clube",
+          "barras-custo-minimo",
+          "mensagem-codigo",
+          "escudo-codigo",
+          "passos-se-enviou",
+          "ofertas-caso"
+        ],
+        "planos": [
+          {
+            "ancora": "Dedé achou o fone que queria em duas lojas",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "a compra exige assinar o clube da loja por pelo menos dois meses",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Cento e trinta com entrega grátis, essa é a minha loja.",
+            "plano": "médio"
+          },
+          {
+            "ancora": "O custo mínimo junta tudo o que é obrigatório",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Aí chega uma mensagem",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Não mande o código e não clique no link",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "se o código já foi enviado",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora duas ofertas",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Dedé achou o fone que queria em duas lojas",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto de Dedé: o notebook com duas lojas desenhadas, sem marca, lado a lado. Helena entra pela direita."
+          },
+          {
+            "ancora": "Dedé achou o fone que queria em duas lojas",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "a compra exige assinar o clube da loja por pelo menos dois meses",
+            "alvo": "asterisco-clube",
+            "mecanismo": "troca de estado",
+            "detalhe": "O asterisco da segunda loja cresce e mostra o clube: dois meses de 25."
+          },
+          {
+            "ancora": "Cento e trinta com entrega grátis, essa é a minha loja.",
+            "alvo": "dede-visionario",
+            "mecanismo": "troca de estado",
+            "detalhe": "Dedé fala, com o dedo na segunda loja; o asterisco continua aberto."
+          },
+          {
+            "ancora": "Cento e trinta com entrega grátis, essa é a minha loja.",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "O preço da vitrine é o preço da compra?",
+            "alvo": "duas-lojas",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As duas lojas paradas, o asterisco aberto. Pausa de 3 s."
+          },
+          {
+            "ancora": "O preço da vitrine é o preço da compra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O custo mínimo junta tudo o que é obrigatório",
+            "alvo": "barras-custo-minimo",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Duas barras na mesma escala: 150 + 20 = 170 e 130 + 25 + 25 = 180."
+          },
+          {
+            "ancora": "O custo mínimo junta tudo o que é obrigatório",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Aí chega uma mensagem",
+            "alvo": "mensagem-codigo",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma mensagem desenhada, sem link legível nem número real, promete 50 de desconto em troca do código do SMS."
+          },
+          {
+            "ancora": "Não mande o código e não clique no link",
+            "alvo": "escudo-codigo",
+            "mecanismo": "troca de estado",
+            "detalhe": "A mensagem é interrompida por um escudo; um caminho alternativo leva ao site oficial digitado à mão."
+          },
+          {
+            "ancora": "Não mande o código e não clique no link",
+            "alvo": "helena",
+            "pose": "palma"
+          },
+          {
+            "ancora": "se o código já foi enviado",
+            "alvo": "passos-se-enviou",
+            "mecanismo": "aparecer",
+            "detalhe": "Dois passos em ícones: falar com um adulto de confiança e avisar a instituição pelo canal oficial, com um relógio de agora."
+          },
+          {
+            "ancora": "se o código já foi enviado",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Agora duas ofertas",
+            "alvo": "ofertas-caso",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para as ofertas do caso: A com 260 e frete 18; B com 240 entregue e três mensalidades de 14; a mensagem de 30 de desconto num canto, com o escudo. As barras ficam vazias."
+          },
+          {
+            "ancora": "qual oferta confirmada custa menos?",
+            "alvo": "ofertas-caso",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As duas ofertas paradas e as barras vazias. Pausa de 4 s."
+          },
+          {
+            "ancora": "qual oferta confirmada custa menos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "As ofertas A e B com os seus dados, a mensagem barrada pelo escudo e as duas barras vazias, sem total.",
+        "titulo": "Ofertas, pressão e proteção dos dados"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Debinha está se preparando para a OLITEF com questões antigas. Numa delas, mil reais viram mil quatrocentos e quarenta em dois anos, a uma taxa composta anual constante, e a questão pede a taxa anual. Antes de qualquer conta, ela sublinha a pergunta: o que se quer é a taxa de um ano, e não a do período inteiro. Na prova não há calculadora, então vale procurar um caminho com números redondos.\n\n[confident, clear, unhurried voice] O saldo final dividido pelo inicial dá o fator do período inteiro, um vírgula quarenta e quatro. Que número multiplicado por ele mesmo dá esse fator? Um vírgula dois, porque um vírgula dois vezes um vírgula dois é um vírgula quarenta e quatro. A taxa anual é de vinte por cento. Uma alternativa dizia vinte e dois por cento, a metade dos quarenta e quatro do período inteiro: é o engano de quem divide como se os juros fossem simples. Como você confere sem fazer a mesma conta de novo? Boa pergunta, Zappy! Pense num jeito antes de seguir. [short pause] Um caminho é reconstruir o saldo ano a ano: mil a vinte por cento vão a mil e duzentos, e mil e duzentos a vinte por cento vão a mil quatrocentos e quarenta. Bateu. Ler a pergunta, achar a unidade e o prazo e conferir por outro caminho são passos que servem para qualquer questão.\n\n[curious] Agora a questão da atividade: quinhentos reais passam a seiscentos e cinco em dois anos completos, a uma taxa composta anual constante, sem custos nem novos depósitos. A pergunta pede a taxa anual. Antes de testar fatores, um palpite: qual taxa anual reproduz esse saldo? [short pause]",
+      "cena": {
+        "clipe": "olitef-visionario-fundamentos-a14-p02",
+        "aula": 14,
+        "duracaoEstimadaS": 126,
+        "elenco": [
+          "helena",
+          "debinha-visionario",
+          "zappy"
+        ],
+        "cenario": "mesa-prova",
+        "objetos": [
+          "cartao-questao",
+          "regua-fator",
+          "alternativas",
+          "linha-dois-anos",
+          "cartao-questao-caso"
+        ],
+        "planos": [
+          {
+            "ancora": "Debinha está se preparando para a OLITEF",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "ela sublinha a pergunta",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "O saldo final dividido pelo inicial dá o fator do período inteiro",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Como você confere sem fazer a mesma conta de novo?",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Um caminho é reconstruir o saldo ano a ano",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Debinha está se preparando para a OLITEF",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Mesa de estudos: Debinha com o cartão de uma questão antiga e um lápis; nenhuma calculadora na mesa. Helena entra pela esquerda."
+          },
+          {
+            "ancora": "Debinha está se preparando para a OLITEF",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "ela sublinha a pergunta",
+            "alvo": "cartao-questao",
+            "mecanismo": "contorno progressivo",
+            "detalhe": "No cartão, a palavra anual ganha um sublinhado; dois anos ganha um círculo."
+          },
+          {
+            "ancora": "O saldo final dividido pelo inicial dá o fator do período inteiro",
+            "alvo": "regua-fator",
+            "mecanismo": "separar e juntar",
+            "detalhe": "Régua: 1.440 sobre 1.000 dá 1,44; ao lado, um quadrado de lado 1,2 com área 1,44."
+          },
+          {
+            "ancora": "O saldo final dividido pelo inicial dá o fator do período inteiro",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "é o engano de quem divide como se os juros fossem simples",
+            "alvo": "alternativas",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "As alternativas 20% e 22% lado a lado; a 22% ganha a etiqueta metade de 44."
+          },
+          {
+            "ancora": "é o engano de quem divide como se os juros fossem simples",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Como você confere sem fazer a mesma conta de novo?",
+            "alvo": "cartao-questao",
+            "mecanismo": "aparecer",
+            "detalhe": "O Zappy pousa no canto do cartão, longe das alternativas, com um ponto de interrogação."
+          },
+          {
+            "ancora": "Como você confere sem fazer a mesma conta de novo?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Como você confere sem fazer a mesma conta de novo?",
+            "alvo": "helena",
+            "pose": "escuta"
+          },
+          {
+            "ancora": "Pense num jeito antes de seguir.",
+            "alvo": "cartao-questao",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O cartão e as alternativas parados; o Zappy fica imóvel. Pausa de 3 s."
+          },
+          {
+            "ancora": "Pense num jeito antes de seguir.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Um caminho é reconstruir o saldo ano a ano",
+            "alvo": "linha-dois-anos",
+            "mecanismo": "trajeto",
+            "detalhe": "Linha de dois anos: 1.000, depois 1.200, depois 1.440, com um visto no fim."
+          },
+          {
+            "ancora": "Um caminho é reconstruir o saldo ano a ano",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Agora a questão da atividade",
+            "alvo": "cartao-questao-caso",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para o cartão do caso: 500 vira 605 em dois anos, taxa composta anual; as três alternativas embaixo, sem marcação."
+          },
+          {
+            "ancora": "qual taxa anual reproduz esse saldo?",
+            "alvo": "cartao-questao-caso",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O cartão parado, as alternativas sem marcação e a régua vazia. Pausa de 4 s."
+          },
+          {
+            "ancora": "qual taxa anual reproduz esse saldo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "O cartão do caso com 500 e 605 em dois anos e as três alternativas sem marcação, com a régua do fator vazia.",
+        "titulo": "Como pensar e conferir suas respostas"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

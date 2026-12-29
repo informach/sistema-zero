@@ -440,18 +440,18 @@
       "points": 5
     },
     {
-      "prompt": "Júlio comprou uma ação por R$ 40, recebeu R$ 3 de dividendo e vendeu a ação por R$ 38. Sem custos, qual foi o resultado?",
-      "options": ["Ganhou R$ 3.", "Ganhou R$ 1.", "Ganhou R$ 41.", "Perdeu R$ 5.", "Perdeu R$ 2."],
-      "correctAnswer": "Ganhou R$ 1.",
-      "explanation": "Entraram 38 + 3 = R$ 41. A ação custou R$ 40. O ganho foi de 41 − 40 = R$ 1.",
+      "prompt": "Júlio comprou uma ação por R$ 60, recebeu R$ 4 de dividendo e vendeu a ação por R$ 58. Sem custos, qual foi o resultado?",
+      "options": ["Ganhou R$ 4.", "Ganhou R$ 2.", "Ganhou R$ 62.", "Perdeu R$ 6.", "Perdeu R$ 2."],
+      "correctAnswer": "Ganhou R$ 2.",
+      "explanation": "Entraram 58 + 4 = R$ 62. A ação custou R$ 60. O ganho foi de 62 − 60 = R$ 2.",
       "responseType": "choice",
       "tema": "Ação e dividendo",
       "missao": 23,
       "feedbackByChoice": {
-        "Ganhou R$ 3.": "R$ 3 é só o dividendo. A venda foi por R$ 2 a menos que a compra.",
-        "Ganhou R$ 41.": "R$ 41 é tudo o que entrou. Falta tirar os R$ 40 da compra.",
-        "Perdeu R$ 2.": "Você comparou só os preços, 40 e 38. Faltou o dividendo de R$ 3.",
-        "Perdeu R$ 5.": "Você tirou o dividendo. Dividendo é dinheiro que entra."
+        "Ganhou R$ 4.": "R$ 4 é só o dividendo. A venda foi por R$ 2 a menos que a compra.",
+        "Ganhou R$ 62.": "R$ 62 é tudo o que entrou. Falta tirar os R$ 60 da compra.",
+        "Perdeu R$ 2.": "Você comparou só os preços, 60 e 58. Faltou o dividendo de R$ 4.",
+        "Perdeu R$ 6.": "Você tirou o dividendo. Dividendo é dinheiro que entra."
       },
       "key": "olitef-inventor-simulado-autoral-v3-q19",
       "family": "avaliacao-reservada-inventor-v3-19",

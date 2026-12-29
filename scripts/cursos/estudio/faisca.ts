@@ -72,6 +72,10 @@ export function margemDeEdicao(e: Entry) {
   return isSpark(e) ||
     e.faixa === 'explorador' ||
     e.faixa === 'construtor' ||
+    e.faixa === 'inventor' ||
+    (e.faixa === 'realizador' && e.papel === 'aluno') ||
+    e.curso === 'computacao-visionario' ||
+    e.curso === 'computacao-arquiteto' ||
     CURSOS_DA_CENA_VIVA.includes(e.curso)
     ? 1.5
     : 0

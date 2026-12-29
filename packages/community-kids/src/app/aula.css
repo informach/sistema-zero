@@ -356,8 +356,14 @@ body:has(.kz-internet--aula) .kz-internet:not(.kz-internet--aula) {
   box-shadow: 0 0 0 5px var(--sz-card);
   stroke-width: 2.6;
 }
+/* O desenho ocupa 46% da área interna do botão da proposta (1px 6px de respiro). */
+[data-band="explorador"] .sz-lesson-video-slot .kz-aula-reproduzir__icone {
+  padding: calc(var(--kz-lado-reproduzir) * 0.27 + 0.46px)
+    calc(var(--kz-lado-reproduzir) * 0.27 + 2.76px);
+}
 .kids-aula:has(.kz-aula-alto > .kz-estrelas) .sz-lesson-video-slot .kz-aula-reproduzir__icone {
   --kz-lado-reproduzir: 6.5rem;
+  padding: 1.75rem;
   top: 50%;
   box-shadow: 0 0 0 6px var(--sz-card);
 }
@@ -382,6 +388,9 @@ body:has(.kz-internet--aula) .kz-internet:not(.kz-internet--aula) {
     --kz-lado: 1.875rem;
     width: var(--kz-lado);
     height: var(--kz-lado);
+  }
+  .kids-aula:has(.kz-aula-alto > .kz-estrelas) .sz-lesson-nav-help > .kz-ladrilho {
+    box-shadow: inset 0 -3px 0 var(--kz-ajuda-degrau);
   }
 }
 @media (width >= 80rem) {
@@ -824,6 +833,7 @@ aside#kids-lesson-outline:not([aria-hidden="true"]) {
 .kz-minhas-aulas__avaliar .kz-ladrilho {
   --kz-lado: 1.625rem;
   background: transparent;
+  box-shadow: none;
   color: inherit;
 }
 .kz-minhas-aulas__avaliar > .kz-botao .kz-ladrilho svg {

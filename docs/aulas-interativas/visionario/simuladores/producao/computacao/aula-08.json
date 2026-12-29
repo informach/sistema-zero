@@ -1,0 +1,437 @@
+{
+  "aula": 8,
+  "titulo": "O que a planilha esconde",
+  "manifesto": "cursos/computacao/aula-8.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] O professor pôs numa planilha as notas do simulado de três turmas, e a Debinha quer a média da dela, o segundo A. O primeiro passo é uma consulta: filtrar as linhas do segundo A. Lá estão 70, 80, uma célula vazia e 90. A célula vazia é do Dedé, que faltou. [curious] A fórmula usada contou o vazio como zero, e a média despencou. [playful] Minha turma não foi tão mal assim! [interested, animated voice] Contando o zero, quanto dá a média? Pode responder falando ou escrever no caderno da atividade. [short pause] [pleased, lively voice] 60: a soma é 240, dividida por 4. [engaging, energetic, conversational voice] Só que o Dedé não tirou zero. Ele não fez a prova. Sem a falta, são três notas, e 240 dividido por 3 dá 80. O número que divide, o denominador, é quantas medidas existem de verdade. [thoughtful] Por que a média sem a falta também precisa dizer que só três pessoas fizeram a prova? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai consultar as leituras da horta.",
+      "cena": {
+        "clipe": "computacao-visionario-a08-p01",
+        "aula": 8,
+        "titulo": "Uma pergunta aos dados",
+        "duracaoEstimadaS": 69,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "cenario": "sala-de-aula",
+        "objetos": [
+          "planilha-do-simulado",
+          "filtro-da-turma",
+          "notas-do-segundo-a",
+          "celula-vazia",
+          "media-com-zero",
+          "media-sem-a-falta",
+          "denominador",
+          "leituras-da-horta"
+        ],
+        "planos": [
+          {
+            "ancora": "O professor pôs numa planilha as notas do simulado de três turmas,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "O primeiro passo é uma consulta:",
+            "plano": "detalhe",
+            "alvo": "filtro-da-turma"
+          },
+          {
+            "ancora": "Lá estão 70, 80, uma célula vazia e 90.",
+            "plano": "detalhe",
+            "alvo": "notas-do-segundo-a"
+          },
+          {
+            "ancora": "A célula vazia é do Dedé, que faltou.",
+            "plano": "detalhe",
+            "alvo": "celula-vazia"
+          },
+          {
+            "ancora": "Minha turma não foi tão mal assim!",
+            "plano": "proximo",
+            "alvo": "debinha-visionario"
+          },
+          {
+            "ancora": "Contando o zero, quanto dá a média?",
+            "plano": "detalhe",
+            "alvo": "media-com-zero"
+          },
+          {
+            "ancora": "60: a soma é 240, dividida por 4.",
+            "plano": "detalhe",
+            "alvo": "media-com-zero"
+          },
+          {
+            "ancora": "Ele não fez a prova.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "O número que divide, o denominador,",
+            "plano": "detalhe",
+            "alvo": "denominador"
+          },
+          {
+            "ancora": "Por que a média sem a falta também precisa dizer que só três pessoas fizeram a prova?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O professor pôs numa planilha as notas do simulado de três turmas,",
+            "alvo": "planilha-do-simulado",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de aula: a Debinha na carteira com o notebook aberto numa planilha de três turmas, em linhas cinza; o Dedé na carteira de trás"
+          },
+          {
+            "ancora": "O professor pôs numa planilha as notas do simulado de três turmas,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O professor pôs numa planilha as notas do simulado de três turmas,",
+            "alvo": "debinha-visionario",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "O professor pôs numa planilha as notas do simulado de três turmas,",
+            "alvo": "dede-visionario",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "O primeiro passo é uma consulta:",
+            "alvo": "filtro-da-turma",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "Um funil de filtro desce sobre a planilha; só as linhas do segundo A atravessam, e as outras ficam esmaecidas"
+          },
+          {
+            "ancora": "O primeiro passo é uma consulta:",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Lá estão 70, 80, uma célula vazia e 90.",
+            "alvo": "notas-do-segundo-a",
+            "mecanismo": "contar",
+            "detalhe": "Quatro células acendem uma a uma: 70, 80, uma vazia com borda tracejada e 90"
+          },
+          {
+            "ancora": "Lá estão 70, 80, uma célula vazia e 90.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A célula vazia é do Dedé, que faltou.",
+            "alvo": "celula-vazia",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado da célula vazia, um ícone de carteira desocupada; o Dedé, na carteira de trás, encolhe os ombros"
+          },
+          {
+            "ancora": "A célula vazia é do Dedé, que faltou.",
+            "alvo": "dede-visionario",
+            "pose": "surpresa",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "Minha turma não foi tão mal assim!",
+            "alvo": "debinha-visionario",
+            "pose": "falando",
+            "expressao": "duvida",
+            "tom": "[thoughtful]"
+          },
+          {
+            "ancora": "Contando o zero, quanto dá a média? Pode responder falando ou escrever no caderno da atividade.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Contando o zero, quanto dá a média?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "60: a soma é 240, dividida por 4.",
+            "alvo": "media-com-zero",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado das células, a conta 240 dividido por 4 e o resultado 60, na mesma escala das notas"
+          },
+          {
+            "ancora": "60: a soma é 240, dividida por 4.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "60: a soma é 240, dividida por 4.",
+            "alvo": "debinha-visionario",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Ele não fez a prova.",
+            "alvo": "media-sem-a-falta",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "O 0 cinza some e a célula volta a ficar vazia, tracejada; ao lado, a conta 240 dividido por 3 dá 80, ao lado da conta anterior"
+          },
+          {
+            "ancora": "Ele não fez a prova.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "O número que divide, o denominador,",
+            "alvo": "denominador",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Um contorno marca o 4 e o 3 embaixo das duas contas, com a etiqueta \"denominador\""
+          },
+          {
+            "ancora": "O número que divide, o denominador,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Por que a média sem a falta também precisa dizer que só três pessoas fizeram a prova?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "leituras-da-horta",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, uma tabela de leituras da horta com manhã e tarde, e os números escondidos"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "as duas contas lado a lado e a célula vazia e, ao fundo, a tabela de leituras da horta com os números escondidos; Helena em escuta"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[curious] A Debinha anotou a taxa de acerto dela nos simulados de Matemática: em março, 40%; em abril, 55%; em maio, 50%. Só que a planilha ordenou pela nota, e os meses ficaram embaralhados no gráfico. [engaging, energetic, conversational voice] Para ver uma trajetória, o eixo segue o calendário, e cada ponto, um mês, se liga ao seguinte. Isso é uma série no tempo. Uma tabela mostra o valor exato de cada mês; a linha mostra o caminho, e um mês sozinho é só uma fotografia. [interested, animated voice] De março a maio, quanto a taxa mudou? Pode responder falando ou escrever no caderno da atividade. [short pause] [pleased, lively voice] Subiu 10 pontos percentuais, de 40 para 50, mesmo com a queda em maio. [thoughtful] Por que dizer que subiu 10 pontos é diferente de dizer que subiu 10%? [short pause]\n\n[engaging, energetic, conversational voice] Na fila da feira, o tempo de espera passou de dez para doze minutos. Se as colunas começam no nove, uma delas parece três vezes mais alta. Vou conferir o eixo antes de publicar.\n\n[upbeat, encouraging voice] Agora é a sua vez: calcule a média das leituras válidas e, depois, mostre a evolução da umidade por dia.",
+      "cena": {
+        "clipe": "computacao-visionario-a08-p02",
+        "aula": 8,
+        "titulo": "Tendência ou fotografia?",
+        "duracaoEstimadaS": 78,
+        "elenco": [
+          "helena",
+          "debinha-visionario"
+        ],
+        "cenario": "quarto-da-debinha",
+        "objetos": [
+          "taxas-de-acerto",
+          "meses-embaralhados",
+          "eixo-do-calendario",
+          "serie-no-tempo",
+          "variacao-em-pontos",
+          "pontos-e-porcento",
+          "serie-da-horta",
+          "computador-vi-0-8-3"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha anotou a taxa de acerto dela nos simulados de Matemática:",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "em março, 40%; em abril, 55%; em maio, 50%.",
+            "plano": "detalhe",
+            "alvo": "taxas-de-acerto"
+          },
+          {
+            "ancora": "os meses ficaram embaralhados no gráfico.",
+            "plano": "detalhe",
+            "alvo": "meses-embaralhados"
+          },
+          {
+            "ancora": "o eixo segue o calendário,",
+            "plano": "detalhe",
+            "alvo": "eixo-do-calendario"
+          },
+          {
+            "ancora": "Isso é uma série no tempo.",
+            "plano": "detalhe",
+            "alvo": "serie-no-tempo"
+          },
+          {
+            "ancora": "De março a maio, quanto a taxa mudou?",
+            "plano": "detalhe",
+            "alvo": "variacao-em-pontos"
+          },
+          {
+            "ancora": "Subiu 10 pontos percentuais,",
+            "plano": "detalhe",
+            "alvo": "variacao-em-pontos"
+          },
+          {
+            "ancora": "Por que dizer que subiu 10 pontos é diferente de dizer que subiu 10%?",
+            "plano": "comparacao"
+          },
+          {
+            "alvo": "computador-vi-0-8-3",
+            "ancora": "Na fila da feira, o tempo de espera passou de dez para doze minutos",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha anotou a taxa de acerto dela nos simulados de Matemática:",
+            "alvo": "taxas-de-acerto",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha: ela na escrivaninha, com o calendário de simulados na parede e o notebook aberto"
+          },
+          {
+            "ancora": "A Debinha anotou a taxa de acerto dela nos simulados de Matemática:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha anotou a taxa de acerto dela nos simulados de Matemática:",
+            "alvo": "debinha-visionario",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "em março, 40%; em abril, 55%; em maio, 50%.",
+            "alvo": "taxas-de-acerto",
+            "mecanismo": "contar",
+            "detalhe": "Três cartões de mês acendem um a um, com a taxa embaixo: março 40, abril 55, maio 50"
+          },
+          {
+            "ancora": "em março, 40%; em abril, 55%; em maio, 50%.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "os meses ficaram embaralhados no gráfico.",
+            "alvo": "meses-embaralhados",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "No gráfico do notebook, os cartões aparecem na ordem abril, maio, março, do maior para o menor; a Debinha franze a testa"
+          },
+          {
+            "ancora": "os meses ficaram embaralhados no gráfico.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "o eixo segue o calendário,",
+            "alvo": "eixo-do-calendario",
+            "mecanismo": "mover",
+            "detalhe": "Os cartões deslizam para um eixo horizontal de calendário, na ordem março, abril, maio"
+          },
+          {
+            "ancora": "o eixo segue o calendário,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Isso é uma série no tempo.",
+            "alvo": "serie-no-tempo",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Uma linha liga os três pontos da esquerda para a direita, subindo e depois descendo um pouco; ao lado, a mesma informação numa tabela de três linhas"
+          },
+          {
+            "ancora": "Isso é uma série no tempo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "De março a maio, quanto a taxa mudou? Pode responder falando ou escrever no caderno da atividade.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "De março a maio, quanto a taxa mudou?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Subiu 10 pontos percentuais,",
+            "alvo": "variacao-em-pontos",
+            "mecanismo": "aparecer",
+            "detalhe": "Entre as pontas aparece uma seta com \"+10 pontos\"; o vale de maio continua visível na linha"
+          },
+          {
+            "ancora": "Subiu 10 pontos percentuais,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Subiu 10 pontos percentuais,",
+            "alvo": "debinha-visionario",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Por que dizer que subiu 10 pontos é diferente de dizer que subiu 10%?",
+            "alvo": "pontos-e-porcento",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Lado a lado, as etiquetas \"+10 pontos\" e \"+10%\", cada uma ao lado da mesma série; nenhuma é marcada"
+          },
+          {
+            "ancora": "Por que dizer que subiu 10 pontos é diferente de dizer que subiu 10%?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "alvo": "computador-vi-0-8-3",
+            "ancora": "Na fila da feira, o tempo de espera passou de dez para doze minutos",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Planilha no computador do Visionário. Usar Registrar versão. Variar o controle do exemplo. Mostrar a segunda medida e a comparação em Minhas versões. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "serie-da-horta",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, a tabela de leituras da horta e um eixo de dias vazio"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "as etiquetas de pontos e de porcentagem lado a lado e, ao fundo, a tabela da horta e um eixo de dias vazio; Helena em escuta"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

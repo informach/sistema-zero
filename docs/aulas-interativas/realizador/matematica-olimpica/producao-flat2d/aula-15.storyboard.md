@@ -18,7 +18,7 @@ Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André, 
 | 6 | “Uma decisão da Débora: o vale-alimentação dela é de setecentos e vinte reais.” | detalhe | O quadro de decisão aparece com as três áreas fixas; em Situação: “vale R$ 720; 1/4 na 1ª semana; metade do que sobra na 2ª”. | Helena `apontar-d` (atencao); André `repouso`; Débora `pensar` | barra | apresentar a situação |
 | 7 | “Três caminhos: tirar um quarto e depois metade do que restou; somar um quarto e meio, três quartos do vale; ou esperar o saldo do aplicativo.” | detalhe | Em Caminhos: “1/4, depois metade do que restou”; “1/4 + 1/2 = 3/4 do vale”; “Esperar o saldo do aplicativo”. **pausa de 3 s** | Helena `escuta` (curiosa); André `repouso`; Débora `pensar` | tudo | escolher o caminho |
 | 8 | “O primeiro.” | detalhe | O primeiro caminho ganha contorno; em Razão: “depois da 1ª semana, o inteiro é o que sobrou”. | Helena `apresentar` (satisfeita); André `repouso`; Débora `repouso` | caminhos | dar a razão |
-| 9 | “Calcule em voz alta quanto sobra do vale para o resto do mês.” | medio | O quadro de decisão completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 9 | “Calcule no seu ritmo quanto sobra do vale para o resto do mês.” | medio | O quadro de decisão completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão com o vale-alimentação, os três caminhos e a razão, parado, enquanto quem assiste calcula o que sobraria do vale.
 
@@ -46,7 +46,7 @@ Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, André, D
 
 ## Clipe video-15-conferir · Conferir a solução: de quem é a metade
 
-Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
+Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 4 | “A linha dois.” | detalhe | A linha 2 ganha contorno; ao lado, a barra de 270: um terço cinza (90), o resto de 180 com “novo inteiro”, metade dele cinza (90), e sobra 90. | Helena `apresentar` (atencao); André `pensar`; Débora `repouso` | linhas | explicar sem julgar e nomear a condição |
 | 5 | “Somar frações só faz sentido quando elas são do mesmo inteiro.” | detalhe | Embaixo das linhas: “somar frações: só do mesmo inteiro”; “fica 270 · 2/3 · 1/2 = 270/3”. | só a voz da Helena | linhas | dizer o limite |
 | 6 | “O André reescreveu as linhas dois e três: depois da entrega, o inteiro é o restante; falta um terço da conta, noventa reais.” | conjunto | André risca as linhas 2 e 3 e escreve “O inteiro passa a ser o restante.” e “Falta 270/3 = 90.”; Débora confere. | Helena `apresentar` (satisfeita); André `apontar-d`; Débora `repouso` | caixa | reescrever com a condição |
-| 7 | “Diga em voz alta quanto faltaria se a segunda parcela fosse um terço do restante, e não a metade.” | medio | A solução reescrita parada, com a barra ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 7 | “Identifique quanto faltaria se a segunda parcela fosse um terço do restante, e não a metade.” | medio | A solução reescrita parada, com a barra ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução do André com as linhas dois e três reescritas e a barra da conta ao lado, enquanto quem assiste calcula o que faltaria com a segunda parcela de um terço.
 

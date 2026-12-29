@@ -335,7 +335,7 @@ test('só com toques: sem meta, a calculadora no apoio, Ler em partes com o Ouvi
   expect(p.tem('A regra dos 72')).toBe(true)
 })
 
-test('Educação Financeira usa a consulta da área e reserva a correção para depois da entrega', async () => {
+test('Educação Financeira mantém a prova sem calculadora nem consulta e reserva a correção para depois da entrega', async () => {
   const manifesto = ActivityManifestSchema.parse(
     JSON.parse(
       readFileSync(
@@ -366,9 +366,9 @@ test('Educação Financeira usa a consulta da área e reserva a correção para 
   expect(p.tem('O que pede')).toBe(true)
   // Sem figura nesta questão, as partes só se fecham.
   await p.tocar('Fechar as partes')
-  await p.tocar('Calculadora e consulta')
-  expect(p.tem('Poder de compra')).toBe(true)
-  expect(p.tem('Triângulo retângulo')).toBe(false)
+  expect(p.tem('Calculadora e consulta')).toBe(false)
+  expect(p.tem('Consulta')).toBe(false)
+  expect(p.tem('Poder de compra')).toBe(false)
 
   const entregue = tentativaDoSimulado(publicacao, { respostas: [answerId] })
   let buscouQuestaoAberta = false
@@ -382,6 +382,7 @@ test('Educação Financeira usa a consulta da área e reserva a correção para 
   expect(resultado.tem('3 de 74 pontos')).toBe(true)
   expect(buscouQuestaoAberta).toBe(false)
   await resultado.tocar('Ver a correção')
+  expect(resultado.tem('Rever na aula 14')).toBe(true)
   await resultado.tocar('Anterior')
   expect(resultado.tem(explanation)).toBe(true)
 })

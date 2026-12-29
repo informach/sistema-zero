@@ -1,0 +1,482 @@
+{
+  "aula": 12,
+  "titulo": "Contagem em etapas e por casos",
+  "manifesto": "cursos/matematica-olimpica/12-contagem-casos.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O grêmio vai montar o moletom da formatura. O Dedé tem seis cores de moletom e sete frases para estampar. [curious] Quantos moletons diferentes dá para montar? [short pause] [engaging, energetic, conversational voice] Ele montou uma tabela, uma linha para cada cor e uma coluna para cada frase. Cada cor forma uma linha da tabela, e nenhum par se repete. [confident, clear, unhurried voice] São m linhas de n casas: m vezes n pares. O m é o número de cores, e o n, o de frases. Aqui, seis vezes sete, quarenta e dois. [thoughtful] E se o vinho não combina com a frase dourada? Sai só aquela casa: quarenta e um. Contar todos e tirar o que não vale é contar pelo complementar. No quadro de fronteira, a afirmação: duas escolhas seguidas dão sempre o número da primeira vezes o da segunda. A cor e a frase confirmam. [engaging, energetic, conversational voice] Mas uma frase na frente e outra nas costas, sem repetir, não dão sete vezes sete: depois da primeira, a das costas só tem seis opções. [pleased, lively voice] A condição: contar as opções da segunda escolha depois de feita a primeira, e esse número ser o mesmo para toda primeira escolha. [upbeat, encouraging voice] Diga ou escreva: com oito frases, quantas escolhas de frase na frente e frase nas costas, sem repetir, existem? [short pause]",
+      "cena": {
+        "clipe": "video-12-ideia",
+        "aula": 12,
+        "titulo": "O moletom da formatura, linha por linha",
+        "duracaoEstimadaS": 92,
+        "elenco": [
+          "helena",
+          "dede-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario"
+        },
+        "cenario": "mural-do-gremio-visionario",
+        "objetos": [
+          "moletom-da-turma",
+          "tabela-de-pares",
+          "notacao-m-vezes-n",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "O grêmio vai montar o moletom da formatura.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Quantos moletons diferentes dá para montar?",
+            "plano": "detalhe",
+            "alvo": "tabela-de-pares"
+          },
+          {
+            "ancora": "No quadro de fronteira, a afirmação: duas escolhas seguidas dão sempre o número da primeira vezes o da segunda.",
+            "plano": "medio",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "Mas uma frase na frente e outra nas costas, sem repetir, não dão sete vezes sete: depois da primeira, a das costas só tem seis opções.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "Diga ou escreva: com oito frases, quantas escolhas de frase na frente e frase nas costas, sem repetir, existem?",
+            "plano": "conjunto",
+            "alvo": "quadro-de-fronteira"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O grêmio vai montar o moletom da formatura.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do grêmio; Dedé diante da mesa com seis amostras de cor e sete cartões de frase. Helena à esquerda."
+          },
+          {
+            "ancora": "O grêmio vai montar o moletom da formatura.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O grêmio vai montar o moletom da formatura.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quantos moletons diferentes dá para montar?",
+            "alvo": "tabela-de-pares",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As seis cores numa coluna e as sete frases numa linha, sem nada no meio."
+          },
+          {
+            "ancora": "Quantos moletons diferentes dá para montar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantos moletons diferentes dá para montar?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Ele montou uma tabela, uma linha para cada cor e uma coluna para cada frase.",
+            "alvo": "tabela-de-pares",
+            "mecanismo": "contar",
+            "detalhe": "A tabela se preenche linha a linha: seis linhas de sete casas, cada casa com um moletom em miniatura."
+          },
+          {
+            "ancora": "São m linhas de n casas: m vezes n pares.",
+            "alvo": "notacao-m-vezes-n",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da tabela: m · n; sob o m, “cores”; sob o n, “frases”; ao lado, 6 · 7 = 42."
+          },
+          {
+            "ancora": "E se o vinho não combina com a frase dourada?",
+            "alvo": "tabela-de-pares",
+            "mecanismo": "troca-estado",
+            "detalhe": "A casa do vinho com a frase dourada ganha um X e um cadeado; a conta vira 42 − 1 = 41."
+          },
+          {
+            "ancora": "No quadro de fronteira, a afirmação: duas escolhas seguidas dão sempre o número da primeira vezes o da segunda.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira aparece ao lado da tabela; Afirmação: “Duas escolhas seguidas: primeira × segunda.”; Casos: “cor e frase: 6 · 7”, com um visto."
+          },
+          {
+            "ancora": "No quadro de fronteira, a afirmação: duas escolhas seguidas dão sempre o número da primeira vezes o da segunda.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro de fronteira, a afirmação: duas escolhas seguidas dão sempre o número da primeira vezes o da segunda.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Mas uma frase na frente e outra nas costas, sem repetir, não dão sete vezes sete: depois da primeira, a das costas só tem seis opções.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Casos, embaixo: “frente e costas sem repetir: 7 · 7”, riscado, e 7 · 6 ao lado."
+          },
+          {
+            "ancora": "A condição: contar as opções da segunda escolha depois de feita a primeira, e esse número ser o mesmo para toda primeira escolha.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Condição: “a 2ª tem o mesmo número de opções depois de qualquer 1ª”."
+          },
+          {
+            "ancora": "Diga ou escreva: com oito frases, quantas escolhas de frase na frente e frase nas costas, sem repetir, existem?",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Volta à tabela e ao quadro de fronteira, parados."
+          },
+          {
+            "ancora": "Diga ou escreva: com oito frases, quantas escolhas de frase na frente e frase nas costas, sem repetir, existem?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga ou escreva: com oito frases, quantas escolhas de frase na frente e frase nas costas, sem repetir, existem?",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de fronteira com a afirmação, a cor e a frase que confirmam, a frente e as costas sem repetir que derrubam e a condição, parado, enquanto quem assiste conta para oito frases"
+      },
+      "bloco": "video-12-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A escola montou as monitorias do simulado: oito monitores e cinco horários. Dois encontros não podem acontecer, porque o monitor tem aula naquela hora. [engaging, energetic, conversational voice] A Debinha somou linha por linha: seis linhas cheias de cinco e duas linhas de quatro. Trinta mais oito, trinta e oito encontros. O Dedé contou a tabela toda e tirou os proibidos: oito vezes cinco, quarenta, menos dois, trinta e oito. [confident, clear, unhurried voice] Em símbolos, m vezes n menos k: m monitores, n horários e k encontros proibidos, cada um contado uma vez. [curious] Qual dos dois métodos serve melhor numa tabela de cem por cem com três proibidos? [short pause] [pleased, lively voice] A soma por linhas mostra onde estão os proibidos, mas cresce com a tabela. O total menos os proibidos vale para qualquer tabela, desde que cada proibido seja um par diferente. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: todos os pares, tirar o proibido e contar. [engaging, energetic, conversational voice] Três símbolos, a lua, a gota e o raio, e três molduras. O raio no círculo tem o cadeado. [curious] Antes de testar: três símbolos, três molduras e um par proibido. Passa de sete pares? [short pause] [upbeat, encouraging voice] Marque os pares permitidos.",
+      "cena": {
+        "clipe": "video-12-ideia-1",
+        "aula": 12,
+        "titulo": "Monitorias: somar linhas ou tirar o que falta",
+        "duracaoEstimadaS": 84,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-ensino-medio",
+        "objetos": [
+          "quadro-de-monitorias",
+          "soma-por-linhas",
+          "notacao-mn-menos-k",
+          "cartao-do-plano",
+          "tabela-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "A escola montou as monitorias do simulado: oito monitores e cinco horários.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha somou linha por linha: seis linhas cheias de cinco e duas linhas de quatro.",
+            "plano": "comparacao",
+            "alvo": "soma-por-linhas"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Três símbolos, a lua, a gota e o raio, e três molduras.",
+            "plano": "conjunto",
+            "alvo": "tabela-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A escola montou as monitorias do simulado: oito monitores e cinco horários.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do Ensino Médio; no quadro branco, a tabela das monitorias, oito linhas de monitores e cinco colunas de horários, duas casas com cadeado; Dedé e Debinha de uniforme diante do quadro. Helena à esquerda."
+          },
+          {
+            "ancora": "A escola montou as monitorias do simulado: oito monitores e cinco horários.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A escola montou as monitorias do simulado: oito monitores e cinco horários.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A escola montou as monitorias do simulado: oito monitores e cinco horários.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha somou linha por linha: seis linhas cheias de cinco e duas linhas de quatro.",
+            "alvo": "soma-por-linhas",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, a soma da Debinha: ao lado de cada linha, 5 ou 4; embaixo, 6 · 5 + 2 · 4 = 38."
+          },
+          {
+            "ancora": "O Dedé contou a tabela toda e tirou os proibidos: oito vezes cinco, quarenta, menos dois, trinta e oito.",
+            "alvo": "notacao-mn-menos-k",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: 8 · 5 = 40 e 40 − 2 = 38; as duas casas com cadeado piscam."
+          },
+          {
+            "ancora": "Em símbolos, m vezes n menos k: m monitores, n horários e k encontros proibidos, cada um contado uma vez.",
+            "alvo": "notacao-mn-menos-k",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da conta do Dedé: m · n − k; sob o m, “monitores”; sob o n, “horários”; sob o k, “proibidos, cada um uma vez”."
+          },
+          {
+            "ancora": "Qual dos dois métodos serve melhor numa tabela de cem por cem com três proibidos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual dos dois métodos serve melhor numa tabela de cem por cem com três proibidos?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Qual dos dois métodos serve melhor numa tabela de cem por cem com três proibidos?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A soma por linhas mostra onde estão os proibidos, mas cresce com a tabela.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da soma, “mostra onde”; embaixo da conta, “qualquer tabela”; entre as duas, “cada proibido, um par diferente”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 12; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Todos os pares”, “Tirar o proibido”, “Contar”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Três símbolos, a lua, a gota e o raio, e três molduras.",
+            "alvo": "tabela-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a tabela vazia, com a lua, a gota e o raio nas linhas, o círculo, o losango e o hexágono nas colunas e o cadeado na casa do raio com o círculo."
+          },
+          {
+            "ancora": "Três símbolos, a lua, a gota e o raio, e três molduras.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de testar: três símbolos, três molduras e um par proibido.",
+            "alvo": "tabela-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma casa se preenche."
+          },
+          {
+            "ancora": "Antes de testar: três símbolos, três molduras e um par proibido. Passa de sete pares?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a tabela vazia do jogo, com a lua, a gota e o raio, três molduras e a casa do cadeado, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-12-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na bancada de projeto, a Debinha programa um sorteio de senhas: números de três algarismos diferentes, terminados em algarismo par. [confident, clear, unhurried voice] Etapa por etapa, multiplico as opções e pronto, sem caso especial. [engaging, energetic, conversational voice] Ela escreveu a contagem em linhas. Linha um: o último algarismo é par, cinco opções. Linha dois: o primeiro não pode ser zero nem repetir o último, oito opções. Linha três: o do meio não repete os outros dois, oito opções. Linha quatro: cinco vezes oito vezes oito, trezentos e vinte, sempre. [curious] Que último algarismo derruba a linha dois? [short pause] [reassuring, encouraging voice] O zero. Se o número termina em zero, o primeiro só não pode ser zero, e tem nove opções, não oito. A linha dois supôs, sem dizer, que o último nunca é zero. Quando as opções de uma etapa dependem da escolha de outra, a conta se divide em casos. [pleased, lively voice] A Debinha reescreveu em dois casos: terminado em zero, nove vezes oito; terminado em dois, quatro, seis ou oito, quatro vezes oito vezes oito. [upbeat, encouraging voice] Some os dois casos falando ou por escrito e diga por que agora a contagem vale. [short pause]",
+      "cena": {
+        "clipe": "video-12-conferir",
+        "aula": 12,
+        "titulo": "Prova ou contraexemplo: a primeira casa nunca muda",
+        "duracaoEstimadaS": 81,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "casas-de-algarismos",
+          "prova-em-linhas",
+          "divisao-em-casos"
+        ],
+        "planos": [
+          {
+            "ancora": "Na bancada de projeto, a Debinha programa um sorteio de senhas: números de três algarismos diferentes, terminados em algarismo par.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela escreveu a contagem em linhas.",
+            "plano": "detalhe",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "A Debinha reescreveu em dois casos: terminado em zero, nove vezes oito; terminado em dois, quatro, seis ou oito, quatro vezes oito vezes oito.",
+            "plano": "conjunto",
+            "alvo": "divisao-em-casos"
+          },
+          {
+            "ancora": "Some os dois casos falando ou por escrito e diga por que agora a contagem vale.",
+            "plano": "medio",
+            "alvo": "prova-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na bancada de projeto, a Debinha programa um sorteio de senhas: números de três algarismos diferentes, terminados em algarismo par.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada de projeto; Debinha diante do notebook com três casas vazias de algarismo; Dedé ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "Na bancada de projeto, a Debinha programa um sorteio de senhas: números de três algarismos diferentes, terminados em algarismo par.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na bancada de projeto, a Debinha programa um sorteio de senhas: números de três algarismos diferentes, terminados em algarismo par.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na bancada de projeto, a Debinha programa um sorteio de senhas: números de três algarismos diferentes, terminados em algarismo par.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Etapa por etapa, multiplico as opções e pronto, sem caso especial.",
+            "alvo": "debinha-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Etapa por etapa, multiplico as opções e pronto, sem caso especial.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Etapa por etapa, multiplico as opções e pronto, sem caso especial.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ela escreveu a contagem em linhas.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Prova em linhas numeradas, uma de cada vez: 1. “Último: par, 5 opções.” 2. “Primeiro: nem 0 nem o último, 8 opções.” 3. “Meio: 8 opções.” 4. “5 · 8 · 8 = 320.”"
+          },
+          {
+            "ancora": "Que último algarismo derruba a linha dois?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que último algarismo derruba a linha dois?",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Que último algarismo derruba a linha dois?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O zero.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Nas casas, o 0 entra na unidade; na centena, os nove algarismos de 1 a 9 acendem; a linha 2 ganha contorno."
+          },
+          {
+            "ancora": "A linha dois supôs, sem dizer, que o último nunca é zero.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado da linha 2, o rótulo “supôs: o último não é 0”; embaixo, “a etapa depende de outra: dividir em casos”."
+          },
+          {
+            "ancora": "A Debinha reescreveu em dois casos: terminado em zero, nove vezes oito; terminado em dois, quatro, seis ou oito, quatro vezes oito vezes oito.",
+            "alvo": "divisao-em-casos",
+            "mecanismo": "troca-estado",
+            "detalhe": "Debinha risca as linhas 2 e 4 e escreve dois casos: “termina em 0: 9 · 8” e “termina em 2, 4, 6 ou 8: 4 · 8 · 8”; Dedé confere."
+          },
+          {
+            "ancora": "A Debinha reescreveu em dois casos: terminado em zero, nove vezes oito; terminado em dois, quatro, seis ou oito, quatro vezes oito vezes oito.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Debinha reescreveu em dois casos: terminado em zero, nove vezes oito; terminado em dois, quatro, seis ou oito, quatro vezes oito vezes oito.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "A Debinha reescreveu em dois casos: terminado em zero, nove vezes oito; terminado em dois, quatro, seis ou oito, quatro vezes oito vezes oito.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Some os dois casos falando ou por escrito e diga por que agora a contagem vale.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Some os dois casos falando ou por escrito e diga por que agora a contagem vale.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Some os dois casos falando ou por escrito e diga por que agora a contagem vale.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a contagem da Debinha separada em dois casos, enquanto quem assiste soma os dois falando ou por escrito"
+      },
+      "bloco": "video-12-conferir"
+    }
+  ]
+}

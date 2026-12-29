@@ -1,12 +1,12 @@
 # Aula 42 · Somar linhas, colunas e diagonais sem tentar às cegas
 
-Achar a soma de cada linha de um quadrado mágico 3 × 3 somando todos os números e repartindo pelas três linhas, provar que ela é três vezes o número do centro e completar a grade a partir de uma linha com uma casa só vazia, sem tentar às cegas. · Faça você: Qual é a soma de cada linha? Siga o plano: primeiro some todos, de 11 a 19. Previsão antes de começar: Os números vão de 11 a 19. A soma de cada linha passa de 40? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora os números vão de 26 a 34. Quanto soma cada linha? Use o teclado. · Plano do jogo: Somar todos · Repartir em 3 · Completar · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Achar a soma de cada linha de um quadrado mágico 3 × 3 somando todos os números e repartindo pelas três linhas, provar que ela é três vezes o número do centro e completar a grade a partir de uma linha com uma casa só vazia, sem tentar às cegas. · Faça você: Qual é a soma de cada linha? Siga o plano: primeiro some todos, de 11 a 19. Previsão antes de começar: Distribua os números de 11 a 19 sem repetir, em três linhas de mesma soma. A soma de cada linha passa de 40? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora os números vão de 26 a 34. Quanto soma cada linha? Use o teclado. · Plano do jogo: Somar todos · Repartir em 3 · Completar · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/42-quadrados-magicos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-42-ideia · A soma antes do primeiro número
 
-Duração estimada: 122 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

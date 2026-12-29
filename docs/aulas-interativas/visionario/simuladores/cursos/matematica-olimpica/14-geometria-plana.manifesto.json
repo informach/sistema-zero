@@ -1,0 +1,473 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-14-geometria-plana",
+  "title": "Relações geométricas que explicam a figura",
+  "blocks": [
+    {
+      "key": "video-14-ideia",
+      "plannedVideo": "Título: O tablado de oito lados\n\nFala integral e direção visual no roteiro 14-geometria-plana.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-14-ideia-1",
+      "plannedVideo": "Título: Um lado a mais\n\nFala integral e direção visual no roteiro 14-geometria-plana.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Geometria no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNa geometria, imagine caminhar pela borda de um quadrado. Em cada canto, viro um quarto de volta. Vou mudar o número de lados e observar o giro externo.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nVou encostar vértices de polígonos regulares. Se a soma dos ângulos aqui for menor que uma volta, fica uma abertura. Se passar, as peças se sobrepõem. Teste também o que muda na área e no perímetro quando o lado dobra."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Resolva os dois casos e faça as experiências no computador. Compare o resultado antes de concluir.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: de um canto saem n menos três diagonais e n menos dois triângulos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Qual é a soma dos ângulos deste polígono? Trace as diagonais do canto amarelo.",
+                "hints": [
+                  "Do canto amarelo, toque nos cantos que não são vizinhos.",
+                  "Conte os triângulos pintados antes de pensar na soma."
+                ],
+                "config": {
+                  "mechanic": "aula_con_diagonais",
+                  "momento": 1,
+                  "lados": 15,
+                  "lacunas": [
+                    {
+                      "caixas": 2,
+                      "max": 2
+                    },
+                    {
+                      "caixas": 4,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "Quantos triângulos saem de um canto do polígono de 15 lados?",
+                    "opcoes": ["15, um por lado", "Menos de 15", "Mais de 15"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Para achar a soma dos ângulos, basta contar triângulos e fazer vezes 180.",
+                    "casos": ["Diagonais de um canto só", "Todas as diagonais", "Um círculo"],
+                    "pergunta": "Para a conta dos triângulos dar a soma, o que precisa valer?",
+                    "condicoes": [
+                      "Os triângulos não se sobrepõem e os cantos deles são cantos do polígono.",
+                      "O polígono tem um número ímpar de lados.",
+                      "Os triângulos têm o mesmo tamanho."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_diagonais",
+                  "registro": [
+                    {
+                      "certo": 13,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "12 são as diagonais. Conte os triângulos pintados."
+                        },
+                        {
+                          "valor": 15,
+                          "fala": "15 são os lados. Conte os triângulos pintados."
+                        }
+                      ],
+                      "outro": "Conte os triângulos pintados."
+                    },
+                    {
+                      "certo": 2340,
+                      "erros": [
+                        {
+                          "valor": 2700,
+                          "fala": "15 × 180 conta um triângulo por lado. Use os triângulos que você contou."
+                        },
+                        {
+                          "valor": 2160,
+                          "fala": "Isso dá 12 triângulos: 12 são as diagonais. Use os triângulos."
+                        }
+                      ],
+                      "outro": "Confira a conta: 180 é 100 + 80. Multiplique cada parte pelos triângulos e some."
+                    }
+                  ],
+                  "explanation": "Isso! 13 triângulos de 180°: 13 × 180 = 2340°.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "Os triângulos encostam canto com canto do polígono: 13 × 180. Este caso só confirma.",
+                      "Aparecem muitos triângulos, e os cantos de muitos ficam no meio: a conta passa da soma. A afirmação cai!",
+                      "O círculo não tem lados nem cantos: nem testa a afirmação."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 13 triângulos de 180°: 13 × 180 = 2340°.",
+                      "15 é ímpar, e com todas as diagonais a conta passa da soma.",
+                      "Do canto amarelo, os 13 triângulos têm tamanhos diferentes, e a conta vale."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Compare o encontro de três pentágonos e três hexágonos. Qual deixa uma abertura? Por quê?"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: cada lado a mais cola um triângulo, cento e oitenta graus a mais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 16 lados. Trace as diagonais do canto amarelo.",
+                "hints": ["Trace todas as diagonais do canto amarelo. Cada triângulo tem 180°."],
+                "config": {
+                  "mechanic": "aula_con_diagonais",
+                  "momento": 2,
+                  "lados": 16,
+                  "lacunas": [
+                    {
+                      "caixas": 4,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "De 15 para 16 lados. A soma dos ângulos...",
+                    "opcoes": ["Cresce 180°", "Cresce 360°", "Não muda"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Dando a volta num polígono, as viradas nos cantos somam sempre 360°.",
+                    "casos": [
+                      "Polígono regular de 16 lados",
+                      "Seta: cantos de 30°, 30°, 60° e 240°",
+                      "Um círculo"
+                    ],
+                    "pergunta": "Para as viradas somarem 360°, como precisa ser o polígono?",
+                    "condicoes": [
+                      "Com um número par de lados.",
+                      "Sem canto para dentro: em todo canto se vira para o mesmo lado.",
+                      "Com os ângulos internos somando (n − 2) × 180°."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_diagonais",
+                  "registro": [
+                    {
+                      "certo": 2520,
+                      "erros": [
+                        {
+                          "valor": 2880,
+                          "fala": "16 × 180 conta um por lado. De um canto saem menos triângulos."
+                        },
+                        {
+                          "valor": 2340,
+                          "fala": "Isso dá 13 triângulos: são as diagonais, e é a soma do de 15 lados. Conte os triângulos pintados."
+                        }
+                      ],
+                      "outro": "Conte os triângulos pintados. Cada um tem 180°."
+                    }
+                  ],
+                  "explanation": "Isso! 14 triângulos de 180°: 2520°. E as 16 viradas: 16 × 180 − 2520 = 360°.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "16 viradas de 22,5°: 360°. Este caso só confirma.",
+                      "No canto de 240° se vira para o outro lado: 150 + 150 + 120 + 60 = 480°. A afirmação cai!",
+                      "O círculo não tem cantos para virar: nem testa a afirmação."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "A seta tem 4 lados, par, e as viradas somam 480°.",
+                      "Isso! 14 triângulos de 180°: 2520°. E as 16 viradas: 16 × 180 − 2520 = 360°.",
+                      "A seta também soma 360° por dentro, e as viradas dão 480°."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Uma volta completa",
+              "rever": "Na volta completa, some apenas os giros externos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Registre um polígono regular com menos de doze lados. Aumente o número de lados e compare o giro em cada vértice.",
+                "hints": ["Na volta completa, some apenas os giros externos."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "vi-2-14-3",
+                  "band": "visionario",
+                  "title": "Uma volta completa",
+                  "goal": "Registre um polígono regular com menos de doze lados. Aumente o número de lados e compare o giro em cada vértice.",
+                  "help": "Na volta completa, some apenas os giros externos.",
+                  "apps": ["Geometria"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Com mais lados, o giro externo de cada vértice...",
+                      "choices": ["Diminui", "Aumenta"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Primeira medida",
+                      "app": "Geometria",
+                      "say": "Registre um polígono regular com menos de doze lados. Use Registrar versão.",
+                      "tip": "Na volta completa, some apenas os giros externos.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste de comparação",
+                      "app": "Geometria",
+                      "say": "Aumente o número de lados e compare o giro em cada vértice. Registre a nova versão.",
+                      "tip": "Na volta completa, some apenas os giros externos.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar a diferença",
+                      "app": "Geometria",
+                      "say": "Abra Minhas versões. Compare os resultados, escolha ou escreva uma explicação e use Salvar explicação.",
+                      "tip": "Na volta completa, some apenas os giros externos.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Responda à pergunta com base nas duas versões.",
+                      "tip": "Na volta completa, some apenas os giros externos.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "poligono",
+                  "comparacaoOrientada": true
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "vi-2-14-3",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "Na volta completa, some apenas os giros externos."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Compare as versões e salve sua explicação."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Diminui"],
+                      "hint": "Na volta completa, some apenas os giros externos."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[[[5,4],[11,4],[7,9]],5,\"poligono\"]"],
+                    ["investigar", "[[[5,4],[11,4],[7,9]],9,\"poligono\"]"],
+                    ["revisarLab", "V1 → V2 · Diminui"],
+                    ["campo:fim", "Diminui"]
+                  ],
+                  "explanation": "Diminui. Na volta completa, some apenas os giros externos."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "O piso sem lacunas",
+              "rever": "Uma volta tem 360 graus. Compare a soma com essa medida.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Troque os pentágonos por hexágonos regulares. Faça três peças encontrarem-se sem deixar espaço.",
+                "hints": ["Uma volta tem 360 graus. Compare a soma com essa medida."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "vi-2-14-4",
+                  "band": "visionario",
+                  "title": "O piso sem lacunas",
+                  "goal": "Troque os pentágonos por hexágonos regulares. Faça três peças encontrarem-se sem deixar espaço.",
+                  "help": "Uma volta tem 360 graus. Compare a soma com essa medida.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Ao dobrar o lado mantendo a forma, o que ocorre?",
+                      "choices": [
+                        "A área quadruplica e o perímetro dobra",
+                        "A área e o perímetro dobram"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Uma volta tem 360 graus. Compare a soma com essa medida.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Troque os pentágonos por hexágonos regulares. Faça três peças encontrarem-se sem deixar espaço. Salve a revisão.",
+                      "tip": "Uma volta tem 360 graus. Compare a soma com essa medida.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Ao dobrar o lado mantendo a forma, o que ocorre?",
+                      "tip": "Uma volta tem 360 graus. Compare a soma com essa medida.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "piso"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "vi-2-14-4",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Uma volta tem 360 graus. Compare a soma com essa medida."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["A área quadruplica e o perímetro dobra"],
+                      "hint": "Uma volta tem 360 graus. Compare a soma com essa medida."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[5,3,2],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[6,3,2],\"texto\":\"\"}"],
+                    ["campo:fim", "A área quadruplica e o perímetro dobra"]
+                  ],
+                  "explanation": "A área quadruplica e o perímetro dobra. Uma volta tem 360 graus. Compare a soma com essa medida."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-14-conferir",
+      "plannedVideo": "Título: Prova ou contraexemplo: todo polígono regular ladrilha?\n\nFala integral e direção visual no roteiro 14-geometria-plana.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O tablado de oito lados",
+      "objective": "Decompor um polígono convexo em triângulos a partir de um vértice, escrever a soma dos ângulos internos como n menos dois vezes cento e oitenta graus, provar que cada lado a mais acrescenta cento e oitenta graus e dizer as hipóteses de que essa decomposição precisa.",
+      "intent": "explanation",
+      "blockKeys": ["video-14-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-14-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Um lado a mais",
+      "objective": "Decompor um polígono convexo em triângulos a partir de um vértice, escrever a soma dos ângulos internos como n menos dois vezes cento e oitenta graus, provar que cada lado a mais acrescenta cento e oitenta graus e dizer as hipóteses de que essa decomposição precisa.",
+      "intent": "explanation",
+      "blockKeys": ["video-14-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-14-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Decompor um polígono convexo em triângulos a partir de um vértice, escrever a soma dos ângulos internos como n menos dois vezes cento e oitenta graus, provar que cada lado a mais acrescenta cento e oitenta graus e dizer as hipóteses de que essa decomposição precisa.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Prova ou contraexemplo: todo polígono regular ladrilha?",
+      "objective": "Decompor um polígono convexo em triângulos a partir de um vértice, escrever a soma dos ângulos internos como n menos dois vezes cento e oitenta graus, provar que cada lado a mais acrescenta cento e oitenta graus e dizer as hipóteses de que essa decomposição precisa.",
+      "intent": "explanation",
+      "blockKeys": ["video-14-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-14-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-14-ideia-2",
+    "video-14-ideia-3",
+    "video-14-ideia-4",
+    "video-14-ideia-5"
+  ]
+}

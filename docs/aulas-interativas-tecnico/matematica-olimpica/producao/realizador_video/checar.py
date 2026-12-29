@@ -8,8 +8,7 @@
 Roda antes do `gerar_conteudo.py --faixa realizador`; o `conferir.py` da pasta `producao-flat2d/` confere depois
 os arquivos gerados. No Windows, com `PYTHONIOENCODING=utf-8`. Aqui:
 1. cada aula tem objetivo e 3 clipes (aulas 1 a 47) ou 2 (aulas 48 a 68); o último segmento é o convite certo
-   (“Agora clique em Próxima parte.”, “Para descobrir, clique em Próxima parte.” no clipe que vem antes do jogo,
-   “Quando terminar, clique em Concluir aula.” no clipe “Conferir a solução”, que fecha a aula);
+   (síntese, convite à prática e, quando houver, revisão do argumento);
 2. a âncora de cada linha está no trecho, há no mínimo duas pausas por clipe, a última linha é uma pausa e o
    clipe cabe em MAXIMO_S segundos estimados (uma ideia por clipe; mais VOZ_S com as vozes e ABERTURA_S na abertura
    do curso);
@@ -168,12 +167,17 @@ def catalogo():
     return {int(k): v for k, v in json.loads(saida.stdout).items()}
 
 
-def convite_esperado(numero, indice, total):
-    if indice == total - 1:
-        return 'Quando terminar, clique em Concluir aula.' if numero <= 47 else 'Para descobrir, clique em Próxima parte.'
+def conferir_fecho(segmento, indice):
+    texto = segmento['texto'].strip()
+    if segmento['linha'] is not None or not texto.endswith(('.', '?')):
+        return False
+    if re.search(r'clique|próxima parte|concluir aula|em voz alta', texto, re.I):
+        return False
     if indice == 1:
-        return 'Para descobrir, clique em Próxima parte.'
-    return 'Agora clique em Próxima parte.'
+        return texto in ('Teste sua previsão na atividade.', 'Compare sua ideia com o resultado.', 'Faça o teste e confira.', 'Experimente e revise sua previsão.', 'Confira sua hipótese na prática.')
+    if indice == 2:
+        return texto in ('Confira se a condição vale.', 'Volte ao motivo da escolha.', 'Que detalhe decidiu o caso?', 'Confira o argumento, linha por linha.', 'Guarde o critério que usou.')
+    return 3 <= len(texto.split()) <= 14
 
 
 def frases_do_rever(rever):
@@ -221,9 +225,8 @@ def conferir(aulas, jogo, com_core=True):
                 erros.append(f'{nome}: {segundos} s estimados; o máximo deste clipe é {teto} s (uma ideia por clipe)')
             # 1. convite
             ultimo = c['segmentos'][-1]
-            esperado = convite_esperado(n, i, len(clipes))
-            if ultimo['linha'] is not None or ultimo['texto'] != esperado:
-                erros.append(f'{nome}: o último segmento precisa ser X(..., "{esperado}")')
+            if not conferir_fecho(ultimo, i):
+                erros.append(f'{nome}: reveja a síntese, o convite à prática ou o fecho da revisão')
             # 2. pausas
             pausas = [l for l in linhas if l['pausaS']]
             if len(pausas) < 2:

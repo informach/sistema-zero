@@ -20,7 +20,7 @@ Duração estimada: 116 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 8 | “Três caminhos: somar doze e cinco; somar os quadrados e tirar a raiz; ou ver o preço do metro do piso.” | detalhe | Na área Caminhos, três cartões: “12 + 5 = 17 m”, “12² + 5² e a raiz”, “Preço do metro do piso”. | só a voz da Helena | situação | mostrar os caminhos |
 | 9 | “Qual caminho responde, e por quê?” | detalhe | Os três cartões parados; a área Razão vazia, tracejada. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | decidir |
 | 10 | “Os quadrados: chão e parede formam ângulo reto, e a rampa é a hipotenusa.” | detalhe | Na área Razão: “ângulo reto: a rampa é a hipotenusa”; embaixo, 144 + 25 = 169 = 13²; o cartão “12 + 5” ganha o rótulo “caminho que dobra no canto”. | Helena `apresentar` (satisfeita); André `repouso` | caminhos | justificar a escolha |
-| 11 | “Diga em voz alta: num triângulo retângulo de lados seis, oito e dez, qual é a hipotenusa?” | medio | Volta ao quadro de decisão completo, parado, com o triângulo do canto ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 11 | “Pense no seguinte: num triângulo retângulo de lados seis, oito e dez, qual é a hipotenusa?” | medio | Volta ao quadro de decisão completo, parado, com o triângulo do canto ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão da rampa, com os três caminhos e a razão, parado, enquanto quem assiste diz a hipotenusa do triângulo seis, oito e dez.
 
@@ -49,7 +49,7 @@ Duração estimada: 111 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-37-conferir · Conferir a solução: a cerca do lote
 
-Duração estimada: 106 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 105 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ Duração estimada: 106 s (pela fala, com as pausas) · Elenco: Helena, André, 
 | 5 | “A linha três usa a relação dos quadrados, que só vale com ângulo reto.” | detalhe | O esquadro encostado no canto não encaixa; a linha 3 ganha contorno e o rótulo “só com ângulo reto”; a cerca do fundo ganha a seta “mais que 13 m”. | Helena `apresentar` (atencao); André `pensar`; Débora `repouso` | linhas 1, 2 e 4 | explicar sem julgar e nomear a condição |
 | 6 | “O limite da resposta: sem o ângulo reto, os dois lados não bastam para a conta desta aula.” | detalhe | Embaixo das linhas, “sem ângulo reto: medir no local”. | só a voz da Helena | linhas | nomear o limite |
 | 7 | “O André reescreveu a linha três: conferir o canto com o esquadro; só se for reto, a cerca tem treze metros.” | conjunto | André risca a linha 3 e escreve “Conferir o canto: só se for reto, 13 m. Não é: medir antes de comprar.”; Débora confere. | Helena `apresentar` (satisfeita); André `apontar-d`; Débora `repouso` | escrivaninha | reescrever com a condição |
-| 8 | “Diga em voz alta: com o canto mais fechado que reto, a cerca do fundo fica maior ou menor que treze metros?” | medio | A solução reescrita parada, com a planta do lote ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 8 | “Pense no seguinte: com o canto mais fechado que reto, a cerca do fundo fica maior ou menor que treze metros?” | medio | A solução reescrita parada, com a planta do lote ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Voz do André:** “É só fazer Pitágoras e comprar a tela certinha, sem ir medir.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

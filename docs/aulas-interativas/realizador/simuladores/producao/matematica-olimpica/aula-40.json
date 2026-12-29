@@ -1,0 +1,526 @@
+{
+  "aula": 40,
+  "titulo": "Estrutura algébrica para economizar contas",
+  "manifesto": "cursos/matematica-olimpica/40-polinomios.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No cursinho, o André chegou a uma questão de polinômios: qual é o resto da divisão de x ao quadrado mais três x mais um por x menos dois? [confident, clear, unhurried voice] Se faz tempo que você não divide números: dezessete dividido por cinco dá três e sobra dois. Dezessete é cinco vezes três, mais dois: o resto é o que sobra. Com polinômios: P de x é igual a x menos dois, vezes Q de x, mais r. P é o polinômio, x menos dois, o divisor, Q, o quociente, e r, o resto. [pleased, lively voice] Troque x por dois. Onde o divisor zera, a parcela com o quociente some e sobra o resto: P de dois é igual a r. Vale para divisor da forma x menos um número. [confident, clear, unhurried voice] Na questão: quatro mais seis mais um, onze, sem fazer a divisão. [thoughtful] No quadro, uma decisão do simulado: qual é o resto de x ao cubo menos x mais cinco por x mais um? [engaging, energetic, conversational voice] Três caminhos: trocar x por menos um; trocar x por um, o número que aparece no divisor; ou calcular P de zero. [curious] Qual caminho dá o resto, e por quê? [short pause] [pleased, lively voice] Trocar x por menos um: ali x mais um vale zero, e a parcela com o quociente some. Em x igual a um, o divisor vale dois e nada some. O resto é cinco. [upbeat, encouraging voice] Explique do seu jeito por que o resto da divisão de qualquer polinômio por x menos dois é o valor dele em dois. [short pause] Use a estrutura da expressão.",
+      "cena": {
+        "clipe": "video-40-ideia",
+        "aula": 40,
+        "titulo": "O resto sem dividir",
+        "duracaoEstimadaS": 111,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre"
+        },
+        "cenario": "sala-do-cursinho",
+        "objetos": [
+          "divisao-de-numeros",
+          "notacao-p-de-x",
+          "tabela-de-valores",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "No cursinho, o André chegou a uma questão de polinômios: qual é o resto da divisão de x ao quadrado mais três x mais um por x menos dois?",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Se faz tempo que você não divide números: dezessete dividido por cinco dá três e sobra dois.",
+            "plano": "detalhe",
+            "alvo": "divisao-de-numeros"
+          },
+          {
+            "ancora": "Explique do seu jeito por que o resto da divisão de qualquer polinômio por x menos dois é o valor dele em dois.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No cursinho, o André chegou a uma questão de polinômios: qual é o resto da divisão de x ao quadrado mais três x mais um por x menos dois?",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do cursinho; André na carteira com a apostila aberta; no quadro branco, “resto de x² + 3x + 1 por x − 2?”. Helena à esquerda."
+          },
+          {
+            "ancora": "No cursinho, o André chegou a uma questão de polinômios: qual é o resto da divisão de x ao quadrado mais três x mais um por x menos dois?",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No cursinho, o André chegou a uma questão de polinômios: qual é o resto da divisão de x ao quadrado mais três x mais um por x menos dois?",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Se faz tempo que você não divide números: dezessete dividido por cinco dá três e sobra dois.",
+            "alvo": "divisao-de-numeros",
+            "mecanismo": "aparecer",
+            "detalhe": "No quadro: 17 = 5 · 3 + 2, com “resto” sob o 2."
+          },
+          {
+            "ancora": "Com polinômios: P de x é igual a x menos dois, vezes Q de x, mais r.",
+            "alvo": "notacao-p-de-x",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: P(x) = (x − 2) · Q(x) + r; sob cada parte, o nome: “polinômio”, “divisor”, “quociente”, “resto”."
+          },
+          {
+            "ancora": "Troque x por dois.",
+            "alvo": "notacao-p-de-x",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na igualdade, x vira 2: (2 − 2) · Q(2) + r; o parêntese vira 0 e a parcela inteira some, sobrando P(2) = r."
+          },
+          {
+            "ancora": "Na questão: quatro mais seis mais um, onze, sem fazer a divisão.",
+            "alvo": "notacao-p-de-x",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: P(2) = 4 + 6 + 1 = 11 e “resto = 11”."
+          },
+          {
+            "ancora": "No quadro, uma decisão do simulado: qual é o resto de x ao cubo menos x mais cinco por x mais um?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão com as três áreas fixas; na área Situação, “resto de x³ − x + 5 por x + 1?”."
+          },
+          {
+            "ancora": "No quadro, uma decisão do simulado: qual é o resto de x ao cubo menos x mais cinco por x mais um?",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro, uma decisão do simulado: qual é o resto de x ao cubo menos x mais cinco por x mais um?",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: trocar x por menos um; trocar x por um, o número que aparece no divisor; ou calcular P de zero.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Caminhos, três cartões: “x = −1”, “x = 1”, “P(0)”."
+          },
+          {
+            "ancora": "Qual caminho dá o resto, e por quê?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três cartões parados; a área Razão vazia, tracejada."
+          },
+          {
+            "ancora": "Qual caminho dá o resto, e por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho dá o resto, e por quê?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Trocar x por menos um: ali x mais um vale zero, e a parcela com o quociente some.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Razão: “x + 1 = 0 em x = −1”; embaixo, P(−1) = −1 + 1 + 5 = 5; o cartão “x = 1” ganha o rótulo “o divisor vale 2”."
+          },
+          {
+            "ancora": "Trocar x por menos um: ali x mais um vale zero, e a parcela com o quociente some.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Trocar x por menos um: ali x mais um vale zero, e a parcela com o quociente some.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique do seu jeito por que o resto da divisão de qualquer polinômio por x menos dois é o valor dele em dois.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique do seu jeito por que o resto da divisão de qualquer polinômio por x menos dois é o valor dele em dois.",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão do divisor x mais um, com os três caminhos e a razão, parado, enquanto quem assiste explica o resto da divisão por x menos dois"
+      },
+      "bloco": "video-40-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na mesa de estudo, a Débora e o André fazem a mesma questão: o resto de x ao cubo mais dois x mais três por x menos dois. [engaging, energetic, conversational voice] A Débora faz a divisão inteira, pela chave: o quociente é x ao quadrado mais dois x mais seis, e sobra quinze. [confident, clear, unhurried voice] O André troca x por dois: dois ao cubo, oito; dois vezes dois, quatro; mais três. Quinze, sem dividir. Dividir por x menos a deixa resto igual ao valor do polinômio em a. [curious] E se o divisor fosse x ao quadrado menos quatro? Trocar x por dois ainda dá o resto? [short pause] [reassuring, encouraging voice] Não. Com divisor de grau dois, o resto pode ter x, e um número só não basta. A divisão pela chave da Débora continua valendo. [pleased, lively voice] A chave mostra o quociente, que serve quando você precisa dele. Trocar x pelo número que zera o divisor dá só o resto, e depressa, com uma condição: o divisor é x menos um número. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: zerar o divisor, somar as parcelas e ler o resto. [engaging, energetic, conversational voice] O polinômio é x ao cubo mais seis x mais sete, e o divisor, x menos dois. [curious] Antes de tocar, aposte: o resto de x ao cubo mais seis x mais sete, por x menos dois, vai passar de trinta? [short pause] [upbeat, encouraging voice] Confira sua hipótese na prática.",
+      "cena": {
+        "clipe": "video-40-ideia-1",
+        "aula": 40,
+        "titulo": "Trocar x ou dividir",
+        "duracaoEstimadaS": 100,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "mesa-de-estudo",
+        "objetos": [
+          "divisao-pela-chave",
+          "valor-em-dois",
+          "cartao-do-plano",
+          "tabela-do-divisor"
+        ],
+        "planos": [
+          {
+            "ancora": "Na mesa de estudo, a Débora e o André fazem a mesma questão: o resto de x ao cubo mais dois x mais três por x menos dois.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Débora faz a divisão inteira, pela chave: o quociente é x ao quadrado mais dois x mais seis, e sobra quinze.",
+            "plano": "comparacao",
+            "alvo": "divisao-pela-chave"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O polinômio é x ao cubo mais seis x mais sete, e o divisor, x menos dois.",
+            "plano": "conjunto",
+            "alvo": "tabela-do-divisor"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na mesa de estudo, a Débora e o André fazem a mesma questão: o resto de x ao cubo mais dois x mais três por x menos dois.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Mesa de estudo à noite; Débora e André lado a lado com a lista do cursinho. Helena à esquerda."
+          },
+          {
+            "ancora": "Na mesa de estudo, a Débora e o André fazem a mesma questão: o resto de x ao cubo mais dois x mais três por x menos dois.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na mesa de estudo, a Débora e o André fazem a mesma questão: o resto de x ao cubo mais dois x mais três por x menos dois.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na mesa de estudo, a Débora e o André fazem a mesma questão: o resto de x ao cubo mais dois x mais três por x menos dois.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Débora faz a divisão inteira, pela chave: o quociente é x ao quadrado mais dois x mais seis, e sobra quinze.",
+            "alvo": "divisao-pela-chave",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a divisão pela chave da Débora, passo a passo, com o quociente x² + 2x + 6 e o resto 15."
+          },
+          {
+            "ancora": "O André troca x por dois: dois ao cubo, oito; dois vezes dois, quatro; mais três.",
+            "alvo": "valor-em-dois",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: P(2) = 8 + 4 + 3 = 15, com “x − 2 = 0 em x = 2”."
+          },
+          {
+            "ancora": "E se o divisor fosse x ao quadrado menos quatro?",
+            "alvo": "valor-em-dois",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; o divisor muda para x² − 4, com um ponto de interrogação."
+          },
+          {
+            "ancora": "E se o divisor fosse x ao quadrado menos quatro? Trocar x por dois ainda dá o resto?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se o divisor fosse x ao quadrado menos quatro?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se o divisor fosse x ao quadrado menos quatro?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Não.",
+            "alvo": "valor-em-dois",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na direita, a etiqueta “só com divisor de grau 1”; na esquerda, a chave segue valendo com o divisor novo."
+          },
+          {
+            "ancora": "A chave mostra o quociente, que serve quando você precisa dele.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, “Mostra o quociente, vale sempre”; embaixo da direita, “Só o resto, com divisor x − a”."
+          },
+          {
+            "ancora": "A chave mostra o quociente, que serve quando você precisa dele.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A chave mostra o quociente, que serve quando você precisa dele.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A chave mostra o quociente, que serve quando você precisa dele.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 40; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Zerar o divisor”, “Somar as parcelas”, “Ler o resto”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O polinômio é x ao cubo mais seis x mais sete, e o divisor, x menos dois.",
+            "alvo": "tabela-do-divisor",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a linha da divisão e a tabela com x de −2 a 3; nenhum x tocado."
+          },
+          {
+            "ancora": "O polinômio é x ao cubo mais seis x mais sete, e o divisor, x menos dois.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de tocar, aposte: o resto de x ao cubo mais seis x mais sete, por x menos dois, vai passar de trinta?",
+            "alvo": "tabela-do-divisor",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum x é tocado; o resto fica vazio."
+          },
+          {
+            "ancora": "Antes de tocar, aposte: o resto de x ao cubo mais seis x mais sete, por x menos dois, vai passar de trinta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a tabela do jogo com x de menos dois a três e o polinômio x³ + 6x + 7, nenhum x tocado, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-40-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No escritório, a Débora quer trocar uma fórmula antiga da planilha por uma nova. A antiga é sete n mais quatro; a nova, n ao quadrado mais quatro n mais seis. [confident, clear, unhurried voice] Deu igual nos dois testes, então posso trocar a fórmula da planilha toda. [engaging, energetic, conversational voice] Ela escreveu em linhas. Um: a antiga é sete n mais quatro. Dois: a nova é n ao quadrado mais quatro n mais seis. Três: em n igual a um, as duas dão onze; em n igual a dois, as duas dão dezoito. Quatro: então dão sempre o mesmo. [curious] Teste outro valor de n e procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] Em n igual a zero, a antiga dá quatro e a nova dá seis. A linha quatro usou, sem dizer, que coincidir em dois valores basta. A nova menos a antiga é n menos um, vezes n menos dois: só zera em um e em dois. [confident, clear, unhurried voice] O limite: duas fórmulas são a mesma quando dão o mesmo para todo n que interessa. Dois testes iguais só mostram dois pontos em comum. [pleased, lively voice] A Débora reescreveu a linha quatro: as fórmulas coincidem em n igual a um e a dois, mas não em zero; não troco a antiga pela nova. [upbeat, encouraging voice] Identifique outro valor de n, sem ser o zero, que mostra a diferença entre as duas fórmulas. [short pause] Guarde o critério que usou.",
+      "cena": {
+        "clipe": "video-40-conferir",
+        "aula": 40,
+        "titulo": "Conferir a solução: duas fórmulas na planilha",
+        "duracaoEstimadaS": 100,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora-trabalho"
+        },
+        "cenario": "escritorio-da-debora",
+        "objetos": [
+          "planilha-com-duas-formulas",
+          "solucao-em-linhas",
+          "tabela-de-valores"
+        ],
+        "planos": [
+          {
+            "ancora": "No escritório, a Débora quer trocar uma fórmula antiga da planilha por uma nova.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha quatro: as fórmulas coincidem em n igual a um e a dois, mas não em zero; não troco a antiga pela nova.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Identifique outro valor de n, sem ser o zero, que mostra a diferença entre as duas fórmulas.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No escritório, a Débora quer trocar uma fórmula antiga da planilha por uma nova.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Escritório; Débora diante da planilha com as duas fórmulas em colunas; André no balcão de atendimento, de passagem. Helena à esquerda."
+          },
+          {
+            "ancora": "No escritório, a Débora quer trocar uma fórmula antiga da planilha por uma nova.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No escritório, a Débora quer trocar uma fórmula antiga da planilha por uma nova.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No escritório, a Débora quer trocar uma fórmula antiga da planilha por uma nova.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Deu igual nos dois testes, então posso trocar a fórmula da planilha toda.",
+            "alvo": "debora",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Deu igual nos dois testes, então posso trocar a fórmula da planilha toda.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Deu igual nos dois testes, então posso trocar a fórmula da planilha toda.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ela escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “Antiga: 7n + 4.” 2. “Nova: n² + 4n + 6.” 3. “n = 1: 11 e 11; n = 2: 18 e 18.” 4. “Logo, dão sempre o mesmo.”"
+          },
+          {
+            "ancora": "Teste outro valor de n e procure a linha que não se sustenta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Teste outro valor de n e procure a linha que não se sustenta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Teste outro valor de n e procure a linha que não se sustenta.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Teste outro valor de n e procure a linha que não se sustenta.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Em n igual a zero, a antiga dá quatro e a nova dá seis.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado da linha 4, a tabela com n = 0: 4 e 6, com um X; embaixo, (n² + 4n + 6) − (7n + 4) = (n − 1)(n − 2); a linha 4 ganha contorno."
+          },
+          {
+            "ancora": "Em n igual a zero, a antiga dá quatro e a nova dá seis.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Em n igual a zero, a antiga dá quatro e a nova dá seis.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Em n igual a zero, a antiga dá quatro e a nova dá seis.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O limite: duas fórmulas são a mesma quando dão o mesmo para todo n que interessa.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo, “iguais = o mesmo valor para todo n”."
+          },
+          {
+            "ancora": "A Débora reescreveu a linha quatro: as fórmulas coincidem em n igual a um e a dois, mas não em zero; não troco a antiga pela nova.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Débora risca a linha 4 e escreve “Coincidem em 1 e 2, não em 0: não troco.”; André confere de passagem."
+          },
+          {
+            "ancora": "A Débora reescreveu a linha quatro: as fórmulas coincidem em n igual a um e a dois, mas não em zero; não troco a antiga pela nova.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha quatro: as fórmulas coincidem em n igual a um e a dois, mas não em zero; não troco a antiga pela nova.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha quatro: as fórmulas coincidem em n igual a um e a dois, mas não em zero; não troco a antiga pela nova.",
+            "alvo": "debora",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Identifique outro valor de n, sem ser o zero, que mostra a diferença entre as duas fórmulas.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique outro valor de n, sem ser o zero, que mostra a diferença entre as duas fórmulas.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique outro valor de n, sem ser o zero, que mostra a diferença entre as duas fórmulas.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução da Débora com a linha quatro reescrita e a tabela de n igual a zero, um e dois, parada, enquanto quem assiste diz outro valor de n que mostra a diferença"
+      },
+      "bloco": "video-40-conferir"
+    }
+  ]
+}

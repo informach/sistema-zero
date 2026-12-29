@@ -1,0 +1,420 @@
+{
+  "versao": 1,
+  "cenario": "pulso-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-visionario",
+      "x": 1576,
+      "y": 369,
+      "escala": 0.73
+    },
+    {
+      "id": "debinha-visionario",
+      "x": 1801,
+      "y": 416,
+      "escala": 0.69
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "pulso-03-1-00",
+      "id": "pulso-03-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "Você diz quantas séries quer, e ele escreve os comandos:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-03-1-01",
+      "id": "pulso-03-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Você diz quantas séries quer, e ele escreve os comandos:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O cronômetro executa esses comandos sozinho.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-03-1-02",
+      "id": "pulso-03-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O cronômetro executa esses comandos sozinho.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Já a primeira versão do Dedé só escrevia na tela: 3 séries.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-03-1-03",
+      "id": "pulso-03-1-03",
+      "x": 625,
+      "y": 560,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O cronômetro executa esses comandos sozinho.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Já a primeira versão do Dedé só escrevia na tela: 3 séries.",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "O cronômetro executa esses comandos sozinho.",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 1169,
+          "y": 560,
+          "duracao": 2,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "pulso-03-1-04",
+      "id": "pulso-03-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Já a primeira versão do Dedé só escrevia na tela: 3 séries.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Mas o meu também está certo, são 3 séries.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-03-1-05",
+      "id": "pulso-03-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Era uma etiqueta, um dado, e não um programa.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Qual das duas saídas o cronômetro consegue executar?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-03-1-06",
+      "id": "pulso-03-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Qual das duas saídas o cronômetro consegue executar?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A da Debinha, com os comandos.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-03-1-07",
+      "id": "pulso-03-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A da Debinha, com os comandos.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quando um programa escreve outro programa, isso se chama metaprogramação.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-03-1-08",
+      "id": "pulso-03-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quando um programa escreve outro programa, isso se chama metaprogramação.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por que isso ainda não garante um treino certo?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-03-1-09",
+      "id": "pulso-03-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Por que isso ainda não garante um treino certo?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-03-1-10",
+      "id": "pulso-03-1-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "pulso-03-1-01",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Você diz quantas séries quer, e ele escreve os comandos:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O cronômetro executa esses comandos sozinho.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "dede-visionario",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Mas o meu também está certo, são 3 séries.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Era uma etiqueta, um dado, e não um programa.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "dede-visionario"
+          ],
+          "dx": -1198.9041095890411,
+          "dy": -369.4794520547945,
+          "escala": 1.36986301369863
+        },
+        {
+          "ids": [
+            "helena",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-03-1-07",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "A da Debinha, com os comandos.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quando um programa escreve outro programa, isso se chama metaprogramação.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "O cronômetro executa esses comandos sozinho.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quando um programa escreve outro programa, isso se chama metaprogramação.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "dede-visionario",
+      "em": {
+        "fala": "Mas o meu também está certo, são 3 séries.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Qual das duas saídas o cronômetro consegue executar?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que isso ainda não garante um treino certo?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Código ou etiqueta?",
+      "ilustracao": "pulso-03-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-visionario",
+      "fala": "Mas o meu também está certo, são 3 séries.",
+      "tomada": "fala-61da43073047358822a75d92"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

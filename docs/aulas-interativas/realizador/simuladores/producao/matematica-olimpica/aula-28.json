@@ -1,0 +1,562 @@
+{
+  "aula": 28,
+  "titulo": "Relações geométricas que explicam a figura",
+  "manifesto": "cursos/matematica-olimpica/28-geometria-plana.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Um cliente encomendou uma bancada de pedra de cinco cantos para a cozinha. Ele mediu quatro cantos: noventa, noventa, cento e trinta e cinco e cento e trinta e cinco graus. [curious] Quanto deve medir o quinto canto para a pedra fechar? [confident, clear, unhurried voice] Se faz tempo que você não mexe com ângulos: o ângulo mede a abertura entre duas linhas, e os ângulos de um triângulo somam cento e oitenta graus. [engaging, energetic, conversational voice] Do canto de cima, o André traça as diagonais para os cantos não vizinhos: duas diagonais, três triângulos. [confident, clear, unhurried voice] Na notação: num polígono de n lados, de um canto saem n menos três diagonais e n menos dois triângulos. A soma dos ângulos é n menos dois, vezes cento e oitenta graus. [thoughtful] Por que vale: os triângulos cobrem a figura sem sobrar nem sobrepor, e os ângulos deles formam os cantos. Isso num polígono convexo, com as diagonais por dentro. [pleased, lively voice] Cinco cantos, três triângulos: quinhentos e quarenta graus. Os quatro medidos somam quatrocentos e cinquenta: o quinto mede noventa. [thoughtful] No quadro, uma decisão do André: outro cliente quer uma moldura de quatro cantos, cada um com cem graus. Dá para montar? [engaging, energetic, conversational voice] Três caminhos: comparar com dois triângulos; aceitar, porque cada canto é quase reto; ou medir as ripas. [curious] Qual caminho decide, e por quê? [short pause] [pleased, lively voice] Quatro cantos de cem somam quatrocentos, e uma diagonal divide o quadrilátero em dois triângulos: trezentos e sessenta. Não fecha. O quase reto, repetido, passa da soma; as ripas respondem a outra pergunta. [upbeat, encouraging voice] Identifique a soma dos ângulos de um polígono de oito lados. [short pause] Explique de onde vêm os triângulos.",
+      "cena": {
+        "clipe": "video-28-ideia",
+        "aula": 28,
+        "titulo": "A bancada de cinco cantos",
+        "duracaoEstimadaS": 115,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "bancada-de-canto",
+          "pentagono-dividido",
+          "notacao-soma-dos-angulos",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "Um cliente encomendou uma bancada de pedra de cinco cantos para a cozinha.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Se faz tempo que você não mexe com ângulos: o ângulo mede a abertura entre duas linhas, e os ângulos de um triângulo somam cento e oitenta graus.",
+            "plano": "detalhe",
+            "alvo": "pentagono-dividido"
+          },
+          {
+            "ancora": "Identifique a soma dos ângulos de um polígono de oito lados.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Um cliente encomendou uma bancada de pedra de cinco cantos para a cozinha.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; André no balcão com o desenho da bancada de cinco cantos e as medidas 90°, 90°, 135°, 135° e um canto com “?”. Helena à esquerda."
+          },
+          {
+            "ancora": "Um cliente encomendou uma bancada de pedra de cinco cantos para a cozinha.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Um cliente encomendou uma bancada de pedra de cinco cantos para a cozinha.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quanto deve medir o quinto canto para a pedra fechar?",
+            "alvo": "bancada-de-canto",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O desenho parado; o quinto canto pisca."
+          },
+          {
+            "ancora": "Quanto deve medir o quinto canto para a pedra fechar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Quanto deve medir o quinto canto para a pedra fechar?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Se faz tempo que você não mexe com ângulos: o ângulo mede a abertura entre duas linhas, e os ângulos de um triângulo somam cento e oitenta graus.",
+            "alvo": "pentagono-dividido",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Um triângulo com os três ângulos marcados em cores; os três arcos se juntam numa meia-volta: 180°."
+          },
+          {
+            "ancora": "Do canto de cima, o André traça as diagonais para os cantos não vizinhos: duas diagonais, três triângulos.",
+            "alvo": "pentagono-dividido",
+            "mecanismo": "contorno",
+            "detalhe": "No desenho da bancada, duas diagonais saem do canto de cima; os três triângulos se pintam, um de cada vez."
+          },
+          {
+            "ancora": "Na notação: num polígono de n lados, de um canto saem n menos três diagonais e n menos dois triângulos.",
+            "alvo": "notacao-soma-dos-angulos",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: S = (n − 2) · 180°; sob n, “o número de lados”; sob n − 2, “os triângulos de um canto”; sob S, “a soma dos ângulos internos”."
+          },
+          {
+            "ancora": "Por que vale: os triângulos cobrem a figura sem sobrar nem sobrepor, e os ângulos deles formam os cantos.",
+            "alvo": "pentagono-dividido",
+            "mecanismo": "contorno",
+            "detalhe": "Os ângulos dos três triângulos se encaixam nos cinco cantos da bancada; a condição: “polígono convexo”."
+          },
+          {
+            "ancora": "Cinco cantos, três triângulos: quinhentos e quarenta graus.",
+            "alvo": "bancada-de-canto",
+            "mecanismo": "troca-estado",
+            "detalhe": "Ao lado: (5 − 2) · 180° = 540° e 540° − 450° = 90°; o quinto canto ganha “90°”."
+          },
+          {
+            "ancora": "No quadro, uma decisão do André: outro cliente quer uma moldura de quatro cantos, cada um com cem graus.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão aparece com as três áreas fixas; na área Situação: “Moldura de 4 cantos, cada um com 100°. Fecha?”"
+          },
+          {
+            "ancora": "No quadro, uma decisão do André: outro cliente quer uma moldura de quatro cantos, cada um com cem graus.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro, uma decisão do André: outro cliente quer uma moldura de quatro cantos, cada um com cem graus.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: comparar com dois triângulos; aceitar, porque cada canto é quase reto; ou medir as ripas.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Caminhos, três cartões: “Dois triângulos”, “Quase reto, aceita”, “Medir as ripas”."
+          },
+          {
+            "ancora": "Qual caminho decide, e por quê?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A área Razão vazia, tracejada."
+          },
+          {
+            "ancora": "Qual caminho decide, e por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho decide, e por quê?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Quatro cantos de cem somam quatrocentos, e uma diagonal divide o quadrilátero em dois triângulos: trezentos e sessenta.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Razão: “4 · 100° = 400°, mas 2 · 180° = 360°: não fecha”; o cartão “Quase reto” ganha “passa da soma”."
+          },
+          {
+            "ancora": "Quatro cantos de cem somam quatrocentos, e uma diagonal divide o quadrilátero em dois triângulos: trezentos e sessenta.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Quatro cantos de cem somam quatrocentos, e uma diagonal divide o quadrilátero em dois triângulos: trezentos e sessenta.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique a soma dos ângulos de um polígono de oito lados.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique a soma dos ângulos de um polígono de oito lados.",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão com a moldura de quatro cantos, os três caminhos e a razão “400 ≠ 360: não fecha”, parado, com a bancada dividida ao lado, enquanto quem assiste soma os ângulos de um polígono de oito lados"
+      },
+      "bloco": "video-28-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Estudando para o concurso, a Débora e o André pegam uma questão: quanto somam os ângulos internos de um polígono de nove lados? [engaging, energetic, conversational voice] O André marca um ponto no meio e liga aos nove cantos: nove triângulos, nove vezes cento e oitenta. Os ângulos em volta do ponto não são cantos do polígono: ele tira trezentos e sessenta, e fica mil duzentos e sessenta. A Débora fica num canto só: de lá saem seis diagonais e sete triângulos. Sete vezes cento e oitenta: mil duzentos e sessenta, o mesmo número. [curious] Num polígono com cantos para dentro, como uma bancada em U, qual dos dois métodos ainda funciona? [short pause] [reassuring, encouraging voice] O ponto do André precisa enxergar todos os cantos, e no U esse ponto não existe: de um braço, não se vê a ponta do outro. A conta da Débora vale em qualquer polígono simples, sem lados que se cruzem: são sempre n menos dois triângulos, escolhendo bem as diagonais. [pleased, lively voice] O ponto no meio é um bom jeito de ver a figura. A conta da Débora vale mais longe e mostra o que muda a cada lado a mais.\n\n[engaging, energetic, conversational voice] Imagine um robô percorrendo a borda de um polígono regular. Vou variar a quantidade de lados. Observe que giro ele dá em cada esquina para completar o trajeto. No fim da atividade, compare as suas duas versões e explique a diferença.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: diagonais de um canto, contar triângulos e cento e oitenta cada. [engaging, energetic, conversational voice] O polígono tem sete lados: é o heptágono, com o canto amarelo em cima. [curious] Antes de traçar, aposte: quantos triângulos saem de um canto do heptágono? [short pause] [upbeat, encouraging voice] Faça o teste e confira.",
+      "cena": {
+        "clipe": "video-28-ideia-1",
+        "aula": 28,
+        "titulo": "Um ponto no meio ou um canto só",
+        "duracaoEstimadaS": 122,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "mesa-de-estudo",
+        "objetos": [
+          "questao-do-concurso",
+          "eneagono-com-ponto-no-meio",
+          "eneagono-de-um-canto",
+          "cartao-do-plano",
+          "poligono-do-jogo",
+          "computador-rl-2-28-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Estudando para o concurso, a Débora e o André pegam uma questão: quanto somam os ângulos internos de um polígono de nove lados?",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O André marca um ponto no meio e liga aos nove cantos: nove triângulos, nove vezes cento e oitenta.",
+            "plano": "comparacao",
+            "alvo": "eneagono-com-ponto-no-meio"
+          },
+          {
+            "alvo": "computador-rl-2-28-3",
+            "ancora": "Imagine um robô percorrendo a borda de um polígono regular",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O polígono tem sete lados: é o heptágono, com o canto amarelo em cima.",
+            "plano": "conjunto",
+            "alvo": "poligono-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Estudando para o concurso, a Débora e o André pegam uma questão: quanto somam os ângulos internos de um polígono de nove lados?",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Mesa de estudo à noite; André e Débora sentados com a apostila do concurso aberta na questão do polígono de nove lados. Helena à esquerda."
+          },
+          {
+            "ancora": "Estudando para o concurso, a Débora e o André pegam uma questão: quanto somam os ângulos internos de um polígono de nove lados?",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Estudando para o concurso, a Débora e o André pegam uma questão: quanto somam os ângulos internos de um polígono de nove lados?",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Estudando para o concurso, a Débora e o André pegam uma questão: quanto somam os ângulos internos de um polígono de nove lados?",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O André marca um ponto no meio e liga aos nove cantos: nove triângulos, nove vezes cento e oitenta.",
+            "alvo": "eneagono-com-ponto-no-meio",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, o eneágono do André com um ponto no meio e nove triângulos; embaixo, 9 · 180° − 360° = 1260°."
+          },
+          {
+            "ancora": "A Débora fica num canto só: de lá saem seis diagonais e sete triângulos.",
+            "alvo": "eneagono-de-um-canto",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura, o eneágono da Débora com seis diagonais de um canto e sete triângulos; embaixo, (9 − 2) · 180° = 1260°."
+          },
+          {
+            "ancora": "Num polígono com cantos para dentro, como uma bancada em U, qual dos dois métodos ainda funciona?",
+            "alvo": "dois-metodos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; embaixo, o contorno de uma bancada em U, com os dois cantos para dentro."
+          },
+          {
+            "ancora": "Num polígono com cantos para dentro, como uma bancada em U, qual dos dois métodos ainda funciona?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Num polígono com cantos para dentro, como uma bancada em U, qual dos dois métodos ainda funciona?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Num polígono com cantos para dentro, como uma bancada em U, qual dos dois métodos ainda funciona?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O ponto do André precisa enxergar todos os cantos, e no U esse ponto não existe: de um braço, não se vê a ponta do outro.",
+            "alvo": "eneagono-de-um-canto",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na esquerda, o ponto num braço do U, com uma linha que sai da figura até a ponta do outro braço e um X; na direita, o U dividido em seis triângulos por diagonais bem escolhidas."
+          },
+          {
+            "ancora": "O ponto no meio é um bom jeito de ver a figura.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, o rótulo “Bom para ver a figura”; embaixo da direita, “Vale em qualquer polígono simples”."
+          },
+          {
+            "ancora": "O ponto no meio é um bom jeito de ver a figura.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "O ponto no meio é um bom jeito de ver a figura.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O ponto no meio é um bom jeito de ver a figura.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "alvo": "computador-rl-2-28-3",
+            "ancora": "Imagine um robô percorrendo a borda de um polígono regular",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Geometria no computador do Realizador. Usar Registrar versão. Variar o controle do exemplo. Mostrar a segunda medida e a comparação em Minhas versões. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 28; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Diagonais de um canto”, “Contar triângulos”, “180 cada”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O polígono tem sete lados: é o heptágono, com o canto amarelo em cima.",
+            "alvo": "poligono-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o heptágono com os cantos marcados e o canto de cima em amarelo; nenhuma diagonal."
+          },
+          {
+            "ancora": "O polígono tem sete lados: é o heptágono, com o canto amarelo em cima.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de traçar, aposte: quantos triângulos saem de um canto do heptágono?",
+            "alvo": "poligono-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma diagonal é traçada."
+          },
+          {
+            "ancora": "Antes de traçar, aposte: quantos triângulos saem de um canto do heptágono?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o polígono de sete lados do jogo, com o canto amarelo e nenhuma diagonal, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-28-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na loja, o André vai cortar uma peça de granito de cinco lados para um nicho. O desenho do cliente tem dois cantos retos e um de cem graus; os outros dois são iguais entre si. [confident, clear, unhurried voice] Cinco cantos, soma conhecida: divido igual e corto todos no mesmo ângulo. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: a peça tem cinco lados. Dois: de um canto, três triângulos, quinhentos e quarenta graus. Três: quinhentos e quarenta dividido por cinco, cento e oito graus por canto. Quatro: regulo a serra em cento e oito graus para os cinco cantos. [curious] Compare a linha três com o desenho do cliente e procure o que não se sustenta. [short pause] [reassuring, encouraging voice] A linha três supôs que os cinco cantos são iguais, e não são: dois são retos e um tem cem graus. Dividir a soma igualmente só vale no polígono regular, com todos os cantos iguais. [confident, clear, unhurried voice] Os três cantos conhecidos somam duzentos e oitenta. Sobram duzentos e sessenta para os dois iguais: cento e trinta graus cada. [pleased, lively voice] O André reescreveu a linha três: a soma é quinhentos e quarenta; tiro os cantos conhecidos e reparto o resto entre os dois iguais. [upbeat, encouraging voice] Identifique quando dá para dividir a soma dos ângulos igualmente entre os cantos. [short pause] Que detalhe decidiu o caso?",
+      "cena": {
+        "clipe": "video-28-conferir",
+        "aula": 28,
+        "titulo": "Conferir a solução: o corte da peça de cinco lados",
+        "duracaoEstimadaS": 93,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho",
+          "debora": "debora"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "peca-de-granito",
+          "serra-de-bancada",
+          "solucao-em-linhas"
+        ],
+        "planos": [
+          {
+            "ancora": "Na loja, o André vai cortar uma peça de granito de cinco lados para um nicho.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O André reescreveu a linha três: a soma é quinhentos e quarenta; tiro os cantos conhecidos e reparto o resto entre os dois iguais.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Identifique quando dá para dividir a soma dos ângulos igualmente entre os cantos.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na loja, o André vai cortar uma peça de granito de cinco lados para um nicho.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; André junto à serra de bancada, com o desenho da peça: dois cantos de 90°, um de 100° e dois marcados com “x”. Débora, de visita, ao lado do balcão. Helena à esquerda."
+          },
+          {
+            "ancora": "Na loja, o André vai cortar uma peça de granito de cinco lados para um nicho.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na loja, o André vai cortar uma peça de granito de cinco lados para um nicho.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na loja, o André vai cortar uma peça de granito de cinco lados para um nicho.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Cinco cantos, soma conhecida: divido igual e corto todos no mesmo ângulo.",
+            "alvo": "andre",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Cinco cantos, soma conhecida: divido igual e corto todos no mesmo ângulo.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Cinco cantos, soma conhecida: divido igual e corto todos no mesmo ângulo.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “5 lados.” 2. “3 triângulos: 540°.” 3. “540° ÷ 5 = 108° por canto.” 4. “Serra em 108° nos 5 cantos.”"
+          },
+          {
+            "ancora": "Compare a linha três com o desenho do cliente e procure o que não se sustenta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas e o desenho da peça ao lado."
+          },
+          {
+            "ancora": "Compare a linha três com o desenho do cliente e procure o que não se sustenta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Compare a linha três com o desenho do cliente e procure o que não se sustenta.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Compare a linha três com o desenho do cliente e procure o que não se sustenta.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha três supôs que os cinco cantos são iguais, e não são: dois são retos e um tem cem graus.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 3 ganha contorno e o rótulo “supôs cantos iguais”; no desenho, os cantos de 90°, 90° e 100° acendem."
+          },
+          {
+            "ancora": "A linha três supôs que os cinco cantos são iguais, e não são: dois são retos e um tem cem graus.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A linha três supôs que os cinco cantos são iguais, e não são: dois são retos e um tem cem graus.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha três supôs que os cinco cantos são iguais, e não são: dois são retos e um tem cem graus.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Os três cantos conhecidos somam duzentos e oitenta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: 90° + 90° + 100° = 280°; 540° − 280° = 260°; 260° ÷ 2 = 130°."
+          },
+          {
+            "ancora": "O André reescreveu a linha três: a soma é quinhentos e quarenta; tiro os cantos conhecidos e reparto o resto entre os dois iguais.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "André risca a linha 3 e escreve “540° − cantos conhecidos; o resto, entre os 2 iguais.”; Débora confere."
+          },
+          {
+            "ancora": "O André reescreveu a linha três: a soma é quinhentos e quarenta; tiro os cantos conhecidos e reparto o resto entre os dois iguais.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O André reescreveu a linha três: a soma é quinhentos e quarenta; tiro os cantos conhecidos e reparto o resto entre os dois iguais.",
+            "alvo": "andre",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O André reescreveu a linha três: a soma é quinhentos e quarenta; tiro os cantos conhecidos e reparto o resto entre os dois iguais.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique quando dá para dividir a soma dos ângulos igualmente entre os cantos.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique quando dá para dividir a soma dos ângulos igualmente entre os cantos.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique quando dá para dividir a soma dos ângulos igualmente entre os cantos.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução do André com a linha três reescrita e a conta 540° − 280° = 260°, parada, enquanto quem assiste diz quando dá para dividir a soma igualmente"
+      },
+      "bloco": "video-28-conferir"
+    }
+  ]
+}

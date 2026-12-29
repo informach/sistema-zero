@@ -1,0 +1,332 @@
+{
+  "aula": 42,
+  "titulo": "Somar linhas, colunas e diagonais sem tentar às cegas",
+  "manifesto": "cursos/matematica-olimpica/42-quadrados-magicos.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O Dedé quer pôr um quadrado mágico como enigma no jogo dele no Estúdio, com os números de vinte e um a vinte e nove, uma vez cada. [engaging, energetic, conversational voice] Ele começou tentando: põe um número, confere uma linha, desfaz. [thoughtful] Dez minutos tentando e nenhuma grade fecha: deve ter um jeito melhor. [curious] Antes de pôr qualquer número, dá para saber quanto cada linha precisa somar? [short pause] [confident, clear, unhurried voice] A Debinha somou todos em pares: vinte e um com vinte e nove, vinte e dois com vinte e oito, quatro pares de cinquenta e o vinte e cinco, duzentos e vinte e cinco. As três linhas usam cada número uma vez, então cada linha soma um terço: setenta e cinco. Em geral, S é igual a T sobre três. [thoughtful] E o centro? Some a linha do meio, a coluna do meio e as duas diagonais: são quatro somas S. Elas usam todos os números uma vez, e o centro mais três vezes. Então quatro S é igual a T mais três vezes o centro, que é três S mais três c. Logo S é igual a três c: o centro é um terço da soma e a média dos nove. No quadro de fronteira, a Debinha testou: com nove números seguidos, a soma mágica é sempre ímpar. De vinte e um a vinte e nove confirma. De vinte e dois a trinta derruba, com setenta e oito. Números de dois em dois nem testam. A condição que salva é o número do meio da lista ser ímpar. [upbeat, encouraging voice] Explique com suas palavras, com a linha do meio e as diagonais, por que o centro tem de ser um terço da soma. [short pause]",
+      "cena": {
+        "clipe": "video-42-ideia",
+        "aula": 42,
+        "titulo": "A soma antes do primeiro número",
+        "duracaoEstimadaS": 120,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "quarto-do-dede-visionario",
+        "objetos": [
+          "monitor",
+          "grade-tres-por-tres",
+          "formula-com-legenda",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé quer pôr um quadrado mágico como enigma no jogo dele no Estúdio, com os números de vinte e um a vinte e nove, uma vez cada.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele começou tentando: põe um número, confere uma linha, desfaz.",
+            "plano": "detalhe",
+            "alvo": "grade-tres-por-tres"
+          },
+          {
+            "ancora": "Explique com suas palavras, com a linha do meio e as diagonais, por que o centro tem de ser um terço da soma.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-fronteira"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé quer pôr um quadrado mágico como enigma no jogo dele no Estúdio, com os números de vinte e um a vinte e nove, uma vez cada.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; no monitor, uma grade 3 × 3 vazia e as peças 21 a 29 na bandeja. Debinha de pé ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "O Dedé quer pôr um quadrado mágico como enigma no jogo dele no Estúdio, com os números de vinte e um a vinte e nove, uma vez cada.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé quer pôr um quadrado mágico como enigma no jogo dele no Estúdio, com os números de vinte e um a vinte e nove, uma vez cada.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O Dedé quer pôr um quadrado mágico como enigma no jogo dele no Estúdio, com os números de vinte e um a vinte e nove, uma vez cada.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele começou tentando: põe um número, confere uma linha, desfaz.",
+            "alvo": "grade-tres-por-tres",
+            "mecanismo": "troca-estado",
+            "detalhe": "A grade se enche e se esvazia três vezes; o relógio do canto avança 10 minutos."
+          },
+          {
+            "ancora": "Ele começou tentando: põe um número, confere uma linha, desfaz.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Dez minutos tentando e nenhuma grade fecha: deve ter um jeito melhor.",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "tom": "[thoughtful]"
+          },
+          {
+            "ancora": "Dez minutos tentando e nenhuma grade fecha: deve ter um jeito melhor.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Dez minutos tentando e nenhuma grade fecha: deve ter um jeito melhor.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Antes de pôr qualquer número, dá para saber quanto cada linha precisa somar?",
+            "alvo": "grade-tres-por-tres",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A grade vazia, parada."
+          },
+          {
+            "ancora": "Antes de pôr qualquer número, dá para saber quanto cada linha precisa somar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Antes de pôr qualquer número, dá para saber quanto cada linha precisa somar?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Antes de pôr qualquer número, dá para saber quanto cada linha precisa somar?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A Debinha somou todos em pares: vinte e um com vinte e nove, vinte e dois com vinte e oito, quatro pares de cinquenta e o vinte e cinco, duzentos e vinte e cinco.",
+            "alvo": "notacao",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Os pares se ligam por arcos: 21 + 29, 22 + 28, 23 + 27, 24 + 26 e o 25 sozinho; T = 225; S = T ÷ 3 = 75; a legenda: T = soma de todos; S = soma de cada linha."
+          },
+          {
+            "ancora": "A Debinha somou todos em pares: vinte e um com vinte e nove, vinte e dois com vinte e oito, quatro pares de cinquenta e o vinte e cinco, duzentos e vinte e cinco.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "E o centro?",
+            "alvo": "notacao",
+            "mecanismo": "contorno",
+            "detalhe": "As quatro linhas pelo centro acendem; a prova em linhas: 4S = T + 3c; T = 3S; logo S = 3c, e c = T ÷ 9; para 21 a 29, c = 25."
+          },
+          {
+            "ancora": "No quadro de fronteira, a Debinha testou: com nove números seguidos, a soma mágica é sempre ímpar.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de fronteira. Afirmação: “Nove seguidos dão soma mágica ímpar.” Casos: 21 a 29 → 75 (confirma); 22 a 30 → 78 (derruba, com contorno laranja); 2, 4, …, 18 (nem testa). Condição: “o número do meio é ímpar”, porque S = 3c."
+          },
+          {
+            "ancora": "No quadro de fronteira, a Debinha testou: com nove números seguidos, a soma mágica é sempre ímpar.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "No quadro de fronteira, a Debinha testou: com nove números seguidos, a soma mágica é sempre ímpar.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Explique com suas palavras, com a linha do meio e as diagonais, por que o centro tem de ser um terço da soma.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao quarto com a grade, a prova e o quadro de fronteira, parados."
+          },
+          {
+            "ancora": "Explique com suas palavras, com a linha do meio e as diagonais, por que o centro tem de ser um terço da soma.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique com suas palavras, com a linha do meio e as diagonais, por que o centro tem de ser um terço da soma.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique com suas palavras, com a linha do meio e as diagonais, por que o centro tem de ser um terço da soma.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a grade com a soma da linha e a prova do centro, e o quadro de fronteira completo, parados, enquanto quem assiste explica por que o centro é um terço da soma"
+      },
+      "bloco": "video-42-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha propôs ao Dedé um desafio para o mural do grêmio: um quadrado mágico com os números de cinquenta e um a cinquenta e nove. [confident, clear, unhurried voice] O Dedé somou todos de novo, quatrocentos e noventa e cinco, e dividiu por três: cento e sessenta e cinco. [engaging, energetic, conversational voice] A Debinha usou o que já estava provado: a soma da linha é três vezes o centro, e o centro é o número do meio da lista, cinquenta e cinco. Três vezes cinquenta e cinco, cento e sessenta e cinco. [curious] Os dois chegaram à mesma soma. O que cada método mostra que o outro não mostra? [short pause] [pleased, lively voice] A soma do Dedé confere tudo e serve para qualquer lista de nove números. A ideia da Debinha mostra de onde vem a soma, mas o centro é o número do meio só quando a lista é simétrica em volta dele, como nove números seguidos. Com a soma na mão, comece por uma linha com uma casa só vazia: ela diz o número que falta, sem tentar às cegas. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: primeiro, somar todos; depois, repartir em três; e, por fim, completar. [engaging, energetic, conversational voice] Os números vão de onze a dezenove, e quatro deles já estão na grade. [curious] Faça a sua aposta: a soma de cada linha passa de quarenta? [short pause] [upbeat, encouraging voice] Confira a soma nas três direções.",
+      "cena": {
+        "clipe": "video-42-aplicar",
+        "aula": 42,
+        "titulo": "Somar tudo de novo ou usar o centro",
+        "duracaoEstimadaS": 99,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-ensino-medio",
+        "objetos": [
+          "cartaz-do-desafio",
+          "grade-tres-por-tres",
+          "cartao-do-plano",
+          "cartao-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha propôs ao Dedé um desafio para o mural do grêmio: um quadrado mágico com os números de cinquenta e um a cinquenta e nove.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé somou todos de novo, quatrocentos e noventa e cinco, e dividiu por três: cento e sessenta e cinco.",
+            "plano": "comparacao",
+            "alvo": "metodo-do-dede"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Os números vão de onze a dezenove, e quatro deles já estão na grade.",
+            "plano": "conjunto",
+            "alvo": "grade-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha propôs ao Dedé um desafio para o mural do grêmio: um quadrado mágico com os números de cinquenta e um a cinquenta e nove.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do Ensino Médio; no mural, um cartaz com a grade 3 × 3 e “51 a 59”. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha propôs ao Dedé um desafio para o mural do grêmio: um quadrado mágico com os números de cinquenta e um a cinquenta e nove.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha propôs ao Dedé um desafio para o mural do grêmio: um quadrado mágico com os números de cinquenta e um a cinquenta e nove.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha propôs ao Dedé um desafio para o mural do grêmio: um quadrado mágico com os números de cinquenta e um a cinquenta e nove.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé somou todos de novo, quatrocentos e noventa e cinco, e dividiu por três: cento e sessenta e cinco.",
+            "alvo": "metodo-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Metade esquerda: 51 + 52 + … + 59 = 495; 495 ÷ 3 = 165."
+          },
+          {
+            "ancora": "A Debinha usou o que já estava provado: a soma da linha é três vezes o centro, e o centro é o número do meio da lista, cinquenta e cinco.",
+            "alvo": "metodo-da-debinha",
+            "mecanismo": "contorno",
+            "detalhe": "Metade direita, a mesma lista de partida: a lista 51 a 59 com o 55 no meio, aceso; S = 3c = 3 × 55 = 165."
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A soma do Dedé confere tudo e serve para qualquer lista de nove números.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo do Dedé, o rótulo “Vale para qualquer lista”; embaixo da Debinha, “Mostra de onde vem a soma”; uma linha da grade com duas casas cheias e a terceira acesa."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 42; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Somar todos”, “Repartir em 3”, “Completar”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Os números vão de onze a dezenove, e quatro deles já estão na grade.",
+            "alvo": "grade-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a grade 3 × 3 com 18, 15, 17 e 19 nos lugares e as peças 11, 12, 13, 14 e 16 na bandeja."
+          },
+          {
+            "ancora": "Os números vão de onze a dezenove, e quatro deles já estão na grade.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Faça a sua aposta: a soma de cada linha passa de quarenta?",
+            "alvo": "grade-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma peça sai da bandeja."
+          },
+          {
+            "ancora": "Faça a sua aposta: a soma de cada linha passa de quarenta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a grade do jogo com os números dados e as peças na bandeja, e o cartão do plano ao lado, parados: a aposta fica com quem assiste"
+      },
+      "bloco": "video-42-aplicar"
+    }
+  ]
+}

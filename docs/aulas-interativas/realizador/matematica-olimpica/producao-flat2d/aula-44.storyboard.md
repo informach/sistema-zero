@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/44-trigonometria.roteiro.md)
 
 ## Clipe video-44-ideia · O seno depende do ângulo escolhido
 
-Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
+Duração estimada: 117 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -21,7 +21,7 @@ Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 9 | “Caminhos: altura sobre cabo; base sobre cabo; ou altura sobre base.” | detalhe | Na área Caminhos, um de cada vez: “Altura ÷ cabo”, “Base ÷ cabo”, “Altura ÷ base”. | só a voz da Helena | situação | mostrar os caminhos |
 | 10 | “Qual caminho dá o seno do ângulo com o chão?” | detalhe | Os três caminhos parados; a área Razão vazia, tracejada. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 11 | “Altura sobre cabo, quatro quintos: a altura fica de frente para o ângulo do chão, e o cabo é a hipotenusa.” | detalhe | O caminho 1 ganha contorno verde; na área Razão: “oposto ao ângulo ÷ hipotenusa”; os outros dois ganham as etiquetas “cosseno” e “tangente”. | Helena `apresentar` (satisfeita); André `repouso` | caminhos | dar a razão |
-| 12 | “Diga em voz alta o seno do ângulo do topo da antena, escolhendo primeiro o lado oposto.” | medio | Volta ao quadro de decisão completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 12 | “Identifique o seno do ângulo do topo da antena, escolhendo primeiro o lado oposto.” | medio | Volta ao quadro de decisão completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão completo, com a antena, os três caminhos e a razão, parado, enquanto quem assiste diz o seno do outro ângulo.
 
@@ -29,7 +29,7 @@ Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, André �
 
 ## Clipe video-44-ideia-1 · A altura pelo seno de trinta graus
 
-Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -62,7 +62,7 @@ Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 5 | “É a linha dois.” | detalhe | A linha 2 ganha contorno; no triângulo, o 30° no alto e o 60° no chão; a altura com a seta “de frente para o 60°”. | Helena `apresentar` (atencao); André `repouso`; Débora `pensar` | linhas 1, 3 e 4 | explicar sem julgar e nomear a condição |
 | 6 | “A conta certa usa o seno de sessenta, perto de zero vírgula oitenta e sete: seis vezes isso dá cerca de cinco vírgula dois metros.” | detalhe | Ao lado: “altura = 6 × sen 60° ≈ 6 × 0,87 ≈ 5,2 m”. | só a voz da Helena | triângulo | mostrar a conta certa |
 | 7 | “A Débora reescreveu a linha dois com o ângulo do chão.” | conjunto | A Débora risca a linha 2 e escreve “Altura = 6 × sen 60°”; a linha 4 vira “Alcança: ≈ 5,2 m”. O André confere. | Helena `apresentar` (satisfeita); André `repouso`; Débora `apontar-d` | fachada | reescrever com a condição |
-| 8 | “Diga em voz alta: para usar o seno de trinta igual a meio, onde precisa estar o lado que você procura?” | medio | A solução reescrita parada, com o triângulo ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 8 | “Pense no seguinte: para usar o seno de trinta igual a meio, onde precisa estar o lado que você procura?” | medio | A solução reescrita parada, com o triângulo ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Voz da Débora:** “Com trinta graus, a altura é metade da escada: não alcança.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 

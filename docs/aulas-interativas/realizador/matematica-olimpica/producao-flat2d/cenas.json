@@ -8,7 +8,7 @@
       "clipe": "video-1-ideia",
       "aula": 1,
       "titulo": "O valor de cada casa",
-      "duracaoEstimadaS": 164,
+      "duracaoEstimadaS": 163,
       "elenco": ["helena", "andre", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -50,7 +50,7 @@
           "ancora": "Oi, eu sou a Helena, e este é o curso Matemática olímpica para retomar e avançar: a matemática que você já usa no troco, na medida e na conta de luz, com mais fôlego.",
           "alvo": "abertura",
           "mecanismo": "aparecer",
-          "detalhe": "Fundo claro do curso; Helena de frente, com o título “Matemática olímpica para retomar e avançar” ao lado dela."
+          "detalhe": "Helena de frente, centralizada em plano médio próximo. Ao mencionar o troco, acompanhar duas moedas caindo sobre o balcão."
         },
         {
           "ancora": "Oi, eu sou a Helena, e este é o curso Matemática olímpica para retomar e avançar: a matemática que você já usa no troco, na medida e na conta de luz, com mais fôlego.",
@@ -90,7 +90,7 @@
           "ancora": "Em cada aula, primeiro você assiste, depois aplica a ideia no Faça você, no seu ritmo.",
           "alvo": "abertura",
           "mecanismo": "aparecer",
-          "detalhe": "Os três desenhos ficam pequenos em fila; ao lado, um vídeo e, depois dele, a tela do Faça você."
+          "detalhe": "Os três desenhos ficam pequenos em fila; ao lado, os dois trechos de vídeo seguidos da tela do Faça você."
         },
         {
           "ancora": "Em cada aula, primeiro você assiste, depois aplica a ideia no Faça você, no seu ritmo.",
@@ -250,14 +250,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta o maior número com dois, zero e seis, e onde fica o zero.",
+          "ancora": "Identifique o maior número com dois, zero e seis, e onde fica o zero.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta o maior número com dois, zero e seis, e onde fica o zero.",
+          "ancora": "Identifique o maior número com dois, zero e seis, e onde fica o zero.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -268,7 +268,7 @@
       "clipe": "video-1-ideia-1",
       "aula": 1,
       "titulo": "Quanto muda quando um algarismo sobe",
-      "duracaoEstimadaS": 94,
+      "duracaoEstimadaS": 93,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -436,7 +436,7 @@
       "clipe": "video-1-conferir",
       "aula": 1,
       "titulo": "Conferir a solução: o menor código",
-      "duracaoEstimadaS": 87,
+      "duracaoEstimadaS": 85,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -462,7 +462,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta o menor número de três algarismos com zero, quatro e um, e a condição que você usou.",
+          "ancora": "Identifique o menor número de três algarismos com zero, quatro e um, e a condição que você usou.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -587,19 +587,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta o menor número de três algarismos com zero, quatro e um, e a condição que você usou.",
+          "ancora": "Identifique o menor número de três algarismos com zero, quatro e um, e a condição que você usou.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta o menor número de três algarismos com zero, quatro e um, e a condição que você usou.",
+          "ancora": "Identifique o menor número de três algarismos com zero, quatro e um, e a condição que você usou.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta o menor número de três algarismos com zero, quatro e um, e a condição que você usou.",
+          "ancora": "Identifique o menor número de três algarismos com zero, quatro e um, e a condição que você usou.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -610,7 +610,7 @@
       "clipe": "video-2-ideia",
       "aula": 2,
       "titulo": "A posição pelo resto",
-      "duracaoEstimadaS": 120,
+      "duracaoEstimadaS": 119,
       "elenco": ["helena", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -765,14 +765,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta o cliente do dia cinquenta, pela sobra.",
+          "ancora": "Identifique o cliente do dia cinquenta, pela sobra.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta o cliente do dia cinquenta, pela sobra.",
+          "ancora": "Identifique o cliente do dia cinquenta, pela sobra.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -951,7 +951,7 @@
       "clipe": "video-2-conferir",
       "aula": 2,
       "titulo": "Conferir a solução: o dia do aluguel",
-      "duracaoEstimadaS": 91,
+      "duracaoEstimadaS": 89,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -977,7 +977,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta em que dia da semana cai dez de junho, se dez de maio é domingo, e de quantos dias você precisou.",
+          "ancora": "Identifique em que dia da semana cai dez de junho, se dez de maio é domingo, e de quantos dias você precisou.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -1085,19 +1085,19 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Diga em voz alta em que dia da semana cai dez de junho, se dez de maio é domingo, e de quantos dias você precisou.",
+          "ancora": "Identifique em que dia da semana cai dez de junho, se dez de maio é domingo, e de quantos dias você precisou.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta em que dia da semana cai dez de junho, se dez de maio é domingo, e de quantos dias você precisou.",
+          "ancora": "Identifique em que dia da semana cai dez de junho, se dez de maio é domingo, e de quantos dias você precisou.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta em que dia da semana cai dez de junho, se dez de maio é domingo, e de quantos dias você precisou.",
+          "ancora": "Identifique em que dia da semana cai dez de junho, se dez de maio é domingo, e de quantos dias você precisou.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -1108,7 +1108,7 @@
       "clipe": "video-3-ideia",
       "aula": 3,
       "titulo": "O que a vista de cima esconde",
-      "duracaoEstimadaS": 120,
+      "duracaoEstimadaS": 119,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -1258,14 +1258,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta o que a vista de cima e a de frente mostrariam de três pilhas com uma, três e seis latas.",
+          "ancora": "Identifique o que a vista de cima e a de frente mostrariam de três pilhas com uma, três e seis latas.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta o que a vista de cima e a de frente mostrariam de três pilhas com uma, três e seis latas.",
+          "ancora": "Identifique o que a vista de cima e a de frente mostrariam de três pilhas com uma, três e seis latas.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -1438,7 +1438,7 @@
       "clipe": "video-3-conferir",
       "aula": 3,
       "titulo": "Conferir a solução: as caixas do fundo da prateleira",
-      "duracaoEstimadaS": 77,
+      "duracaoEstimadaS": 75,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -1464,7 +1464,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta como conferir, sem tirar nada da prateleira, se há caixas atrás das que você vê.",
+          "ancora": "Identifique como conferir, sem tirar nada da prateleira, se há caixas atrás das que você vê.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -1589,19 +1589,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta como conferir, sem tirar nada da prateleira, se há caixas atrás das que você vê.",
+          "ancora": "Identifique como conferir, sem tirar nada da prateleira, se há caixas atrás das que você vê.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta como conferir, sem tirar nada da prateleira, se há caixas atrás das que você vê.",
+          "ancora": "Identifique como conferir, sem tirar nada da prateleira, se há caixas atrás das que você vê.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta como conferir, sem tirar nada da prateleira, se há caixas atrás das que você vê.",
+          "ancora": "Identifique como conferir, sem tirar nada da prateleira, se há caixas atrás das que você vê.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -1612,7 +1612,7 @@
       "clipe": "video-4-ideia",
       "aula": 4,
       "titulo": "A barra que guarda a relação",
-      "duracaoEstimadaS": 119,
+      "duracaoEstimadaS": 118,
       "elenco": ["helena", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -1762,14 +1762,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Desenhe e diga em voz alta a relação: dois ingressos iguais e mais nove reais de taxa deram oitenta e nove reais.",
+          "ancora": "Desenhe e identifique a relação: dois ingressos iguais e mais nove reais de taxa deram oitenta e nove reais.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Desenhe e diga em voz alta a relação: dois ingressos iguais e mais nove reais de taxa deram oitenta e nove reais.",
+          "ancora": "Desenhe e identifique a relação: dois ingressos iguais e mais nove reais de taxa deram oitenta e nove reais.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -1948,7 +1948,7 @@
       "clipe": "video-4-conferir",
       "aula": 4,
       "titulo": "Conferir a solução: o aluguel dividido",
-      "duracaoEstimadaS": 91,
+      "duracaoEstimadaS": 90,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -1974,7 +1974,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta como o desenho mostra que a conta fecha, sem refazer a divisão.",
+          "ancora": "Identifique como o desenho mostra que a conta fecha, sem refazer a divisão.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -2082,19 +2082,19 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Diga em voz alta como o desenho mostra que a conta fecha, sem refazer a divisão.",
+          "ancora": "Identifique como o desenho mostra que a conta fecha, sem refazer a divisão.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta como o desenho mostra que a conta fecha, sem refazer a divisão.",
+          "ancora": "Identifique como o desenho mostra que a conta fecha, sem refazer a divisão.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta como o desenho mostra que a conta fecha, sem refazer a divisão.",
+          "ancora": "Identifique como o desenho mostra que a conta fecha, sem refazer a divisão.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -2105,7 +2105,7 @@
       "clipe": "video-5-ideia",
       "aula": 5,
       "titulo": "Mesma unidade antes da conta",
-      "duracaoEstimadaS": 119,
+      "duracaoEstimadaS": 118,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -2255,14 +2255,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta qual é maior, um metro e meio ou cento e quarenta centímetros, e por quanto.",
+          "ancora": "Identifique qual é maior, um metro e meio ou cento e quarenta centímetros, e por quanto.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta qual é maior, um metro e meio ou cento e quarenta centímetros, e por quanto.",
+          "ancora": "Identifique qual é maior, um metro e meio ou cento e quarenta centímetros, e por quanto.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -2458,7 +2458,7 @@
       "clipe": "video-5-conferir",
       "aula": 5,
       "titulo": "Conferir a solução: o rodapé que faltou",
-      "duracaoEstimadaS": 80,
+      "duracaoEstimadaS": 78,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -2484,7 +2484,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta quantos centímetros tem uma parede de um metro e oitenta, e por que a unidade vem antes da comparação.",
+          "ancora": "Identifique quantos centímetros tem uma parede de um metro e oitenta, e por que a unidade vem antes da comparação.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -2592,19 +2592,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta quantos centímetros tem uma parede de um metro e oitenta, e por que a unidade vem antes da comparação.",
+          "ancora": "Identifique quantos centímetros tem uma parede de um metro e oitenta, e por que a unidade vem antes da comparação.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta quantos centímetros tem uma parede de um metro e oitenta, e por que a unidade vem antes da comparação.",
+          "ancora": "Identifique quantos centímetros tem uma parede de um metro e oitenta, e por que a unidade vem antes da comparação.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta quantos centímetros tem uma parede de um metro e oitenta, e por que a unidade vem antes da comparação.",
+          "ancora": "Identifique quantos centímetros tem uma parede de um metro e oitenta, e por que a unidade vem antes da comparação.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -2615,7 +2615,7 @@
       "clipe": "video-6-ideia",
       "aula": 6,
       "titulo": "Os trajetos que passam pela esquina",
-      "duracaoEstimadaS": 129,
+      "duracaoEstimadaS": 128,
       "elenco": ["helena", "debora", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -2784,14 +2784,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta quantos trajetos levam a duas quadras a leste e duas ao norte.",
+          "ancora": "Identifique quantos trajetos levam a duas quadras a leste e duas ao norte.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta quantos trajetos levam a duas quadras a leste e duas ao norte.",
+          "ancora": "Identifique quantos trajetos levam a duas quadras a leste e duas ao norte.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -2970,7 +2970,7 @@
       "clipe": "video-6-conferir",
       "aula": 6,
       "titulo": "Conferir a solução: a esquina em obra",
-      "duracaoEstimadaS": 86,
+      "duracaoEstimadaS": 84,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -2996,7 +2996,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta quando os trechos se somam e quando se multiplicam, com um exemplo seu.",
+          "ancora": "Identifique quando os trechos se somam e quando se multiplicam, com um exemplo seu.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -3104,19 +3104,19 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Diga em voz alta quando os trechos se somam e quando se multiplicam, com um exemplo seu.",
+          "ancora": "Identifique quando os trechos se somam e quando se multiplicam, com um exemplo seu.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta quando os trechos se somam e quando se multiplicam, com um exemplo seu.",
+          "ancora": "Identifique quando os trechos se somam e quando se multiplicam, com um exemplo seu.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta quando os trechos se somam e quando se multiplicam, com um exemplo seu.",
+          "ancora": "Identifique quando os trechos se somam e quando se multiplicam, com um exemplo seu.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -3127,7 +3127,7 @@
       "clipe": "video-7-ideia",
       "aula": 7,
       "titulo": "Torneiras, acabamentos e a casa que não existe",
-      "duracaoEstimadaS": 119,
+      "duracaoEstimadaS": 118,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -3147,7 +3147,7 @@
           "alvo": "tabela-de-pares"
         },
         {
-          "ancora": "Diga em voz alta quantas chapas haveria com seis candidatos.",
+          "ancora": "Identifique quantas chapas haveria com seis candidatos.",
           "plano": "conjunto",
           "alvo": "quadro-de-decisao"
         }
@@ -3259,20 +3259,20 @@
           "detalhe": "Em Razão: a tabela 5 por 5 com a diagonal de cadeados e 25 − 5 = 20; o “5 × 5” riscado; “duplas sem cargo” com a etiqueta “outra pergunta”."
         },
         {
-          "ancora": "Diga em voz alta quantas chapas haveria com seis candidatos.",
+          "ancora": "Identifique quantas chapas haveria com seis candidatos.",
           "alvo": "quadro-de-decisao",
           "mecanismo": "lugar-vazio",
           "detalhe": "Volta ao balcão com a tabela das torneiras, a fórmula e o quadro, parados."
         },
         {
-          "ancora": "Diga em voz alta quantas chapas haveria com seis candidatos.",
+          "ancora": "Identifique quantas chapas haveria com seis candidatos.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta quantas chapas haveria com seis candidatos.",
+          "ancora": "Identifique quantas chapas haveria com seis candidatos.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -3445,7 +3445,7 @@
       "clipe": "video-7-conferir",
       "aula": 7,
       "titulo": "Conferir a solução: o kit de pintura",
-      "duracaoEstimadaS": 95,
+      "duracaoEstimadaS": 94,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -3471,7 +3471,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta quantos kits haveria se a tinta a óleo não fosse com nenhum dos quatro rolos.",
+          "ancora": "Identifique quantos kits haveria se a tinta a óleo não fosse com nenhum dos quatro rolos.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -3596,25 +3596,25 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta quantos kits haveria se a tinta a óleo não fosse com nenhum dos quatro rolos.",
+          "ancora": "Identifique quantos kits haveria se a tinta a óleo não fosse com nenhum dos quatro rolos.",
           "alvo": "solucao-em-linhas",
           "mecanismo": "lugar-vazio",
           "detalhe": "A solução reescrita parada, com a tabela embaixo."
         },
         {
-          "ancora": "Diga em voz alta quantos kits haveria se a tinta a óleo não fosse com nenhum dos quatro rolos.",
+          "ancora": "Identifique quantos kits haveria se a tinta a óleo não fosse com nenhum dos quatro rolos.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta quantos kits haveria se a tinta a óleo não fosse com nenhum dos quatro rolos.",
+          "ancora": "Identifique quantos kits haveria se a tinta a óleo não fosse com nenhum dos quatro rolos.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta quantos kits haveria se a tinta a óleo não fosse com nenhum dos quatro rolos.",
+          "ancora": "Identifique quantos kits haveria se a tinta a óleo não fosse com nenhum dos quatro rolos.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -3645,7 +3645,7 @@
           "alvo": "grafico-de-horas"
         },
         {
-          "ancora": "Diga em voz alta a mediana de doze, três e oito minutos.",
+          "ancora": "Identifique a mediana de doze, três e oito minutos.",
           "plano": "conjunto",
           "alvo": "notacao-mediana"
         }
@@ -3757,20 +3757,20 @@
           "detalhe": "Em Razão: “o centro não depende do extremo”; a média acima de R$ 1.000 com a etiqueta “puxada pela cobertura”; “mais barato” com “outra pergunta”."
         },
         {
-          "ancora": "Diga em voz alta a mediana de doze, três e oito minutos.",
+          "ancora": "Identifique a mediana de doze, três e oito minutos.",
           "alvo": "notacao-mediana",
           "mecanismo": "lugar-vazio",
           "detalhe": "Volta ao monitor com o gráfico em ordem, a notação e o quadro, parados."
         },
         {
-          "ancora": "Diga em voz alta a mediana de doze, três e oito minutos.",
+          "ancora": "Identifique a mediana de doze, três e oito minutos.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta a mediana de doze, três e oito minutos.",
+          "ancora": "Identifique a mediana de doze, três e oito minutos.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -3781,7 +3781,7 @@
       "clipe": "video-8-ideia-1",
       "aula": 8,
       "titulo": "A média da planilha e a medida do centro",
-      "duracaoEstimadaS": 88,
+      "duracaoEstimadaS": 87,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -3943,7 +3943,7 @@
       "clipe": "video-8-conferir",
       "aula": 8,
       "titulo": "Conferir a solução: as vendas que dobraram",
-      "duracaoEstimadaS": 91,
+      "duracaoEstimadaS": 90,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -3969,7 +3969,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta o que você confere no eixo antes de comparar duas barras.",
+          "ancora": "Identifique o que você confere no eixo antes de comparar duas barras.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -4077,25 +4077,25 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Diga em voz alta o que você confere no eixo antes de comparar duas barras.",
+          "ancora": "Identifique o que você confere no eixo antes de comparar duas barras.",
           "alvo": "solucao-em-linhas",
           "mecanismo": "lugar-vazio",
           "detalhe": "A solução reescrita parada, com o gráfico embaixo."
         },
         {
-          "ancora": "Diga em voz alta o que você confere no eixo antes de comparar duas barras.",
+          "ancora": "Identifique o que você confere no eixo antes de comparar duas barras.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta o que você confere no eixo antes de comparar duas barras.",
+          "ancora": "Identifique o que você confere no eixo antes de comparar duas barras.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta o que você confere no eixo antes de comparar duas barras.",
+          "ancora": "Identifique o que você confere no eixo antes de comparar duas barras.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -4126,7 +4126,7 @@
           "alvo": "notacao-ax-b-c"
         },
         {
-          "ancora": "Diga em voz alta como você confere, na balança, o peso de um saco de rejunte.",
+          "ancora": "Identifique como você confere, na balança, o peso de um saco de rejunte.",
           "plano": "conjunto",
           "alvo": "notacao-ax-b-c"
         }
@@ -4232,20 +4232,20 @@
           "detalhe": "Em Razão: 2x + 20 = 140, com a taxa saindo dos dois lados; “140 ÷ 2” com a etiqueta “reparte a taxa junto”."
         },
         {
-          "ancora": "Diga em voz alta como você confere, na balança, o peso de um saco de rejunte.",
+          "ancora": "Identifique como você confere, na balança, o peso de um saco de rejunte.",
           "alvo": "notacao-ax-b-c",
           "mecanismo": "lugar-vazio",
           "detalhe": "Volta à balança com os três sacos, a igualdade e o quadro, parados."
         },
         {
-          "ancora": "Diga em voz alta como você confere, na balança, o peso de um saco de rejunte.",
+          "ancora": "Identifique como você confere, na balança, o peso de um saco de rejunte.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta como você confere, na balança, o peso de um saco de rejunte.",
+          "ancora": "Identifique como você confere, na balança, o peso de um saco de rejunte.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -4418,7 +4418,7 @@
       "clipe": "video-9-conferir",
       "aula": 9,
       "titulo": "Conferir a solução: a mensalidade do curso de inglês",
-      "duracaoEstimadaS": 92,
+      "duracaoEstimadaS": 91,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -4444,7 +4444,7 @@
           "alvo": "conferencia-na-conta"
         },
         {
-          "ancora": "Diga em voz alta como você confere os cento e cinquenta reais na conta do curso.",
+          "ancora": "Identifique como você confere os cento e cinquenta reais na conta do curso.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -4552,25 +4552,25 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta como você confere os cento e cinquenta reais na conta do curso.",
+          "ancora": "Identifique como você confere os cento e cinquenta reais na conta do curso.",
           "alvo": "solucao-em-linhas",
           "mecanismo": "lugar-vazio",
           "detalhe": "A solução reescrita parada, com a conferência embaixo."
         },
         {
-          "ancora": "Diga em voz alta como você confere os cento e cinquenta reais na conta do curso.",
+          "ancora": "Identifique como você confere os cento e cinquenta reais na conta do curso.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta como você confere os cento e cinquenta reais na conta do curso.",
+          "ancora": "Identifique como você confere os cento e cinquenta reais na conta do curso.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta como você confere os cento e cinquenta reais na conta do curso.",
+          "ancora": "Identifique como você confere os cento e cinquenta reais na conta do curso.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -4581,7 +4581,7 @@
       "clipe": "video-10-ideia",
       "aula": 10,
       "titulo": "Rotas de bicicleta até o cursinho",
-      "duracaoEstimadaS": 119,
+      "duracaoEstimadaS": 118,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -4601,7 +4601,7 @@
           "alvo": "mapa-do-bairro"
         },
         {
-          "ancora": "Some as duas entradas e diga em voz alta quantas rotas chegam ao cursinho do André.",
+          "ancora": "Some as duas entradas e identifique quantas rotas chegam ao cursinho do André.",
           "plano": "conjunto",
           "alvo": "mapa-de-somas"
         }
@@ -4695,20 +4695,20 @@
           "detalhe": "Em Razão: “a obra vale 0: as rotas por ela não contam”; “Escolher 2 entre 6” com a etiqueta “conta a obra”; “Medir” com “outra pergunta”."
         },
         {
-          "ancora": "Some as duas entradas e diga em voz alta quantas rotas chegam ao cursinho do André.",
+          "ancora": "Some as duas entradas e identifique quantas rotas chegam ao cursinho do André.",
           "alvo": "mapa-de-somas",
           "mecanismo": "lugar-vazio",
           "detalhe": "Volta ao mapa de somas com as duas primeiras linhas preenchidas e a esquina de chegada vazia, parado."
         },
         {
-          "ancora": "Some as duas entradas e diga em voz alta quantas rotas chegam ao cursinho do André.",
+          "ancora": "Some as duas entradas e identifique quantas rotas chegam ao cursinho do André.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Some as duas entradas e diga em voz alta quantas rotas chegam ao cursinho do André.",
+          "ancora": "Some as duas entradas e identifique quantas rotas chegam ao cursinho do André.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -4875,7 +4875,7 @@
       "clipe": "video-10-conferir",
       "aula": 10,
       "titulo": "Conferir a solução: a rota com menos curvas",
-      "duracaoEstimadaS": 105,
+      "duracaoEstimadaS": 103,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -4901,7 +4901,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta em que caso uma rota com menos curvas fica de fato mais curta.",
+          "ancora": "Identifique em que caso uma rota com menos curvas fica de fato mais curta.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -5026,25 +5026,25 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Diga em voz alta em que caso uma rota com menos curvas fica de fato mais curta.",
+          "ancora": "Identifique em que caso uma rota com menos curvas fica de fato mais curta.",
           "alvo": "solucao-em-linhas",
           "mecanismo": "lugar-vazio",
           "detalhe": "A solução reescrita parada, com as duas rotas embaixo."
         },
         {
-          "ancora": "Diga em voz alta em que caso uma rota com menos curvas fica de fato mais curta.",
+          "ancora": "Identifique em que caso uma rota com menos curvas fica de fato mais curta.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta em que caso uma rota com menos curvas fica de fato mais curta.",
+          "ancora": "Identifique em que caso uma rota com menos curvas fica de fato mais curta.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta em que caso uma rota com menos curvas fica de fato mais curta.",
+          "ancora": "Identifique em que caso uma rota com menos curvas fica de fato mais curta.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -5055,7 +5055,7 @@
       "clipe": "video-11-ideia",
       "aula": 11,
       "titulo": "O piso da cozinha em L",
-      "duracaoEstimadaS": 120,
+      "duracaoEstimadaS": 119,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -5075,7 +5075,7 @@
           "alvo": "malha-de-metros"
         },
         {
-          "ancora": "Diga em voz alta a área de um piso de quatro por sete metros, sem um canto de dois por dois.",
+          "ancora": "Identifique a área de um piso de quatro por sete metros, sem um canto de dois por dois.",
           "plano": "conjunto",
           "alvo": "notacao-area"
         }
@@ -5181,20 +5181,20 @@
           "detalhe": "Em Razão: “a janela sai inteira: 1 · 2”; “Tirar 1 + 2” com a etiqueta “soma lados”; “a lata maior” com “outra pergunta”."
         },
         {
-          "ancora": "Diga em voz alta a área de um piso de quatro por sete metros, sem um canto de dois por dois.",
+          "ancora": "Identifique a área de um piso de quatro por sete metros, sem um canto de dois por dois.",
           "alvo": "notacao-area",
           "mecanismo": "lugar-vazio",
           "detalhe": "Volta ao balcão com a cozinha em L, a conta e o quadro, parados."
         },
         {
-          "ancora": "Diga em voz alta a área de um piso de quatro por sete metros, sem um canto de dois por dois.",
+          "ancora": "Identifique a área de um piso de quatro por sete metros, sem um canto de dois por dois.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta a área de um piso de quatro por sete metros, sem um canto de dois por dois.",
+          "ancora": "Identifique a área de um piso de quatro por sete metros, sem um canto de dois por dois.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -5367,7 +5367,7 @@
       "clipe": "video-11-conferir",
       "aula": 11,
       "titulo": "Conferir a solução: a tela da horta",
-      "duracaoEstimadaS": 112,
+      "duracaoEstimadaS": 110,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -5393,7 +5393,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta um recorte que diminui a área da horta e aumenta o contorno.",
+          "ancora": "Identifique um recorte que diminui a área da horta e aumenta o contorno.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -5518,25 +5518,25 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta um recorte que diminui a área da horta e aumenta o contorno.",
+          "ancora": "Identifique um recorte que diminui a área da horta e aumenta o contorno.",
           "alvo": "solucao-em-linhas",
           "mecanismo": "lugar-vazio",
           "detalhe": "A solução reescrita parada, com o quintal antes e depois embaixo."
         },
         {
-          "ancora": "Diga em voz alta um recorte que diminui a área da horta e aumenta o contorno.",
+          "ancora": "Identifique um recorte que diminui a área da horta e aumenta o contorno.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta um recorte que diminui a área da horta e aumenta o contorno.",
+          "ancora": "Identifique um recorte que diminui a área da horta e aumenta o contorno.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta um recorte que diminui a área da horta e aumenta o contorno.",
+          "ancora": "Identifique um recorte que diminui a área da horta e aumenta o contorno.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -5567,7 +5567,7 @@
           "alvo": "notacao-n-4q-r"
         },
         {
-          "ancora": "Diga em voz alta o treino da Débora no dia quarenta, pelo resto.",
+          "ancora": "Identifique o treino da Débora no dia quarenta, pelo resto.",
           "plano": "conjunto",
           "alvo": "calendario-do-mes"
         }
@@ -5670,20 +5670,20 @@
           "detalhe": "A etiqueta “o bloco começa no dia 1” sob a notação."
         },
         {
-          "ancora": "Diga em voz alta o treino da Débora no dia quarenta, pelo resto.",
+          "ancora": "Identifique o treino da Débora no dia quarenta, pelo resto.",
           "alvo": "calendario-do-mes",
           "mecanismo": "lugar-vazio",
           "detalhe": "Volta à geladeira com o calendário, a notação e o dia 28 marcado, parados."
         },
         {
-          "ancora": "Diga em voz alta o treino da Débora no dia quarenta, pelo resto.",
+          "ancora": "Identifique o treino da Débora no dia quarenta, pelo resto.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta o treino da Débora no dia quarenta, pelo resto.",
+          "ancora": "Identifique o treino da Débora no dia quarenta, pelo resto.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -5890,7 +5890,7 @@
       "clipe": "video-12-conferir",
       "aula": 12,
       "titulo": "Conferir a solução: o boleto de trinta em trinta dias",
-      "duracaoEstimadaS": 92,
+      "duracaoEstimadaS": 90,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -5916,7 +5916,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta de quantos em quantos dias o boleto teria de vencer para cair sempre na segunda.",
+          "ancora": "Identifique de quantos em quantos dias o boleto teria de vencer para cair sempre na segunda.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -6024,25 +6024,25 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Diga em voz alta de quantos em quantos dias o boleto teria de vencer para cair sempre na segunda.",
+          "ancora": "Identifique de quantos em quantos dias o boleto teria de vencer para cair sempre na segunda.",
           "alvo": "solucao-em-linhas",
           "mecanismo": "lugar-vazio",
           "detalhe": "A solução reescrita parada, com a conta embaixo."
         },
         {
-          "ancora": "Diga em voz alta de quantos em quantos dias o boleto teria de vencer para cair sempre na segunda.",
+          "ancora": "Identifique de quantos em quantos dias o boleto teria de vencer para cair sempre na segunda.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta de quantos em quantos dias o boleto teria de vencer para cair sempre na segunda.",
+          "ancora": "Identifique de quantos em quantos dias o boleto teria de vencer para cair sempre na segunda.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta de quantos em quantos dias o boleto teria de vencer para cair sempre na segunda.",
+          "ancora": "Identifique de quantos em quantos dias o boleto teria de vencer para cair sempre na segunda.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -6053,7 +6053,7 @@
       "clipe": "video-13-ideia",
       "aula": 13,
       "titulo": "Sorte não é garantia",
-      "duracaoEstimadaS": 126,
+      "duracaoEstimadaS": 125,
       "elenco": ["helena", "andre", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -6078,7 +6078,7 @@
           "alvo": "pior-caso"
         },
         {
-          "ancora": "Diga em voz alta o que muda se forem seis empresas.",
+          "ancora": "Identifique o que muda se forem seis empresas.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -6262,14 +6262,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta o que muda se forem seis empresas.",
+          "ancora": "Identifique o que muda se forem seis empresas.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta o que muda se forem seis empresas.",
+          "ancora": "Identifique o que muda se forem seis empresas.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -6280,7 +6280,7 @@
       "clipe": "video-13-ideia-1",
       "aula": 13,
       "titulo": "Mais caixas, a mesma meta",
-      "duracaoEstimadaS": 91,
+      "duracaoEstimadaS": 90,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -6475,7 +6475,7 @@
       "clipe": "video-13-conferir",
       "aula": 13,
       "titulo": "Conferir a solução: o parafuso que faltava",
-      "duracaoEstimadaS": 85,
+      "duracaoEstimadaS": 84,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -6501,7 +6501,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta: se a caixa tivesse dois parafusos grandes, quantos garantiriam três iguais?",
+          "ancora": "Pense no seguinte: se a caixa tivesse dois parafusos grandes, quantos garantiriam três iguais?",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -6609,19 +6609,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta: se a caixa tivesse dois parafusos grandes, quantos garantiriam três iguais?",
+          "ancora": "Pense no seguinte: se a caixa tivesse dois parafusos grandes, quantos garantiriam três iguais?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta: se a caixa tivesse dois parafusos grandes, quantos garantiriam três iguais?",
+          "ancora": "Pense no seguinte: se a caixa tivesse dois parafusos grandes, quantos garantiriam três iguais?",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta: se a caixa tivesse dois parafusos grandes, quantos garantiriam três iguais?",
+          "ancora": "Pense no seguinte: se a caixa tivesse dois parafusos grandes, quantos garantiriam três iguais?",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -6658,7 +6658,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Calcule em voz alta quanto dura um turno das sete e quarenta às doze e dez.",
+          "ancora": "Calcule no seu ritmo quanto dura um turno das sete e quarenta às doze e dez.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -6775,14 +6775,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Calcule em voz alta quanto dura um turno das sete e quarenta às doze e dez.",
+          "ancora": "Calcule no seu ritmo quanto dura um turno das sete e quarenta às doze e dez.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Calcule em voz alta quanto dura um turno das sete e quarenta às doze e dez.",
+          "ancora": "Calcule no seu ritmo quanto dura um turno das sete e quarenta às doze e dez.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -6961,7 +6961,7 @@
       "clipe": "video-14-conferir",
       "aula": 14,
       "titulo": "Conferir a solução: a vírgula da planilha",
-      "duracaoEstimadaS": 77,
+      "duracaoEstimadaS": 76,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -6987,7 +6987,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta quantos minutos são duas vírgula vinte e cinco horas.",
+          "ancora": "Identifique quantos minutos são duas vírgula vinte e cinco horas.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -7112,19 +7112,19 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Diga em voz alta quantos minutos são duas vírgula vinte e cinco horas.",
+          "ancora": "Identifique quantos minutos são duas vírgula vinte e cinco horas.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta quantos minutos são duas vírgula vinte e cinco horas.",
+          "ancora": "Identifique quantos minutos são duas vírgula vinte e cinco horas.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta quantos minutos são duas vírgula vinte e cinco horas.",
+          "ancora": "Identifique quantos minutos são duas vírgula vinte e cinco horas.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -7161,7 +7161,7 @@
           "alvo": "barra"
         },
         {
-          "ancora": "Calcule em voz alta quanto sobra do vale para o resto do mês.",
+          "ancora": "Calcule no seu ritmo quanto sobra do vale para o resto do mês.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -7276,19 +7276,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Calcule em voz alta quanto sobra do vale para o resto do mês.",
+          "ancora": "Calcule no seu ritmo quanto sobra do vale para o resto do mês.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Calcule em voz alta quanto sobra do vale para o resto do mês.",
+          "ancora": "Calcule no seu ritmo quanto sobra do vale para o resto do mês.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Calcule em voz alta quanto sobra do vale para o resto do mês.",
+          "ancora": "Calcule no seu ritmo quanto sobra do vale para o resto do mês.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -7467,7 +7467,7 @@
       "clipe": "video-15-conferir",
       "aula": 15,
       "titulo": "Conferir a solução: de quem é a metade",
-      "duracaoEstimadaS": 93,
+      "duracaoEstimadaS": 91,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -7493,7 +7493,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta quanto faltaria se a segunda parcela fosse um terço do restante, e não a metade.",
+          "ancora": "Identifique quanto faltaria se a segunda parcela fosse um terço do restante, e não a metade.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -7601,19 +7601,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta quanto faltaria se a segunda parcela fosse um terço do restante, e não a metade.",
+          "ancora": "Identifique quanto faltaria se a segunda parcela fosse um terço do restante, e não a metade.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta quanto faltaria se a segunda parcela fosse um terço do restante, e não a metade.",
+          "ancora": "Identifique quanto faltaria se a segunda parcela fosse um terço do restante, e não a metade.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta quanto faltaria se a segunda parcela fosse um terço do restante, e não a metade.",
+          "ancora": "Identifique quanto faltaria se a segunda parcela fosse um terço do restante, e não a metade.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -7624,7 +7624,7 @@
       "clipe": "video-16-ideia",
       "aula": 16,
       "titulo": "A volta inteira não muda nada",
-      "duracaoEstimadaS": 116,
+      "duracaoEstimadaS": 115,
       "elenco": ["helena", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -7654,7 +7654,7 @@
           "alvo": "roda"
         },
         {
-          "ancora": "Diga em voz alta a que horas terminaria um plantão de sessenta horas, começando às nove.",
+          "ancora": "Identifique a que horas terminaria um plantão de sessenta horas, começando às nove.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -7771,14 +7771,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta a que horas terminaria um plantão de sessenta horas, começando às nove.",
+          "ancora": "Identifique a que horas terminaria um plantão de sessenta horas, começando às nove.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta a que horas terminaria um plantão de sessenta horas, começando às nove.",
+          "ancora": "Identifique a que horas terminaria um plantão de sessenta horas, começando às nove.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -7974,7 +7974,7 @@
       "clipe": "video-16-conferir",
       "aula": 16,
       "titulo": "Conferir a solução: o resto zero",
-      "duracaoEstimadaS": 88,
+      "duracaoEstimadaS": 86,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -8000,7 +8000,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta de quem será o café daqui a vinte e nove dias de trabalho.",
+          "ancora": "Identifique de quem será o café daqui a vinte e nove dias de trabalho.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -8108,19 +8108,19 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Diga em voz alta de quem será o café daqui a vinte e nove dias de trabalho.",
+          "ancora": "Identifique de quem será o café daqui a vinte e nove dias de trabalho.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta de quem será o café daqui a vinte e nove dias de trabalho.",
+          "ancora": "Identifique de quem será o café daqui a vinte e nove dias de trabalho.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta de quem será o café daqui a vinte e nove dias de trabalho.",
+          "ancora": "Identifique de quem será o café daqui a vinte e nove dias de trabalho.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -8156,7 +8156,7 @@
           "alvo": "malha"
         },
         {
-          "ancora": "Diga em voz alta: a moldura de gesso no alto da parede é conta de área ou de borda?",
+          "ancora": "Pense no seguinte: a moldura de gesso no alto da parede é conta de área ou de borda?",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -8291,14 +8291,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta: a moldura de gesso no alto da parede é conta de área ou de borda?",
+          "ancora": "Pense no seguinte: a moldura de gesso no alto da parede é conta de área ou de borda?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta: a moldura de gesso no alto da parede é conta de área ou de borda?",
+          "ancora": "Pense no seguinte: a moldura de gesso no alto da parede é conta de área ou de borda?",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -8477,7 +8477,7 @@
       "clipe": "video-17-conferir",
       "aula": 17,
       "titulo": "Conferir a solução: o recorte no meio",
-      "duracaoEstimadaS": 93,
+      "duracaoEstimadaS": 91,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -8503,7 +8503,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta quanto perfil iria se o recorte tivesse trinta centímetros de fundo.",
+          "ancora": "Identifique quanto perfil iria se o recorte tivesse trinta centímetros de fundo.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -8611,19 +8611,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta quanto perfil iria se o recorte tivesse trinta centímetros de fundo.",
+          "ancora": "Identifique quanto perfil iria se o recorte tivesse trinta centímetros de fundo.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta quanto perfil iria se o recorte tivesse trinta centímetros de fundo.",
+          "ancora": "Identifique quanto perfil iria se o recorte tivesse trinta centímetros de fundo.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta quanto perfil iria se o recorte tivesse trinta centímetros de fundo.",
+          "ancora": "Identifique quanto perfil iria se o recorte tivesse trinta centímetros de fundo.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -8634,7 +8634,7 @@
       "clipe": "video-18-ideia",
       "aula": 18,
       "titulo": "Todos os pares, menos os proibidos",
-      "duracaoEstimadaS": 118,
+      "duracaoEstimadaS": 119,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -8974,7 +8974,7 @@
       "clipe": "video-18-conferir",
       "aula": 18,
       "titulo": "Conferir a solução: o par tirado duas vezes",
-      "duracaoEstimadaS": 88,
+      "duracaoEstimadaS": 87,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -9148,7 +9148,7 @@
       "clipe": "video-19-ideia",
       "aula": 19,
       "titulo": "A etiqueta do lote",
-      "duracaoEstimadaS": 117,
+      "duracaoEstimadaS": 116,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -9168,7 +9168,7 @@
           "alvo": "saco-de-cimento"
         },
         {
-          "ancora": "Diga em voz alta uma regra do seu trabalho ou do seu estudo que começa com todo, e o que ela garante para um caso do grupo.",
+          "ancora": "Identifique uma regra do seu trabalho ou do seu estudo que começa com todo, e o que ela garante para um caso do grupo.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -9280,14 +9280,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta uma regra do seu trabalho ou do seu estudo que começa com todo, e o que ela garante para um caso do grupo.",
+          "ancora": "Identifique uma regra do seu trabalho ou do seu estudo que começa com todo, e o que ela garante para um caso do grupo.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta uma regra do seu trabalho ou do seu estudo que começa com todo, e o que ela garante para um caso do grupo.",
+          "ancora": "Identifique uma regra do seu trabalho ou do seu estudo que começa com todo, e o que ela garante para um caso do grupo.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -9471,7 +9471,7 @@
       "clipe": "video-19-conferir",
       "aula": 19,
       "titulo": "Conferir a solução: o domingo que paga mais",
-      "duracaoEstimadaS": 94,
+      "duracaoEstimadaS": 93,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -9496,7 +9496,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta o que um único contraexemplo derruba e o que três casos que confirmam ainda não provam.",
+          "ancora": "Identifique o que um único contraexemplo derruba e o que três casos que confirmam ainda não provam.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -9596,14 +9596,14 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Diga em voz alta o que um único contraexemplo derruba e o que três casos que confirmam ainda não provam.",
+          "ancora": "Identifique o que um único contraexemplo derruba e o que três casos que confirmam ainda não provam.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta o que um único contraexemplo derruba e o que três casos que confirmam ainda não provam.",
+          "ancora": "Identifique o que um único contraexemplo derruba e o que três casos que confirmam ainda não provam.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -9639,7 +9639,7 @@
           "alvo": "barra-de-cem-partes"
         },
         {
-          "ancora": "Diga em voz alta o fator de um aumento de dez por cento seguido de um desconto de dez por cento.",
+          "ancora": "Identifique o fator de um aumento de dez por cento seguido de um desconto de dez por cento.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -9777,14 +9777,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta o fator de um aumento de dez por cento seguido de um desconto de dez por cento.",
+          "ancora": "Identifique o fator de um aumento de dez por cento seguido de um desconto de dez por cento.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta o fator de um aumento de dez por cento seguido de um desconto de dez por cento.",
+          "ancora": "Identifique o fator de um aumento de dez por cento seguido de um desconto de dez por cento.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -9795,7 +9795,7 @@
       "clipe": "video-20-ideia-1",
       "aula": 20,
       "titulo": "Etiqueta por etiqueta ou o fator",
-      "duracaoEstimadaS": 101,
+      "duracaoEstimadaS": 100,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -9957,7 +9957,7 @@
       "clipe": "video-20-conferir",
       "aula": 20,
       "titulo": "Conferir a solução: a conta de luz que caiu",
-      "duracaoEstimadaS": 89,
+      "duracaoEstimadaS": 88,
       "elenco": ["helena", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -9982,7 +9982,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta qual é a base quando a pergunta é quanto falta subir para voltar ao valor de antes.",
+          "ancora": "Identifique qual é a base quando a pergunta é quanto falta subir para voltar ao valor de antes.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -10070,14 +10070,14 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Diga em voz alta qual é a base quando a pergunta é quanto falta subir para voltar ao valor de antes.",
+          "ancora": "Identifique qual é a base quando a pergunta é quanto falta subir para voltar ao valor de antes.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta qual é a base quando a pergunta é quanto falta subir para voltar ao valor de antes.",
+          "ancora": "Identifique qual é a base quando a pergunta é quanto falta subir para voltar ao valor de antes.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -10088,7 +10088,7 @@
       "clipe": "video-21-ideia",
       "aula": 21,
       "titulo": "O mapa do caminho de bicicleta",
-      "duracaoEstimadaS": 118,
+      "duracaoEstimadaS": 117,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -10108,7 +10108,7 @@
           "alvo": "regua"
         },
         {
-          "ancora": "Diga em voz alta quantos metros tem um trecho de onze centímetros no mapa do bairro do André.",
+          "ancora": "Identifique quantos metros tem um trecho de onze centímetros no mapa do bairro do André.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -10226,14 +10226,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta quantos metros tem um trecho de onze centímetros no mapa do bairro do André.",
+          "ancora": "Identifique quantos metros tem um trecho de onze centímetros no mapa do bairro do André.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta quantos metros tem um trecho de onze centímetros no mapa do bairro do André.",
+          "ancora": "Identifique quantos metros tem um trecho de onze centímetros no mapa do bairro do André.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -10244,7 +10244,7 @@
       "clipe": "video-21-ideia-1",
       "aula": 21,
       "titulo": "Dois mapas, o mesmo trecho",
-      "duracaoEstimadaS": 99,
+      "duracaoEstimadaS": 98,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -10412,7 +10412,7 @@
       "clipe": "video-21-conferir",
       "aula": 21,
       "titulo": "Conferir a solução: a tinta da parede maior",
-      "duracaoEstimadaS": 91,
+      "duracaoEstimadaS": 90,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -10437,7 +10437,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta quantas vezes a tinta cresce se os dois lados triplicarem, e por quê.",
+          "ancora": "Identifique quantas vezes a tinta cresce se os dois lados triplicarem, e por quê.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -10537,14 +10537,14 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Diga em voz alta quantas vezes a tinta cresce se os dois lados triplicarem, e por quê.",
+          "ancora": "Identifique quantas vezes a tinta cresce se os dois lados triplicarem, e por quê.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta quantas vezes a tinta cresce se os dois lados triplicarem, e por quê.",
+          "ancora": "Identifique quantas vezes a tinta cresce se os dois lados triplicarem, e por quê.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -10555,7 +10555,7 @@
       "clipe": "video-22-ideia",
       "aula": 22,
       "titulo": "Latas na prateleira",
-      "duracaoEstimadaS": 120,
+      "duracaoEstimadaS": 119,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -10575,7 +10575,7 @@
           "alvo": "prateleira"
         },
         {
-          "ancora": "Diga em voz alta como ficam cento e quarenta e cinco latas em fileiras de doze, na forma n igual a d vezes q, mais r.",
+          "ancora": "Identifique como ficam cento e quarenta e cinco latas em fileiras de doze, na forma n igual a d vezes q, mais r.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -10687,14 +10687,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta como ficam cento e quarenta e cinco latas em fileiras de doze, na forma n igual a d vezes q, mais r.",
+          "ancora": "Identifique como ficam cento e quarenta e cinco latas em fileiras de doze, na forma n igual a d vezes q, mais r.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta como ficam cento e quarenta e cinco latas em fileiras de doze, na forma n igual a d vezes q, mais r.",
+          "ancora": "Identifique como ficam cento e quarenta e cinco latas em fileiras de doze, na forma n igual a d vezes q, mais r.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -10873,7 +10873,7 @@
       "clipe": "video-22-conferir",
       "aula": 22,
       "titulo": "Conferir a solução: o rodízio do café",
-      "duracaoEstimadaS": 92,
+      "duracaoEstimadaS": 91,
       "elenco": ["helena", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -10898,7 +10898,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta quem faz o café no dia útil quarenta e um, e como o resto mostra isso.",
+          "ancora": "Identifique quem faz o café no dia útil quarenta e um, e como o resto mostra isso.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -10986,14 +10986,14 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Diga em voz alta quem faz o café no dia útil quarenta e um, e como o resto mostra isso.",
+          "ancora": "Identifique quem faz o café no dia útil quarenta e um, e como o resto mostra isso.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta quem faz o café no dia útil quarenta e um, e como o resto mostra isso.",
+          "ancora": "Identifique quem faz o café no dia útil quarenta e um, e como o resto mostra isso.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -11321,7 +11321,7 @@
       "clipe": "video-23-conferir",
       "aula": 23,
       "titulo": "Conferir a solução: o combo de três itens",
-      "duracaoEstimadaS": 94,
+      "duracaoEstimadaS": 93,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -11346,7 +11346,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta, sem somar, se o combo de nove, doze e treze reais custa um valor par ou ímpar, e por quê.",
+          "ancora": "Registre, se quiser, sem somar, se o combo de nove, doze e treze reais custa um valor par ou ímpar, e por quê.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -11434,14 +11434,14 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Diga em voz alta, sem somar, se o combo de nove, doze e treze reais custa um valor par ou ímpar, e por quê.",
+          "ancora": "Registre, se quiser, sem somar, se o combo de nove, doze e treze reais custa um valor par ou ímpar, e por quê.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta, sem somar, se o combo de nove, doze e treze reais custa um valor par ou ímpar, e por quê.",
+          "ancora": "Registre, se quiser, sem somar, se o combo de nove, doze e treze reais custa um valor par ou ímpar, e por quê.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -11472,7 +11472,7 @@
           "alvo": "decomposicao-em-primos"
         },
         {
-          "ancora": "Diga em voz alta, pela decomposição, quando entregas de dez e de vinte e cinco dias coincidem.",
+          "ancora": "Registre, se quiser, pela decomposição, quando entregas de dez e de vinte e cinco dias coincidem.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -11566,14 +11566,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta, pela decomposição, quando entregas de dez e de vinte e cinco dias coincidem.",
+          "ancora": "Registre, se quiser, pela decomposição, quando entregas de dez e de vinte e cinco dias coincidem.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta, pela decomposição, quando entregas de dez e de vinte e cinco dias coincidem.",
+          "ancora": "Registre, se quiser, pela decomposição, quando entregas de dez e de vinte e cinco dias coincidem.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -11584,7 +11584,7 @@
       "clipe": "video-24-ideia-1",
       "aula": 24,
       "titulo": "Listar ou decompor",
-      "duracaoEstimadaS": 93,
+      "duracaoEstimadaS": 92,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -11746,7 +11746,7 @@
       "clipe": "video-24-conferir",
       "aula": 24,
       "titulo": "Conferir a solução: os dois ônibus",
-      "duracaoEstimadaS": 120,
+      "duracaoEstimadaS": 118,
       "elenco": ["helena", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -11771,7 +11771,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta o encontro seguinte depois das oito e vinte, e por que ele vem do MMC.",
+          "ancora": "Identifique o encontro seguinte depois das oito e vinte, e por que ele vem do MMC.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -11871,14 +11871,14 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Diga em voz alta o encontro seguinte depois das oito e vinte, e por que ele vem do MMC.",
+          "ancora": "Identifique o encontro seguinte depois das oito e vinte, e por que ele vem do MMC.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta o encontro seguinte depois das oito e vinte, e por que ele vem do MMC.",
+          "ancora": "Identifique o encontro seguinte depois das oito e vinte, e por que ele vem do MMC.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -11889,7 +11889,7 @@
       "clipe": "video-25-ideia",
       "aula": 25,
       "titulo": "Dois pedidos, uma diferença",
-      "duracaoEstimadaS": 118,
+      "duracaoEstimadaS": 117,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -11914,7 +11914,7 @@
           "alvo": "barras-dos-pedidos"
         },
         {
-          "ancora": "Diga em voz alta a conta se o André tivesse feito seis horas a mais.",
+          "ancora": "Identifique a conta se o André tivesse feito seis horas a mais.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -12038,14 +12038,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta a conta se o André tivesse feito seis horas a mais.",
+          "ancora": "Identifique a conta se o André tivesse feito seis horas a mais.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta a conta se o André tivesse feito seis horas a mais.",
+          "ancora": "Identifique a conta se o André tivesse feito seis horas a mais.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -12224,7 +12224,7 @@
       "clipe": "video-25-conferir",
       "aula": 25,
       "titulo": "Conferir a solução: as duas turmas do cursinho",
-      "duracaoEstimadaS": 100,
+      "duracaoEstimadaS": 98,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -12250,7 +12250,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta a condição sobre a soma e a diferença para haver uma resposta inteira.",
+          "ancora": "Identifique a condição sobre a soma e a diferença para haver uma resposta inteira.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -12375,19 +12375,19 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Diga em voz alta a condição sobre a soma e a diferença para haver uma resposta inteira.",
+          "ancora": "Identifique a condição sobre a soma e a diferença para haver uma resposta inteira.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta a condição sobre a soma e a diferença para haver uma resposta inteira.",
+          "ancora": "Identifique a condição sobre a soma e a diferença para haver uma resposta inteira.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta a condição sobre a soma e a diferença para haver uma resposta inteira.",
+          "ancora": "Identifique a condição sobre a soma e a diferença para haver uma resposta inteira.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -12398,7 +12398,7 @@
       "clipe": "video-26-ideia",
       "aula": 26,
       "titulo": "A cor da pastilha",
-      "duracaoEstimadaS": 114,
+      "duracaoEstimadaS": 112,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -12418,7 +12418,7 @@
           "alvo": "notacao-n-4q-r"
         },
         {
-          "ancora": "Diga em voz alta a cor da pastilha cinquenta, pelo resto.",
+          "ancora": "Identifique a cor da pastilha cinquenta, pelo resto.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -12536,14 +12536,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta a cor da pastilha cinquenta, pelo resto.",
+          "ancora": "Identifique a cor da pastilha cinquenta, pelo resto.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta a cor da pastilha cinquenta, pelo resto.",
+          "ancora": "Identifique a cor da pastilha cinquenta, pelo resto.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -12554,7 +12554,7 @@
       "clipe": "video-26-ideia-1",
       "aula": 26,
       "titulo": "A pasta que fecha o bloco",
-      "duracaoEstimadaS": 101,
+      "duracaoEstimadaS": 100,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -12722,7 +12722,7 @@
       "clipe": "video-26-conferir",
       "aula": 26,
       "titulo": "Conferir a solução: o rodízio que começa no dia cinco",
-      "duracaoEstimadaS": 96,
+      "duracaoEstimadaS": 94,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -12748,7 +12748,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta de quem é a limpeza no dia trinta e um, contando a partir do começo do rodízio.",
+          "ancora": "Identifique de quem é a limpeza no dia trinta e um, contando a partir do começo do rodízio.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -12856,19 +12856,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta de quem é a limpeza no dia trinta e um, contando a partir do começo do rodízio.",
+          "ancora": "Identifique de quem é a limpeza no dia trinta e um, contando a partir do começo do rodízio.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta de quem é a limpeza no dia trinta e um, contando a partir do começo do rodízio.",
+          "ancora": "Identifique de quem é a limpeza no dia trinta e um, contando a partir do começo do rodízio.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta de quem é a limpeza no dia trinta e um, contando a partir do começo do rodízio.",
+          "ancora": "Identifique de quem é a limpeza no dia trinta e um, contando a partir do começo do rodízio.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -12879,7 +12879,7 @@
       "clipe": "video-27-ideia",
       "aula": 27,
       "titulo": "O caminho pelas ruas e a linha reta",
-      "duracaoEstimadaS": 123,
+      "duracaoEstimadaS": 122,
       "elenco": ["helena", "andre", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -12899,7 +12899,7 @@
           "alvo": "plano-cartesiano"
         },
         {
-          "ancora": "Diga em voz alta a distância em linha reta de uma entrega em oito, quinze, pela soma dos quadrados.",
+          "ancora": "Identifique a distância em linha reta de uma entrega em oito, quinze, pela soma dos quadrados.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -13037,14 +13037,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta a distância em linha reta de uma entrega em oito, quinze, pela soma dos quadrados.",
+          "ancora": "Identifique a distância em linha reta de uma entrega em oito, quinze, pela soma dos quadrados.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta a distância em linha reta de uma entrega em oito, quinze, pela soma dos quadrados.",
+          "ancora": "Identifique a distância em linha reta de uma entrega em oito, quinze, pela soma dos quadrados.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -13223,7 +13223,7 @@
       "clipe": "video-27-conferir",
       "aula": 27,
       "titulo": "Conferir a solução: quando a rua não cruza em ângulo reto",
-      "duracaoEstimadaS": 98,
+      "duracaoEstimadaS": 96,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -13249,7 +13249,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta a condição para somar os quadrados dos lados e achar a distância.",
+          "ancora": "Identifique a condição para somar os quadrados dos lados e achar a distância.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -13357,19 +13357,19 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Diga em voz alta a condição para somar os quadrados dos lados e achar a distância.",
+          "ancora": "Identifique a condição para somar os quadrados dos lados e achar a distância.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta a condição para somar os quadrados dos lados e achar a distância.",
+          "ancora": "Identifique a condição para somar os quadrados dos lados e achar a distância.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta a condição para somar os quadrados dos lados e achar a distância.",
+          "ancora": "Identifique a condição para somar os quadrados dos lados e achar a distância.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -13380,7 +13380,7 @@
       "clipe": "video-28-ideia",
       "aula": 28,
       "titulo": "A bancada de cinco cantos",
-      "duracaoEstimadaS": 116,
+      "duracaoEstimadaS": 115,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -13405,7 +13405,7 @@
           "alvo": "pentagono-dividido"
         },
         {
-          "ancora": "Diga em voz alta a soma dos ângulos de um polígono de oito lados.",
+          "ancora": "Identifique a soma dos ângulos de um polígono de oito lados.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -13534,14 +13534,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta a soma dos ângulos de um polígono de oito lados.",
+          "ancora": "Identifique a soma dos ângulos de um polígono de oito lados.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta a soma dos ângulos de um polígono de oito lados.",
+          "ancora": "Identifique a soma dos ângulos de um polígono de oito lados.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -13552,7 +13552,7 @@
       "clipe": "video-28-ideia-1",
       "aula": 28,
       "titulo": "Um ponto no meio ou um canto só",
-      "duracaoEstimadaS": 106,
+      "duracaoEstimadaS": 105,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -13720,7 +13720,7 @@
       "clipe": "video-28-conferir",
       "aula": 28,
       "titulo": "Conferir a solução: o corte da peça de cinco lados",
-      "duracaoEstimadaS": 94,
+      "duracaoEstimadaS": 93,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -13746,7 +13746,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta quando dá para dividir a soma dos ângulos igualmente entre os cantos.",
+          "ancora": "Identifique quando dá para dividir a soma dos ângulos igualmente entre os cantos.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -13871,19 +13871,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta quando dá para dividir a soma dos ângulos igualmente entre os cantos.",
+          "ancora": "Identifique quando dá para dividir a soma dos ângulos igualmente entre os cantos.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta quando dá para dividir a soma dos ângulos igualmente entre os cantos.",
+          "ancora": "Identifique quando dá para dividir a soma dos ângulos igualmente entre os cantos.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta quando dá para dividir a soma dos ângulos igualmente entre os cantos.",
+          "ancora": "Identifique quando dá para dividir a soma dos ângulos igualmente entre os cantos.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -13894,7 +13894,7 @@
       "clipe": "video-29-ideia",
       "aula": 29,
       "titulo": "A pirâmide cabe três vezes",
-      "duracaoEstimadaS": 117,
+      "duracaoEstimadaS": 116,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -13919,7 +13919,7 @@
           "alvo": "caixa-e-piramide"
         },
         {
-          "ancora": "Diga em voz alta o volume de uma pirâmide de base vinte e quatro e altura seis.",
+          "ancora": "Identifique o volume de uma pirâmide de base vinte e quatro e altura seis.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -14053,14 +14053,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta o volume de uma pirâmide de base vinte e quatro e altura seis.",
+          "ancora": "Identifique o volume de uma pirâmide de base vinte e quatro e altura seis.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta o volume de uma pirâmide de base vinte e quatro e altura seis.",
+          "ancora": "Identifique o volume de uma pirâmide de base vinte e quatro e altura seis.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -14071,7 +14071,7 @@
       "clipe": "video-29-ideia-1",
       "aula": 29,
       "titulo": "Montar e dividir ou pensar na base",
-      "duracaoEstimadaS": 106,
+      "duracaoEstimadaS": 105,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -14239,7 +14239,7 @@
       "clipe": "video-29-conferir",
       "aula": 29,
       "titulo": "Conferir a solução: a altura do sabonete",
-      "duracaoEstimadaS": 93,
+      "duracaoEstimadaS": 91,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -14265,7 +14265,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta qual medida da pirâmide entra como altura na conta do volume.",
+          "ancora": "Identifique qual medida da pirâmide entra como altura na conta do volume.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -14373,19 +14373,19 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Diga em voz alta qual medida da pirâmide entra como altura na conta do volume.",
+          "ancora": "Identifique qual medida da pirâmide entra como altura na conta do volume.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta qual medida da pirâmide entra como altura na conta do volume.",
+          "ancora": "Identifique qual medida da pirâmide entra como altura na conta do volume.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta qual medida da pirâmide entra como altura na conta do volume.",
+          "ancora": "Identifique qual medida da pirâmide entra como altura na conta do volume.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -14396,7 +14396,7 @@
       "clipe": "video-30-ideia",
       "aula": 30,
       "titulo": "Cada cor com cada acabamento",
-      "duracaoEstimadaS": 103,
+      "duracaoEstimadaS": 102,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -14421,7 +14421,7 @@
           "alvo": "tabela-cor-acabamento"
         },
         {
-          "ancora": "Diga em voz alta quantas latas o mostruário teria se a tinta ganhasse mais um acabamento.",
+          "ancora": "Identifique quantas latas o mostruário teria se a tinta ganhasse mais um acabamento.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -14545,14 +14545,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta quantas latas o mostruário teria se a tinta ganhasse mais um acabamento.",
+          "ancora": "Identifique quantas latas o mostruário teria se a tinta ganhasse mais um acabamento.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta quantas latas o mostruário teria se a tinta ganhasse mais um acabamento.",
+          "ancora": "Identifique quantas latas o mostruário teria se a tinta ganhasse mais um acabamento.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -14563,7 +14563,7 @@
       "clipe": "video-30-ideia-1",
       "aula": 30,
       "titulo": "Contar o que pode ou tirar o que não pode",
-      "duracaoEstimadaS": 89,
+      "duracaoEstimadaS": 88,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -14731,7 +14731,7 @@
       "clipe": "video-30-conferir",
       "aula": 30,
       "titulo": "Conferir a solução: as duplas do rodízio",
-      "duracaoEstimadaS": 84,
+      "duracaoEstimadaS": 82,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -14757,7 +14757,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta como contar as duplas de seis entregadores, sem contar nenhuma duas vezes.",
+          "ancora": "Identifique como contar as duplas de seis entregadores, sem contar nenhuma duas vezes.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -14882,19 +14882,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta como contar as duplas de seis entregadores, sem contar nenhuma duas vezes.",
+          "ancora": "Identifique como contar as duplas de seis entregadores, sem contar nenhuma duas vezes.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta como contar as duplas de seis entregadores, sem contar nenhuma duas vezes.",
+          "ancora": "Identifique como contar as duplas de seis entregadores, sem contar nenhuma duas vezes.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta como contar as duplas de seis entregadores, sem contar nenhuma duas vezes.",
+          "ancora": "Identifique como contar as duplas de seis entregadores, sem contar nenhuma duas vezes.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -14905,7 +14905,7 @@
       "clipe": "video-31-ideia",
       "aula": 31,
       "titulo": "Casos com a mesma chance",
-      "duracaoEstimadaS": 99,
+      "duracaoEstimadaS": 98,
       "elenco": ["helena", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -14930,7 +14930,7 @@
           "alvo": "pasta-de-notas"
         },
         {
-          "ancora": "Diga em voz alta a chance de sair uma nota de produto na pasta da Débora, e a condição que a conta usa.",
+          "ancora": "Identifique a chance de sair uma nota de produto na pasta da Débora, e a condição que a conta usa.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -15042,14 +15042,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta a chance de sair uma nota de produto na pasta da Débora, e a condição que a conta usa.",
+          "ancora": "Identifique a chance de sair uma nota de produto na pasta da Débora, e a condição que a conta usa.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta a chance de sair uma nota de produto na pasta da Débora, e a condição que a conta usa.",
+          "ancora": "Identifique a chance de sair uma nota de produto na pasta da Débora, e a condição que a conta usa.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -15060,7 +15060,7 @@
       "clipe": "video-31-ideia-1",
       "aula": 31,
       "titulo": "A caixinha que muda",
-      "duracaoEstimadaS": 96,
+      "duracaoEstimadaS": 95,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -15228,7 +15228,7 @@
       "clipe": "video-31-conferir",
       "aula": 31,
       "titulo": "Conferir a solução: a segunda chance que não mudou",
-      "duracaoEstimadaS": 97,
+      "duracaoEstimadaS": 95,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -15254,7 +15254,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta como fica a conta se o André devolver o primeiro disjuntor antes de pegar o segundo.",
+          "ancora": "Identifique como fica a conta se o André devolver o primeiro disjuntor antes de pegar o segundo.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -15379,19 +15379,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta como fica a conta se o André devolver o primeiro disjuntor antes de pegar o segundo.",
+          "ancora": "Identifique como fica a conta se o André devolver o primeiro disjuntor antes de pegar o segundo.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta como fica a conta se o André devolver o primeiro disjuntor antes de pegar o segundo.",
+          "ancora": "Identifique como fica a conta se o André devolver o primeiro disjuntor antes de pegar o segundo.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta como fica a conta se o André devolver o primeiro disjuntor antes de pegar o segundo.",
+          "ancora": "Identifique como fica a conta se o André devolver o primeiro disjuntor antes de pegar o segundo.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -15402,7 +15402,7 @@
       "clipe": "video-32-ideia",
       "aula": 32,
       "titulo": "A sobra que fica",
-      "duracaoEstimadaS": 110,
+      "duracaoEstimadaS": 109,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -15428,7 +15428,7 @@
           "alvo": "historico-da-sala"
         },
         {
-          "ancora": "Diga em voz alta o que a jogada não muda quando o pintor sobe ou desce quatro degraus de cada vez.",
+          "ancora": "Identifique o que a jogada não muda quando o pintor sobe ou desce quatro degraus de cada vez.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -15546,14 +15546,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta o que a jogada não muda quando o pintor sobe ou desce quatro degraus de cada vez.",
+          "ancora": "Identifique o que a jogada não muda quando o pintor sobe ou desce quatro degraus de cada vez.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta o que a jogada não muda quando o pintor sobe ou desce quatro degraus de cada vez.",
+          "ancora": "Identifique o que a jogada não muda quando o pintor sobe ou desce quatro degraus de cada vez.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -15754,7 +15754,7 @@
       "clipe": "video-32-conferir",
       "aula": 32,
       "titulo": "Conferir a solução: a soma igual que não basta",
-      "duracaoEstimadaS": 89,
+      "duracaoEstimadaS": 87,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -15780,7 +15780,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta um alvo com a mesma soma que dá para alcançar movendo quarenta reais por vez.",
+          "ancora": "Identifique um alvo com a mesma soma que dá para alcançar movendo quarenta reais por vez.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -15888,19 +15888,19 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Diga em voz alta um alvo com a mesma soma que dá para alcançar movendo quarenta reais por vez.",
+          "ancora": "Identifique um alvo com a mesma soma que dá para alcançar movendo quarenta reais por vez.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta um alvo com a mesma soma que dá para alcançar movendo quarenta reais por vez.",
+          "ancora": "Identifique um alvo com a mesma soma que dá para alcançar movendo quarenta reais por vez.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta um alvo com a mesma soma que dá para alcançar movendo quarenta reais por vez.",
+          "ancora": "Identifique um alvo com a mesma soma que dá para alcançar movendo quarenta reais por vez.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -15911,7 +15911,7 @@
       "clipe": "video-33-ideia",
       "aula": 33,
       "titulo": "Somar as duas condições",
-      "duracaoEstimadaS": 116,
+      "duracaoEstimadaS": 115,
       "elenco": ["helena", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -15931,7 +15931,7 @@
           "alvo": "notacao"
         },
         {
-          "ancora": "Diga em voz alta como você confere a resposta dos dois boletos da Débora, voltando ao enunciado.",
+          "ancora": "Identifique como você confere a resposta dos dois boletos da Débora, voltando ao enunciado.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -16049,14 +16049,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta como você confere a resposta dos dois boletos da Débora, voltando ao enunciado.",
+          "ancora": "Identifique como você confere a resposta dos dois boletos da Débora, voltando ao enunciado.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta como você confere a resposta dos dois boletos da Débora, voltando ao enunciado.",
+          "ancora": "Identifique como você confere a resposta dos dois boletos da Débora, voltando ao enunciado.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -16251,7 +16251,7 @@
       "clipe": "video-33-conferir",
       "aula": 33,
       "titulo": "Conferir a solução: a lata que não existe",
-      "duracaoEstimadaS": 101,
+      "duracaoEstimadaS": 99,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -16277,7 +16277,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta a condição que a soma e a diferença precisam cumprir para as duas quantidades fazerem sentido.",
+          "ancora": "Identifique a condição que a soma e a diferença precisam cumprir para as duas quantidades fazerem sentido.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -16385,19 +16385,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta a condição que a soma e a diferença precisam cumprir para as duas quantidades fazerem sentido.",
+          "ancora": "Identifique a condição que a soma e a diferença precisam cumprir para as duas quantidades fazerem sentido.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta a condição que a soma e a diferença precisam cumprir para as duas quantidades fazerem sentido.",
+          "ancora": "Identifique a condição que a soma e a diferença precisam cumprir para as duas quantidades fazerem sentido.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta a condição que a soma e a diferença precisam cumprir para as duas quantidades fazerem sentido.",
+          "ancora": "Identifique a condição que a soma e a diferença precisam cumprir para as duas quantidades fazerem sentido.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -16408,7 +16408,7 @@
       "clipe": "video-34-ideia",
       "aula": 34,
       "titulo": "Por cento de quê?",
-      "duracaoEstimadaS": 126,
+      "duracaoEstimadaS": 125,
       "elenco": ["helena", "andre", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -16428,7 +16428,7 @@
           "alvo": "barra-do-preco"
         },
         {
-          "ancora": "Diga em voz alta por quanto multiplicar um preço que sobe vinte por cento e depois cai vinte por cento.",
+          "ancora": "Identifique por quanto multiplicar um preço que sobe vinte por cento e depois cai vinte por cento.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -16578,14 +16578,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta por quanto multiplicar um preço que sobe vinte por cento e depois cai vinte por cento.",
+          "ancora": "Identifique por quanto multiplicar um preço que sobe vinte por cento e depois cai vinte por cento.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta por quanto multiplicar um preço que sobe vinte por cento e depois cai vinte por cento.",
+          "ancora": "Identifique por quanto multiplicar um preço que sobe vinte por cento e depois cai vinte por cento.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -16780,7 +16780,7 @@
       "clipe": "video-34-conferir",
       "aula": 34,
       "titulo": "Conferir a solução: o desconto maior",
-      "duracaoEstimadaS": 89,
+      "duracaoEstimadaS": 88,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -16806,7 +16806,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta em que caso o desconto maior garante o preço menor.",
+          "ancora": "Identifique em que caso o desconto maior garante o preço menor.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -16914,19 +16914,19 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Diga em voz alta em que caso o desconto maior garante o preço menor.",
+          "ancora": "Identifique em que caso o desconto maior garante o preço menor.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta em que caso o desconto maior garante o preço menor.",
+          "ancora": "Identifique em que caso o desconto maior garante o preço menor.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta em que caso o desconto maior garante o preço menor.",
+          "ancora": "Identifique em que caso o desconto maior garante o preço menor.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -16937,7 +16937,7 @@
       "clipe": "video-35-ideia",
       "aula": 35,
       "titulo": "Entrada, saída e empate",
-      "duracaoEstimadaS": 119,
+      "duracaoEstimadaS": 118,
       "elenco": ["helena", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -16962,7 +16962,7 @@
           "alvo": "notacao"
         },
         {
-          "ancora": "Diga em voz alta o que duas regras como estas precisam ter de diferente para empatar.",
+          "ancora": "Identifique o que duas regras como estas precisam ter de diferente para empatar.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -17080,14 +17080,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta o que duas regras como estas precisam ter de diferente para empatar.",
+          "ancora": "Identifique o que duas regras como estas precisam ter de diferente para empatar.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta o que duas regras como estas precisam ter de diferente para empatar.",
+          "ancora": "Identifique o que duas regras como estas precisam ter de diferente para empatar.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -17266,7 +17266,7 @@
       "clipe": "video-35-conferir",
       "aula": 35,
       "titulo": "Conferir a solução: quem começa mais barato",
-      "duracaoEstimadaS": 99,
+      "duracaoEstimadaS": 98,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -17292,7 +17292,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta até quantos meses de curso o A seria a melhor escolha.",
+          "ancora": "Identifique até quantos meses de curso o A seria a melhor escolha.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -17400,19 +17400,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta até quantos meses de curso o A seria a melhor escolha.",
+          "ancora": "Identifique até quantos meses de curso o A seria a melhor escolha.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta até quantos meses de curso o A seria a melhor escolha.",
+          "ancora": "Identifique até quantos meses de curso o A seria a melhor escolha.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta até quantos meses de curso o A seria a melhor escolha.",
+          "ancora": "Identifique até quantos meses de curso o A seria a melhor escolha.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -17423,7 +17423,7 @@
       "clipe": "video-36-ideia",
       "aula": 36,
       "titulo": "O fator dos lados",
-      "duracaoEstimadaS": 117,
+      "duracaoEstimadaS": 116,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -17449,7 +17449,7 @@
           "alvo": "suporte-de-prateleira"
         },
         {
-          "ancora": "Diga em voz alta as medidas de uma ampliação da moldura de quinze por vinte que mantém a forma.",
+          "ancora": "Identifique as medidas de uma ampliação da moldura de quinze por vinte que mantém a forma.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -17561,14 +17561,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta as medidas de uma ampliação da moldura de quinze por vinte que mantém a forma.",
+          "ancora": "Identifique as medidas de uma ampliação da moldura de quinze por vinte que mantém a forma.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta as medidas de uma ampliação da moldura de quinze por vinte que mantém a forma.",
+          "ancora": "Identifique as medidas de uma ampliação da moldura de quinze por vinte que mantém a forma.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -17579,7 +17579,7 @@
       "clipe": "video-36-ideia-1",
       "aula": 36,
       "titulo": "A área pelo fator ao quadrado",
-      "duracaoEstimadaS": 101,
+      "duracaoEstimadaS": 100,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -17747,7 +17747,7 @@
       "clipe": "video-36-conferir",
       "aula": 36,
       "titulo": "Conferir a solução: a pizza uma vez e meia maior",
-      "duracaoEstimadaS": 101,
+      "duracaoEstimadaS": 99,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -17773,7 +17773,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta quanto a grande deveria custar, comparada com a média, para as duas empatarem pela área.",
+          "ancora": "Identifique quanto a grande deveria custar, comparada com a média, para as duas empatarem pela área.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -17898,19 +17898,19 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Diga em voz alta quanto a grande deveria custar, comparada com a média, para as duas empatarem pela área.",
+          "ancora": "Identifique quanto a grande deveria custar, comparada com a média, para as duas empatarem pela área.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta quanto a grande deveria custar, comparada com a média, para as duas empatarem pela área.",
+          "ancora": "Identifique quanto a grande deveria custar, comparada com a média, para as duas empatarem pela área.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta quanto a grande deveria custar, comparada com a média, para as duas empatarem pela área.",
+          "ancora": "Identifique quanto a grande deveria custar, comparada com a média, para as duas empatarem pela área.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -17947,7 +17947,7 @@
           "alvo": "canto-do-comodo"
         },
         {
-          "ancora": "Diga em voz alta: num triângulo retângulo de lados seis, oito e dez, qual é a hipotenusa?",
+          "ancora": "Pense no seguinte: num triângulo retângulo de lados seis, oito e dez, qual é a hipotenusa?",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -18070,14 +18070,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta: num triângulo retângulo de lados seis, oito e dez, qual é a hipotenusa?",
+          "ancora": "Pense no seguinte: num triângulo retângulo de lados seis, oito e dez, qual é a hipotenusa?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta: num triângulo retângulo de lados seis, oito e dez, qual é a hipotenusa?",
+          "ancora": "Pense no seguinte: num triângulo retângulo de lados seis, oito e dez, qual é a hipotenusa?",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -18267,7 +18267,7 @@
       "clipe": "video-37-conferir",
       "aula": 37,
       "titulo": "Conferir a solução: a cerca do lote",
-      "duracaoEstimadaS": 106,
+      "duracaoEstimadaS": 105,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -18293,7 +18293,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta: com o canto mais fechado que reto, a cerca do fundo fica maior ou menor que treze metros?",
+          "ancora": "Pense no seguinte: com o canto mais fechado que reto, a cerca do fundo fica maior ou menor que treze metros?",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -18418,19 +18418,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta: com o canto mais fechado que reto, a cerca do fundo fica maior ou menor que treze metros?",
+          "ancora": "Pense no seguinte: com o canto mais fechado que reto, a cerca do fundo fica maior ou menor que treze metros?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta: com o canto mais fechado que reto, a cerca do fundo fica maior ou menor que treze metros?",
+          "ancora": "Pense no seguinte: com o canto mais fechado que reto, a cerca do fundo fica maior ou menor que treze metros?",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta: com o canto mais fechado que reto, a cerca do fundo fica maior ou menor que treze metros?",
+          "ancora": "Pense no seguinte: com o canto mais fechado que reto, a cerca do fundo fica maior ou menor que treze metros?",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -18441,7 +18441,7 @@
       "clipe": "video-38-ideia",
       "aula": 38,
       "titulo": "Uma fila para cada jeito",
-      "duracaoEstimadaS": 114,
+      "duracaoEstimadaS": 113,
       "elenco": ["helena", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -18466,7 +18466,7 @@
           "alvo": "tres-salas"
         },
         {
-          "ancora": "Monte em voz alta a fila do jeito em que a terceira sala recebe as três caixas de papel.",
+          "ancora": "Monte mentalmente a fila do jeito em que a terceira sala recebe as três caixas de papel.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -18572,14 +18572,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Monte em voz alta a fila do jeito em que a terceira sala recebe as três caixas de papel.",
+          "ancora": "Monte mentalmente a fila do jeito em que a terceira sala recebe as três caixas de papel.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Monte em voz alta a fila do jeito em que a terceira sala recebe as três caixas de papel.",
+          "ancora": "Monte mentalmente a fila do jeito em que a terceira sala recebe as três caixas de papel.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -18759,7 +18759,7 @@
       "clipe": "video-38-conferir",
       "aula": 38,
       "titulo": "Conferir a solução: os plantões da equipe",
-      "duracaoEstimadaS": 94,
+      "duracaoEstimadaS": 93,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -18790,7 +18790,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta como fica a conta se cada pessoa precisar de pelo menos dois plantões.",
+          "ancora": "Identifique como fica a conta se cada pessoa precisar de pelo menos dois plantões.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -18898,19 +18898,19 @@
           "detalhe": "Embaixo, “plantões iguais, pessoas com nome”."
         },
         {
-          "ancora": "Diga em voz alta como fica a conta se cada pessoa precisar de pelo menos dois plantões.",
+          "ancora": "Identifique como fica a conta se cada pessoa precisar de pelo menos dois plantões.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta como fica a conta se cada pessoa precisar de pelo menos dois plantões.",
+          "ancora": "Identifique como fica a conta se cada pessoa precisar de pelo menos dois plantões.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta como fica a conta se cada pessoa precisar de pelo menos dois plantões.",
+          "ancora": "Identifique como fica a conta se cada pessoa precisar de pelo menos dois plantões.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -18921,7 +18921,7 @@
       "clipe": "video-39-ideia",
       "aula": 39,
       "titulo": "Quando a regra vale para todos",
-      "duracaoEstimadaS": 119,
+      "duracaoEstimadaS": 118,
       "elenco": ["helena", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -18941,7 +18941,7 @@
           "alvo": "notacao-se-entao"
         },
         {
-          "ancora": "Diga em voz alta a conclusão garantida: todo boleto vencido gera multa, e o boleto da internet venceu.",
+          "ancora": "Identifique a conclusão garantida: todo boleto vencido gera multa, e o boleto da internet venceu.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -19070,14 +19070,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta a conclusão garantida: todo boleto vencido gera multa, e o boleto da internet venceu.",
+          "ancora": "Identifique a conclusão garantida: todo boleto vencido gera multa, e o boleto da internet venceu.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta a conclusão garantida: todo boleto vencido gera multa, e o boleto da internet venceu.",
+          "ancora": "Identifique a conclusão garantida: todo boleto vencido gera multa, e o boleto da internet venceu.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -19256,7 +19256,7 @@
       "clipe": "video-39-conferir",
       "aula": 39,
       "titulo": "Conferir a solução: o crachá da portaria",
-      "duracaoEstimadaS": 69,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -19282,7 +19282,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta o que a regra todo aluno matriculado tem crachá garante, e o que ela não garante.",
+          "ancora": "Identifique o que a regra todo aluno matriculado tem crachá garante, e o que ela não garante.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -19384,19 +19384,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta o que a regra todo aluno matriculado tem crachá garante, e o que ela não garante.",
+          "ancora": "Identifique o que a regra todo aluno matriculado tem crachá garante, e o que ela não garante.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta o que a regra todo aluno matriculado tem crachá garante, e o que ela não garante.",
+          "ancora": "Identifique o que a regra todo aluno matriculado tem crachá garante, e o que ela não garante.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta o que a regra todo aluno matriculado tem crachá garante, e o que ela não garante.",
+          "ancora": "Identifique o que a regra todo aluno matriculado tem crachá garante, e o que ela não garante.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -19427,7 +19427,7 @@
           "alvo": "divisao-de-numeros"
         },
         {
-          "ancora": "Explique em voz alta por que o resto da divisão de qualquer polinômio por x menos dois é o valor dele em dois.",
+          "ancora": "Explique do seu jeito por que o resto da divisão de qualquer polinômio por x menos dois é o valor dele em dois.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -19533,14 +19533,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta por que o resto da divisão de qualquer polinômio por x menos dois é o valor dele em dois.",
+          "ancora": "Explique do seu jeito por que o resto da divisão de qualquer polinômio por x menos dois é o valor dele em dois.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta por que o resto da divisão de qualquer polinômio por x menos dois é o valor dele em dois.",
+          "ancora": "Explique do seu jeito por que o resto da divisão de qualquer polinômio por x menos dois é o valor dele em dois.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -19551,7 +19551,7 @@
       "clipe": "video-40-ideia-1",
       "aula": 40,
       "titulo": "Trocar x ou dividir",
-      "duracaoEstimadaS": 101,
+      "duracaoEstimadaS": 100,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -19713,7 +19713,7 @@
       "clipe": "video-40-conferir",
       "aula": 40,
       "titulo": "Conferir a solução: duas fórmulas na planilha",
-      "duracaoEstimadaS": 102,
+      "duracaoEstimadaS": 100,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -19739,7 +19739,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta outro valor de n, sem ser o zero, que mostra a diferença entre as duas fórmulas.",
+          "ancora": "Identifique outro valor de n, sem ser o zero, que mostra a diferença entre as duas fórmulas.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -19864,19 +19864,19 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Diga em voz alta outro valor de n, sem ser o zero, que mostra a diferença entre as duas fórmulas.",
+          "ancora": "Identifique outro valor de n, sem ser o zero, que mostra a diferença entre as duas fórmulas.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta outro valor de n, sem ser o zero, que mostra a diferença entre as duas fórmulas.",
+          "ancora": "Identifique outro valor de n, sem ser o zero, que mostra a diferença entre as duas fórmulas.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta outro valor de n, sem ser o zero, que mostra a diferença entre as duas fórmulas.",
+          "ancora": "Identifique outro valor de n, sem ser o zero, que mostra a diferença entre as duas fórmulas.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -19887,7 +19887,7 @@
       "clipe": "video-41-ideia",
       "aula": 41,
       "titulo": "A regra do próximo termo",
-      "duracaoEstimadaS": 115,
+      "duracaoEstimadaS": 113,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -19912,7 +19912,7 @@
           "alvo": "notacao-a-indice-n"
         },
         {
-          "ancora": "Diga em voz alta quantos passos há do terceiro ao oitavo termo de uma sequência.",
+          "ancora": "Identifique quantos passos há do terceiro ao oitavo termo de uma sequência.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -20030,14 +20030,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta quantos passos há do terceiro ao oitavo termo de uma sequência.",
+          "ancora": "Identifique quantos passos há do terceiro ao oitavo termo de uma sequência.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta quantos passos há do terceiro ao oitavo termo de uma sequência.",
+          "ancora": "Identifique quantos passos há do terceiro ao oitavo termo de uma sequência.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -20233,7 +20233,7 @@
       "clipe": "video-41-conferir",
       "aula": 41,
       "titulo": "Conferir a solução: os minutos de estudo",
-      "duracaoEstimadaS": 88,
+      "duracaoEstimadaS": 86,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -20264,7 +20264,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta quantos minutos ele estuda no dia sete, contando os passos.",
+          "ancora": "Identifique quantos minutos ele estuda no dia sete, contando os passos.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -20372,19 +20372,19 @@
           "detalhe": "Embaixo, “+ 5 por dia: soma fixa”."
         },
         {
-          "ancora": "Diga em voz alta quantos minutos ele estuda no dia sete, contando os passos.",
+          "ancora": "Identifique quantos minutos ele estuda no dia sete, contando os passos.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta quantos minutos ele estuda no dia sete, contando os passos.",
+          "ancora": "Identifique quantos minutos ele estuda no dia sete, contando os passos.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta quantos minutos ele estuda no dia sete, contando os passos.",
+          "ancora": "Identifique quantos minutos ele estuda no dia sete, contando os passos.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -20395,7 +20395,7 @@
       "clipe": "video-42-ideia",
       "aula": 42,
       "titulo": "Camadas que fecham quadrados",
-      "duracaoEstimadaS": 128,
+      "duracaoEstimadaS": 127,
       "elenco": ["helena", "andre", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -20420,7 +20420,7 @@
           "alvo": "camadas-em-l"
         },
         {
-          "ancora": "Diga em voz alta a base e o passo da soma dos ímpares, com as suas palavras.",
+          "ancora": "Identifique a base e o passo da soma dos ímpares, com as suas palavras.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -20570,14 +20570,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta a base e o passo da soma dos ímpares, com as suas palavras.",
+          "ancora": "Identifique a base e o passo da soma dos ímpares, com as suas palavras.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta a base e o passo da soma dos ímpares, com as suas palavras.",
+          "ancora": "Identifique a base e o passo da soma dos ímpares, com as suas palavras.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -20755,7 +20755,7 @@
       "clipe": "video-42-conferir",
       "aula": 42,
       "titulo": "Conferir a solução: a fórmula dos primos",
-      "duracaoEstimadaS": 94,
+      "duracaoEstimadaS": 92,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -20786,7 +20786,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta o que falta à linha quatro para virar prova, e por que aqui não dá para conseguir.",
+          "ancora": "Identifique o que falta à linha quatro para virar prova, e por que aqui não dá para conseguir.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -20894,19 +20894,19 @@
           "detalhe": "Embaixo, “casos: suspeita; base e passo: prova”."
         },
         {
-          "ancora": "Diga em voz alta o que falta à linha quatro para virar prova, e por que aqui não dá para conseguir.",
+          "ancora": "Identifique o que falta à linha quatro para virar prova, e por que aqui não dá para conseguir.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta o que falta à linha quatro para virar prova, e por que aqui não dá para conseguir.",
+          "ancora": "Identifique o que falta à linha quatro para virar prova, e por que aqui não dá para conseguir.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta o que falta à linha quatro para virar prova, e por que aqui não dá para conseguir.",
+          "ancora": "Identifique o que falta à linha quatro para virar prova, e por que aqui não dá para conseguir.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -20917,7 +20917,7 @@
       "clipe": "video-43-ideia",
       "aula": 43,
       "titulo": "A origem que facilita a conta",
-      "duracaoEstimadaS": 119,
+      "duracaoEstimadaS": 118,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -21283,7 +21283,7 @@
       "clipe": "video-43-conferir",
       "aula": 43,
       "titulo": "Conferir a solução: a fórmula com a origem no lugar errado",
-      "duracaoEstimadaS": 91,
+      "duracaoEstimadaS": 90,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -21309,7 +21309,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta: quando a raiz de x ao quadrado mais y ao quadrado dá a distância entre dois pontos?",
+          "ancora": "Pense no seguinte: quando a raiz de x ao quadrado mais y ao quadrado dá a distância entre dois pontos?",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -21417,19 +21417,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta: quando a raiz de x ao quadrado mais y ao quadrado dá a distância entre dois pontos?",
+          "ancora": "Pense no seguinte: quando a raiz de x ao quadrado mais y ao quadrado dá a distância entre dois pontos?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta: quando a raiz de x ao quadrado mais y ao quadrado dá a distância entre dois pontos?",
+          "ancora": "Pense no seguinte: quando a raiz de x ao quadrado mais y ao quadrado dá a distância entre dois pontos?",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta: quando a raiz de x ao quadrado mais y ao quadrado dá a distância entre dois pontos?",
+          "ancora": "Pense no seguinte: quando a raiz de x ao quadrado mais y ao quadrado dá a distância entre dois pontos?",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -21440,7 +21440,7 @@
       "clipe": "video-44-ideia",
       "aula": 44,
       "titulo": "O seno depende do ângulo escolhido",
-      "duracaoEstimadaS": 118,
+      "duracaoEstimadaS": 117,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -21460,7 +21460,7 @@
           "alvo": "triangulo-retangulo"
         },
         {
-          "ancora": "Diga em voz alta o seno do ângulo do topo da antena, escolhendo primeiro o lado oposto.",
+          "ancora": "Identifique o seno do ângulo do topo da antena, escolhendo primeiro o lado oposto.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -21590,14 +21590,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta o seno do ângulo do topo da antena, escolhendo primeiro o lado oposto.",
+          "ancora": "Identifique o seno do ângulo do topo da antena, escolhendo primeiro o lado oposto.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta o seno do ângulo do topo da antena, escolhendo primeiro o lado oposto.",
+          "ancora": "Identifique o seno do ângulo do topo da antena, escolhendo primeiro o lado oposto.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -21608,7 +21608,7 @@
       "clipe": "video-44-ideia-1",
       "aula": 44,
       "titulo": "A altura pelo seno de trinta graus",
-      "duracaoEstimadaS": 119,
+      "duracaoEstimadaS": 118,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -21821,7 +21821,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta: para usar o seno de trinta igual a meio, onde precisa estar o lado que você procura?",
+          "ancora": "Pense no seguinte: para usar o seno de trinta igual a meio, onde precisa estar o lado que você procura?",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -21946,19 +21946,19 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Diga em voz alta: para usar o seno de trinta igual a meio, onde precisa estar o lado que você procura?",
+          "ancora": "Pense no seguinte: para usar o seno de trinta igual a meio, onde precisa estar o lado que você procura?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta: para usar o seno de trinta igual a meio, onde precisa estar o lado que você procura?",
+          "ancora": "Pense no seguinte: para usar o seno de trinta igual a meio, onde precisa estar o lado que você procura?",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta: para usar o seno de trinta igual a meio, onde precisa estar o lado que você procura?",
+          "ancora": "Pense no seguinte: para usar o seno de trinta igual a meio, onde precisa estar o lado que você procura?",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -21994,7 +21994,7 @@
           "alvo": "notacao-contrario"
         },
         {
-          "ancora": "Calcule em voz alta a chance de nenhum dos dois boletos atrasar e confira com a tabela.",
+          "ancora": "Calcule no seu ritmo a chance de nenhum dos dois boletos atrasar e confira com a tabela.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -22124,14 +22124,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Calcule em voz alta a chance de nenhum dos dois boletos atrasar e confira com a tabela.",
+          "ancora": "Calcule no seu ritmo a chance de nenhum dos dois boletos atrasar e confira com a tabela.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Calcule em voz alta a chance de nenhum dos dois boletos atrasar e confira com a tabela.",
+          "ancora": "Calcule no seu ritmo a chance de nenhum dos dois boletos atrasar e confira com a tabela.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -22142,7 +22142,7 @@
       "clipe": "video-45-ideia-1",
       "aula": 45,
       "titulo": "As somas de dois dados",
-      "duracaoEstimadaS": 105,
+      "duracaoEstimadaS": 104,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -22343,7 +22343,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta: quando dá para somar duas chances, e quando é melhor contar o contrário?",
+          "ancora": "Pense no seguinte: quando dá para somar duas chances, e quando é melhor contar o contrário?",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -22451,19 +22451,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta: quando dá para somar duas chances, e quando é melhor contar o contrário?",
+          "ancora": "Pense no seguinte: quando dá para somar duas chances, e quando é melhor contar o contrário?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta: quando dá para somar duas chances, e quando é melhor contar o contrário?",
+          "ancora": "Pense no seguinte: quando dá para somar duas chances, e quando é melhor contar o contrário?",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta: quando dá para somar duas chances, e quando é melhor contar o contrário?",
+          "ancora": "Pense no seguinte: quando dá para somar duas chances, e quando é melhor contar o contrário?",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -22474,7 +22474,7 @@
       "clipe": "video-46-ideia",
       "aula": 46,
       "titulo": "O que uma regra com todo garante",
-      "duracaoEstimadaS": 122,
+      "duracaoEstimadaS": 121,
       "elenco": ["helena", "debora", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -22494,7 +22494,7 @@
           "alvo": "notacao-para-todo"
         },
         {
-          "ancora": "Diga em voz alta o que a regra das notas garante e o que ela não garante.",
+          "ancora": "Identifique o que a regra das notas garante e o que ela não garante.",
           "plano": "medio",
           "alvo": "quadro-de-decisao"
         }
@@ -22633,14 +22633,14 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta o que a regra das notas garante e o que ela não garante.",
+          "ancora": "Identifique o que a regra das notas garante e o que ela não garante.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta o que a regra das notas garante e o que ela não garante.",
+          "ancora": "Identifique o que a regra das notas garante e o que ela não garante.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -22830,7 +22830,7 @@
       "clipe": "video-46-conferir",
       "aula": 46,
       "titulo": "Conferir a solução: a volta usada como regra",
-      "duracaoEstimadaS": 78,
+      "duracaoEstimadaS": 76,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -22856,7 +22856,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta o que a regra garante sobre alguém que se inscreveu no dia oito, e o que ela garante sobre um aprovado.",
+          "ancora": "Identifique o que a regra garante sobre alguém que se inscreveu no dia oito, e o que ela garante sobre um aprovado.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -22958,19 +22958,19 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Diga em voz alta o que a regra garante sobre alguém que se inscreveu no dia oito, e o que ela garante sobre um aprovado.",
+          "ancora": "Identifique o que a regra garante sobre alguém que se inscreveu no dia oito, e o que ela garante sobre um aprovado.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta o que a regra garante sobre alguém que se inscreveu no dia oito, e o que ela garante sobre um aprovado.",
+          "ancora": "Identifique o que a regra garante sobre alguém que se inscreveu no dia oito, e o que ela garante sobre um aprovado.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta o que a regra garante sobre alguém que se inscreveu no dia oito, e o que ela garante sobre um aprovado.",
+          "ancora": "Identifique o que a regra garante sobre alguém que se inscreveu no dia oito, e o que ela garante sobre um aprovado.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -23307,7 +23307,7 @@
       "clipe": "video-47-conferir",
       "aula": 47,
       "titulo": "Conferir a solução: três testes não provam nunca",
-      "duracaoEstimadaS": 96,
+      "duracaoEstimadaS": 95,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -23333,7 +23333,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta, para alguém conferir: com caixas de oito e de catorze, que pedidos dá para recusar com uma prova, e por quê?",
+          "ancora": "Registre, se quiser, para alguém conferir: com caixas de oito e de catorze, que pedidos dá para recusar com uma prova, e por quê?",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -23458,19 +23458,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta, para alguém conferir: com caixas de oito e de catorze, que pedidos dá para recusar com uma prova, e por quê?",
+          "ancora": "Registre, se quiser, para alguém conferir: com caixas de oito e de catorze, que pedidos dá para recusar com uma prova, e por quê?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta, para alguém conferir: com caixas de oito e de catorze, que pedidos dá para recusar com uma prova, e por quê?",
+          "ancora": "Registre, se quiser, para alguém conferir: com caixas de oito e de catorze, que pedidos dá para recusar com uma prova, e por quê?",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta, para alguém conferir: com caixas de oito e de catorze, que pedidos dá para recusar com uma prova, e por quê?",
+          "ancora": "Registre, se quiser, para alguém conferir: com caixas de oito e de catorze, que pedidos dá para recusar com uma prova, e por quê?",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -23511,7 +23511,7 @@
           "alvo": "quadro-de-decisao"
         },
         {
-          "ancora": "Explique em voz alta por que a matrícula sai antes de dividir por dois.",
+          "ancora": "Explique do seu jeito por que a matrícula sai antes de dividir por dois.",
           "plano": "conjunto",
           "alvo": "balanca-de-dois-pratos"
         }
@@ -23630,20 +23630,20 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Explique em voz alta por que a matrícula sai antes de dividir por dois.",
+          "ancora": "Explique do seu jeito por que a matrícula sai antes de dividir por dois.",
           "alvo": "balanca-de-dois-pratos",
           "mecanismo": "contorno",
           "detalhe": "Volta à balança reta e ao quadro de decisão, parados."
         },
         {
-          "ancora": "Explique em voz alta por que a matrícula sai antes de dividir por dois.",
+          "ancora": "Explique do seu jeito por que a matrícula sai antes de dividir por dois.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta por que a matrícula sai antes de dividir por dois.",
+          "ancora": "Explique do seu jeito por que a matrícula sai antes de dividir por dois.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -23654,7 +23654,7 @@
       "clipe": "video-48-aplicar",
       "aula": 48,
       "titulo": "Dois preços em duas pistas",
-      "duracaoEstimadaS": 116,
+      "duracaoEstimadaS": 115,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -23818,7 +23818,7 @@
       "clipe": "video-49-ideia",
       "aula": 49,
       "titulo": "As telhas em pacotes fechados",
-      "duracaoEstimadaS": 116,
+      "duracaoEstimadaS": 115,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -23843,7 +23843,7 @@
           "alvo": "quadro-de-decisao"
         },
         {
-          "ancora": "Diga em voz alta o que o resto significa nas telhas e nas vans.",
+          "ancora": "Identifique o que o resto significa nas telhas e nas vans.",
           "plano": "conjunto",
           "alvo": "notacao-da-divisao"
         }
@@ -23962,20 +23962,20 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Diga em voz alta o que o resto significa nas telhas e nas vans.",
+          "ancora": "Identifique o que o resto significa nas telhas e nas vans.",
           "alvo": "notacao-da-divisao",
           "mecanismo": "contorno",
           "detalhe": "Volta à escrita das telhas e ao quadro de decisão, parados."
         },
         {
-          "ancora": "Diga em voz alta o que o resto significa nas telhas e nas vans.",
+          "ancora": "Identifique o que o resto significa nas telhas e nas vans.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta o que o resto significa nas telhas e nas vans.",
+          "ancora": "Identifique o que o resto significa nas telhas e nas vans.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -24190,7 +24190,7 @@
           "alvo": "quadro-de-decisao"
         },
         {
-          "ancora": "Explique em voz alta por que quilo e grama precisam virar uma unidade só antes da conta.",
+          "ancora": "Explique do seu jeito por que quilo e grama precisam virar uma unidade só antes da conta.",
           "plano": "conjunto",
           "alvo": "notacao-de-unidades"
         }
@@ -24303,20 +24303,20 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Explique em voz alta por que quilo e grama precisam virar uma unidade só antes da conta.",
+          "ancora": "Explique do seu jeito por que quilo e grama precisam virar uma unidade só antes da conta.",
           "alvo": "notacao-de-unidades",
           "mecanismo": "contorno",
           "detalhe": "Volta à conta em gramas e ao quadro de decisão, parados."
         },
         {
-          "ancora": "Explique em voz alta por que quilo e grama precisam virar uma unidade só antes da conta.",
+          "ancora": "Explique do seu jeito por que quilo e grama precisam virar uma unidade só antes da conta.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta por que quilo e grama precisam virar uma unidade só antes da conta.",
+          "ancora": "Explique do seu jeito por que quilo e grama precisam virar uma unidade só antes da conta.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -24327,7 +24327,7 @@
       "clipe": "video-50-aplicar",
       "aula": 50,
       "titulo": "O galão do escritório",
-      "duracaoEstimadaS": 95,
+      "duracaoEstimadaS": 94,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -24513,7 +24513,7 @@
           "alvo": "quadro-de-decisao"
         },
         {
-          "ancora": "Diga em voz alta por que a conta para na hora cheia.",
+          "ancora": "Identifique por que a conta para na hora cheia.",
           "plano": "conjunto",
           "alvo": "linha-do-tempo"
         }
@@ -24638,20 +24638,20 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Diga em voz alta por que a conta para na hora cheia.",
+          "ancora": "Identifique por que a conta para na hora cheia.",
           "alvo": "linha-do-tempo",
           "mecanismo": "contorno",
           "detalhe": "Volta à linha do tempo das entregas e ao quadro de decisão, parados."
         },
         {
-          "ancora": "Diga em voz alta por que a conta para na hora cheia.",
+          "ancora": "Identifique por que a conta para na hora cheia.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta por que a conta para na hora cheia.",
+          "ancora": "Identifique por que a conta para na hora cheia.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -24838,7 +24838,7 @@
           "alvo": "quadro-de-decisao"
         },
         {
-          "ancora": "Explique em voz alta por que a lista da horta pode parar quando o lado menor passaria do maior.",
+          "ancora": "Explique do seu jeito por que a lista da horta pode parar quando o lado menor passaria do maior.",
           "plano": "conjunto",
           "alvo": "lista-de-retangulos"
         }
@@ -24951,20 +24951,20 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Explique em voz alta por que a lista da horta pode parar quando o lado menor passaria do maior.",
+          "ancora": "Explique do seu jeito por que a lista da horta pode parar quando o lado menor passaria do maior.",
           "alvo": "lista-de-retangulos",
           "mecanismo": "contorno",
           "detalhe": "Volta à lista da horta e ao quadro de decisão, parados."
         },
         {
-          "ancora": "Explique em voz alta por que a lista da horta pode parar quando o lado menor passaria do maior.",
+          "ancora": "Explique do seu jeito por que a lista da horta pode parar quando o lado menor passaria do maior.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta por que a lista da horta pode parar quando o lado menor passaria do maior.",
+          "ancora": "Explique do seu jeito por que a lista da horta pode parar quando o lado menor passaria do maior.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -25161,7 +25161,7 @@
           "alvo": "quadro-de-decisao"
         },
         {
-          "ancora": "Explique em voz alta por que a interseção sai uma vez só.",
+          "ancora": "Explique do seu jeito por que a interseção sai uma vez só.",
           "plano": "conjunto",
           "alvo": "diagrama-de-regioes"
         }
@@ -25302,20 +25302,20 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Explique em voz alta por que a interseção sai uma vez só.",
+          "ancora": "Explique do seu jeito por que a interseção sai uma vez só.",
           "alvo": "diagrama-de-regioes",
           "mecanismo": "contorno",
           "detalhe": "Volta ao diagrama dos clientes e ao quadro de decisão, parados."
         },
         {
-          "ancora": "Explique em voz alta por que a interseção sai uma vez só.",
+          "ancora": "Explique do seu jeito por que a interseção sai uma vez só.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta por que a interseção sai uma vez só.",
+          "ancora": "Explique do seu jeito por que a interseção sai uma vez só.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -25497,7 +25497,7 @@
           "alvo": "quadro-de-decisao"
         },
         {
-          "ancora": "Explique em voz alta por que trocar um milhar por dez centenas não muda o número.",
+          "ancora": "Explique do seu jeito por que trocar um milhar por dez centenas não muda o número.",
           "plano": "conjunto",
           "alvo": "quadro-de-ordens"
         }
@@ -25610,20 +25610,20 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Explique em voz alta por que trocar um milhar por dez centenas não muda o número.",
+          "ancora": "Explique do seu jeito por que trocar um milhar por dez centenas não muda o número.",
           "alvo": "quadro-de-ordens",
           "mecanismo": "contorno",
           "detalhe": "Volta ao quadro de ordens do fio e ao quadro de decisão, parados."
         },
         {
-          "ancora": "Explique em voz alta por que trocar um milhar por dez centenas não muda o número.",
+          "ancora": "Explique do seu jeito por que trocar um milhar por dez centenas não muda o número.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta por que trocar um milhar por dez centenas não muda o número.",
+          "ancora": "Explique do seu jeito por que trocar um milhar por dez centenas não muda o número.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -25634,7 +25634,7 @@
       "clipe": "video-54-aplicar",
       "aula": 54,
       "titulo": "Arredondar ou trocar",
-      "duracaoEstimadaS": 96,
+      "duracaoEstimadaS": 95,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -25838,7 +25838,7 @@
           "alvo": "retangulo-de-areas"
         },
         {
-          "ancora": "Explique em voz alta de onde vem cada uma das quatro parcelas do salão.",
+          "ancora": "Explique do seu jeito de onde vem cada uma das quatro parcelas do salão.",
           "plano": "conjunto",
           "alvo": "retangulo-de-areas"
         }
@@ -25966,20 +25966,20 @@
           "detalhe": "Em Razão: “4 áreas cobrem o chão, uma vez cada”; o atalho com duas faixas vazias riscadas; o contorno em tracejado."
         },
         {
-          "ancora": "Explique em voz alta de onde vem cada uma das quatro parcelas do salão.",
+          "ancora": "Explique do seu jeito de onde vem cada uma das quatro parcelas do salão.",
           "alvo": "retangulo-de-areas",
           "mecanismo": "lugar-vazio",
           "detalhe": "Volta ao balcão com o salão cortado, a notação e o quadro, parados."
         },
         {
-          "ancora": "Explique em voz alta de onde vem cada uma das quatro parcelas do salão.",
+          "ancora": "Explique do seu jeito de onde vem cada uma das quatro parcelas do salão.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta de onde vem cada uma das quatro parcelas do salão.",
+          "ancora": "Explique do seu jeito de onde vem cada uma das quatro parcelas do salão.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -26130,7 +26130,7 @@
       "clipe": "video-56-ideia",
       "aula": 56,
       "titulo": "Parafusos em pacotes de seis",
-      "duracaoEstimadaS": 120,
+      "duracaoEstimadaS": 119,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -26155,7 +26155,7 @@
           "alvo": "tiradas-de-grupos"
         },
         {
-          "ancora": "Diga em voz alta por que o resto dos parafusos não pode chegar a seis.",
+          "ancora": "Identifique por que o resto dos parafusos não pode chegar a seis.",
           "plano": "conjunto",
           "alvo": "tiradas-de-grupos"
         }
@@ -26266,20 +26266,20 @@
           "detalhe": "Em Razão: 140 = 15 × 9 + 5, e uma van a mais para os 5; o quociente sozinho com as 5 pessoas de fora riscado."
         },
         {
-          "ancora": "Diga em voz alta por que o resto dos parafusos não pode chegar a seis.",
+          "ancora": "Identifique por que o resto dos parafusos não pode chegar a seis.",
           "alvo": "tiradas-de-grupos",
           "mecanismo": "lugar-vazio",
           "detalhe": "Volta ao estoque com as tiradas, o registro e o quadro, parados."
         },
         {
-          "ancora": "Diga em voz alta por que o resto dos parafusos não pode chegar a seis.",
+          "ancora": "Identifique por que o resto dos parafusos não pode chegar a seis.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta por que o resto dos parafusos não pode chegar a seis.",
+          "ancora": "Identifique por que o resto dos parafusos não pode chegar a seis.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -26451,7 +26451,7 @@
       "clipe": "video-57-ideia",
       "aula": 57,
       "titulo": "Os cantos do canteiro",
-      "duracaoEstimadaS": 119,
+      "duracaoEstimadaS": 120,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -26476,7 +26476,7 @@
           "alvo": "triangulos-de-um-vertice"
         },
         {
-          "ancora": "Explique em voz alta por que o canteiro de cinco lados vira três triângulos, e não cinco.",
+          "ancora": "Explique do seu jeito por que o canteiro de cinco lados vira três triângulos, e não cinco.",
           "plano": "conjunto",
           "alvo": "triangulos-de-um-vertice"
         }
@@ -26593,20 +26593,20 @@
           "detalhe": "Em Razão: 6 × 180° = 1080°, 1080 ÷ 8 = 135°, “só porque os cantos são iguais”; 360 ÷ 8 riscado."
         },
         {
-          "ancora": "Explique em voz alta por que o canteiro de cinco lados vira três triângulos, e não cinco.",
+          "ancora": "Explique do seu jeito por que o canteiro de cinco lados vira três triângulos, e não cinco.",
           "alvo": "triangulos-de-um-vertice",
           "mecanismo": "lugar-vazio",
           "detalhe": "Volta ao balcão com o canteiro em triângulos, a fórmula e o quadro, parados."
         },
         {
-          "ancora": "Explique em voz alta por que o canteiro de cinco lados vira três triângulos, e não cinco.",
+          "ancora": "Explique do seu jeito por que o canteiro de cinco lados vira três triângulos, e não cinco.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta por que o canteiro de cinco lados vira três triângulos, e não cinco.",
+          "ancora": "Explique do seu jeito por que o canteiro de cinco lados vira três triângulos, e não cinco.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -26757,7 +26757,7 @@
       "clipe": "video-58-ideia",
       "aula": 58,
       "titulo": "O prazo típico dos clientes",
-      "duracaoEstimadaS": 118,
+      "duracaoEstimadaS": 119,
       "elenco": ["helena", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -26782,7 +26782,7 @@
           "alvo": "barras-em-ordem"
         },
         {
-          "ancora": "Explique em voz alta por que a média dos prazos ficou acima de quase todos os clientes.",
+          "ancora": "Explique do seu jeito por que a média dos prazos ficou acima de quase todos os clientes.",
           "plano": "conjunto",
           "alvo": "barras-em-ordem"
         }
@@ -26893,20 +26893,20 @@
           "detalhe": "Em Razão: “o meio só vale com os prazos em ordem”; a linha do meio da planilha, com um prazo qualquer, riscada."
         },
         {
-          "ancora": "Explique em voz alta por que a média dos prazos ficou acima de quase todos os clientes.",
+          "ancora": "Explique do seu jeito por que a média dos prazos ficou acima de quase todos os clientes.",
           "alvo": "barras-em-ordem",
           "mecanismo": "lugar-vazio",
           "detalhe": "Volta à planilha com as barras em ordem, a notação e o quadro, parados."
         },
         {
-          "ancora": "Explique em voz alta por que a média dos prazos ficou acima de quase todos os clientes.",
+          "ancora": "Explique do seu jeito por que a média dos prazos ficou acima de quase todos os clientes.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta por que a média dos prazos ficou acima de quase todos os clientes.",
+          "ancora": "Explique do seu jeito por que a média dos prazos ficou acima de quase todos os clientes.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -26917,7 +26917,7 @@
       "clipe": "video-58-aplicar",
       "aula": 58,
       "titulo": "A média, a mediana e o cliente do cartão",
-      "duracaoEstimadaS": 87,
+      "duracaoEstimadaS": 86,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -27085,7 +27085,7 @@
       "clipe": "video-59-ideia",
       "aula": 59,
       "titulo": "A tábua cortada em duas",
-      "duracaoEstimadaS": 120,
+      "duracaoEstimadaS": 119,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -27105,7 +27105,7 @@
           "alvo": "barras-da-soma"
         },
         {
-          "ancora": "Explique em voz alta por que o André tira o pedaço antes de dividir.",
+          "ancora": "Explique do seu jeito por que o André tira o pedaço antes de dividir.",
           "plano": "conjunto",
           "alvo": "barras-da-soma"
         }
@@ -27217,20 +27217,20 @@
           "detalhe": "Em Razão: 380 + 260 = 640 e 380 − 260 = 120, com dois vistos; “metade para cada mês” riscado."
         },
         {
-          "ancora": "Explique em voz alta por que o André tira o pedaço antes de dividir.",
+          "ancora": "Explique do seu jeito por que o André tira o pedaço antes de dividir.",
           "alvo": "barras-da-soma",
           "mecanismo": "lugar-vazio",
           "detalhe": "Volta à bancada com as barras, as igualdades e o quadro, parados."
         },
         {
-          "ancora": "Explique em voz alta por que o André tira o pedaço antes de dividir.",
+          "ancora": "Explique do seu jeito por que o André tira o pedaço antes de dividir.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta por que o André tira o pedaço antes de dividir.",
+          "ancora": "Explique do seu jeito por que o André tira o pedaço antes de dividir.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -27241,7 +27241,7 @@
       "clipe": "video-59-aplicar",
       "aula": 59,
       "titulo": "Testar pares ou usar a fórmula",
-      "duracaoEstimadaS": 93,
+      "duracaoEstimadaS": 92,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -27406,7 +27406,7 @@
           "alvo": "grade-tres-por-tres"
         },
         {
-          "ancora": "Explique em voz alta por que a Débora divide o total por três, e não por nove.",
+          "ancora": "Explique do seu jeito por que a Débora divide o total por três, e não por nove.",
           "plano": "conjunto",
           "alvo": "grade-tres-por-tres"
         }
@@ -27512,20 +27512,20 @@
           "detalhe": "Em Razão: 10 + … + 18 = 126 e 126 ÷ 3 = 42; “testar até fechar” riscado."
         },
         {
-          "ancora": "Explique em voz alta por que a Débora divide o total por três, e não por nove.",
+          "ancora": "Explique do seu jeito por que a Débora divide o total por três, e não por nove.",
           "alvo": "grade-tres-por-tres",
           "mecanismo": "lugar-vazio",
           "detalhe": "Volta à mesa com a grade, a notação e o quadro, parados."
         },
         {
-          "ancora": "Explique em voz alta por que a Débora divide o total por três, e não por nove.",
+          "ancora": "Explique do seu jeito por que a Débora divide o total por três, e não por nove.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta por que a Débora divide o total por três, e não por nove.",
+          "ancora": "Explique do seu jeito por que a Débora divide o total por três, e não por nove.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -27701,7 +27701,7 @@
           "alvo": "notacao-funcao"
         },
         {
-          "ancora": "Explique em voz alta por que a Débora tira a taxa antes de dividir pelo preço da hora.",
+          "ancora": "Explique do seu jeito por que a Débora tira a taxa antes de dividir pelo preço da hora.",
           "plano": "conjunto",
           "alvo": "maquina-de-dois-passos"
         }
@@ -27807,20 +27807,20 @@
           "detalhe": "Em Razão: “o último passo da ida é o primeiro da volta”; o segundo caminho riscado."
         },
         {
-          "ancora": "Explique em voz alta por que a Débora tira a taxa antes de dividir pelo preço da hora.",
+          "ancora": "Explique do seu jeito por que a Débora tira a taxa antes de dividir pelo preço da hora.",
           "alvo": "maquina-de-dois-passos",
           "mecanismo": "lugar-vazio",
           "detalhe": "Volta à planilha com a máquina, a função e o quadro, parados."
         },
         {
-          "ancora": "Explique em voz alta por que a Débora tira a taxa antes de dividir pelo preço da hora.",
+          "ancora": "Explique do seu jeito por que a Débora tira a taxa antes de dividir pelo preço da hora.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta por que a Débora tira a taxa antes de dividir pelo preço da hora.",
+          "ancora": "Explique do seu jeito por que a Débora tira a taxa antes de dividir pelo preço da hora.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -27831,7 +27831,7 @@
       "clipe": "video-61-aplicar",
       "aula": 61,
       "titulo": "Testar notas ou desfazer",
-      "duracaoEstimadaS": 95,
+      "duracaoEstimadaS": 94,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -27993,7 +27993,7 @@
       "clipe": "video-62-ideia",
       "aula": 62,
       "titulo": "O lado do quadrado e a raiz principal",
-      "duracaoEstimadaS": 118,
+      "duracaoEstimadaS": 117,
       "elenco": ["helena", "andre", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -28023,7 +28023,7 @@
           "alvo": "painel-de-azulejos"
         },
         {
-          "ancora": "Explique em voz alta a diferença entre a raiz de cento e vinte e um e as soluções de x ao quadrado igual a cento e vinte e um.",
+          "ancora": "Explique do seu jeito a diferença entre a raiz de cento e vinte e um e as soluções de x ao quadrado igual a cento e vinte e um.",
           "plano": "conjunto",
           "alvo": "formula-com-legenda"
         }
@@ -28138,20 +28138,20 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta a diferença entre a raiz de cento e vinte e um e as soluções de x ao quadrado igual a cento e vinte e um.",
+          "ancora": "Explique do seu jeito a diferença entre a raiz de cento e vinte e um e as soluções de x ao quadrado igual a cento e vinte e um.",
           "alvo": "formula-com-legenda",
           "mecanismo": "contorno",
           "detalhe": "Volta ao balcão com o painel e as duas colunas, parados."
         },
         {
-          "ancora": "Explique em voz alta a diferença entre a raiz de cento e vinte e um e as soluções de x ao quadrado igual a cento e vinte e um.",
+          "ancora": "Explique do seu jeito a diferença entre a raiz de cento e vinte e um e as soluções de x ao quadrado igual a cento e vinte e um.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta a diferença entre a raiz de cento e vinte e um e as soluções de x ao quadrado igual a cento e vinte e um.",
+          "ancora": "Explique do seu jeito a diferença entre a raiz de cento e vinte e um e as soluções de x ao quadrado igual a cento e vinte e um.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -28379,7 +28379,7 @@
           "alvo": "formula-com-legenda"
         },
         {
-          "ancora": "Explique em voz alta por que o par precisa valer nas duas notas.",
+          "ancora": "Explique do seu jeito por que o par precisa valer nas duas notas.",
           "plano": "conjunto",
           "alvo": "quadro-de-decisao"
         }
@@ -28514,25 +28514,25 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Explique em voz alta por que o par precisa valer nas duas notas.",
+          "ancora": "Explique do seu jeito por que o par precisa valer nas duas notas.",
           "alvo": "quadro-de-decisao",
           "mecanismo": "contorno",
           "detalhe": "Volta ao balcão com as notas e o quadro de decisão completos, parados."
         },
         {
-          "ancora": "Explique em voz alta por que o par precisa valer nas duas notas.",
+          "ancora": "Explique do seu jeito por que o par precisa valer nas duas notas.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta por que o par precisa valer nas duas notas.",
+          "ancora": "Explique do seu jeito por que o par precisa valer nas duas notas.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta por que o par precisa valer nas duas notas.",
+          "ancora": "Explique do seu jeito por que o par precisa valer nas duas notas.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -28543,7 +28543,7 @@
       "clipe": "video-63-aplicar",
       "aula": 63,
       "titulo": "Testar preços ou tirar uma da outra",
-      "duracaoEstimadaS": 117,
+      "duracaoEstimadaS": 116,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -28736,7 +28736,7 @@
           "alvo": "formula-com-legenda"
         },
         {
-          "ancora": "Explique em voz alta por que f de n é n vezes f de um, e para quais entradas isso está garantido.",
+          "ancora": "Explique do seu jeito por que f de n é n vezes f de um, e para quais entradas isso está garantido.",
           "plano": "conjunto",
           "alvo": "formula-com-legenda"
         }
@@ -28817,20 +28817,20 @@
           "detalhe": "f(n) = f(n − 1) + f(1) = … = n · f(1); f(6) = 6 × 7 = 42; a legenda: n inteiro positivo; ao lado, f(½) + f(½) = f(1) ⇒ f(½) = 3,5; para todos os reais, falta uma hipótese."
         },
         {
-          "ancora": "Explique em voz alta por que f de n é n vezes f de um, e para quais entradas isso está garantido.",
+          "ancora": "Explique do seu jeito por que f de n é n vezes f de um, e para quais entradas isso está garantido.",
           "alvo": "formula-com-legenda",
           "mecanismo": "contorno",
           "detalhe": "Volta ao escritório com a tabela e a prova, paradas."
         },
         {
-          "ancora": "Explique em voz alta por que f de n é n vezes f de um, e para quais entradas isso está garantido.",
+          "ancora": "Explique do seu jeito por que f de n é n vezes f de um, e para quais entradas isso está garantido.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta por que f de n é n vezes f de um, e para quais entradas isso está garantido.",
+          "ancora": "Explique do seu jeito por que f de n é n vezes f de um, e para quais entradas isso está garantido.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -28841,7 +28841,7 @@
       "clipe": "video-64-aplicar",
       "aula": 64,
       "titulo": "Somar um de cada vez ou dobrar",
-      "duracaoEstimadaS": 118,
+      "duracaoEstimadaS": 117,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -29036,7 +29036,7 @@
       "clipe": "video-65-ideia",
       "aula": 65,
       "titulo": "Da reta para uma equação só",
-      "duracaoEstimadaS": 117,
+      "duracaoEstimadaS": 118,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -29056,7 +29056,7 @@
           "alvo": "formula-com-legenda"
         },
         {
-          "ancora": "Explique em voz alta por que substituir a reta no plano deixa uma equação com uma letra só.",
+          "ancora": "Explique do seu jeito por que substituir a reta no plano deixa uma equação com uma letra só.",
           "plano": "conjunto",
           "alvo": "formula-com-legenda"
         }
@@ -29143,20 +29143,20 @@
           "detalhe": "Ao lado: “0t = 35: nenhum ponto” e “0t = 0: a reta inteira no plano”, com uma reta paralela ao plano e outra deitada nele."
         },
         {
-          "ancora": "Explique em voz alta por que substituir a reta no plano deixa uma equação com uma letra só.",
+          "ancora": "Explique do seu jeito por que substituir a reta no plano deixa uma equação com uma letra só.",
           "alvo": "formula-com-legenda",
           "mecanismo": "contorno",
           "detalhe": "Volta ao quarto com o desenho e a equação, parados."
         },
         {
-          "ancora": "Explique em voz alta por que substituir a reta no plano deixa uma equação com uma letra só.",
+          "ancora": "Explique do seu jeito por que substituir a reta no plano deixa uma equação com uma letra só.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta por que substituir a reta no plano deixa uma equação com uma letra só.",
+          "ancora": "Explique do seu jeito por que substituir a reta no plano deixa uma equação com uma letra só.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -29167,7 +29167,7 @@
       "clipe": "video-65-aplicar",
       "aula": 65,
       "titulo": "Andar na reta ou substituir",
-      "duracaoEstimadaS": 120,
+      "duracaoEstimadaS": 119,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -29389,7 +29389,7 @@
           "alvo": "debora"
         },
         {
-          "ancora": "Explique em voz alta por que a pirâmide é um terço da caixa, e não a metade.",
+          "ancora": "Explique do seu jeito por que a pirâmide é um terço da caixa, e não a metade.",
           "plano": "conjunto",
           "alvo": "quadro-de-decisao"
         }
@@ -29535,25 +29535,25 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Explique em voz alta por que a pirâmide é um terço da caixa, e não a metade.",
+          "ancora": "Explique do seu jeito por que a pirâmide é um terço da caixa, e não a metade.",
           "alvo": "quadro-de-decisao",
           "mecanismo": "contorno",
           "detalhe": "Volta à sala com o cubo, a fórmula e o quadro de decisão, parados."
         },
         {
-          "ancora": "Explique em voz alta por que a pirâmide é um terço da caixa, e não a metade.",
+          "ancora": "Explique do seu jeito por que a pirâmide é um terço da caixa, e não a metade.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta por que a pirâmide é um terço da caixa, e não a metade.",
+          "ancora": "Explique do seu jeito por que a pirâmide é um terço da caixa, e não a metade.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta por que a pirâmide é um terço da caixa, e não a metade.",
+          "ancora": "Explique do seu jeito por que a pirâmide é um terço da caixa, e não a metade.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -29724,7 +29724,7 @@
           "alvo": "paletes-de-tijolo"
         },
         {
-          "ancora": "Explique em voz alta por que cada fila de bolinhas e barras é exatamente uma divisão dos paletes.",
+          "ancora": "Explique do seu jeito por que cada fila de bolinhas e barras é exatamente uma divisão dos paletes.",
           "plano": "conjunto",
           "alvo": "fila-de-bolinhas-e-barras"
         }
@@ -29823,20 +29823,20 @@
           "pose": "surpresa"
         },
         {
-          "ancora": "Explique em voz alta por que cada fila de bolinhas e barras é exatamente uma divisão dos paletes.",
+          "ancora": "Explique do seu jeito por que cada fila de bolinhas e barras é exatamente uma divisão dos paletes.",
           "alvo": "fila-de-bolinhas-e-barras",
           "mecanismo": "contorno",
           "detalhe": "Volta ao pátio com a fila, a conta e a comparação, paradas."
         },
         {
-          "ancora": "Explique em voz alta por que cada fila de bolinhas e barras é exatamente uma divisão dos paletes.",
+          "ancora": "Explique do seu jeito por que cada fila de bolinhas e barras é exatamente uma divisão dos paletes.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta por que cada fila de bolinhas e barras é exatamente uma divisão dos paletes.",
+          "ancora": "Explique do seu jeito por que cada fila de bolinhas e barras é exatamente uma divisão dos paletes.",
           "alvo": "andre",
           "pose": "repouso"
         }
@@ -30042,7 +30042,7 @@
       "clipe": "video-68-ideia",
       "aula": 68,
       "titulo": "Entre dois quadrados",
-      "duracaoEstimadaS": 119,
+      "duracaoEstimadaS": 118,
       "elenco": ["helena", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -30062,7 +30062,7 @@
           "alvo": "placas-de-grama"
         },
         {
-          "ancora": "Explique em voz alta por que a raiz de trinta não é cinco nem seis.",
+          "ancora": "Explique do seu jeito por que a raiz de trinta não é cinco nem seis.",
           "plano": "conjunto",
           "alvo": "quadro-de-decisao"
         }
@@ -30172,20 +30172,20 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Explique em voz alta por que a raiz de trinta não é cinco nem seis.",
+          "ancora": "Explique do seu jeito por que a raiz de trinta não é cinco nem seis.",
           "alvo": "quadro-de-decisao",
           "mecanismo": "contorno",
           "detalhe": "Volta à varanda com os quadrados, a prova e o quadro de decisão, parados."
         },
         {
-          "ancora": "Explique em voz alta por que a raiz de trinta não é cinco nem seis.",
+          "ancora": "Explique do seu jeito por que a raiz de trinta não é cinco nem seis.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta por que a raiz de trinta não é cinco nem seis.",
+          "ancora": "Explique do seu jeito por que a raiz de trinta não é cinco nem seis.",
           "alvo": "debora",
           "pose": "repouso"
         }
@@ -30196,7 +30196,7 @@
       "clipe": "video-68-aplicar",
       "aula": 68,
       "titulo": "Calculadora ou quadrados vizinhos",
-      "duracaoEstimadaS": 103,
+      "duracaoEstimadaS": 102,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",

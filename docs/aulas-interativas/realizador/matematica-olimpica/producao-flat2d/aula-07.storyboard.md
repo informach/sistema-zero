@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/07-contagem-inicial.roteiro.
 
 ## Clipe video-7-ideia · Torneiras, acabamentos e a casa que não existe
 
-Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
+Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 7 | “No quadro de decisão: cinco candidatos disputam presidente e vice da formatura do cursinho, e ninguém ocupa os dois cargos.” | detalhe | Quadro de decisão. Situação: “5 candidatos, presidente e vice, ninguém nos dois”. Caminhos: “Tabela 5 por 5 sem a mesma pessoa”, “5 × 5 e pronto”, “Contar duplas sem cargo”. | Helena `apresentar` (atencao); André `repouso` | tabela | pôr a decisão à prova |
 | 8 | “Qual caminho conta as chapas possíveis?” | detalhe | Os três caminhos parados, sem marca. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 9 | “A tabela: vinte e cinco casas, menos as cinco da diagonal, a mesma pessoa nos dois cargos.” | detalhe | Em Razão: a tabela 5 por 5 com a diagonal de cadeados e 25 − 5 = 20; o “5 × 5” riscado; “duplas sem cargo” com a etiqueta “outra pergunta”. | só a voz da Helena | caminhos | justificar a decisão |
-| 10 | “Diga em voz alta quantas chapas haveria com seis candidatos.” | conjunto | Volta ao balcão com a tabela das torneiras, a fórmula e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 10 | “Identifique quantas chapas haveria com seis candidatos.” | conjunto | Volta ao balcão com a tabela das torneiras, a fórmula e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** a tabela de três linhas e sete colunas com a casa do cadeado, a fórmula m vezes n menos p e o quadro de decisão com a razão, parados, enquanto quem assiste conta as chapas com seis candidatos.
 
@@ -46,7 +46,7 @@ Duração estimada: 98 s (pela fala, com as pausas) · Elenco: Helena, André, D
 
 ## Clipe video-7-conferir · Conferir a solução: o kit de pintura
 
-Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
+Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 5 | “A linha três.” | detalhe | Ao lado da linha 3, a tabela 4 por 6: na coluna da tinta a óleo, as duas linhas dos rolos de espuma ganham cadeado; a linha 3 ganha contorno. | Helena `apresentar` (atencao); André `pensar`; Débora `repouso` | linhas 1, 2 e 4 | explicar sem julgar e nomear a condição |
 | 6 | “O que sai da conta é o número de casas que a regra risca, não o número de frases da regra.” | detalhe | Embaixo: 24 − 2 = 22, e a etiqueta “proibidos = casas riscadas”. | só a voz da Helena | linhas | nomear o limite |
 | 7 | “O André reescreveu a linha três: a regra risca duas casas, então são vinte e quatro menos dois, vinte e dois kits.” | conjunto | André risca a linha 3 e escreve “24 − 2 = 22: a regra risca 2 casas.”; Débora confere. | Helena `apresentar` (satisfeita); André `apontar-d`; Débora `repouso` | balcão | reescrever a linha |
-| 8 | “Diga em voz alta quantos kits haveria se a tinta a óleo não fosse com nenhum dos quatro rolos.” | medio | A solução reescrita parada, com a tabela embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 8 | “Identifique quantos kits haveria se a tinta a óleo não fosse com nenhum dos quatro rolos.” | medio | A solução reescrita parada, com a tabela embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Voz do André:** “Uma restrição, um kit a menos: faço o cartaz ainda hoje.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

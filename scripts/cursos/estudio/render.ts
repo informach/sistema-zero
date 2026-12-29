@@ -131,7 +131,7 @@ export async function render(
   if (stack.length) throw Error('Grupo SVG aberto')
   const refs = new Set(clip.tracks.map((t: any) => t.targetId))
   for (const id of refs) if (!ids.includes(id as string)) throw Error('Camada ausente ' + id)
-  const frame = (f: number) => {
+  const frameXml = (f: number) => {
     const pose = evaluateAnimation(clip, f)
     const chunks: string[] = []
     for (let i = 0; i < fragments.length; i++) {
@@ -147,9 +147,9 @@ export async function render(
       }
       chunks.push('<g transform="' + transformAttribute(t) + '" opacity="' + t.opacity / 100 + '">')
     }
-    const xml = chunks.join('')
-    return sharp(Buffer.from(xml))
+    return chunks.join('')
   }
+  const frame = (f: number) => sharp(Buffer.from(frameXml(f)))
   if (stills) {
     for (const f of stills)
       await frame(f)
@@ -244,9 +244,10 @@ export async function render(
   }
   try {
     for (let f = from; f < to; f++) {
-      const stamp = JSON.stringify([...evaluateAnimation(clip, f)])
+      // Movimentos de personagens ocultos não alteram o quadro visível.
+      const stamp = frameXml(f)
       if (stamp !== last || !pixels) {
-        pixels = frame(f).flatten({ background: '#ffffff' }).raw().toBuffer()
+        pixels = sharp(Buffer.from(stamp)).flatten({ background: '#ffffff' }).raw().toBuffer()
         pixels.catch(() => {})
         last = stamp
       }

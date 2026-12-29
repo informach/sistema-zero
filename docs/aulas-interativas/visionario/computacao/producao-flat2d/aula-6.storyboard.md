@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-6.md). V
 
 ## Clipe computacao-visionario-a06-p01 · O caminho da consulta
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Visionário · Cenário: `ponto-de-onibus`
+Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Visionário · Cenário: `ponto-de-onibus`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

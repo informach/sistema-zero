@@ -1,0 +1,555 @@
+{
+  "aula": 16,
+  "titulo": "O que muda e o que se conserva",
+  "manifesto": "cursos/matematica-olimpica/16-simetria.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] A Débora abre o cofre do escritório. O botão do segredo tem uma marca e gira um quarto de volta a cada clique. [curious] Depois de dezenove cliques no sentido do relógio, para onde aponta a marca? [engaging, energetic, conversational voice] Quatro cliques fazem uma volta inteira, e uma volta inteira leva a marca de volta ao começo. Então quatro, oito, doze e dezesseis cliques deixam a marca para cima. [confident, clear, unhurried voice] Se faz tempo que você não faz divisão com resto: dezenove dividido por quatro dá quatro e sobram três, porque quatro vezes quatro é dezesseis. Em geral: n cliques são quatro vezes q, mais r, com r de zero a três. Os q são as voltas inteiras; o r, os quartos que sobram. Aqui sobram três: a marca aponta para a esquerda. [thoughtful] Por que vale: cada volta inteira devolve a marca ao mesmo lugar, então só os quartos que sobram mudam a posição. A condição é o resto menor que quatro, o tamanho de uma volta. [engaging, energetic, conversational voice] Uma decisão do mesmo tipo, com o relógio: um plantão começa às nove da manhã e dura cinquenta horas. [curious] Três caminhos: tirar os dias inteiros e somar às nove o que sobra; contar só os dias, dois, e dizer que termina às nove de novo; ou perguntar à chefia. Qual responde a que horas termina? [short pause] [pleased, lively voice] O primeiro: cinquenta horas são dois dias inteiros e mais duas horas. Os dias inteiros devolvem o relógio às nove; as duas horas que sobram levam às onze. [upbeat, encouraging voice] Identifique a que horas terminaria um plantão de sessenta horas, começando às nove. [short pause] Separe voltas completas e sobra.",
+      "cena": {
+        "clipe": "video-16-ideia",
+        "aula": 16,
+        "titulo": "A volta inteira não muda nada",
+        "duracaoEstimadaS": 115,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debora": "debora-trabalho"
+        },
+        "cenario": "escritorio-da-debora",
+        "objetos": [
+          "cofre-do-escritorio",
+          "roda-com-marca",
+          "notacao-divisao-com-resto",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "A Débora abre o cofre do escritório.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Depois de dezenove cliques no sentido do relógio, para onde aponta a marca?",
+            "plano": "medio",
+            "alvo": "roda"
+          },
+          {
+            "ancora": "Quatro cliques fazem uma volta inteira, e uma volta inteira leva a marca de volta ao começo.",
+            "plano": "detalhe",
+            "alvo": "roda"
+          },
+          {
+            "ancora": "Identifique a que horas terminaria um plantão de sessenta horas, começando às nove.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Débora abre o cofre do escritório.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Escritório de contabilidade; Débora diante do cofre, com a marca do botão para cima. Helena à esquerda."
+          },
+          {
+            "ancora": "A Débora abre o cofre do escritório.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Débora abre o cofre do escritório.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Depois de dezenove cliques no sentido do relógio, para onde aponta a marca?",
+            "alvo": "roda",
+            "mecanismo": "aparecer",
+            "detalhe": "O botão do cofre em detalhe, com a marca para cima e uma seta curva de “+ 1/4” no sentido do relógio."
+          },
+          {
+            "ancora": "Depois de dezenove cliques no sentido do relógio, para onde aponta a marca?",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Depois de dezenove cliques no sentido do relógio, para onde aponta a marca?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Quatro cliques fazem uma volta inteira, e uma volta inteira leva a marca de volta ao começo.",
+            "alvo": "roda",
+            "mecanismo": "contar",
+            "detalhe": "A marca gira de quarto em quarto; a cada 4 cliques, volta para cima e uma ficha “1 volta” aparece; quatro fichas."
+          },
+          {
+            "ancora": "Se faz tempo que você não faz divisão com resto: dezenove dividido por quatro dá quatro e sobram três, porque quatro vezes quatro é dezesseis.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: 19 = 4 · 4 + 3; sob o primeiro 4, “clique por volta”; sob o segundo, “voltas”; sob o 3, “sobram”."
+          },
+          {
+            "ancora": "Em geral: n cliques são quatro vezes q, mais r, com r de zero a três.",
+            "alvo": "notacao",
+            "mecanismo": "troca-estado",
+            "detalhe": "n = 4q + r, com 0 ≤ r < 4; a roda gira três quartos a partir de cima e para à esquerda."
+          },
+          {
+            "ancora": "Por que vale: cada volta inteira devolve a marca ao mesmo lugar, então só os quartos que sobram mudam a posição.",
+            "alvo": "notacao",
+            "mecanismo": "contorno",
+            "detalhe": "As fichas das voltas ficam cinza com “não muda”; o r ganha contorno com “muda”; ao lado, “r < 4”."
+          },
+          {
+            "ancora": "Uma decisão do mesmo tipo, com o relógio: um plantão começa às nove da manhã e dura cinquenta horas.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão aparece com as três áreas fixas; em Situação: “plantão às 9h; dura 50 h; termina a que horas?”."
+          },
+          {
+            "ancora": "Uma decisão do mesmo tipo, com o relógio: um plantão começa às nove da manhã e dura cinquenta horas.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Uma decisão do mesmo tipo, com o relógio: um plantão começa às nove da manhã e dura cinquenta horas.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: tirar os dias inteiros e somar às nove o que sobra; contar só os dias, dois, e dizer que termina às nove de novo; ou perguntar à chefia.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Em Caminhos: “Tirar os dias inteiros e somar o resto”; “Só os dias: 2, às 9h de novo”; “Perguntar à chefia”."
+          },
+          {
+            "ancora": "Três caminhos: tirar os dias inteiros e somar às nove o que sobra; contar só os dias, dois, e dizer que termina às nove de novo; ou perguntar à chefia. Qual responde a que horas termina?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Três caminhos: tirar os dias inteiros e somar às nove o que sobra; contar só os dias, dois, e dizer que termina às nove de novo; ou perguntar à chefia.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O primeiro: cinquenta horas são dois dias inteiros e mais duas horas.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "O primeiro caminho ganha contorno; em Razão: “50 = 2 · 24 + 2; os dias inteiros não mudam a hora”."
+          },
+          {
+            "ancora": "O primeiro: cinquenta horas são dois dias inteiros e mais duas horas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O primeiro: cinquenta horas são dois dias inteiros e mais duas horas.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique a que horas terminaria um plantão de sessenta horas, começando às nove.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique a que horas terminaria um plantão de sessenta horas, começando às nove.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão com o plantão, os três caminhos e a razão, parado, enquanto quem assiste diz a hora do fim de um plantão de sessenta horas"
+      },
+      "bloco": "video-16-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No balcão da loja, o mostruário giratório de tintas tem quatro faces. O André gira um quarto de volta a cada cliente atendido, começando pela face das tintas brancas. Hoje foram vinte e sete clientes até o almoço. [thoughtful] Se dá seis voltas e pouco, é o seis que importa, não? [engaging, energetic, conversational voice] Contando de quatro em quatro: quatro, oito, doze, até vinte e quatro, seis voltas inteiras, e mais três clientes. O mostruário fica três quartos girado. [confident, clear, unhurried voice] O André divide: vinte e sete é quatro vezes seis, mais três. O seis conta as voltas inteiras, que não mudam nada; o três é o que sobra, e é ele que decide. [curious] E com duzentos e um clientes num dia de promoção? Qual método você usaria? [short pause] [reassuring, encouraging voice] Contar de quatro em quatro até duzentos cansa. Dividindo: duzentos e um é quatro vezes cinquenta, mais um; o mostruário fica um quarto girado. [pleased, lively voice] A contagem mostra as voltas acontecendo; a divisão chega direto ao resto, com qualquer número. As voltas inteiras não mudam a posição; quem decide é o que sobra.\n\n[engaging, energetic, conversational voice] Vou acompanhar uma roda. O raio define o alcance do movimento. Para prever quando a cabine volta ao início, preciso observar também o tempo de uma volta. Depois dos dois casos, registre sua primeira tentativa e compare com a revisão.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: uma volta tem quatro quartos, tirar voltas, ver o que sobra. [engaging, energetic, conversational voice] A roda começa com a seta para cima e vai dar doze passos de um quarto de volta. [curious] Antes de girar, aposte: depois de doze quartos de volta, a seta termina na posição do início? [short pause] [upbeat, encouraging voice] Teste sua previsão na atividade.",
+      "cena": {
+        "clipe": "video-16-ideia-1",
+        "aula": 16,
+        "titulo": "De quatro em quatro ou pela divisão",
+        "duracaoEstimadaS": 121,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho",
+          "debora": "debora"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "mostruario-giratorio",
+          "contador-de-clientes",
+          "notacao-divisao-com-resto",
+          "cartao-do-plano",
+          "roda-do-jogo",
+          "computador-rl-2-16-3"
+        ],
+        "planos": [
+          {
+            "ancora": "No balcão da loja, o mostruário giratório de tintas tem quatro faces.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Contando de quatro em quatro: quatro, oito, doze, até vinte e quatro, seis voltas inteiras, e mais três clientes.",
+            "plano": "comparacao",
+            "alvo": "metodo-da-contagem"
+          },
+          {
+            "alvo": "computador-rl-2-16-3",
+            "ancora": "Vou acompanhar uma roda",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "A roda começa com a seta para cima e vai dar doze passos de um quarto de volta.",
+            "plano": "conjunto",
+            "alvo": "roda-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No balcão da loja, o mostruário giratório de tintas tem quatro faces.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Balcão da loja; o mostruário de quatro faces com a das tintas brancas para a frente; André atrás do balcão; Débora com o contador de atendimentos no celular: “27”. Helena à esquerda."
+          },
+          {
+            "ancora": "No balcão da loja, o mostruário giratório de tintas tem quatro faces.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No balcão da loja, o mostruário giratório de tintas tem quatro faces.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No balcão da loja, o mostruário giratório de tintas tem quatro faces.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Se dá seis voltas e pouco, é o seis que importa, não?",
+            "alvo": "debora",
+            "pose": "falando",
+            "tom": "[thoughtful]"
+          },
+          {
+            "ancora": "Se dá seis voltas e pouco, é o seis que importa, não?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Se dá seis voltas e pouco, é o seis que importa, não?",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Contando de quatro em quatro: quatro, oito, doze, até vinte e quatro, seis voltas inteiras, e mais três clientes.",
+            "alvo": "metodo-da-contagem",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, a contagem de quatro em quatro: seis fichas “1 volta” e três quartos de volta a mais."
+          },
+          {
+            "ancora": "O André divide: vinte e sete é quatro vezes seis, mais três.",
+            "alvo": "metodo-do-andre",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: 27 = 4 · 6 + 3; o 6 com “voltas: não mudam”; o 3 com “decide”."
+          },
+          {
+            "ancora": "E com duzentos e um clientes num dia de promoção?",
+            "alvo": "dois-metodos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; o 27 pisca e vira 201."
+          },
+          {
+            "ancora": "E com duzentos e um clientes num dia de promoção? Qual método você usaria?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E com duzentos e um clientes num dia de promoção?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E com duzentos e um clientes num dia de promoção?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Contar de quatro em quatro até duzentos cansa.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Na esquerda, a contagem vira reticências; na direita, 201 = 4 · 50 + 1."
+          },
+          {
+            "ancora": "A contagem mostra as voltas acontecendo; a divisão chega direto ao resto, com qualquer número.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, “mostra as voltas”; embaixo da direita, “direto ao resto, qualquer n”."
+          },
+          {
+            "ancora": "A contagem mostra as voltas acontecendo; a divisão chega direto ao resto, com qualquer número.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A contagem mostra as voltas acontecendo; a divisão chega direto ao resto, com qualquer número.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A contagem mostra as voltas acontecendo; a divisão chega direto ao resto, com qualquer número.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "alvo": "computador-rl-2-16-3",
+            "ancora": "Vou acompanhar uma roda",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar Uma volta com outro ritmo. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 16; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Uma volta tem 4”, “Tirar voltas”, “O que sobra”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A roda começa com a seta para cima e vai dar doze passos de um quarto de volta.",
+            "alvo": "roda-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a roda com a seta assimétrica para cima e o botão “+1 quarto”."
+          },
+          {
+            "ancora": "A roda começa com a seta para cima e vai dar doze passos de um quarto de volta.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de girar, aposte: depois de doze quartos de volta, a seta termina na posição do início?",
+            "alvo": "roda-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A roda parada na posição do começo."
+          },
+          {
+            "ancora": "Antes de girar, aposte: depois de doze quartos de volta, a seta termina na posição do início?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a roda do jogo com a seta para cima e o cartão do plano ao lado, parados: a aposta fica com quem assiste"
+      },
+      "bloco": "video-16-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No escritório, o café da tarde segue um rodízio de quatro colegas, e a Débora é a primeira da lista. Hoje é o dia dela. Ela quer marcar na agenda de quem será o café daqui a vinte e oito dias de trabalho. [engaging, energetic, conversational voice] Ela escreveu em linhas. Um: dados, rodízio de quatro, hoje é a primeira. Dois: método, tirar as rodadas inteiras de quatro. Três: conta, vinte e oito é quatro vezes sete, resto zero. Quatro: resto zero é a posição zero, que não existe; então o café é da quarta pessoa. [curious] Procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] A linha quatro. O resto conta quantos passos andar a partir de hoje: resto zero é não andar nada, voltar ao começo. Sete rodadas inteiras devolvem o café à Débora. [confident, clear, unhurried voice] Quem conta a partir de hoje chama hoje de posição zero; o resto diz quantas posições andar. Resto zero é o mesmo lugar do começo, como a seta que volta para cima. [pleased, lively voice] A Débora reescreveu a linha quatro: resto zero, o café volta para ela. [upbeat, encouraging voice] Identifique de quem será o café daqui a vinte e nove dias de trabalho. [short pause] Confira se a condição vale.",
+      "cena": {
+        "clipe": "video-16-conferir",
+        "aula": 16,
+        "titulo": "Conferir a solução: o resto zero",
+        "duracaoEstimadaS": 86,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora-trabalho"
+        },
+        "cenario": "escritorio-da-debora",
+        "objetos": [
+          "quadro-do-rodizio",
+          "solucao-em-linhas",
+          "roda-do-rodizio"
+        ],
+        "planos": [
+          {
+            "ancora": "No escritório, o café da tarde segue um rodízio de quatro colegas, e a Débora é a primeira da lista.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha quatro: resto zero, o café volta para ela.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Identifique de quem será o café daqui a vinte e nove dias de trabalho.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No escritório, o café da tarde segue um rodízio de quatro colegas, e a Débora é a primeira da lista.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Escritório; o quadro de avisos com o rodízio: “1. Débora, 2., 3., 4.”; Débora com a agenda; André passa com uma caneca. Helena à esquerda."
+          },
+          {
+            "ancora": "No escritório, o café da tarde segue um rodízio de quatro colegas, e a Débora é a primeira da lista.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No escritório, o café da tarde segue um rodízio de quatro colegas, e a Débora é a primeira da lista.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No escritório, o café da tarde segue um rodízio de quatro colegas, e a Débora é a primeira da lista.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ela escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “Rodízio de 4; hoje é a 1ª.” 2. “Tirar as rodadas de 4.” 3. “28 = 4 · 7 + 0.” 4. “Resto 0 não existe: é a 4ª pessoa.”"
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha quatro.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 4 ganha contorno; ao lado, a roda do rodízio com quatro posições: sete voltas inteiras e a seta parada na posição de hoje."
+          },
+          {
+            "ancora": "A linha quatro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A linha quatro.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A linha quatro.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Quem conta a partir de hoje chama hoje de posição zero; o resto diz quantas posições andar.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo das linhas: “hoje = posição 0; resto r = andar r posições”."
+          },
+          {
+            "ancora": "A Débora reescreveu a linha quatro: resto zero, o café volta para ela.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Débora risca a linha 4 e escreve “Resto 0: volta à 1ª, eu.”; André confere."
+          },
+          {
+            "ancora": "A Débora reescreveu a linha quatro: resto zero, o café volta para ela.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha quatro: resto zero, o café volta para ela.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Débora reescreveu a linha quatro: resto zero, o café volta para ela.",
+            "alvo": "debora",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Identifique de quem será o café daqui a vinte e nove dias de trabalho.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique de quem será o café daqui a vinte e nove dias de trabalho.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique de quem será o café daqui a vinte e nove dias de trabalho.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução da Débora com a linha quatro reescrita e a roda do rodízio ao lado, enquanto quem assiste diz de quem é o café daqui a vinte e nove dias de trabalho"
+      },
+      "bloco": "video-16-conferir"
+    }
+  ]
+}

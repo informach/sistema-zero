@@ -1,12 +1,12 @@
 # Aula 37 · Semanas, meses e intervalos de tempo
 
-Partir um intervalo de tempo na hora cheia e achar o pedaço antes e o depois dela, escrevendo o horário em minutos do dia e usando o resto da divisão por sessenta, ou por sete no calendário, para dizer quando a conta passa de hora ou de semana. · Faça você: Quanto do campeonato passa das 21h? Primeiro ande até a linha das 21h. Previsão antes de começar: O campeonato passa das 21h por mais de 2 horas? Depois do acerto, o teste da fronteira. Depois, outro caso: Quantos minutos do trajeto passam das 18h? · Plano do jogo: Até as 21h · O que passa das 21h · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Partir um intervalo de tempo na hora cheia e achar o pedaço antes e o depois dela, escrevendo o horário em minutos do dia e usando o resto da divisão por sessenta, ou por sete no calendário, para dizer quando a conta passa de hora ou de semana. · Faça você: Quanto do campeonato passa das 21h? Primeiro ande até a linha das 21h. Previsão antes de começar: O campeonato começa às 20h48 e dura 144 minutos sem pausa. Termina mais de duas horas depois das 21h? Depois do acerto, o teste da fronteira. Depois, outro caso: Quantos minutos do trajeto passam das 18h? · Plano do jogo: Até as 21h · O que passa das 21h · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/37-calendario.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-37-ideia · Semanas inteiras não mudam o dia
 
-Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 
 ## Clipe video-37-aplicar · A linha do tempo ou os minutos do dia
 
-Duração estimada: 111 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 112 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

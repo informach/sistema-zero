@@ -1,0 +1,440 @@
+{
+  "versao": 1,
+  "cenario": "pulso-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-visionario",
+      "x": 1576,
+      "y": 369,
+      "escala": 0.73
+    },
+    {
+      "id": "debinha-visionario",
+      "x": 1801,
+      "y": 416,
+      "escala": 0.69
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "pulso-02-1-00",
+      "id": "pulso-02-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "Ele foi descendo do primeiro nome, um por um.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-02-1-01",
+      "id": "pulso-02-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Ele foi descendo do primeiro nome, um por um.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Isso é busca sequencial:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-02-1-02",
+      "id": "pulso-02-1-02",
+      "x": 517,
+      "y": 475,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Ele foi descendo do primeiro nome, um por um.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Isso é busca sequencial:",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "Ele foi descendo do primeiro nome, um por um.",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 762,
+          "y": 475,
+          "duracao": 1.45,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "pulso-02-1-03",
+      "id": "pulso-02-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Isso é busca sequencial:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Abriu a lista no meio, viu um nome com M,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-02-1-04",
+      "id": "pulso-02-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Abriu a lista no meio, viu um nome com M,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "descartou a primeira metade de uma vez.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-02-1-05",
+      "id": "pulso-02-1-05",
+      "x": 584,
+      "y": 528,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Abriu a lista no meio, viu um nome com M,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "descartou a primeira metade de uma vez.",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "Abriu a lista no meio, viu um nome com M,",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 861,
+          "y": 464,
+          "duracao": 1.12,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "pulso-02-1-06",
+      "id": "pulso-02-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "descartou a primeira metade de uma vez.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Isso é busca binária,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-02-1-07",
+      "id": "pulso-02-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Isso é busca binária,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Com mil nomes, quantas consultas, no máximo, até sobrar um só?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-02-1-08",
+      "id": "pulso-02-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Com mil nomes, quantas consultas, no máximo, até sobrar um só?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Dez. A cada consulta, sobra no máximo metade da lista.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-02-1-09",
+      "id": "pulso-02-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Dez. A cada consulta, sobra no máximo metade da lista.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quando ordenar antes compensa, e quando não compensa?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-02-1-10",
+      "id": "pulso-02-1-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quando ordenar antes compensa, e quando não compensa?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-02-1-11",
+      "id": "pulso-02-1-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "pulso-02-1-01",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Ele foi descendo do primeiro nome, um por um.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Isso é busca sequencial:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-02-1-04",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Abriu a lista no meio, viu um nome com M,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "descartou a primeira metade de uma vez.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-02-1-06",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "descartou a primeira metade de uma vez.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Isso é busca binária,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-02-1-09",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Dez. A cada consulta, sobra no máximo metade da lista.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quando ordenar antes compensa, e quando não compensa?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Isso é busca sequencial:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Com mil nomes, quantas consultas, no máximo, até sobrar um só? Diga um número.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quando ordenar antes compensa, e quando não compensa?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Metade de cada vez",
+      "ilustracao": "pulso-02-1-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

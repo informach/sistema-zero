@@ -29,7 +29,7 @@ Duração estimada: 69 s (pela fala) · Elenco: Helena, Debinha Visionário · C
 
 ## Clipe computacao-visionario-a04-p02 · O que o teste prova
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Visionário, Debinha Visionário, Zappy · Cenário: `sala-de-projetos`
+Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Visionário, Debinha Visionário, Zappy · Cenário: `sala-de-projetos`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

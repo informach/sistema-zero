@@ -5,7 +5,7 @@
     {
       "clipe": "olitef-inventor-fundamentos-a01-p01",
       "aula": 1,
-      "duracaoEstimadaS": 127,
+      "duracaoEstimadaS": 125,
       "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
       "cenario": "sala-clube",
       "objetos": [
@@ -65,7 +65,7 @@
           "ancora": "Oi, eu sou a Helena",
           "alvo": "abertura-curso",
           "mecanismo": "aparecer",
-          "detalhe": "Abertura do curso: Helena na bancada de projeto, sobre fundo azul; atrás dela, quatro ícones aparecem um por vez, presos às palavras da fala: o cofrinho da mesada, o lanche, um carrinho de compras e a caixa do clube."
+          "detalhe": "Abertura do curso: Helena na bancada de projeto, sobre fundo azul; atrás dela, quatro ícones aparecem um por vez, presos às palavras da fala: o cofrinho, o lanche, um carrinho de compras e a caixa do clube."
         },
         {
           "ancora": "Oi, eu sou a Helena",
@@ -229,10 +229,11 @@
     {
       "clipe": "olitef-inventor-fundamentos-a01-p02",
       "aula": 1,
-      "duracaoEstimadaS": 105,
+      "duracaoEstimadaS": 111,
       "elenco": ["helena", "debinha-inventor"],
       "cenario": "quarto-debinha",
       "objetos": [
+        "primeiro-desafio-01",
         "celular",
         "caixa-conta",
         "seta-pix",
@@ -262,6 +263,10 @@
           "ancora": "Agora o extrato do clube",
           "plano": "superior",
           "alvo": "extrato"
+        },
+        {
+          "ancora": "Monte uma tiragem do fanzine sem tocar na reserva.",
+          "plano": "médio"
         }
       ],
       "eventos": [
@@ -385,9 +390,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Monte uma tiragem do fanzine sem tocar na reserva.",
+          "alvo": "primeiro-desafio-01",
+          "mecanismo": "aparecer",
+          "detalhe": "Na bancada, mostrar o caixa de R$ 120, a reserva separada e os cinco gastos disponíveis. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+        },
+        {
+          "ancora": "Monte uma tiragem do fanzine sem tocar na reserva.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "O extrato do clube com as cinco linhas e o lugar do saldo vazio; nenhuma linha marcada."
+      "terminaEm": "O primeiro pedido da atividade com o caixa de R$ 120, a reserva separada e os cinco gastos disponíveis, sem resposta marcada."
     },
     {
       "clipe": "olitef-inventor-fundamentos-a02-p01",
@@ -549,10 +565,11 @@
     {
       "clipe": "olitef-inventor-fundamentos-a02-p02",
       "aula": 2,
-      "duracaoEstimadaS": 93,
+      "duracaoEstimadaS": 100,
       "elenco": ["helena", "dede-inventor", "zappy"],
       "cenario": "escrivaninha-dede",
       "objetos": [
+        "primeiro-desafio-02",
         "folha-colunas",
         "cofrinho",
         "notas",
@@ -571,6 +588,10 @@
           "ancora": "entraram cinquenta de mesada e vinte de um trabalho de fim de semana",
           "plano": "superior",
           "alvo": "folha"
+        },
+        {
+          "ancora": "Primeiro, separe o que impede a gravação do que pode esperar.",
+          "plano": "médio"
         }
       ],
       "eventos": [
@@ -683,9 +704,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Primeiro, separe o que impede a gravação do que pode esperar.",
+          "alvo": "primeiro-desafio-02",
+          "mecanismo": "aparecer",
+          "detalhe": "Na bancada, mostrar o cabo, o microfone e o relógio da promoção. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+        },
+        {
+          "ancora": "Primeiro, separe o que impede a gravação do que pode esperar.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "A folha de abril do clube com o saldo inicial, os quatro cartões fora das colunas e os lugares de resultado e saldo final vazios."
+      "terminaEm": "O primeiro pedido da atividade com o cabo, o microfone e o relógio da promoção, sem resposta marcada."
     },
     {
       "clipe": "olitef-inventor-fundamentos-a03-p01",
@@ -809,10 +841,11 @@
     {
       "clipe": "olitef-inventor-fundamentos-a03-p02",
       "aula": 3,
-      "duracaoEstimadaS": 94,
+      "duracaoEstimadaS": 100,
       "elenco": ["helena", "dede-inventor"],
       "cenario": "linha-meta",
       "objetos": [
+        "primeiro-desafio-03",
         "fone",
         "barra-meta",
         "bloco-quinze",
@@ -830,6 +863,10 @@
         {
           "ancora": "de trinta até cento e cinco, setenta e cinco",
           "plano": "comparação"
+        },
+        {
+          "ancora": "Compare os pedidos de adesivos com a entrega.",
+          "plano": "médio"
         }
       ],
       "eventos": [
@@ -941,9 +978,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Compare os pedidos de adesivos com a entrega.",
+          "alvo": "primeiro-desafio-03",
+          "mecanismo": "aparecer",
+          "detalhe": "Na bancada, mostrar os dois pacotes e os espaços dos três totais. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+        },
+        {
+          "ancora": "Compare os pedidos de adesivos com a entrega.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "A barra de 210 com os 60 iniciais e a linha de cinco semanas sem saldos; o fim da barra pontilhado."
+      "terminaEm": "O primeiro pedido da atividade com os dois pacotes e os espaços dos três totais, sem resposta marcada."
     },
     {
       "clipe": "olitef-inventor-fundamentos-a04-p01",
@@ -1078,10 +1126,11 @@
     {
       "clipe": "olitef-inventor-fundamentos-a04-p02",
       "aula": 4,
-      "duracaoEstimadaS": 78,
+      "duracaoEstimadaS": 84,
       "elenco": ["helena", "debinha-inventor", "zappy"],
       "cenario": "vitrine-etiquetas",
       "objetos": [
+        "primeiro-desafio-04",
         "fone",
         "etiqueta-cem",
         "seta-aumento",
@@ -1105,6 +1154,10 @@
         {
           "ancora": "Agora uma mesa de duzentos reais",
           "plano": "comparação"
+        },
+        {
+          "ancora": "Comece pela verba do som.",
+          "plano": "médio"
         }
       ],
       "eventos": [
@@ -1209,9 +1262,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Comece pela verba do som.",
+          "alvo": "primeiro-desafio-04",
+          "mecanismo": "aparecer",
+          "detalhe": "Na bancada, mostrar oito partes iguais da verba e os cartões de valor. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+        },
+        {
+          "ancora": "Comece pela verba do som.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "A mesa de 200 com as setas de 20% para cima e para baixo e as duas etiquetas vazias; a linha do 200 tracejada."
+      "terminaEm": "O primeiro pedido da atividade com oito partes iguais da verba e os cartões de valor, sem resposta marcada."
     },
     {
       "clipe": "olitef-inventor-fundamentos-a05-p01",
@@ -1339,10 +1403,11 @@
     {
       "clipe": "olitef-inventor-fundamentos-a05-p02",
       "aula": 5,
-      "duracaoEstimadaS": 94,
+      "duracaoEstimadaS": 100,
       "elenco": ["helena"],
       "cenario": "quadro-caminhos",
       "objetos": [
+        "primeiro-desafio-05",
         "meme-bola-neve",
         "quadro-caminhos",
         "seta-base",
@@ -1366,6 +1431,10 @@
         {
           "ancora": "Agora dois caminhos começam com duzentos reais",
           "plano": "comparação"
+        },
+        {
+          "ancora": "Calcule os juros do empréstimo.",
+          "plano": "médio"
         }
       ],
       "eventos": [
@@ -1460,9 +1529,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Calcule os juros do empréstimo.",
+          "alvo": "primeiro-desafio-05",
+          "mecanismo": "aparecer",
+          "detalhe": "Na bancada, mostrar uma linha de três meses com a base inicial e os campos vazios. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+        },
+        {
+          "ancora": "Calcule os juros do empréstimo.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "O quadro dos dois caminhos com 200 no começo e as colunas do primeiro e do segundo período vazias."
+      "terminaEm": "O primeiro pedido da atividade com uma linha de três meses com a base inicial e os campos vazios, sem resposta marcada."
     },
     {
       "clipe": "olitef-inventor-fundamentos-a06-p01",
@@ -1582,10 +1662,11 @@
     {
       "clipe": "olitef-inventor-fundamentos-a06-p02",
       "aula": 6,
-      "duracaoEstimadaS": 83,
+      "duracaoEstimadaS": 90,
       "elenco": ["helena", "dede-inventor"],
       "cenario": "cantina-escola",
       "objetos": [
+        "primeiro-desafio-06",
         "barra-mesada",
         "etiqueta-lanche",
         "lanches",
@@ -1615,6 +1696,10 @@
         {
           "ancora": "Um índice de preços, como o IPCA",
           "plano": "comparação"
+        },
+        {
+          "ancora": "Separe as partes da prestação.",
+          "plano": "médio"
         }
       ],
       "eventos": [
@@ -1719,9 +1804,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Separe as partes da prestação.",
+          "alvo": "primeiro-desafio-06",
+          "mecanismo": "aparecer",
+          "detalhe": "Na bancada, mostrar a prestação de R$ 95 e os lugares dos juros e da amortização. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+        },
+        {
+          "ancora": "Separe as partes da prestação.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "As barras de 200 do orçamento e da cesta, com as setas de 5% e 10% ao lado e nenhum aumento desenhado."
+      "terminaEm": "O primeiro pedido da atividade com a prestação de R$ 95 e os lugares dos juros e da amortização, sem resposta marcada."
     },
     {
       "clipe": "olitef-inventor-fundamentos-a07-p01",
@@ -1885,10 +1981,11 @@
     {
       "clipe": "olitef-inventor-fundamentos-a07-p02",
       "aula": 7,
-      "duracaoEstimadaS": 84,
+      "duracaoEstimadaS": 90,
       "elenco": ["helena"],
       "cenario": "cidade-exemplo",
       "objetos": [
+        "primeiro-desafio-07",
         "barra-tecido",
         "barra-camisetas",
         "barra-cortes",
@@ -1907,6 +2004,10 @@
         {
           "ancora": "soma tudo isso?",
           "plano": "comparação"
+        },
+        {
+          "ancora": "Volte ao boletim e identifique cada indicador.",
+          "plano": "médio"
         }
       ],
       "eventos": [
@@ -2000,9 +2101,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Volte ao boletim e identifique cada indicador.",
+          "alvo": "primeiro-desafio-07",
+          "mecanismo": "aparecer",
+          "detalhe": "Na bancada, mostrar as três linhas do boletim e as taxas disponíveis. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+        },
+        {
+          "ancora": "Volte ao boletim e identifique cada indicador.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "As quatro barras da outra cidade soltas, a caixa do PIB vazia e as casinhas com pontos de interrogação."
+      "terminaEm": "O primeiro pedido da atividade com as três linhas do boletim e as taxas disponíveis, sem resposta marcada."
     },
     {
       "clipe": "olitef-inventor-fundamentos-a08-p01",
@@ -2126,10 +2238,11 @@
     {
       "clipe": "olitef-inventor-fundamentos-a08-p02",
       "aula": 8,
-      "duracaoEstimadaS": 97,
+      "duracaoEstimadaS": 102,
       "elenco": ["helena", "dede-inventor"],
       "cenario": "calendario-festival",
       "objetos": [
+        "primeiro-desafio-08",
         "calendario-semana",
         "ingresso",
         "cartao-amigo",
@@ -2148,6 +2261,10 @@
         {
           "ancora": "se chama liquidez",
           "plano": "comparação"
+        },
+        {
+          "ancora": "Confira o extrato da conta.",
+          "plano": "médio"
         }
       ],
       "eventos": [
@@ -2254,9 +2371,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Confira o extrato da conta.",
+          "alvo": "primeiro-desafio-08",
+          "mecanismo": "aparecer",
+          "detalhe": "Na bancada, mostrar o saldo de abertura e os lançamentos sem marcações. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+        },
+        {
+          "ancora": "Confira o extrato da conta.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "O calendário com o ônibus no dia 12, os cartões A, B e C e as três perguntas no alto, sem nenhuma ligação."
+      "terminaEm": "O primeiro pedido da atividade com o saldo de abertura e os lançamentos sem marcações, sem resposta marcada."
     },
     {
       "clipe": "olitef-inventor-fundamentos-a09-p01",
@@ -2384,10 +2512,11 @@
     {
       "clipe": "olitef-inventor-fundamentos-a09-p02",
       "aula": 9,
-      "duracaoEstimadaS": 81,
+      "duracaoEstimadaS": 86,
       "elenco": ["helena", "dede-inventor"],
       "cenario": "anuncio-cdi",
       "objetos": [
+        "primeiro-desafio-09",
         "anuncio-cdi",
         "meme-dinheiro-dobrando",
         "escala-taxas",
@@ -2417,6 +2546,10 @@
         {
           "ancora": "o IPCA, que mede preços, fica separado",
           "plano": "comparação"
+        },
+        {
+          "ancora": "Compare as regras dos três contratos.",
+          "plano": "médio"
         }
       ],
       "eventos": [
@@ -2511,9 +2644,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Compare as regras dos três contratos.",
+          "alvo": "primeiro-desafio-09",
+          "mecanismo": "aparecer",
+          "detalhe": "Na bancada, mostrar os contratos A, B e C e os três tipos de regra. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+        },
+        {
+          "ancora": "Compare as regras dos três contratos.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "A escala com o CDI em 10%, os cartões de 90% e 110% do CDI e nenhum marcador; o IPCA no canto."
+      "terminaEm": "O primeiro pedido da atividade com os contratos A, B e C e os três tipos de regra, sem resposta marcada."
     },
     {
       "clipe": "olitef-inventor-fundamentos-a10-p01",
@@ -2663,10 +2807,11 @@
     {
       "clipe": "olitef-inventor-fundamentos-a10-p02",
       "aula": 10,
-      "duracaoEstimadaS": 87,
+      "duracaoEstimadaS": 92,
       "elenco": ["helena"],
       "cenario": "rua-governo",
       "objetos": [
+        "primeiro-desafio-10",
         "escola",
         "posto-saude",
         "pracinha",
@@ -2687,6 +2832,10 @@
         {
           "ancora": "comprar um título público, do Tesouro Nacional",
           "plano": "comparação"
+        },
+        {
+          "ancora": "Marque as datas da poupança.",
+          "plano": "médio"
         }
       ],
       "eventos": [
@@ -2780,9 +2929,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Marque as datas da poupança.",
+          "alvo": "primeiro-desafio-10",
+          "mecanismo": "aparecer",
+          "detalhe": "Na bancada, mostrar o calendário de maio e junho e os três espaços de data. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+        },
+        {
+          "ancora": "Marque as datas da poupança.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "Os cartões do Educa Mais e do Renda Mais com 5 e 20 anos e as duas linhas de meses vazias."
+      "terminaEm": "O primeiro pedido da atividade com o calendário de maio e junho e os três espaços de data, sem resposta marcada."
     },
     {
       "clipe": "olitef-inventor-fundamentos-a11-p01",
@@ -2941,10 +3101,11 @@
     {
       "clipe": "olitef-inventor-fundamentos-a11-p02",
       "aula": 11,
-      "duracaoEstimadaS": 93,
+      "duracaoEstimadaS": 100,
       "elenco": ["helena"],
       "cenario": "painel-escudo",
       "objetos": [
+        "primeiro-desafio-11",
         "cartao-cdb",
         "escudo-fgc",
         "regua-limite",
@@ -2959,6 +3120,10 @@
         {
           "ancora": "Lembra do CDB",
           "plano": "comparação"
+        },
+        {
+          "ancora": "Comece ligando cada aplicação a quem deve o dinheiro.",
+          "plano": "médio"
         }
       ],
       "eventos": [
@@ -3063,9 +3228,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Comece ligando cada aplicação a quem deve o dinheiro.",
+          "alvo": "primeiro-desafio-11",
+          "mecanismo": "aparecer",
+          "detalhe": "Na bancada, mostrar os quatro cartões e os três destinos possíveis. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+        },
+        {
+          "ancora": "Comece ligando cada aplicação a quem deve o dinheiro.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "Os cartões CDB 170 mil e RDB 95 mil dentro da mesma faixa de grupo, com o escudo parado acima, sem soma."
+      "terminaEm": "O primeiro pedido da atividade com os quatro cartões e os três destinos possíveis, sem resposta marcada."
     },
     {
       "clipe": "olitef-inventor-fundamentos-a12-p01",
@@ -3239,10 +3415,11 @@
     {
       "clipe": "olitef-inventor-fundamentos-a12-p02",
       "aula": 12,
-      "duracaoEstimadaS": 77,
+      "duracaoEstimadaS": 84,
       "elenco": ["helena"],
       "cenario": "feira-bolsa",
       "objetos": [
+        "primeiro-desafio-12",
         "pedacos-lojas",
         "feira-pedacos",
         "painel-ficticio",
@@ -3285,6 +3462,10 @@
         {
           "ancora": "a manchete do dia diz que o Ibovespa subiu",
           "plano": "comparação"
+        },
+        {
+          "ancora": "Marque o que entrou e saiu na negociação.",
+          "plano": "médio"
         }
       ],
       "eventos": [
@@ -3400,9 +3581,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Marque o que entrou e saiu na negociação.",
+          "alvo": "primeiro-desafio-12",
+          "mecanismo": "aparecer",
+          "detalhe": "Na bancada, mostrar a linha da compra, do dividendo e da venda sem seleção. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+        },
+        {
+          "ancora": "Marque o que entrou e saiu na negociação.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "O cartão Ibovespa com a seta para cima e as ações do grupo cobertas por cartões virados."
+      "terminaEm": "O primeiro pedido da atividade com a linha da compra, do dividendo e da venda sem seleção, sem resposta marcada."
     },
     {
       "clipe": "olitef-inventor-fundamentos-a13-p01",
@@ -3592,10 +3784,11 @@
     {
       "clipe": "olitef-inventor-fundamentos-a13-p02",
       "aula": 13,
-      "duracaoEstimadaS": 82,
+      "duracaoEstimadaS": 87,
       "elenco": ["helena", "dede-inventor", "zappy"],
       "cenario": "mesa-prova",
       "objetos": [
+        "primeiro-desafio-13",
         "balao-pergunta",
         "celular-plano",
         "calendario-ano",
@@ -3623,6 +3816,10 @@
         {
           "ancora": "Agora uma questão de prova",
           "plano": "comparação"
+        },
+        {
+          "ancora": "Confira a compra na loja.",
+          "plano": "médio"
         }
       ],
       "eventos": [
@@ -3734,9 +3931,20 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 4
+        },
+        {
+          "ancora": "Confira a compra na loja.",
+          "alvo": "primeiro-desafio-13",
+          "mecanismo": "aparecer",
+          "detalhe": "Na bancada, mostrar o carrinho da loja A e as etiquetas de preço, desconto e frete. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+        },
+        {
+          "ancora": "Confira a compra na loja.",
+          "alvo": "helena",
+          "pose": "apresentar"
         }
       ],
-      "terminaEm": "O cartão da questão com as barras de 240 e 276, a linha de três meses e a pergunta sem nada sublinhado."
+      "terminaEm": "O primeiro pedido da atividade com o carrinho da loja A e as etiquetas de preço, desconto e frete, sem resposta marcada."
     }
   ]
 }

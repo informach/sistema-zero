@@ -1,0 +1,461 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-visionario",
+  "lessonSlug": "computacao-visionario-aula-10",
+  "title": "Da fonte à correção",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Uma barra parece o triplo\n\nReconstruir um gráfico e publicar uma correção rastreável para o público original.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a10-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Uma versão corrigida\n\nReconstruir um gráfico e publicar uma correção rastreável para o público original.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a10-p02\n\nAntes do Faça você, mostre Navegador no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNo navegador da aula, duas manchetes iguais me fizeram voltar à origem. As duas citavam o mesmo aviso. Vou conferir quem apurou o fato antes de contar as fontes.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nA altura da barra depende de onde o eixo começa. Vou recuperar a medição original e escrever uma errata para quem recebeu o gráfico, indicando o que mudou."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Resolva os dois casos e faça as experiências no computador. Compare o resultado antes de concluir.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Antes de acreditar num gráfico, olhe onde o eixo começa e quem publicou, com que dados e para quê, como no post da passagem: o eixo em R$ 4,70 fez 20 centavos parecerem o triplo. Curtidas não provam que é verdade.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o gráfico dos dois dias para o boletim.",
+                "hints": [
+                  "Separe a altura que aparece da quantidade de litros.",
+                  "Uma barra que começa em 97 mostra o volume inteiro ou só um pedaço dele? E qual fonte diz quem mediu?"
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "escala",
+                  "historia": "No grupo da turma circula um post sem autor: a passagem de ônibus explodiu. Tem um gráfico com duas barras, R$ 4,80 antes e R$ 5,00 agora, e a segunda barra parece três vezes maior. O truque está no eixo, que começa em R$ 4,70. A altura que aparece é só o pedaço acima de 4,70: 10 centavos numa barra, 30 na outra. Quanto a passagem subiu de verdade? Diga em voz alta. 20 centavos, um aumento de pouco mais de 4%. Olhe o post, Zappy. “Mas o post tem 50 mil curtidas. Isso não prova nada?” Curtidas não provam que é verdade. Quem fez o post, com que dados e para quê? A tarifa oficial está no site da prefeitura, com data. Se você refizesse o gráfico, onde começaria o eixo, e o que poria embaixo dele? Guarde essa ideia, porque daqui a pouco é você quem vai refazer o gráfico da horta.",
+                  "titulo": "Uma barra parece o triplo",
+                  "quadro": "Volume em dois dias • 98 L e 99 L. O boletim da horta identifica a medição. Uma captura anônima corta o eixo em 97.",
+                  "grupos": [
+                    {
+                      "nome": "Início do eixo",
+                      "opcoes": ["97 L", "0 L"]
+                    },
+                    {
+                      "nome": "Fonte",
+                      "opcoes": ["Boletim datado", "Captura anônima"]
+                    },
+                    {
+                      "nome": "Diferença",
+                      "opcoes": ["1 L", "Dobrou"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "escala",
+                  "planos": [[1, 0, 0]],
+                  "ajuste": "O recorte ampliou visualmente um aumento pequeno.",
+                  "tente": "O eixo está certo. Agora: quanto o volume mudou em litros? Confira na fonte que diz quem mediu.",
+                  "explanation": "A nova escala mostra os volumes totais. A diferença é 1 L, com origem verificável."
+                }
+              },
+              "desafio": "Duas manchetes citam o mesmo boletim. O que seria uma segunda confirmação independente?"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Corrigir uma publicação é fazer uma errata, que diz o que mudou, de quanto para quanto, quando e com base em quê, e que chega onde o erro circulou, como no post da Debinha: 1.020 quilos, e não 1.200.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Corrija o boletim.",
+                "hints": [
+                  "Qual valor a planilha revisada registra?",
+                  "Quem recebeu a versão com 50% consegue perceber que algo mudou, e por quê?"
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "errata",
+                  "historia": "A Debinha postou no grupo dos voluntários da geladeira solidária: a campanha arrecadou 1.200 quilos de alimentos. No dia seguinte, conferindo a planilha da coordenação, viu que eram 1.020. Ela tinha trocado dois algarismos. Quantos quilos a mais o post anunciou? Diga em voz alta. 180 quilos a mais. “Vou apagar e postar o número certo, ninguém precisa saber.” Só que o número errado já tinha sido repassado, e quem viu os dois fica sem saber qual vale. Uma correção que funciona é uma errata: diz o que mudou, de quanto para quanto, quando e com base em quê, e chega onde o erro circulou. Por que avisar no mesmo grupo em que o número errado apareceu, e não só num lugar novo? Agora é a sua vez: refaça o gráfico da horta sem exagerar a diferença e, depois, publique a correção do boletim.",
+                  "titulo": "Uma versão corrigida",
+                  "quadro": "A turma recebeu v1 com 50%. A planilha revisada de hoje registra 45%. Preserve a referência da correção.",
+                  "grupos": [
+                    {
+                      "nome": "Valor",
+                      "opcoes": ["50%", "45%"]
+                    },
+                    {
+                      "nome": "Registro",
+                      "opcoes": ["Trocar sem aviso", "Versão, data e fonte"]
+                    },
+                    {
+                      "nome": "Avisar",
+                      "opcoes": ["Turma original", "Público externo"]
+                    }
+                  ],
+                  "exemplo": [0, 0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "errata",
+                  "planos": [[1, 1, 0]],
+                  "ajuste": "O valor antigo já foi corrigido na fonte.",
+                  "tente": "O valor certo é o da planilha. Agora: quem recebeu a versão antiga percebe que algo mudou, e por quê?",
+                  "explanation": "A turma recebe a versão corrigida, com data e acesso à origem."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Mudou a hora da irrigação?",
+              "rever": "Antes de citar, veja quem escreveu, quando e como essa pessoa sabe.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Pesquise horário da rega. Cite duas fontes independentes sobre a mudança para esta sexta.",
+                "hints": ["Antes de citar, veja quem escreveu, quando e como essa pessoa sabe."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "vi-0-10-3",
+                  "band": "visionario",
+                  "title": "Mudou a hora da irrigação?",
+                  "goal": "Pesquise horário da rega. Cite duas fontes independentes sobre a mudança para esta sexta.",
+                  "help": "Antes de citar, veja quem escreveu, quando e como essa pessoa sabe.",
+                  "apps": ["Navegador", "Arquivos"],
+                  "model": "pesquisa",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [
+                    {
+                      "id": "a",
+                      "title": "Novo horário de sexta",
+                      "author": "Equipe da horta",
+                      "date": "Quinta, dia 12",
+                      "body": "Nesta sexta, dia 13, a rega começa às 16h. O reservatório estará em manutenção pela manhã.",
+                      "source": "a",
+                      "tags": "horário da rega",
+                      "facts": [
+                        {
+                          "label": "Quando",
+                          "value": "Quinta, dia 12"
+                        },
+                        {
+                          "label": "Como sabe?",
+                          "value": "Atualizou a escala da horta."
+                        }
+                      ]
+                    },
+                    {
+                      "id": "b",
+                      "title": "Fim da manutenção",
+                      "author": "Equipe de manutenção",
+                      "date": "Quinta, dia 12",
+                      "body": "Teste de abastecimento confirmado para sexta, dia 13. A rega foi programada para as 16h.",
+                      "source": "b",
+                      "tags": "horário da rega",
+                      "facts": [
+                        {
+                          "label": "Quando",
+                          "value": "Quinta, dia 12"
+                        },
+                        {
+                          "label": "Como sabe?",
+                          "value": "Programou e testou o temporizador."
+                        }
+                      ]
+                    },
+                    {
+                      "id": "c",
+                      "title": "Horário regular",
+                      "author": "Secretaria",
+                      "date": "Sexta, dia 6",
+                      "body": "Hoje a rega começa às 8h.",
+                      "source": "c",
+                      "tags": "horário da rega",
+                      "facts": [
+                        {
+                          "label": "Quando",
+                          "value": "Sexta, dia 6"
+                        },
+                        {
+                          "label": "Como sabe?",
+                          "value": "Registrou o horário da semana anterior."
+                        }
+                      ]
+                    },
+                    {
+                      "id": "d",
+                      "title": "Repasse da turma",
+                      "author": "Grupo de estudos",
+                      "date": "Quinta, dia 12",
+                      "body": "Repasse do aviso da equipe da horta. A rega passou para as 16h.",
+                      "source": "a",
+                      "tags": "horário da rega",
+                      "facts": [
+                        {
+                          "label": "Quando",
+                          "value": "Quinta, dia 12"
+                        },
+                        {
+                          "label": "Como sabe?",
+                          "value": "Reproduziu o comunicado sem outra verificação."
+                        }
+                      ]
+                    }
+                  ],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Que correção cabe no painel?",
+                      "choices": [
+                        "Toda sexta, às 16h",
+                        "Sexta, dia 13, às 16h",
+                        "Sexta, dia 13, às 8h"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Pesquisar",
+                      "app": "Navegador",
+                      "say": "No Navegador, pesquise horário da rega.",
+                      "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                      "done": [
+                        {
+                          "key": "busca"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Citar duas fontes",
+                      "app": "Navegador",
+                      "say": "Cite os dois registros feitos por quem confirmou a mudança nesta semana.",
+                      "tip": "Veja quem registrou a mudança, a data e a origem da informação.",
+                      "done": [
+                        {
+                          "key": "fontes",
+                          "is": "2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Releia o que você citou e conclua embaixo.",
+                      "tip": "Diferencie uma mudança pontual da rotina das semanas seguintes.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "vi-0-10-3",
+                  "rules": [
+                    {
+                      "key": "citar",
+                      "accept": ["a,b"],
+                      "hint": "Confira a data de cada registro e procure uma confirmação independente.",
+                      "when": [
+                        {
+                          "is": "c",
+                          "say": "O aviso é anterior à manutenção."
+                        },
+                        {
+                          "is": "a,c",
+                          "say": "O aviso é anterior à manutenção."
+                        },
+                        {
+                          "is": "b,c",
+                          "say": "O aviso é anterior à manutenção."
+                        },
+                        {
+                          "is": "c,d",
+                          "say": "O aviso é anterior à manutenção."
+                        },
+                        {
+                          "is": "d",
+                          "say": "O grupo apenas repetiu o aviso da equipe."
+                        },
+                        {
+                          "is": "a,d",
+                          "say": "O grupo apenas repetiu o aviso da equipe."
+                        },
+                        {
+                          "is": "b,d",
+                          "say": "O grupo apenas repetiu o aviso da equipe."
+                        }
+                      ]
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Sexta, dia 13, às 16h"],
+                      "hint": "Diferencie uma mudança pontual da rotina das semanas seguintes."
+                    }
+                  ],
+                  "example": [
+                    ["busca", "horário da rega"],
+                    ["pagina", "a"],
+                    ["citar", "a"],
+                    ["pagina", "b"],
+                    ["citar", "b"],
+                    ["campo:fim", "Sexta, dia 13, às 16h"]
+                  ],
+                  "explanation": "Os dois registros confirmam uma mudança só para o dia 13. Repetir uma publicação não cria uma segunda fonte."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "A correção chega à turma",
+              "rever": "Compare as barras a partir do zero. Verifique a origem e o público.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Corrija o eixo, cite a fonte primária e escreva a errata para quem recebeu o gráfico.",
+                "hints": ["Compare as barras a partir do zero. Verifique a origem e o público."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "vi-0-10-4",
+                  "band": "visionario",
+                  "title": "A correção chega à turma",
+                  "goal": "Corrija o eixo, cite a fonte primária e escreva a errata para quem recebeu o gráfico.",
+                  "help": "Compare as barras a partir do zero. Verifique a origem e o público.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que a turma deve poder verificar?",
+                      "choices": ["Os dados originais e a escala", "Apenas a cor da coluna"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Compare as barras a partir do zero. Verifique a origem e o público.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Corrija o eixo, cite a fonte primária e escreva a errata para quem recebeu o gráfico. Salve a revisão.",
+                      "tip": "Compare as barras a partir do zero. Verifique a origem e o público.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "O que a turma deve poder verificar?",
+                      "tip": "Compare as barras a partir do zero. Verifique a origem e o público.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "errata"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "vi-0-10-4",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Compare as barras a partir do zero. Verifique a origem e o público."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Os dados originais e a escala"],
+                      "hint": "Compare as barras a partir do zero. Verifique a origem e o público."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[9,0,0],\"texto\":\"\"}"],
+                    [
+                      "documentar",
+                      "{\"dados\":[0,1,1],\"texto\":\"A planilha registrou dez e doze minutos. O eixo anterior exagerava a diferença.\"}"
+                    ],
+                    ["campo:fim", "Os dados originais e a escala"]
+                  ],
+                  "explanation": "Os dados originais e a escala. Compare as barras a partir do zero. Verifique a origem e o público."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma barra parece o triplo",
+      "objective": "Reconstruir um gráfico e publicar uma correção rastreável para o público original.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Uma versão corrigida",
+      "objective": "Reconstruir um gráfico e publicar uma correção rastreável para o público original.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Reconstruir um gráfico e publicar uma correção rastreável para o público original.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

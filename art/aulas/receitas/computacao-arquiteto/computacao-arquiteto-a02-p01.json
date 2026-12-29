@@ -1,0 +1,407 @@
+{
+  "versao": 1,
+  "cenario": "aberta-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-arquiteto",
+      "x": 1576,
+      "y": 394,
+      "escala": 0.65
+    },
+    {
+      "id": "debinha-arquiteto",
+      "x": 1801,
+      "y": 438,
+      "escala": 0.62
+    },
+    {
+      "id": "zappy",
+      "x": 1614,
+      "y": 40,
+      "escala": 0.57
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aberta-02-1-00",
+      "id": "aberta-02-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O Dedé tem figurinhas repetidas",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "No olho, ele arrumou 7, 22, 15 e 31,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-02-1-01",
+      "id": "aberta-02-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "No olho, ele arrumou 7, 22, 15 e 31,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Não era mais rápido pegar sempre a figurinha de cima?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-02-1-02",
+      "id": "aberta-02-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "olhar a pilha inteira, tirar a menor que ainda está lá",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "pôr no fim da fila pronta.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-02-1-03",
+      "id": "aberta-02-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "pôr no fim da fila pronta.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Esse método se chama ordenação por seleção,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-02-1-04",
+      "id": "aberta-02-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Esse método se chama ordenação por seleção,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Qual figurinha sai da pilha na primeira rodada?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-02-1-05",
+      "id": "aberta-02-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Qual figurinha sai da pilha na primeira rodada?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A 7.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-02-1-06",
+      "id": "aberta-02-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A 7.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "sai a 15",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-02-1-07",
+      "id": "aberta-02-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "sai a 15",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Não era mais rápido pegar sempre a figurinha de cima?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-02-1-08",
+      "id": "aberta-02-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Mas por que o método manda olhar a pilha inteira a cada rodada?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Com essa ideia, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-02-1-09",
+      "id": "aberta-02-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O menor pode estar no fundo.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "comparar todas",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-02-1-10",
+      "id": "aberta-02-1-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "comparar todas",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Com essa ideia, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-02-1-11",
+      "id": "aberta-02-1-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Com essa ideia, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aberta-02-1-01",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "No olho, ele arrumou 7, 22, 15 e 31,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Não era mais rápido pegar sempre a figurinha de cima?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto",
+            "debinha-arquiteto",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "zappy",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Não era mais rápido pegar sempre a figurinha de cima?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Mas por que o método manda olhar a pilha inteira a cada rodada?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "zappy"
+          ],
+          "dx": -654,
+          "dy": 148,
+          "escala": 1
+        },
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto",
+            "debinha-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "aberta-02-1-08",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Mas por que o método manda olhar a pilha inteira a cada rodada?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Com essa ideia, você vai",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto",
+            "debinha-arquiteto",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Com essa ideia, você vai",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Qual figurinha sai da pilha na primeira rodada? Aponte.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Mas por que o método manda olhar a pilha inteira a cada rodada?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O menor de cada vez",
+      "ilustracao": "aberta-02-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Não era mais rápido pegar sempre a figurinha de cima?",
+      "tomada": "fala-75b4fb57b65ec135ba8416b2"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

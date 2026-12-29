@@ -1,0 +1,519 @@
+{
+  "aula": 21,
+  "titulo": "Argumentos com quantificadores e conectivos",
+  "manifesto": "cursos/matematica-olimpica/21-logica-em.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O regulamento da feira de ciências diz: todo projeto que usa eletricidade precisa de um professor orientador. O projeto da Debinha usa uma placa solar. [curious] Dá para concluir que ela precisa de orientador, sem ler o resto do regulamento? [short pause] [confident, clear, unhurried voice] Na notação, o A de cabeça para baixo se lê para todo. Para todo x do grupo G, P de x: o x é um projeto qualquer, G é o grupo dos que usam eletricidade, e P de x diz que x precisa de orientador. [pleased, lively voice] Para todo x do grupo, a propriedade vale. Não sobra nenhum de fora. O projeto da Debinha é um x do grupo, então vale para ele também. [curious] E se nenhum projeto da feira usar eletricidade? [thoughtful] Boa pergunta, Zappy! A regra continua verdadeira, só que sem ninguém para conferir. Para derrubar um para todo, é preciso mostrar um x do grupo sem a propriedade. Teste no quadro: todo número primo é ímpar. [engaging, energetic, conversational voice] Sete é primo e ímpar: só confirma. Dois é primo e é par: derruba. A condição que salva é o domínio: todo primo maior que dois é ímpar. [upbeat, encouraging voice] Diga ou escreva: o que basta mostrar para derrubar uma frase com para todo? [short pause]",
+      "cena": {
+        "clipe": "video-21-ideia",
+        "aula": 21,
+        "titulo": "O regulamento da feira de ciências",
+        "duracaoEstimadaS": 88,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "regulamento",
+          "placa-solar",
+          "notacao",
+          "grupo-vazio",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "O regulamento da feira de ciências diz: todo projeto que usa eletricidade precisa de um professor orientador.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Dá para concluir que ela precisa de orientador, sem ler o resto do regulamento?",
+            "plano": "detalhe",
+            "alvo": "regulamento"
+          },
+          {
+            "ancora": "E se nenhum projeto da feira usar eletricidade?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Diga ou escreva: o que basta mostrar para derrubar uma frase com para todo?",
+            "plano": "conjunto",
+            "alvo": "quadro-de-fronteira"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O regulamento da feira de ciências diz: todo projeto que usa eletricidade precisa de um professor orientador.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada de projeto; na parede, o regulamento com a regra em destaque; na bancada, o protótipo da Debinha com uma placa solar; Dedé ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "O regulamento da feira de ciências diz: todo projeto que usa eletricidade precisa de um professor orientador.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O regulamento da feira de ciências diz: todo projeto que usa eletricidade precisa de um professor orientador.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O regulamento da feira de ciências diz: todo projeto que usa eletricidade precisa de um professor orientador.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Dá para concluir que ela precisa de orientador, sem ler o resto do regulamento?",
+            "alvo": "regulamento",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O regulamento e a placa solar, parados."
+          },
+          {
+            "ancora": "Dá para concluir que ela precisa de orientador, sem ler o resto do regulamento?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Dá para concluir que ela precisa de orientador, sem ler o resto do regulamento?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Dá para concluir que ela precisa de orientador, sem ler o resto do regulamento?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Na notação, o A de cabeça para baixo se lê para todo.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "∀x ∈ G, P(x); sob ∀, “para todo”; sob x, “um projeto qualquer”; sob ∈ G, “do grupo dos que usam eletricidade”; sob P(x), “x precisa de orientador”."
+          },
+          {
+            "ancora": "Para todo x do grupo, a propriedade vale.",
+            "alvo": "notacao",
+            "mecanismo": "mover",
+            "detalhe": "Dentro do círculo G, vários projetos; o da Debinha entra no círculo e ganha a etiqueta P(x) com um visto."
+          },
+          {
+            "ancora": "E se nenhum projeto da feira usar eletricidade?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "E se nenhum projeto da feira usar eletricidade?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "grupo-vazio",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena de frente; o círculo G vazio com a etiqueta “verdadeira, sem exemplo”; ao lado, “derrubar: um x de G sem P(x)”."
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "Teste no quadro: todo número primo é ímpar.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira, com as três áreas fixas; na área Afirmação: “Todo primo é ímpar”."
+          },
+          {
+            "ancora": "Teste no quadro: todo número primo é ímpar.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Sete é primo e ímpar: só confirma.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na área Casos: “7” com um visto e “2” com um X vermelho; na área Condição: “primo maior que 2”, com contorno verde."
+          },
+          {
+            "ancora": "Sete é primo e ímpar: só confirma.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-e"
+          },
+          {
+            "ancora": "Diga ou escreva: o que basta mostrar para derrubar uma frase com para todo?",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Volta à notação e ao quadro de fronteira, parados."
+          },
+          {
+            "ancora": "Diga ou escreva: o que basta mostrar para derrubar uma frase com para todo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga ou escreva: o que basta mostrar para derrubar uma frase com para todo?",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga ou escreva: o que basta mostrar para derrubar uma frase com para todo?",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a notação ∀x ∈ G, P(x) e o quadro de fronteira dos primos, parados, enquanto quem assiste diz o que basta para derrubar um “para todo”"
+      },
+      "bloco": "video-21-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No jogo do Dedé, a regra é: se o personagem pega a chave, a porta abre. Um jogador viu a porta aberta e perguntou: então ele pegou a chave? [engaging, energetic, conversational voice] A Debinha procurou no código um caso com a porta aberta e sem a chave. Achou: quando o tempo da fase acaba, a porta abre sozinha. O Dedé chamou de p o personagem pega a chave, e de q a porta abre. Na tabela-verdade de se p então q, a frase só é falsa quando p é verdade e q é falsa. Na linha com p falsa e q verdade, a regra continua valendo. [curious] As duas respostas concordam. Qual delas serve para qualquer outra regra? [short pause] [pleased, lively voice] O contraexemplo da Debinha prova que esta volta falha. A tabela do Dedé vale para qualquer implicação: se p então q não diz se q então p. Um caso com q e sem p derruba a volta. E a mesma tabela mostra que se não q, então não p diz o mesmo que a regra. [upbeat, encouraging voice] Agora é a sua vez, com cartões. O plano tem três passos: ler a regra, olhar o cartão e concluir. [engaging, energetic, conversational voice] A placa diz: todo triângulo é liso. O cartão está virado, e só aparece o contorno de um triângulo. [curious] Antes de tocar, aposte: a regra fala de todo triângulo. Ela diz algo dos quadrados? [short pause] [upbeat, encouraging voice] Teste a regra com os cartões.",
+      "cena": {
+        "clipe": "video-21-ideia-1",
+        "aula": 21,
+        "titulo": "A porta aberta: tabela-verdade ou contraexemplo",
+        "duracaoEstimadaS": 101,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "quarto-do-dede-visionario",
+        "objetos": [
+          "jogo-do-dede",
+          "codigo-do-jogo",
+          "tabela-verdade",
+          "cartao-do-plano",
+          "placa-da-regra",
+          "cartao-virado"
+        ],
+        "planos": [
+          {
+            "ancora": "No jogo do Dedé, a regra é: se o personagem pega a chave, a porta abre.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha procurou no código um caso com a porta aberta e sem a chave.",
+            "plano": "comparacao",
+            "alvo": "codigo-da-debinha"
+          },
+          {
+            "ancora": "Agora é a sua vez, com cartões.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "A placa diz: todo triângulo é liso.",
+            "plano": "conjunto",
+            "alvo": "placa-da-regra"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No jogo do Dedé, a regra é: se o personagem pega a chave, a porta abre.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; no monitor, a fase do jogo com a porta aberta e o personagem longe da chave; Dedé no teclado, Debinha ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "No jogo do Dedé, a regra é: se o personagem pega a chave, a porta abre.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No jogo do Dedé, a regra é: se o personagem pega a chave, a porta abre.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No jogo do Dedé, a regra é: se o personagem pega a chave, a porta abre.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha procurou no código um caso com a porta aberta e sem a chave.",
+            "alvo": "codigo-da-debinha",
+            "mecanismo": "contorno",
+            "detalhe": "Na metade esquerda, o código do jogo; o bloco “quando o tempo acaba: abrir a porta” se acende, com a porta aberta e a chave no chão ao lado."
+          },
+          {
+            "ancora": "A Debinha procurou no código um caso com a porta aberta e sem a chave.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-e"
+          },
+          {
+            "ancora": "O Dedé chamou de p o personagem pega a chave, e de q a porta abre.",
+            "alvo": "tabela-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura, a tabela-verdade de p → q com quatro linhas (V V V, V F F, F V V, F F V); sob p, “pega a chave”; sob q, “a porta abre”; sob a seta, “se… então”; a linha F V V acesa."
+          },
+          {
+            "ancora": "As duas respostas concordam.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas."
+          },
+          {
+            "ancora": "As duas respostas concordam. Qual delas serve para qualquer outra regra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "As duas respostas concordam.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "As duas respostas concordam.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O contraexemplo da Debinha prova que esta volta falha.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo do código, “derruba esta volta”; embaixo da tabela, “vale para qualquer p e q”, com contorno verde; ao lado, as colunas de p → q e de ¬q → ¬p, iguais, e a de q → p, diferente."
+          },
+          {
+            "ancora": "Agora é a sua vez, com cartões.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 21; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Ler a regra”, “Olhar o cartão”, “Concluir”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com cartões.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A placa diz: todo triângulo é liso.",
+            "alvo": "placa-da-regra",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a placa “Todo triângulo é liso” e o cartão virado com o contorno de um triângulo."
+          },
+          {
+            "ancora": "A placa diz: todo triângulo é liso.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de tocar, aposte: a regra fala de todo triângulo.",
+            "alvo": "placa-da-regra",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O cartão continua virado."
+          },
+          {
+            "ancora": "Antes de tocar, aposte: a regra fala de todo triângulo. Ela diz algo dos quadrados?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a placa “Todo triângulo é liso” e o cartão virado com o contorno de triângulo, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-21-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A regra da biblioteca da escola: o livro sai se a pessoa tem a carteirinha ou se um professor assina o pedido. O Dedé esqueceu a carteirinha. [confident, clear, unhurried voice] Dedé, sem a carteirinha, seu livro não sai hoje. Ela escreveu um argumento em linhas. Linha um: o Dedé não tem a carteirinha. Linha dois: para o livro sair, é preciso a carteirinha. Linha três: logo, o livro do Dedé não sai. Vale sempre. [curious] Procure o caso em que o livro do Dedé sai mesmo assim. [short pause] [reassuring, encouraging voice] Se a professora de física assina o pedido, o livro sai. A linha dois trocou o ou por uma condição só, como se a outra saída não existisse. [confident, clear, unhurried voice] A frase A ou B só é falsa quando as duas são falsas: a negação de A ou B é não A e não B. O argumento da Debinha vale só no caso em que ninguém assinou. [pleased, lively voice] A Debinha reescreveu a linha dois: o livro não sai só se faltam as duas coisas, a carteirinha e a assinatura. [upbeat, encouraging voice] Formule com suas palavras quando uma frase com ou é falsa. [short pause]",
+      "cena": {
+        "clipe": "video-21-conferir",
+        "aula": 21,
+        "titulo": "Prova ou contraexemplo: o livro da biblioteca",
+        "duracaoEstimadaS": 81,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-ensino-medio",
+        "objetos": [
+          "regra-da-biblioteca",
+          "prova-em-linhas",
+          "notacao"
+        ],
+        "planos": [
+          {
+            "ancora": "A regra da biblioteca da escola: o livro sai se a pessoa tem a carteirinha ou se um professor assina o pedido.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela escreveu um argumento em linhas.",
+            "plano": "detalhe",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "Formule com suas palavras quando uma frase com ou é falsa.",
+            "plano": "medio",
+            "alvo": "prova-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A regra da biblioteca da escola: o livro sai se a pessoa tem a carteirinha ou se um professor assina o pedido.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala da 2ª série; na porta, o cartaz da biblioteca com a regra; Dedé com o livro na mão e sem carteirinha; Debinha escrevendo no caderno. Helena à esquerda."
+          },
+          {
+            "ancora": "A regra da biblioteca da escola: o livro sai se a pessoa tem a carteirinha ou se um professor assina o pedido.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A regra da biblioteca da escola: o livro sai se a pessoa tem a carteirinha ou se um professor assina o pedido.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A regra da biblioteca da escola: o livro sai se a pessoa tem a carteirinha ou se um professor assina o pedido.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Dedé, sem a carteirinha, seu livro não sai hoje.",
+            "alvo": "debinha-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Dedé, sem a carteirinha, seu livro não sai hoje.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Dedé, sem a carteirinha, seu livro não sai hoje.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ela escreveu um argumento em linhas.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A prova em linhas da Debinha: “1. O Dedé não tem a carteirinha.” “2. Para o livro sair, é preciso a carteirinha.” “3. Logo, o livro não sai. Vale sempre.”"
+          },
+          {
+            "ancora": "Procure o caso em que o livro do Dedé sai mesmo assim.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as três linhas paradas."
+          },
+          {
+            "ancora": "Procure o caso em que o livro do Dedé sai mesmo assim.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Procure o caso em que o livro do Dedé sai mesmo assim.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Procure o caso em que o livro do Dedé sai mesmo assim.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Se a professora de física assina o pedido, o livro sai.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "O pedido com a assinatura da professora aparece ao lado; a linha 2 ganha um contorno laranja."
+          },
+          {
+            "ancora": "A frase A ou B só é falsa quando as duas são falsas: a negação de A ou B é não A e não B.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da prova: ¬(A ∨ B) = ¬A ∧ ¬B; sob A, “tem a carteirinha”; sob B, “um professor assina”; uma tabela pequena com a única linha F F acesa."
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha dois: o livro não sai só se faltam as duas coisas, a carteirinha e a assinatura.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "A linha 2 riscada e, ao lado, “2. O livro não sai só sem carteirinha E sem assinatura.”"
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha dois: o livro não sai só se faltam as duas coisas, a carteirinha e a assinatura.",
+            "alvo": "debinha-visionario",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha dois: o livro não sai só se faltam as duas coisas, a carteirinha e a assinatura.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Formule com suas palavras quando uma frase com ou é falsa.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A cena parada na prova reescrita e na notação."
+          },
+          {
+            "ancora": "Formule com suas palavras quando uma frase com ou é falsa.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Formule com suas palavras quando uma frase com ou é falsa.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Formule com suas palavras quando uma frase com ou é falsa.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a prova da Debinha com a linha dois reescrita e a negação de “A ou B”, parada enquanto quem assiste enuncia quando um “ou” é falso"
+      },
+      "bloco": "video-21-conferir"
+    }
+  ]
+}

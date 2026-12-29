@@ -32,6 +32,7 @@ import { semInternet, type Tela, useAtalhos } from './comum'
 import { Digitacao, RodadaDaDigitacao } from './digitacao'
 import { Banco, Investimentos, Jornal, Mercado } from './dinheiro'
 import { Desenho, Slides, Texto } from './editores'
+import { EstudoNaMesa } from './estudos'
 import { Oficina as Experimentos } from './experimentos'
 import { Fluxograma } from './fluxograma'
 import { Laboratorios } from './investigacoes'
@@ -301,6 +302,7 @@ function Mesa({
         }
         embaixo={
           emPratica ||
+          (c.estudo && !s.values.producao) ||
           (c.lab && !s.values.explicou) ||
           (typeof c.workshop === 'string' && !s.values.ensaio) ? undefined : (
             <PerguntasDaMissao
@@ -355,17 +357,26 @@ function Mesa({
           {abertos.map((app) => {
             const exemplo = exemplos?.get(app)
             const Aberto =
-              c.lab && c.apps[0] === app && app !== 'Planilha'
-                ? Laboratorios
-                : typeof c.workshop === 'string' && c.apps[0] === app
-                  ? Experimentos
-                  : exemplo
-                    ? Experimento
-                    : PROGRAMAS[app]
+              c.estudo && app === 'Laboratório'
+                ? EstudoNaMesa
+                : c.lab && c.apps[0] === app && app !== 'Planilha'
+                  ? Laboratorios
+                  : typeof c.workshop === 'string' && c.apps[0] === app
+                    ? Experimentos
+                    : exemplo
+                      ? Experimento
+                      : PROGRAMAS[app]
             return (
               <Aberto
                 key={
-                  app + (app === c.apps[0] ? (s.values.laboratorio ?? s.values.ensaio ?? '') : '')
+                  app +
+                  (app === c.apps[0]
+                    ? (s.values.laboratorio ??
+                      s.values.ensaio ??
+                      s.values.producao ??
+                      s.values.referencia ??
+                      '')
+                    : '')
                 }
                 historico={play.steps}
                 c={exemplo || c}

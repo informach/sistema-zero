@@ -1,0 +1,484 @@
+{
+  "versao": 1,
+  "cenario": "pulso-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-visionario",
+      "x": 1576,
+      "y": 369,
+      "escala": 0.73
+    },
+    {
+      "id": "debinha-visionario",
+      "x": 1801,
+      "y": 416,
+      "escala": 0.69
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "pulso-02-2-00",
+      "id": "pulso-02-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "A primeira abre em 2 segundos; a segunda, em 3.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-02-2-01",
+      "id": "pulso-02-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A primeira abre em 2 segundos; a segunda, em 3.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a segunda num celular antigo, no 4G do ponto de ônibus.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-02-2-02",
+      "id": "pulso-02-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a segunda num celular antigo, no 4G do ponto de ônibus.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Além da versão, o que mudou entre os testes?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-02-2-03",
+      "id": "pulso-02-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Além da versão, o que mudou entre os testes?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O aparelho e a rede também mudaram.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-02-2-04",
+      "id": "pulso-02-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O aparelho e a rede também mudaram.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Para avaliar software, você fixa os critérios antes e muda uma coisa só.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-02-2-05",
+      "id": "pulso-02-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Para avaliar software, você fixa os critérios antes e muda uma coisa só.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na versão rápida, a data de nascimento se escolhe voltando o calendário mês a mês.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-02-2-06",
+      "id": "pulso-02-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na versão rápida, a data de nascimento se escolhe voltando o calendário mês a mês.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Duzentos toques e eu ainda nem cheguei em 2009!",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-02-2-07",
+      "id": "pulso-02-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O Dedé desistiu.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por que o tempo de abertura não basta",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-02-2-08",
+      "id": "pulso-02-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Por que o tempo de abertura não basta",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O tempo de abertura não conta a história toda",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-02-2-09",
+      "id": "pulso-02-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O tempo de abertura não conta a história toda",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-02-2-10",
+      "id": "pulso-02-2-10",
+      "x": 654.0,
+      "y": 453,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O tempo de abertura não conta a história toda",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O tempo de abertura não conta a história toda",
+        "offset": 4.7,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-02-2-11",
+      "id": "pulso-02-2-11",
+      "x": 978.0,
+      "y": 453,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O tempo de abertura não conta a história toda",
+        "offset": 4.7,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O tempo de abertura não conta a história toda",
+        "offset": 6.15,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-02-2-12",
+      "id": "pulso-02-2-12",
+      "x": 828.0,
+      "y": 566,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O tempo de abertura não conta a história toda",
+        "offset": 6.15,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-02-2-13",
+      "id": "pulso-02-2-13",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "pulso-02-2-04",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "O aparelho e a rede também mudaram.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Para avaliar software, você fixa os critérios antes e muda uma coisa só.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-02-2-06",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Na versão rápida, a data de nascimento se escolhe voltando o calendário mês a mês.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Duzentos toques e eu ainda nem cheguei em 2009!",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "dede-visionario",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Duzentos toques e eu ainda nem cheguei em 2009!",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O Dedé desistiu.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "dede-visionario"
+          ],
+          "dx": -1198.9041095890411,
+          "dy": -369.4794520547945,
+          "escala": 1.36986301369863
+        },
+        {
+          "ids": [
+            "helena",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-02-2-09",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "O tempo de abertura não conta a história toda",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "a segunda num celular antigo, no 4G do ponto de ônibus.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "O Dedé desistiu.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Além da versão, o que mudou entre os testes?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "dede-visionario",
+      "em": {
+        "fala": "Duzentos toques e eu ainda nem cheguei em 2009!",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que o tempo de abertura não basta para dizer qual versão serve melhor a quem se inscreve?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Rápido para quem?",
+      "ilustracao": "pulso-02-2-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-visionario",
+      "fala": "Duzentos toques e eu ainda nem cheguei em 2009!",
+      "tomada": "fala-c910241a10a9589b398ae3db"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

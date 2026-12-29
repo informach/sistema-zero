@@ -1,0 +1,160 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-visionario",
+  "lessonSlug": "computacao-visionario-aula-7",
+  "title": "Dados sob cuidado",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Só o que a finalidade pede\n\nReduzir a coleta e escolher uma resposta segura a um pedido suspeito.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a07-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Uma vaga que pede demais\n\nReduzir a coleta e escolher uma resposta segura a um pedido suspeito.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a07-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Colete só o dado que a finalidade precisa e guarde só enquanto ela existir, como pede a LGPD: para contar votos de horário, o formulário do Dedé só precisava da pergunta do horário, e não do nome nem do celular.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte a coleta do painel de visitas.",
+                "hints": [
+                  "É preciso saber quem visitou para contar visitas?",
+                  "Depois de 4 semanas, para que esse dado ainda serviria?"
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "coleta",
+                  "historia": "O grêmio quer saber que horário de intervalo a escola prefere, e o Dedé fez um formulário. “Pedi tudo, vai que um dia precisa.” Ele pede nome completo, turma, celular, perfil na rede social e, no fim, a pergunta do horário. Só que quase nenhum desses dados serve. Cada dado pessoal guardado é mais uma coisa para proteger e mais um jeito de alguém ser exposto. A Lei Geral de Proteção de Dados, a LGPD, pede isso: coletar só o que a finalidade precisa e guardar só enquanto for preciso. Para contar os votos, que campo é necessário? A pergunta do horário. O resto pode sair. Terminada a votação, por quanto tempo faz sentido guardar as respostas? E quem pode abrir a planilha enquanto isso? Guarde essa ideia, porque daqui a pouco é você quem vai decidir o que o painel da horta guarda.",
+                  "titulo": "Só o que a finalidade pede",
+                  "quadro": "A escola quer o total de visitas por semana, para comparar as últimas 4 semanas. A mesma pessoa pode visitar mais de uma vez.",
+                  "grupos": [
+                    {
+                      "nome": "Dado",
+                      "opcoes": ["Nomes e horários", "Contador semanal"]
+                    },
+                    {
+                      "nome": "Retenção",
+                      "opcoes": ["4 semanas", "Sem prazo"]
+                    }
+                  ],
+                  "exemplo": [0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "coleta",
+                  "planos": [[1, 0]],
+                  "ajuste": "O nome não é necessário para contar acessos.",
+                  "tente": "O contador basta para a finalidade. Agora o prazo: depois de 4 semanas, para que o dado ainda serviria?",
+                  "explanation": "O contador mede visitas, sem criar perfis. O histórico tem prazo definido."
+                }
+              },
+              "desafio": "O formulário pede endereço para contar votos. Que campo você retiraria? Que resultado precisa continuar igual?"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Pedido inesperado que quer código, senha ou documento merece parada: não mande nada, confira pelo canal oficial e conte a um adulto de confiança, como na vaga falsa que pediu ao Dedé o código que chegou por SMS.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Decida o que fazer com a nova versão do app.",
+                "hints": [
+                  "Compare a permissão pedida com o que uma previsão do tempo precisa.",
+                  "Seu relato vai circular. O que o suporte precisa saber para agir, e o que não pode ir junto?"
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "aviso",
+                  "historia": "O Dedé está procurando o primeiro emprego e recebeu uma mensagem: vaga de jovem aprendiz, salário ótimo, começa amanhã. Para garantir a vaga, é só mandar foto do documento e o código que chegou por SMS. Uma empresa precisa desse código para contratar alguém? Não. Esse código é a chave da sua conta, e quem pede é quem quer entrar nela. E aí, Zappy? “E se a vaga for de verdade e eu perder a chance?” Uma vaga real continua real depois que você confere. O caminho é parar, não mandar nada, procurar a empresa pelo canal oficial e contar a um adulto de confiança, que ajuda a denunciar. Por que mandar o print da conversa no grupo da turma pode piorar as coisas? Agora é a sua vez: conte as visitas do painel sem identificar ninguém e, depois, responda a um pedido estranho.",
+                  "titulo": "Uma vaga que pede demais",
+                  "quadro": "A previsão precisa apenas da cidade. A nova versão solicita a lista de contatos. Todas as opções são simuladas.",
+                  "grupos": [
+                    {
+                      "nome": "Permissão",
+                      "opcoes": ["Bloquear instalação", "Liberar contatos"]
+                    },
+                    {
+                      "nome": "Ajuda",
+                      "opcoes": ["Enviar lista no grupo", "Avisar suporte oficial"]
+                    },
+                    {
+                      "nome": "Relato",
+                      "opcoes": ["Permissão solicitada", "Dados da turma"]
+                    }
+                  ],
+                  "exemplo": [1, 0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "aviso",
+                  "planos": [[0, 1, 0]],
+                  "ajuste": "A lista de contatos não é necessária para prever o clima.",
+                  "tente": "A permissão ficou bloqueada. Agora a ajuda: por onde o relato vai, e o que vai nele?",
+                  "explanation": "A instalação foi interrompida e o suporte recebeu o sinal relevante."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Só o que a finalidade pede",
+      "objective": "Reduzir a coleta e escolher uma resposta segura a um pedido suspeito.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Uma vaga que pede demais",
+      "objective": "Reduzir a coleta e escolher uma resposta segura a um pedido suspeito.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Reduzir a coleta e escolher uma resposta segura a um pedido suspeito.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-9.md). V
 
 ## Clipe computacao-inventor-a09-p01 · Cartaz final de verdade
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `laboratorio-de-projetos`
+Duração estimada: 65 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `laboratorio-de-projetos`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha 
 | 7 | “Olhe as datas e aponte o arquivo alterado por último.” | detalhe | A pasta com os três arquivos e as datas, sem destaque; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `repouso`, boca em repouso | tudo | ler o metadado |
 | 8 | “Isso, o de terça,” | detalhe | A linha do arquivo de terça ganha contorno, e uma miniatura com as cores neon aparece ao lado. | Helena `apontar-d` | outros arquivos | confirmar o aquecimento |
 | 9 | “o que ela faz antes de começar a editar?” | comparação | O arquivo aprovado de segunda, sozinho, com um espaço vazio ao lado dele; nada é aberto. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | planejar a versão |
-| 10 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; ao fundo, uma pasta da missão lunar com várias versões, nenhuma aberta. | Helena `apresentar` | pasta | passar a vez |
+| 10 | “Primeiro faça uma cópia.” | médio da professora | Helena volta ao primeiro plano; ao fundo, uma pasta da missão lunar com várias versões, nenhuma aberta. | Helena `apresentar` | pasta | passar a vez |
 
 **Termina em:** o arquivo aprovado com o espaço vazio ao lado e a pasta da missão sem nenhuma versão aberta; Helena em escuta.
 
@@ -27,7 +27,7 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha 
 
 ## Clipe computacao-inventor-a09-p02 · Nove bandeirinhas em três grupos
 
-Duração estimada: 69 s (pela fala) · Elenco: Helena, Dedé Inventor · Cenário: `patio-festa-junina`
+Duração estimada: 74 s (pela fala) · Elenco: Helena, Dedé Inventor · Cenário: `patio-festa-junina`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -37,10 +37,11 @@ Duração estimada: 69 s (pela fala) · Elenco: Helena, Dedé Inventor · Cenár
 | 4 | “4 amarelas, 3 vermelhas, 2 amarelas.” | detalhe | No varal, as bandeirinhas se juntam em três grupos com um arco em cada um, e a mensagem encolhe para três pares de número e cor. | Helena `contar-dedos` | varal | compactar |
 | 5 | “As amarelas do fim são outro grupo,” | detalhe | O grupo de amarelas do fim ganha contorno próprio, separado do primeiro pela vermelha. | Helena `apontar-d` | outros grupos | grupos contínuos |
 | 6 | “quem recebe consegue montar o varal de novo” | comparação | Ao lado do varal, um segundo varal vazio recebe as bandeirinhas a partir da mensagem curta, grupo por grupo; o original fica. | Helena `apresentar` | original | sem perda |
-| 7 | “Quantas bandeirinhas tem o varal inteiro?” | comparação | A mensagem curta e o varal remontado, parados; câmera parada. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | conferir |
+| 7 | “Quantas bandeirinhas tem o varal inteiro? Diga em voz alta.” | comparação | A mensagem curta e o varal remontado, parados; câmera parada. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | conferir |
 | 8 | “Nove: quatro, mais três, mais duas.” | comparação | Os três grupos do varal remontado acendem com 4, 3 e 2, e o 9 aparece ao lado. | Helena `contar-dedos` | mensagem | confirmar o aquecimento |
-| 9 | “num varal em que cada bandeirinha tem uma cor diferente da vizinha,” | comparação | Um terceiro varal em que as cores se alternam a cada bandeirinha, ao lado da mensagem curta; nada é compactado. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | limite da técnica |
-| 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, uma faixa de pixels do sensor lunar e a pasta da missão, parados. | Helena `apresentar` | faixa | passar a vez |
+| 9 | “num varal em que cada bandeirinha tem uma cor diferente da vizinha, esse jeito ainda economiza símbolos?” | comparação | Um terceiro varal em que as cores se alternam a cada bandeirinha, ao lado da mensagem curta; nada é compactado. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | limite da técnica |
+| 10 | “Não. Cada cor precisaria de um número um ao lado. O recado ficaria até maior.” | comparação | Exibir três cores alternadas. Colocar um 1 junto de cada cor. Comparar três símbolos com seis. | Helena `apresentar` | enquadramento | conferir a hipótese depois da pausa |
+| 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, uma faixa de pixels do sensor lunar e a pasta da missão, parados. | Helena `apresentar` | faixa | passar a vez |
 
 **Termina em:** o varal alternado sem compactar e, ao fundo, a faixa de pixels do sensor e a pasta da missão; Helena em escuta.
 

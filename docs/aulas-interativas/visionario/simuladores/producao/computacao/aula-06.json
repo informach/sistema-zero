@@ -1,0 +1,489 @@
+{
+  "aula": 6,
+  "titulo": "Quando todos se conectam",
+  "manifesto": "cursos/computacao/aula-6.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] Dia de resultado do vestibular. O Dedé está no ponto de ônibus, no 4G, e toca em ver resultado. Esse toque vira um pedido que viaja: do celular até a antena da operadora, o provedor dele, depois por outras redes, e daí até o servidor do vestibular. A internet é isso, uma rede de redes. No wi-fi, quem faz o papel da antena é o roteador. [curious] No caminho, o pedido segue regras de comunicação entre aparelhos, os protocolos. Um deles, o HTTPS, tranca o conteúdo para ninguém ler no meio. [interested, animated voice] Com HTTPS, alguém no meio do caminho consegue ler a nota que o Dedé abriu? [short pause] [pleased, lively voice] Não consegue. Vê que houve conversa, mas não o conteúdo. [thoughtful] Se a antena cair, o que para de funcionar no celular, e o que continua? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai levar a consulta do painel até o servidor.",
+      "cena": {
+        "clipe": "computacao-visionario-a06-p01",
+        "aula": 6,
+        "titulo": "O caminho da consulta",
+        "duracaoEstimadaS": 67,
+        "elenco": [
+          "helena",
+          "dede-visionario"
+        ],
+        "cenario": "ponto-de-onibus",
+        "objetos": [
+          "celular-do-dede",
+          "antena-da-operadora",
+          "outras-redes",
+          "roteador-de-casa",
+          "servidor-do-vestibular",
+          "bolinha-do-pedido",
+          "cadeado-https",
+          "antena-caida",
+          "caminho-da-horta"
+        ],
+        "planos": [
+          {
+            "ancora": "Dia de resultado do vestibular.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Esse toque vira um pedido que viaja:",
+            "plano": "detalhe",
+            "alvo": "bolinha-do-pedido"
+          },
+          {
+            "ancora": "do celular até a antena da operadora,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "depois por outras redes,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "e daí até o servidor do vestibular.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "A internet é isso, uma rede de redes.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "No wi-fi, quem faz o papel da antena é o roteador.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Um deles, o HTTPS,",
+            "plano": "detalhe",
+            "alvo": "cadeado-https"
+          },
+          {
+            "ancora": "Com HTTPS, alguém no meio do caminho consegue ler a nota que o Dedé abriu?",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Não consegue.",
+            "plano": "detalhe",
+            "alvo": "cadeado-https"
+          },
+          {
+            "ancora": "Se a antena cair,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Dia de resultado do vestibular.",
+            "alvo": "celular-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Ponto de ônibus em frente à escola: o Dedé de mochila, olhando o celular com ansiedade; um ônibus passa ao fundo"
+          },
+          {
+            "ancora": "Dia de resultado do vestibular.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Dia de resultado do vestibular.",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Esse toque vira um pedido que viaja:",
+            "alvo": "bolinha-do-pedido",
+            "mecanismo": "aparecer",
+            "detalhe": "Do celular sai uma bolinha de pedido, com o ícone de envelope"
+          },
+          {
+            "ancora": "Esse toque vira um pedido que viaja:",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "do celular até a antena da operadora,",
+            "alvo": "antena-da-operadora",
+            "mecanismo": "trajeto",
+            "detalhe": "A cena vira esquema na bancada, da esquerda para a direita: a bolinha sai do celular e chega a uma antena num poste"
+          },
+          {
+            "ancora": "do celular até a antena da operadora,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "depois por outras redes,",
+            "alvo": "outras-redes",
+            "mecanismo": "trajeto",
+            "detalhe": "A bolinha passa da antena, com a etiqueta \"provedor\", a outras nuvens de pontos ligados, cada uma com textura própria"
+          },
+          {
+            "ancora": "depois por outras redes,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "e daí até o servidor do vestibular.",
+            "alvo": "servidor-do-vestibular",
+            "mecanismo": "trajeto",
+            "detalhe": "A bolinha chega a um prédio com armários de servidores e cabos saindo pelo chão"
+          },
+          {
+            "ancora": "e daí até o servidor do vestibular.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A internet é isso, uma rede de redes.",
+            "alvo": "outras-redes",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Um contorno passa pelo caminho inteiro, do celular ao servidor, ligando as várias redes"
+          },
+          {
+            "ancora": "A internet é isso, uma rede de redes.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "No wi-fi, quem faz o papel da antena é o roteador.",
+            "alvo": "roteador-de-casa",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Por um instante, a antena do esquema vira um roteador de casa com o ícone de wi-fi e depois volta a ser antena"
+          },
+          {
+            "ancora": "No wi-fi, quem faz o papel da antena é o roteador.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Um deles, o HTTPS,",
+            "alvo": "cadeado-https",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A bolinha do pedido ganha um cadeado fechado, e o envelope fica opaco"
+          },
+          {
+            "ancora": "Um deles, o HTTPS,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Com HTTPS, alguém no meio do caminho consegue ler a nota que o Dedé abriu?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Com HTTPS, alguém no meio do caminho consegue ler a nota que o Dedé abriu?",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Não consegue.",
+            "alvo": "cadeado-https",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A silhueta vê só um envelope opaco passando, sem nenhum número"
+          },
+          {
+            "ancora": "Não consegue.",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Não consegue.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Não consegue.",
+            "alvo": "dede-visionario",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Se a antena cair,",
+            "alvo": "antena-caida",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "A antena se apaga e o caminho fica cortado; ao lado do celular, um espaço vazio pulsa, sem dizer o que ainda funciona"
+          },
+          {
+            "ancora": "Se a antena cair, o que para de funcionar no celular, e o que continua?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "caminho-da-horta",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, um tablet, alguns aparelhos e um servidor, soltos e sem ligações"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "o caminho cortado com o espaço vazio ao lado do celular e, ao fundo, os aparelhos da horta soltos, sem ligações; Helena em escuta"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[curious] Na formatura do terceiro ano, o grêmio vai transmitir a festa ao vivo pela internet da escola. O link de envio da escola aguenta 10 megabits por segundo. A transmissão precisa de 6, e, ao mesmo tempo, o Dedé quer subir as fotos para a nuvem, que pedem mais 6. [interested, animated voice] Juntas, quanto as duas pedem? Pode responder falando ou escrever no caderno da atividade. [short pause] [pleased, lively voice] 12, acima dos 10 que o link aguenta. E aí a transmissão trava bem na hora do discurso. [engaging, energetic, conversational voice] Toda rede tem uma capacidade, e o que decide é o pico, o momento em que tudo acontece junto. Uma saída é espalhar a carga no tempo: as fotos sobem depois da festa, e o pico cai para 6. [thoughtful] E se as fotos não pudessem esperar, o que mais mudaria o resultado, e o que isso custaria? [short pause]\n\n[engaging, energetic, conversational voice] O pedido sai do computador e passa por um enlace até o servidor. Vou desligar o servidor. Mesmo com o cabo funcionando, não chega a página. Agora vou testar a outra ponta.\n\n[upbeat, encouraging voice] Agora é a sua vez: leve a consulta do tablet até o servidor e, depois, entregue os lotes da horta sem estourar o link.",
+      "cena": {
+        "clipe": "computacao-visionario-a06-p02",
+        "aula": 6,
+        "titulo": "Hora de pico",
+        "duracaoEstimadaS": 81,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "cenario": "auditorio-da-escola",
+        "objetos": [
+          "transmissao-da-formatura",
+          "link-da-escola",
+          "barra-da-transmissao",
+          "barra-das-fotos",
+          "pico-acima",
+          "fotos-depois",
+          "sem-esperar",
+          "lotes-da-horta",
+          "computador-vi-0-6-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Na formatura do terceiro ano,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "O link de envio da escola aguenta 10 megabits por segundo.",
+            "plano": "detalhe",
+            "alvo": "link-da-escola"
+          },
+          {
+            "ancora": "A transmissão precisa de 6,",
+            "plano": "detalhe",
+            "alvo": "barra-da-transmissao"
+          },
+          {
+            "ancora": "que pedem mais 6.",
+            "plano": "detalhe",
+            "alvo": "barra-das-fotos"
+          },
+          {
+            "ancora": "Juntas, quanto as duas pedem?",
+            "plano": "detalhe",
+            "alvo": "pico-acima"
+          },
+          {
+            "ancora": "12, acima dos 10 que o link aguenta.",
+            "plano": "detalhe",
+            "alvo": "pico-acima"
+          },
+          {
+            "ancora": "Toda rede tem uma capacidade,",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "as fotos sobem depois da festa,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "E se as fotos não pudessem esperar,",
+            "plano": "comparacao"
+          },
+          {
+            "alvo": "computador-vi-0-6-3",
+            "ancora": "O pedido sai do computador e passa por um enlace até o servidor",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na formatura do terceiro ano,",
+            "alvo": "transmissao-da-formatura",
+            "mecanismo": "aparecer",
+            "detalhe": "Auditório da escola enfeitado para a formatura: a Debinha atrás de uma câmera num tripé; o Dedé num canto, com o notebook cheio de fotos"
+          },
+          {
+            "ancora": "Na formatura do terceiro ano,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na formatura do terceiro ano,",
+            "alvo": "debinha-visionario",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "Na formatura do terceiro ano,",
+            "alvo": "dede-visionario",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "O link de envio da escola aguenta 10 megabits por segundo.",
+            "alvo": "link-da-escola",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "A cena vira esquema: um cano de capacidade em escala fixa, com a marca de 10 no topo"
+          },
+          {
+            "ancora": "O link de envio da escola aguenta 10 megabits por segundo.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A transmissão precisa de 6,",
+            "alvo": "barra-da-transmissao",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Uma barra de 6 entra no cano, com o ícone de câmera"
+          },
+          {
+            "ancora": "A transmissão precisa de 6,",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "que pedem mais 6.",
+            "alvo": "barra-das-fotos",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Uma segunda barra de 6, com o ícone de fotos, encosta na primeira, ainda fora do cano"
+          },
+          {
+            "ancora": "que pedem mais 6.",
+            "alvo": "dede-visionario",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Juntas, quanto as duas pedem? Pode responder falando ou escrever no caderno da atividade.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Juntas, quanto as duas pedem?",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "12, acima dos 10 que o link aguenta.",
+            "alvo": "pico-acima",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "As duas barras se empilham no cano e passam da marca de 10; o pedaço que sobra fica com textura riscada, e a imagem da câmera congela"
+          },
+          {
+            "ancora": "12, acima dos 10 que o link aguenta.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "12, acima dos 10 que o link aguenta.",
+            "alvo": "debinha-visionario",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Toda rede tem uma capacidade,",
+            "alvo": "helena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado do esquema, com as etiquetas \"capacidade\" na marca de 10 e \"pico\" no topo da pilha"
+          },
+          {
+            "ancora": "Toda rede tem uma capacidade,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "as fotos sobem depois da festa,",
+            "alvo": "fotos-depois",
+            "mecanismo": "mover",
+            "detalhe": "Numa linha do tempo, a barra das fotos desliza para depois do fim da festa; durante a festa, só a barra de 6 fica no cano"
+          },
+          {
+            "ancora": "as fotos sobem depois da festa,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "as fotos sobem depois da festa,",
+            "alvo": "dede-visionario",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "E se as fotos não pudessem esperar,",
+            "alvo": "sem-esperar",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "As duas barras de volta lado a lado, diante do cano de 10, e um espaço vazio pulsando ao lado do cano"
+          },
+          {
+            "ancora": "E se as fotos não pudessem esperar, o que mais mudaria o resultado, e o que isso custaria?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "alvo": "computador-vi-0-6-3",
+            "ancora": "O pedido sai do computador e passa por um enlace até o servidor",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Visionário. Mostrar Caminho de reserva. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "lotes-da-horta",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, os aparelhos soltos da horta e dois lotes de dados diante de um cano sem números"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "as duas barras diante do cano com o espaço vazio pulsando e, ao fundo, os lotes da horta diante de um cano sem números; Helena em escuta"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

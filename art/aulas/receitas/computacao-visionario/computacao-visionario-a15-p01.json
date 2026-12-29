@@ -1,0 +1,310 @@
+{
+  "versao": 1,
+  "cenario": "pulso-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-visionario",
+      "x": 1576,
+      "y": 369,
+      "escala": 0.73
+    },
+    {
+      "id": "debinha-visionario",
+      "x": 1801,
+      "y": 416,
+      "escala": 0.69
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "pulso-15-1-00",
+      "id": "pulso-15-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "só carrega quem está abaixo de 20%,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-15-1-01",
+      "id": "pulso-15-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "só carrega quem está abaixo de 20%,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "os celulares estão com 15%, 18%, 25% e 40%.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-15-1-02",
+      "id": "pulso-15-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "os celulares estão com 15%, 18%, 25% e 40%.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A Debinha juntou tudo numa simulação:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-15-1-03",
+      "id": "pulso-15-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A Debinha juntou tudo numa simulação:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quais celulares recebem carga?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-15-1-04",
+      "id": "pulso-15-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quais celulares recebem carga?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Os de 15 e de 18%.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-15-1-05",
+      "id": "pulso-15-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Os de 15 e de 18%.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Se um terceiro celular cair para 19%,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-15-1-06",
+      "id": "pulso-15-1-06",
+      "x": 581,
+      "y": 522,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Os de 15 e de 18%.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Se um terceiro celular cair para 19%,",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "Os de 15 e de 18%.",
+            "offset": 0.24,
+            "vez": 1
+          },
+          "x": 776,
+          "y": 533,
+          "duracao": 1.12,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "pulso-15-1-07",
+      "id": "pulso-15-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Se um terceiro celular cair para 19%,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-15-1-08",
+      "id": "pulso-15-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "pulso-15-1-03",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "A Debinha juntou tudo numa simulação:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quais celulares recebem carga?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-15-1-05",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Os de 15 e de 18%.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Se um terceiro celular cair para 19%,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "os celulares estão com 15%, 18%, 25% e 40%.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quais celulares recebem carga?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Se um terceiro celular cair para 19%, a reserva de emergência continua de pé? Como você conferiria isso antes da viagem, e não no meio da estrada?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Uma bateria para a viagem",
+      "ilustracao": "pulso-15-1-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

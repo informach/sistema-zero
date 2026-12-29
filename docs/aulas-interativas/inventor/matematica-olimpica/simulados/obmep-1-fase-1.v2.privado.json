@@ -37,8 +37,8 @@
     {
       "numero": 3,
       "tema": "Números negativos no termômetro",
-      "aula": 21,
-      "jogo": 3,
+      "aula": 8,
+      "jogo": 12,
       "treino": {
         "nivel": "basico",
         "jogo": 3,
@@ -93,8 +93,8 @@
     {
       "numero": 7,
       "tema": "Ciclos do calendário",
-      "aula": 31,
-      "jogo": 10,
+      "aula": 9,
+      "jogo": 11,
       "treino": {
         "nivel": "basico",
         "jogo": 10,
@@ -149,8 +149,8 @@
     {
       "numero": 11,
       "tema": "Trocar para comparar",
-      "aula": 8,
-      "jogo": 12,
+      "aula": 19,
+      "jogo": 5,
       "treino": {
         "nivel": "basico",
         "jogo": 12,
@@ -261,8 +261,8 @@
     {
       "numero": 19,
       "tema": "Contar organizando",
-      "aula": 7,
-      "jogo": 6,
+      "aula": 14,
+      "jogo": 5,
       "treino": {
         "nivel": "basico",
         "jogo": 5,

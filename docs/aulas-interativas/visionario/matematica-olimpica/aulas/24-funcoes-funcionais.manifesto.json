@@ -40,7 +40,7 @@
                   "plano": ["Escolher x e y", "Registrar o novo", "Chegar a f(5)"],
                   "tema": "#0b6e8a",
                   "previsao": {
-                    "pergunta": "f(1) = 13. Quanto você acha que vale f(5)?",
+                    "pergunta": "Sabendo que f(x + y) = f(x) + f(y) e f(1) = 13, quanto vale f(5)?",
                     "opcoes": ["f(1) + 4", "5 vezes f(1)", "Não dá para saber"]
                   },
                   "fronteira": {
@@ -112,7 +112,7 @@
                   "plano": ["Escolher x e y", "Chegar a f(4)"],
                   "tema": "#0b6e8a",
                   "previsao": {
-                    "pergunta": "Agora f(1) = 17. Quantas escolhas, no mínimo, revelam f(4)?",
+                    "pergunta": "Você conhece só f(1) = 17. Cada passo soma duas saídas conhecidas, podendo repetir. Quantos passos, no mínimo, revelam f(4)?",
                     "opcoes": ["Uma", "Duas", "Três"]
                   },
                   "fronteira": {

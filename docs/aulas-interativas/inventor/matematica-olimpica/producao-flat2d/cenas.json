@@ -9,7 +9,11 @@
       "aula": 1,
       "titulo": "Uma regra para o adversário",
       "duracaoEstimadaS": 126,
-      "elenco": ["helena", "dede-inventor", "zappy"],
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor"
@@ -62,7 +66,7 @@
           "alvo": "barras"
         },
         {
-          "ancora": "Escolha três cartas quaisquer, monte o maior número e explique em voz alta por que nenhuma troca melhora.",
+          "ancora": "Olhe as cartas oito, um e seis. Como formar o maior número?",
           "plano": "conjunto",
           "alvo": "quadro-de-investigacao"
         }
@@ -221,20 +225,20 @@
           "detalhe": "A barra de 100 aparece ao lado de uma barra de 99, um pouco mais baixa; a área Teste ganha um contorno verde."
         },
         {
-          "ancora": "Escolha três cartas quaisquer, monte o maior número e explique em voz alta por que nenhuma troca melhora.",
+          "ancora": "Olhe as cartas oito, um e seis. Como formar o maior número?",
           "alvo": "quadro-de-investigacao",
           "mecanismo": "contorno",
-          "detalhe": "Volta ao quadro de investigação completo, parado."
+          "detalhe": "O quadro mostra só as três cartas soltas, 8, 1 e 6. Depois da pausa, o Dedé forma 861."
         },
         {
-          "ancora": "Escolha três cartas quaisquer, monte o maior número e explique em voz alta por que nenhuma troca melhora.",
+          "ancora": "Olhe as cartas oito, um e seis. Como formar o maior número?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Escolha três cartas quaisquer, monte o maior número e explique em voz alta por que nenhuma troca melhora.",
+          "ancora": "Olhe as cartas oito, um e seis. Como formar o maior número?",
           "alvo": "dede-inventor",
           "pose": "repouso"
         }
@@ -245,8 +249,12 @@
       "clipe": "video-1-ideia-1",
       "aula": 1,
       "titulo": "A tabela e a regra",
-      "duracaoEstimadaS": 94,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 95,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -338,7 +346,7 @@
           "detalhe": "O 6 entra na dezena e o 2 na unidade; 962 aparece embaixo das casas; na tabela do Dedé, a última linha, 962, ganha contorno."
         },
         {
-          "ancora": "O que cada estratégia mostra que a outra não mostra?",
+          "ancora": "Os dois chegaram ao mesmo número. O que cada estratégia mostra que a outra não mostra?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -393,8 +401,12 @@
       "clipe": "video-1-conferir",
       "aula": 1,
       "titulo": "Olho no raciocínio: setenta e cinco contra oito",
-      "duracaoEstimadaS": 81,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 80,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-esporte",
@@ -528,14 +540,14 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, por que nove vírgula setenta e cinco é menor que nove vírgula oito.",
+          "ancora": "Como você explicaria ao Dedé por que nove vírgula setenta e cinco é menor que nove vírgula oito?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, por que nove vírgula setenta e cinco é menor que nove vírgula oito.",
+          "ancora": "Como você explicaria ao Dedé por que nove vírgula setenta e cinco é menor que nove vírgula oito?",
           "alvo": "dede-inventor",
           "pose": "repouso"
         }
@@ -546,8 +558,11 @@
       "clipe": "video-2-ideia",
       "aula": 2,
       "titulo": "O que sobrou vira o novo inteiro",
-      "duracaoEstimadaS": 80,
-      "elenco": ["helena", "debinha-inventor"],
+      "duracaoEstimadaS": 82,
+      "elenco": [
+        "helena",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-inventor": "debinha-inventor"
@@ -652,8 +667,12 @@
       "clipe": "video-2-ideia-1",
       "aula": 2,
       "titulo": "Se o começo dobra",
-      "duracaoEstimadaS": 95,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 94,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -732,7 +751,7 @@
           "detalhe": "Uma barra de 40 quadradinhos: um quarto, 10, fica cinza; os 30 restantes ganham contorno e se cortam ao meio; 15 ficam claros."
         },
         {
-          "ancora": "E se ele tivesse oitenta repetidas, o dobro?",
+          "ancora": "E se ele tivesse oitenta repetidas, o dobro? Quantas ficariam com ele?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -817,8 +836,12 @@
       "clipe": "video-2-conferir",
       "aula": 2,
       "titulo": "Olho no raciocínio: o terço de quê?",
-      "duracaoEstimadaS": 71,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 69,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -844,7 +867,7 @@
           "alvo": "barra"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, qual era o inteiro em cada passo.",
+          "ancora": "Como você explicaria ao Dedé qual era o inteiro em cada passo?",
           "plano": "medio",
           "alvo": "barra"
         }
@@ -941,19 +964,19 @@
           "detalhe": "Os três pedaços de 10 brilham e somam 30; ao lado, a conta do Dedé com 10 + 15 + 5 riscada."
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, qual era o inteiro em cada passo.",
+          "ancora": "Como você explicaria ao Dedé qual era o inteiro em cada passo?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, qual era o inteiro em cada passo.",
+          "ancora": "Como você explicaria ao Dedé qual era o inteiro em cada passo?",
           "alvo": "dede-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, qual era o inteiro em cada passo.",
+          "ancora": "Como você explicaria ao Dedé qual era o inteiro em cada passo?",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         }
@@ -964,8 +987,11 @@
       "clipe": "video-3-ideia",
       "aula": 3,
       "titulo": "Dez por cento de quê?",
-      "duracaoEstimadaS": 81,
-      "elenco": ["helena", "dede-inventor"],
+      "duracaoEstimadaS": 84,
+      "elenco": [
+        "helena",
+        "dede-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor"
@@ -1113,8 +1139,12 @@
       "clipe": "video-3-ideia-1",
       "aula": 3,
       "titulo": "Passo a passo ou pela barra",
-      "duracaoEstimadaS": 92,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 93,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -1195,7 +1225,7 @@
           "detalhe": "O 44 acende ao mesmo tempo na folha e na barra."
         },
         {
-          "ancora": "Dá para saber o fim sem refazer nada?",
+          "ancora": "E se a força começasse em cem, o dobro? Dá para saber o fim sem refazer nada?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -1250,8 +1280,12 @@
       "clipe": "video-3-conferir",
       "aula": 3,
       "titulo": "Olho no raciocínio: desconto em cima de desconto",
-      "duracaoEstimadaS": 68,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 67,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -1374,19 +1408,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que o segundo desconto foi de nove reais, e não de dez.",
+          "ancora": "Como você explicaria à Debinha por que o segundo desconto foi de nove reais, e não de dez?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que o segundo desconto foi de nove reais, e não de dez.",
+          "ancora": "Como você explicaria à Debinha por que o segundo desconto foi de nove reais, e não de dez?",
           "alvo": "dede-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que o segundo desconto foi de nove reais, e não de dez.",
+          "ancora": "Como você explicaria à Debinha por que o segundo desconto foi de nove reais, e não de dez?",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         }
@@ -1398,7 +1432,11 @@
       "aula": 4,
       "titulo": "Um centímetro no mapa",
       "duracaoEstimadaS": 80,
-      "elenco": ["helena", "debinha-inventor", "zappy"],
+      "elenco": [
+        "helena",
+        "debinha-inventor",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-inventor": "debinha-inventor-esporte"
@@ -1533,7 +1571,11 @@
       "aula": 4,
       "titulo": "Quando a escala muda",
       "duracaoEstimadaS": 94,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -1585,7 +1627,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Antes de medir, aposte: três centímetros nesse mapa dão mais ou menos que cem metros na rua?",
+          "ancora": "O mapa tem escala um para oito mil. Antes de medir, aposte: três centímetros nesse mapa dão mais ou menos que cem metros na rua?",
           "plano": "conjunto",
           "alvo": "mapa-do-jogo"
         }
@@ -1620,7 +1662,7 @@
           "detalhe": "O rótulo do mapa troca para 1 cm = 40 m; o corredor continua com os mesmos 5 cm na régua."
         },
         {
-          "ancora": "E de verdade, dentro do jogo?",
+          "ancora": "O corredor continua com cinco centímetros no mapa. E de verdade, dentro do jogo?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -1680,13 +1722,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Antes de medir, aposte: três centímetros nesse mapa dão mais ou menos que cem metros na rua?",
+          "ancora": "O mapa tem escala um para oito mil. Antes de medir, aposte: três centímetros nesse mapa dão mais ou menos que cem metros na rua?",
           "alvo": "mapa-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: o mapa com o segmento, a régua fora dele e a escala 1 : 8000 no canto; nada é medido."
         },
         {
-          "ancora": "Antes de medir, aposte: três centímetros nesse mapa dão mais ou menos que cem metros na rua?",
+          "ancora": "O mapa tem escala um para oito mil. Antes de medir, aposte: três centímetros nesse mapa dão mais ou menos que cem metros na rua?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -1699,8 +1741,12 @@
       "clipe": "video-4-conferir",
       "aula": 4,
       "titulo": "Olho no raciocínio: um quarto do tamanho de uma piscina",
-      "duracaoEstimadaS": 69,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 68,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -1739,7 +1785,7 @@
           "alvo": "balao"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que tirar um zero não passa centímetros para metros.",
+          "ancora": "Como você explicaria à Debinha por que tirar um zero não passa centímetros para metros?",
           "plano": "medio",
           "alvo": "conta"
         }
@@ -1852,19 +1898,19 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que tirar um zero não passa centímetros para metros.",
+          "ancora": "Como você explicaria à Debinha por que tirar um zero não passa centímetros para metros?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que tirar um zero não passa centímetros para metros.",
+          "ancora": "Como você explicaria à Debinha por que tirar um zero não passa centímetros para metros?",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que tirar um zero não passa centímetros para metros.",
+          "ancora": "Como você explicaria à Debinha por que tirar um zero não passa centímetros para metros?",
           "alvo": "dede-inventor",
           "pose": "repouso"
         }
@@ -1875,8 +1921,11 @@
       "clipe": "video-5-ideia",
       "aula": 5,
       "titulo": "O resto é menor que o grupo",
-      "duracaoEstimadaS": 76,
-      "elenco": ["helena", "debinha-inventor"],
+      "duracaoEstimadaS": 72,
+      "elenco": [
+        "helena",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-inventor": "debinha-inventor-escola"
@@ -1901,7 +1950,7 @@
           "alvo": "quadro-de-investigacao"
         },
         {
-          "ancora": "Diga em voz alta quantos times de quatro saem de trinta pessoas e quantas sobram, e confira se a sobra é menor que quatro.",
+          "ancora": "Com trinta pessoas, quantos times de quatro dá para formar? Quantas ficam de fora?",
           "plano": "medio",
           "alvo": "quadro-de-investigacao"
         }
@@ -1979,20 +2028,20 @@
           "detalhe": "O 3 do resto e o 4 do tamanho ganham contorno, com o sinal de menor entre eles."
         },
         {
-          "ancora": "Diga em voz alta quantos times de quatro saem de trinta pessoas e quantas sobram, e confira se a sobra é menor que quatro.",
+          "ancora": "Com trinta pessoas, quantos times de quatro dá para formar? Quantas ficam de fora?",
           "alvo": "quadro-de-investigacao",
           "mecanismo": "contorno",
           "detalhe": "Volta ao quadro de investigação completo, parado; Helena ao lado."
         },
         {
-          "ancora": "Diga em voz alta quantos times de quatro saem de trinta pessoas e quantas sobram, e confira se a sobra é menor que quatro.",
+          "ancora": "Com trinta pessoas, quantos times de quatro dá para formar? Quantas ficam de fora?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta quantos times de quatro saem de trinta pessoas e quantas sobram, e confira se a sobra é menor que quatro.",
+          "ancora": "Com trinta pessoas, quantos times de quatro dá para formar? Quantas ficam de fora?",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         }
@@ -2003,8 +2052,12 @@
       "clipe": "video-5-ideia-1",
       "aula": 5,
       "titulo": "Só o resto importa",
-      "duracaoEstimadaS": 93,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 94,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-feira",
@@ -2037,7 +2090,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "São dezesseis peças, em grupos de três.",
+          "ancora": "São dezesseis peças, em grupos de três. Antes de agrupar, aposte: vai sobrar alguma peça?",
           "plano": "conjunto",
           "alvo": "pecas-do-jogo"
         }
@@ -2066,19 +2119,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Dá para ter certeza?",
+          "ancora": "Eles prometem dizer o resto do resultado na divisão por quatro sem saber o número pensado. Dá para ter certeza?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Dá para ter certeza?",
+          "ancora": "Eles prometem dizer o resto do resultado na divisão por quatro sem saber o número pensado. Dá para ter certeza?",
           "alvo": "dede-inventor",
           "pose": "pensar"
         },
         {
-          "ancora": "Dá para ter certeza?",
+          "ancora": "Eles prometem dizer o resto do resultado na divisão por quatro sem saber o número pensado. Dá para ter certeza?",
           "alvo": "debinha-inventor",
           "pose": "pensar"
         },
@@ -2089,7 +2142,7 @@
           "detalhe": "Na metade esquerda, a tabela de testes da Debinha, uma linha de cada vez: 7 → 15 → resto 3; 11 → 23 → resto 3."
         },
         {
-          "ancora": "Isso prova o truque para qualquer número?",
+          "ancora": "Dois testes deram certo. Isso prova o truque para qualquer número?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -2125,13 +2178,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "São dezesseis peças, em grupos de três.",
+          "ancora": "São dezesseis peças, em grupos de três. Antes de agrupar, aposte: vai sobrar alguma peça?",
           "alvo": "pecas-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: as 16 peças soltas, sem nenhum grupo formado."
         },
         {
-          "ancora": "São dezesseis peças, em grupos de três.",
+          "ancora": "São dezesseis peças, em grupos de três. Antes de agrupar, aposte: vai sobrar alguma peça?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -2144,8 +2197,12 @@
       "clipe": "video-5-conferir",
       "aula": 5,
       "titulo": "Olho no raciocínio: o último algarismo",
-      "duracaoEstimadaS": 68,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 66,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -2176,7 +2233,7 @@
           "alvo": "balao"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que terminar em dois não diz a sobra em grupos de três.",
+          "ancora": "Como você explicaria à Debinha por que terminar em dois não diz a sobra em grupos de três?",
           "plano": "medio",
           "alvo": "grupos"
         }
@@ -2283,19 +2340,19 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que terminar em dois não diz a sobra em grupos de três.",
+          "ancora": "Como você explicaria à Debinha por que terminar em dois não diz a sobra em grupos de três?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que terminar em dois não diz a sobra em grupos de três.",
+          "ancora": "Como você explicaria à Debinha por que terminar em dois não diz a sobra em grupos de três?",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que terminar em dois não diz a sobra em grupos de três.",
+          "ancora": "Como você explicaria à Debinha por que terminar em dois não diz a sobra em grupos de três?",
           "alvo": "dede-inventor",
           "pose": "repouso"
         }
@@ -2306,15 +2363,24 @@
       "clipe": "video-6-ideia",
       "aula": 6,
       "titulo": "As sobras formam um par",
-      "duracaoEstimadaS": 72,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 70,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-esporte",
         "debinha-inventor": "debinha-inventor-esporte"
       },
       "cenario": "quadra-da-escola",
-      "objetos": ["quadro-de-investigacao", "bolinha-de-pessoa", "arco-de-dupla", "numeral-grande"],
+      "objetos": [
+        "quadro-de-investigacao",
+        "bolinha-de-pessoa",
+        "arco-de-dupla",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "Na educação física, o professor pediu duplas.",
@@ -2327,7 +2393,7 @@
           "alvo": "quadro-de-investigacao"
         },
         {
-          "ancora": "Diga em voz alta se um grupo de onze e um grupo de cinco, juntos, formam duplas sem sobra, e explique pelas sobras.",
+          "ancora": "Juntando um grupo de onze e outro de cinco, dá para formar duplas sem sobra?",
           "plano": "medio",
           "alvo": "quadro-de-investigacao"
         }
@@ -2399,25 +2465,25 @@
           "detalhe": "Um grupo de 6 em duplas desliza para junto de um grupo de 7; a bolinha solta continua solta."
         },
         {
-          "ancora": "Diga em voz alta se um grupo de onze e um grupo de cinco, juntos, formam duplas sem sobra, e explique pelas sobras.",
+          "ancora": "Juntando um grupo de onze e outro de cinco, dá para formar duplas sem sobra?",
           "alvo": "quadro-de-investigacao",
           "mecanismo": "contorno",
           "detalhe": "Volta ao quadro de investigação completo, parado; Helena ao lado."
         },
         {
-          "ancora": "Diga em voz alta se um grupo de onze e um grupo de cinco, juntos, formam duplas sem sobra, e explique pelas sobras.",
+          "ancora": "Juntando um grupo de onze e outro de cinco, dá para formar duplas sem sobra?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta se um grupo de onze e um grupo de cinco, juntos, formam duplas sem sobra, e explique pelas sobras.",
+          "ancora": "Juntando um grupo de onze e outro de cinco, dá para formar duplas sem sobra?",
           "alvo": "dede-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta se um grupo de onze e um grupo de cinco, juntos, formam duplas sem sobra, e explique pelas sobras.",
+          "ancora": "Juntando um grupo de onze e outro de cinco, dá para formar duplas sem sobra?",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         }
@@ -2428,8 +2494,12 @@
       "clipe": "video-6-ideia-1",
       "aula": 6,
       "titulo": "Tentar ou contar",
-      "duracaoEstimadaS": 84,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 85,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -2589,8 +2659,12 @@
       "clipe": "video-6-conferir",
       "aula": 6,
       "titulo": "Olho no raciocínio: quadrado não é o motivo",
-      "duracaoEstimadaS": 73,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 72,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -2626,7 +2700,7 @@
           "alvo": "balao"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, por que um único contraexemplo basta para derrubar a regra dele.",
+          "ancora": "Como você explicaria ao Dedé por que um único contraexemplo basta para derrubar a regra dele?",
           "plano": "medio",
           "alvo": "duas-salas"
         }
@@ -2733,19 +2807,19 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, por que um único contraexemplo basta para derrubar a regra dele.",
+          "ancora": "Como você explicaria ao Dedé por que um único contraexemplo basta para derrubar a regra dele?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, por que um único contraexemplo basta para derrubar a regra dele.",
+          "ancora": "Como você explicaria ao Dedé por que um único contraexemplo basta para derrubar a regra dele?",
           "alvo": "dede-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, por que um único contraexemplo basta para derrubar a regra dele.",
+          "ancora": "Como você explicaria ao Dedé por que um único contraexemplo basta para derrubar a regra dele?",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         }
@@ -2756,8 +2830,12 @@
       "clipe": "video-7-ideia",
       "aula": 7,
       "titulo": "O primeiro número das duas listas",
-      "duracaoEstimadaS": 72,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 70,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-banda",
@@ -2793,7 +2871,7 @@
           "alvo": "faixas"
         },
         {
-          "ancora": "Bata na mesa com uma mão a cada dois tempos e com a outra a cada três, e descubra em que tempo as duas batem juntas.",
+          "ancora": "Agora uma luz pisca a cada dois tempos e outra a cada três. Quando vão piscar juntas de novo?",
           "plano": "medio",
           "alvo": "faixas"
         }
@@ -2880,37 +2958,41 @@
           "detalhe": "Embaixo das faixas, MMC(6, 10) = 30; cada palavra ganha um rótulo quando é falada: mínimo, múltiplo, comum."
         },
         {
-          "ancora": "Bata na mesa com uma mão a cada dois tempos e com a outra a cada três, e descubra em que tempo as duas batem juntas.",
+          "ancora": "Agora uma luz pisca a cada dois tempos e outra a cada três. Quando vão piscar juntas de novo?",
           "alvo": "faixas",
           "mecanismo": "contorno",
-          "detalhe": "Helena de volta, ao lado do quadro parado."
+          "detalhe": "Duas faixas numeradas de 1 a 6. Um pulso azul marca os pares, outro laranja os múltiplos de três. Só depois da pausa, acender ambos no sexto tempo."
         },
         {
-          "ancora": "Bata na mesa com uma mão a cada dois tempos e com a outra a cada três, e descubra em que tempo as duas batem juntas.",
+          "ancora": "Agora uma luz pisca a cada dois tempos e outra a cada três. Quando vão piscar juntas de novo?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Bata na mesa com uma mão a cada dois tempos e com a outra a cada três, e descubra em que tempo as duas batem juntas.",
+          "ancora": "Agora uma luz pisca a cada dois tempos e outra a cada três. Quando vão piscar juntas de novo?",
           "alvo": "dede-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Bata na mesa com uma mão a cada dois tempos e com a outra a cada três, e descubra em que tempo as duas batem juntas.",
+          "ancora": "Agora uma luz pisca a cada dois tempos e outra a cada três. Quando vão piscar juntas de novo?",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "as duas faixas do tempo com o trinta aceso nas duas e a notação do mínimo múltiplo comum, paradas, enquanto quem assiste bate na mesa com as duas mãos"
+      "terminaEm": "as duas faixas do tempo com o trinta aceso nas duas e a notação do mínimo múltiplo comum, paradas, com um teste de dois e três tempos na tela"
     },
     {
       "clipe": "video-7-ideia-1",
       "aula": 7,
       "titulo": "As duas listas ou só a do maior",
-      "duracaoEstimadaS": 91,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 92,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -2948,7 +3030,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "O sino A toca a cada doze segundos, e o apito B, a cada dezoito.",
+          "ancora": "O sino A toca a cada doze segundos, e o apito B, a cada dezoito. Antes de marcar, aposte: eles voltam a tocar juntos antes de um minuto?",
           "plano": "conjunto",
           "alvo": "trilhas-do-jogo"
         }
@@ -2989,7 +3071,7 @@
           "detalhe": "Na metade direita, na mesma altura, a lista 20, 40, 60 do Dedé; o 20 e o 40 ganham um x, o 60 ganha um visto."
         },
         {
-          "ancora": "Qual dá menos trabalho quando os números crescem, e por quê?",
+          "ancora": "As duas estratégias acharam sessenta minutos. Qual dá menos trabalho quando os números crescem, e por quê?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -3019,13 +3101,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "O sino A toca a cada doze segundos, e o apito B, a cada dezoito.",
+          "ancora": "O sino A toca a cada doze segundos, e o apito B, a cada dezoito. Antes de marcar, aposte: eles voltam a tocar juntos antes de um minuto?",
           "alvo": "trilhas-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: as duas trilhas de toques vazias, com o sino A e o apito B no começo; nenhum toque marcado."
         },
         {
-          "ancora": "O sino A toca a cada doze segundos, e o apito B, a cada dezoito.",
+          "ancora": "O sino A toca a cada doze segundos, e o apito B, a cada dezoito. Antes de marcar, aposte: eles voltam a tocar juntos antes de um minuto?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -3038,8 +3120,12 @@
       "clipe": "video-7-conferir",
       "aula": 7,
       "titulo": "Olho no raciocínio: somar os intervalos",
-      "duracaoEstimadaS": 65,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 64,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-esporte",
@@ -3075,7 +3161,7 @@
           "alvo": "balao"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que o encontro precisa estar nas duas listas.",
+          "ancora": "Como você explicaria à Debinha por que o encontro precisa estar nas duas listas?",
           "plano": "medio",
           "alvo": "listas"
         }
@@ -3171,19 +3257,19 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que o encontro precisa estar nas duas listas.",
+          "ancora": "Como você explicaria à Debinha por que o encontro precisa estar nas duas listas?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que o encontro precisa estar nas duas listas.",
+          "ancora": "Como você explicaria à Debinha por que o encontro precisa estar nas duas listas?",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que o encontro precisa estar nas duas listas.",
+          "ancora": "Como você explicaria à Debinha por que o encontro precisa estar nas duas listas?",
           "alvo": "dede-inventor",
           "pose": "repouso"
         }
@@ -3194,8 +3280,12 @@
       "clipe": "video-8-ideia",
       "aula": 8,
       "titulo": "Tirar a diferença primeiro",
-      "duracaoEstimadaS": 74,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 75,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-skate",
@@ -3348,8 +3438,12 @@
       "clipe": "video-8-ideia-1",
       "aula": 8,
       "titulo": "A tabela e as barras",
-      "duracaoEstimadaS": 89,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 90,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -3382,7 +3476,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Juntos são sete, e o maior tem três a mais.",
+          "ancora": "Juntos são sete, e o maior tem três a mais. Antes de mexer nas barras, aposte: o maior passa da metade de sete?",
           "plano": "conjunto",
           "alvo": "barras-do-jogo"
         }
@@ -3453,13 +3547,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Juntos são sete, e o maior tem três a mais.",
+          "ancora": "Juntos são sete, e o maior tem três a mais. Antes de mexer nas barras, aposte: o maior passa da metade de sete?",
           "alvo": "barras-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: as duas barras, a maior com o pedaço da diferença marcado, e o total 7 ao lado; nada se mexe."
         },
         {
-          "ancora": "Juntos são sete, e o maior tem três a mais.",
+          "ancora": "Juntos são sete, e o maior tem três a mais. Antes de mexer nas barras, aposte: o maior passa da metade de sete?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -3472,8 +3566,12 @@
       "clipe": "video-8-conferir",
       "aula": 8,
       "titulo": "Olho no raciocínio: o que sobra depois de tirar",
-      "duracaoEstimadaS": 59,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 58,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -3499,7 +3597,7 @@
           "alvo": "barras"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, o que os dezesseis representam no desenho das barras.",
+          "ancora": "Como você explicaria ao Dedé o que os dezesseis representam no desenho das barras?",
           "plano": "medio",
           "alvo": "barras"
         }
@@ -3579,19 +3677,19 @@
           "detalhe": "18 + 8 = 26 e 18 − 8 = 10 com um visto cada; ao lado, 16 e 10 com a diferença 6 riscada."
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, o que os dezesseis representam no desenho das barras.",
+          "ancora": "Como você explicaria ao Dedé o que os dezesseis representam no desenho das barras?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, o que os dezesseis representam no desenho das barras.",
+          "ancora": "Como você explicaria ao Dedé o que os dezesseis representam no desenho das barras?",
           "alvo": "dede-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, o que os dezesseis representam no desenho das barras.",
+          "ancora": "Como você explicaria ao Dedé o que os dezesseis representam no desenho das barras?",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         }
@@ -3602,8 +3700,11 @@
       "clipe": "video-9-ideia",
       "aula": 9,
       "titulo": "A cor do segundo cinquenta",
-      "duracaoEstimadaS": 94,
-      "elenco": ["helena", "dede-inventor"],
+      "duracaoEstimadaS": 93,
+      "elenco": [
+        "helena",
+        "dede-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor"
@@ -3644,7 +3745,7 @@
           "alvo": "hipotese"
         },
         {
-          "ancora": "Diga em voz alta que cor vai estar acesa no segundo cinquenta e três.",
+          "ancora": "Que cor vai aparecer no segundo cinquenta e três?",
           "plano": "detalhe",
           "alvo": "reta"
         }
@@ -3751,13 +3852,13 @@
           "pose": "surpresa"
         },
         {
-          "ancora": "Diga em voz alta que cor vai estar acesa no segundo cinquenta e três.",
+          "ancora": "Que cor vai aparecer no segundo cinquenta e três?",
           "alvo": "reta",
           "mecanismo": "lugar-vazio",
           "detalhe": "A reta parada, com os doze blocos e a sobra de dois marcados."
         },
         {
-          "ancora": "Diga em voz alta que cor vai estar acesa no segundo cinquenta e três.",
+          "ancora": "Que cor vai aparecer no segundo cinquenta e três?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -3770,8 +3871,13 @@
       "clipe": "video-9-ideia-1",
       "aula": 9,
       "titulo": "Quando não sobra nada",
-      "duracaoEstimadaS": 99,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
+      "duracaoEstimadaS": 100,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -3835,19 +3941,19 @@
           "pose": "sentado"
         },
         {
-          "ancora": "Qual música vai tocar por último, quando o ônibus chegar?",
+          "ancora": "A viagem vai durar trinta e cinco músicas. Qual música vai tocar por último, quando o ônibus chegar?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Qual música vai tocar por último, quando o ônibus chegar?",
+          "ancora": "A viagem vai durar trinta e cinco músicas. Qual música vai tocar por último, quando o ônibus chegar?",
           "alvo": "debinha-inventor",
           "pose": "pensar"
         },
         {
-          "ancora": "Qual música vai tocar por último, quando o ônibus chegar?",
+          "ancora": "A viagem vai durar trinta e cinco músicas. Qual música vai tocar por último, quando o ônibus chegar?",
           "alvo": "dede-inventor",
           "pose": "pensar"
         },
@@ -3885,13 +3991,13 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Sobrar zero quer dizer que a música é a primeira do bloco, ou a última?",
+          "ancora": "Não existe música zero, Zappy. Sobrar zero quer dizer que a música é a primeira do bloco, ou a última?",
           "alvo": "conta-da-debinha",
           "mecanismo": "lugar-vazio",
           "detalhe": "As duas metades paradas; o 0 da conta pulsa."
         },
         {
-          "ancora": "Sobrar zero quer dizer que a música é a primeira do bloco, ou a última?",
+          "ancora": "Não existe música zero, Zappy. Sobrar zero quer dizer que a música é a primeira do bloco, ou a última?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -3953,8 +4059,12 @@
       "clipe": "video-9-conferir",
       "aula": 9,
       "titulo": "Olho no raciocínio: par não decide",
-      "duracaoEstimadaS": 84,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 83,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-esporte",
@@ -3985,7 +4095,7 @@
           "alvo": "balao"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, por que o par ou ímpar não serve para um bloco de três.",
+          "ancora": "Como você explicaria ao Dedé por que o par ou ímpar não serve para um bloco de três?",
           "plano": "medio",
           "alvo": "calendario"
         }
@@ -4087,19 +4197,19 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, por que o par ou ímpar não serve para um bloco de três.",
+          "ancora": "Como você explicaria ao Dedé por que o par ou ímpar não serve para um bloco de três?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, por que o par ou ímpar não serve para um bloco de três.",
+          "ancora": "Como você explicaria ao Dedé por que o par ou ímpar não serve para um bloco de três?",
           "alvo": "dede-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, por que o par ou ímpar não serve para um bloco de três.",
+          "ancora": "Como você explicaria ao Dedé por que o par ou ímpar não serve para um bloco de três?",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         }
@@ -4110,8 +4220,13 @@
       "clipe": "video-10-ideia",
       "aula": 10,
       "titulo": "O voo do drone",
-      "duracaoEstimadaS": 92,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
+      "duracaoEstimadaS": 94,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-maker",
@@ -4190,13 +4305,13 @@
           "detalhe": "O caminho em L acende, três quadrados para a direita e quatro para cima, com 7 no fim; uma linha tracejada liga a base à casa."
         },
         {
-          "ancora": "O voo em linha reta tem quantos quadrados?",
+          "ancora": "O voo em linha reta tem quantos quadrados? Faça a sua aposta.",
           "alvo": "hipotese",
           "mecanismo": "lugar-vazio",
           "detalhe": "Nada se mexe; a área Hipótese do quadro de investigação, ao lado, pulsa."
         },
         {
-          "ancora": "O voo em linha reta tem quantos quadrados?",
+          "ancora": "O voo em linha reta tem quantos quadrados? Faça a sua aposta.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -4255,8 +4370,12 @@
       "clipe": "video-10-ideia-1",
       "aula": 10,
       "titulo": "O mesmo triângulo, maior",
-      "duracaoEstimadaS": 94,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 93,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -4290,7 +4409,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Antes de andar, aposte: a reta de A até B é menor, igual ou maior que doze mais dezesseis?",
+          "ancora": "A está no ponto zero, zero, e B no ponto doze, dezesseis. Antes de andar, aposte: a reta de A até B é menor, igual ou maior que doze mais dezesseis?",
           "plano": "conjunto",
           "alvo": "malha-do-jogo"
         }
@@ -4348,7 +4467,7 @@
           "detalhe": "Na metade direita, na mesma escala, o triângulo 3, 4 e 5 e, ao lado, o mesmo triângulo ampliado duas vezes, com 6, 8 e 10."
         },
         {
-          "ancora": "Por que a reta só dobrou?",
+          "ancora": "Os quadrados da Debinha ficaram quatro vezes maiores que os do drone. Por que a reta só dobrou?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -4378,13 +4497,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Antes de andar, aposte: a reta de A até B é menor, igual ou maior que doze mais dezesseis?",
+          "ancora": "A está no ponto zero, zero, e B no ponto doze, dezesseis. Antes de andar, aposte: a reta de A até B é menor, igual ou maior que doze mais dezesseis?",
           "alvo": "malha-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: a malha com A em (0, 0) e B em (12, 16), sem nenhum caminho traçado."
         },
         {
-          "ancora": "Antes de andar, aposte: a reta de A até B é menor, igual ou maior que doze mais dezesseis?",
+          "ancora": "A está no ponto zero, zero, e B no ponto doze, dezesseis. Antes de andar, aposte: a reta de A até B é menor, igual ou maior que doze mais dezesseis?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -4397,8 +4516,12 @@
       "clipe": "video-10-conferir",
       "aula": 10,
       "titulo": "Olho no raciocínio: a vareta da pipa grande",
-      "duracaoEstimadaS": 71,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 70,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -4538,19 +4661,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que a vareta dobra e o papel fica quatro vezes maior.",
+          "ancora": "Como você explicaria à Debinha por que a vareta dobra e o papel fica quatro vezes maior?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que a vareta dobra e o papel fica quatro vezes maior.",
+          "ancora": "Como você explicaria à Debinha por que a vareta dobra e o papel fica quatro vezes maior?",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que a vareta dobra e o papel fica quatro vezes maior.",
+          "ancora": "Como você explicaria à Debinha por que a vareta dobra e o papel fica quatro vezes maior?",
           "alvo": "dede-inventor",
           "pose": "repouso"
         }
@@ -4561,8 +4684,12 @@
       "clipe": "video-11-ideia",
       "aula": 11,
       "titulo": "Medir ou provar",
-      "duracaoEstimadaS": 81,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 82,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -4633,25 +4760,25 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Quanto dá a soma dos quatro ângulos do escudo?",
+          "ancora": "Quanto dá a soma dos quatro ângulos do escudo? Faça a sua aposta.",
           "alvo": "hipotese",
           "mecanismo": "lugar-vazio",
           "detalhe": "Nada se mexe; a área Hipótese do quadro de investigação, ao lado, pulsa."
         },
         {
-          "ancora": "Quanto dá a soma dos quatro ângulos do escudo?",
+          "ancora": "Quanto dá a soma dos quatro ângulos do escudo? Faça a sua aposta.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Quanto dá a soma dos quatro ângulos do escudo?",
+          "ancora": "Quanto dá a soma dos quatro ângulos do escudo? Faça a sua aposta.",
           "alvo": "debinha-inventor",
           "pose": "pensar"
         },
         {
-          "ancora": "Quanto dá a soma dos quatro ângulos do escudo?",
+          "ancora": "Quanto dá a soma dos quatro ângulos do escudo? Faça a sua aposta.",
           "alvo": "dede-inventor",
           "pose": "pensar"
         },
@@ -4738,8 +4865,12 @@
       "clipe": "video-11-ideia-1",
       "aula": 11,
       "titulo": "De um canto só",
-      "duracaoEstimadaS": 94,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 95,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -4874,8 +5005,12 @@
       "clipe": "video-11-conferir",
       "aula": 11,
       "titulo": "Olho no raciocínio: a volta do meio",
-      "duracaoEstimadaS": 72,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 70,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -5003,19 +5138,19 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, de onde vieram os trezentos e sessenta graus a mais.",
+          "ancora": "Como você explicaria ao Dedé de onde vieram os trezentos e sessenta graus a mais?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, de onde vieram os trezentos e sessenta graus a mais.",
+          "ancora": "Como você explicaria ao Dedé de onde vieram os trezentos e sessenta graus a mais?",
           "alvo": "dede-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, de onde vieram os trezentos e sessenta graus a mais.",
+          "ancora": "Como você explicaria ao Dedé de onde vieram os trezentos e sessenta graus a mais?",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         }
@@ -5026,8 +5161,11 @@
       "clipe": "video-12-ideia",
       "aula": 12,
       "titulo": "Menos palco, mais fita",
-      "duracaoEstimadaS": 85,
-      "elenco": ["helena", "dede-inventor"],
+      "duracaoEstimadaS": 87,
+      "elenco": [
+        "helena",
+        "dede-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola"
@@ -5188,8 +5326,12 @@
       "clipe": "video-12-ideia-1",
       "aula": 12,
       "titulo": "Dividir ou completar",
-      "duracaoEstimadaS": 94,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 95,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -5264,7 +5406,7 @@
           "detalhe": "Na metade direita, na mesma escala, o L da Debinha completado com o canto tracejado; 45 − 8 = 37 embaixo."
         },
         {
-          "ancora": "Quando vale mais a pena cada estratégia?",
+          "ancora": "Os dois chegaram ao mesmo número. Quando vale mais a pena cada estratégia?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -5300,13 +5442,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Antes de contar, aposte: tirar esse pedaço diminui a área.",
+          "ancora": "Antes de contar, aposte: tirar esse pedaço diminui a área. E o contorno, diminui também ou pode ficar igual?",
           "alvo": "pedaco-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Nada é contado; o pedaço do canto pulsa."
         },
         {
-          "ancora": "Antes de contar, aposte: tirar esse pedaço diminui a área.",
+          "ancora": "Antes de contar, aposte: tirar esse pedaço diminui a área. E o contorno, diminui também ou pode ficar igual?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -5319,8 +5461,12 @@
       "clipe": "video-12-conferir",
       "aula": 12,
       "titulo": "Olho no raciocínio: a borda que muda de lugar",
-      "duracaoEstimadaS": 77,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 76,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -5442,19 +5588,19 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que tirar o canto não encurtou a fita.",
+          "ancora": "Como você explicaria à Debinha por que tirar o canto não encurtou a fita?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que tirar o canto não encurtou a fita.",
+          "ancora": "Como você explicaria à Debinha por que tirar o canto não encurtou a fita?",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que tirar o canto não encurtou a fita.",
+          "ancora": "Como você explicaria à Debinha por que tirar o canto não encurtou a fita?",
           "alvo": "dede-inventor",
           "pose": "repouso"
         }
@@ -5465,8 +5611,13 @@
       "clipe": "video-13-ideia",
       "aula": 13,
       "titulo": "Camadas e uma rampa de areia",
-      "duracaoEstimadaS": 87,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
+      "duracaoEstimadaS": 89,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-feira",
@@ -5641,8 +5792,12 @@
       "clipe": "video-13-ideia-1",
       "aula": 13,
       "titulo": "Medir ou calcular",
-      "duracaoEstimadaS": 94,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 93,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -5735,7 +5890,7 @@
           "detalhe": "Na metade direita, na mesma altura, a folha da Debinha: 7 × 2 = 14, 14 × 4 = 56, 56 ÷ 2 = 28."
         },
         {
-          "ancora": "Por que a medida do Dedé deu quase, e a conta da Debinha deu exato?",
+          "ancora": "Os dois chegaram perto do mesmo número. Por que a medida do Dedé deu quase, e a conta da Debinha deu exato?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -5771,13 +5926,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Antes de encher, aposte: a pirâmide cabe quantas vezes no prisma?",
+          "ancora": "Ela vai afinando até uma ponta. Antes de encher, aposte: a pirâmide cabe quantas vezes no prisma?",
           "alvo": "palco",
           "mecanismo": "lugar-vazio",
           "detalhe": "Nada é despejado."
         },
         {
-          "ancora": "Antes de encher, aposte: a pirâmide cabe quantas vezes no prisma?",
+          "ancora": "Ela vai afinando até uma ponta. Antes de encher, aposte: a pirâmide cabe quantas vezes no prisma?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -5791,14 +5946,24 @@
       "aula": 13,
       "titulo": "Olho no raciocínio: faltou a altura",
       "duracaoEstimadaS": 66,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
         "debinha-inventor": "debinha-inventor"
       },
       "cenario": "cozinha-de-casa",
-      "objetos": ["forma-de-vela", "parafina", "cubinho", "balao-de-pensamento", "numeral-grande"],
+      "objetos": [
+        "forma-de-vela",
+        "parafina",
+        "cubinho",
+        "balao-de-pensamento",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "A Debinha vai fazer velas numa forma de pirâmide.",
@@ -5924,19 +6089,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que nove dividido por três não é o volume da vela.",
+          "ancora": "Como você explicaria à Debinha por que nove dividido por três não é o volume da vela?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que nove dividido por três não é o volume da vela.",
+          "ancora": "Como você explicaria à Debinha por que nove dividido por três não é o volume da vela?",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que nove dividido por três não é o volume da vela.",
+          "ancora": "Como você explicaria à Debinha por que nove dividido por três não é o volume da vela?",
           "alvo": "dede-inventor",
           "pose": "repouso"
         }
@@ -5948,7 +6113,10 @@
       "aula": 14,
       "titulo": "Uniformes numa tabela",
       "duracaoEstimadaS": 75,
-      "elenco": ["helena", "debinha-inventor"],
+      "elenco": [
+        "helena",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-inventor": "debinha-inventor-esporte"
@@ -5989,7 +6157,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Aponte na tela a linha da camiseta rosa e conte em voz alta quantos uniformes ela faz.",
+          "ancora": "Aponte na tela a linha da camiseta rosa e conte quantos uniformes ela faz.",
           "plano": "detalhe",
           "alvo": "tabela"
         }
@@ -6061,13 +6229,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Aponte na tela a linha da camiseta rosa e conte em voz alta quantos uniformes ela faz.",
+          "ancora": "Aponte na tela a linha da camiseta rosa e conte quantos uniformes ela faz.",
           "alvo": "tabela",
           "mecanismo": "contorno",
           "detalhe": "A tabela parada, com o cadeado."
         },
         {
-          "ancora": "Aponte na tela a linha da camiseta rosa e conte em voz alta quantos uniformes ela faz.",
+          "ancora": "Aponte na tela a linha da camiseta rosa e conte quantos uniformes ela faz.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -6081,7 +6249,11 @@
       "aula": 14,
       "titulo": "A lista e a tabela",
       "duracaoEstimadaS": 84,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -6221,8 +6393,12 @@
       "clipe": "video-14-conferir",
       "aula": 14,
       "titulo": "Olho no raciocínio: somar não faz pares",
-      "duracaoEstimadaS": 54,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 51,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -6254,7 +6430,7 @@
           "alvo": "balao"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, por que juntar boné com jaqueta é multiplicar, e não somar.",
+          "ancora": "Como você explicaria ao Dedé por que juntar boné com jaqueta é multiplicar, e não somar?",
           "plano": "medio",
           "alvo": "tabela"
         }
@@ -6350,19 +6526,19 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, por que juntar boné com jaqueta é multiplicar, e não somar.",
+          "ancora": "Como você explicaria ao Dedé por que juntar boné com jaqueta é multiplicar, e não somar?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, por que juntar boné com jaqueta é multiplicar, e não somar.",
+          "ancora": "Como você explicaria ao Dedé por que juntar boné com jaqueta é multiplicar, e não somar?",
           "alvo": "dede-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, por que juntar boné com jaqueta é multiplicar, e não somar.",
+          "ancora": "Como você explicaria ao Dedé por que juntar boné com jaqueta é multiplicar, e não somar?",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         }
@@ -6373,8 +6549,12 @@
       "clipe": "video-15-ideia",
       "aula": 15,
       "titulo": "Meias no escuro",
-      "duracaoEstimadaS": 82,
-      "elenco": ["helena", "dede-inventor", "zappy"],
+      "duracaoEstimadaS": 84,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-acampamento"
@@ -6476,7 +6656,7 @@
           "detalhe": "Na área Teste do quadro, “pior caso + 1”, com o pior caso desenhado como uma meia de cada cor."
         },
         {
-          "ancora": "Qual é o pior caso agora?",
+          "ancora": "E se o Dedé quisesse três meias da mesma cor? Qual é o pior caso agora?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -6507,8 +6687,12 @@
       "clipe": "video-15-ideia-1",
       "aula": 15,
       "titulo": "Testar ou montar o pior caso",
-      "duracaoEstimadaS": 83,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 84,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -6588,7 +6772,7 @@
           "detalhe": "Na metade direita, na mesma altura, quatro montes de 2 cartas, um por naipe; embaixo, 4 × 2 = 8."
         },
         {
-          "ancora": "Por que eles não bastam para garantir?",
+          "ancora": "Os testes do Dedé deram certo com menos cartas. Por que eles não bastam para garantir?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -6649,8 +6833,12 @@
       "clipe": "video-15-conferir",
       "aula": 15,
       "titulo": "Olho no raciocínio: uma regra que bateu por acaso",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 65,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-esporte",
@@ -6790,19 +6978,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que três bolinhas não garantem três da mesma cor.",
+          "ancora": "Como você explicaria à Debinha por que três bolinhas não garantem três da mesma cor?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que três bolinhas não garantem três da mesma cor.",
+          "ancora": "Como você explicaria à Debinha por que três bolinhas não garantem três da mesma cor?",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que três bolinhas não garantem três da mesma cor.",
+          "ancora": "Como você explicaria à Debinha por que três bolinhas não garantem três da mesma cor?",
           "alvo": "dede-inventor",
           "pose": "repouso"
         }
@@ -6813,8 +7001,12 @@
       "clipe": "video-16-ideia",
       "aula": 16,
       "titulo": "A urna muda",
-      "duracaoEstimadaS": 68,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 70,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -6845,7 +7037,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Diga em voz alta a chance do Dedé se a Debinha tivesse devolvido o papel.",
+          "ancora": "E se a Debinha devolvesse o papel? Qual seria a chance do Dedé?",
           "plano": "detalhe",
           "alvo": "fracao"
         }
@@ -6933,25 +7125,25 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Diga em voz alta a chance do Dedé se a Debinha tivesse devolvido o papel.",
+          "ancora": "E se a Debinha devolvesse o papel? Qual seria a chance do Dedé?",
           "alvo": "fracao",
           "mecanismo": "contorno",
           "detalhe": "O saco com os papéis e as duas frações, parados."
         },
         {
-          "ancora": "Diga em voz alta a chance do Dedé se a Debinha tivesse devolvido o papel.",
+          "ancora": "E se a Debinha devolvesse o papel? Qual seria a chance do Dedé?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta a chance do Dedé se a Debinha tivesse devolvido o papel.",
+          "ancora": "E se a Debinha devolvesse o papel? Qual seria a chance do Dedé?",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta a chance do Dedé se a Debinha tivesse devolvido o papel.",
+          "ancora": "E se a Debinha devolvesse o papel? Qual seria a chance do Dedé?",
           "alvo": "dede-inventor",
           "pose": "repouso"
         }
@@ -6962,8 +7154,13 @@
       "clipe": "video-16-ideia-1",
       "aula": 16,
       "titulo": "Todos os casos ou uma fração da fração",
-      "duracaoEstimadaS": 93,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
+      "duracaoEstimadaS": 94,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -7130,8 +7327,12 @@
       "clipe": "video-16-conferir",
       "aula": 16,
       "titulo": "Olho no raciocínio: metade vezes metade",
-      "duracaoEstimadaS": 64,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 62,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -7264,19 +7465,19 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, por que a segunda chance não é mais metade.",
+          "ancora": "Como você explicaria ao Dedé por que a segunda chance não é mais metade?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, por que a segunda chance não é mais metade.",
+          "ancora": "Como você explicaria ao Dedé por que a segunda chance não é mais metade?",
           "alvo": "dede-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, por que a segunda chance não é mais metade.",
+          "ancora": "Como você explicaria ao Dedé por que a segunda chance não é mais metade?",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         }
@@ -7288,7 +7489,11 @@
       "aula": 17,
       "titulo": "O que a placa garante",
       "duracaoEstimadaS": 96,
-      "elenco": ["helena", "debinha-inventor", "zappy"],
+      "elenco": [
+        "helena",
+        "debinha-inventor",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-inventor": "debinha-inventor-escola"
@@ -7311,7 +7516,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Essa chave vai abrir a porta, com certeza?",
+          "ancora": "A Debinha está diante da porta de cadeado vermelho, com a chave dourada na mão. Essa chave vai abrir a porta, com certeza?",
           "plano": "detalhe",
           "alvo": "problema"
         },
@@ -7326,7 +7531,7 @@
           "alvo": "zappy"
         },
         {
-          "ancora": "o que a regra diz delas?",
+          "ancora": "Vamos conferir, Zappy: o que a regra diz delas?",
           "plano": "conjunto",
           "alvo": "portas-azuis"
         },
@@ -7342,7 +7547,7 @@
           "transicao": "corte"
         },
         {
-          "ancora": "Invente uma regra com todo e diga em voz alta uma coisa que ela garante e uma que ela não diz.",
+          "ancora": "Invente uma regra com todo e pense uma coisa que ela garante e uma que ela não diz.",
           "plano": "conjunto",
           "alvo": "placa",
           "transicao": "corte"
@@ -7367,13 +7572,13 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Essa chave vai abrir a porta, com certeza?",
+          "ancora": "A Debinha está diante da porta de cadeado vermelho, com a chave dourada na mão. Essa chave vai abrir a porta, com certeza?",
           "alvo": "problema",
           "mecanismo": "aparecer",
           "detalhe": "A porta do cadeado vermelho de perto e a chave dourada na mão da Debinha; na área Problema do quadro de investigação, o cadeado vermelho com um ponto de interrogação."
         },
         {
-          "ancora": "Essa chave vai abrir a porta, com certeza?",
+          "ancora": "A Debinha está diante da porta de cadeado vermelho, com a chave dourada na mão. Essa chave vai abrir a porta, com certeza?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -7424,20 +7629,20 @@
           "pose": "pensar"
         },
         {
-          "ancora": "o que a regra diz delas?",
+          "ancora": "Vamos conferir, Zappy: o que a regra diz delas?",
           "alvo": "portas-azuis",
           "mecanismo": "lugar-vazio",
           "detalhe": "As portas azuis com contorno; a área Hipótese pulsa."
         },
         {
-          "ancora": "o que a regra diz delas?",
+          "ancora": "Vamos conferir, Zappy: o que a regra diz delas?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "o que a regra diz delas?",
+          "ancora": "Vamos conferir, Zappy: o que a regra diz delas?",
           "alvo": "debinha-inventor",
           "pose": "pensar"
         },
@@ -7460,20 +7665,20 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Invente uma regra com todo e diga em voz alta uma coisa que ela garante e uma que ela não diz.",
+          "ancora": "Invente uma regra com todo e pense uma coisa que ela garante e uma que ela não diz.",
           "alvo": "placa",
           "mecanismo": "contorno",
           "detalhe": "Volta à sala de fuga: a placa, a seta e as três portas, paradas."
         },
         {
-          "ancora": "Invente uma regra com todo e diga em voz alta uma coisa que ela garante e uma que ela não diz.",
+          "ancora": "Invente uma regra com todo e pense uma coisa que ela garante e uma que ela não diz.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Invente uma regra com todo e diga em voz alta uma coisa que ela garante e uma que ela não diz.",
+          "ancora": "Invente uma regra com todo e pense uma coisa que ela garante e uma que ela não diz.",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         }
@@ -7485,7 +7690,11 @@
       "aula": 17,
       "titulo": "Três testes ou um contraexemplo",
       "duracaoEstimadaS": 88,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -7578,7 +7787,7 @@
           "detalhe": "O baú da Debinha ganha contorno verde e o rótulo “Contraexemplo”; a conclusão do Dedé, na tabela, fica riscada."
         },
         {
-          "ancora": "Por que eles não bastaram?",
+          "ancora": "Os três testes do Dedé deram certo. Por que eles não bastaram?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -7633,15 +7842,25 @@
       "clipe": "video-17-conferir",
       "aula": 17,
       "titulo": "Olho no raciocínio: a seta ao contrário",
-      "duracaoEstimadaS": 63,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 62,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-skate",
         "debinha-inventor": "debinha-inventor"
       },
       "cenario": "praca-com-pista-de-skate",
-      "objetos": ["cartaz-do-passeio", "capacete", "skate", "seta-da-regra", "balao-de-pensamento"],
+      "objetos": [
+        "cartaz-do-passeio",
+        "capacete",
+        "skate",
+        "seta-da-regra",
+        "balao-de-pensamento"
+      ],
       "planos": [
         {
           "ancora": "O clube de ciclismo do bairro tem uma regra: todo mundo que vai ao passeio de domingo usa capacete.",
@@ -7766,19 +7985,19 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que o capacete do Dedé não prova que ele vai ao passeio.",
+          "ancora": "Como você explicaria à Debinha por que o capacete do Dedé não prova que ele vai ao passeio?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que o capacete do Dedé não prova que ele vai ao passeio.",
+          "ancora": "Como você explicaria à Debinha por que o capacete do Dedé não prova que ele vai ao passeio?",
           "alvo": "dede-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para a Debinha, por que o capacete do Dedé não prova que ele vai ao passeio.",
+          "ancora": "Como você explicaria à Debinha por que o capacete do Dedé não prova que ele vai ao passeio?",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         }
@@ -7789,8 +8008,12 @@
       "clipe": "video-18-ideia",
       "aula": 18,
       "titulo": "O que nenhuma jogada muda",
-      "duracaoEstimadaS": 89,
-      "elenco": ["helena", "dede-inventor", "zappy"],
+      "duracaoEstimadaS": 91,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor"
@@ -7811,7 +8034,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Aposte: com as cartas certas, ele chega lá?",
+          "ancora": "O Dedé quer cair na casa dez, que dá prêmio. Aposte: com as cartas certas, ele chega lá?",
           "plano": "detalhe",
           "alvo": "hipotese"
         },
@@ -7831,7 +8054,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Diga em voz alta uma casa onde o peão pode cair e uma onde ele nunca cai, com o porquê.",
+          "ancora": "Pense em uma casa onde o peão pode cair e uma onde ele nunca cai, com o porquê.",
           "plano": "conjunto",
           "alvo": "casas-impares"
         }
@@ -7855,13 +8078,13 @@
           "pose": "sentado"
         },
         {
-          "ancora": "Aposte: com as cartas certas, ele chega lá?",
+          "ancora": "O Dedé quer cair na casa dez, que dá prêmio. Aposte: com as cartas certas, ele chega lá?",
           "alvo": "hipotese",
           "mecanismo": "lugar-vazio",
           "detalhe": "A casa 10 ganha uma estrela; na área Problema do quadro de investigação, 7 → 10?; a área Hipótese pulsa."
         },
         {
-          "ancora": "Aposte: com as cartas certas, ele chega lá?",
+          "ancora": "O Dedé quer cair na casa dez, que dá prêmio. Aposte: com as cartas certas, ele chega lá?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -7929,20 +8152,20 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Diga em voz alta uma casa onde o peão pode cair e uma onde ele nunca cai, com o porquê.",
+          "ancora": "Pense em uma casa onde o peão pode cair e uma onde ele nunca cai, com o porquê.",
           "alvo": "casas-impares",
           "mecanismo": "contorno",
           "detalhe": "O tabuleiro parado, com as casas ímpares acesas."
         },
         {
-          "ancora": "Diga em voz alta uma casa onde o peão pode cair e uma onde ele nunca cai, com o porquê.",
+          "ancora": "Pense em uma casa onde o peão pode cair e uma onde ele nunca cai, com o porquê.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta uma casa onde o peão pode cair e uma onde ele nunca cai, com o porquê.",
+          "ancora": "Pense em uma casa onde o peão pode cair e uma onde ele nunca cai, com o porquê.",
           "alvo": "dede-inventor",
           "pose": "repouso"
         }
@@ -7953,8 +8176,12 @@
       "clipe": "video-18-ideia-1",
       "aula": 18,
       "titulo": "Tentar muito ou achar o que não muda",
-      "duracaoEstimadaS": 92,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 93,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -8045,7 +8272,7 @@
           "detalhe": "Na metade direita, na mesma altura, os dois montes juntos numa barra de 14 fichas; a fronteira entre os montes anda uma ficha de cada vez, e a barra não muda de tamanho; ao lado, 7 + 8 com o sinal de diferente de 14."
         },
         {
-          "ancora": "Qual delas garante que nunca vai dar?",
+          "ancora": "As duas estratégias apontam para o mesmo lado. Qual delas garante que nunca vai dar?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -8100,15 +8327,24 @@
       "clipe": "video-18-conferir",
       "aula": 18,
       "titulo": "Olho no raciocínio: o invariante errado",
-      "duracaoEstimadaS": 73,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 72,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
         "debinha-inventor": "debinha-inventor"
       },
       "cenario": "quarto-do-dede-inventor",
-      "objetos": ["celular", "balao-de-pensamento", "numeral-grande", "bolinhas-em-grupos-de-tres"],
+      "objetos": [
+        "celular",
+        "balao-de-pensamento",
+        "numeral-grande",
+        "bolinhas-em-grupos-de-tres"
+      ],
       "planos": [
         {
           "ancora": "No celular, o Dedé achou um jogo de números: começa no quatro, e cada jogada soma três.",
@@ -8126,7 +8362,7 @@
           "alvo": "balao"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, como conferir se uma propriedade é mesmo um invariante.",
+          "ancora": "Como você explicaria ao Dedé como conferir se uma propriedade é mesmo um invariante?",
           "plano": "medio",
           "alvo": "grupos"
         }
@@ -8172,19 +8408,19 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Mas onde o argumento do Dedé falha?",
+          "ancora": "A conclusão até pode estar certa. Mas onde o argumento do Dedé falha?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Mas onde o argumento do Dedé falha?",
+          "ancora": "A conclusão até pode estar certa. Mas onde o argumento do Dedé falha?",
           "alvo": "dede-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Mas onde o argumento do Dedé falha?",
+          "ancora": "A conclusão até pode estar certa. Mas onde o argumento do Dedé falha?",
           "alvo": "debinha-inventor",
           "pose": "pensar"
         },
@@ -8223,19 +8459,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, como conferir se uma propriedade é mesmo um invariante.",
+          "ancora": "Como você explicaria ao Dedé como conferir se uma propriedade é mesmo um invariante?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, como conferir se uma propriedade é mesmo um invariante.",
+          "ancora": "Como você explicaria ao Dedé como conferir se uma propriedade é mesmo um invariante?",
           "alvo": "dede-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta, como se fosse para o Dedé, como conferir se uma propriedade é mesmo um invariante.",
+          "ancora": "Como você explicaria ao Dedé como conferir se uma propriedade é mesmo um invariante?",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         }
@@ -8246,8 +8482,12 @@
       "clipe": "video-19-ideia",
       "aula": 19,
       "titulo": "Tirar o que você já conhece",
-      "duracaoEstimadaS": 89,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 91,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -8406,8 +8646,13 @@
       "clipe": "video-19-aplicar",
       "aula": 19,
       "titulo": "Começar pela pista mais simples",
-      "duracaoEstimadaS": 91,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
+      "duracaoEstimadaS": 92,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -8582,7 +8827,11 @@
       "aula": 20,
       "titulo": "O valor do meio",
       "duracaoEstimadaS": 70,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -8614,7 +8863,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Pense nos seus três últimos resultados num jogo, ponha em ordem e diga em voz alta qual é a mediana.",
+          "ancora": "Aqui estão três placares: oito, dois e cinco. Coloque em ordem. Qual é a mediana?",
           "plano": "conjunto",
           "alvo": "barra-do-meio"
         }
@@ -8688,25 +8937,25 @@
           "pose": "surpresa"
         },
         {
-          "ancora": "Pense nos seus três últimos resultados num jogo, ponha em ordem e diga em voz alta qual é a mediana.",
+          "ancora": "Aqui estão três placares: oito, dois e cinco. Coloque em ordem. Qual é a mediana?",
           "alvo": "barra-do-meio",
           "mecanismo": "contorno",
-          "detalhe": "As cinco barras em ordem, paradas, com a do meio contornada."
+          "detalhe": "Três cartões com 8, 2 e 5. Depois da pausa, deslizam para formar 2, 5 e 8. Destacar o cartão central."
         },
         {
-          "ancora": "Pense nos seus três últimos resultados num jogo, ponha em ordem e diga em voz alta qual é a mediana.",
+          "ancora": "Aqui estão três placares: oito, dois e cinco. Coloque em ordem. Qual é a mediana?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Pense nos seus três últimos resultados num jogo, ponha em ordem e diga em voz alta qual é a mediana.",
+          "ancora": "Aqui estão três placares: oito, dois e cinco. Coloque em ordem. Qual é a mediana?",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Pense nos seus três últimos resultados num jogo, ponha em ordem e diga em voz alta qual é a mediana.",
+          "ancora": "Aqui estão três placares: oito, dois e cinco. Coloque em ordem. Qual é a mediana?",
           "alvo": "dede-inventor",
           "pose": "repouso"
         }
@@ -8718,7 +8967,11 @@
       "aula": 20,
       "titulo": "Uma ponta que cresce",
       "duracaoEstimadaS": 95,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -8755,7 +9008,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Antes de mexer nas barras, aposte: a mediana vai ser um desses três números?",
+          "ancora": "As medidas são treze, seis e oito. Antes de mexer nas barras, aposte: a mediana vai ser um desses três números?",
           "plano": "conjunto",
           "alvo": "barras-do-jogo"
         }
@@ -8826,13 +9079,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Antes de mexer nas barras, aposte: a mediana vai ser um desses três números?",
+          "ancora": "As medidas são treze, seis e oito. Antes de mexer nas barras, aposte: a mediana vai ser um desses três números?",
           "alvo": "barras-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: as três barras fora de ordem, 13, 6 e 8, sem nenhuma marcada."
         },
         {
-          "ancora": "Antes de mexer nas barras, aposte: a mediana vai ser um desses três números?",
+          "ancora": "As medidas são treze, seis e oito. Antes de mexer nas barras, aposte: a mediana vai ser um desses três números?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -8845,8 +9098,12 @@
       "clipe": "video-21-ideia",
       "aula": 21,
       "titulo": "Duas condições ao mesmo tempo",
-      "duracaoEstimadaS": 86,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 88,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-esporte",
@@ -8872,7 +9129,7 @@
           "alvo": "quadro-de-investigacao"
         },
         {
-          "ancora": "Diga em voz alta por que dez e nove pareciam certos e onde eles falharam.",
+          "ancora": "Pense por que dez e nove pareciam certos e onde eles falharam.",
           "plano": "conjunto",
           "alvo": "quadro-de-investigacao"
         }
@@ -8960,25 +9217,25 @@
           "detalhe": "Na área Teste: 12 + 7 = 19 e 12 − 7 = 5, os dois com visto verde."
         },
         {
-          "ancora": "Diga em voz alta por que dez e nove pareciam certos e onde eles falharam.",
+          "ancora": "Pense por que dez e nove pareciam certos e onde eles falharam.",
           "alvo": "quadro-de-investigacao",
           "mecanismo": "contorno",
           "detalhe": "Volta ao quadro de investigação completo, parado, ao lado do placar."
         },
         {
-          "ancora": "Diga em voz alta por que dez e nove pareciam certos e onde eles falharam.",
+          "ancora": "Pense por que dez e nove pareciam certos e onde eles falharam.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta por que dez e nove pareciam certos e onde eles falharam.",
+          "ancora": "Pense por que dez e nove pareciam certos e onde eles falharam.",
           "alvo": "dede-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta por que dez e nove pareciam certos e onde eles falharam.",
+          "ancora": "Pense por que dez e nove pareciam certos e onde eles falharam.",
           "alvo": "debinha-inventor",
           "pose": "pensar"
         }
@@ -8989,8 +9246,12 @@
       "clipe": "video-21-aplicar",
       "aula": 21,
       "titulo": "Tabela de tentativas ou barras",
-      "duracaoEstimadaS": 88,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 89,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -9059,7 +9320,7 @@
           "detalhe": "Na metade esquerda, a tabela do Dedé cresce linha a linha: 15 e 15 (0), 16 e 14 (2), 17 e 13 (4), 18 e 12 (6), 19 e 11 (8)."
         },
         {
-          "ancora": "Repare na diferença: ela cresce de dois em dois.",
+          "ancora": "Repare na diferença: ela cresce de dois em dois. Por quê?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -9126,8 +9387,12 @@
       "clipe": "video-22-ideia",
       "aula": 22,
       "titulo": "Contado duas vezes",
-      "duracaoEstimadaS": 71,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 73,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -9216,7 +9481,7 @@
           "pose": "repouso"
         },
         {
-          "ancora": "São mesmo vinte e cinco pessoas diferentes?",
+          "ancora": "São mesmo vinte e cinco pessoas diferentes? O que você acha?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -9276,7 +9541,12 @@
       "aula": 22,
       "titulo": "Tirar o meio uma vez só",
       "duracaoEstimadaS": 88,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -9443,8 +9713,11 @@
       "clipe": "video-23-ideia",
       "aula": 23,
       "titulo": "A troca não muda a quantidade",
-      "duracaoEstimadaS": 85,
-      "elenco": ["helena", "dede-inventor"],
+      "duracaoEstimadaS": 86,
+      "elenco": [
+        "helena",
+        "dede-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor"
@@ -9502,13 +9775,13 @@
           "detalhe": "Um quadro de ordens com quatro colunas; em cima, 3004 em fichas: três de mil, nenhuma de cem, nenhuma de dez e quatro de um; embaixo, 1528."
         },
         {
-          "ancora": "De onde vem a troca?",
+          "ancora": "Nas unidades, quatro menos oito não dá, e as casas da centena e da dezena estão vazias. De onde vem a troca?",
           "alvo": "colunas-vazias",
           "mecanismo": "lugar-vazio",
           "detalhe": "As colunas vazias da centena e da dezena pulsam."
         },
         {
-          "ancora": "De onde vem a troca?",
+          "ancora": "Nas unidades, quatro menos oito não dá, e as casas da centena e da dezena estão vazias. De onde vem a troca?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -9562,8 +9835,12 @@
       "clipe": "video-23-aplicar",
       "aula": 23,
       "titulo": "Conferir somando",
-      "duracaoEstimadaS": 92,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 93,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -9600,7 +9877,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Antes de começar, aposte: o resultado dá mais ou menos que quatro mil?",
+          "ancora": "A conta é cinco mil e sete menos mil trezentos e oitenta e dois. Antes de começar, aposte: o resultado dá mais ou menos que quatro mil?",
           "plano": "conjunto",
           "alvo": "quadro-do-jogo"
         }
@@ -9658,7 +9935,7 @@
           "detalhe": "Na metade direita, na mesma altura, a conta da Debinha com as trocas marcadas em cima das colunas: 2266."
         },
         {
-          "ancora": "Como decidir sem refazer tudo?",
+          "ancora": "As duas respostas não podem estar certas. Como decidir sem refazer tudo?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -9704,13 +9981,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Antes de começar, aposte: o resultado dá mais ou menos que quatro mil?",
+          "ancora": "A conta é cinco mil e sete menos mil trezentos e oitenta e dois. Antes de começar, aposte: o resultado dá mais ou menos que quatro mil?",
           "alvo": "quadro-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: o quadro de ordens com 5007 em fichas e a conta 5007 menos 1382, sem resultado."
         },
         {
-          "ancora": "Antes de começar, aposte: o resultado dá mais ou menos que quatro mil?",
+          "ancora": "A conta é cinco mil e sete menos mil trezentos e oitenta e dois. Antes de começar, aposte: o resultado dá mais ou menos que quatro mil?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -9723,8 +10000,11 @@
       "clipe": "video-24-ideia",
       "aula": 24,
       "titulo": "Cortar os lados",
-      "duracaoEstimadaS": 90,
-      "elenco": ["helena", "dede-inventor"],
+      "duracaoEstimadaS": 92,
+      "elenco": [
+        "helena",
+        "dede-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola"
@@ -9744,7 +10024,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Como você contaria sem contar uma por uma?",
+          "ancora": "Quantas placas são? Como você contaria sem contar uma por uma?",
           "plano": "superior",
           "alvo": "malha"
         },
@@ -9778,7 +10058,7 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Como você contaria sem contar uma por uma?",
+          "ancora": "Quantas placas são? Como você contaria sem contar uma por uma?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -9844,8 +10124,12 @@
       "clipe": "video-24-aplicar",
       "aula": 24,
       "titulo": "Os quatro pedaços",
-      "duracaoEstimadaS": 81,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 82,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-horta",
@@ -9884,7 +10168,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Antes de cortar, aposte: a área passa de seiscentos?",
+          "ancora": "O retângulo mede quarenta e três por dezesseis. Antes de cortar, aposte: a área passa de seiscentos?",
           "plano": "conjunto",
           "alvo": "retangulo-do-jogo"
         }
@@ -9925,7 +10209,7 @@
           "detalhe": "Na metade direita, na mesma escala, a malha do Dedé com os quatro pedaços pintados: 100, 30, 70 e 21; 221 embaixo."
         },
         {
-          "ancora": "Que parte do canteiro a conta da Debinha deixou de fora?",
+          "ancora": "Os dois cortaram os lados do mesmo jeito. Que parte do canteiro a conta da Debinha deixou de fora?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -9971,13 +10255,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Antes de cortar, aposte: a área passa de seiscentos?",
+          "ancora": "O retângulo mede quarenta e três por dezesseis. Antes de cortar, aposte: a área passa de seiscentos?",
           "alvo": "retangulo-do-jogo",
           "mecanismo": "lugar-vazio",
           "detalhe": "Visual do jogo: o retângulo de 43 por 16 sobre a malha, sem nenhum corte."
         },
         {
-          "ancora": "Antes de cortar, aposte: a área passa de seiscentos?",
+          "ancora": "O retângulo mede quarenta e três por dezesseis. Antes de cortar, aposte: a área passa de seiscentos?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -9991,7 +10275,12 @@
       "aula": 25,
       "titulo": "Grupos grandes primeiro",
       "duracaoEstimadaS": 92,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-oficina",
@@ -10030,7 +10319,7 @@
           "transicao": "corte"
         },
         {
-          "ancora": "Aponte cada número da conta e diga em voz alta o que ele conta: o total, o kit, os kits ou a sobra.",
+          "ancora": "Aponte cada número da conta e pense o que ele conta: o total, o kit, os kits ou a sobra.",
           "plano": "detalhe",
           "alvo": "notacao",
           "transicao": "corte"
@@ -10157,13 +10446,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Aponte cada número da conta e diga em voz alta o que ele conta: o total, o kit, os kits ou a sobra.",
+          "ancora": "Aponte cada número da conta e pense o que ele conta: o total, o kit, os kits ou a sobra.",
           "alvo": "notacao",
           "mecanismo": "contorno",
           "detalhe": "Volta ao registro com a conta 683 = 4 × 170 + 3, parada."
         },
         {
-          "ancora": "Aponte cada número da conta e diga em voz alta o que ele conta: o total, o kit, os kits ou a sobra.",
+          "ancora": "Aponte cada número da conta e pense o que ele conta: o total, o kit, os kits ou a sobra.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -10176,8 +10465,12 @@
       "clipe": "video-25-aplicar",
       "aula": 25,
       "titulo": "Um resto grande demais",
-      "duracaoEstimadaS": 91,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 92,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -10273,7 +10566,7 @@
           "detalhe": "Na metade direita, na mesma altura, a prancheta da Debinha: 50 caixas → 450, sobram 80; 8 caixas → 72, sobram 8."
         },
         {
-          "ancora": "Qual sobra pode ser o resto, e como dá para saber sem refazer a conta?",
+          "ancora": "Os dois partiram do mesmo começo e chegaram a sobras diferentes. Qual sobra pode ser o resto, e como dá para saber sem refazer a conta?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -10350,8 +10643,11 @@
       "clipe": "video-26-ideia",
       "aula": 26,
       "titulo": "Triângulos a partir de um canto",
-      "duracaoEstimadaS": 74,
-      "elenco": ["helena", "dede-inventor"],
+      "duracaoEstimadaS": 76,
+      "elenco": [
+        "helena",
+        "dede-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor"
@@ -10499,7 +10795,11 @@
       "aula": 26,
       "titulo": "A tabela e o porquê",
       "duracaoEstimadaS": 87,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -10582,7 +10882,7 @@
           "detalhe": "Na metade esquerda, a tabela com uma seta “− 2” ao lado de cada linha."
         },
         {
-          "ancora": "Cinco casos deram certo.",
+          "ancora": "Cinco casos deram certo. Isso prova que o padrão vale para qualquer polígono?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -10643,8 +10943,12 @@
       "clipe": "video-27-ideia",
       "aula": 27,
       "titulo": "A soma de todos, repartida",
-      "duracaoEstimadaS": 81,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 83,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -10685,7 +10989,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Explique em voz alta por que a conta da soma de todos vale para as três linhas ao mesmo tempo.",
+          "ancora": "Explique do seu jeito por que a conta da soma de todos vale para as três linhas ao mesmo tempo.",
           "plano": "conjunto",
           "alvo": "conta"
         }
@@ -10793,19 +11097,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta por que a conta da soma de todos vale para as três linhas ao mesmo tempo.",
+          "ancora": "Explique do seu jeito por que a conta da soma de todos vale para as três linhas ao mesmo tempo.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta por que a conta da soma de todos vale para as três linhas ao mesmo tempo.",
+          "ancora": "Explique do seu jeito por que a conta da soma de todos vale para as três linhas ao mesmo tempo.",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta por que a conta da soma de todos vale para as três linhas ao mesmo tempo.",
+          "ancora": "Explique do seu jeito por que a conta da soma de todos vale para as três linhas ao mesmo tempo.",
           "alvo": "dede-inventor",
           "pose": "repouso"
         }
@@ -10817,7 +11121,11 @@
       "aula": 27,
       "titulo": "Se cada número cresce",
       "duracaoEstimadaS": 77,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -10896,7 +11204,7 @@
           "detalhe": "Na metade direita, na mesma altura, uma linha 7, 0, 5 do mural vira 11, 4, 9; um +4 aparece em cima de cada número e um +12 no fim da linha."
         },
         {
-          "ancora": "Por que o atalho do Dedé é seguro?",
+          "ancora": "Por que o atalho do Dedé é seguro? Por que a linha não cresce só quatro?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -10967,8 +11275,12 @@
       "clipe": "video-28-ideia",
       "aula": 28,
       "titulo": "Do último passo para o primeiro",
-      "duracaoEstimadaS": 76,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 78,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -11101,7 +11413,7 @@
           "detalhe": "O 7 passa pela máquina para a frente: vira 21 e depois 25, igual ao placar."
         },
         {
-          "ancora": "Explique em voz alta por que o bônus de quatro precisa sair antes da divisão por três.",
+          "ancora": "Explique do seu jeito por que o bônus de quatro precisa sair antes da divisão por três.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -11114,8 +11426,12 @@
       "clipe": "video-28-aplicar",
       "aula": 28,
       "titulo": "Testar entradas ou desfazer",
-      "duracaoEstimadaS": 86,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 88,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -11209,7 +11525,7 @@
           "detalhe": "Na metade direita, na mesma altura, a tabela do Dedé: entrada 6 → 32, entrada 7 → 36, com um visto."
         },
         {
-          "ancora": "Como saber qual está certa?",
+          "ancora": "As duas respostas não batem. Como saber qual está certa?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -11296,8 +11612,12 @@
       "clipe": "video-29-ideia",
       "aula": 29,
       "titulo": "A sobra também viaja",
-      "duracaoEstimadaS": 90,
-      "elenco": ["helena", "debinha-inventor", "zappy"],
+      "duracaoEstimadaS": 92,
+      "elenco": [
+        "helena",
+        "debinha-inventor",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "debinha-inventor": "debinha-inventor-escola"
@@ -11337,7 +11657,7 @@
           "alvo": "zappy"
         },
         {
-          "ancora": "Diga em voz alta uma situação em que a sobra pede mais um grupo e outra em que ela fica de fora.",
+          "ancora": "Pense em uma situação em que a sobra pede mais um grupo e outra em que ela fica de fora.",
           "plano": "superior",
           "alvo": "vans"
         }
@@ -11437,20 +11757,20 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Diga em voz alta uma situação em que a sobra pede mais um grupo e outra em que ela fica de fora.",
+          "ancora": "Pense em uma situação em que a sobra pede mais um grupo e outra em que ela fica de fora.",
           "alvo": "vans",
           "mecanismo": "contorno",
           "detalhe": "Volta à vista de cima das cinco vans, parada."
         },
         {
-          "ancora": "Diga em voz alta uma situação em que a sobra pede mais um grupo e outra em que ela fica de fora.",
+          "ancora": "Pense em uma situação em que a sobra pede mais um grupo e outra em que ela fica de fora.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta uma situação em que a sobra pede mais um grupo e outra em que ela fica de fora.",
+          "ancora": "Pense em uma situação em que a sobra pede mais um grupo e outra em que ela fica de fora.",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         }
@@ -11461,8 +11781,12 @@
       "clipe": "video-29-aplicar",
       "aula": 29,
       "titulo": "De seis em seis ou pela tabuada",
-      "duracaoEstimadaS": 87,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 88,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -11542,7 +11866,7 @@
           "detalhe": "Na metade direita, na mesma altura, duas linhas da tabuada: 6 × 9 = 54, riscada, e 6 × 8 = 48, com contorno."
         },
         {
-          "ancora": "O que cada estratégia mostra melhor?",
+          "ancora": "Os dois acharam oito mesas cheias. O que cada estratégia mostra melhor?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -11603,8 +11927,12 @@
       "clipe": "video-30-ideia",
       "aula": 30,
       "titulo": "Quilos e gramas na mesma conta",
-      "duracaoEstimadaS": 78,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 76,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -11636,7 +11964,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Diga em voz alta quantos gramas tem um quilo e por que o Dedé não podia comparar cinco com quatro mil e duzentos.",
+          "ancora": "Quantos gramas tem um quilo? Por que o Dedé precisava converter primeiro?",
           "plano": "detalhe",
           "alvo": "barra"
         }
@@ -11681,25 +12009,25 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Mais ou menos que um quilo?",
+          "ancora": "Cabe mais alguma coisa? Mais ou menos que um quilo?",
           "alvo": "hipotese",
           "mecanismo": "lugar-vazio",
           "detalhe": "Nada se mexe; a área Hipótese do quadro de investigação pulsa."
         },
         {
-          "ancora": "Mais ou menos que um quilo?",
+          "ancora": "Cabe mais alguma coisa? Mais ou menos que um quilo?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Mais ou menos que um quilo?",
+          "ancora": "Cabe mais alguma coisa? Mais ou menos que um quilo?",
           "alvo": "dede-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Mais ou menos que um quilo?",
+          "ancora": "Cabe mais alguma coisa? Mais ou menos que um quilo?",
           "alvo": "debinha-inventor",
           "pose": "pensar"
         },
@@ -11744,7 +12072,7 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Diga em voz alta quantos gramas tem um quilo e por que o Dedé não podia comparar cinco com quatro mil e duzentos.",
+          "ancora": "Quantos gramas tem um quilo? Por que o Dedé precisava converter primeiro?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -11758,7 +12086,11 @@
       "aula": 30,
       "titulo": "Tirar ou completar",
       "duracaoEstimadaS": 91,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -11838,7 +12170,7 @@
           "detalhe": "Na metade direita, na mesma altura, uma reta de 1360 a 2000 com dois saltos: +40 e +600."
         },
         {
-          "ancora": "Qual caminho é mais seguro para fazer de cabeça?",
+          "ancora": "Os dois chegaram a seiscentos e quarenta gramas. Qual caminho é mais seguro para fazer de cabeça?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -11899,8 +12231,12 @@
       "clipe": "video-31-ideia",
       "aula": 31,
       "titulo": "O marco corta o intervalo",
-      "duracaoEstimadaS": 80,
-      "elenco": ["helena", "dede-inventor", "zappy"],
+      "duracaoEstimadaS": 81,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "zappy"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor"
@@ -12047,8 +12383,12 @@
       "clipe": "video-31-aplicar",
       "aula": 31,
       "titulo": "Pelo fim ou pelo total",
-      "duracaoEstimadaS": 93,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 94,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-escola",
@@ -12211,8 +12551,12 @@
       "clipe": "video-32-ideia",
       "aula": 32,
       "titulo": "Quando a lista está completa",
-      "duracaoEstimadaS": 89,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 91,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor",
@@ -12253,7 +12597,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Explique em voz alta como a Debinha soube que a lista tinha acabado.",
+          "ancora": "Explique do seu jeito como a Debinha soube que a lista tinha acabado.",
           "plano": "detalhe",
           "alvo": "tabela"
         }
@@ -12312,7 +12656,7 @@
           "detalhe": "Os dois retângulos aparecem um de cada vez, na mesma escala, e cada um entra numa linha da tabela: 1 × 10, 2 × 5."
         },
         {
-          "ancora": "E com cinco linhas de duas?",
+          "ancora": "Com três ou quatro linhas não dá, porque sobram placas. E com cinco linhas de duas?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -12352,7 +12696,7 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Explique em voz alta como a Debinha soube que a lista tinha acabado.",
+          "ancora": "Explique do seu jeito como a Debinha soube que a lista tinha acabado.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -12365,8 +12709,12 @@
       "clipe": "video-32-aplicar",
       "aula": 32,
       "titulo": "Dois testes ou a lista toda",
-      "duracaoEstimadaS": 89,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 90,
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-inventor"
+      ],
       "figurino": {
         "helena": "helena-aula",
         "dede-inventor": "dede-inventor-horta",
@@ -12445,7 +12793,7 @@
           "detalhe": "Na metade direita, na mesma altura, a tabela da Debinha com quatro linhas e os contornos 62, 34, 26 e 22."
         },
         {
-          "ancora": "Quem pode afirmar que não existe um canteiro com menos cerca?",
+          "ancora": "Os dois escolheram o mesmo canteiro. Quem pode afirmar que não existe um canteiro com menos cerca?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3

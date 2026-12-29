@@ -1,0 +1,287 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-visionario",
+  "lessonSlug": "educacao-financeira-visionario-aula-4",
+  "title": "Partes e mudanças de preço",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Uma parte de qual total?\n\nIdentificar a base de cada porcentagem numa regra em etapas e calcular a participação no total multiplicando as frações de cada etapa.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a04-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Desconto, aumento e nova base\n\nAplicar descontos percentuais seguidos, cada um sobre o preço que está valendo, e explicar por que as porcentagens não se somam e os fatores do que fica se multiplicam.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a04-p02\n\nAntes do Faça você, mostre Mercado no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUm ingresso de cinquenta reais subiu dez por cento. Virou cinquenta e cinco. Se eu der dez por cento de desconto, a base agora é outra. Vou testar essa ideia no Mercado."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Resolva os dois casos e faça as experiências no computador. Compare o resultado antes de concluir.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Orçamento de R$ 800. Um quarto vai para a reserva e a criação recebe 30% do que resta. Toque numa peça e depois no espaço dela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Identifique a base de cada parcela.",
+                "hints": [
+                  "Os 30% valem sobre qual valor?",
+                  "Com a reserva nova, que fração do orçamento fica disponível? Aplique a ela a regra da criação.",
+                  "Compare as bases em reais antes de comparar os percentuais."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 7,
+                  "depois": "Por que a verba da criação aumenta?",
+                  "titulo": "Participação no orçamento",
+                  "consulta": "Dos R$ 800 do evento, um quarto vai para a reserva. A criação recebe 30% do que resta após separar essa reserva.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 180", "R$ 600", "R$ 200", "R$ 240"],
+                    "alvos": ["Reserva", "Base da criação", "Verba da criação"]
+                  },
+                  "respostas": [
+                    "A taxa da criação passou de 30% para 50%.",
+                    "A base disponível cresceu porque a reserva diminuiu.",
+                    "A reserva passou a contar como receita."
+                  ],
+                  "leituras": [
+                    "Dos R$ 800 do evento, um quarto vai para a reserva. A criação recebe 30% do que resta após separar essa reserva. Destinos. Reserva, Base da criação, Verba da criação. Peças. R$ 180, R$ 600, R$ 200, R$ 240.",
+                    "Opção 1. A taxa da criação passou de 30% para 50%. Opção 2. A base disponível cresceu porque a reserva diminuiu. Opção 3. A reserva passou a contar como receita."
+                  ],
+                  "previsao": {
+                    "pergunta": "A criação recebe 30% do total inicial?",
+                    "opcoes": ["Não", "Sim"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se a reserva passar para 20% do orçamento e a regra da criação continuar, qual será a participação da criação no total, em %?",
+                    "unidade": "%",
+                    "modelo": "Participação em % = fração disponível × fração destinada à criação × 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 7,
+                  "inicio": [[2, 1, 0]],
+                  "fim": 1,
+                  "previsao": 0,
+                  "revisao": 2400,
+                  "variacao": "Confira em reais: calcule a verba da criação com a reserva nova e veja que parte dos R$ 800 ela representa.",
+                  "ajuste": "Leia os três espaços em ordem. Cada um parte do valor do espaço anterior?",
+                  "tente": "Compare as bases em reais antes de comparar os percentuais.",
+                  "explanation": "A verba inicial é R$ 180, ou 22,5% dos R$ 800. A nova verba é R$ 192, ou 24% do total. A regra de 30% sobre a parte disponível permaneceu igual."
+                }
+              },
+              "desafio": "Aplique um aumento e um desconto de 10% sobre cem reais. Qual é a base do segundo cálculo?"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Equipamento de R$ 750 com 20% de desconto e depois mais 10% sobre o preço já reduzido. Toque numa peça e depois no espaço dela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Aplique as reduções em sequência.",
+                "hints": [
+                  "Cada desconto usa qual etiqueta? O que fica depois de cada um?",
+                  "Compare a economia com os R$ 750 iniciais.",
+                  "Troque a ordem num exemplo pequeno e compare os preços finais."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 8,
+                  "depois": "E se a ordem dos dois descontos fosse invertida, sem arredondamento?",
+                  "titulo": "Dois descontos",
+                  "consulta": "Um equipamento de R$ 750 recebe descontos consecutivos de 20% e de 10% sobre a etiqueta já reduzida. Não há outros custos.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 210", "R$ 525", "R$ 600", "R$ 540"],
+                    "alvos": ["Após 20%", "Após os dois descontos", "Economia em reais"]
+                  },
+                  "respostas": [
+                    "O total cairia para R$ 525.",
+                    "O primeiro percentual sempre pesa mais.",
+                    "Os fatores trocam de ordem e o produto se mantém."
+                  ],
+                  "leituras": [
+                    "Um equipamento de R$ 750 recebe descontos consecutivos de 20% e de 10% sobre a etiqueta já reduzida. Não há outros custos. Destinos. Após 20%, Após os dois descontos, Economia em reais. Peças. R$ 210, R$ 525, R$ 600, R$ 540.",
+                    "Opção 1. O total cairia para R$ 525. Opção 2. O primeiro percentual sempre pesa mais. Opção 3. Os fatores trocam de ordem e o produto se mantém."
+                  ],
+                  "previsao": {
+                    "pergunta": "O desconto total atinge 30%?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se a loja oferecer um único desconto com o mesmo efeito, qual será a taxa em %?",
+                    "unidade": "%",
+                    "modelo": "Desconto único = (1 − preço final ÷ preço original) × 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 8,
+                  "inicio": [[2, 3, 0]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "revisao": 2800,
+                  "variacao": "Teste a sua taxa: aplique-a aos R$ 750 e veja se chega ao preço final do quadro.",
+                  "ajuste": "Leia cada espaço: dois pedem preços e um pede a economia. O valor escolhido mede a coisa certa?",
+                  "tente": "Troque a ordem num exemplo pequeno e compare os preços finais.",
+                  "explanation": "Os fatores 0,80 e 0,90 deixam 72% do preço. A economia é de 28%. Inverter a ordem conserva o produto se não houver restrições ou arredondamentos intermediários."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "A mesma taxa desfaz o aumento?",
+              "rever": "Confira o preço após o primeiro ajuste e a base usada no segundo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Aplique Só aumento com taxa de 20%. Compare os testes antes de concluir.",
+                "hints": ["Confira o preço após o primeiro ajuste e a base usada no segundo."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "vi-1-4-3",
+                  "band": "visionario",
+                  "title": "A mesma taxa desfaz o aumento?",
+                  "goal": "Aplique Só aumento com taxa de 20%. Compare os testes antes de concluir.",
+                  "help": "Confira o preço após o primeiro ajuste e a base usada no segundo.",
+                  "apps": ["Mercado"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Depois dos dois ajustes, como fica o preço em relação ao inicial?",
+                      "choices": ["Fica abaixo", "Volta ao início"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Mercado",
+                      "say": "Aplique Só aumento com taxa de 20%. Use Testar.",
+                      "tip": "Confira o preço após o primeiro ajuste e a base usada no segundo.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,20"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Mercado",
+                      "say": "Na mesma taxa, escolha Aumento e depois desconto. Use Testar.",
+                      "tip": "Confira o preço após o primeiro ajuste e a base usada no segundo.",
+                      "done": [
+                        {
+                          "key": "ensaio:2,20"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Confira o preço após o primeiro ajuste e a base usada no segundo.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "preco"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "vi-1-4-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:1,20",
+                      "accept": ["sim"],
+                      "hint": "Aplique Só aumento com taxa de 20%."
+                    },
+                    {
+                      "key": "ensaio:2,20",
+                      "accept": ["sim"],
+                      "hint": "Na mesma taxa, escolha Aumento e depois desconto."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Fica abaixo"],
+                      "hint": "Confira o preço após o primeiro ajuste e a base usada no segundo."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "1,20"],
+                    ["ensaiar", "2,20"],
+                    ["campo:fim", "Fica abaixo"]
+                  ],
+                  "explanation": "O desconto incide sobre o preço maior e supera o aumento em reais."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma parte de qual total?",
+      "objective": "Identificar a base de cada porcentagem numa regra em etapas e calcular a participação no total multiplicando as frações de cada etapa.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Desconto, aumento e nova base",
+      "objective": "Aplicar descontos percentuais seguidos, cada um sobre o preço que está valendo, e explicar por que as porcentagens não se somam e os fatores do que fica se multiplicam.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicitar a base de uma fração e calcular o efeito de descontos sucessivos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

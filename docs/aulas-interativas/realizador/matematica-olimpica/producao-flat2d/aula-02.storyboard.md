@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/02-sequencias-iniciais.rotei
 
 ## Clipe video-2-ideia · A posição pelo resto
 
-Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, Débora `debora-trabalho`
+Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, Débora `debora-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -21,7 +21,7 @@ Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, Débora 
 | 9 | “Os caminhos: dividir por sete e olhar a sobra; contar seis semanas e ficar na segunda; ou ver o tamanho do mês.” | medio | Na área Caminhos, três cartões: “Dividir por 7 e olhar a sobra”, “Seis semanas: segunda”, “Ver o tamanho do mês”. | só a voz da Helena | situação | mostrar os caminhos |
 | 10 | “Qual caminho diz o dia da semana?” | medio | Os três cartões parados. **pausa de 3 s** | Helena `escuta` (curiosa); Débora `pensar` | tudo | escolher o caminho |
 | 11 | “Dividir por sete: quarenta e cinco é sete vezes seis, mais três.” | medio | O primeiro cartão ganha um visto; na área Razão: “Semanas inteiras não mudam o dia; a sobra decide.” | Helena `apresentar` (satisfeita); Débora `repouso` | caminhos | dar a razão |
-| 12 | “Diga em voz alta o cliente do dia cinquenta, pela sobra.” | medio | Volta ao quadro de decisão completo, parado, com a notação ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
+| 12 | “Identifique o cliente do dia cinquenta, pela sobra.” | medio | Volta ao quadro de decisão completo, parado, com a notação ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão com o boleto, os três caminhos e a razão, parados, enquanto quem assiste acha o cliente do dia cinquenta.
 
@@ -49,7 +49,7 @@ Duração estimada: 108 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-2-conferir · Conferir a solução: o dia do aluguel
 
-Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 89 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 4 | “A linha dois usou, sem dizer, que todo mês tem trinta dias.” | detalhe | A linha 2 ganha contorno; ao lado, o calendário com março (31) e abril (30): 31 + 30 = 61. | Helena `apresentar` (atencao); André `repouso`; Débora `pensar` | linhas 1, 3 e 4 | explicar sem julgar e nomear a condição |
 | 5 | “Sessenta e um é sete vezes oito, mais cinco.” | detalhe | Embaixo: 61 = 7 · 8 + 5 e “terça + 5 = domingo”; o “sábado” da linha 4 é riscado. | só a voz da Helena | linhas | mostrar o limite da resposta |
 | 6 | “A Débora reescreveu a linha dois: de dez de março a dez de maio são sessenta e um dias, contando o tamanho de cada mês.” | conjunto | Débora risca a linha 2 e escreve “31 de março + 30 de abril = 61 dias.”; André confere no celular. | Helena `apresentar` (satisfeita); André `repouso`; Débora `apontar-d` | mesa | reescrever a linha |
-| 7 | “Diga em voz alta em que dia da semana cai dez de junho, se dez de maio é domingo, e de quantos dias você precisou.” | medio | A solução reescrita parada, com a conta embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 7 | “Identifique em que dia da semana cai dez de junho, se dez de maio é domingo, e de quantos dias você precisou.” | medio | A solução reescrita parada, com a conta embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução da Débora com a linha dois reescrita e a conta 61 = 7 · 8 + 5, parada, enquanto quem assiste diz o dia da semana de dez de junho.
 

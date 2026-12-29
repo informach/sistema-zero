@@ -1,0 +1,278 @@
+{
+  "aula": 4,
+  "titulo": "Partes e mudanças de preço",
+  "manifesto": "cursos/educacao-financeira/aula-4.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[curious] Dedé recebeu o primeiro salário completo de jovem aprendiz: mil e duzentos reais. Ele combinou com a mãe que um terço vai para as contas da casa e que quinze por cento do que sobrar vão para a poupança da faculdade. Na pressa, ele pensou em calcular os quinze por cento sobre o salário inteiro, de uma vez. Dá no mesmo? [short pause]\n\n[confident, clear, unhurried voice] Não dá, porque a porcentagem vale sobre a base que a regra diz. Primeiro sai um terço para a casa, quatrocentos reais, e sobram oitocentos. Os quinze por cento valem sobre esses oitocentos: cento e vinte reais para a faculdade. Calcular sobre o salário inteiro daria mais do que o combinado. E, se Dedé quiser saber quanto do salário inteiro foi para a faculdade, ele compara os cento e vinte com os mil e duzentos: um décimo, dez por cento. Há um atalho para isso. Dois terços do salário ficam disponíveis, e quinze por cento de dois terços dão o mesmo um décimo. É uma parte de uma parte, e as frações se multiplicam. Por isso, antes de toda conta, vem a pergunta: por cento de quê?\n\n[curious] Agora o orçamento de um evento: oitocentos reais. Um quarto vai para a reserva, e a equipe de criação recebe trinta por cento do que resta depois dessa reserva. Antes de identificar a base de cada parte, um palpite: a criação fica com trinta por cento do orçamento inteiro? [short pause]",
+      "cena": {
+        "clipe": "olitef-visionario-fundamentos-a04-p01",
+        "aula": 4,
+        "duracaoEstimadaS": 110,
+        "elenco": [
+          "helena",
+          "dede-visionario"
+        ],
+        "cenario": "cozinha-dede",
+        "objetos": [
+          "contracheque",
+          "barra-salario",
+          "fatia-casa",
+          "fatia-faculdade",
+          "quadrado-fracoes",
+          "barra-evento"
+        ],
+        "planos": [
+          {
+            "ancora": "Dedé recebeu o primeiro salário completo de jovem aprendiz",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "quinze por cento do que sobrar vão para a poupança da faculdade",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Primeiro sai um terço para a casa",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "É uma parte de uma parte, e as frações se multiplicam",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora o orçamento de um evento: oitocentos reais",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Dedé recebeu o primeiro salário completo de jovem aprendiz",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Cozinha: Dedé mostra o contracheque à mãe, figurante; a barra do salário, 1.200, presa na geladeira. Helena entra pela direita."
+          },
+          {
+            "ancora": "Dedé recebeu o primeiro salário completo de jovem aprendiz",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "quinze por cento do que sobrar vão para a poupança da faculdade",
+            "alvo": "barra-salario",
+            "mecanismo": "aparecer",
+            "detalhe": "Na barra, uma etiqueta 15% flutua sem encostar em nenhum trecho."
+          },
+          {
+            "ancora": "Dá no mesmo?",
+            "alvo": "barra-salario",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A etiqueta de 15% parada sobre a barra inteira, com um ponto de interrogação. Pausa de 3 s."
+          },
+          {
+            "ancora": "Dá no mesmo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Primeiro sai um terço para a casa",
+            "alvo": "fatia-casa",
+            "mecanismo": "separar e juntar",
+            "detalhe": "A barra se divide em três; o primeiro terço, 400, vai para a casa; sobram 800."
+          },
+          {
+            "ancora": "Primeiro sai um terço para a casa",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Os quinze por cento valem sobre esses oitocentos",
+            "alvo": "fatia-faculdade",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "A etiqueta de 15% encosta só no trecho de 800 e separa dele um pedaço de 120, para a faculdade."
+          },
+          {
+            "ancora": "Os quinze por cento valem sobre esses oitocentos",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "É uma parte de uma parte, e as frações se multiplicam",
+            "alvo": "quadrado-fracoes",
+            "mecanismo": "contorno progressivo",
+            "detalhe": "Um quadrado dividido em três colunas, com duas pintadas, e cada coluna em faixas de 15%; a área comum fica destacada como um décimo."
+          },
+          {
+            "ancora": "É uma parte de uma parte, e as frações se multiplicam",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Agora o orçamento de um evento: oitocentos reais",
+            "alvo": "barra-evento",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Fusão para a barra do evento, 800, com um quarto marcado como reserva, sem número, e uma etiqueta 30% flutuando fora da barra."
+          },
+          {
+            "ancora": "a criação fica com trinta por cento do orçamento inteiro?",
+            "alvo": "barra-evento",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A barra parada; a etiqueta de 30% fora dela, sem base escolhida. Pausa de 4 s."
+          },
+          {
+            "ancora": "a criação fica com trinta por cento do orçamento inteiro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "A barra de 800 com um quarto marcado como reserva, sem número, e a etiqueta de 30% fora da barra, sem base escolhida.",
+        "titulo": "Uma parte de qual total?"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[engaging, energetic, conversational voice] Debinha achou o notebook para a faculdade numa promoção dupla: vinte e cinco por cento de desconto e, no caixa, mais vinte por cento sobre o preço já reduzido. A etiqueta original é de dois mil reais. Vinte e cinco mais vinte, quarenta e cinco por cento de desconto! Espera aí, Zappy. Vale somar as porcentagens? [short pause]\n\n[confident, clear, unhurried voice] Não vale, porque o segundo desconto não usa a mesma base. Vinte e cinco por cento de dois mil são quinhentos, e o notebook vai a mil e quinhentos. O desconto do caixa é calculado sobre esses mil e quinhentos: vinte por cento são trezentos, e o preço final fica em mil e duzentos. Ela economizou oitocentos de dois mil, quarenta por cento, e não quarenta e cinco. Outro jeito de ver é olhar o que fica, e não o que sai. Um desconto de vinte e cinco por cento deixa setenta e cinco por cento do preço, e um de vinte deixa oitenta. Setenta e cinco por cento de oitenta por cento dão sessenta por cento: ela paga sessenta e economiza quarenta. Os fatores do que fica se multiplicam; as porcentagens do que sai não se somam.\n\n[engaging, energetic, conversational voice] Um ingresso de cinquenta reais subiu dez por cento. Virou cinquenta e cinco. Se eu der dez por cento de desconto, a base agora é outra. Vou testar essa ideia no Mercado.\n\n[curious] Agora um equipamento de setecentos e cinquenta reais com dois descontos seguidos: vinte por cento e, depois, dez por cento sobre a etiqueta já reduzida, sem outros custos. Antes de aplicar as reduções em sequência, um palpite: o desconto total chega a trinta por cento? [short pause]",
+      "cena": {
+        "clipe": "olitef-visionario-fundamentos-a04-p02",
+        "aula": 4,
+        "duracaoEstimadaS": 124,
+        "elenco": [
+          "helena",
+          "debinha-visionario",
+          "zappy"
+        ],
+        "cenario": "loja-notebook",
+        "objetos": [
+          "etiqueta-notebook",
+          "barra-preco",
+          "barra-fica",
+          "etiqueta-equipamento",
+          "computador-vi-1-4-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Debinha achou o notebook para a faculdade numa promoção dupla",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Vinte e cinco mais vinte, quarenta e cinco por cento de desconto!",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Vinte e cinco por cento de dois mil são quinhentos",
+            "plano": "comparação"
+          },
+          {
+            "alvo": "computador-vi-1-4-3",
+            "ancora": "Um ingresso de cinquenta reais subiu dez por cento",
+            "plano": "detalhe"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Debinha achou o notebook para a faculdade numa promoção dupla",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de eletrônicos: Debinha diante do notebook, com a etiqueta de 2.000 e dois selos de desconto, 25% e 20%. Helena entra pela esquerda."
+          },
+          {
+            "ancora": "Debinha achou o notebook para a faculdade numa promoção dupla",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Vinte e cinco mais vinte, quarenta e cinco por cento de desconto!",
+            "alvo": "etiqueta-notebook",
+            "mecanismo": "separar e juntar",
+            "detalhe": "O Zappy cola os dois selos um no outro, formando um selo de 45%."
+          },
+          {
+            "ancora": "Vinte e cinco mais vinte, quarenta e cinco por cento de desconto!",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Vinte e cinco mais vinte, quarenta e cinco por cento de desconto!",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Vale somar as porcentagens?",
+            "alvo": "etiqueta-notebook",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O selo de 45% parado sobre a etiqueta; o Zappy se afasta. Pausa de 3 s."
+          },
+          {
+            "ancora": "Vale somar as porcentagens?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Vinte e cinco por cento de dois mil são quinhentos",
+            "alvo": "barra-preco",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "O selo de 45% se desfaz. Barra do preço, 2.000: o primeiro corte tira 500 e deixa 1.500."
+          },
+          {
+            "ancora": "Vinte e cinco por cento de dois mil são quinhentos",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O desconto do caixa é calculado sobre esses mil e quinhentos",
+            "alvo": "barra-preco",
+            "mecanismo": "separar e juntar",
+            "detalhe": "O segundo corte tira 300 da barra menor, e não da original; sobra 1.200. As duas economias ficam lado a lado, 500 e 300."
+          },
+          {
+            "ancora": "O desconto do caixa é calculado sobre esses mil e quinhentos",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Outro jeito de ver é olhar o que fica, e não o que sai",
+            "alvo": "barra-fica",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Uma segunda barra mostra o que fica: 75% e depois 80% disso, até 60% do preço."
+          },
+          {
+            "ancora": "Outro jeito de ver é olhar o que fica, e não o que sai",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "alvo": "computador-vi-1-4-3",
+            "ancora": "Um ingresso de cinquenta reais subiu dez por cento",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Mercado no computador do Visionário. Indicar os controles e usar Testar. Conferir os resultados em Comparar testes. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora um equipamento de setecentos e cinquenta reais com dois descontos seguidos",
+            "alvo": "etiqueta-equipamento",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para a etiqueta do equipamento, 750, com dois selos, 20% e 10%, ainda não aplicados."
+          },
+          {
+            "ancora": "o desconto total chega a trinta por cento?",
+            "alvo": "etiqueta-equipamento",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A etiqueta parada com os dois selos e uma linha tracejada na marca de 30%, sem corte. Pausa de 4 s."
+          },
+          {
+            "ancora": "o desconto total chega a trinta por cento?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "A etiqueta de 750 com os selos de 20% e 10% ainda não aplicados e a linha tracejada em 30%, sem corte.",
+        "titulo": "Desconto, aumento e nova base"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

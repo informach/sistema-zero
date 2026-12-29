@@ -2,6 +2,8 @@
 
 Antes de gravar, abra o [guia de produção e revisão das aulas animadas](REVISAO-DAS-AULAS.md). Use a ficha do fim do guia para registrar o que foi conferido no jogo e no MP4.
 
+Para **Estação Aberta**, consulte a [produção de Computação do Arquiteto](../../../docs/aulas-interativas/arquiteto/simuladores/GRAVACAO-COMPUTACAO.md). O guia reúne o caderno, o manifesto de cada aula e os comandos para recriar os editáveis e conferir os cortes.
+
 **A entrega entre computadores é o ZIP editável do EdiAula.** Ele leva `aula.ediaula`, um projeto `.edisvg` por trecho, a imagem provisória de cada cena e uma faixa de áudio com as falas e efeitos sincronizados. O ensaio sem voz leva apenas os projetos e as imagens. Só a pessoa que fecha a revisão exporta o vídeo final.
 
 ## Onde salvar os vídeos para validação

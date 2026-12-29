@@ -1,0 +1,434 @@
+{
+  "versao": 1,
+  "cenario": "aberta-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-arquiteto",
+      "x": 1682,
+      "y": 391,
+      "escala": 0.86
+    },
+    {
+      "id": "zappy",
+      "x": 1614,
+      "y": 40,
+      "escala": 0.57
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aberta-11-2-00",
+      "id": "aberta-11-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A Debinha viu um vídeo com cara de teste sério:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "No canto, uma hashtag publi pequena,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-11-2-01",
+      "id": "aberta-11-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "No canto, uma hashtag publi pequena,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Mas mil comentários elogiando não provam nada?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-11-2-02",
+      "id": "aberta-11-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "e no fim, um link de compra com desconto.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "como essa bateria foi medida, por quanto tempo e por quem?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-11-2-03",
+      "id": "aberta-11-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "como essa bateria foi medida, por quanto tempo e por quem?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Mas mil comentários elogiando não provam nada?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-11-2-04",
+      "id": "aberta-11-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Provam outra",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Qual pista mostra que o vídeo é um anúncio?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-11-2-05",
+      "id": "aberta-11-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Qual pista mostra que o vídeo é um anúncio?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-11-2-06",
+      "id": "aberta-11-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A hashtag publi e o link de compra.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Patrocínio quer dizer que a promessa é falsa?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-11-2-07",
+      "id": "aberta-11-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Patrocínio quer dizer que a promessa é falsa?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Não. Compare a duração da bateria com o mesmo uso e o mesmo brilho, repetindo o teste.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-11-2-08",
+      "id": "aberta-11-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Não. Compare a duração da bateria com o mesmo uso e o mesmo brilho, repetindo o teste.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Consultei a turma inteira sobre oficinas",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-11-2-09",
+      "id": "aberta-11-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Consultei a turma inteira sobre oficinas",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "só um clube",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-11-2-10",
+      "id": "aberta-11-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "só um clube",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Duas respostas simuladas analisam os mesmos tempos da feira",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-11-2-11",
+      "id": "aberta-11-2-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Duas respostas simuladas analisam os mesmos tempos da feira",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Outra declara",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-11-2-12",
+      "id": "aberta-11-2-12",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Outra declara",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-11-2-13",
+      "id": "aberta-11-2-13",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aberta-11-2-01",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "No canto, uma hashtag publi pequena,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Mas mil comentários elogiando não provam nada?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-arquiteto",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "zappy",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Mas mil comentários elogiando não provam nada?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Provam outra",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": [
+            "zappy"
+          ],
+          "dx": -654,
+          "dy": 148,
+          "escala": 1
+        },
+        {
+          "ids": [
+            "helena",
+            "debinha-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "aberta-11-2-05",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Qual pista mostra que o vídeo é um anúncio?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-arquiteto",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Qual pista mostra que o vídeo é um anúncio? Aponte.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Patrocínio quer dizer que a promessa é falsa? Que teste mostraria se a bateria dura mesmo três dias?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Anúncio ou teste?",
+      "ilustracao": "aberta-11-2-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Mas mil comentários elogiando não provam nada?",
+      "tomada": "fala-9c9c5428e14a2d92970a9b9a"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/21-proporcao.roteiro.md). As
 
 ## Clipe video-21-ideia · O mapa do caminho de bicicleta
 
-Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`
+Duração estimada: 117 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 7 | “No quadro de decisão, uma questão de prova: num mapa na escala um para duzentos e cinquenta mil, duas cidades estão a dois centímetros.” | detalhe | O quadro de decisão com as três áreas fixas; na área Situação: “Mapa 1 : 250 000. Duas cidades a 2 cm. Distância em linha reta?” | Helena `apontar-d` (atencao); André `repouso` | notação | apresentar a decisão |
 | 8 | “Três caminhos: multiplicar e converter; multiplicar e chamar o resultado de metros; ou ver a distância pela estrada no aplicativo.” | detalhe | Na área Caminhos: “2 · 250 000 cm, depois converter”, “2 · 250 000 = 500 000 m”, “a distância pela estrada no app”. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 9 | “Multiplicar e converter: quinhentos mil centímetros são cinco quilômetros.” | detalhe | Na área Razão: “A escala é cm por cm: 500 000 cm = 5000 m = 5 km.”; o primeiro cartão com contorno; o segundo, “unidade trocada”; o terceiro, “outra pergunta”. | Helena `apresentar` (satisfeita); André `repouso` | caminhos | justificar a decisão |
-| 10 | “Diga em voz alta quantos metros tem um trecho de onze centímetros no mapa do bairro do André.” | medio | Volta ao quadro de decisão completo, parado, com o mapa do bairro ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 10 | “Identifique quantos metros tem um trecho de onze centímetros no mapa do bairro do André.” | medio | Volta ao quadro de decisão completo, parado, com o mapa do bairro ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão com o mapa da prova, os três caminhos e a razão, parados, com o mapa do bairro ao lado, enquanto quem assiste converte um trecho em metros.
 
@@ -27,7 +27,7 @@ Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, André �
 
 ## Clipe video-21-ideia-1 · Dois mapas, o mesmo trecho
 
-Duração estimada: 99 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 98 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ Duração estimada: 99 s (pela fala, com as pausas) · Elenco: Helena, André, D
 
 ## Clipe video-21-conferir · Conferir a solução: a tinta da parede maior
 
-Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
+Duração estimada: 90 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, André ·
 | 5 | “É a linha três.” | detalhe | A linha 3 ganha contorno; ao lado, as duas paredes desenhadas em escala: a pequena cabe quatro vezes na grande; “5 m² → 20 m²: ×4”. | Helena `apresentar` (atencao); André `pensar` | linhas 1, 2 e 4 | explicar sem julgar e nomear a condição |
 | 6 | “Comprimento e área não crescem pelo mesmo fator: se cada lado cresce k vezes, a área cresce k ao quadrado.” | detalhe | Embaixo: “lado × k → área × k²”; ao lado, “mesma tinta, mesmas demãos”. | só a voz da Helena | linhas | nomear o limite |
 | 7 | “O André reescreveu.” | conjunto | André risca as linhas 3 e 4 e escreve “3. Os dois lados dobraram: área e tinta ×4.” e “4. Separar 4 galões.” | Helena `apresentar` (satisfeita); André `apontar-d` | balcão | reescrever com a condição |
-| 8 | “Diga em voz alta quantas vezes a tinta cresce se os dois lados triplicarem, e por quê.” | medio | A solução reescrita parada, com as duas paredes embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 8 | “Identifique quantas vezes a tinta cresce se os dois lados triplicarem, e por quê.” | medio | A solução reescrita parada, com as duas paredes embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Voz do André:** “Dobrou os lados, dobra a tinta: vou separar dois galões.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

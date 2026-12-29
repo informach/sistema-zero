@@ -1,0 +1,489 @@
+{
+  "aula": 22,
+  "titulo": "Divisibilidade e o que sobra",
+  "manifesto": "cursos/matematica-olimpica/22-restos.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Chegaram cento e trinta e oito latas de tinta na loja. O André arruma na prateleira em fileiras de doze, e o que não fecha uma fileira vai para o balcão. [confident, clear, unhurried voice] Se faz tempo que você não divide com resto: cento e trinta e oito dividido por doze dá onze fileiras cheias, que são cento e trinta e duas latas, e sobram seis. Na notação, n igual a d vezes q, mais r: n é o total, d é o tamanho do grupo, q é quantos grupos cheios, e r é o resto, entre zero e d menos um. [curious] Por que o resto não pode ser doze ou mais? [short pause] [pleased, lively voice] Com doze latas soltas ou mais, cabe outra fileira cheia, e q aumenta. Por isso o resto é sempre menor que o tamanho do grupo, e cada divisão tem um só par de quociente e resto, para n e d inteiros positivos. [thoughtful] No quadro de decisão: uma granja produziu quatrocentos e setenta ovos, e só bandeja completa, de trinta, vai para o mercado. Quantas bandejas vão? [curious] Três caminhos: escrever quatrocentos e setenta como trinta vezes q, mais r; dividir na calculadora e arredondar para cima; ou contar quantos ovos faltam para a próxima bandeja. Qual responde? [short pause] [pleased, lively voice] O primeiro: trinta vezes quinze, mais vinte. Vão quinze bandejas, e os vinte ovos, menos que trinta, não completam outra. Arredondar mandaria uma bandeja incompleta; o terceiro responde outra pergunta. [upbeat, encouraging voice] Identifique como ficam cento e quarenta e cinco latas em fileiras de doze, na forma n igual a d vezes q, mais r. [short pause] O resto também conta uma história.",
+      "cena": {
+        "clipe": "video-22-ideia",
+        "aula": 22,
+        "titulo": "Latas na prateleira",
+        "duracaoEstimadaS": 119,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "latas-de-tinta",
+          "prateleira",
+          "notacao-da-divisao",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "Chegaram cento e trinta e oito latas de tinta na loja.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Se faz tempo que você não divide com resto: cento e trinta e oito dividido por doze dá onze fileiras cheias, que são cento e trinta e duas latas, e sobram seis.",
+            "plano": "detalhe",
+            "alvo": "prateleira"
+          },
+          {
+            "ancora": "Identifique como ficam cento e quarenta e cinco latas em fileiras de doze, na forma n igual a d vezes q, mais r.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Chegaram cento e trinta e oito latas de tinta na loja.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; André de uniforme diante da prateleira, com as caixas de latas no chão; uma etiqueta: “138 latas · fileiras de 12”. Helena à esquerda."
+          },
+          {
+            "ancora": "Chegaram cento e trinta e oito latas de tinta na loja.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Chegaram cento e trinta e oito latas de tinta na loja.",
+            "alvo": "andre",
+            "pose": "agachado"
+          },
+          {
+            "ancora": "Se faz tempo que você não divide com resto: cento e trinta e oito dividido por doze dá onze fileiras cheias, que são cento e trinta e duas latas, e sobram seis.",
+            "alvo": "prateleira",
+            "mecanismo": "contar",
+            "detalhe": "A prateleira com 11 fileiras de 12 acesas, uma a uma, e 6 latas no balcão; embaixo, “11 · 12 = 132; 138 − 132 = 6”."
+          },
+          {
+            "ancora": "Na notação, n igual a d vezes q, mais r: n é o total, d é o tamanho do grupo, q é quantos grupos cheios, e r é o resto, entre zero e d menos um.",
+            "alvo": "notacao-da-divisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: n = d · q + r, com 0 ≤ r ≤ d − 1; sob cada letra, o nome: “total”, “tamanho do grupo”, “grupos cheios”, “resto”; ao lado, 138 = 12 · 11 + 6."
+          },
+          {
+            "ancora": "Por que o resto não pode ser doze ou mais?",
+            "alvo": "notacao-da-divisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O 6 do balcão pisca; ao lado, “e se fossem 12 ou mais?”."
+          },
+          {
+            "ancora": "Por que o resto não pode ser doze ou mais?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Por que o resto não pode ser doze ou mais?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Com doze latas soltas ou mais, cabe outra fileira cheia, e q aumenta.",
+            "alvo": "notacao-da-divisao",
+            "mecanismo": "mover",
+            "detalhe": "Doze latas soltas formam outra fileira e voltam para a prateleira: q vira q + 1; “r < d” com contorno."
+          },
+          {
+            "ancora": "No quadro de decisão: uma granja produziu quatrocentos e setenta ovos, e só bandeja completa, de trinta, vai para o mercado.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão com as três áreas fixas; na área Situação: “470 ovos. Bandejas de 30. Só bandeja completa vai ao mercado.”"
+          },
+          {
+            "ancora": "No quadro de decisão: uma granja produziu quatrocentos e setenta ovos, e só bandeja completa, de trinta, vai para o mercado.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro de decisão: uma granja produziu quatrocentos e setenta ovos, e só bandeja completa, de trinta, vai para o mercado.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: escrever quatrocentos e setenta como trinta vezes q, mais r; dividir na calculadora e arredondar para cima; ou contar quantos ovos faltam para a próxima bandeja.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Na área Caminhos: “470 = 30 · q + r”, “470 ÷ 30 ≈ 15,7 → 16”, “quanto falta para a próxima bandeja”."
+          },
+          {
+            "ancora": "Três caminhos: escrever quatrocentos e setenta como trinta vezes q, mais r; dividir na calculadora e arredondar para cima; ou contar quantos ovos faltam para a próxima bandeja. Qual responde?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Três caminhos: escrever quatrocentos e setenta como trinta vezes q, mais r; dividir na calculadora e arredondar para cima; ou contar quantos ovos faltam para a próxima bandeja.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O primeiro: trinta vezes quinze, mais vinte.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Razão: “470 = 30 · 15 + 20; o resto 20 < 30 não completa bandeja.”; o primeiro cartão com contorno."
+          },
+          {
+            "ancora": "O primeiro: trinta vezes quinze, mais vinte.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O primeiro: trinta vezes quinze, mais vinte.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique como ficam cento e quarenta e cinco latas em fileiras de doze, na forma n igual a d vezes q, mais r.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique como ficam cento e quarenta e cinco latas em fileiras de doze, na forma n igual a d vezes q, mais r.",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão com os ovos e as bandejas, os três caminhos e a razão, parados, com a notação n = d · q + r ao lado, enquanto quem assiste escreve outra divisão nessa forma"
+      },
+      "bloco": "video-22-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No escritório, hoje é quarta-feira. Um cliente tem um boleto que vence daqui a cento e oitenta dias, e a Débora quer saber o dia da semana para avisar. [engaging, energetic, conversational voice] A Débora abre o calendário do computador e avança mês a mês até a data. Cai numa segunda-feira. O André usa o resto: cento e oitenta é sete vezes vinte e cinco, mais cinco. As semanas inteiras não mudam o dia; só o resto anda: cinco dias depois de quarta, segunda. [curious] E se o cliente tiver três boletos seguidos, cada um cento e oitenta dias depois do outro? Qual método você usaria? [short pause] [confident, clear, unhurried voice] O André não refaz a conta grande: em somas e produtos, dá para trocar cada número pelo seu resto. Três vezes cinco dá quinze, que deixa resto um por sete: o último boleto cai um dia depois de quarta, numa quinta. [pleased, lively voice] O calendário mostra a data inteira e não erra, mas é uma conta por vez. O resto chega direto para qualquer prazo, com uma condição: a troca pelo resto só vale em somas e produtos de inteiros, e o resultado é reduzido de novo por sete. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: grupos de seis, ver a sobra e registrar. [engaging, energetic, conversational voice] São vinte peças soltas, para fazer grupos de seis. [curious] Antes de agrupar, aposte: vinte peças em grupos de seis, vai sobrar alguma peça? [short pause] [upbeat, encouraging voice] Compare sua ideia com o resultado.",
+      "cena": {
+        "clipe": "video-22-ideia-1",
+        "aula": 22,
+        "titulo": "O dia da semana do boleto",
+        "duracaoEstimadaS": 104,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora-trabalho"
+        },
+        "cenario": "escritorio-da-debora",
+        "objetos": [
+          "calendario",
+          "roda-dos-dias",
+          "conta-do-resto",
+          "cartao-do-plano",
+          "pecas-e-bandejas"
+        ],
+        "planos": [
+          {
+            "ancora": "No escritório, hoje é quarta-feira.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Débora abre o calendário do computador e avança mês a mês até a data.",
+            "plano": "comparacao",
+            "alvo": "calendario"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "São vinte peças soltas, para fazer grupos de seis.",
+            "plano": "conjunto",
+            "alvo": "pecas-e-bandejas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No escritório, hoje é quarta-feira.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Escritório da Débora; ela diante dos monitores com o calendário aberto; André, de visita, sentado ao lado. No quadro: “hoje: quarta · vence em 180 dias”. Helena à esquerda."
+          },
+          {
+            "ancora": "No escritório, hoje é quarta-feira.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No escritório, hoje é quarta-feira.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No escritório, hoje é quarta-feira.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Débora abre o calendário do computador e avança mês a mês até a data.",
+            "alvo": "calendario",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, o calendário da Débora avançando mês a mês, até uma segunda-feira marcada."
+          },
+          {
+            "ancora": "O André usa o resto: cento e oitenta é sete vezes vinte e cinco, mais cinco.",
+            "alvo": "conta-do-resto",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: 180 = 7 · 25 + 5; uma roda de sete dias anda 5 casas, de quarta a segunda."
+          },
+          {
+            "ancora": "E se o cliente tiver três boletos seguidos, cada um cento e oitenta dias depois do outro?",
+            "alvo": "dois-metodos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; embaixo, “3 × 180 dias?”."
+          },
+          {
+            "ancora": "E se o cliente tiver três boletos seguidos, cada um cento e oitenta dias depois do outro? Qual método você usaria?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se o cliente tiver três boletos seguidos, cada um cento e oitenta dias depois do outro?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se o cliente tiver três boletos seguidos, cada um cento e oitenta dias depois do outro?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O André não refaz a conta grande: em somas e produtos, dá para trocar cada número pelo seu resto.",
+            "alvo": "roda-dos-dias",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na direita: 3 · 180 → 3 · 5 = 15 = 7 · 2 + 1; a roda anda 1 casa: quinta."
+          },
+          {
+            "ancora": "O calendário mostra a data inteira e não erra, mas é uma conta por vez.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, o rótulo “Mostra a data inteira”; embaixo da direita, “Qualquer prazo: só somas e produtos, e reduzir de novo”."
+          },
+          {
+            "ancora": "O calendário mostra a data inteira e não erra, mas é uma conta por vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "O calendário mostra a data inteira e não erra, mas é uma conta por vez.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O calendário mostra a data inteira e não erra, mas é uma conta por vez.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 22; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Grupos de 6”, “Ver a sobra”, “Registrar”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "São vinte peças soltas, para fazer grupos de seis.",
+            "alvo": "pecas-e-bandejas",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: 20 peças soltas e as bandejas vazias, com o botão “+1 grupo de 6”."
+          },
+          {
+            "ancora": "São vinte peças soltas, para fazer grupos de seis.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de agrupar, aposte: vinte peças em grupos de seis, vai sobrar alguma peça?",
+            "alvo": "pecas-e-bandejas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma peça vai para as bandejas."
+          },
+          {
+            "ancora": "Antes de agrupar, aposte: vinte peças em grupos de seis, vai sobrar alguma peça?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "as vinte peças soltas e as bandejas vazias, com o botão “+1 grupo de 6” e o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-22-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No escritório, quatro colegas fazem o café em rodízio, um dia útil cada, na ordem da lista, e a Débora é a quarta. O dia útil um foi da primeira da lista. [engaging, energetic, conversational voice] Ela quer saber quem faz o café no dia útil quarenta e escreveu em linhas. Um: quatro pessoas, e a primeira começa no dia um. Dois: quarenta é quatro vezes dez, mais zero. Três: resto zero é a posição zero, a primeira da lista. Quatro: avisar a primeira. [curious] Procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] É a linha três. A lista começa na posição um, não na zero. Resto zero quer dizer que o dia quarenta fecha um rodízio inteiro: é o último da lista, a quarta. Confira no começo: o dia quatro também tem resto zero, e é da Débora. [thoughtful] A linha três usou, sem dizer, uma contagem que começa no zero. Quando o ciclo começa em um, o resto zero corresponde ao último do ciclo. [pleased, lively voice] A Débora reescreveu. Três: resto zero, o dia fecha o rodízio, é a quarta da lista. Quatro: o dia quarenta é meu. [upbeat, encouraging voice] Identifique quem faz o café no dia útil quarenta e um, e como o resto mostra isso. [short pause] Volte ao motivo da escolha.",
+      "cena": {
+        "clipe": "video-22-conferir",
+        "aula": 22,
+        "titulo": "Conferir a solução: o rodízio do café",
+        "duracaoEstimadaS": 91,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debora": "debora-trabalho"
+        },
+        "cenario": "escritorio-da-debora",
+        "objetos": [
+          "lista-do-rodizio",
+          "fila-dos-dias",
+          "solucao-em-linhas"
+        ],
+        "planos": [
+          {
+            "ancora": "No escritório, quatro colegas fazem o café em rodízio, um dia útil cada, na ordem da lista, e a Débora é a quarta.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela quer saber quem faz o café no dia útil quarenta e escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "A Débora reescreveu.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Identifique quem faz o café no dia útil quarenta e um, e como o resto mostra isso.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No escritório, quatro colegas fazem o café em rodízio, um dia útil cada, na ordem da lista, e a Débora é a quarta.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Escritório; Débora junto à copa, com a lista do rodízio presa no quadro de avisos: “1, 2, 3, 4 (Débora)”; a garrafa térmica na mesa. Helena à esquerda."
+          },
+          {
+            "ancora": "No escritório, quatro colegas fazem o café em rodízio, um dia útil cada, na ordem da lista, e a Débora é a quarta.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No escritório, quatro colegas fazem o café em rodízio, um dia útil cada, na ordem da lista, e a Débora é a quarta.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ela quer saber quem faz o café no dia útil quarenta e escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “4 pessoas; a 1ª começa no dia 1.” 2. “40 = 4 · 10 + 0.” 3. “Resto 0: posição 0, a 1ª da lista.” 4. “Avisar a 1ª.”"
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Procure a linha que não se sustenta.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "É a linha três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 3 ganha contorno; embaixo, a fila dos dias 1 a 8 com as posições 1, 2, 3, 4, 1, 2, 3, 4; o dia 4 e o dia 8 marcados “resto 0 → a 4ª”."
+          },
+          {
+            "ancora": "É a linha três.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "É a linha três.",
+            "alvo": "debora",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "A linha três usou, sem dizer, uma contagem que começa no zero.",
+            "alvo": "fila-dos-dias",
+            "mecanismo": "comparar",
+            "detalhe": "Ao lado: “começa em 1: resto 0 → o último; resto r → a posição r”."
+          },
+          {
+            "ancora": "A Débora reescreveu.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Débora risca as linhas 3 e 4 e escreve “3. Resto 0: fecha o rodízio, a 4ª.” e “4. O dia 40 é meu.”"
+          },
+          {
+            "ancora": "A Débora reescreveu.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Débora reescreveu.",
+            "alvo": "debora",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Identifique quem faz o café no dia útil quarenta e um, e como o resto mostra isso.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique quem faz o café no dia útil quarenta e um, e como o resto mostra isso.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução da Débora com as linhas três e quatro reescritas e a fila dos dias embaixo, parada, enquanto quem assiste diz quem faz o café no dia quarenta e um"
+      },
+      "bloco": "video-22-conferir"
+    }
+  ]
+}

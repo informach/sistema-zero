@@ -41,7 +41,7 @@
                   "plano": ["Pôr os separadores", "Listar todas", "Contar sem listar"],
                   "tema": "#0b7a3e",
                   "previsao": {
-                    "pergunta": "Com 1 objeto, a lista vai ter mais filas que caixas, menos ou o mesmo número?",
+                    "pergunta": "Cada fila tem um objeto e dois separadores iguais para representar três caixas. Há mais filas distintas que caixas, menos ou o mesmo número?",
                     "opcoes": ["Mais filas", "O mesmo número", "Menos filas"]
                   },
                   "fronteira": {
@@ -119,7 +119,7 @@
                   "plano": ["Pôr os separadores", "Contar as filas"],
                   "tema": "#0b7a3e",
                   "previsao": {
-                    "pergunta": "De 1 para 3 objetos. As filas...",
+                    "pergunta": "Com os mesmos dois separadores, passamos de um objeto para três objetos iguais. As filas distintas...",
                     "opcoes": ["Triplicam", "Mais que triplicam", "Menos que triplicam"]
                   },
                   "fronteira": {

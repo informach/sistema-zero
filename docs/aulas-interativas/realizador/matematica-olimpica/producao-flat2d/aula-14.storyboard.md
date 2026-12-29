@@ -19,7 +19,7 @@ Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 7 | “Uma decisão da Débora: a consulta dela é às nove e quarenta, e ela precisa sair às onze e cinco para voltar ao escritório.” | detalhe | O quadro de decisão aparece com as três áreas fixas; em Situação: “consulta 9h40; sair 11h05; quanto tempo?”. | Helena `apontar-d` (atencao); André `repouso` | linha | apresentar a situação |
 | 8 | “Três caminhos: ir até as dez, somar a hora inteira e o resto; fazer onze vírgula zero cinco menos nove vírgula quarenta; ou ver quanto a consulta costuma durar.” | detalhe | Em Caminhos: “Até 10h, a hora inteira e o resto”; “11,05 − 9,40 na calculadora”; “Quanto a consulta costuma durar”. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 9 | “O da hora cheia: vinte minutos até as dez, sessenta até as onze e mais cinco, oitenta e cinco minutos.” | detalhe | O primeiro caminho ganha contorno; em Razão: “na hora cheia os minutos zeram; a calculadora conta em base 10”. | Helena `apresentar` (satisfeita); André `repouso` | caminhos | dar a razão |
-| 10 | “Calcule em voz alta quanto dura um turno das sete e quarenta às doze e dez.” | medio | O quadro de decisão completo, parado, com a linha do tempo ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 10 | “Calcule no seu ritmo quanto dura um turno das sete e quarenta às doze e dez.” | medio | O quadro de decisão completo, parado, com a linha do tempo ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão com a consulta, os três caminhos e a razão, parado, enquanto quem assiste calcula a duração do turno de sábado.
 
@@ -47,7 +47,7 @@ Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-14-conferir · Conferir a solução: a vírgula da planilha
 
-Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
+Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 5 | “A linha dois.” | detalhe | A linha 2 ganha contorno; ao lado, um relógio com metade da volta pintada: 0,5 · 60 = 30 min. | Helena `apresentar` (atencao); André `repouso`; Débora `pensar` | linhas | explicar sem julgar e nomear a condição |
 | 6 | “Para passar de horas decimais a minutos, multiplique a parte decimal por sessenta.” | detalhe | Embaixo das linhas: “decimal da hora × 60 = minutos”; “minutos ÷ 60 = fração da hora”. | só a voz da Helena | linhas | dizer a regra e o limite |
 | 7 | “A Débora reescreveu as linhas dois e três: a decimal vezes sessenta; três horas e trinta minutos.” | conjunto | Débora risca as linhas 2 e 3 e escreve “Decimal × 60 = minutos.” e “3 h 30 min.”; André confere por cima do ombro. | Helena `apresentar` (satisfeita); André `repouso`; Débora `apontar-d` | mesa | reescrever com a condição |
-| 8 | “Diga em voz alta quantos minutos são duas vírgula vinte e cinco horas.” | medio | A solução reescrita parada, com o relógio ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 8 | “Identifique quantos minutos são duas vírgula vinte e cinco horas.” | medio | A solução reescrita parada, com o relógio ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Voz da Débora:** “Na planilha está três vírgula cinco: lanço três horas e cinquenta.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 

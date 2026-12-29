@@ -20,7 +20,7 @@ Duração estimada: 128 s (pela fala, com as pausas) · Elenco: Helena, Débora,
 | 8 | “No quadro de decisão: vinte por cento de desconto na etiqueta e mais dez por cento no caixa, à vista.” | detalhe | O quadro de decisão com as três áreas fixas; na área Situação: “−20% na etiqueta e mais −10% à vista no caixa. Qual o desconto total?” | Helena `apontar-d` (atencao); Débora `repouso` | notação | apresentar a decisão |
 | 9 | “Três caminhos: multiplicar os fatores; somar e dizer trinta por cento; ou calcular dez por cento do preço cheio.” | detalhe | Na área Caminhos: “0,8 × 0,9”, “20% + 10% = 30%”, “10% do preço cheio”. **pausa de 3 s** | Helena `escuta` (curiosa); Débora `pensar` | tudo | escolher o caminho |
 | 10 | “Multiplicar: zero vírgula oito vezes zero vírgula nove, zero vírgula setenta e dois, desconto de vinte e oito por cento.” | detalhe | Na área Razão: “O desconto do caixa é sobre o preço já descontado: 0,8 · 0,9 = 0,72, desconto de 28%.”; o primeiro cartão ganha contorno. | Helena `apresentar` (satisfeita); Débora `repouso` | caminhos | justificar a decisão |
-| 11 | “Diga em voz alta o fator de um aumento de dez por cento seguido de um desconto de dez por cento.” | medio | Volta ao quadro de decisão completo, parado, com a notação ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
+| 11 | “Identifique o fator de um aumento de dez por cento seguido de um desconto de dez por cento.” | medio | Volta ao quadro de decisão completo, parado, com a notação ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
 
 **Voz do Zappy:** “Então subir e descer a mesma porcentagem também volta ao começo?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -30,7 +30,7 @@ Duração estimada: 128 s (pela fala, com as pausas) · Elenco: Helena, Débora,
 
 ## Clipe video-20-ideia-1 · Etiqueta por etiqueta ou o fator
 
-Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
+Duração estimada: 100 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-20-conferir · Conferir a solução: a conta de luz que caiu
 
-Duração estimada: 89 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, Débora `debora`
+Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ Duração estimada: 89 s (pela fala, com as pausas) · Elenco: Helena, Débora �
 | 4 | “É a linha três.” | detalhe | A linha 3 ganha contorno; ao lado, “50 ÷ 200 = 1/4 = 25%” e, sob o 200, o rótulo “a base: o valor de antes”. | Helena `apresentar` (atencao); Débora `pensar` | linhas 1, 2 e 4 | explicar sem julgar e nomear a condição |
 | 5 | “E os trinta e três por cento têm lugar: é quanto a conta precisaria subir, sobre cento e cinquenta, para voltar a duzentos.” | detalhe | Embaixo: “queda: 50 sobre 200 = 25%” e “para voltar: 50 sobre 150 ≈ 33%”, com as duas bases contornadas. | só a voz da Helena | linhas | nomear o limite |
 | 6 | “A Débora reescreveu a linha três: cinquenta dividido por duzentos, um quarto.” | conjunto | Débora risca as linhas 3 e 4 e escreve “3. 50 ÷ 200 = 1/4.” e “4. A conta caiu 25%.” | Helena `apresentar` (satisfeita); Débora `apontar-d` | notebook | reescrever com a base certa |
-| 7 | “Diga em voz alta qual é a base quando a pergunta é quanto falta subir para voltar ao valor de antes.” | medio | A solução reescrita parada, com as duas bases embaixo. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
+| 7 | “Identifique qual é a base quando a pergunta é quanto falta subir para voltar ao valor de antes.” | medio | A solução reescrita parada, com as duas bases embaixo. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução da Débora com as linhas três e quatro reescritas e as duas bases embaixo, parada, enquanto quem assiste diz a base de quanto falta subir.
 

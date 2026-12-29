@@ -1,0 +1,342 @@
+{
+  "aula": 33,
+  "titulo": "Quando objetos iguais mudam a contagem",
+  "manifesto": "cursos/matematica-olimpica/33-repeticao-combinatoria.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O Dedé vai guardar cinco bolas iguais da robótica em três caixas com nome: sensores, motores e peças. Caixa vazia vale. [curious] Cada bola escolhe uma caixa: não são três elevado a cinco jeitos? [reassuring, encouraging voice] Boa tentativa, Zappy. Seria assim se as bolas tivessem nome. Com bolas iguais, pôr a primeira nos sensores e a segunda nos motores dá o mesmo que o contrário: só importa quantas ficam em cada caixa. [confident, clear, unhurried voice] Ponha as bolas numa fila e use duas barras como separadores: o que vem antes da primeira barra vai para os sensores, o que fica entre as barras, para os motores, e o resto, para as peças. [curious] Que distribuição a fila bola, bola, barra, bola, barra, bola, bola representa? [short pause] [pleased, lively voice] Cada fila de peças e separadores é uma distribuição, e cada distribuição é uma fila. Então contar distribuições é escolher dois lugares para as barras entre sete. [confident, clear, unhurried voice] Isso é C de sete, dois: sete vezes seis dividido por dois, vinte e um. Para n bolas e três caixas, C de n mais dois, dois. [thoughtful] No quadro, uma afirmação: a fila conta também caixas sem nome. Com caixas diferentes, confirma. Mas com duas bolas em duas caixas iguais, as filas dois e zero, e zero e dois, viram o mesmo jeito: três filas e só dois jeitos. [pleased, lively voice] A condição: as caixas precisam ter nome, porque a fila diz qual é a primeira e qual é a última. [upbeat, encouraging voice] Leia no seu ritmo a fila bola, barra, barra, bola, bola, bola, bola como uma distribuição. [short pause]",
+      "cena": {
+        "clipe": "video-33-ideia",
+        "aula": 33,
+        "titulo": "Bolas iguais em caixas da robótica",
+        "duracaoEstimadaS": 110,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "caixas-da-robotica",
+          "fila-de-separadores",
+          "notacao-combinacao",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé vai guardar cinco bolas iguais da robótica em três caixas com nome: sensores, motores e peças.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Cada bola escolhe uma caixa: não são três elevado a cinco jeitos?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Boa tentativa, Zappy.",
+            "plano": "detalhe",
+            "alvo": "caixas-da-robotica"
+          },
+          {
+            "ancora": "Leia no seu ritmo a fila bola, barra, barra, bola, bola, bola, bola como uma distribuição.",
+            "plano": "conjunto",
+            "alvo": "fila-de-separadores"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé vai guardar cinco bolas iguais da robótica em três caixas com nome: sensores, motores e peças.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada de projeto; Dedé com cinco bolas iguais na mão e três caixas etiquetadas: Sensores, Motores, Peças. Helena à esquerda."
+          },
+          {
+            "ancora": "O Dedé vai guardar cinco bolas iguais da robótica em três caixas com nome: sensores, motores e peças.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé vai guardar cinco bolas iguais da robótica em três caixas com nome: sensores, motores e peças.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Cada bola escolhe uma caixa: não são três elevado a cinco jeitos?",
+            "alvo": "zappy",
+            "mecanismo": "contar",
+            "detalhe": "O Zappy aparece sobre a caixa de sensores, contando nas patas três, três, três."
+          },
+          {
+            "ancora": "Cada bola escolhe uma caixa: não são três elevado a cinco jeitos?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Cada bola escolhe uma caixa: não são três elevado a cinco jeitos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Cada bola escolhe uma caixa: não são três elevado a cinco jeitos?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Boa tentativa, Zappy.",
+            "alvo": "caixas-da-robotica",
+            "mecanismo": "troca-estado",
+            "detalhe": "Duas bolas trocam de caixa e a contagem 1, 1, 0 continua igual; o 3⁵ aparece riscado."
+          },
+          {
+            "ancora": "Boa tentativa, Zappy.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Ponha as bolas numa fila e use duas barras como separadores: o que vem antes da primeira barra vai para os sensores, o que fica entre as barras, para os motores, e o resto, para as peças.",
+            "alvo": "fila-de-separadores",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma fila de sete lugares: ● ● | ● | ● ●, com as três caixas embaixo, ainda sem números."
+          },
+          {
+            "ancora": "Que distribuição a fila bola, bola, barra, bola, barra, bola, bola representa?",
+            "alvo": "fila-de-separadores",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A fila ● ● | ● | ● ● parada, sem a legenda embaixo."
+          },
+          {
+            "ancora": "Que distribuição a fila bola, bola, barra, bola, barra, bola, bola representa?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que distribuição a fila bola, bola, barra, bola, barra, bola, bola representa?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Cada fila de peças e separadores é uma distribuição, e cada distribuição é uma fila.",
+            "alvo": "fila-de-separadores",
+            "mecanismo": "analogia",
+            "detalhe": "Embaixo da fila, “sensores 2, motores 1, peças 2”; setas de ida e de volta entre a fila e a distribuição; os 7 lugares numerados, 2 marcados."
+          },
+          {
+            "ancora": "Isso é C de sete, dois: sete vezes seis dividido por dois, vinte e um.",
+            "alvo": "notacao-combinacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: C(7, 2) = 7 · 6 ÷ 2 = 21 e a forma geral C(n + 2, 2); sob o n, “bolas iguais”; sob o 2, “barras”."
+          },
+          {
+            "ancora": "No quadro, uma afirmação: a fila conta também caixas sem nome.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "troca-estado",
+            "detalhe": "Quadro de fronteira: em Afirmação, “A fila conta também caixas sem nome”; em Casos, o caso da robótica com um visto e “2 bolas, 2 caixas iguais” com as filas ●●| e |●● juntas num jeito só."
+          },
+          {
+            "ancora": "No quadro, uma afirmação: a fila conta também caixas sem nome.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro, uma afirmação: a fila conta também caixas sem nome.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A condição: as caixas precisam ter nome, porque a fila diz qual é a primeira e qual é a última.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Em Condição: “as caixas têm nome”."
+          },
+          {
+            "ancora": "Leia no seu ritmo a fila bola, barra, barra, bola, bola, bola, bola como uma distribuição.",
+            "alvo": "fila-de-separadores",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A fila ● | | ● ● ● ● sozinha no centro, parada."
+          },
+          {
+            "ancora": "Leia no seu ritmo a fila bola, barra, barra, bola, bola, bola, bola como uma distribuição.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Leia no seu ritmo a fila bola, barra, barra, bola, bola, bola, bola como uma distribuição.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a fila de bolas e barras, a notação C de sete, dois e o quadro de fronteira com a condição, parados, enquanto quem assiste lê uma fila como distribuição"
+      },
+      "bloco": "video-33-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O grêmio vai montar kits: seis canetas iguais em três estojos com nome, e estojo vazio vale. [engaging, energetic, conversational voice] A Debinha listou com ordem: seis canetas no primeiro estojo, um jeito; cinco, dois jeitos; quatro, três jeitos; e assim até zero, sete jeitos. O Dedé fez a fila de seis canetas e duas barras e escolheu dois lugares entre oito: C de oito, dois. [curious] A lista soma um mais dois até sete. A fila faz oito vezes sete dividido por dois. Por que dão o mesmo? [short pause] [pleased, lively voice] Porque um mais dois até n mais um é n mais um vezes n mais dois, dividido por dois: as duas contam as mesmas filas, vinte e oito. A lista mostra o padrão e não esquece nenhum jeito, mas cresce com as canetas. Escolher os lugares dos dois separadores conta as filas sem listar, e vale enquanto as canetas forem iguais e o estojo vazio valer. [upbeat, encouraging voice] Agora é a sua vez, com a fila. O plano tem três passos: pôr os separadores, listar algumas e contar sem listar. [engaging, energetic, conversational voice] São quatro peças iguais e três caixas. [curious] Antes de montar, aposte: quatro peças iguais em três caixas, vazia vale. Comparado a três elevado a quatro, oitenta e um, dá menos, exatamente ou mais? [short pause] [upbeat, encouraging voice] Mova os separadores e conte as possibilidades.",
+      "cena": {
+        "clipe": "video-33-aplicar",
+        "aula": 33,
+        "titulo": "Listar com ordem ou escolher os lugares",
+        "duracaoEstimadaS": 94,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-ensino-medio",
+        "objetos": [
+          "kits-do-gremio",
+          "lista-organizada",
+          "fila-de-separadores",
+          "cartao-do-plano",
+          "fila-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "O grêmio vai montar kits: seis canetas iguais em três estojos com nome, e estojo vazio vale.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha listou com ordem: seis canetas no primeiro estojo, um jeito; cinco, dois jeitos; quatro, três jeitos; e assim até zero, sete jeitos.",
+            "plano": "comparacao",
+            "alvo": "lista-organizada"
+          },
+          {
+            "ancora": "Agora é a sua vez, com a fila.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "São quatro peças iguais e três caixas.",
+            "plano": "conjunto",
+            "alvo": "fila-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O grêmio vai montar kits: seis canetas iguais em três estojos com nome, e estojo vazio vale.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala da 2ª série; Dedé e Debinha de uniforme com seis canetas iguais e três estojos etiquetados na carteira. Helena à esquerda."
+          },
+          {
+            "ancora": "O grêmio vai montar kits: seis canetas iguais em três estojos com nome, e estojo vazio vale.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O grêmio vai montar kits: seis canetas iguais em três estojos com nome, e estojo vazio vale.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O grêmio vai montar kits: seis canetas iguais em três estojos com nome, e estojo vazio vale.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha listou com ordem: seis canetas no primeiro estojo, um jeito; cinco, dois jeitos; quatro, três jeitos; e assim até zero, sete jeitos.",
+            "alvo": "lista-organizada",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a lista organizada da Debinha cresce linha a linha: 6 no 1º → 1; 5 → 2; 4 → 3; … ; 0 → 7."
+          },
+          {
+            "ancora": "O Dedé fez a fila de seis canetas e duas barras e escolheu dois lugares entre oito: C de oito, dois.",
+            "alvo": "fila-de-separadores",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura, a fila de 8 lugares com 2 barras e C(8, 2) = 8 · 7 ÷ 2."
+          },
+          {
+            "ancora": "A lista soma um mais dois até sete.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "As duas metades paradas; embaixo da lista, 1 + 2 + … + 7; embaixo da fila, 8 · 7 ÷ 2."
+          },
+          {
+            "ancora": "A lista soma um mais dois até sete. A fila faz oito vezes sete dividido por dois. Por que dão o mesmo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A lista soma um mais dois até sete.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A lista soma um mais dois até sete.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Porque um mais dois até n mais um é n mais um vezes n mais dois, dividido por dois: as duas contam as mesmas filas, vinte e oito.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "A soma 1 + 2 + … + (n + 1) = (n + 1)(n + 2) ÷ 2 liga as duas metades; o 28 aparece embaixo das duas; embaixo da fila, “canetas iguais, vazio vale”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com a fila.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 33; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Pôr os separadores”, “Listar algumas”, “Contar sem listar”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com a fila.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "São quatro peças iguais e três caixas.",
+            "alvo": "fila-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a fila de seis posições vazias, os dois separadores na bandeja e as três caixas embaixo."
+          },
+          {
+            "ancora": "São quatro peças iguais e três caixas.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de montar, aposte: quatro peças iguais em três caixas, vazia vale.",
+            "alvo": "fila-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum separador sai da bandeja."
+          },
+          {
+            "ancora": "Antes de montar, aposte: quatro peças iguais em três caixas, vazia vale. Comparado a três elevado a quatro, oitenta e um, dá menos, exatamente ou mais?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a fila do jogo com seis posições vazias e os dois separadores na bandeja, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-33-aplicar"
+    }
+  ]
+}

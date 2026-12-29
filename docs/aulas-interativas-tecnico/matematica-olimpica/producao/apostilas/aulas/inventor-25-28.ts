@@ -300,7 +300,7 @@ export const aulas: AulaDoAluno[] = [
     jogo: ['basico', 'Quantos setes completos?'],
   },
   {
-    titulo: 'Lados, cantos e decomposições de polígonos',
+    titulo: 'Dos triângulos aos ângulos do polígono',
     assunto: 'Polígonos',
     ideia:
       'De um canto, as diagonais cortam o polígono em triângulos: **2 a menos que os lados**. Como cada triângulo soma **180°**, dá para somar os ângulos sem medir.',
@@ -577,7 +577,7 @@ export const aulas: AulaDoAluno[] = [
     jogo: ['basico', 'Qual é a soma mágica?'],
   },
   {
-    titulo: 'Seguir, desfazer e explicar um procedimento',
+    titulo: 'Como desfazer as operações da máquina?',
     assunto: 'Desfazer passos',
     ideia:
       'Para voltar ao começo, desfaça cada passo com a **operação inversa**, do último para o primeiro. Somar se desfaz tirando; multiplicar, dividindo.',

@@ -1,0 +1,533 @@
+{
+  "aula": 31,
+  "titulo": "Contar chances sem supor igualdade indevida",
+  "manifesto": "cursos/matematica-olimpica/31-probabilidade.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No escritório, a Débora vai sortear uma nota fiscal da pasta do mês para a auditoria: são cinco notas de serviço e dez de produto. [curious] Qual é a chance de a nota sorteada ser de serviço? [short pause] [confident, clear, unhurried voice] Se faz tempo que você não mexe com frações: o número de cima conta o que interessa, e o de baixo, o total. Chance é casos favoráveis sobre casos possíveis, quando cada resultado tem a mesma chance. Cinco favoráveis em quinze possíveis: cinco quinze avos, um terço. A condição está no sorteio: toda nota tem a mesma chance de sair. [thoughtful] Sem essa condição, contar casos engana. Ponha uma decisão à prova: uma roleta de promoção tem um setor grande, de meia volta, e três setores pequenos. [engaging, energetic, conversational voice] Três caminhos: contar setores e dizer um em quatro; comparar o pedaço da volta que o setor ocupa; ou ver qual prêmio vale mais. [curious] Qual caminho responde à pergunta, e por quê? [short pause] [pleased, lively voice] Comparar o pedaço da volta: o setor grande ocupa metade, então a chance é um meio. Contar setores trata como iguais resultados que não têm a mesma chance, e o prêmio responde a outra pergunta. [upbeat, encouraging voice] Identifique a chance de sair uma nota de produto na pasta da Débora, e a condição que a conta usa. [short pause] Confira o que ficou disponível.",
+      "cena": {
+        "clipe": "video-31-ideia",
+        "aula": 31,
+        "titulo": "Casos com a mesma chance",
+        "duracaoEstimadaS": 98,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debora": "debora-trabalho"
+        },
+        "cenario": "escritorio-da-debora",
+        "objetos": [
+          "pasta-de-notas",
+          "notacao-favoraveis-possiveis",
+          "roleta-de-promocao",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "No escritório, a Débora vai sortear uma nota fiscal da pasta do mês para a auditoria: são cinco notas de serviço e dez de produto.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Qual é a chance de a nota sorteada ser de serviço?",
+            "plano": "detalhe",
+            "alvo": "pasta-de-notas"
+          },
+          {
+            "ancora": "Identifique a chance de sair uma nota de produto na pasta da Débora, e a condição que a conta usa.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No escritório, a Débora vai sortear uma nota fiscal da pasta do mês para a auditoria: são cinco notas de serviço e dez de produto.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Escritório de contabilidade; Débora diante da pasta aberta, com as notas em duas pilhas etiquetadas “serviço: 5” e “produto: 10”. Helena à esquerda."
+          },
+          {
+            "ancora": "No escritório, a Débora vai sortear uma nota fiscal da pasta do mês para a auditoria: são cinco notas de serviço e dez de produto.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No escritório, a Débora vai sortear uma nota fiscal da pasta do mês para a auditoria: são cinco notas de serviço e dez de produto.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Qual é a chance de a nota sorteada ser de serviço?",
+            "alvo": "pasta-de-notas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas pilhas paradas; um ponto de interrogação sobre a pasta."
+          },
+          {
+            "ancora": "Qual é a chance de a nota sorteada ser de serviço?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual é a chance de a nota sorteada ser de serviço?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Se faz tempo que você não mexe com frações: o número de cima conta o que interessa, e o de baixo, o total.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo das pilhas aparece P(serviço) = favoráveis / possíveis; sob cada parte, o nome escrito: “o que interessa”, “o total”."
+          },
+          {
+            "ancora": "Cinco favoráveis em quinze possíveis: cinco quinze avos, um terço.",
+            "alvo": "notacao",
+            "mecanismo": "contorno",
+            "detalhe": "P(serviço) = 5/15 = 1/3; embaixo, a etiqueta “cada nota com a mesma chance”."
+          },
+          {
+            "ancora": "Sem essa condição, contar casos engana.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão aparece com as três áreas fixas; na área Situação, a roleta: um setor de meia volta e três pequenos, com “Chance de cair no grande?”."
+          },
+          {
+            "ancora": "Sem essa condição, contar casos engana.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Sem essa condição, contar casos engana.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: contar setores e dizer um em quatro; comparar o pedaço da volta que o setor ocupa; ou ver qual prêmio vale mais.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Caminhos, três cartões: “Contar setores: 1 em 4”, “Comparar o pedaço da volta”, “Ver o prêmio que vale mais”."
+          },
+          {
+            "ancora": "Qual caminho responde à pergunta, e por quê?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três cartões parados; a área Razão vazia, tracejada."
+          },
+          {
+            "ancora": "Qual caminho responde à pergunta, e por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho responde à pergunta, e por quê?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Comparar o pedaço da volta: o setor grande ocupa metade, então a chance é um meio.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "O cartão “Comparar o pedaço da volta” ganha contorno; na área Razão: “setores de tamanhos diferentes não têm a mesma chance”; o “1 em 4” fica riscado."
+          },
+          {
+            "ancora": "Comparar o pedaço da volta: o setor grande ocupa metade, então a chance é um meio.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Comparar o pedaço da volta: o setor grande ocupa metade, então a chance é um meio.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique a chance de sair uma nota de produto na pasta da Débora, e a condição que a conta usa.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique a chance de sair uma nota de produto na pasta da Débora, e a condição que a conta usa.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão com a roleta, os três caminhos e a razão dos setores de tamanhos diferentes, parado, enquanto quem assiste calcula a chance de sair uma nota de produto"
+      },
+      "bloco": "video-31-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na loja de materiais, o André pega dois parafusos de uma caixinha sem olhar e sem devolver: são três de inox e três comuns. [engaging, energetic, conversational voice] A pergunta: qual é a chance de os dois serem de inox? O André lista os pares em ordem: seis escolhas para o primeiro e cinco para o segundo dão trinta pares, e seis deles são inox com inox. A Débora multiplica chances: o primeiro de inox, três em seis; com um inox fora da caixinha, sobram dois em cinco. Três sextos vezes dois quintos. [curious] As duas contas chegam ao mesmo número? [short pause] [pleased, lively voice] Chegam: seis trinta avos, um quinto. Depois de cada retirada sem reposição, o total e os favoráveis mudam, e a conta da Débora usa a caixinha já mudada. [thoughtful] A lista mostra cada par e serve para conferir, mas, com sessenta parafusos, ela fica enorme. A multiplicação cabe numa linha, com uma condição: a segunda chance é a da caixinha depois da primeira retirada. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: a primeira retirada, a segunda retirada e as duas. [engaging, energetic, conversational voice] Na urna há três peças A e seis peças B. [curious] Antes de começar, aposte: três A em nove peças, sem devolver. A chance de duas A seguidas passa de um nono? [short pause] [upbeat, encouraging voice] Teste sua previsão na atividade.",
+      "cena": {
+        "clipe": "video-31-ideia-1",
+        "aula": 31,
+        "titulo": "A caixinha que muda",
+        "duracaoEstimadaS": 95,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho",
+          "debora": "debora"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "caixinha-de-parafusos",
+          "arvore-de-pares",
+          "conta-das-chances",
+          "cartao-do-plano",
+          "urna-de-pecas"
+        ],
+        "planos": [
+          {
+            "ancora": "Na loja de materiais, o André pega dois parafusos de uma caixinha sem olhar e sem devolver: são três de inox e três comuns.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A pergunta: qual é a chance de os dois serem de inox?",
+            "plano": "comparacao",
+            "alvo": "arvore-do-andre"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Na urna há três peças A e seis peças B.",
+            "plano": "conjunto",
+            "alvo": "urna-de-pecas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na loja de materiais, o André pega dois parafusos de uma caixinha sem olhar e sem devolver: são três de inox e três comuns.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; André no balcão com a caixinha aberta: 3 parafusos de inox, brilhantes, e 3 comuns, escuros. Débora do outro lado do balcão. Helena à esquerda."
+          },
+          {
+            "ancora": "Na loja de materiais, o André pega dois parafusos de uma caixinha sem olhar e sem devolver: são três de inox e três comuns.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na loja de materiais, o André pega dois parafusos de uma caixinha sem olhar e sem devolver: são três de inox e três comuns.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na loja de materiais, o André pega dois parafusos de uma caixinha sem olhar e sem devolver: são três de inox e três comuns.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A pergunta: qual é a chance de os dois serem de inox?",
+            "alvo": "arvore-do-andre",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, a árvore do André: 6 galhos e, de cada um, 5; embaixo, 6 × 5 = 30 pares, com os 6 pares inox-inox destacados: 6/30."
+          },
+          {
+            "ancora": "A Débora multiplica chances: o primeiro de inox, três em seis; com um inox fora da caixinha, sobram dois em cinco.",
+            "alvo": "conta-da-debora",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: 3/6 e depois 2/5, com a caixinha atualizada ao lado (2 inox, 3 comuns); embaixo, 3/6 × 2/5."
+          },
+          {
+            "ancora": "As duas contas chegam ao mesmo número?",
+            "alvo": "dois-metodos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; um sinal de igual com interrogação entre elas."
+          },
+          {
+            "ancora": "As duas contas chegam ao mesmo número?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "As duas contas chegam ao mesmo número?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "As duas contas chegam ao mesmo número?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Chegam: seis trinta avos, um quinto.",
+            "alvo": "conta-da-debora",
+            "mecanismo": "contorno",
+            "detalhe": "Nas duas metades, = 1/5; a caixinha atualizada da direita ganha contorno, com a etiqueta “sem reposição: muda”."
+          },
+          {
+            "ancora": "Chegam: seis trinta avos, um quinto.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Chegam: seis trinta avos, um quinto.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Chegam: seis trinta avos, um quinto.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A lista mostra cada par e serve para conferir, mas, com sessenta parafusos, ela fica enorme.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, o rótulo “Mostra cada par”; embaixo da direita, “Cabe numa linha, com a caixinha atualizada”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 31; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “A 1ª retirada”, “A 2ª retirada”, “As duas”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na urna há três peças A e seis peças B.",
+            "alvo": "urna-de-pecas",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a urna transparente com 3 peças A amarelas e 6 peças B azuis, e a fração vazia “1ª ser A: ☐/☐”."
+          },
+          {
+            "ancora": "Na urna há três peças A e seis peças B.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de começar, aposte: três A em nove peças, sem devolver.",
+            "alvo": "urna-de-pecas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma peça sai da urna."
+          },
+          {
+            "ancora": "Antes de começar, aposte: três A em nove peças, sem devolver. A chance de duas A seguidas passa de um nono?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a urna com 3 peças A e 6 peças B, nenhuma fora, e a fração da 1ª retirada vazia, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-31-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No estoque, o André separa dois disjuntores de uma caixa de sete para um cliente, sem olhar e sem devolver. Dois dos sete vieram com defeito. [confident, clear, unhurried voice] Cada disjuntor tem dois em sete de chance de defeito; multiplico e pronto. [engaging, energetic, conversational voice] A solução está em linhas. Um: sete disjuntores, dois com defeito. Dois: a chance de dois defeitos é o produto das chances. Três: dois sétimos vezes dois sétimos, quatro quarenta e nove avos. Quatro: é menos de um em dez, então dá para mandar os dois sem testar. [curious] Qual linha não se sustenta? [short pause] [reassuring, encouraging voice] A linha três. Depois que o primeiro disjuntor com defeito sai, a caixa fica com seis, e só um com defeito: a segunda chance é um sexto. A conta usou, sem dizer, que a caixa continua igual, e isso só vale se o primeiro voltar para a caixa. [confident, clear, unhurried voice] Dois sétimos vezes um sexto dá dois quarenta e dois avos, um vinte e um avos. O limite da resposta: é a chance antes de testar, e não diz qual disjuntor tem defeito. [pleased, lively voice] O André reescreveu a linha três: dois sétimos vezes um sexto, com a caixa atualizada depois da primeira retirada. [upbeat, encouraging voice] Identifique como fica a conta se o André devolver o primeiro disjuntor antes de pegar o segundo. [short pause] Confira se a condição vale.",
+      "cena": {
+        "clipe": "video-31-conferir",
+        "aula": 31,
+        "titulo": "Conferir a solução: a segunda chance que não mudou",
+        "duracaoEstimadaS": 95,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho",
+          "debora": "debora"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "caixa-de-disjuntores",
+          "solucao-em-linhas",
+          "caixa-atualizada"
+        ],
+        "planos": [
+          {
+            "ancora": "No estoque, o André separa dois disjuntores de uma caixa de sete para um cliente, sem olhar e sem devolver.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A solução está em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O André reescreveu a linha três: dois sétimos vezes um sexto, com a caixa atualizada depois da primeira retirada.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Identifique como fica a conta se o André devolver o primeiro disjuntor antes de pegar o segundo.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No estoque, o André separa dois disjuntores de uma caixa de sete para um cliente, sem olhar e sem devolver.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais, estoque; André com a caixa de 7 disjuntores, 2 com etiqueta vermelha “defeito”. Débora ao lado, com o celular. Helena à esquerda."
+          },
+          {
+            "ancora": "No estoque, o André separa dois disjuntores de uma caixa de sete para um cliente, sem olhar e sem devolver.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No estoque, o André separa dois disjuntores de uma caixa de sete para um cliente, sem olhar e sem devolver.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No estoque, o André separa dois disjuntores de uma caixa de sete para um cliente, sem olhar e sem devolver.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Cada disjuntor tem dois em sete de chance de defeito; multiplico e pronto.",
+            "alvo": "andre",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Cada disjuntor tem dois em sete de chance de defeito; multiplico e pronto.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Cada disjuntor tem dois em sete de chance de defeito; multiplico e pronto.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A solução está em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “7 disjuntores, 2 com defeito.” 2. “Chance de dois defeitos = produto das chances.” 3. “2/7 × 2/7 = 4/49.” 4. “Menos de 1 em 10: mando sem testar.”"
+          },
+          {
+            "ancora": "Qual linha não se sustenta?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Qual linha não se sustenta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual linha não se sustenta?",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Qual linha não se sustenta?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado da linha 3, a caixa atualizada: 6 disjuntores, 1 etiqueta vermelha; o segundo 2/7 ganha contorno e o rótulo “a caixa mudou”."
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Dois sétimos vezes um sexto dá dois quarenta e dois avos, um vinte e um avos.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: 2/7 × 1/6 = 2/42 = 1/21; ao lado, “chance, não garantia”."
+          },
+          {
+            "ancora": "O André reescreveu a linha três: dois sétimos vezes um sexto, com a caixa atualizada depois da primeira retirada.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "André risca a linha 3 e escreve “2/7 × 1/6 = 2/42 = 1/21 (a caixa mudou)”; Débora confere."
+          },
+          {
+            "ancora": "O André reescreveu a linha três: dois sétimos vezes um sexto, com a caixa atualizada depois da primeira retirada.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O André reescreveu a linha três: dois sétimos vezes um sexto, com a caixa atualizada depois da primeira retirada.",
+            "alvo": "andre",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O André reescreveu a linha três: dois sétimos vezes um sexto, com a caixa atualizada depois da primeira retirada.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique como fica a conta se o André devolver o primeiro disjuntor antes de pegar o segundo.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique como fica a conta se o André devolver o primeiro disjuntor antes de pegar o segundo.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique como fica a conta se o André devolver o primeiro disjuntor antes de pegar o segundo.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução do André com a linha três reescrita, 2/7 × 1/6 = 1/21, e a caixa atualizada ao lado, parada, enquanto quem assiste diz a conta com devolução"
+      },
+      "bloco": "video-31-conferir"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/11-composicao-de-figuras.rot
 
 ## Clipe video-11-ideia · O piso da cozinha em L
 
-Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
+Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 6 | “No quadro de decisão, a Débora vai pintar uma parede de três metros por cinco, com uma janela de um por dois.” | detalhe | Quadro de decisão. Situação: “Parede 3 m × 5 m, janela 1 m × 2 m”. Caminhos: “Parede menos a janela”, “Tirar 1 + 2”, “Comprar a lata maior”. | Helena `apresentar` (atencao); André `repouso` | planta | pôr a decisão à prova |
 | 7 | “Qual caminho dá a área a pintar?” | detalhe | Os três caminhos parados, sem marca. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 8 | “A parede toda menos a janela: a janela é um retângulo de um por dois, que sai inteiro.” | detalhe | Em Razão: “a janela sai inteira: 1 · 2”; “Tirar 1 + 2” com a etiqueta “soma lados”; “a lata maior” com “outra pergunta”. | só a voz da Helena | caminhos | justificar a decisão |
-| 9 | “Diga em voz alta a área de um piso de quatro por sete metros, sem um canto de dois por dois.” | conjunto | Volta ao balcão com a cozinha em L, a conta e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 9 | “Identifique a área de um piso de quatro por sete metros, sem um canto de dois por dois.” | conjunto | Volta ao balcão com a cozinha em L, a conta e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** a cozinha em L com a malha de metros, a área do todo menos a do canto e o quadro de decisão com a razão, parados, enquanto quem assiste calcula o piso de quatro por sete sem um canto de dois por dois.
 
@@ -45,7 +45,7 @@ Duração estimada: 97 s (pela fala, com as pausas) · Elenco: Helena, André, D
 
 ## Clipe video-11-conferir · Conferir a solução: a tela da horta
 
-Duração estimada: 112 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 110 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ Duração estimada: 112 s (pela fala, com as pausas) · Elenco: Helena, André, 
 | 5 | “A linha três.” | detalhe | O contorno da horta se percorre: 4 + 6 + 4 + 6 = 20; ao tirar o canto, os dois lados de fora somem e os dois de dentro acendem; o contador fica em 20; a linha 3 ganha contorno. | Helena `apresentar` (atencao); André `pensar`; Débora `repouso` | linhas 1, 2 e 4 | explicar sem julgar e nomear a condição |
 | 6 | “Área e contorno são medidas diferentes: a área conta os quadrados de dentro, o contorno mede a borda.” | detalhe | Embaixo, a etiqueta “área: dentro; contorno: borda”. | só a voz da Helena | linhas | nomear o limite |
 | 7 | “O André reescreveu as linhas três e quatro: tirar o canto deixa a área em vinte metros quadrados, mas o contorno continua vinte metros; a tela é a mesma.” | conjunto | André risca as linhas 3 e 4 e escreve “Contorno: continua 20 m; a mesma tela.”; Débora confere. | Helena `apresentar` (satisfeita); André `apontar-d`; Débora `repouso` | desenho | reescrever a linha |
-| 8 | “Diga em voz alta um recorte que diminui a área da horta e aumenta o contorno.” | medio | A solução reescrita parada, com o quintal antes e depois embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 8 | “Identifique um recorte que diminui a área da horta e aumenta o contorno.” | medio | A solução reescrita parada, com o quintal antes e depois embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Voz do André:** “Tirei um canto da horta, então compro menos metros de tela.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

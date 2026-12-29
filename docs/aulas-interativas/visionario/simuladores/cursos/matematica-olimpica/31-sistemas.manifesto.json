@@ -1,0 +1,343 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-31-sistemas",
+  "title": "Duas condições precisam valer ao mesmo tempo",
+  "blocks": [
+    {
+      "key": "video-31-ideia",
+      "plannedVideo": "Título: O lanche da festa do grêmio\n\nFala integral e direção visual no roteiro 31-sistemas.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-31-aplicar",
+      "plannedVideo": "Título: Substituir ou desenhar as retas\n\nFala integral e direção visual no roteiro 31-sistemas.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: subtrair uma equação da outra mantém a igualdade e faz sumir o que as duas têm igual.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "2 inteiros e 1 reduzido custam 63; 1 inteiro e 1 reduzido, 39. Leve a 2ª barra até a 1ª.",
+                "hints": ["Compare as duas barras: o que a 1ª tem a mais que a 2ª?"],
+                "config": {
+                  "mechanic": "aula_arq_sistema",
+                  "momento": 1,
+                  "inteiro": 24,
+                  "reduzido": 15,
+                  "plano": ["Tirar a 2ª da 1ª", "Achar o inteiro", "Achar o reduzido"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Dois inteiros e um reduzido custam 63. Um inteiro e um reduzido custam 39. O inteiro custa mais que 21?",
+                    "opcoes": ["Mais que 21", "21 ou menos"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Se um par de preços serve na 1ª relação, ele também serve na 2ª.",
+                    "pedido": "x é o inteiro e y, o reduzido. Isso vale sempre? Toque no caso que testa.",
+                    "casos": ["x = 24 e y = 15", "x = 22 e y = 19", "x = 30 e y = 9"],
+                    "pergunta": "Quando um par da 1ª relação serve também na 2ª?",
+                    "condicoes": [
+                      "Quando os dois preços são números inteiros.",
+                      "Quando o par é o ponto em que as duas retas se cruzam.",
+                      "Quando o inteiro custa mais que o reduzido."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_sistema",
+                  "registro": [
+                    {
+                      "certo": 24,
+                      "erros": [
+                        {
+                          "valor": 21,
+                          "fala": "Dividir 63 por 3 supõe 3 preços iguais. O reduzido é diferente: veja as barras."
+                        },
+                        {
+                          "valor": 39,
+                          "fala": "39 é a 2ª barra toda: inteiro mais reduzido."
+                        },
+                        {
+                          "valor": 63,
+                          "fala": "63 é a 1ª barra toda. Tire dela a 2ª."
+                        }
+                      ],
+                      "outro": "Olhe o que sobrou na 1ª barra: 63 menos 39."
+                    },
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 39,
+                          "fala": "39 é o inteiro mais o reduzido juntos. Tire o inteiro."
+                        },
+                        {
+                          "valor": 24,
+                          "fala": "24 é o inteiro. O reduzido é o resto da 2ª barra."
+                        },
+                        {
+                          "valor": 63,
+                          "fala": "Tire, não some: 39 − 24."
+                        },
+                        {
+                          "valor": 21,
+                          "fala": "21 seria o preço se os três fossem iguais. Confira na 2ª barra: inteiro + reduzido = 39."
+                        }
+                      ],
+                      "outro": "Na 2ª barra: inteiro + reduzido = 39. Tire o inteiro."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 21,
+                      "marca": "b1"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 39,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 63,
+                      "marca": "b1"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 39,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 24,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 63,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 21,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "b2"
+                    }
+                  ],
+                  "explanation": "Isso! Inteiro 24, reduzido 15: 2 × 24 + 15 = 63 e 24 + 15 = 39. Só esse par está nas duas retas ao mesmo tempo.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "48 + 15 = 63 e 24 + 15 = 39: serve nas duas. Este caso só confirma.",
+                      "2 × 22 + 19 = 63 serve na 1ª, mas 22 + 19 = 41, não 39. A afirmação cai!",
+                      "2 × 30 + 9 = 69, não 63: nem serve na 1ª. Nem testa a afirmação."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "22 e 19 são inteiros, e 22 + 19 = 41, não 39.",
+                      "Isso! Inteiro 24, reduzido 15: 2 × 24 + 15 = 63 e 24 + 15 = 39. Só esse par está nas duas retas ao mesmo tempo.",
+                      "22 é mais que 19, e mesmo assim 22 + 19 = 41."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Troque uma condição até não existir solução simultânea. Como isso aparece no gráfico?"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: o par certo precisa valer nas duas equações ao mesmo tempo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 73 e 46. Tire a 2ª da 1ª e ache os dois preços.",
+                "hints": ["O que sobra quando a 2ª barra sai da 1ª? Depois teste o par nas duas."],
+                "config": {
+                  "mechanic": "aula_arq_sistema",
+                  "momento": 2,
+                  "inteiro": 27,
+                  "reduzido": 19,
+                  "plano": ["Tirar a 2ª da 1ª", "Inteiro e reduzido"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Dois inteiros e um reduzido custam 73. Um inteiro e um reduzido custam 46. O reduzido custa menos que 23?",
+                    "opcoes": ["Menos que 23", "23 ou mais"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Duas relações diferentes sempre têm um par que serve nas duas.",
+                    "pedido": "x é o inteiro e y, o reduzido. Isso vale sempre? Toque no caso que testa.",
+                    "casos": [
+                      "2x + y = 73 e x + y = 46",
+                      "x + y = 46 e 2x + 2y = 73",
+                      "x + y = 46 escrita duas vezes"
+                    ],
+                    "pergunta": "Quando duas relações têm um par que serve nas duas?",
+                    "condicoes": [
+                      "Quando os totais são números inteiros.",
+                      "Quando as duas retas não são paralelas.",
+                      "Quando cada relação tem x e y."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_sistema",
+                  "registro": [
+                    {
+                      "certo": 27,
+                      "erros": [
+                        {
+                          "valor": 46,
+                          "fala": "46 é a 2ª barra toda: inteiro mais reduzido."
+                        },
+                        {
+                          "valor": 73,
+                          "fala": "73 é a 1ª barra toda. Tire dela a 2ª."
+                        }
+                      ],
+                      "outro": "Olhe o que sobrou na 1ª barra: 73 menos 46."
+                    },
+                    {
+                      "certo": 19,
+                      "erros": [
+                        {
+                          "valor": 46,
+                          "fala": "46 é o inteiro mais o reduzido juntos. Tire o inteiro."
+                        },
+                        {
+                          "valor": 27,
+                          "fala": "27 é o inteiro. O reduzido é o resto da 2ª barra."
+                        },
+                        {
+                          "valor": 73,
+                          "fala": "Tire, não some: 46 − 27."
+                        }
+                      ],
+                      "outro": "Na 2ª barra: inteiro + reduzido = 46. Tire o inteiro."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 46,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 73,
+                      "marca": "b1"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 46,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 27,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 73,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "b2"
+                    }
+                  ],
+                  "explanation": "Isso! Inteiro 27, reduzido 19: 2 × 27 + 19 = 73 e 27 + 19 = 46. As duas retas não são paralelas e se cruzam num ponto só.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "Tirando, sobra x = 27, e y = 19 serve nas duas. Este caso só confirma.",
+                      "Dobrando a 1ª, 2x + 2y = 92, e a 2ª pede 73: nenhum par serve nas duas. A afirmação cai!",
+                      "É a mesma relação repetida, não duas diferentes: nem testa a afirmação."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "46 e 73 são inteiros, e mesmo assim nenhum par serve nas duas.",
+                      "Isso! Inteiro 27, reduzido 19: 2 × 27 + 19 = 73 e 27 + 19 = 46. As duas retas não são paralelas e se cruzam num ponto só.",
+                      "x + y = 46 e 2x + 2y = 73 têm x e y, e nenhum par serve nas duas."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O lanche da festa do grêmio",
+      "objective": "Escrever duas condições sobre dois preços como duas equações, subtrair uma da outra para eliminar uma incógnita, conferir o par nas duas e explicar, pelas duas retas do plano, por que só o ponto comum resolve e quando a subtração não deixa uma incógnita só.",
+      "intent": "explanation",
+      "blockKeys": ["video-31-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-31-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Substituir ou desenhar as retas",
+      "objective": "Escrever duas condições sobre dois preços como duas equações, subtrair uma da outra para eliminar uma incógnita, conferir o par nas duas e explicar, pelas duas retas do plano, por que só o ponto comum resolve e quando a subtração não deixa uma incógnita só.",
+      "intent": "explanation",
+      "blockKeys": ["video-31-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-31-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Escrever duas condições sobre dois preços como duas equações, subtrair uma da outra para eliminar uma incógnita, conferir o par nas duas e explicar, pelas duas retas do plano, por que só o ponto comum resolve e quando a subtração não deixa uma incógnita só.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

@@ -1,0 +1,320 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador",
+  "lessonSlug": "computacao-realizador-aula-1",
+  "title": "Uma cópia que você consegue abrir",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Link ou cópia?\n\nDistinguir o que está no aparelho do que depende de um serviço e recuperar uma versão do trabalho.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a01-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A versão que dá para editar\n\nDistinguir o que está no aparelho do que depende de um serviço e recuperar uma versão do trabalho.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a01-p02\n\nAntes do Faça você, mostre Arquivos no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNa pasta da nuvem, dois arquivos têm o mesmo nome de evento. Vou abrir o que traz a data nova, copiar e colar em Este PC. Desligo a conexão nos ajustes do computador de treino. Antes de sair, confiro se abri a cópia local e se o original continua disponível para a equipe."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota. Depois dos dois casos, faça “Uma via para a recepção” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Um link guarda só o caminho até um site, e esse caminho precisa de internet. Um arquivo baixado, como um PDF, leva o conteúdo para dentro do aparelho, como o ingresso que abre na catraca do estádio mesmo sem sinal.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Guarde o aviso dos horários para a recepção, onde o sinal oscila, e diga como vai conferir.",
+                "hints": [
+                  "Se a rede cair agora, qual das duas opções ainda mostra os horários?",
+                  "Ver o arquivo listado na pasta é o mesmo que ver o aviso aberto?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "arquivo",
+                  "historia": "Eu acompanho a Oficina do Bairro, uma associação que conserta coisas da vizinhança e organiza as inscrições das oficinas. Antes dela, uma cena que você talvez conheça. Você chega à entrada do estádio com o ingresso guardado num link do e-mail. Com milhares de celulares no mesmo lugar, a internet não carrega, e a fila atrás de você só cresce. Sem sinal, o link abre o ingresso? Responda em voz alta. Não abre. O link guarda só o caminho até o site, e o caminho precisa de internet. Já o arquivo baixado, um PDF ou uma imagem, guarda o conteúdo dentro do aparelho e abre mesmo sem rede. E que documento seu você precisaria abrir num lugar sem sinal? Guarde essa ideia, porque daqui a pouco é você quem vai guardar o aviso da oficina.",
+                  "titulo": "Link ou cópia?",
+                  "quadro": "O site da oficina só abre com conexão. O PDF traz o aviso inteiro.",
+                  "grupos": [
+                    {
+                      "nome": "Guardar",
+                      "opcoes": ["Link do site", "PDF no aparelho"]
+                    },
+                    {
+                      "nome": "Conferir",
+                      "opcoes": ["Abrir sem rede", "Ver só o nome"]
+                    }
+                  ],
+                  "exemplo": [0, 1],
+                  "previsao": {
+                    "nome": "Se o site mudar depois, o PDF baixado também muda sozinho?",
+                    "opcoes": ["Sim", "Não"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "arquivo",
+                  "planos": [[1, 0]],
+                  "ajuste": "Sem rede, o link não mostrou os horários. O que leva o conteúdo para dentro do aparelho?",
+                  "tente": "O começo está certo: o aviso está no aparelho. Ver o nome dele na lista prova que ele abre?",
+                  "explanation": "A cópia abriu no aparelho sem internet. Confira a data antes de reutilizá-la."
+                }
+              },
+              "desafio": "Um arquivo está na pasta de downloads e outro é um atalho. Sem usar seus documentos, explique como testar qual deles abre sem conexão.",
+              "percursoRealizador": "1-1"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Guarde a fonte que se edita, como o texto do currículo da Débora, e a versão para ler e enviar, como o PDF. Cada mudança vira uma versão nova, com nome e data, para você ainda achar o que apagou.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Recupere o sábado que sumiu da agenda, numa versão que a equipe ainda consiga editar.",
+                "hints": [
+                  "Qual das três fontes tem os dois dias e ainda deixa editar?",
+                  "Se a correção der errado, ainda vai existir uma versão para comparar?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "versao",
+                  "historia": "A Débora tem dois arquivos do currículo: o texto, que ela edita, e o PDF, que ela manda para as vagas. Para uma vaga nova, ela apagou do texto o emprego antigo na padaria. “Salva por cima mesmo, ninguém vai querer a versão velha.” Só que a vaga seguinte pedia experiência com atendimento, e a padaria era isso. O PDF antigo ainda tem a padaria. Ele serve para editar o currículo como o arquivo de texto? Pense e responda. Não do mesmo jeito: o PDF é para ler e enviar, e o que se edita é o texto. Por isso vale guardar os dois, e cada mudança como uma versão nova, com nome e data, em vez de salvar por cima. Que nome você daria aos arquivos para achar a versão certa daqui a um mês? Agora é a sua vez: guarde o aviso da oficina para a recepção e, depois, recupere a agenda que perdeu o sábado.",
+                  "titulo": "A versão que dá para editar",
+                  "quadro": "Agenda v1 editável • sexta e sábado. V2 • sexta. O PDF de divulgação é somente leitura.",
+                  "grupos": [
+                    {
+                      "nome": "Origem",
+                      "opcoes": ["PDF da v1", "Editável v1", "Editável v2"]
+                    },
+                    {
+                      "nome": "Destino",
+                      "opcoes": ["Substituir v1", "Criar v3"]
+                    }
+                  ],
+                  "exemplo": [2, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "versao",
+                  "planos": [[1, 1]],
+                  "ajuste": "Confira no painel: essa fonte tem o sábado? Ela deixa editar?",
+                  "tente": "O começo está certo: a fonte tem os dois dias e deixa editar. Se a correção der errado, com que versão você compara?",
+                  "explanation": "A v3 contém os dois dias. As duas versões anteriores continuam disponíveis."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Uma via para a recepção",
+              "rever": "Compare a situação e a data dos dois documentos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Guarde em Este PC a escala aprovada para sábado. Preserve a via da equipe na Nuvem.",
+                "hints": ["Compare a situação e a data dos dois documentos."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-0-1-3",
+                  "band": "realizador",
+                  "title": "Uma via para a recepção",
+                  "goal": "Guarde em Este PC a escala aprovada para sábado. Preserve a via da equipe na Nuvem.",
+                  "help": "Compare a situação e a data dos dois documentos.",
+                  "apps": ["Arquivos", "Texto", "Lixeira", "Ajustes"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [
+                    {
+                      "id": "antiga",
+                      "name": "Escala anterior",
+                      "body": "Atendimento no sábado das 8h às 10h.",
+                      "folder": "nuvem",
+                      "kind": "texto",
+                      "info": {
+                        "size": "1 página",
+                        "when": "2 de abril",
+                        "status": "Substituída"
+                      }
+                    },
+                    {
+                      "id": "nova",
+                      "name": "Escala revisada",
+                      "body": "Atendimento no sábado das 9h às 11h.",
+                      "folder": "nuvem",
+                      "kind": "texto",
+                      "info": {
+                        "size": "1 página",
+                        "when": "4 de abril",
+                        "status": "Aprovada"
+                      }
+                    }
+                  ],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Qual é o horário aprovado?",
+                      "choices": ["Das 8h às 10h", "Das 9h às 11h"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Conferir a escala",
+                      "app": "Arquivos",
+                      "say": "Abra a Nuvem e leia a escala aprovada.",
+                      "tip": "As duas têm o mesmo tamanho. Confira a situação.",
+                      "done": [
+                        {
+                          "key": "abriu:nova"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Preservar o original",
+                      "app": "Arquivos",
+                      "say": "Selecione a versão aprovada e use Copiar.",
+                      "tip": "Recortar retiraria o original da equipe.",
+                      "done": [
+                        {
+                          "key": "pegou:nova"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Guardar no computador",
+                      "app": "Arquivos",
+                      "say": "Em Este PC, use Colar.",
+                      "tip": "O destino precisa funcionar sem a rede.",
+                      "done": [
+                        {
+                          "key": "em:nova:pc"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Testar sem rede",
+                      "app": "Ajustes",
+                      "say": "Desligue a internet em Ajustes. Volte a Arquivos e abra a cópia em Este PC.",
+                      "tip": "Se precisar copiar de novo, reative a conexão em Ajustes.",
+                      "done": [
+                        {
+                          "key": "copiaLocal:nova"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Confirmar o horário",
+                      "say": "Qual horário consta na via aprovada?",
+                      "tip": "Compare o conteúdo com a data da revisão.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-0-1-3",
+                  "rules": [
+                    {
+                      "key": "abriu:nova",
+                      "accept": ["sim"],
+                      "hint": "Abra a escala aprovada para conferir o conteúdo."
+                    },
+                    {
+                      "key": "em:nova:pc",
+                      "accept": ["sim"],
+                      "hint": "Procure a via aprovada em Este PC."
+                    },
+                    {
+                      "key": "em:nova:nuvem",
+                      "accept": ["sim"],
+                      "hint": "A equipe perdeu a via da Nuvem. Restaure a origem antes de copiar."
+                    },
+                    {
+                      "key": "copiaLocal:nova",
+                      "accept": ["sim"],
+                      "hint": "Com a internet desligada em Ajustes, abra a cópia em Este PC."
+                    },
+                    {
+                      "key": "em:antiga:pc",
+                      "accept": ["nao"],
+                      "hint": "Retire a escala substituída da pasta local."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Das 9h às 11h"],
+                      "hint": "Leia o intervalo indicado na revisão mais recente."
+                    }
+                  ],
+                  "example": [
+                    ["abrir", "nova"],
+                    ["copiar", "nova"],
+                    ["colar", "pc"],
+                    ["net", "off"],
+                    ["abrir", "novo-1"],
+                    ["campo:fim", "Das 9h às 11h"]
+                  ],
+                  "explanation": "A via aprovada abre no computador e a equipe conserva o original. Se o horário mudar, a cópia também precisará de revisão."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Link ou cópia?",
+      "objective": "Distinguir o que está no aparelho do que depende de um serviço e recuperar uma versão do trabalho.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A versão que dá para editar",
+      "objective": "Distinguir o que está no aparelho do que depende de um serviço e recuperar uma versão do trabalho.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Distinguir o que está no aparelho do que depende de um serviço e recuperar uma versão do trabalho.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

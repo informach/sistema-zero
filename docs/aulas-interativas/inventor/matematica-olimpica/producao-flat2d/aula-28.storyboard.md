@@ -1,12 +1,12 @@
-# Aula 28 · Seguir, desfazer e explicar um procedimento
+# Aula 28 · Como desfazer as operações da máquina?
 
-Achar a entrada de uma máquina de dois passos desfazendo do último passo para o primeiro com a operação inversa, e conferir voltando pela máquina. · Faça você: A máquina dobra e depois soma 5. Saiu 17. Qual era a entrada? Desfaça um passo. Aposta antes de começar: Para achar a entrada, você desfaz primeiro qual passo? Depois, outro caso: Nova máquina: + 3 e depois × 3. Saiu 33. Desfaça os passos e ache a entrada. · Plano do jogo: Desfazer o último · Desfazer o primeiro · Conferir · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Achar a entrada de uma máquina de dois passos desfazendo do último passo para o primeiro com a operação inversa, e conferir voltando pela máquina. · Faça você: A máquina dobra e depois soma 5. Saiu 17. Qual era a entrada? Desfaça um passo. Aposta antes de começar: A máquina dobra e depois soma 5. Para achar a entrada, o que você desfaz primeiro? Depois, outro caso: Nova máquina: + 3 e depois × 3. Saiu 33. Desfaça os passos e ache a entrada. · Plano do jogo: Desfazer o último · Desfazer o primeiro · Conferir · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/28-algoritmos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-28-ideia · Do último passo para o primeiro
 
-Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `sala-de-estar-com-tv` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `sala-de-estar-com-tv` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 6 | “Ou seja, desfazer é usar a operação inversa, do último passo para o primeiro.” | medio | Helena de volta; atrás dela, a máquina com as setas de volta acesas. | Helena `apresentar` (satisfeita); Dedé `repouso`; Debinha `repouso` | máquina | nomear a ideia |
 | 7 | “É como tirar a meia e o tênis: quem calçou a meia e depois o tênis tira primeiro o tênis.” | proximo (corte) | Desenho de 2 a 3 s no mesmo traço: um pé calça a meia e depois o tênis; em seguida, o tênis sai primeiro e a meia depois. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
 | 8 | “Para ter certeza, confira voltando pela máquina: sete vezes três, vinte e um, mais quatro, vinte e cinco.” | detalhe (corte) | O 7 passa pela máquina para a frente: vira 21 e depois 25, igual ao placar. | só a voz da Helena | placar | conferir |
-| 9 | “Explique em voz alta por que o bônus de quatro precisa sair antes da divisão por três.” | detalhe | A máquina parada, com as setas de volta e o 7 na entrada. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+| 9 | “Explique do seu jeito por que o bônus de quatro precisa sair antes da divisão por três.” | detalhe | A máquina parada, com as setas de volta e o 7 na entrada. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
 
 **Último quadro:** a máquina desenhada com as setas de volta, menos quatro e dividir por três, e a conferência até vinte e cinco, paradas, enquanto quem assiste diz por que a ordem importa.
 
@@ -26,7 +26,7 @@ Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-28-aplicar · Testar entradas ou desfazer
 
-Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 2 | “Deixa comigo: desfaço na mesma ordem, primeiro o dois, depois o quatro.” | comparacao | Debinha fala, pegando a folha; nada mais se mexe. | Debinha `falando`; Dedé `repouso` | quadro | anunciar o plano |
 | 3 | “Trinta e seis menos dois, trinta e quatro, dividido por quatro, oito e meio.” | comparacao | Na metade esquerda, a folha da Debinha: 36 − 2 = 34 e 34 ÷ 4 = 8,5. | Debinha `pensar` | quadro | mostrar a estratégia 1 |
 | 4 | “O Dedé fez uma tabela testando entradas: seis dá trinta e dois, sete dá trinta e seis.” | comparacao | Na metade direita, na mesma altura, a tabela do Dedé: entrada 6 → 32, entrada 7 → 36, com um visto. | só a voz da Helena | folha da Debinha | mostrar a estratégia 2 |
-| 5 | “Como saber qual está certa?” | comparacao | As duas metades paradas; o 8,5 e o 7 com contorno. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | comparar estratégias |
+| 5 | “As duas respostas não batem. Como saber qual está certa?” | comparacao | As duas metades paradas; o 8,5 e o 7 com contorno. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | comparar estratégias |
 | 6 | “Confira voltando pela máquina.” | comparacao | O 8,5 passa pela máquina para a frente e sai 42; o 42 fica com um contorno cinza ao lado do 36. | só a voz da Helena | tabela do Dedé | conferir |
 | 7 | “Ela refez do último para o primeiro: trinta e seis dividido por quatro, nove; nove menos dois, sete.” | comparacao | Na folha da Debinha, 36 ÷ 4 = 9 e 9 − 2 = 7; o 7 acende nas duas metades. | Debinha `surpresa`; Dedé `repouso` | tabela do Dedé | corrigir |
 | 8 | “A tabela do Dedé acha a entrada testando, mas fica longa quando os números crescem.” | conjunto | Volta à bancada; os dois olham o quadro e sorriem. | Helena `apresentar` (satisfeita); Dedé `repouso`; Debinha `repouso` | quadro | comparar estratégias |

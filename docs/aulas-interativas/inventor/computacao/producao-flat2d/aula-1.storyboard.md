@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-1.md). V
 
 ## Clipe computacao-inventor-a01-p01 · Que tipo de dado é esse?
 
-Duração estimada: 95 s (pela fala) · Elenco: Helena, Debinha Inventor, Zappy · Cenário: `laboratorio-de-projetos`
+Duração estimada: 94 s (pela fala) · Elenco: Helena, Debinha Inventor, Zappy · Cenário: `laboratorio-de-projetos`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -24,10 +24,10 @@ Duração estimada: 95 s (pela fala) · Elenco: Helena, Debinha Inventor, Zappy 
 | 12 | “Já o 702 é o nome da linha,” | detalhe | O 702 ganha um contorno de etiqueta; ao lado, um mais 1 tracejado aparece e é riscado. | Helena `apresentar` | outras linhas | texto |
 | 13 | “E o lotado só pode ser sim ou não.” | detalhe | O campo lotado vira um interruptor de duas posições, que passa de sim para não e volta; nenhum outro valor aparece. | Helena `apresentar` | outras linhas | lógico |
 | 14 | “esses jeitos de usar se chamam tipos de dados:” | médio da professora | No quadro de hipótese, à direita, três cartões com ícone: aspas para texto, uma régua de números para número e um interruptor para sim ou não. | Helena `apresentar` | aplicativo | nomear a ideia |
-| 15 | “Qual das três informações você usaria numa conta?” | comparação | A tela com as três linhas ao lado dos três cartões de tipo, sem ligação entre eles; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `repouso`, boca em repouso | tudo | escolher |
+| 15 | “Qual das três informações você usaria numa conta? Aponte.” | comparação | A tela com as três linhas ao lado dos três cartões de tipo, sem ligação entre eles; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `repouso`, boca em repouso | tudo | escolher |
 | 16 | “Isso, os 4 minutos.” | detalhe | A linha dos 4 minutos ganha contorno, e o cartão número acende ao lado dela. | Helena `apontar-d` | outras linhas | confirmar o aquecimento |
-| 17 | “E o número da sua casa:” | comparação | Uma porta de casa com o número na placa, ao lado dos três cartões de tipo; nenhum cartão se liga a ela. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | transferir |
-| 18 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; ao fundo, a maquete do Lua 7 na prateleira e os três cartões de tipo soltos na bancada. | Helena `apresentar` | bancada | passar a vez |
+| 17 | “E o número da sua casa: ele é texto ou número? Por quê?” | comparação | Uma porta de casa com o número na placa, ao lado dos três cartões de tipo; nenhum cartão se liga a ela. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | transferir |
+| 18 | “Na placa, ele identifica a casa.” | médio da professora | Helena volta ao primeiro plano; ao fundo, a maquete do Lua 7 na prateleira e os três cartões de tipo soltos na bancada. | Helena `apresentar` | bancada | passar a vez |
 
 **Voz do Zappy:** “Eu topo testar tudo, mas aviso que adoro apertar o botão errado!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -37,7 +37,7 @@ Duração estimada: 95 s (pela fala) · Elenco: Helena, Debinha Inventor, Zappy 
 
 ## Clipe computacao-inventor-a01-p02 · A pergunta do aplicativo
 
-Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Inventor · Cenário: `cantina-da-escola`
+Duração estimada: 71 s (pela fala) · Elenco: Helena, Dedé Inventor · Cenário: `cantina-da-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -50,8 +50,9 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Inventor · Cenár
 | 7 | “Tomara que o aplicativo esteja de bom humor hoje.” | próximo | O Dedé fala, de cartão na mão, cruzando os dedos; as barras do preço e do saldo continuam paradas. | Dedé `falando` | barras | a aposta |
 | 8 | “Responda com o polegar.” | comparação | As duas barras paradas; o interruptor de saída sem posição; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `repouso`, boca em repouso | tudo | decidir |
 | 9 | “Não dá: 3 não cobre 6.” | detalhe | O interruptor de saída vai para não; o Dedé guarda o cartão e dá de ombros. | Helena `apresentar`; Dedé `surpresa`, `joinha-baixo` | barras | confirmar o aquecimento |
-| 10 | “E se o aplicativo recebesse o nome do Dedé no lugar do saldo,” | superior | Uma etiqueta com o nome Dedé desliza para o lugar do cartão, na entrada do esquema; a caixa da regra e a saída ficam paradas, sem resposta. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | regra e saída | justificar a entrada |
-| 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, a maquete do Lua 7 e um painel do veículo com campos ainda sem tipo, entrada e saída vazias. | Helena `apresentar` | painel | passar a vez |
+| 10 | “E se o aplicativo recebesse o nome do Dedé no lugar do saldo, ele conseguiria responder? Por quê?” | superior | Uma etiqueta com o nome Dedé desliza para o lugar do cartão, na entrada do esquema; a caixa da regra e a saída ficam paradas, sem resposta. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | regra e saída | justificar a entrada |
+| 11 | “Não. O nome identifica o Dedé, mas só o saldo diz quanto ele tem.” | superior | O nome volta para a identificação. O saldo de 3 entra na comparação com o preço de 6 e a saída volta a indicar que não dá. | Helena `apresentar` | enquadramento | conferir a hipótese depois da pausa |
+| 12 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, a maquete do Lua 7 e um painel do veículo com campos ainda sem tipo, entrada e saída vazias. | Helena `apresentar` | painel | passar a vez |
 
 **Voz do Dedé:** “Tomara que o aplicativo esteja de bom humor hoje.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

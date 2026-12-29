@@ -1,0 +1,571 @@
+{
+  "aula": 18,
+  "titulo": "Construções, vistas, planificações e volume",
+  "manifesto": "cursos/matematica-olimpica/18-espaco.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Para a feira de ciências, a Debinha vai fazer velas em forma de pirâmide. As formas de pirâmide e de prisma têm a mesma base, seis por quatro centímetros, e a mesma altura, nove. Ela encheu a pirâmide de água e despejou no prisma: três vezes, e encheu. [curious] Será que são sempre três, com qualquer base? [short pause] [confident, clear, unhurried voice] O volume do prisma é a área da base vezes a altura. A conjectura: o volume da pirâmide é a área da base vezes a altura, dividido por três. Aqui, a vela fica com setenta e dois centímetros cúbicos. [interested, animated voice] Um caso que justifica: um cubo se divide em três pirâmides iguais, com a ponta no mesmo canto, cada uma com a base e a altura do cubo. [curious] E se a ponta da pirâmide ficar torta, fora do meio da base? [reassuring, encouraging voice] Boa pergunta, Zappy! O volume não muda. Fatie as duas pirâmides na mesma altura: as fatias têm a mesma área, então os volumes são iguais. É o princípio de Cavalieri: a fórmula vale para qualquer base e qualquer ponta, com a mesma altura. [thoughtful] Uma afirmação: dois sólidos com a mesma base e a mesma altura têm o mesmo volume. Um prisma reto e um inclinado confirmam. [curious] Que par de sólidos nesta bancada derruba a afirmação? [short pause] [reassuring, encouraging voice] As duas formas de vela: mesma base, mesma altura, e a pirâmide é um terço do prisma. Vale quando as fatias na mesma altura têm a mesma área. [upbeat, encouraging voice] Explique com as fatias por que a ponta torta não muda o volume. [short pause]",
+      "cena": {
+        "clipe": "video-18-ideia",
+        "aula": 18,
+        "titulo": "Três pirâmides num prisma",
+        "duracaoEstimadaS": 114,
+        "elenco": [
+          "helena",
+          "debinha-visionario",
+          "dede-visionario",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debinha-visionario": "debinha-visionario-escola",
+          "dede-visionario": "dede-visionario-escola"
+        },
+        "cenario": "laboratorio-de-ciencias",
+        "objetos": [
+          "formas-de-vela",
+          "jarra",
+          "formulas",
+          "cubo-em-tres",
+          "cavalieri",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "Para a feira de ciências, a Debinha vai fazer velas em forma de pirâmide.",
+            "plano": "conjunto",
+            "alvo": "formas-de-vela"
+          },
+          {
+            "ancora": "Será que são sempre três, com qualquer base?",
+            "plano": "detalhe",
+            "alvo": "formas-de-vela"
+          },
+          {
+            "ancora": "E se a ponta da pirâmide ficar torta, fora do meio da base?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "plano": "detalhe",
+            "alvo": "cavalieri"
+          },
+          {
+            "ancora": "Explique com as fatias por que a ponta torta não muda o volume.",
+            "plano": "conjunto",
+            "alvo": "cavalieri"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Para a feira de ciências, a Debinha vai fazer velas em forma de pirâmide.",
+            "alvo": "formas-de-vela",
+            "mecanismo": "contar",
+            "detalhe": "Laboratório; a forma de pirâmide e a de prisma lado a lado, com “base 6 cm × 4 cm” e “altura 9 cm”; a pirâmide despeja água no prisma três vezes e a marca sobe um terço de cada vez. Debinha de avental, Dedé com o béquer. Helena à esquerda."
+          },
+          {
+            "ancora": "Para a feira de ciências, a Debinha vai fazer velas em forma de pirâmide.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Para a feira de ciências, a Debinha vai fazer velas em forma de pirâmide.",
+            "alvo": "debinha-visionario",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Para a feira de ciências, a Debinha vai fazer velas em forma de pirâmide.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Será que são sempre três, com qualquer base?",
+            "alvo": "formas-de-vela",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as duas formas paradas."
+          },
+          {
+            "ancora": "Será que são sempre três, com qualquer base?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Será que são sempre três, com qualquer base?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Será que são sempre três, com qualquer base?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O volume do prisma é a área da base vezes a altura.",
+            "alvo": "formulas",
+            "mecanismo": "aparecer",
+            "detalhe": "V_prisma = A_b · h e V_pirâmide = A_b · h / 3, com “A_b: área da base” e “h: altura”; 24 · 9 = 216 e 216 ÷ 3 = 72."
+          },
+          {
+            "ancora": "Um caso que justifica: um cubo se divide em três pirâmides iguais, com a ponta no mesmo canto, cada uma com a base e a altura do cubo.",
+            "alvo": "cubo-em-tres",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Um cubo se abre em três pirâmides iguais, com a ponta no mesmo vértice e as bases em três faces diferentes; “cubo = 3 pirâmides”."
+          },
+          {
+            "ancora": "E se a ponta da pirâmide ficar torta, fora do meio da base?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "E se a ponta da pirâmide ficar torta, fora do meio da base?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "E se a ponta da pirâmide ficar torta, fora do meio da base?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "cavalieri",
+            "mecanismo": "comparar",
+            "detalhe": "A pirâmide reta e a torta, lado a lado, fatiadas na mesma altura; as fatias correspondentes acendem juntas; embaixo, “mesma área em cada altura → mesmo volume”."
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Uma afirmação: dois sólidos com a mesma base e a mesma altura têm o mesmo volume.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira com as três áreas fixas; em Afirmação, “mesma base e mesma altura → mesmo volume”; em Casos, “prisma reto e prisma inclinado ✓”."
+          },
+          {
+            "ancora": "Uma afirmação: dois sólidos com a mesma base e a mesma altura têm o mesmo volume.",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Que par de sólidos nesta bancada derruba a afirmação?",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; uma linha vazia em Casos."
+          },
+          {
+            "ancora": "Que par de sólidos nesta bancada derruba a afirmação?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que par de sólidos nesta bancada derruba a afirmação?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Que par de sólidos nesta bancada derruba a afirmação?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "As duas formas de vela: mesma base, mesma altura, e a pirâmide é um terço do prisma.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "Em Casos, “pirâmide e prisma: 72 e 216 ✗”; em Condição, “fatias de mesma área em cada altura”."
+          },
+          {
+            "ancora": "As duas formas de vela: mesma base, mesma altura, e a pirâmide é um terço do prisma.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "As duas formas de vela: mesma base, mesma altura, e a pirâmide é um terço do prisma.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique com as fatias por que a ponta torta não muda o volume.",
+            "alvo": "cavalieri",
+            "mecanismo": "contorno",
+            "detalhe": "As duas pirâmides fatiadas e o quadro de fronteira parados lado a lado."
+          },
+          {
+            "ancora": "Explique com as fatias por que a ponta torta não muda o volume.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique com as fatias por que a ponta torta não muda o volume.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique com as fatias por que a ponta torta não muda o volume.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "as duas formas de vela fatiadas na mesma altura e o quadro de fronteira com a condição escrita, parados, enquanto quem assiste explica a ponta torta"
+      },
+      "bloco": "video-18-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha quer também uma vela mais fina: uma forma de pirâmide com base de seis por dois centímetros e a mesma altura, nove. [engaging, energetic, conversational voice] O Dedé recalculou do começo: doze vezes nove dá cento e oito, dividido por três, trinta e seis. A Debinha partiu da mesma vela de setenta e dois e olhou a razão: a base caiu pela metade e a altura não mudou, então o volume cai pela metade. [curious] Os dois acharam trinta e seis. Quando a razão da Debinha vale? [short pause] [pleased, lively voice] Com a altura fixa, o volume é proporcional à área da base: se a base fica k vezes maior, o volume também. A conta do Dedé serve para qualquer base e qualquer altura; a razão da Debinha vale quando a altura não muda, e diz o resultado antes da conta. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: montar o prisma, encher com a pirâmide e achar o volume. [engaging, energetic, conversational voice] O prisma tem base sessenta e três e altura dois, e a pirâmide ao lado tem a mesma base e a mesma altura. [curious] Antes de montar, aposte: uma camada do prisma tem sessenta e três cubinhos. A pirâmide vai ter mais ou menos que uma camada? [short pause] [upbeat, encouraging voice] Monte as camadas e compare os volumes.",
+      "cena": {
+        "clipe": "video-18-ideia-1",
+        "aula": 18,
+        "titulo": "Recalcular ou usar a proporção",
+        "duracaoEstimadaS": 93,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "formas-de-vela",
+          "contas-do-dede",
+          "contas-da-debinha",
+          "cartao-do-plano",
+          "prisma-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha quer também uma vela mais fina: uma forma de pirâmide com base de seis por dois centímetros e a mesma altura, nove.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé recalculou do começo: doze vezes nove dá cento e oito, dividido por três, trinta e seis.",
+            "plano": "comparacao",
+            "alvo": "contas-do-dede"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O prisma tem base sessenta e três e altura dois, e a pirâmide ao lado tem a mesma base e a mesma altura.",
+            "plano": "conjunto",
+            "alvo": "prisma-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha quer também uma vela mais fina: uma forma de pirâmide com base de seis por dois centímetros e a mesma altura, nove.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada; a forma de antes, base 6 × 4, e a nova, base 6 × 2, as duas com altura 9; Dedé com a calculadora do celular. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha quer também uma vela mais fina: uma forma de pirâmide com base de seis por dois centímetros e a mesma altura, nove.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha quer também uma vela mais fina: uma forma de pirâmide com base de seis por dois centímetros e a mesma altura, nove.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha quer também uma vela mais fina: uma forma de pirâmide com base de seis por dois centímetros e a mesma altura, nove.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé recalculou do começo: doze vezes nove dá cento e oito, dividido por três, trinta e seis.",
+            "alvo": "contas-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, as contas do Dedé: A_b = 6 · 2 = 12; 12 · 9 ÷ 3 = 36."
+          },
+          {
+            "ancora": "A Debinha partiu da mesma vela de setenta e dois e olhou a razão: a base caiu pela metade e a altura não mudou, então o volume cai pela metade.",
+            "alvo": "contas-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: A_b′ / A_b = 12/24 = 1/2; V′ = 1/2 · 72 = 36."
+          },
+          {
+            "ancora": "Os dois acharam trinta e seis. Quando a razão da Debinha vale?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Os dois acharam trinta e seis.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Os dois acharam trinta e seis.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Com a altura fixa, o volume é proporcional à área da base: se a base fica k vezes maior, o volume também.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo das contas do Dedé, “qualquer base, qualquer altura”; embaixo das da Debinha, “se h é a mesma: V′/V = A_b′/A_b”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 18; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “O prisma”, “Encher com a pirâmide”, “O volume”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O prisma tem base sessenta e três e altura dois, e a pirâmide ao lado tem a mesma base e a mesma altura.",
+            "alvo": "prisma-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o prisma de cubinhos, base 9 × 7 = 63, ainda sem camadas, e a pirâmide de areia de mesma base e altura 2."
+          },
+          {
+            "ancora": "O prisma tem base sessenta e três e altura dois, e a pirâmide ao lado tem a mesma base e a mesma altura.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de montar, aposte: uma camada do prisma tem sessenta e três cubinhos.",
+            "alvo": "prisma-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma camada posta."
+          },
+          {
+            "ancora": "Antes de montar, aposte: uma camada do prisma tem sessenta e três cubinhos. A pirâmide vai ter mais ou menos que uma camada?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o prisma do jogo, ainda sem camadas, e a pirâmide de mesma base e altura, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-18-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na barraca de pipoca do grêmio, o pote pequeno é uma caixa de base dez por oito centímetros e altura doze. [confident, clear, unhurried voice] Meu plano: dobrar a largura do pote e levar o dobro de pipoca. [thoughtful] Ele escreveu quatro linhas: o pote pequeno leva novecentos e sessenta centímetros cúbicos; com a largura dobrada, leva mil novecentos e vinte; é o dobro; logo, todo pote com o dobro da largura leva o dobro. [curious] Que pote da prateleira derruba a linha quatro? [short pause] [reassuring, encouraging voice] O copo redondo: com a largura dobrada, o raio dobra, e a área do círculo da base fica quatro vezes maior, porque cresce nas duas direções. Com a mesma altura, ele leva quatro vezes mais. A linha dois dobrou a largura e deixou, sem dizer, a profundidade igual. [confident, clear, unhurried voice] O volume de um prisma ou de um cilindro é a área da base vezes a altura. Ele dobra quando a área da base dobra e a altura fica igual, e dobrar só a largura dobra a área se a outra medida da base não muda. [pleased, lively voice] O Dedé reescreveu a linha quatro: se só a largura dobra, com a profundidade e a altura iguais, o pote leva o dobro. [upbeat, encouraging voice] Diga ou escreva a condição que faltava e quanto leva o copo redondo de raio dobrado. [short pause]",
+      "cena": {
+        "clipe": "video-18-conferir",
+        "aula": 18,
+        "titulo": "Prova ou contraexemplo: o pote com o dobro da largura",
+        "duracaoEstimadaS": 94,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "barraca-de-pipoca-do-gremio",
+        "objetos": [
+          "potes",
+          "copos-redondos",
+          "prova-em-linhas"
+        ],
+        "planos": [
+          {
+            "ancora": "Na barraca de pipoca do grêmio, o pote pequeno é uma caixa de base dez por oito centímetros e altura doze.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu quatro linhas: o pote pequeno leva novecentos e sessenta centímetros cúbicos; com a largura dobrada, leva mil novecentos e vinte; é o dobro; logo, todo pote com o dobro da largura leva o dobro.",
+            "plano": "detalhe",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: se só a largura dobra, com a profundidade e a altura iguais, o pote leva o dobro.",
+            "plano": "conjunto",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "Diga ou escreva a condição que faltava e quanto leva o copo redondo de raio dobrado.",
+            "plano": "medio",
+            "alvo": "prova-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na barraca de pipoca do grêmio, o pote pequeno é uma caixa de base dez por oito centímetros e altura doze.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Barraca de pipoca; a caixa pequena com “10 × 8, altura 12”; na prateleira, caixas e copos redondos de vários tamanhos; Dedé com a régua, Debinha na pipoqueira. Helena à esquerda."
+          },
+          {
+            "ancora": "Na barraca de pipoca do grêmio, o pote pequeno é uma caixa de base dez por oito centímetros e altura doze.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na barraca de pipoca do grêmio, o pote pequeno é uma caixa de base dez por oito centímetros e altura doze.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na barraca de pipoca do grêmio, o pote pequeno é uma caixa de base dez por oito centímetros e altura doze.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Meu plano: dobrar a largura do pote e levar o dobro de pipoca.",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Meu plano: dobrar a largura do pote e levar o dobro de pipoca.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Meu plano: dobrar a largura do pote e levar o dobro de pipoca.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele escreveu quatro linhas: o pote pequeno leva novecentos e sessenta centímetros cúbicos; com a largura dobrada, leva mil novecentos e vinte; é o dobro; logo, todo pote com o dobro da largura leva o dobro.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "O argumento do Dedé em linhas numeradas: 1. “10 · 8 · 12 = 960.” 2. “20 · 8 · 12 = 1920.” 3. “1920 = 2 · 960.” 4. “Logo, todo pote com o dobro da largura leva o dobro.”"
+          },
+          {
+            "ancora": "Ele escreveu quatro linhas: o pote pequeno leva novecentos e sessenta centímetros cúbicos; com a largura dobrada, leva mil novecentos e vinte; é o dobro; logo, todo pote com o dobro da largura leva o dobro.",
+            "alvo": "dede-visionario",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Que pote da prateleira derruba a linha quatro?",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Que pote da prateleira derruba a linha quatro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que pote da prateleira derruba a linha quatro?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Que pote da prateleira derruba a linha quatro?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O copo redondo: com a largura dobrada, o raio dobra, e a área do círculo da base fica quatro vezes maior, porque cresce nas duas direções.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Dois copos redondos de mesma altura, de raio r e 2r; as bases, πr² e 4πr², com “× 4”; a linha 2 ganha contorno e “profundidade igual?” ao lado."
+          },
+          {
+            "ancora": "O copo redondo: com a largura dobrada, o raio dobra, e a área do círculo da base fica quatro vezes maior, porque cresce nas duas direções.",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "O volume de um prisma ou de um cilindro é a área da base vezes a altura.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo das linhas, V = A_b · h; “vale se: a área da base dobra e h fica igual”."
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: se só a largura dobra, com a profundidade e a altura iguais, o pote leva o dobro.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "O Dedé troca a linha 4 pela frase nova; a caixa grande, 20 × 8 × 12, ao lado da pequena."
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: se só a largura dobra, com a profundidade e a altura iguais, o pote leva o dobro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: se só a largura dobra, com a profundidade e a altura iguais, o pote leva o dobro.",
+            "alvo": "dede-visionario",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: se só a largura dobra, com a profundidade e a altura iguais, o pote leva o dobro.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga ou escreva a condição que faltava e quanto leva o copo redondo de raio dobrado.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "O argumento corrigido parado, com a caixa grande e o copo de raio dobrado lado a lado."
+          },
+          {
+            "ancora": "Diga ou escreva a condição que faltava e quanto leva o copo redondo de raio dobrado.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga ou escreva a condição que faltava e quanto leva o copo redondo de raio dobrado.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga ou escreva a condição que faltava e quanto leva o copo redondo de raio dobrado.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o argumento corrigido do Dedé, com a condição da profundidade e da altura iguais na linha 4, parado, enquanto quem assiste enuncia a condição"
+      },
+      "bloco": "video-18-conferir"
+    }
+  ]
+}

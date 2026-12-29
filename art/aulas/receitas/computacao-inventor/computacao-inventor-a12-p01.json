@@ -1,0 +1,339 @@
+{
+  "versao": 1,
+  "cenario": "aurora-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1678,
+      "y": 263,
+      "escala": 1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aurora-12-1-00",
+      "id": "aurora-12-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "Aposto que o modelo novo, com luzinhas, resolve tudo!",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-12-1-01",
+      "id": "aurora-12-1-01",
+      "x": 597,
+      "y": 340,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "Aposto que o modelo novo, com luzinhas, resolve tudo!",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "O Dedé percebeu um defeito no controle:",
+            "offset": 0.52,
+            "vez": 1
+          },
+          "x": 1110,
+          "y": 340,
+          "duracao": 2,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "aurora-12-1-02",
+      "id": "aurora-12-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Aposto que o modelo novo, com luzinhas, resolve tudo!",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "alguém tirou da terra os metais e o petróleo do plástico,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-12-1-03",
+      "id": "aurora-12-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "alguém tirou da terra os metais e o petróleo do plástico,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Cada aparelho novo começa tudo outra vez.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-12-1-04",
+      "id": "aurora-12-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "uma fábrica montou as peças,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Cada aparelho novo começa tudo outra vez.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-12-1-05",
+      "id": "aurora-12-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "um navio e um caminhão trouxeram tudo,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Cada aparelho novo começa tudo outra vez.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-12-1-06",
+      "id": "aurora-12-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "e um dia ele vai virar lixo eletrônico.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Cada aparelho novo começa tudo outra vez.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-12-1-07",
+      "id": "aurora-12-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Cada aparelho novo começa tudo outra vez.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Não ficou:",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-12-1-08",
+      "id": "aurora-12-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "uma peça do botão gasta,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o controle antigo ficou inútil só porque saiu outro?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-12-1-09",
+      "id": "aurora-12-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Não ficou:",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Trocar a peça ou comprar outro controle: o que cada escolha muda nessa história?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-12-1-10",
+      "id": "aurora-12-1-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Trocar a peça ou comprar outro controle: o que cada escolha muda nessa história?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Trocar só a peça evita descarte.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-12-1-11",
+      "id": "aurora-12-1-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Trocar só a peça evita descarte.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aurora-12-1-10",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Trocar a peça ou comprar outro controle: o que cada escolha muda nessa história?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Trocar só a peça evita descarte.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-inventor"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Aposto que o modelo novo, com luzinhas, resolve tudo!",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "o controle antigo ficou inútil só porque saiu outro?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Trocar a peça ou comprar outro controle: o que cada escolha muda nessa história?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O controle que anda sozinho",
+      "ilustracao": "aurora-12-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-inventor",
+      "fala": "Aposto que o modelo novo, com luzinhas, resolve tudo!",
+      "tomada": "fala-6b1b17b606a066066b69e8bf"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "1ed5846a1cbf80bb6471b8aa86a30a31c211e4c35f34655b3839e422e60b7999",
+    "silenciar": [
+      [
+        5.78,
+        6.22
+      ]
+    ]
+  }
+}

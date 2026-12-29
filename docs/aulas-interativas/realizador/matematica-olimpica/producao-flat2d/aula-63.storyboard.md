@@ -18,7 +18,7 @@ Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André, 
 | 6 | “No quadro de decisão, outra venda: tinta e rolo saem por cento e dez reais, e a tinta custa setenta a mais.” | detalhe | Quadro de decisão. Situação: “Tinta + rolo = R$ 110; a tinta custa R$ 70 a mais.” Caminhos: “Dividir por 2: R$ 55 cada”; “Juntar as duas condições”; “Ver o preço da concorrência”. Razão: vazia. | André `pensar`; Débora `pensar` | quadro | pôr a decisão à prova |
 | 7 | “Qual caminho acha o preço do rolo?” | detalhe | Os três caminhos pulsam, um de cada vez. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar`; Débora `pensar` | tudo | passar a vez |
 | 8 | “Juntar as condições: dois rolos mais setenta dão cento e dez, e o rolo sai a vinte reais.” | detalhe | Na área Razão: r + (r + 70) = 110 ⇒ r = 20 e a tinta, 90; “55 e 55: diferença 0, não 70” riscado. | Débora `apontar-d` | quadro | nomear a razão |
-| 9 | “Explique em voz alta por que o par precisa valer nas duas notas.” | conjunto | Volta ao balcão com as notas e o quadro de decisão completos, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 9 | “Explique do seu jeito por que o par precisa valer nas duas notas.” | conjunto | Volta ao balcão com as notas e o quadro de decisão completos, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** as duas notas com o par conferido e o quadro de decisão completo, parados, enquanto quem assiste explica por que o par vale nas duas.
 
@@ -26,7 +26,7 @@ Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-63-aplicar · Testar preços ou tirar uma da outra
 
-Duração estimada: 117 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 116 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

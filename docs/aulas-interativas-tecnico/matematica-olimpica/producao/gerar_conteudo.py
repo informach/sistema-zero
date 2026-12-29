@@ -154,6 +154,13 @@ def make_course(band):
                 for key,clipe in zip(chaves(a['numero']),v['clipes']):
                     fala,linhas=montar(clipe);partes.append(make_part(key,clipe['titulo'],fala,na_tela(linhas)))
                 a.update(partes=partes,objetivo=v['objetivo'],falaDoVideo=True)
+                if band=='inventor':
+                    from inventor_video.editorial import TITULOS, TEORIA, EXPERIENCIAS
+                    numero=a['numero']
+                    a.update(titulo=TITULOS.get(numero,a['titulo']),teoria=TEORIA.get(numero,a['teoria']),
+                             experiencia=EXPERIENCIAS[numero])
+                    if numero==21:
+                        a['erro']='Conferir só a soma. O par também precisa ter a diferença pedida.'
                 if band=='explorador':
                     from explorador_video.verificacoes import ERRO,VERIFICACAO
                     a['verificacao']={**a['verificacao'],**VERIFICACAO.get(a['numero'],{})}

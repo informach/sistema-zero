@@ -28,7 +28,7 @@ export const CASOS_WV6: CasosDoVisionario = {
         explanation: 'Isso! f(5) = 65: cada escolha somou saídas que a tabela já tinha.',
       },
       prever: {
-        pergunta: 'f(1) = 13. Quanto você acha que vale f(5)?',
+        pergunta: 'Sabendo que f(x + y) = f(x) + f(y) e f(1) = 13, quanto vale f(5)?',
         opcoes: ['f(1) + 4', '5 vezes f(1)', 'Não dá para saber'],
         certo: 1,
       },
@@ -67,7 +67,8 @@ export const CASOS_WV6: CasosDoVisionario = {
         explanation: 'Isso! f(4) = 68: duas escolhas bastam, f(2) = 17 + 17 e f(4) = 34 + 34.',
       },
       prever: {
-        pergunta: 'Agora f(1) = 17. Quantas escolhas, no mínimo, revelam f(4)?',
+        pergunta:
+          'Você conhece só f(1) = 17. Cada passo soma duas saídas conhecidas, podendo repetir. Quantos passos, no mínimo, revelam f(4)?',
         opcoes: ['Uma', 'Duas', 'Três'],
         certo: 1,
       },
@@ -130,7 +131,8 @@ export const CASOS_WV6: CasosDoVisionario = {
         explanation: 'Isso! t = 7: P = (7, 14, 21) e 7 + 14 + 21 = 42.',
       },
       prever: {
-        pergunta: 'O t que leva P ao plano x + y + z = 42 fica:',
+        pergunta:
+          'Na reta P = (t, 2t, 3t), qual é a faixa do valor de t que põe P no plano x + y + z = 42?',
         opcoes: ['Perto de 42', 'Perto de 21', 'Abaixo de 10'],
         certo: 2,
       },
@@ -625,7 +627,7 @@ export const CASOS_WV6: CasosDoVisionario = {
         explanation: 'A mediana ficou 12. A média foi de 9 para 16 e passou da mediana.',
       },
       prever: {
-        pergunta: 'Antes, a média ficava abaixo da mediana. Com o 13 virando 34, a média:',
+        pergunta: 'O maior dos três valores é 13. Os outros dois somam 14. Se o maior subir para 34, a média...',
         opcoes: ['Passa da mediana', 'Continua abaixo'],
         certo: 0,
       },

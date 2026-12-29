@@ -31,7 +31,7 @@ Duração estimada: 88 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-inventor`; cenário `quarto-loja-online`; objetos `notebook`, `pagina-loja-a`, `relogio-contagem`, `pagina-loja-b`, `selo-entrega`, `carrinho`, `linha-frete`, `linha-desconto`, `quadro-total`, `balao-mensagem`, `cadeado`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-inventor-fundamentos-a13-p02 · O que a pergunta pede?
-Duração estimada: 82 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Inventor, Zappy · Cenário: mesa de estudo com o cartão da questão
+Duração estimada: 87 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Inventor, Zappy · Cenário: mesa de estudo com o cartão da questão
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -46,11 +46,12 @@ Duração estimada: 82 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 | 9 | “Agora uma questão de prova” | comparação | Um cartão de questão com duas barras alinhadas, 240 e 276, e a linha do tempo de três meses; nenhuma palavra sublinhada. | Helena sai do quadro | ícones pequenos no alto | nova situação |
 | 10 | “A questão pede a taxa total do período” | comparação | A frase da pergunta aparece no cartão, ainda sem destaque. | sem personagem no quadro | barras | ler a pergunta |
 | 11 | “quais dados você vai usar?” | comparação | As barras sem nenhuma parte destacada e a pergunta sem sublinhado. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+| 12 | “Confira a compra na loja.” | médio | Na bancada, mostrar o carrinho da loja A e as etiquetas de preço, desconto e frete. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução. | Helena `apresentar` | quadro | passar a vez |
 
 **Voz do Zappy:** “Trinta reais, essa foi fácil!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** O cartão da questão com as barras de 240 e 276, a linha de três meses e a pergunta sem nada sublinhado.
+**Último quadro:** O primeiro pedido da atividade com o carrinho da loja A e as etiquetas de preço, desconto e frete, sem resposta marcada.
 
-**Acervo usado:** elenco `helena`, `dede-inventor`, `zappy`; cenário `mesa-prova`; objetos `balao-pergunta`, `celular-plano`, `calendario-ano`, `icone-olho`, `icone-sublinhado`, `icone-lupa`, `icone-visto`, `cartao-questao`, `barras-questao`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `dede-inventor`, `zappy`; cenário `mesa-prova`; objetos `primeiro-desafio-13`, `balao-pergunta`, `celular-plano`, `calendario-ano`, `icone-olho`, `icone-sublinhado`, `icone-lupa`, `icone-visto`, `cartao-questao`, `barras-questao`. O que ainda falta desenhar está no [README](README.md).

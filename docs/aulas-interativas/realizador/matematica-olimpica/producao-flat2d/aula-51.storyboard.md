@@ -19,7 +19,7 @@ Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 7 | “Três caminhos: somar como número; contar vinte minutos até as vinte horas e depois o resto; ou esperar o aviso da máquina.” | medio | Na área Caminhos, três cartões: “Somar como número”; “20 min até as 20h, depois o resto”; “Esperar o aviso”. | só a voz da Helena | situação | mostrar os caminhos |
 | 8 | “Qual caminho dá a hora, e por quê?” | medio | Nada se mexe; a área Razão, vazia, pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 9 | “O segundo: os sessenta e cinco minutos que sobram são uma hora e cinco, e a roupa fica pronta às vinte e uma e cinco.” | medio | Na área Razão: “19h40 + 20 min = 20h; 65 min = 1 h 5 min; 21h05”; no primeiro cartão, “19h125 não existe”; no terceiro, “não responde antes”. | Helena `apontar-d` (satisfeita) | caminhos | justificar o caminho |
-| 10 | “Diga em voz alta por que a conta para na hora cheia.” | conjunto | Volta à linha do tempo das entregas e ao quadro de decisão, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 10 | “Identifique por que a conta para na hora cheia.” | conjunto | Volta à linha do tempo das entregas e ao quadro de decisão, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Voz do André:** “Somo os minutos direto e termino às dez e cento e trinta e cinco?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

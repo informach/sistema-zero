@@ -2442,13 +2442,13 @@
           "pose": "contar-dedos"
         },
         {
-          "ancora": "cada depósito tem a sua data de aniversário",
+          "ancora": "o rendimento entra na data de aniversário",
           "alvo": "calendario-aniversario",
           "mecanismo": "trajeto",
           "detalhe": "Calendário de março e abril: o depósito de 800 em 20 de março e uma seta até 20 de abril, onde aparecem 4 reais."
         },
         {
-          "ancora": "cada depósito tem a sua data de aniversário",
+          "ancora": "o rendimento entra na data de aniversário",
           "alvo": "helena",
           "pose": "apontar-d"
         },
@@ -3232,7 +3232,7 @@
           "ancora": "Esse é o retorno real",
           "alvo": "regua-fatores",
           "mecanismo": "comparar lado a lado",
-          "detalhe": "Régua dos fatores: 1,12 dividido por 1,05, e 6,6% ao lado; o 7 do papelzinho fica com a etiqueta aproximação."
+          "detalhe": "Régua dos fatores: 1,12 dividido por 1,05, menos 1, com ≈ 6,67% ao lado; o 7 do papelzinho fica com a etiqueta aproximação."
         },
         {
           "ancora": "Esse é o retorno real",
@@ -3553,7 +3553,7 @@
       ],
       "planos": [
         {
-          "ancora": "Faltam poucas semanas para a OLITEF",
+          "ancora": "Debinha está se preparando para a OLITEF",
           "plano": "conjunto"
         },
         {
@@ -3575,13 +3575,13 @@
       ],
       "eventos": [
         {
-          "ancora": "Faltam poucas semanas para a OLITEF",
+          "ancora": "Debinha está se preparando para a OLITEF",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Mesa de estudos: Debinha com o cartão de uma questão antiga e um lápis; nenhuma calculadora na mesa. Helena entra pela esquerda."
         },
         {
-          "ancora": "Faltam poucas semanas para a OLITEF",
+          "ancora": "Debinha está se preparando para a OLITEF",
           "alvo": "helena",
           "pose": "apresentar"
         },

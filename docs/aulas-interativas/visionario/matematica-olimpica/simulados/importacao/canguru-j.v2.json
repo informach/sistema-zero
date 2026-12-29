@@ -2858,7 +2858,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um cinema cobra R$ 20 e vende 300 ingressos. Cada R$ 1 a mais tira 10 ingressos. Cada pessoa gasta R$ 5 em pipoca. Que preço dá a maior receita?",
+                    "prompt": "Um cinema cobra R$ 20 e vende 300 ingressos. O preço pode subir em passos de R$ 0,50. A cada passo, são vendidos 5 ingressos a menos. Cada pessoa gasta R$ 5 em pipoca. Que preço dá a maior receita?",
                     "hints": [],
                     "kind": "choice",
                     "config": {

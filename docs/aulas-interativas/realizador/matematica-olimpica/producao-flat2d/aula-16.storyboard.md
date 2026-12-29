@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/16-simetria.roteiro.md). As 
 
 ## Clipe video-16-ideia · A volta inteira não muda nada
 
-Duração estimada: 116 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, Débora `debora-trabalho`
+Duração estimada: 115 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, Débora `debora-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ Duração estimada: 116 s (pela fala, com as pausas) · Elenco: Helena, Débora 
 | 7 | “Uma decisão do mesmo tipo, com o relógio: um plantão começa às nove da manhã e dura cinquenta horas.” | detalhe | O quadro de decisão aparece com as três áreas fixas; em Situação: “plantão às 9h; dura 50 h; termina a que horas?”. | Helena `apontar-d` (atencao); Débora `repouso` | notação | apresentar a situação |
 | 8 | “Três caminhos: tirar os dias inteiros e somar às nove o que sobra; contar só os dias, dois, e dizer que termina às nove de novo; ou perguntar à chefia.” | detalhe | Em Caminhos: “Tirar os dias inteiros e somar o resto”; “Só os dias: 2, às 9h de novo”; “Perguntar à chefia”. **pausa de 3 s** | Helena `escuta` (curiosa); Débora `pensar` | tudo | escolher o caminho |
 | 9 | “O primeiro: cinquenta horas são dois dias inteiros e mais duas horas.” | detalhe | O primeiro caminho ganha contorno; em Razão: “50 = 2 · 24 + 2; os dias inteiros não mudam a hora”. | Helena `apresentar` (satisfeita); Débora `repouso` | caminhos | dar a razão |
-| 10 | “Diga em voz alta a que horas terminaria um plantão de sessenta horas, começando às nove.” | medio | O quadro de decisão completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
+| 10 | “Identifique a que horas terminaria um plantão de sessenta horas, começando às nove.” | medio | O quadro de decisão completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão com o plantão, os três caminhos e a razão, parado, enquanto quem assiste diz a hora do fim de um plantão de sessenta horas.
 
@@ -50,7 +50,7 @@ Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-16-conferir · Conferir a solução: o resto zero
 
-Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
+Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 4 | “A linha quatro.” | detalhe | A linha 4 ganha contorno; ao lado, a roda do rodízio com quatro posições: sete voltas inteiras e a seta parada na posição de hoje. | Helena `apresentar` (atencao); André `repouso`; Débora `pensar` | linhas | explicar sem julgar e nomear a condição |
 | 5 | “Quem conta a partir de hoje chama hoje de posição zero; o resto diz quantas posições andar.” | detalhe | Embaixo das linhas: “hoje = posição 0; resto r = andar r posições”. | só a voz da Helena | linhas | dizer a regra |
 | 6 | “A Débora reescreveu a linha quatro: resto zero, o café volta para ela.” | conjunto | Débora risca a linha 4 e escreve “Resto 0: volta à 1ª, eu.”; André confere. | Helena `apresentar` (satisfeita); André `repouso`; Débora `apontar-d` | quadro | reescrever com a condição |
-| 7 | “Diga em voz alta de quem será o café daqui a vinte e nove dias de trabalho.” | medio | A solução reescrita parada, com a roda do rodízio ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 7 | “Identifique de quem será o café daqui a vinte e nove dias de trabalho.” | medio | A solução reescrita parada, com a roda do rodízio ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução da Débora com a linha quatro reescrita e a roda do rodízio ao lado, enquanto quem assiste diz de quem é o café daqui a vinte e nove dias de trabalho.
 

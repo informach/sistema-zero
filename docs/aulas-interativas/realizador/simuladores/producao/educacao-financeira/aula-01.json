@@ -1,0 +1,391 @@
+{
+  "aula": 1,
+  "titulo": "Dinheiro, reserva e conta",
+  "manifesto": "cursos/educacao-financeira/aula-1.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[warmly] Oi, eu sou a Helena. Neste curso, a gente vai usar números para decidir coisas da vida adulta: o salário que cai na conta, o aluguel, o cartão, uma dívida, a primeira aplicação. Comigo está o Zappy. Eu fico nas atividades, mas hoje vim dar um oi. Que bom, Zappy! Você vai comparar propostas pelo custo total, testar o que muda quando uma condição muda e conferir cada resposta por outro caminho. Primeiro você assiste, e depois é você quem testa no Faça você. Vamos começar?\n\n[engaging, energetic, conversational voice] Débora trabalha como designer e acabou de entregar a identidade visual de uma padaria do bairro. O dono propôs pagar com pão e café pelo mês inteiro. Ela gostou da ideia, mas o aluguel da quitinete vence no dia dez, e a dona do imóvel não aceita pão. Por que não dá para pagar tudo com troca? [short pause]\n\n[confident, clear, unhurried voice] Porque a troca direta só funciona quando os dois querem exatamente o que o outro tem, na mesma hora. O dinheiro resolve isso, e por isso ele tem três funções. É meio de troca: a padaria paga em reais, e Débora usa os mesmos reais para pagar o aluguel. É unidade de conta: serviço, aluguel e conta de luz ganham preço na mesma medida, e dá para somar e comparar. E é reserva de valor: o que sobra hoje pode ser usado depois, mesmo que os preços mudem até lá. Num orçamento, a reserva sai primeiro, porque é um dinheiro que já tem destino. Se Débora recebe dois mil e quatrocentos reais por um projeto e separa quatrocentos para os meses sem cliente, as escolhas do mês cabem nos dois mil que sobram, e cada gasto é testado contra esses dois mil, nunca contra o valor inteiro.\n\n[curious] Agora a mostra de fotografia de uma associação de bairro: oitocentos e vinte reais em caixa, com cem reservados. O espaço custa quatrocentos e vinte, e há duas impressões possíveis: a fosca, por duzentos e sessenta, ou a brilhante, por duzentos e noventa e cinco. O café é opcional e fica de fora. Sem usar a reserva, pense nas alternativas: testando uma de cada vez, quais impressões cabem sem mexer na reserva? [short pause]",
+      "cena": {
+        "clipe": "olitef-realizador-fundamentos-a01-p01",
+        "aula": 1,
+        "duracaoEstimadaS": 164,
+        "elenco": [
+          "helena",
+          "debora",
+          "zappy"
+        ],
+        "cenario": "estudio-debora",
+        "objetos": [
+          "abertura-curso",
+          "desenho-comparar",
+          "desenho-testar",
+          "desenho-conferir",
+          "cesta-paes",
+          "meme-aluguel-paes",
+          "tres-funcoes",
+          "barra-projeto",
+          "cadeado-reserva",
+          "barra-mostra",
+          "cartao-espaco",
+          "cartao-fosca",
+          "cartao-brilhante",
+          "cartao-cafe",
+          "figurante-padeiro",
+          "figurante-proprietaria"
+        ],
+        "planos": [
+          {
+            "ancora": "Oi, eu sou a Helena",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Você vai comparar propostas pelo custo total",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Primeiro você assiste, e depois é você quem testa no Faça você",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Débora trabalha como designer",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "O dono propôs pagar com pão e café pelo mês inteiro",
+            "plano": "médio"
+          },
+          {
+            "ancora": "por isso ele tem três funções",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Oi, eu sou a Helena",
+            "alvo": "abertura-curso",
+            "mecanismo": "aparecer",
+            "detalhe": "Abertura do curso: Helena em plano médio, rosto no centro, sobre fundo verde-escuro do Realizador; atrás dela, cinco ícones aparecem um por vez, presos às palavras da fala: contracheque, chave de casa, cartão, uma corrente de dívida e um gráfico pequeno."
+          },
+          {
+            "ancora": "Oi, eu sou a Helena",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Eu fico nas atividades, mas hoje vim dar um oi.",
+            "alvo": "abertura-curso",
+            "mecanismo": "mover",
+            "detalhe": "O Zappy entra voando e pousa num canto da bancada, longe dos ícones, e fala."
+          },
+          {
+            "ancora": "Eu fico nas atividades, mas hoje vim dar um oi.",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Eu fico nas atividades, mas hoje vim dar um oi.",
+            "alvo": "helena",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Você vai comparar propostas pelo custo total",
+            "alvo": "desenho-comparar",
+            "mecanismo": "aparecer",
+            "detalhe": "Três desenhos entram um por vez, cada um quando é falado: duas barras lado a lado (comparar), uma alavanca que muda uma condição (testar) e uma seta que volta por outro caminho com um visto (conferir)."
+          },
+          {
+            "ancora": "Você vai comparar propostas pelo custo total",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Primeiro você assiste, e depois é você quem testa no Faça você",
+            "alvo": "desenho-testar",
+            "mecanismo": "separar e juntar",
+            "detalhe": "Os três desenhos se juntam num quadro do Faça você, sem nenhum caso da atividade."
+          },
+          {
+            "ancora": "Primeiro você assiste, e depois é você quem testa no Faça você",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Vamos começar?",
+            "alvo": "abertura-curso",
+            "mecanismo": "mover",
+            "detalhe": "A abertura sai da tela por fusão; o Zappy voa para fora."
+          },
+          {
+            "ancora": "Vamos começar?",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Débora trabalha como designer",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quitinete de Débora: ela entrega, pela tela do notebook, a marca de uma padaria; o dono, figurante, aparece numa chamada de vídeo. Helena entra pela direita."
+          },
+          {
+            "ancora": "Débora trabalha como designer",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "O dono propôs pagar com pão e café pelo mês inteiro",
+            "alvo": "meme-aluguel-paes",
+            "mecanismo": "troca de estado",
+            "detalhe": "Meme vetorial de 2 s: a dona do imóvel, figurante, recebe uma cesta de pães no lugar do boleto do aluguel e ergue uma sobrancelha."
+          },
+          {
+            "ancora": "O dono propôs pagar com pão e café pelo mês inteiro",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Por que não dá para pagar tudo com troca?",
+            "alvo": "meme-aluguel-paes",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O meme parado, a cesta de pães no ar. Pausa de 3 s."
+          },
+          {
+            "ancora": "Por que não dá para pagar tudo com troca?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "por isso ele tem três funções",
+            "alvo": "tres-funcoes",
+            "mecanismo": "aparecer",
+            "detalhe": "Três ícones aparecem um por vez, presos às palavras da fala: uma seta de troca (meio de troca), uma régua com R$ (unidade de conta) e um cofre com um calendário (reserva de valor)."
+          },
+          {
+            "ancora": "por isso ele tem três funções",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Num orçamento, a reserva sai primeiro",
+            "alvo": "cadeado-reserva",
+            "mecanismo": "separar e juntar",
+            "detalhe": "Barra do projeto de Débora, 2.400, em escala fixa: o trecho de 400 se separa e ganha um cadeado; o resto recebe o número 2.000."
+          },
+          {
+            "ancora": "Num orçamento, a reserva sai primeiro",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Agora a mostra de fotografia de uma associação de bairro",
+            "alvo": "barra-mostra",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Fusão para a barra da associação, 820, na mesma escala; o trecho de 100 ganha o cadeado; o resto fica pontilhado, sem número."
+          },
+          {
+            "ancora": "O espaço custa quatrocentos e vinte",
+            "alvo": "cartao-espaco",
+            "mecanismo": "mover",
+            "detalhe": "O cartão do espaço, 420, encosta na barra pela esquerda, sem mostrar quanto sobra."
+          },
+          {
+            "ancora": "a fosca, por duzentos e sessenta, ou a brilhante, por duzentos e noventa e cinco",
+            "alvo": "cartao-fosca",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Os cartões da fosca, 260, e da brilhante, 295, na mesma escala, lado a lado fora da barra; o café, 60, fica num canto, riscado de leve."
+          },
+          {
+            "ancora": "a fosca, por duzentos e sessenta, ou a brilhante, por duzentos e noventa e cinco",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "quais impressões cabem sem mexer na reserva?",
+            "alvo": "barra-mostra",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os dois cartões fora da barra, o trecho pontilhado e o cadeado, sem conta. Pausa de 4 s."
+          },
+          {
+            "ancora": "quais impressões cabem sem mexer na reserva?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "A barra de 820 com a reserva trancada, o cartão do espaço encostado e o trecho pontilhado sem número; a fosca e a brilhante ficam fora, lado a lado, sem conta.",
+        "titulo": "Para que existe dinheiro?"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[curious] André começou no primeiro emprego com carteira assinada, numa distribuidora, e o salário caiu hoje. O aplicativo do banco mostra, na mesma tela, três números: saldo, mil e oitocentos reais; limite disponível, mil e quinhentos; e a fatura do cartão, novecentos, que vence na semana que vem. Qual desses números é dinheiro dele? [short pause]\n\n[confident, clear, unhurried voice] Só o saldo, que é o dinheiro que já está na conta. O limite é crédito: um valor que o banco aceita emprestar, e o que for usado vira dívida, quase sempre com juros altos, como no cheque especial. A fatura é o contrário: uma conta que ainda vai sair, numa data marcada. O cartão separa as duas coisas. No débito, a compra sai do saldo na hora. No crédito, o saldo de hoje não muda, mas a compra entra na fatura e vira uma conta do mês seguinte. E o Pix não cria dinheiro: ele só leva o dinheiro de uma conta para outra, por um sistema que o Banco Central opera. Se o colega de apartamento manda trezentos e cinquenta por Pix com a parte dele do aluguel, e André paga oitenta e cinco no débito do mercado, o saldo vai de mil e oitocentos para dois mil e sessenta e cinco. Já a conta de internet agendada para sexta ainda não saiu: enquanto sexta não chega, ela é um plano, e não um movimento.\n\n[engaging, energetic, conversational voice] No extrato simulado, vou separar uma reserva e passar para o dia seguinte. Quando o débito aparece, comparo o saldo com o valor que ficou livre.\n\n[engaging, energetic, conversational voice] Uma ordem pendente ainda pode mudar de estado. No aplicativo de treino, confiro o lançamento antes de repetir a transferência e separo o que já está comprometido. Depois dos dois casos, registre sua primeira tentativa e compare com a revisão.\n\n[curious] Agora uma conta que abriu o dia com quinhentos e quarenta reais. Entrou um Pix de cento e oitenta e cinco e saiu um débito de noventa. O aplicativo mostra ainda duzentos e cinquenta de limite e uma fatura de trezentos e dez para sexta. Olhe primeiro para o dinheiro que já entrou: o saldo próprio de hoje paga duas faturas iguais a essa? [short pause]",
+      "cena": {
+        "clipe": "olitef-realizador-fundamentos-a01-p02",
+        "aula": 1,
+        "duracaoEstimadaS": 163,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "cenario": "distribuidora",
+        "objetos": [
+          "cracha-distribuidora",
+          "celular",
+          "caixa-saldo",
+          "etiqueta-limite",
+          "folha-fatura",
+          "cartao-debito",
+          "cartao-credito",
+          "seta-pix",
+          "predio-banco-central",
+          "calendario-semana",
+          "extrato-caso",
+          "computador-rl-1-1-3",
+          "computador-rl-1-1-4"
+        ],
+        "planos": [
+          {
+            "ancora": "André começou no primeiro emprego com carteira assinada",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "três números: saldo, mil e oitocentos reais",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "O limite é crédito",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Já a conta de internet agendada para sexta ainda não saiu",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-rl-1-1-3",
+            "ancora": "No extrato simulado, vou separar uma reserva e passar para o dia seguinte",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-rl-1-1-4",
+            "ancora": "Uma ordem pendente ainda pode mudar de estado",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora uma conta que abriu o dia com quinhentos e quarenta reais",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "André começou no primeiro emprego com carteira assinada",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Mesa de André na distribuidora, com crachá e camisa polo da empresa; o celular desenhado vibra com o aviso do salário, sem marca de banco. Helena entra pela esquerda."
+          },
+          {
+            "ancora": "André começou no primeiro emprego com carteira assinada",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "três números: saldo, mil e oitocentos reais",
+            "alvo": "caixa-saldo",
+            "mecanismo": "aparecer",
+            "detalhe": "A tela do celular, ampliada: saldo 1.800 numa caixa, limite 1.500 numa etiqueta ao lado e a fatura 900 numa folha com a data da semana seguinte."
+          },
+          {
+            "ancora": "Qual desses números é dinheiro dele?",
+            "alvo": "caixa-saldo",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os três números parados, lado a lado. Pausa de 3 s."
+          },
+          {
+            "ancora": "Qual desses números é dinheiro dele?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O limite é crédito",
+            "alvo": "etiqueta-limite",
+            "mecanismo": "trajeto",
+            "detalhe": "A etiqueta do limite se separa da caixa e fica presa por uma corrente ao prédio de um banco ao fundo, com o rótulo crédito; a folha da fatura vai para o calendário."
+          },
+          {
+            "ancora": "O limite é crédito",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "No débito, a compra sai do saldo na hora",
+            "alvo": "cartao-credito",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Dois cartões lado a lado: o de débito tira um bloco da caixa na hora; o de crédito manda o bloco para a folha da fatura, e a caixa não muda."
+          },
+          {
+            "ancora": "No débito, a compra sai do saldo na hora",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "ele só leva o dinheiro de uma conta para outra",
+            "alvo": "seta-pix",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma seta Pix leva 350 da conta do colega para a de André; o débito tira 85; a conta 1.800 + 350 − 85 aparece ao lado; ao fundo, o prédio do Banco Central sem brasão nem texto."
+          },
+          {
+            "ancora": "ele só leva o dinheiro de uma conta para outra",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Já a conta de internet agendada para sexta ainda não saiu",
+            "alvo": "calendario-semana",
+            "mecanismo": "troca de estado",
+            "detalhe": "O cartão da internet fica preso na sexta de um calendário da semana; a caixa não se mexe."
+          },
+          {
+            "ancora": "Já a conta de internet agendada para sexta ainda não saiu",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "alvo": "computador-rl-1-1-3",
+            "ancora": "No extrato simulado, vou separar uma reserva e passar para o dia seguinte",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Banco no computador do Realizador. Indicar os controles e usar Testar. Conferir os resultados em Comparar testes. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "alvo": "computador-rl-1-1-4",
+            "ancora": "Uma ordem pendente ainda pode mudar de estado",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar Saldo e ordem pendente. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora uma conta que abriu o dia com quinhentos e quarenta reais",
+            "alvo": "extrato-caso",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para um extrato de cinco linhas: 540 no começo, Pix +185, débito −90, limite 250 e fatura 310 na sexta; a linha do saldo fica vazia."
+          },
+          {
+            "ancora": "o saldo próprio de hoje paga duas faturas iguais a essa?",
+            "alvo": "extrato-caso",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O extrato parado, com a linha do saldo vazia e duas folhas de fatura iguais ao lado, sem conta. Pausa de 4 s."
+          },
+          {
+            "ancora": "o saldo próprio de hoje paga duas faturas iguais a essa?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "O extrato de cinco linhas com o saldo vazio e duas folhas de fatura iguais ao lado; o limite fica na sua linha, sem conta.",
+        "titulo": "O que já está na conta hoje?"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}
