@@ -68,6 +68,13 @@ mock.module('@/server/home-channels', () => ({
 }))
 mock.module('@/server/kids-url', () => ({ kidsBaseUrl: () => new URL('https://kids.test') }))
 mock.module('@/server/members', () => ({
+  listParentCourses: async () => ({
+    status: 200,
+    body: {
+      viewMode: 'study',
+      courses: [{ courseSlug: 'transformando-o-vilao-em-aliado', accessReason: 'direct-purchase' }],
+    },
+  }),
   listMyCourses: async () => ({ status: 200, body: { viewMode: 'student', courses: [] } }),
 }))
 mock.module('@/server/activity-player', () => ({
@@ -302,7 +309,11 @@ describe('readCriar', () => {
     const { dados } = await readCriar()
     expect(dados.resumos.pinta).toMatchObject({
       state: 'ok',
-      value: { mais: false, total: 1, itens: [{ id: 'tela', nome: 'Um desenho' }] },
+      value: {
+        mais: false,
+        total: 1,
+        itens: [{ id: 'tela', nome: 'Um desenho', href: '/pinta?desenho=tela' }],
+      },
     })
     expect(pedidos.filter((p) => p.fonte === 'galeria').map((p) => p.detalhe)).toEqual([
       [MARIANA, 's1', false],
@@ -326,6 +337,10 @@ describe('readCriar', () => {
         state: 'ok',
         value: { total: 1, itens: [{ nome: 'Pássaro' }] },
       })
+    expect(dados.resumos.molda).toMatchObject({
+      state: 'ok',
+      value: { itens: [{ href: `/molda?criacao=${THEO}` }] },
+    })
     expect(pedidos.filter((p) => p.fonte === 'conta').map((p) => p.detalhe)).toContainEqual([
       'studio',
       MARIANA,
@@ -353,6 +368,7 @@ describe('readCriar', () => {
     const estudio = dados.resumos.estudio
     expect(estudio.state === 'ok' && estudio.value.publicados).toBe(1)
     expect(estudio.state === 'ok' && estudio.value.itens[0]?.nome).toBe('Noite de estrelas')
+    expect(dados.cursos?.helena).toBe('/cursos/transformando-o-vilao-em-aliado')
     expect(dados.trilha).toEqual({ href: '/aprender/trilhas/trilha-jogos' })
     expect(dados.acessoFalhou).toBe(false)
     expect(aquecerEstudio).toBe(false)

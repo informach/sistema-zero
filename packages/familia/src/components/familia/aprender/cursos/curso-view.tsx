@@ -219,6 +219,23 @@ export function CursoView({
               </ol>
             </div>
           ))}
+          {entrada && (iniciado || concluido) ? (
+            <aside className="sz-cartao-parte sz-parte-criar mt-3 flex flex-col items-start gap-2 p-4">
+              <b>Experimente uma ideia do curso</b>
+              <p className="text-[0.9rem]">
+                {entrada.name === 'Vivi'
+                  ? 'Desenhe o que acontece agora e o que vem depois para preparar uma mudança de atividade.'
+                  : 'Invente uma porta que só abre com a chave e teste a regra. Até onde o personagem chega sem ela?'}
+              </p>
+              <Link
+                href={`${FAMILIA_ROUTES.criar}?ideia=${entrada.name === 'Vivi' ? 'vivi' : 'helena'}`}
+                prefetch={false}
+                className="sz-btn-outline min-h-11"
+              >
+                Ver a ideia em Criar
+              </Link>
+            </aside>
+          ) : null}
           {course.hasCertificate ? (
             <div className="sz-flat mt-2 flex flex-wrap items-center gap-3.5 p-4 max-sm:flex-col max-sm:items-start">
               <span className="sz-ico bg-(--estrela-suave) text-(--aviso-texto)">

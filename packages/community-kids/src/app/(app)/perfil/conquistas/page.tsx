@@ -1,11 +1,9 @@
 import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { Selo } from '@sistemazero/member-shell/components/kids'
-import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
-import { drawersForBlocks } from '@sistemazero/member-shell/server/studio-unlocks'
 import { Medal } from 'lucide-react'
+import { Suspense } from 'react'
 import { Conquistas } from '@/components/kids/espaco/conquistas'
 import { MinhasFaixas } from '@/components/kids/espaco/faixas'
-import { MinhasFerramentas } from '@/components/kids/espaco/ferramentas'
 import { KidsBand } from '@/components/kids/kids-band'
 import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
 import { PaginaNaoVeio } from '@/components/kids/moldura/nao-abriu'
@@ -13,28 +11,20 @@ import { voltarPara } from '@/components/kids/nav'
 import { completedTracks } from '@/lib/band-tracks'
 import { faltaPoucoPara, lerConquistas } from '@/lib/conquistas'
 import { minhasFaixas } from '@/lib/minhas-faixas'
-import { canOpenFreeStudio } from '@/lib/studio-cta'
-import {
-  ageBandsReadonly,
-  bandTracksReadonly,
-  checkStudioAccessReadonly,
-  getGamificationReadonly,
-  getStudioUnlocksReadonly,
-} from '@/server/members'
+import { ageBandsReadonly, bandTracksReadonly, getGamificationReadonly } from '@/server/members'
 import { exigirMeuEspaco } from '@/server/meu-espaco'
+import { BlocosDoPerfil, lerBlocosDoPerfil } from '../blocos'
 
 export const dynamic = 'force-dynamic'
 
 /** Minhas conquistas, do Explorador em diante. Na Faísca elas ficam no Meu espaço. */
 export default async function ConquistasPage() {
   const { faixa } = await exigirMeuEspaco()
-  const comFerramentas = faixa !== 'explorador'
-  const [gam, trilhas, catalogo, blocos, estudio] = await Promise.all([
+  const leitura = lerBlocosDoPerfil()
+  const [gam, trilhas, catalogo] = await Promise.all([
     getGamificationReadonly({ withRanking: true }).catch(() => null),
     bandTracksReadonly().catch(() => null),
     ageBandsReadonly().catch(() => null),
-    comFerramentas ? getStudioUnlocksReadonly().catch(() => null) : null,
-    comFerramentas ? checkStudioAccessReadonly().catch(() => null) : null,
   ])
   const gamification = gam?.status === 200 ? (gam.body ?? null) : null
   if (!gamification)
@@ -50,8 +40,6 @@ export default async function ConquistasPage() {
     comDias,
     comProximaFaixa: faixa !== 'realizador',
   })
-  // Ter o Estúdio decide se a parte existe; estar com o livre aberto decide se há o caminho.
-  const temEstudio = estudio?.status === 200 && estudio.body?.access?.['estudio-completo'] === true
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
       <AltoDaPagina
@@ -74,12 +62,9 @@ export default async function ConquistasPage() {
         faltaPouco={faltaPoucoPara(gamification, comDias)}
       />
       {trilhas ? <MinhasFaixas faixas={minhasFaixas(trilhas, catalogo)} /> : null}
-      {temEstudio ? (
-        <MinhasFerramentas
-          gavetas={drawersForBlocks(blocos?.status === 200 ? (blocos.body?.blocks ?? []) : [])}
-          abreOEstudio={canOpenFreeStudio(true, learnerTools(gamification), blocos)}
-        />
-      ) : null}
+      <Suspense fallback={null}>
+        <BlocosDoPerfil faixa={faixa} leitura={leitura} gamification={gamification} />
+      </Suspense>
     </KidsBand>
   )
 }

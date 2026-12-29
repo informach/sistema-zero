@@ -497,11 +497,18 @@
     transform: none;
   }
 
-  /* ── Minhas ferramentas: as gavetas de blocos ── */
+  /* Meus blocos: a cor identifica a gaveta, a figura e o texto identificam a ação. */
   .kz-ferramentas {
     display: flex;
     flex-direction: column;
-    gap: calc(var(--fx-vao) * 0.6);
+    gap: 1.25rem;
+    min-width: 0;
+    --gaveta-coluna: 9.25rem;
+    --gaveta-titulo: var(--fx-texto);
+    --bloco-lado: var(--fx-ladrilho);
+    --bloco-figura: var(--fx-icone);
+    --bloco-fonte: var(--fx-texto);
+    --bloco-peso: 800;
   }
   .kz-ferramentas ul {
     margin: 0;
@@ -512,37 +519,220 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: calc(var(--fx-vao) * 0.6);
+    gap: 1rem;
+  }
+  .kz-ferramentas .kz-ferramentas__alto > :first-child {
+    width: 3.4375rem;
+    height: 3.4375rem;
   }
   .kz-ferramentas__alto > div {
     flex: 1 1 14rem;
     min-width: 0;
   }
-  .kz-ferramentas__alto :is(h2, p) {
+  .kz-ferramentas__alto h2 {
     margin: 0;
   }
-  .kz-ferramentas > ul {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+  .kz-ferramentas__alto p {
+    margin: 0.25rem 0 0;
+    font-size: var(--fx-apoio);
+    line-height: 1.3;
   }
-  .kz-ferramentas .kz-recolhivel__dentro > ul,
-  .kz-ferramentas ul.kz-ferramentas__gavetas {
+  .kz-extensoes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    overflow-wrap: anywhere;
+  }
+  .kz-extensoes .kz-recolhivel {
+    border: 2px solid var(--sz-line);
+    border-radius: var(--fx-raio);
+    overflow: hidden;
+    background: var(--sz-card);
+    box-shadow: 0 3px 0 var(--sz-ground-alt);
+    padding: 0;
+  }
+  .kz-extensoes details[open] {
+    box-shadow: none;
+  }
+  .kz-extensoes details[open] summary {
+    background: var(--kz-acao-suave);
+  }
+  .kz-extensoes .kz-recolhivel > summary {
+    padding: 0.8125rem 1.125rem;
+    min-height: max(3.5rem, var(--extensao-toque, 0px));
+    border-radius: 0;
+    gap: 0.75rem;
+    flex-wrap: nowrap;
+    outline-offset: -3px;
+  }
+  .kz-extensoes .kz-recolhivel > summary b {
+    font-weight: 900;
+    line-height: 1.18;
+  }
+  .kz-extensoes summary .kz-apoio {
+    font-weight: 800;
+    color: var(--sz-ink-muted);
+  }
+  .kz-extensoes summary > svg {
+    color: var(--sz-action);
+  }
+  .kz-extensoes .kz-recolhivel__dentro {
+    padding: 0.1875rem 1.125rem;
+  }
+  .kz-gaveta {
+    display: grid;
+    grid-template-columns: var(--gaveta-coluna) minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+    padding-block: 0.8125rem;
+  }
+  .kz-gaveta + .kz-gaveta {
+    border-top: 1.5px solid var(--sz-ground);
+  }
+  .kz-gaveta h3 {
+    font-size: var(--gaveta-titulo);
+    font-weight: 900;
+    color: var(--sz-ink);
+    margin: 0;
+    line-height: 1.25;
+  }
+  .kz-gaveta ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.5625rem 0.75rem;
   }
-  .kz-ferramentas ul.kz-ferramentas__gavetas {
-    margin-top: calc(var(--fx-vao) * 0.4);
-  }
-  .kz-ferramentas .kz-recolhivel__dentro li {
+  .kz-gaveta li {
     display: inline-flex;
     align-items: center;
-    gap: 0.5em;
-    padding: 0.4em 0.5em 0.4em 0.9em;
-    border-radius: 999px;
-    background: var(--sz-card);
-    font-weight: 900;
+    max-width: 100%;
+    gap: 0.5625rem;
+    border-radius: 0.75rem;
+    padding: 0.3125rem 0.875rem;
+    background: color-mix(in srgb, var(--cor-bloco) 9%, var(--sz-card));
+  }
+  .kz-gaveta li:has(span) {
+    padding-left: 0.3125rem;
+  }
+  .kz-gaveta li > span {
+    display: grid;
+    place-items: center;
+    width: var(--bloco-lado);
+    height: var(--bloco-lado);
+    background: var(--cor-bloco);
+    border-radius: calc(var(--bloco-lado) / 4);
+    flex: none;
+    color: var(--kz-branco);
+  }
+  .kz-gaveta :is(svg, img) {
+    width: var(--bloco-figura);
+    height: var(--bloco-figura);
+  }
+  .kz-gaveta b {
+    min-width: 0;
+    font-size: var(--bloco-fonte);
+    color: var(--sz-ink);
+    font-weight: var(--bloco-peso);
+    line-height: 1.15;
+  }
+  :is([data-band="faisca"], [data-band="explorador"]) .kz-ferramentas {
+    --gaveta-coluna: 7.375rem;
+    --gaveta-titulo: 1.3125rem;
+    --bloco-lado: 3.0625rem;
+    --bloco-figura: 2.125rem;
+    --bloco-fonte: var(--fx-texto);
+    --bloco-peso: 900;
+    & .kz-gaveta {
+      padding-block: 0.75rem;
+    }
+    & .kz-gaveta li {
+      border-radius: 1.0625rem;
+      padding: 0.375rem 1rem 0.375rem 0.375rem;
+      gap: 0.6875rem;
+    }
+    & .kz-extensoes summary b {
+      font-size: 1.5rem;
+    }
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"]) .kz-ferramentas {
+    --gaveta-coluna: 9.5625rem;
+    --bloco-fonte: var(--fx-apoio);
+    --bloco-peso: 750;
+    & .kz-gaveta {
+      padding-block: 0.6875rem;
+    }
+    & .kz-gaveta li {
+      padding-right: 0.75rem;
+      border-radius: 0.5625rem;
+    }
+    & .kz-recolhivel > summary {
+      padding-block: 0.75rem;
+      min-height: max(3.0625rem, var(--extensao-toque, 0px));
+    }
+  }
+  @media (width <= 40rem) {
+    [data-band] .kz-ferramentas {
+      --gaveta-titulo: 1rem;
+      --bloco-lado: 2rem;
+      --bloco-figura: 1.375rem;
+      --bloco-fonte: 0.9375rem;
+      gap: 1.0625rem;
+      padding: 1rem;
+      & .kz-ferramentas__alto {
+        display: contents;
+      }
+      & .kz-ferramentas__alto > :first-child {
+        display: none;
+      }
+      & .kz-ferramentas__alto > div {
+        flex: none;
+        width: 100%;
+      }
+      & .kz-ferramentas__alto h2 {
+        font-size: 1.5625rem;
+      }
+      & .kz-ferramentas__alto a {
+        order: 4;
+        align-self: stretch;
+        justify-content: center;
+      }
+      & .kz-extensoes details > summary {
+        padding: 0.6875rem 0.8125rem;
+        min-height: max(3.25rem, var(--extensao-toque, 0px));
+      }
+      & .kz-extensoes details > summary b {
+        font-size: 1.1875rem;
+      }
+      & .kz-recolhivel__dentro {
+        padding: 1px 0.75rem;
+      }
+      & .kz-gaveta {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.5rem;
+        padding-block: 0.75rem;
+      }
+      & .kz-gaveta ul {
+        gap: 0.4375rem;
+      }
+      & .kz-gaveta li {
+        gap: 0.375rem;
+        padding: 0.25rem 0.5625rem;
+        border-radius: 0.6875rem;
+      }
+      & .kz-gaveta li:has(span) {
+        padding-left: 0.25rem;
+      }
+    }
+    :is([data-band="faisca"], [data-band="explorador"]) .kz-ferramentas {
+      --gaveta-titulo: 1.125rem;
+      --bloco-lado: 2.375rem;
+      --bloco-figura: 1.625rem;
+      --bloco-fonte: 1rem;
+    }
+  }
+
+  /* A preferência da pessoa também vale para as linhas que abrem as extensões. */
+  [data-sz-large-controls="true"] .kz-extensoes {
+    --extensao-toque: var(--fx-toque);
   }
 
   /* ── Dias seguidos ── */
@@ -1859,26 +2049,14 @@
         gap: 1.125rem;
       }
       .kz-ferramentas {
+        gap: 1.125rem;
         padding: 1.375rem 1.25rem;
-      }
-      .kz-ferramentas .kz-ferramentas__alto {
-        gap: 1.125rem;
-      }
-      .kz-ferramentas .kz-ferramentas__alto > svg {
-        display: none;
-      }
-      .kz-ferramentas .kz-linha {
-        gap: 1.125rem;
-      }
-      .kz-ferramentas .kz-secao {
-        font-size: 1.75rem;
-        line-height: 1.08;
-      }
-      .kz-ferramentas .kz-ladrilho {
-        --kz-lado: 2.875rem;
-      }
-      .kz-ferramentas .kz-botao {
-        width: 100%;
+        & .kz-linha {
+          gap: 1.125rem;
+        }
+        & .kz-ferramentas__alto h2 {
+          font-size: 1.75rem;
+        }
       }
       .kz-dias-parte {
         gap: 1.25rem;
@@ -2083,9 +2261,6 @@
       --fx-relevo: 0.375rem;
       padding-inline: 1.75rem;
       gap: 0.75rem;
-    }
-    & .kz-ferramentas ul.kz-ferramentas__gavetas {
-      margin-top: 0.875rem;
     }
     & .kz-parte-no-cartao [aria-labelledby="minhas-conquistas"] {
       grid-template-columns: fit-content(100%) minmax(var(--fx-ouvir), 1fr);
