@@ -1325,7 +1325,7 @@
                         {
                           "title": "Ler ontem",
                           "app": "Jornal",
-                          "say": "Abra a edição ontem e leia os números.",
+                          "say": "Toque em Ontem e leia os números.",
                           "tip": "Os números estão na manchete e no texto.",
                           "done": [
                             {
@@ -1336,7 +1336,7 @@
                         {
                           "title": "Ler hoje",
                           "app": "Jornal",
-                          "say": "Agora leia a edição hoje e veja o que mudou.",
+                          "say": "Agora toque em Hoje e veja o que mudou.",
                           "tip": "Os números estão na manchete e no texto.",
                           "done": [
                             {
@@ -1381,12 +1381,12 @@
                         {
                           "key": "linha:0",
                           "accept": ["sim"],
-                          "hint": "Falta ler a edição ontem."
+                          "hint": "Falta tocar em Ontem."
                         },
                         {
                           "key": "linha:1",
                           "accept": ["sim"],
-                          "hint": "Falta ler a edição hoje."
+                          "hint": "Falta tocar em Hoje."
                         },
                         {
                           "key": "linha",

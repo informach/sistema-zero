@@ -36,6 +36,20 @@ const saved: RoomOrigin = {
   profileId: PROFILE,
   audience: 'kids',
 }
+/** MP-45: o jogo de OUTRO autor publicado no Mural (o vínculo é do autor). */
+const AUTHOR_ACCOUNT = '55555555-5555-4555-a555-555555555555'
+const othersPublication: RoomOrigin = {
+  kind: 'publication',
+  binding: {
+    publicationId: OTHER,
+    revision: 'b'.repeat(64),
+    accountId: AUTHOR_ACCOUNT,
+    profileId: OTHER,
+    audience: 'kids',
+    ownershipVersion: 1,
+    space: { kind: 'public', id: null },
+  },
+}
 const child: MultiplayerActor = actorFromGateway(
   new Headers({
     'x-auth-user-id': PROFILE,
@@ -111,7 +125,7 @@ describe('abertura pela regra do editor', () => {
     })
   })
 
-  test('recusa sem perguntar: projeto ou publicação de outro perfil e ator sem borda', async () => {
+  test('recusa sem perguntar: projeto salvo de outro perfil e ator sem borda', async () => {
     const { policy, seen } = policyWith(() => json({ allowed: true }))
     const ask = (actor: MultiplayerActor, origin: RoomOrigin) =>
       policy.authorizeRoom({ actor, origin, language: 'javascript', now: NOW })
@@ -121,21 +135,55 @@ describe('abertura pela regra do editor', () => {
     })
     const { edge: _edge, ...withoutEdge } = child
     expect(await ask(withoutEdge, saved)).toMatchObject({ allowed: false })
-    expect(
-      await ask(child, {
-        kind: 'publication',
-        binding: {
-          publicationId: OTHER,
-          revision: 'b'.repeat(64),
-          accountId: ACCOUNT,
-          profileId: OTHER,
-          audience: 'kids',
-          ownershipVersion: 1,
-          space: { kind: 'public', id: null },
-        },
-      } as RoomOrigin),
-    ).toMatchObject({ allowed: false, reason: 'HOSTING_UNAVAILABLE' })
+    const { edge: _edgeToo, ...othersWithoutEdge } = child
+    expect(await ask(othersWithoutEdge, othersPublication)).toMatchObject({ allowed: false })
+    // A equipe não abre a sala do jogo de outra pessoa por esta regra (a prévia é da conta dela).
+    expect(await ask({ ...child, role: 'admin' }, othersPublication)).toEqual({
+      allowed: false,
+      reason: 'HOSTING_UNAVAILABLE',
+    })
     expect(seen).toEqual([])
+  })
+
+  test('MP-45: a sala do jogo de outro autor pergunta o direito de hospedar de QUEM ABRE', async () => {
+    const { policy, seen } = policyWith(() =>
+      json({ allowed: true, policyVersion: 2, rightsEpoch: 0, accessEnd: null, recheckAt: null }),
+    )
+    expect(
+      await policy.authorizeRoom({
+        actor: child,
+        origin: othersPublication,
+        language: 'python',
+        extensions: ['multiplayer'],
+        now: NOW,
+      }),
+    ).toMatchObject({ allowed: true })
+    expect(seen).toHaveLength(1)
+    // Nunca pelo autor do post: a regra do editor, as chaves e o tempo do dia são de quem abre.
+    expect(seen[0]?.body).toMatchObject({
+      purpose: 'host',
+      author: { accountId: ACCOUNT, profileId: PROFILE, audience: 'kids' },
+      language: 'python',
+      extensions: ['multiplayer'],
+    })
+    expect((seen[0]?.body as { edge: Record<string, string> }).edge['x-auth-user-id']).toBe(PROFILE)
+  })
+
+  test('MP-45: o lugar de quem abriu reconfere pelo direito dele, sem borda', async () => {
+    const { policy, seen } = policyWith(() => json({ allowed: false, reason: 'guardian' }))
+    expect(
+      await policy.authorizeContinuation({
+        origin: othersPublication,
+        language: 'javascript',
+        now: NOW,
+        opener: { accountId: ACCOUNT, profileId: PROFILE, audience: 'kids' },
+      }),
+    ).toEqual({ allowed: false, reason: 'PARENT_PERMISSION_REQUIRED' })
+    expect(seen[0]?.body).toMatchObject({
+      purpose: 'host',
+      author: { accountId: ACCOUNT, profileId: PROFILE, audience: 'kids' },
+      edge: null,
+    })
   })
 
   test('MP-27: a sala da publicação do próprio autor pergunta a regra do editor pelo autor do post', async () => {
@@ -265,6 +313,28 @@ describe('lugares na 5.1', () => {
         now: NOW,
       }),
     ).toMatchObject({ allowed: true })
+    // MP-45: quem abriu a sala do jogo de outro autor entra como o autor entraria.
+    expect(
+      await seats.authorizeSeat({
+        actor: child,
+        room: {
+          roomId: OTHER,
+          origin: othersPublication,
+          hostProfileId: OTHER,
+          opener: { accountId: ACCOUNT, profileId: PROFILE, audience: 'kids' },
+        },
+        admitted: false,
+        now: NOW,
+      }),
+    ).toMatchObject({ allowed: true })
+    expect(
+      await seats.authorizeSeat({
+        actor: child,
+        room: { roomId: OTHER, origin: othersPublication, hostProfileId: PROFILE, opener: null },
+        admitted: false,
+        now: NOW,
+      }),
+    ).toEqual({ allowed: false, reason: 'SPACE_FORBIDDEN' })
     // Quem herdou a vez de anfitrião (5.3c) não entra sem pergunta: só o autor tem passe livre.
     expect(
       await seats.authorizeSeat({
@@ -517,6 +587,39 @@ describe('reconferência por lugar (5.3c)', () => {
     expect(await seats(new Error('não pergunta')).recheckSeat(authored, PROFILE)).toEqual({
       kind: 'exempt',
     })
+  })
+
+  test('MP-45: quem abriu a sala do jogo de outro autor é reconferido pelo direito de hospedar dele', async () => {
+    const opener = { accountId: ACCOUNT, profileId: PROFILE, audience: 'kids' as const }
+    const asked: unknown[] = []
+    const rights = new RoomRightsService({
+      policy: {
+        async authorizeContinuation(input) {
+          asked.push(input)
+          return { allowed: false, reason: 'PARENT_PERMISSION_REQUIRED' }
+        },
+        async authorizeParticipationContinuation() {
+          throw new Error('quem abriu não é reconferido como participante')
+        },
+      },
+      store: {
+        async extendAccess() {
+          throw new Error('o lugar não grava o prazo da sala')
+        },
+      },
+      participants: {
+        async seatStanding() {
+          return { state: 'exempt' }
+        },
+      },
+      clock: () => NOW,
+    })
+    const room = { ...opened, origin: othersPublication, hostProfileId: PROFILE, opener }
+    expect(await rights.recheckSeat(room as OpenedRoom, PROFILE)).toEqual({
+      kind: 'denied',
+      code: 'PARENT_PERMISSION_REQUIRED',
+    })
+    expect(asked).toEqual([{ origin: othersPublication, language: 'javascript', now: NOW, opener }])
   })
 
   test('sem pedido aprovado (anfitrião, equipe) o lugar fica fora da reconferência', async () => {

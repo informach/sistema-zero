@@ -1,0 +1,227 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-explorador",
+  "lessonSlug": "digitacao-explorador-aula-5",
+  "title": "Dois nomes juntos",
+  "blocks": [
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima. Comece com “sol forte”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-ex-a-5-1",
+                  "band": "explorador",
+                  "title": "Dois nomes juntos",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Copie o modelo",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 1,
+                    "phrase": "sol forte"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-ex-a-5-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "sol forte"]],
+                  "explanation": "Você digitou “sol forte” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-ex-a-5-2",
+                  "band": "explorador",
+                  "title": "Dois nomes juntos",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Copie o modelo",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 2,
+                    "phrase": "lua cheia"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-ex-a-5-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "lua cheia"]],
+                  "explanation": "Você digitou “lua cheia” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-ex-a-5-3",
+                  "band": "explorador",
+                  "title": "Dois nomes juntos",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Copie o modelo",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 3,
+                    "phrase": "pipa azul"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-ex-a-5-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "pipa azul"]],
+                  "explanation": "Você digitou “pipa azul” na ordem certa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Manter a ordem das letras em palavras maiores.",
+      "intent": "application",
+      "blockKeys": ["orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

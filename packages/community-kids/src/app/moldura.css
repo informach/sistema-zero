@@ -3,6 +3,20 @@
    (a linha, o quadrado, o menu aberto) são do design system, em `packages/ui/src/kids/pecas.css`;
    aqui fica só o lugar delas na página.
    ============================================================ */
+/* Nunito ExtraBold estática das propostas, @fontsource/nunito 5.3.0 (OFL).
+   As métricas da fonte variável mudam a largura intrínseca dos recados centralizados. */
+@font-face {
+  font-family: "Nunito ExtraBold Kids";
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/nunito-latin-800-normal.woff2") format("woff2");
+}
+
+.kz-recado__texto > p {
+  font-family: "Nunito ExtraBold Kids", var(--font-nunito, "Nunito"), sans-serif;
+}
+
 :root {
   /* O alto do celular e a reserva para a barra de baixo, que é medida quando aparece. */
   --kids-topo: 4rem;
@@ -1384,29 +1398,24 @@
   }
 }
 
-/* Novidades da próxima faixa, junto às ferramentas que a criança já usa. */
-.kz-proxima-faixa {
-  display: flex;
+/* A orientação do Criar mantém o título na coluna dos passos. */
+.kz-orientacao {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: var(--fx-vao);
-  border-radius: var(--fx-raio);
-  padding: var(--fx-vao);
-  background: color-mix(in srgb, var(--kz-roxo) 9%, var(--sz-card));
-  box-shadow: 0 var(--fx-relevo) var(--sz-card-step);
+  gap: calc(var(--fx-vao) * 0.5) calc(var(--fx-icone) * 0.6);
+  padding: calc(var(--fx-vao) * 0.7) calc(var(--fx-vao) * 0.9);
 }
-.kz-proxima-faixa > .kz-medalha {
-  --kz-lado-medalha: clamp(4rem, 10vw, 7rem);
+.kz-orientacao .kz-secao {
+  flex: 1;
+  font-size: var(--fx-cartao);
 }
-.kz-proxima-faixa p {
-  margin-top: 0.4em;
-}
-@media (width < 32rem) {
-  .kz-proxima-faixa {
-    flex-direction: column;
-    text-align: center;
+@media (width >= 40rem) {
+  .kz-orientacao:has(> .kz-botao) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
   }
-  .kz-proxima-faixa .kz-linha {
-    justify-content: center;
+  .kz-orientacao > .kz-figura {
+    margin-inline-end: calc(var(--fx-vao) * 0.9 - var(--fx-icone) * 0.6);
   }
 }
 
@@ -1756,6 +1765,12 @@
   }
 }
 @layer components {
+  @media (width < 40rem) {
+    /* A frase já tem margem própria nestas aberturas sem uma segunda linha de ações. */
+    .kz-cabecalho:has(+ :is(.kz-eu, .kz-recados-acoes, .kz-ajuda__busca)) > .kz-linha {
+      row-gap: 0;
+    }
+  }
   /* Em Como fazer, a busca é a ação principal, com a mesma altura dos botões grandes. */
   .kz-ajuda__busca > .kz-procurar__caixa {
     display: flex;
@@ -1810,5 +1825,102 @@
   }
   [data-band="explorador"] .kz-janela--apoios .kz-janela__miolo > .kz-acoes:last-child {
     padding-block-start: 0;
+  }
+}
+
+@layer components {
+  /* As opções da Faísca mostram a confirmação também pelo desenho, além da cor. */
+  [data-band="faisca"] .kz-janela--apoios [aria-checked="true"] > .kz-chave::before {
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    z-index: 1;
+    height: calc(100% - 10px);
+    aspect-ratio: 1;
+    transform: translateY(-50%);
+    background: var(--kz-verde);
+    clip-path: polygon(19% 51%, 26% 44%, 43% 61%, 76% 28%, 83% 35%, 43% 75%);
+    content: "";
+  }
+  [data-band="faisca"] .kz-janela--apoios [aria-checked="false"] > .kz-chave {
+    background: var(--kz-chave-desligada);
+  }
+  @media (width >= 64rem) {
+    [data-band="faisca"] :is(.kz-janela--apoios, .kz-janela--conta) {
+      width: 55rem;
+      padding: 2.75rem 3rem 2.625rem;
+      border-radius: 2.25rem;
+      & .kz-janela__fechar {
+        top: 1.375rem;
+        right: 1.375rem;
+      }
+      & .kz-janela__miolo {
+        gap: 1.5rem;
+      }
+      & .kz-janela__titulo {
+        gap: 1.125rem;
+        padding-inline: 0 4.375rem;
+      }
+      & .kz-janela__titulo .kz-secao {
+        font-size: 2.75rem;
+      }
+      & .kz-janela__titulo > .kz-ladrilho {
+        --kz-lado: 4.5rem;
+        border-radius: 1.375rem;
+      }
+      & .kz-lista {
+        gap: 1.125rem;
+      }
+      & .kz-item {
+        min-height: 5.5rem;
+        padding: 0 1.25rem;
+        gap: 0.75rem;
+        border-radius: 1.375rem;
+      }
+      & .kz-item > .kz-ladrilho {
+        --kz-lado: 3.75rem;
+        border-radius: 1.125rem;
+      }
+      & .kz-item > svg {
+        display: none;
+      }
+      & .kz-item .kz-nome {
+        font-family: inherit;
+        font-weight: 900;
+        font-size: 1.5rem;
+      }
+      & .kz-chave {
+        width: 5.75rem;
+        height: 3.25rem;
+      }
+      & .kz-botao--terminar {
+        min-height: 5.25rem;
+        border-radius: 1.5625rem;
+        font-size: 1.75rem;
+      }
+      & .kz-botao--terminar > svg {
+        width: 2rem;
+        height: 2rem;
+      }
+    }
+    [data-band="faisca"] .kz-janela--conta {
+      & .kz-janela__titulo {
+        gap: 1.375rem;
+      }
+      & .kz-janela__titulo .kz-secao {
+        font-size: 2.875rem;
+        line-height: 1.08;
+      }
+      & .kz-item .kz-nome {
+        font-size: 1.5625rem;
+      }
+      & .kz-botao--adulto {
+        min-height: 4.25rem;
+      }
+    }
+  }
+  [data-band="faisca"] .kz-conta__adultos {
+    border-top: 3px solid var(--sz-line);
+    padding-top: min(1.5rem, var(--fx-vao));
   }
 }

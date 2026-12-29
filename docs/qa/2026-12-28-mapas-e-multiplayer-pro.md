@@ -40,3 +40,24 @@ Conferir também `/bibliotecas/<id>` sem passar pela trilha. No documento privad
 Em um contexto novo, acompanhar o primeiro botão utilizável do mapa e a hora de chegada dos scripts. O módulo da tela de erro do grupo privado vem junto com a proteção da sessão. Não deve haver busca tardia desse módulo bloqueando a montagem. Não fixar o nome do arquivo, que muda a cada build.
 
 Repetir em um link avulso atrasando no navegador de teste um dos scripts iniciais em mais de cinco segundos. O documento antigo deve ser descartado. A nova consulta deve trazer o acervo e o progresso juntos (`withProgress=true`), sem ler tentativas à parte e sem iniciar uma partida. A expiração e a troca de perfil continuam impedindo o uso dos dados anteriores.
+
+### Medições em staging em 28 de dezembro, UTC
+
+Em cada série, abriram-se os três níveis de Computação da Faísca, três vezes cada, em contextos novos do Chromium com um perfil de homologação. A medida vai da navegação até o mapa visível. Conferiu-se também a presença de uma parada acionável, sem iniciar partidas. As séries do mesmo formato servem para comparar o carregamento. Nove observações não estimam a latência de cauda da plataforma.
+
+| Link direto | Mediana inicial | Mediana no Kids `4ba0155fd2` | Maior tempo nessa série final |
+| --- | ---: | ---: | ---: |
+| Avulso | 4,09 s | 2,38 s | 2,99 s |
+| Pela trilha | 4,08 s | 2,40 s | 2,90 s |
+
+Entre 23h53 e 23h56, as 18 aberturas dessas séries, uma pelo clique na trilha e quatro de outras matérias chegaram às paradas. Em uma abertura do Intermediário, o navegador de teste fechou antes do retorno dos atalhos e dos simulados. Repetiu-se esse caso às 23h58, mantendo a página aberta. Ambos retornaram HTTP 200, mas o mapa levou 10,49 s. O Railway registrou 5,75 s para o JSON público de Computação e 5,41 s para os simulados. As solicitações se sobrepõem. Nenhuma dessas durações deve ser somada à outra nem atribuída integralmente à auditoria.
+
+Nos três informes de auditoria emitidos durante as provas, 2 de 28 gravações de leitura de mapa demoraram pelo menos 500 ms. O maior tempo foi de 3,44 s nos mapas e 5,90 s no conjunto de 83 gravações. Os contadores são do serviço inteiro, por janelas, sem correlação com uma criança. Sete decisões venceram antes da entrega. Não houve erro de gravação nem HTTP 5xx no Kids e no Família no intervalo. A melhora da mediana ainda deixa picos a investigar.
+
+Ao testar a lista de simulados, aguardar também `/api/bibliotecas/avaliacoes` e `/api/bibliotecas/vizinhas`. Uma leitura pode ser refeita uma vez por 503 transitório no BFF dentro do orçamento original de oito segundos. Verificar a saída da página, a recusa de acesso, a limitação de frequência e a presença de `Retry-After`. Nesses casos não repetir. Nenhuma nota, resposta ou início de partida usa essa recuperação.
+
+### Passo assíncrono do Multiplayer
+
+O relógio da sala espera o passo assíncrono anterior antes de agendar o próximo ponto da mesma grade. Se um cálculo passa poucos milissegundos do intervalo, o próximo disparo já pode acontecer ao concluir o cálculo. Períodos inteiros perdidos durante uma parada não viram uma fila. Parar a sala também impede que a conclusão de um passo pendente rearme o relógio.
+
+Conferir `fixed-rate-ticker.test.ts` com tempo simulado e `room-tick-rate.test.ts` com PostgreSQL, Redis e os processos do kernel. A referência é 30 Hz com tolerância de 2%. Registrar também os comandos sem resposta e o tempo até o estado confirmado. Para medir o ritmo, separar a prova de compilações e testes de carga concorrentes. A varredura global de salas abandonadas deve usar banco próprio, pois outros testes gravam salas sem slots para validar o esquema.

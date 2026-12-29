@@ -88,7 +88,8 @@ test('cada rodada abre no começo, no meio e no fim, e o caminho certo passa na 
     expect(conferir(example as Command[]), onde).toBe('passed')
     expect(conferir([]), `${onde}, sem nenhuma ação`).toBe('not_yet')
   }
-})
+  // São centenas de rodadas, cada uma desenhada quatro vezes.
+}, 60_000)
 
 test('toda figura pedida pelas missões tem desenho', () => {
   const artes = new Set<string>()
@@ -132,6 +133,7 @@ test('as telas usam só as peças do design system: nenhuma classe solta, nenhum
 test('o balão pede o passo da vez, com a dica dele, e depois manda conferir', () => {
   const config = {
     ...(rodadas()[0] as Rodada).config,
+    offline: undefined,
     apps: ['Ajustes' as const],
     steps: [
       {
@@ -196,6 +198,24 @@ test('o convite da mesa diz a ação e o programa, com o nome que a criança vê
   )
 })
 
+test('todo texto e toda tabela que a missão deixa abrir aparecem inteiros no programa', () => {
+  const quem = { texto: 'Texto', tabela: 'Planilha' } as const
+  let lidos = 0
+  for (const { onde, config } of rodadas())
+    for (const { id, name, body, kind, folder } of config.files) {
+      const app = kind === 'texto' || kind === 'tabela' ? quem[kind] : undefined
+      // O que está na Lixeira só abre depois de restaurado.
+      if (!app || !body || folder === 'lixo' || !config.apps.includes(app)) continue
+      // Com um programa só, a mesa já abre com ele na frente. A internet se liga em Ajustes.
+      const solta = { ...config, apps: [app], steps: undefined, offline: undefined }
+      const html = mesa(solta, [['abrir', id]]).replaceAll('&#x27;', "'")
+      for (const parte of body.split(/(?<=[.!?])\s+|[~\n]/))
+        expect(html, `${onde}: ${name}`).toContain(parte.replaceAll('&', '&amp;'))
+      lidos++
+    }
+  expect(lidos).toBeGreaterThan(100)
+}, 60_000)
+
 test('no Explorador, a resposta pode ser a própria página', () => {
   const { config, solution } = doExplorador('Notícia ou anúncio?')
   const antes = mesa(config, [])
@@ -254,5 +274,9 @@ test('a atividade abre a rodada de digitação pedida, sem trocar de missão', (
   const tela = mesa(c, [])
   expect(tela).toContain('A alface está viçosa.')
   expect(tela).not.toContain('Missões')
+  const retomada = mesa(c, [['digitar', 'A alface está viçosa.']])
+  expect(retomada).not.toContain('kz-digitacao')
+  expect(retomada).not.toContain('data-ampliado="true"')
+  expect(retomada).toContain('Digitação')
   expect(mesa({ ...c, typing: undefined }, [])).toContain('Missões')
 })

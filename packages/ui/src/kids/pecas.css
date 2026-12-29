@@ -3545,8 +3545,19 @@
     flex-shrink: 0;
   }
   /* A ação que só às vezes existe (os avisos da equipe) não deixa uma linha vazia no lugar. */
+  .kz-cabecalho__numeros:empty,
   .kz-cabecalho__lado:empty {
     display: none;
+  }
+  /* Ações e Apoios formam um grupo com 18px entre itens. O vão antes do título
+     e os números, quando visíveis, continuam usando a régua da faixa. */
+  @media (width >= 40rem) {
+    .kz-cabecalho__lado:has(> .kz-abas, > .kz-botao):has(
+        + .kz-cabecalho__apoios,
+        + .kz-cabecalho__numeros:empty
+      ) {
+      margin-inline-end: calc(1.125rem - var(--fx-icone) * 0.6);
+    }
   }
   .kz-cabecalho__numeros,
   .kz-cabecalho__apoios {
@@ -8727,9 +8738,14 @@
     font-size: var(--fx-apoio);
     line-height: 1.3;
   }
-  /* Reservar as duas linhas de faixa e liga mesmo antes da primeira classificação. */
-  [data-band]:not([data-band="explorador"]) .kz-menu__topo > div {
-    min-height: calc(var(--fx-secao) * 1.1 + var(--fx-texto) * 2.7);
+  /* O resumo reserva a segunda linha para a classificação do perfil. */
+  .kz-menu__topo > div:has(> .kz-menu__resumo) {
+    font-size: var(--fx-texto);
+    line-height: 1.35;
+  }
+  .kz-menu__resumo {
+    font-size: var(--fx-apoio);
+    color: var(--sz-menu-text);
   }
   .kz-menu__topo > div > p {
     color: var(--sz-menu-text);

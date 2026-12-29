@@ -40,7 +40,7 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Debinha criança, Zappy 
 | 6 | “quem edita, quem só vê e quem nem abre.” | detalhe | Três ícones acendem um por vez: um lápis, um olho e um cadeado fechado. | Helena `contar-dedos` | documento | permissões |
 | 7 | “Que permissão você daria para ela? Pense na resposta.” | comparação | Os três ícones ao lado de um ícone de professora com prancheta; nada se liga. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | escolher a permissão |
 | 8 | “Só para ver.” | detalhe | O olho se liga ao ícone da professora. | Helena `apresentar` | lápis e cadeado | confirmar o aquecimento |
-| 9 | “E para quem não faz parte da peça,” | superior | O mapa da cidade com outras casas em volta, apagadas; o documento no meio, parado. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar o acesso |
+| 9 | “E para quem não faz parte da peça, o roteiro deveria ficar aberto? Por quê?” | superior | O mapa da cidade com outras casas em volta, apagadas; o documento no meio, parado. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar o acesso |
 | 10 | “Agora é a sua vez:” | conjunto | Helena apresenta a primeira tarefa. Mostre a rede desligada, as linhas de Texto e o destino Este PC. Espere o salvamento de uma nota de exemplo. | Helena `apresentar` | painel | situar a primeira tarefa |
 | 11 | “Com sinal, libere a edição do mapa na Nuvem.” | detalhe | Mostre a rede ativa. Na Nuvem, selecione Mapa e destaque Compartilhar. Deixe as permissões em aberto. Volte ao primeiro pedido sem entregar a solução. | Helena `apresentar` | painel | passar a vez |
 

@@ -20,7 +20,7 @@ Duração estimada: 63 s (pela fala) · Elenco: Helena, Dedé criança, Debinha 
 | 8 | “Um link é só o endereço do arquivo,” | comparação | De um lado, um papelzinho com o endereço de uma casa; do outro, a casa inteira dentro de uma caixa do tamanho do celular. | Helena `apresentar` | celular | analogia |
 | 9 | “Ela toca na serra? Faça o joinha.” | próximo | A música nova da Debinha na lista, com o ícone de link e a data de hoje; o sinal continua com o x. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | conferir |
 | 10 | “Não toca:” | detalhe | O papelzinho de endereço da música nova aponta para a serra sem sinal, e a rodinha de carregando gira sem parar. | Helena `apresentar`, `joinha-baixo` | outras músicas | confirmar o aquecimento |
-| 11 | “O que a Debinha teria que fazer antes de sair,” | comparação | A música nova ao lado de um lugar vazio na gaveta do celular, pulsando de leve. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | planejar |
+| 11 | “O que a Debinha teria que fazer antes de sair, para ouvir essa música na serra?” | comparação | A música nova ao lado de um lugar vazio na gaveta do celular, pulsando de leve. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | planejar |
 | 12 | “Ela pode baixar a música antes de sair e ouvir a cópia sem internet.” | conjunto | Helena mostra o arquivo guardado antes da viagem. Na serra, a cópia toca com o sinal de rede apagado. | Helena `apresentar` | van | conferir a previsão |
 
 **Voz da Debinha:** “Ah, não, parou bem no refrão!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
@@ -43,7 +43,7 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé criança, Zappy ·
 | 6 | “É como um bolo pronto:” | comparação | Um bolo pronto ao lado de uma folha de receita com os ingredientes desenhados; o açúcar da receita ganha um contorno. | Helena `apresentar` | convite | analogia |
 | 7 | “quem é a receita e quem é o bolo? Aponte.” | comparação | O projeto em folhas e a imagem única lado a lado, à frente do bolo e da receita; nada se liga. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | relacionar |
 | 8 | “o projeto é a receita, e a imagem é o bolo.” | comparação | Uma linha liga o projeto à receita, e outra liga a imagem ao bolo. | Helena `apresentar` | resto | confirmar o aquecimento |
-| 9 | “por que vale guardar os dois arquivos,” | comparação | Os dois arquivos lado a lado, parados, como dois ícones. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar |
+| 9 | “por que vale guardar os dois arquivos, e não só um?” | comparação | Os dois arquivos lado a lado, parados, como dois ícones. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar |
 | 10 | “Agora é a sua vez:” | conjunto | Helena apresenta a primeira tarefa. Em Arquivos, mostre a Nuvem e Este PC. Com outro mapa, copie, cole, desligue a rede em Ajustes e espere a cópia abrir. | Helena `apresentar` | painel | situar a primeira tarefa |
 | 11 | “Desenhe a seta da placa, salve o projeto e exporte a imagem.” | detalhe | Em Desenho, enquadre a grade e o campo do nome. Destaque Salvar o projeto e depois Exportar imagem. Espere aparecerem os dois arquivos. Volte ao primeiro pedido sem entregar a solução. | Helena `apresentar` | painel | passar a vez |
 

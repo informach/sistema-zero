@@ -19,7 +19,7 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 | 7 | “ela tirou o colete e deixou no banco. E agora?” | conjunto | A Debinha sem colete, ao lado da Helena; o colete laranja dobrado no banco do deque. Nenhum cartão muda. **Pausa de 3 s.** | Helena `escuta`; Debinha `repouso`, boca em repouso | tudo | conferir o segundo caso |
 | 8 | “Não pode, porque falta o colete,” | detalhe | O cartão do colete ganha um x; o do adulto continua com o visto; o cartão do barco mostra um joinha para baixo. | Helena `apresentar`, `joinha-baixo` | cartão do adulto | explicar o não |
 | 9 | “basta faltar uma condição para a resposta virar não.” | médio da professora | Os dois casos lado a lado, ao fundo: dois vistos e o barco liberado; um x e o barco parado. | Helena `apresentar` | casos | nomear a ideia |
-| 10 | “de quantos jeitos diferentes dá para combinar colete e adulto,” | comparação | Os dois casos já conferidos e, ao lado, um espaço com um ponto de interrogação; nada se acrescenta. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | combinar os casos |
+| 10 | “de quantos jeitos diferentes dá para combinar colete e adulto, e em quantos a Debinha entra no barco?” | comparação | Os dois casos já conferidos e, ao lado, um espaço com um ponto de interrogação; nada se acrescenta. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | combinar os casos |
 | 11 | “São quatro combinações” | conjunto | Helena aponta os quatro pares possíveis. Destacar o par em que as duas condições valem e deixar o barco parado. | Helena `apresentar` | deque | conferir a previsão |
 
 **Voz da Debinha:** “Já estou de colete, posso entrar no barco?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
@@ -44,7 +44,7 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé criança, Zappy ·
 | 8 | “Hoje está nublado e sem vento.” | conjunto | O céu fica cinza, sem sol, e as folhas das árvores ficam paradas; o Dedé olha para cima. | Dedé `pensar` | regra | primeiro caso |
 | 9 | “Ele leva o boné? Faça o joinha.” | comparação | A regra ao lado do céu nublado e parado; nenhum cartão ganha visto. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | conferir |
 | 10 | “Leva, sim:” | detalhe | O cartão do sol ganha um x, o cartão do vento com o NÃO ganha um visto, e o boné vai para a cabeça do Dedé. | Helena `comemorar`; Dedé `comemorar`, `joinha-cima` | céu | confirmar o aquecimento |
-| 11 | “E num dia nublado e com muito vento, ele leva?” | comparação | O céu continua cinza e as árvores passam a balançar com o vento; o Dedé segura o boné na mão, parado, e nenhum cartão ganha visto ou x. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | regra | reavaliar |
+| 11 | “E num dia nublado e com muito vento, ele leva? Explique com as suas palavras.” | comparação | O céu continua cinza e as árvores passam a balançar com o vento; o Dedé segura o boné na mão, parado, e nenhum cartão ganha visto ou x. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | regra | reavaliar |
 | 12 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, a porta da irrigação com o sol e o solo, e o alerta da equipe, parados. | Helena `apresentar` | porta e alerta | passar a vez |
 
 **Voz do Zappy:** “E se estiver frio e chovendo, ele leva dois casacos?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.

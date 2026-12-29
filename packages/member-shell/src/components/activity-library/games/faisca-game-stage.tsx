@@ -33,6 +33,7 @@ import {
   usePecasDoKids,
 } from '../../kids'
 import { ZappyStill } from '../../lesson-ui/mascot'
+import { DiarioDoComputador, temDiario } from '../../simulador/diario'
 import { MissaoNaAula } from '../../simulador/na-aula'
 import { semAUltima, usePedidoDoComputador } from '../../simulador/registro'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
@@ -121,6 +122,8 @@ export function avancouNaAula(mechanic: string, marks: readonly string[]): boole
  */
 export type GameStageProps = Readonly<{
   stepId: string
+  /** Onde o Diário do computador fica guardado no aparelho. Na aula, não há Diário. */
+  diario?: string
   prompt: string
   hints: readonly string[]
   config: FaiscaGameConfig
@@ -153,6 +156,7 @@ export function FaiscaGameStage(props: GameStageProps) {
 }
 function GameStage({
   stepId,
+  diario,
   prompt,
   hints,
   config,
@@ -654,6 +658,9 @@ function GameStage({
               }
             >
               {desfazer ? <BotaoComFigura acao="desfazer" {...desfazer} /> : null}
+              {diario && config.mechanic === 'simulador' && temDiario(config) ? (
+                <DiarioDoComputador guardado={diario} faixa={config.band} />
+              ) : null}
             </PeDaRodada>
           )
         }

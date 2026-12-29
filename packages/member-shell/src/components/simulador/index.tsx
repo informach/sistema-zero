@@ -78,10 +78,16 @@ export default function MesaVirtual({ config: c, play, disabled, marks, onPlay, 
   const menuProgramas = c.apps.includes('Digitação')
     ? programas
     : [...programas, programaDe(faixa, 'Digitação')]
-  // Com um programa só, a mesa não teria o que escolher: ele já vem aberto.
-  const [abertos, setAbertos] = useState<AppDoComputador[]>(c.apps.length === 1 ? c.apps : [])
+  // Uma rodada já registrada volta à mesa para conferir, sem exigir nova digitação.
+  const iniciarAberto = () => {
+    if (c.apps.length !== 1) return []
+    if (c.apps[0] === 'Digitação' && (disabled || play.steps.some(([acao]) => acao === 'digitar')))
+      return []
+    return c.apps
+  }
+  const [abertos, setAbertos] = useState<AppDoComputador[]>(iniciarAberto)
   /** Os que estão à vista, do mais antigo ao que está em uso. */
-  const [frente, setFrente] = useState<AppDoComputador[]>(c.apps.length === 1 ? c.apps : [])
+  const [frente, setFrente] = useState<AppDoComputador[]>(iniciarAberto)
   const [cheia, encher] = useState<AppDoComputador | null>(null)
   const [menu, abrirMenu] = useState(false)
   const [ampliado, ampliar] = useState(false)
@@ -105,8 +111,8 @@ export default function MesaVirtual({ config: c, play, disabled, marks, onPlay, 
     onPlay(nova)
     return true
   }
-  const emUso = frente.at(-1) ?? null
-  const digitando = !disabled && emUso === 'Digitação'
+  const emUso = (disabled ? frente.filter((app) => app !== 'Digitação') : frente).at(-1) ?? null
+  const digitando = emUso === 'Digitação'
   useAtalhos(!digitando && !disabled && desde(faixa, 'construtor'), (tecla) => {
     if (tecla !== 'Ctrl Z' || !play.steps.length) return false
     if (guardar(semAUltima(play))) dizer('Última ação desfeita.')
@@ -146,7 +152,7 @@ export default function MesaVirtual({ config: c, play, disabled, marks, onPlay, 
     } else if (!c.apps.includes(app)) return
     focar.current = true
     setAbertos((a) => (a.includes(app) ? a : [...a, app]))
-    setFrente((a) => [...a.filter((x) => x !== app), app])
+    setFrente((a) => [...a.filter((x) => x !== app && x !== 'Digitação'), app])
   }
   const esconder = (app: AppDoComputador) => setFrente((a) => a.filter((x) => x !== app))
   const fechar = (app: AppDoComputador) => {
@@ -232,7 +238,13 @@ export default function MesaVirtual({ config: c, play, disabled, marks, onPlay, 
             internet={faixa === 'faisca' ? undefined : !semInternet(s)}
             hora={duasJanelas ? hora : undefined}
             ampliado={ampliado || digitando}
-            onAmpliar={() => (digitando ? esconder('Digitação') : ampliar(!ampliado))}
+            onAmpliar={() => {
+              if (digitando) {
+                abrirMenu(false)
+                esconder('Digitação')
+                reduzir()
+              } else ampliar(!ampliado)
+            }}
           />
         }
       >
@@ -276,7 +288,8 @@ export default function MesaVirtual({ config: c, play, disabled, marks, onPlay, 
                       ? 'direita'
                       : undefined,
                   onUsar: () => {
-                    if (app !== emUso) setFrente((a) => [...a.filter((x) => x !== app), app])
+                    if (app !== emUso)
+                      setFrente((a) => [...a.filter((x) => x !== app && x !== 'Digitação'), app])
                   },
                   onMinimizar: soltas || digitando ? () => esconder(app) : undefined,
                   onAumentar:

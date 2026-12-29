@@ -1,0 +1,227 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-visionario",
+  "lessonSlug": "digitacao-visionario-aula-4",
+  "title": "Custos por item",
+  "blocks": [
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos. Comece com “R$ 5,00”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-vs-a-4-1",
+                  "band": "visionario",
+                  "title": "Custos por item",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Copie o modelo",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 1,
+                    "phrase": "R$ 5,00"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-vs-a-4-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "R$ 5,00"]],
+                  "explanation": "Você digitou “R$ 5,00” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-vs-a-4-2",
+                  "band": "visionario",
+                  "title": "Custos por item",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Copie o modelo",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 2,
+                    "phrase": "Som: R$ 90,50"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-vs-a-4-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "Som: R$ 90,50"]],
+                  "explanation": "Você digitou “Som: R$ 90,50” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-vs-a-4-3",
+                  "band": "visionario",
+                  "title": "Custos por item",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Copie o modelo",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 3,
+                    "phrase": "Luz: R$ 120,00"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-vs-a-4-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "Luz: R$ 120,00"]],
+                  "explanation": "Você digitou “Luz: R$ 120,00” na ordem certa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Digitar valores monetários com centavos.",
+      "intent": "application",
+      "blockKeys": ["orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

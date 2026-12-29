@@ -196,6 +196,9 @@ export function oQueFalta(
   if (!c.steps && c.model === 'temperatura' && c.labels.some((_, i) => !v[`linha:${i}`]))
     return { hint: 'Abra todos os dias e compare a diferença entre a mínima e a máxima.' }
   const falta = rules.find((r) => !r.accept.some((vale) => confere(r.key, vale, v[r.key])))
+  // A rodada é obrigatória mesmo em uma missão com outras ações e perguntas.
+  if (!falta && c.typing && v.digitou !== 'sim')
+    return { key: 'digitou', hint: 'Complete a rodada de digitação e volte à atividade.' }
   if (!falta) return undefined
   const tem = v[falta.key]
   const engano = falta.when?.find((w) => confere(falta.key, w.is, tem))

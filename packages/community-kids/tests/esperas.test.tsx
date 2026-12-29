@@ -228,6 +228,12 @@ describe('a página chegando', () => {
     )
   }
 
+  test('o Mural já reserva a segunda linha do cabeçalho', () => {
+    chegar('/mural-dos-criadores', 'inventor')
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Mural')
+    expect(screen.getByText('Jogue, comente e mostre o que você criou.')).toBeTruthy()
+  })
+
   test('o título é o do menu da faixa, e o Voltar já funciona', () => {
     chegar('/criar', 'explorador')
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Criar')

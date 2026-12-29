@@ -12,7 +12,6 @@ import type { MonacoCursorPosition } from '#monaco'
 import type { ParseProjectDiagnostic } from '#parsers'
 import { hasGuidedBlocklyMetadata } from '../blockly/guidedMetadata'
 import { BlocklyPanel } from '../components/blocks/BlocklyPanel'
-import { InventorVocabulario } from '../components/code/InventorVocabulario'
 import { ClassicDock } from '../components/layout/ClassicDock'
 import { EditorSkeleton } from '../components/layout/LoadingViews'
 import { ModeLimitationsNotice } from '../components/layout/ModeLimitationsNotice'
@@ -643,60 +642,56 @@ export function BridgeMode(): JSX.Element {
           cartões para preservar os cadeados e as lacunas.
         </p>
       ) : null}
-      <div className="min-h-0 flex-1">
-        <Suspense
-          fallback={
+      <Suspense
+        fallback={
+          <div className="min-h-0 flex-1">
             <EditorSkeleton
               message="Carregando editor de código…"
               kids={{ titulo: 'Abrindo o código', icone: CodeXml }}
             />
-          }
-        >
-          <BridgeCodeEditor
-            files={filesArray}
-            readOnly={guidedCodeReadOnly}
-            modelPathPrefix={projectId}
-            hiddenAreas={hiddenCanvas3DAreas}
-            tabsRightSlot={
-              <div className="flex items-center gap-1">
-                {hasCanvas3DInternals && (
-                  <button
-                    type="button"
-                    onClick={() => setShowCanvas3DInternals((visible) => !visible)}
-                    aria-pressed={showCanvas3DInternals}
-                    title={
-                      showCanvas3DInternals
-                        ? t('bridge.hideGeneratedInternals')
-                        : t('bridge.showGeneratedInternals')
-                    }
-                    className="sz-code-btn rounded px-2 py-1 text-xs font-medium text-sz-fg hover:bg-sz-bg"
-                  >
-                    {showCanvas3DInternals
+          </div>
+        }
+      >
+        <BridgeCodeEditor
+          files={filesArray}
+          readOnly={guidedCodeReadOnly}
+          modelPathPrefix={projectId}
+          hiddenAreas={hiddenCanvas3DAreas}
+          tabsRightSlot={
+            <div className="flex items-center gap-1">
+              {hasCanvas3DInternals && (
+                <button
+                  type="button"
+                  onClick={() => setShowCanvas3DInternals((visible) => !visible)}
+                  aria-pressed={showCanvas3DInternals}
+                  title={
+                    showCanvas3DInternals
                       ? t('bridge.hideGeneratedInternals')
-                      : t('bridge.showGeneratedInternals')}
-                  </button>
-                )}
-              </div>
+                      : t('bridge.showGeneratedInternals')
+                  }
+                  className="sz-code-btn rounded px-2 py-1 text-xs font-medium text-sz-fg hover:bg-sz-bg"
+                >
+                  {showCanvas3DInternals
+                    ? t('bridge.hideGeneratedInternals')
+                    : t('bridge.showGeneratedInternals')}
+                </button>
+              )}
+            </div>
+          }
+          onChange={(name, value) => {
+            if (files && (name === 'index.html' || name === 'style.css' || name === 'script.js')) {
+              if (guidedCodeReadOnly) return { rejectedValue: files[name] }
+              setFiles({ ...files, [name]: value })
             }
-            onChange={(name, value) => {
-              if (
-                files &&
-                (name === 'index.html' || name === 'style.css' || name === 'script.js')
-              ) {
-                if (guidedCodeReadOnly) return { rejectedValue: files[name] }
-                setFiles({ ...files, [name]: value })
-              }
-            }}
-            highlight={monacoHighlight}
-            // Sincronização código→bloco: só em gesto EXPLÍCITO (clique/navegação
-            // — `pos.explicit`), nunca ao digitar. Do outro lado, o BlocklyPanel
-            // apenas seleciona e SÓ recentraliza o canvas se o bloco estiver fora
-            // da viewport, então o acoplamento não sacode a edição.
-            onCursorChange={handleCursorChange}
-          />
-        </Suspense>
-      </div>
-      <InventorVocabulario />
+          }}
+          highlight={monacoHighlight}
+          // Sincronização código→bloco: só em gesto EXPLÍCITO (clique/navegação
+          // — `pos.explicit`), nunca ao digitar. Do outro lado, o BlocklyPanel
+          // apenas seleciona e SÓ recentraliza o canvas se o bloco estiver fora
+          // da viewport, então o acoplamento não sacode a edição.
+          onCursorChange={handleCursorChange}
+        />
+      </Suspense>
     </div>
   )
 

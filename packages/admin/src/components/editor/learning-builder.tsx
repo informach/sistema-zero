@@ -1,6 +1,5 @@
 'use client'
 
-import { simConfig, simLogica, simSolution } from '@sistemazero/core/activity-games/simulador'
 import {
   blockCheckpoint,
   evaluateLearning,
@@ -32,17 +31,19 @@ import {
 } from '@sistemazero/member-shell/components/lesson-preview-context'
 import { ADULT_LESSON_COPY } from '@sistemazero/member-shell/lib/lesson-copy'
 import { KIDS_LESSON_COPY } from '@sistemazero/member-shell/lib/lesson-copy-kids'
-import { Button } from '@sistemazero/ui/button'
+import { Button, buttonVariants } from '@sistemazero/ui/button'
 import { Input } from '@sistemazero/ui/input'
 import { Field } from '@sistemazero/ui/label'
 import { Select } from '@sistemazero/ui/select'
 import { Textarea } from '@sistemazero/ui/textarea'
+import { ExternalLink } from 'lucide-react'
 import { lazy, Suspense, useId, useMemo, useRef, useState } from 'react'
 
 export { EMPTY_LEARNING, newLearningActivity } from '../../lib/learning-form-defaults'
 
 // ⚠️ Caminho relativo, e não o alias `@/`: o ensaio visual do kids compila este arquivo pelo
 // CAMINHO, e lá o alias do admin não existe.
+import { conferirMissao } from '../../lib/missoes-do-computador/conferir'
 import {
   lembrar,
   type MemoriaDaAutoria,
@@ -50,6 +51,7 @@ import {
   trocarTipo,
 } from '../../lib/scene-authoring-rules'
 import { HtmlCodeEditor } from './html-code-editor'
+import { ConferirMissao } from './missao-do-computador'
 import { ProjectPlayEditor } from './project-play-editor'
 import { SceneCastEditor } from './scene-cast-editor'
 import { ScenePicker } from './scene-picker'
@@ -224,6 +226,7 @@ export function LearningBuilder({
   onChange,
   sectionCriteria = false,
   kids = false,
+  missoesHref,
 }: {
   value: InteractiveBlock
   onChange: (value: InteractiveBlock) => void
@@ -233,6 +236,8 @@ export function LearningBuilder({
    * mudou. Abra a fase de novo."), como a prévia e o ensaio da aula inteira.
    */
   kids?: boolean
+  /** A página "Missões do computador" desta aula. */
+  missoesHref?: string
 }) {
   const id = useId()
   const [preview, setPreview] = useState(false)
@@ -380,7 +385,23 @@ export function LearningBuilder({
       </fieldset>
 
       {avisoDaTroca}
-      {kids && <ModelosDeLaboratorio />}
+      {kids && missoesHref ? (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border p-4 text-sm">
+          <p>
+            <strong className="block">Missões do computador</strong>
+            Escolha uma missão pronta, teste e leve para a aula. A aula aberta fica como está.
+          </p>
+          {/* Noutra aba: o rascunho desta aula não pode se perder no caminho. */}
+          <a
+            href={missoesHref}
+            target="_blank"
+            rel="noreferrer"
+            className={buttonVariants({ variant: 'outline', size: 'lg' })}
+          >
+            Ver missões <ExternalLink />
+          </a>
+        </div>
+      ) : null}
       {a.type === 'project-play' && <ProjectPlayEditor value={a} onChange={activity} />}
       {a.type === 'faisca-game' && (
         // O jogo da Faísca vem do manifesto do curso (seção "Faça você"): cada momento é uma rodada
@@ -393,10 +414,7 @@ export function LearningBuilder({
                 <strong>{momento.title}</strong> ({momento.interaction.config.mechanic}):{' '}
                 {momento.interaction.prompt}
                 {momento.interaction.config.mechanic === 'simulador' && (
-                  <Ensaio
-                    config={momento.interaction.config}
-                    solution={momento.interaction.solution}
-                  />
+                  <MissaoDaAula interaction={momento.interaction} />
                 )}
               </li>
             ))}
@@ -895,168 +913,44 @@ export function LearningBuilder({
     </div>
   )
 }
-const Mesa = lazy(() => import('@sistemazero/member-shell/components/simulador'))
-type ModeloDeLaboratorio = {
-  config: { id: string; title: string; apps: string[] }
-  prompt: string
-  solution: unknown
-}
-function ModelosDeLaboratorio() {
-  const [models, list] = useState<ModeloDeLaboratorio[]>([])
-  const [index, choose] = useState(0)
-  const [open, toggle] = useState(false)
-  const [busy, setBusy] = useState(false)
-  const [message, notify] = useState('')
-  const code = useRef<HTMLTextAreaElement>(null)
-  const model = models[index]
-  async function load() {
-    notify('')
-    if (open || models.length) {
-      toggle(!open)
-      return
-    }
-    setBusy(true)
-    try {
-      const data = await import('../../lib/modelos-laboratorio.json')
-      list(data.default)
-      toggle(true)
-    } catch {
-      notify('Não foi possível abrir os modelos. Tente novamente.')
-    } finally {
-      setBusy(false)
-    }
-  }
-  async function copy() {
-    if (!code.current) return
-    try {
-      await navigator.clipboard.writeText(code.current.value)
-      notify('Interação copiada. Cole no campo interaction do manifesto.')
-    } catch {
-      code.current.focus()
-      code.current.select()
-      notify('Texto selecionado. Use o comando de copiar do seu dispositivo.')
-    }
-  }
-  return (
-    <div className="space-y-3 rounded-xl border border-border p-4 text-sm">
-      <Button type="button" variant="outline" aria-expanded={open} disabled={busy} onClick={load}>
-        {busy
-          ? 'Abrindo modelos…'
-          : open
-            ? 'Fechar modelos de laboratório'
-            : 'Modelos de laboratório'}
-      </Button>
-      {open && model && (
-        <>
-          <p>
-            Experimente uma missão do Construtor e copie a interação para o manifesto. A aula aberta
-            fica como está.
-          </p>
-          <Field label="Escolha uma missão">
-            <Select
-              value={index}
-              onChange={(e) => {
-                choose(Number(e.target.value))
-                notify('')
-              }}
-            >
-              {models.map(({ config }, i) => (
-                <option key={config.id} value={i}>
-                  {config.apps[0]} · {config.title}
-                </option>
-              ))}
-            </Select>
-          </Field>
-          <p>{model.prompt}</p>
-          <Ensaio key={model.config.id} config={model.config} solution={model.solution} />
-          <details>
-            <summary className="cursor-pointer font-semibold">Usar no manifesto</summary>
-            <p>
-              Na nova rodada, ajuste o enunciado, as pistas e os dados. Dê o mesmo identificador
-              novo a config.id e solution.id. Revise as regras e teste o exemplo antes de importar.
-            </p>
-            <textarea
-              aria-label="Interação do laboratório"
-              ref={code}
-              readOnly
-              rows={7}
-              className="my-2 w-full rounded-lg border bg-background p-2 font-mono"
-              value={JSON.stringify(model, null, 2)}
-            />
-            <Button type="button" onClick={copy}>
-              Copiar interação
-            </Button>
-          </details>
-        </>
-      )}
-      <p role="status">{message}</p>
-    </div>
-  )
-}
+const TestarMissao = lazy(() => import('./testar-missao'))
 
-function Ensaio({ config, solution }: { config: unknown; solution: unknown }) {
-  const [open, set] = useState(false)
-  const ensaio = useMemo(() => {
-    const c = simConfig.safeParse(config)
-    const s = simSolution.safeParse(solution)
-    if (!c.success || !s.success) return { error: 'Revise os dados e a solução desta missão.' }
-    const error = simLogica.configIssue?.(c.data)?.[1] ?? simLogica.solutionIssue?.(c.data, s.data)
-    if (error) return { error }
-    return { c: c.data, s: s.data, chave: JSON.stringify([c.data, s.data]) }
-  }, [config, solution])
-  if (!ensaio.c) return <p role="alert">{ensaio.error}</p>
-  return (
-    <div>
-      <button type="button" aria-expanded={open} className="underline" onClick={() => set(!open)}>
-        {open ? 'Fechar' : 'Testar missão'}
-      </button>
-      <MissaoEmTeste key={ensaio.chave} c={ensaio.c} s={ensaio.s} open={open} />
-    </div>
-  )
-}
-
-function MissaoEmTeste({
-  open,
-  c,
-  s,
+/** A missão do computador que já está na aula: testar como a criança e ver as regras em palavras. */
+function MissaoDaAula({
+  interaction: { config, solution, prompt, hints },
 }: {
-  open: boolean
-  c: ReturnType<typeof simConfig.parse>
-  s: ReturnType<typeof simSolution.parse>
+  interaction: { config: unknown; solution: unknown; prompt: string; hints?: readonly string[] }
 }) {
-  const [p, play] = useState(() => simLogica.initialPlay(c))
-  const [attempt, restart] = useState(0)
-  /** O que o Zappy diz a cada ação; a conferência das regras fica na linha de baixo. */
-  const [fala, dizer] = useState('')
-  if (!open) return null
-  const feedback = simLogica.evaluate(c, s, p, { kind: 'faisca_game', play: p })
+  const [aberta, abrir] = useState<'testar' | 'conferir' | null>(null)
+  const conferencia = useMemo(() => conferirMissao(config, solution), [config, solution])
+  if (!conferencia?.pronta) return <ConferirMissao conferencia={conferencia} hints={hints ?? []} />
   return (
-    <Suspense fallback="Abrindo…">
-      <Mesa
-        key={attempt}
-        config={c}
-        play={p}
-        onPlay={play}
-        disabled={false}
-        marks={new Set(p.steps.length ? feedback.marks : [])}
-        onSay={dizer}
-      />
-      {fala ? <p aria-live="polite">Zappy: {fala}</p> : null}
-      <p role="status">
-        {p.steps.length
-          ? feedback.feedback
-          : 'Experimente a missão. Esta prévia não altera o progresso do aluno.'}
-      </p>
-      <button
-        type="button"
-        onClick={() => {
-          restart((n) => n + 1)
-          dizer('')
-          play(simLogica.initialPlay(c))
-        }}
-      >
-        Reiniciar prévia
-      </button>
-    </Suspense>
+    <div className="my-2 space-y-3">
+      <div className="flex flex-wrap gap-2">
+        {(['testar', 'conferir'] as const).map((parte) => (
+          <Button
+            key={parte}
+            variant="outline"
+            size="lg"
+            aria-expanded={aberta === parte}
+            onClick={() => abrir(aberta === parte ? null : parte)}
+          >
+            {parte === 'testar' ? 'Testar missão' : 'Conferir regras'}
+          </Button>
+        ))}
+      </div>
+      {aberta === 'testar' ? (
+        <Suspense fallback={<p role="status">Abrindo a prévia…</p>}>
+          <TestarMissao
+            key={JSON.stringify([config, solution])}
+            conferencia={conferencia}
+            prompt={prompt}
+            hints={hints ?? []}
+          />
+        </Suspense>
+      ) : aberta ? (
+        <ConferirMissao conferencia={conferencia} hints={hints ?? []} />
+      ) : null}
+    </div>
   )
 }

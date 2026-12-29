@@ -1272,7 +1272,7 @@
                         {
                           "title": "Ler mês passado",
                           "app": "Jornal",
-                          "say": "Abra a edição mês passado e leia os números.",
+                          "say": "Toque em Mês passado e leia os números.",
                           "tip": "Os números estão na manchete e no texto.",
                           "done": [
                             {
@@ -1283,7 +1283,7 @@
                         {
                           "title": "Ler este mês",
                           "app": "Jornal",
-                          "say": "Agora leia a edição este mês e veja o que mudou.",
+                          "say": "Agora toque em Este mês e veja o que mudou.",
                           "tip": "Os números estão na manchete e no texto.",
                           "done": [
                             {
@@ -1328,12 +1328,12 @@
                         {
                           "key": "linha:0",
                           "accept": ["sim"],
-                          "hint": "Falta ler a edição mês passado."
+                          "hint": "Falta tocar em Mês passado."
                         },
                         {
                           "key": "linha:1",
                           "accept": ["sim"],
-                          "hint": "Falta ler a edição este mês."
+                          "hint": "Falta tocar em Este mês."
                         },
                         {
                           "key": "linha",
