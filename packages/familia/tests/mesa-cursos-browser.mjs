@@ -654,6 +654,13 @@ await runFamiliaComponentBrowser(
           await tela
             .getByText(nome === 'vivi' ? 'Continue aqui' : 'Comece aqui', { exact: true })
             .waitFor()
+          const convite = tela.getByRole('link', { name: 'Levar o assunto à Comunidade' })
+          if (nome === 'vivi')
+            assert.equal(
+              await convite.getAttribute('href'),
+              '/comunidade?canal=dia-a-dia-em-casa&de=vivi',
+            )
+          else assert.equal(await convite.count(), 0)
           const ideia = tela.getByRole('link', { name: 'Ver a ideia em Criar' })
           if (nome === 'vivi') assert.equal(await ideia.getAttribute('href'), '/criar?ideia=vivi')
           else assert.equal(await ideia.count(), 0)

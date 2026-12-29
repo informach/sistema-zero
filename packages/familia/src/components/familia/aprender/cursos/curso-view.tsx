@@ -11,6 +11,7 @@ import { SaveCourseButton } from '@/components/familia/learn/save-course-button'
 import { apiSend } from '@/lib/api'
 import { aulasDoCursoComEstado, type CursoData, type EstadoDaAula } from '@/lib/aprender-cursos'
 import { cn } from '@/lib/cn'
+import { conviteHref } from '@/lib/convite-comunidade'
 import { courseKicker, isCourseDone } from '@/lib/course-levels'
 import { lessonCountLabel, nextLessonOf } from '@/lib/course-outline'
 import { cursoHref, FAMILIA_ROUTES, recadoHref } from '@/lib/familia-routes'
@@ -227,13 +228,22 @@ export function CursoView({
                   ? 'Desenhe o que acontece agora e o que vem depois para preparar uma mudança de atividade.'
                   : 'Invente uma porta que só abre com a chave e teste a regra. Até onde o personagem chega sem ela?'}
               </p>
-              <Link
-                href={`${FAMILIA_ROUTES.criar}?ideia=${entrada.name === 'Vivi' ? 'vivi' : 'helena'}`}
-                prefetch={false}
-                className="sz-btn-outline min-h-11"
-              >
-                Ver a ideia em Criar
-              </Link>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <Link
+                  href={`${FAMILIA_ROUTES.criar}?ideia=${entrada.name === 'Vivi' ? 'vivi' : 'helena'}`}
+                  prefetch={false}
+                  className="sz-btn-outline min-h-11"
+                >
+                  Ver a ideia em Criar
+                </Link>
+                <Link
+                  href={conviteHref(entrada.name === 'Vivi' ? 'vivi' : 'helena')}
+                  className="sz-link inline-flex min-h-11 items-center text-[0.9rem]"
+                  prefetch={false}
+                >
+                  Levar o assunto à Comunidade
+                </Link>
+              </div>
             </aside>
           ) : null}
           {course.hasCertificate ? (

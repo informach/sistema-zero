@@ -242,6 +242,12 @@ await runFamiliaComponentBrowser(
           assert.equal(await main.getByRole('heading', { name: 'Mural da família' }).count(), 0)
           await main.getByRole('button', { name: 'O desafio da chave' }).click()
           assert.equal(
+            await main
+              .getByRole('link', { name: 'Explorar o assunto na Comunidade' })
+              .getAttribute('href'),
+            '/comunidade?canal=criando-jogos&de=criar-helena',
+          )
+          assert.equal(
             await main.getByRole('link', { name: 'Começar no Estúdio' }).getAttribute('href'),
             '/estudio',
           )
@@ -280,7 +286,7 @@ await runFamiliaComponentBrowser(
         }
         if (nome === 'tema' || nome === 'tema-vazio' || nome === 'tema-fechado') {
           await main.getByText(/^Tema do mês · /).waitFor()
-          await main.getByText(/Participar não é obrigatório/).waitFor()
+          await main.getByText(/Participar é opcional/).waitFor()
           await main.getByRole('heading', { name: 'Como participar' }).waitFor()
           await main
             .getByText('Atualizar um jogo já publicado não muda o mês dele.', { exact: false })
@@ -332,7 +338,7 @@ await runFamiliaComponentBrowser(
         }
         if (nome === 'tema-fechado') {
           await main.getByText(/O Tema do mês faz parte da assinatura/).waitFor()
-          await main.getByRole('link', { name: 'Ver o pacote da família' }).waitFor()
+          await main.getByRole('link', { name: 'Conhecer a assinatura' }).waitFor()
           assert.equal(await main.getByRole('link', { name: 'Abrir o Estúdio' }).count(), 0)
           assert.equal(
             await main.getByRole('heading', { name: 'Prateleira do tema', exact: true }).count(),
@@ -350,13 +356,13 @@ await runFamiliaComponentBrowser(
                 .map((img) => img.decode()),
             ),
           )
-          if (largura < 768)
-            await page.setViewportSize({
-              width: largura,
-              height: await page.evaluate(() => document.documentElement.scrollHeight),
-            })
-          await page.evaluate(() => window.scrollTo(0, 0))
         }
+        if (largura < 768)
+          await page.setViewportSize({
+            width: largura,
+            height: await page.evaluate(() => document.documentElement.scrollHeight),
+          })
+        await page.evaluate(() => window.scrollTo(0, 0))
         await page.screenshot({ path: join(artifacts, `${nome}-${largura}.png`), fullPage: true })
       }
     }

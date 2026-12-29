@@ -282,7 +282,7 @@ describe('o Tema do mês', () => {
     )
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Luz no escuro')
     expect(screen.getByText('Tema do mês · dezembro')).toBeTruthy()
-    expect(screen.getByText(/Participar não é obrigatório/)).toBeTruthy()
+    expect(screen.getByText(/Participar é opcional/)).toBeTruthy()
     expect(screen.getByText('Ainda não participou neste mês')).toBeTruthy()
     expect(screen.getByText(/durante o mês do tema/)).toBeTruthy()
     expect(screen.queryByText(/já tem/) === null).toBe(true)
@@ -341,7 +341,7 @@ describe('o Tema do mês', () => {
       />,
     )
     expect(screen.getByText(/O Tema do mês faz parte da assinatura/)).toBeTruthy()
-    expect(screen.getByRole('link', { name: 'Ver o pacote da família' })).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Conhecer a assinatura' })).toBeTruthy()
     expect(screen.queryByRole('link', { name: 'Abrir o Estúdio' }) === null).toBe(true)
     expect(screen.queryByRole('heading', { name: 'Prateleira do tema' }) === null).toBe(true)
   })
