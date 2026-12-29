@@ -1792,8 +1792,9 @@
     flex: none;
     flex-wrap: nowrap;
     > .kz-linha {
-      flex: none;
+      flex: 0 1 auto;
       flex-wrap: nowrap;
+      min-width: 0;
     }
     > .kz-galeria__lado {
       flex: none;
@@ -1806,14 +1807,41 @@
         min-height: calc(var(--fx-titulo) * 0.82 + var(--fx-apoio) * 1.2 + 0.7em);
       }
     }
+    /* Numa linha só até no celular: o Ouvir fica com o desenho, como nas galerias. */
+    @media (width < 60rem) {
+      .kz-ouvir {
+        width: var(--fx-ouvir);
+        padding: 0;
+      }
+      .kz-ouvir__palavra {
+        display: none;
+      }
+    }
     @media (width < 40rem) {
       flex-wrap: wrap;
+      gap: 8px;
       > .kz-linha {
         flex: 1 1 0;
+        gap: 8px;
+        min-width: min-content;
+      }
+      .kz-placa {
+        padding-inline: 0.7em;
       }
       /* A frase fica com o Ouvir. O recado, quando vem, ganha a linha de baixo inteira. */
       .kz-placa__lugar {
         display: none;
+      }
+    }
+    @media (width < 23rem) {
+      --fx-toque: 3rem;
+      --fx-ouvir: 2.75rem;
+      gap: 6px;
+      > .kz-linha {
+        gap: 6px;
+      }
+      .kz-placa .kz-nome {
+        font-size: 1rem;
       }
     }
   }
