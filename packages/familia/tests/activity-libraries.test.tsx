@@ -562,7 +562,7 @@ for (const kind of ['list', 'withdraw'] as const) {
   })
 }
 
-test('FAM78: o responsável alcança a201ª sugestão por páginas e conserva o que já leu se a continuação falha', async () => {
+test('FAM78: o responsável alcança a 201ª sugestão por páginas e conserva o que já leu se a continuação falha', async () => {
   install({})
   const baseline = globalThis.fetch
   const data = Array.from({ length: 201 }, (_, i) => ({
@@ -610,7 +610,9 @@ test('FAM78: o responsável alcança a201ª sugestão por páginas e conserva o 
   await screen.findByRole('alert')
   expect(screen.getByText('Atividade sugerida 1').textContent).toBe('Atividade sugerida 1')
   for (let offset = 20; offset <= 200; offset += 20) {
-    fireEvent.click(screen.getByRole('button', { name: 'Ver mais sugestões' }))
+    // O nome acessível já foi conferido no primeiro clique. A cada página,
+    // procure o botão pelo texto sem recalcular o nome dos 200 botões de retirada.
+    fireEvent.click(screen.getByText('Ver mais sugestões', { selector: 'button' }))
     await screen.findByText(`Atividade sugerida ${Math.min(offset + 20, 201)}`)
   }
   expect(screen.getByText('Atividade sugerida 201').textContent).toBe('Atividade sugerida 201')
