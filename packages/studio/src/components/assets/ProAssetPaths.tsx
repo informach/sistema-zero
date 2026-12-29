@@ -11,6 +11,7 @@ import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
 import { useStudioMoldaLibrary } from '../../studio/molda-library'
 import { useStudioPintaLibrary } from '../../studio/pinta-library'
+import { useStudioSonoraLibrary } from '../../studio/sonora-library'
 import { editorAssetEntries } from './editorAssetEntries'
 
 const TAB_OF: Record<ProjectAsset['kind'], AssetsTab> = {
@@ -38,6 +39,7 @@ const MoldaImportDialog = lazy(() =>
   import('./MoldaImportDialog').then((module) => ({ default: module.MoldaImportDialog })),
 )
 // Do Arquiteto em diante (16/12/2026), a janela única "Trazer materiais" no lugar das duas.
+const SonoraImport = lazy(() => import('./SonoraImport'))
 const TrazerMateriais = lazy(() => import('./trazer/TrazerMateriais'))
 
 /**
@@ -70,7 +72,8 @@ export function ProAssetPaths({
   const author = useProjectStore((state) => state.editingAccess === 'author')
   const pintaLibrary = useStudioPintaLibrary()
   const moldaLibrary = useStudioMoldaLibrary()
-  const [library, setLibrary] = useState<'pinta' | 'molda' | null>(null)
+  const sonoraLibrary = useStudioSonoraLibrary()
+  const [library, setLibrary] = useState<'pinta' | 'molda' | 'sonora' | null>(null)
   const arquiteto = useStudioConfig().arquiteto
   // Os ids de antes da importação: o material novo (o que não estava aqui) fica escolhido.
   const before = useRef<Set<string> | null>(null)
@@ -162,12 +165,14 @@ export function ProAssetPaths({
     setSelectedId(added.id)
   }, [assets])
   const creation =
-    activeTab === 'images' && pintaLibrary && author
-      ? ('pinta' as const)
-      : activeTab === 'models3d' && moldaLibrary && author
-        ? ('molda' as const)
-        : null
-  const openLibrary = (which: 'pinta' | 'molda') => {
+    activeTab === 'sounds' && sonoraLibrary && author
+      ? ('sonora' as const)
+      : activeTab === 'images' && pintaLibrary && author
+        ? ('pinta' as const)
+        : activeTab === 'models3d' && moldaLibrary && author
+          ? ('molda' as const)
+          : null
+  const openLibrary = (which: 'pinta' | 'molda' | 'sonora') => {
     before.current = new Set(assets.map((asset) => asset.id))
     setLibrary(which)
   }
@@ -178,9 +183,15 @@ export function ProAssetPaths({
         className={cn('sz-pro-btn sz-pro-btn--sm', primary && 'sz-pro-btn--primary')}
         onClick={() => openLibrary(creation)}
       >
-        {creation === 'pinta' ? <IconBrush /> : <IconBox />}
+        {creation === 'sonora' ? <IconMusic /> : creation === 'pinta' ? <IconBrush /> : <IconBox />}
         <span>
-          {t(creation === 'pinta' ? 'pro.materials.fromPinta' : 'pro.materials.fromMolda')}
+          {t(
+            creation === 'sonora'
+              ? 'pro.materials.fromSonora'
+              : creation === 'pinta'
+                ? 'pro.materials.fromPinta'
+                : 'pro.materials.fromMolda',
+          )}
         </span>
       </button>
     ) : null
@@ -337,6 +348,8 @@ export function ProAssetPaths({
         <Suspense fallback={null}>
           {arquiteto && language === 'javascript' ? (
             <TrazerMateriais fonteInicial={library} onClose={() => setLibrary(null)} />
+          ) : library === 'sonora' ? (
+            <SonoraImport onClose={() => setLibrary(null)} />
           ) : library === 'pinta' ? (
             <PintaImportDialog onClose={() => setLibrary(null)} />
           ) : (

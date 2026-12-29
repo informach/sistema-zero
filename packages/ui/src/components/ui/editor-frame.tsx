@@ -23,7 +23,13 @@ import {
   useState,
 } from 'react'
 
-export type EditorFrameToolKey = 'pensa' | 'pinta' | 'molda' | 'estudio'
+export type EditorFrameToolKey =
+  | 'pensa'
+  | 'pinta'
+  | 'molda'
+  | 'estudio'
+  | 'sonora'
+  | 'meu-computador'
 
 /** Uma ferramenta do seletor ("Ferramentas do Família"). */
 export interface EditorFrameTool {
@@ -55,6 +61,8 @@ export interface EditorFrameSave {
 }
 
 const PATHS: Record<string, string> = {
+  music: 'M9 18V5l12-3v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 15a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+  desktop: 'M3 4h18v13H3zM12 17v4M8 21h8',
   back: 'M19 12H5M11 6l-6 6 6 6',
   chev: 'm6 9 6 6 6-6',
   pencil: 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',
@@ -76,6 +84,8 @@ const PATHS: Record<string, string> = {
 }
 
 const TOOL_ICON: Record<EditorFrameToolKey, string> = {
+  sonora: 'music',
+  'meu-computador': 'desktop',
   pensa: 'bulb',
   pinta: 'palette',
   molda: 'cube',

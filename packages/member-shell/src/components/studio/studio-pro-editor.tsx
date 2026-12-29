@@ -14,6 +14,7 @@ import type {
   StudioMoldaLibraryAdapter,
   StudioPersistenceAdapter,
   StudioPintaLibraryAdapter,
+  StudioSonoraLibraryAdapter,
   StudioTaskSession,
   StudioTeamLibraryAdapter,
   StudioTheme,
@@ -54,6 +55,7 @@ interface Props {
   onError?: StudioEditorProps['onError']
   prepareProject?: () => Promise<void>
   pintaLibrary?: StudioPintaLibraryAdapter
+  sonoraLibrary?: StudioSonoraLibraryAdapter
   moldaLibrary?: StudioMoldaLibraryAdapter
   taskSession?: StudioTaskSession
   teamLibrary?: StudioTeamLibraryAdapter
@@ -124,6 +126,7 @@ function StudioProEditorSession({
   onError,
   prepareProject,
   pintaLibrary,
+  sonoraLibrary,
   moldaLibrary,
   taskSession,
   teamLibrary,
@@ -347,6 +350,7 @@ function StudioProEditorSession({
           onError={onError}
           pintaLibrary={pintaLibrary}
           moldaLibrary={moldaLibrary}
+          sonoraLibrary={sonoraLibrary}
           taskSession={taskSession}
           teamLibrary={teamLibrary}
           onEditDrawing={onEditDrawing}
