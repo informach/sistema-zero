@@ -12,10 +12,7 @@
         "aula": 10,
         "titulo": "Um programa que cria alarmes",
         "duracaoEstimadaS": 74,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "cenario": "cozinha-da-debora",
         "objetos": [
           "receita-e-celular",
@@ -190,11 +187,7 @@
         "aula": 10,
         "titulo": "Travou ou está demorando?",
         "duracaoEstimadaS": 101,
-        "elenco": [
-          "helena",
-          "andre",
-          "zappy"
-        ],
+        "elenco": ["helena", "andre", "zappy"],
         "cenario": "sala-do-andre",
         "objetos": [
           "atualizacao-do-celular",

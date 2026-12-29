@@ -12,10 +12,7 @@
         "aula": 15,
         "titulo": "A imagem do projetor na parede",
         "duracaoEstimadaS": 109,
-        "elenco": [
-          "helena",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-visionario": "debinha-visionario"
@@ -174,12 +171,7 @@
         "aula": 15,
         "titulo": "A vela da maquete: medir de novo ou usar a razão",
         "duracaoEstimadaS": 99,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
@@ -377,21 +369,14 @@
         "aula": 15,
         "titulo": "Prova ou contraexemplo: perímetro dobrado, área vezes quatro",
         "duracaoEstimadaS": 78,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
           "debinha-visionario": "debinha-visionario-escola"
         },
         "cenario": "sala-do-ensino-medio",
-        "objetos": [
-          "retangulos-na-malha",
-          "prova-em-linhas"
-        ],
+        "objetos": ["retangulos-na-malha", "prova-em-linhas"],
         "planos": [
           {
             "ancora": "Na aula de Matemática, o Dedé testou dois retângulos na malha.",

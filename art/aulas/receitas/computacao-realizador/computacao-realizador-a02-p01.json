@@ -215,10 +215,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debora"
-          ],
+          "ids": ["helena", "debora"],
           "ocultar": true,
           "firme": true
         }
@@ -243,10 +240,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debora"
-          ],
+          "ids": ["helena", "debora"],
           "ocultar": true,
           "firme": true
         }
@@ -270,10 +264,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debora"
-          ],
+          "ids": ["helena", "debora"],
           "ocultar": true,
           "firme": true
         }
@@ -298,10 +289,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debora"
-          ],
+          "ids": ["helena", "debora"],
           "ocultar": true,
           "firme": true
         }

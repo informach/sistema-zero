@@ -155,7 +155,7 @@ describe('Compras: a assinatura da família', () => {
     expect(await screen.findByText(/A primeira cobrança ainda está em análise/)).toBeTruthy()
     expect(
       screen.getByRole('link', { name: 'Preciso de ajuda com a cobrança' }).getAttribute('href'),
-    ).toBe('/ajuda')
+    ).toBe('/ajuda?canal=financeiro#falar')
     expect(screen.queryByText('Nova compra')).toBeNull()
     expect(screen.queryByRole('button', { name: 'Cancelar a renovação' })).toBeNull()
     expect(calls.every((c) => c.method === 'GET')).toBe(true)

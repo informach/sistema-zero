@@ -289,18 +289,13 @@
       },
       "compor": [
         {
-          "ids": [
-            "zappy"
-          ],
+          "ids": ["zappy"],
           "dx": -654,
           "dy": 148,
           "escala": 1
         },
         {
-          "ids": [
-            "helena",
-            "debora"
-          ],
+          "ids": ["helena", "debora"],
           "ocultar": true,
           "firme": true
         }
@@ -326,11 +321,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debora",
-            "zappy"
-          ],
+          "ids": ["helena", "debora", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -356,11 +347,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debora",
-            "zappy"
-          ],
+          "ids": ["helena", "debora", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -386,11 +373,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debora",
-            "zappy"
-          ],
+          "ids": ["helena", "debora", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -416,11 +399,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debora",
-            "zappy"
-          ],
+          "ids": ["helena", "debora", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -446,11 +425,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debora",
-            "zappy"
-          ],
+          "ids": ["helena", "debora", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -476,11 +451,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debora",
-            "zappy"
-          ],
+          "ids": ["helena", "debora", "zappy"],
           "ocultar": true,
           "firme": true
         }

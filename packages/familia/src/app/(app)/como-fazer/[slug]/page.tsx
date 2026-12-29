@@ -122,9 +122,14 @@ export default async function AdultHelpTutorialPage({
           <aside className="sz-card flex flex-col gap-3 p-6">
             <h2 className="sz-h4">Ainda com dúvida?</h2>
             <p className="m-0 text-xs">
-              Dentro da aula, use <strong>Preciso de ajuda</strong>. A equipe responde nos Recados.
+              Sobre o conteúdo da aula, use <strong>Preciso de ajuda</strong> na própria aula e
+              acompanhe a resposta em{' '}
+              <Link href="/recados" className="sz-link">
+                Recados
+              </Link>
+              . Para problemas com a plataforma, abra um chamado.
             </p>
-            <Link href="/ajuda#atendimento" prefetch={false} className="sz-btn-quiet">
+            <Link href="/ajuda#falar" prefetch={false} className="sz-btn-quiet">
               Falar com a equipe
             </Link>
           </aside>

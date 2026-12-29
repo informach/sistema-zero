@@ -12,21 +12,13 @@
         "aula": 22,
         "titulo": "Latas na prateleira",
         "duracaoEstimadaS": 119,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "latas-de-tinta",
-          "prateleira",
-          "notacao-da-divisao",
-          "quadro-de-decisao"
-        ],
+        "objetos": ["latas-de-tinta", "prateleira", "notacao-da-divisao", "quadro-de-decisao"],
         "planos": [
           {
             "ancora": "Chegaram cento e trinta e oito latas de tinta na loja.",
@@ -174,11 +166,7 @@
         "aula": 22,
         "titulo": "O dia da semana do boleto",
         "duracaoEstimadaS": 104,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -350,20 +338,13 @@
         "aula": 22,
         "titulo": "Conferir a solução: o rodízio do café",
         "duracaoEstimadaS": 91,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "debora": "debora-trabalho"
         },
         "cenario": "escritorio-da-debora",
-        "objetos": [
-          "lista-do-rodizio",
-          "fila-dos-dias",
-          "solucao-em-linhas"
-        ],
+        "objetos": ["lista-do-rodizio", "fila-dos-dias", "solucao-em-linhas"],
         "planos": [
           {
             "ancora": "No escritório, quatro colegas fazem o café em rodízio, um dia útil cada, na ordem da lista, e a Débora é a quarta.",

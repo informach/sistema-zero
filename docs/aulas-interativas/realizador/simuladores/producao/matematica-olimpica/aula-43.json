@@ -12,10 +12,7 @@
         "aula": 43,
         "titulo": "A origem que facilita a conta",
         "duracaoEstimadaS": 118,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre"
@@ -205,11 +202,7 @@
         "aula": 43,
         "titulo": "A planta que dobrou",
         "duracaoEstimadaS": 134,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -405,11 +398,7 @@
         "aula": 43,
         "titulo": "Conferir a solução: a fórmula com a origem no lugar errado",
         "duracaoEstimadaS": 90,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",

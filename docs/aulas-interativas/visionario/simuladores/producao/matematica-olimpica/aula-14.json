@@ -12,10 +12,7 @@
         "aula": 14,
         "titulo": "O tablado de oito lados",
         "duracaoEstimadaS": 106,
-        "elenco": [
-          "helena",
-          "dede-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario"
@@ -173,11 +170,7 @@
         "aula": 14,
         "titulo": "Um lado a mais",
         "duracaoEstimadaS": 115,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
@@ -351,22 +344,14 @@
         "aula": 14,
         "titulo": "Prova ou contraexemplo: todo polígono regular ladrilha?",
         "duracaoEstimadaS": 88,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
           "debinha-visionario": "debinha-visionario-escola"
         },
         "cenario": "feira-de-ciencias-visionario",
-        "objetos": [
-          "pecas-de-mosaico",
-          "prova-em-linhas",
-          "ponto-do-piso"
-        ],
+        "objetos": ["pecas-de-mosaico", "prova-em-linhas", "ponto-do-piso"],
         "planos": [
           {
             "ancora": "Na feira de ciências, a Debinha monta um piso de mosaico só com peças regulares iguais.",

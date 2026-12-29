@@ -12,10 +12,7 @@
         "aula": 28,
         "titulo": "A bancada de cinco cantos",
         "duracaoEstimadaS": 115,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
@@ -191,11 +188,7 @@
         "aula": 28,
         "titulo": "Um ponto no meio ou um canto só",
         "duracaoEstimadaS": 122,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -379,22 +372,14 @@
         "aula": 28,
         "titulo": "Conferir a solução: o corte da peça de cinco lados",
         "duracaoEstimadaS": 93,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
           "debora": "debora"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "peca-de-granito",
-          "serra-de-bancada",
-          "solucao-em-linhas"
-        ],
+        "objetos": ["peca-de-granito", "serra-de-bancada", "solucao-em-linhas"],
         "planos": [
           {
             "ancora": "Na loja, o André vai cortar uma peça de granito de cinco lados para um nicho.",

@@ -12,10 +12,7 @@
         "aula": 40,
         "titulo": "O resto sem dividir",
         "duracaoEstimadaS": 111,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre"
@@ -168,23 +165,14 @@
         "aula": 40,
         "titulo": "Trocar x ou dividir",
         "duracaoEstimadaS": 100,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora"
         },
         "cenario": "mesa-de-estudo",
-        "objetos": [
-          "divisao-pela-chave",
-          "valor-em-dois",
-          "cartao-do-plano",
-          "tabela-do-divisor"
-        ],
+        "objetos": ["divisao-pela-chave", "valor-em-dois", "cartao-do-plano", "tabela-do-divisor"],
         "planos": [
           {
             "ancora": "Na mesa de estudo, a Débora e o André fazem a mesma questão: o resto de x ao cubo mais dois x mais três por x menos dois.",
@@ -343,22 +331,14 @@
         "aula": 40,
         "titulo": "Conferir a solução: duas fórmulas na planilha",
         "duracaoEstimadaS": 100,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora-trabalho"
         },
         "cenario": "escritorio-da-debora",
-        "objetos": [
-          "planilha-com-duas-formulas",
-          "solucao-em-linhas",
-          "tabela-de-valores"
-        ],
+        "objetos": ["planilha-com-duas-formulas", "solucao-em-linhas", "tabela-de-valores"],
         "planos": [
           {
             "ancora": "No escritório, a Débora quer trocar uma fórmula antiga da planilha por uma nova.",

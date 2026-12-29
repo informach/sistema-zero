@@ -12,11 +12,7 @@
         "aula": 42,
         "titulo": "Camadas que fecham quadrados",
         "duracaoEstimadaS": 127,
-        "elenco": [
-          "helena",
-          "andre",
-          "zappy"
-        ],
+        "elenco": ["helena", "andre", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
@@ -213,11 +209,7 @@
         "aula": 42,
         "titulo": "Muitos casos ou base e passo",
         "duracaoEstimadaS": 105,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -388,21 +380,14 @@
         "aula": 42,
         "titulo": "Conferir a solução: a fórmula dos primos",
         "duracaoEstimadaS": 92,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora"
         },
         "cenario": "apartamento-da-debora",
-        "objetos": [
-          "planilha-de-primos",
-          "solucao-em-linhas"
-        ],
+        "objetos": ["planilha-de-primos", "solucao-em-linhas"],
         "planos": [
           {
             "ancora": "Num desafio do cursinho, a Débora testa a fórmula n ao quadrado menos n mais quarenta e um, para ver se ela sempre dá um número primo.",

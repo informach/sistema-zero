@@ -12,11 +12,7 @@
         "aula": 15,
         "titulo": "Uma bateria para a viagem",
         "duracaoEstimadaS": 64,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "cenario": "onibus-da-viagem",
         "objetos": [
           "bateria-portatil",
@@ -193,11 +189,7 @@
         "aula": 15,
         "titulo": "Sua entrega ao conselho",
         "duracaoEstimadaS": 95,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "cenario": "sala-de-projetos",
         "objetos": [
           "painel-do-dede",

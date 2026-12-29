@@ -11,10 +11,7 @@
         "clipe": "olitef-realizador-fundamentos-a02-p01",
         "aula": 2,
         "duracaoEstimadaS": 115,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "cenario": "apartamento-andre",
         "objetos": [
           "caixas-mudanca",
@@ -138,10 +135,7 @@
         "clipe": "olitef-realizador-fundamentos-a02-p02",
         "aula": 2,
         "duracaoEstimadaS": 137,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "cenario": "escrivaninha-andre",
         "objetos": [
           "orcamento-mes",

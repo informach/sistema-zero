@@ -308,6 +308,7 @@
       box-shadow: 0 0 0 7px var(--kz-branco);
     }
     .kz-eu-faisca__nome {
+      flex-wrap: wrap;
       justify-content: center;
       gap: 0.875rem;
       min-height: 3.5rem;
@@ -779,6 +780,9 @@
   }
   .kz-dias-parte > :is(.kz-linha, .kz-dias, .kz-quantos) {
     width: 100%;
+  }
+  .kz-dias-parte .kz-linha:has(> #protetor-de-dias) {
+    flex-wrap: wrap;
   }
   .kz-dias-parte > .kz-linha > .kz-ladrilho {
     --kz-lado: calc(var(--fx-ladrilho) * 1.2);
@@ -2329,5 +2333,54 @@
       --kz-lado: 3rem;
       border-radius: 0.875rem;
     }
+  }
+}
+
+/* No celular estreito, quatro ou seis categorias formam pares de botões.
+   Assim os nomes longos, como Acabamentos, cabem sem diminuir a letra. */
+@container kz-montar (width < 23rem) {
+  .kz-montar .kz-familias:not([data-grandes]):has(> :nth-child(4)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    &:has(> :is(:nth-child(4), :nth-child(6)):last-child) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+/* Os controles ampliados conservam o tamanho de toque. O texto de Pronto
+   tem prioridade sobre o visto quando não há espaço ao lado de Desfazer. */
+@container kz-montar (width < 27rem) {
+  [data-sz-large-controls="true"] .kz-montar .kz-editor__fim > .kz-botao:last-child {
+    padding-inline: 0.35em;
+    gap: 0.25em;
+  }
+}
+@container kz-montar (width < 23rem) {
+  [data-band="faisca"] .kz-montar .kz-editor__fim > .kz-botao:last-child {
+    padding-inline: 0.35em;
+    gap: 0.25em;
+  }
+  [data-band="faisca"][data-sz-large-controls="true"]
+    .kz-montar
+    .kz-editor__fim
+    > .kz-botao:last-child
+    > svg {
+    display: none;
+  }
+}
+
+/* A cena cabe acima da lista quando há altura para tocar as peças.
+   Com o celular deitado ela acompanha a rolagem da mesa. */
+@media (height < 32rem) {
+  @container kz-montar (width < 56rem) {
+    .kz-montar .kz-montar__palco {
+      position: relative;
+      top: auto;
+    }
+  }
+}
+@media (width < 23rem) {
+  .kz-ferramentas__alto > .kz-ver.kz-botao,
+  .kz-eu .kz-eu__nome .kz-botao--grande {
+    padding-inline: 0.5em;
   }
 }

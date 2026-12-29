@@ -12,10 +12,7 @@
         "aula": 2,
         "titulo": "A posição pelo resto",
         "duracaoEstimadaS": 119,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "debora": "debora-trabalho"
@@ -192,11 +189,7 @@
         "aula": 2,
         "titulo": "Quando a sobra é zero",
         "duracaoEstimadaS": 108,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -368,22 +361,14 @@
         "aula": 2,
         "titulo": "Conferir a solução: o dia do aluguel",
         "duracaoEstimadaS": 89,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora"
         },
         "cenario": "apartamento-da-debora",
-        "objetos": [
-          "calendario-do-ano",
-          "solucao-em-linhas",
-          "conta-do-resto"
-        ],
+        "objetos": ["calendario-do-ano", "solucao-em-linhas", "conta-do-resto"],
         "planos": [
           {
             "ancora": "A Débora quer saber em que dia da semana cai o aluguel de dez de maio, para não deixar o pagamento para o fim de semana.",

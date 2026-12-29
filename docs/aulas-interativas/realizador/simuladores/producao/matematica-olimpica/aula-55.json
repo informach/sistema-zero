@@ -12,11 +12,7 @@
         "aula": 55,
         "titulo": "O salão que o atalho não cobria",
         "duracaoEstimadaS": 130,
-        "elenco": [
-          "helena",
-          "andre",
-          "zappy"
-        ],
+        "elenco": ["helena", "andre", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
@@ -202,11 +198,7 @@
         "aula": 55,
         "titulo": "A conta armada e as quatro áreas",
         "duracaoEstimadaS": 101,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",

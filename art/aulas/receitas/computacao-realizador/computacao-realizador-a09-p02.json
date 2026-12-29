@@ -295,11 +295,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debora",
-            "zappy"
-          ],
+          "ids": ["helena", "debora", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -325,18 +321,13 @@
       },
       "compor": [
         {
-          "ids": [
-            "zappy"
-          ],
+          "ids": ["zappy"],
           "dx": -654,
           "dy": 148,
           "escala": 1
         },
         {
-          "ids": [
-            "helena",
-            "debora"
-          ],
+          "ids": ["helena", "debora"],
           "ocultar": true,
           "firme": true
         }
@@ -362,11 +353,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debora",
-            "zappy"
-          ],
+          "ids": ["helena", "debora", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -391,11 +378,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debora",
-            "zappy"
-          ],
+          "ids": ["helena", "debora", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -420,11 +403,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debora",
-            "zappy"
-          ],
+          "ids": ["helena", "debora", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -448,11 +427,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debora",
-            "zappy"
-          ],
+          "ids": ["helena", "debora", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -477,11 +452,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debora",
-            "zappy"
-          ],
+          "ids": ["helena", "debora", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -533,23 +504,6 @@
   },
   "tratamentoVoz": {
     "sha256": "dce26f9f1d47ae7f345f85c84d610443505484eb7e86b2e0a441898d7aac5e5e",
-    "tempos": [
-      [
-        30.32,
-        30.32
-      ],
-      [
-        30.62,
-        30.87
-      ],
-      [
-        30.65,
-        31.24
-      ],
-      [
-        31.35,
-        31.35
-      ]
-    ]
+    "tempos": [[30.32, 30.32], [30.62, 30.87], [30.65, 31.24], [31.35, 31.35]]
   }
 }

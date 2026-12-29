@@ -12,10 +12,7 @@
         "aula": 50,
         "titulo": "A caixa térmica da bicicleta",
         "duracaoEstimadaS": 105,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre"
@@ -186,11 +183,7 @@
         "aula": 50,
         "titulo": "O galão do escritório",
         "duracaoEstimadaS": 110,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",

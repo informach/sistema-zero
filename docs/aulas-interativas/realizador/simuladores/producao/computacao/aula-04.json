@@ -12,9 +12,7 @@
         "aula": 4,
         "titulo": "Quantos pagaram de verdade?",
         "duracaoEstimadaS": 68,
-        "elenco": [
-          "helena"
-        ],
+        "elenco": ["helena"],
         "cenario": "campinho-do-bairro",
         "objetos": [
           "vaquinha-no-grupo",
@@ -182,10 +180,7 @@
         "aula": 4,
         "titulo": "A linha certa",
         "duracaoEstimadaS": 87,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "cenario": "cozinha-das-marmitas",
         "objetos": [
           "planilha-de-clientes",

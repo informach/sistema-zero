@@ -12,10 +12,7 @@
         "aula": 11,
         "titulo": "Avisos fora de hora",
         "duracaoEstimadaS": 69,
-        "elenco": [
-          "helena",
-          "dede-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario"],
         "cenario": "quarto-do-dede",
         "objetos": [
           "livraria",
@@ -204,10 +201,7 @@
         "aula": 11,
         "titulo": "Um turno redesenhado",
         "duracaoEstimadaS": 68,
-        "elenco": [
-          "helena",
-          "dede-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario"],
         "cenario": "livraria",
         "objetos": [
           "pedido-de-reposicao",

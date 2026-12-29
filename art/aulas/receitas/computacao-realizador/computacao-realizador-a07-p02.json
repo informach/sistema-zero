@@ -236,10 +236,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debora"
-          ],
+          "ids": ["helena", "debora"],
           "ocultar": true,
           "firme": true
         }
@@ -265,17 +262,13 @@
       },
       "compor": [
         {
-          "ids": [
-            "debora"
-          ],
+          "ids": ["debora"],
           "dx": -718.0,
           "dy": -127.0,
           "escala": 1.0
         },
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "ocultar": true,
           "firme": true
         }
@@ -301,10 +294,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debora"
-          ],
+          "ids": ["helena", "debora"],
           "ocultar": true,
           "firme": true
         }
@@ -330,10 +320,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debora"
-          ],
+          "ids": ["helena", "debora"],
           "ocultar": true,
           "firme": true
         }
@@ -358,10 +345,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debora"
-          ],
+          "ids": ["helena", "debora"],
           "ocultar": true,
           "firme": true
         }
@@ -386,10 +370,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debora"
-          ],
+          "ids": ["helena", "debora"],
           "ocultar": true,
           "firme": true
         }
@@ -451,34 +432,13 @@
   "tratamentoVoz": {
     "sha256": "c5fea42ee037332a8713f192639f5c1e4479435ffb9e24193537aeb6636cf220",
     "tempos": [
-      [
-        44.49,
-        44.49
-      ],
-      [
-        44.96,
-        45
-      ],
-      [
-        45.108,
-        45.55
-      ],
-      [
-        45.256,
-        45.94
-      ],
-      [
-        45.33,
-        46.03
-      ],
-      [
-        45.86,
-        46.04
-      ],
-      [
-        46.43,
-        46.43
-      ]
+      [44.49, 44.49],
+      [44.96, 45],
+      [45.108, 45.55],
+      [45.256, 45.94],
+      [45.33, 46.03],
+      [45.86, 46.04],
+      [46.43, 46.43]
     ]
   }
 }

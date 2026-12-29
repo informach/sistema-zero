@@ -214,10 +214,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "andre"
-          ],
+          "ids": ["helena", "andre"],
           "ocultar": true,
           "firme": true
         }
@@ -241,10 +238,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "andre"
-          ],
+          "ids": ["helena", "andre"],
           "ocultar": true,
           "firme": true
         }

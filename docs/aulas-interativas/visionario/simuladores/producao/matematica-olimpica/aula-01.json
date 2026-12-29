@@ -12,11 +12,7 @@
         "aula": 1,
         "titulo": "Uma regra para quaisquer cartas",
         "duracaoEstimadaS": 146,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario"
@@ -264,11 +260,7 @@
         "aula": 1,
         "titulo": "A carta que aumenta um",
         "duracaoEstimadaS": 95,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
@@ -451,23 +443,14 @@
         "aula": 1,
         "titulo": "Prova ou contraexemplo: o maior número par",
         "duracaoEstimadaS": 89,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
           "debinha-visionario": "debinha-visionario"
         },
         "cenario": "bancada-de-projeto",
-        "objetos": [
-          "cedula-da-eleicao",
-          "carta-de-algarismo",
-          "prova-em-linhas",
-          "numeral-grande"
-        ],
+        "objetos": ["cedula-da-eleicao", "carta-de-algarismo", "prova-em-linhas", "numeral-grande"],
         "planos": [
           {
             "ancora": "Na eleição do grêmio, cada chapa escolhe o número da cédula.",

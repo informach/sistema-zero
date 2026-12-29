@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { CreatorToolPreference } from '@sistemazero/core/creator-tools'
 import { SERVER_BLOCK_CATALOG } from '@sistemazero/studio/server-catalog'
-import { studioPresentationForTier } from '../src/lib/studio-presentation'
+import { autoRunInStudio, studioPresentationForTier } from '../src/lib/studio-presentation'
 import { studioTierCoversRemix } from '../src/lib/studio-tier'
 import { studioTierFromTools } from '../src/server/studio-unlocks'
 import { learnerToolsFixture, staffToolsFixture } from './fixtures/learner-tools'
@@ -122,4 +122,13 @@ test('Realizador é o Estúdio original: sem recorte da faixa (18/12/2026)', () 
   const tier = tierFor('realizador', ['game-2d', 'game-3d', 'game-2d-advanced'])
   expect(studioPresentationForTier(tier)).toBeUndefined()
   expect(studioPresentationForTier(tier, { detail: 'expanded' } as never)).toBeUndefined()
+})
+
+test('a prévia da equipe aguarda as quatro telas em vez de rodar mp.* no player individual', () => {
+  const game = { installedExtensions: [{ id: 'game-2d' }, { id: 'multiplayer' }] }
+  expect(autoRunInStudio(true, game)).toBe(false)
+  expect(autoRunInStudio(true, { ...game, programmingLanguage: 'javascript' })).toBe(false)
+  expect(autoRunInStudio(false, game)).toBe(true)
+  expect(autoRunInStudio(true, { installedExtensions: [{ id: 'world-3d' }] })).toBe(true)
+  expect(autoRunInStudio(true, { ...game, programmingLanguage: 'python' })).toBe(true)
 })

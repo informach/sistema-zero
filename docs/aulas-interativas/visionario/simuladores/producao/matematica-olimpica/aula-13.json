@@ -12,11 +12,7 @@
         "aula": 13,
         "titulo": "Camisetas de quatro tamanhos",
         "duracaoEstimadaS": 109,
-        "elenco": [
-          "helena",
-          "debinha-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "debinha-visionario", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-visionario": "debinha-visionario"
@@ -211,11 +207,7 @@
         "aula": 13,
         "titulo": "Aniversários: a lista ou o pior caso",
         "duracaoEstimadaS": 80,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
@@ -358,22 +350,14 @@
         "aula": 13,
         "titulo": "Prova ou contraexemplo: duplas que somam doze",
         "duracaoEstimadaS": 81,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
           "debinha-visionario": "debinha-visionario"
         },
         "cenario": "bancada-de-projeto",
-        "objetos": [
-          "cartoes-de-um-a-onze",
-          "prova-em-linhas",
-          "duplas-em-caixas"
-        ],
+        "objetos": ["cartoes-de-um-a-onze", "prova-em-linhas", "duplas-em-caixas"],
         "planos": [
           {
             "ancora": "Para o treino da olimpíada, o Dedé tem onze cartões, numerados de um a onze.",

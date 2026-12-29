@@ -12,9 +12,7 @@
         "aula": 8,
         "titulo": "O momento mais cheio",
         "duracaoEstimadaS": 67,
-        "elenco": [
-          "helena"
-        ],
+        "elenco": ["helena"],
         "cenario": "restaurante-por-quilo",
         "objetos": [
           "restaurante-por-quilo",
@@ -216,9 +214,7 @@
         "aula": 8,
         "titulo": "O mesmo total, outra fila",
         "duracaoEstimadaS": 101,
-        "elenco": [
-          "helena"
-        ],
+        "elenco": ["helena"],
         "cenario": "loterica",
         "objetos": [
           "loterica",

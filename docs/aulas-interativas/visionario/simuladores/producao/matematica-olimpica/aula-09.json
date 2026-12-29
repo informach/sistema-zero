@@ -12,10 +12,7 @@
         "aula": 9,
         "titulo": "Os jeitos de subir a escada",
         "duracaoEstimadaS": 97,
-        "elenco": [
-          "helena",
-          "dede-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola"
@@ -156,11 +153,7 @@
         "aula": 9,
         "titulo": "O peso de cada começo",
         "duracaoEstimadaS": 119,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
@@ -339,22 +332,14 @@
         "aula": 9,
         "titulo": "Prova ou contraexemplo: um par a cada três",
         "duracaoEstimadaS": 101,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
           "debinha-visionario": "debinha-visionario-escola"
         },
         "cenario": "sala-do-ensino-medio",
-        "objetos": [
-          "quadro-branco",
-          "prova-em-linhas",
-          "paridade-dos-termos"
-        ],
+        "objetos": ["quadro-branco", "prova-em-linhas", "paridade-dos-termos"],
         "planos": [
           {
             "ancora": "No clube de olimpíada, a Debinha estuda a paridade das sequências em que cada termo é a soma dos dois anteriores.",

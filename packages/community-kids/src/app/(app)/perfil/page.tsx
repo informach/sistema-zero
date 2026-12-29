@@ -19,7 +19,7 @@ import { DiarioCurto } from '@/components/kids/espaco/diario'
 import { FogoNaFaisca } from '@/components/kids/espaco/dias'
 import { DoMeuJeitoNaFaisca } from '@/components/kids/espaco/do-meu-jeito'
 import { MinhasFaixas } from '@/components/kids/espaco/faixas'
-import { Percurso } from '@/components/kids/espaco/percurso'
+import { type NumerosDoPercurso, Percurso } from '@/components/kids/espaco/percurso'
 import { Portas } from '@/components/kids/espaco/portas'
 import { QuemEuSou, QuemEuSouNaFaisca } from '@/components/kids/espaco/quem-eu-sou'
 import { FocusRefresh } from '@/components/kids/focus-refresh'
@@ -63,10 +63,8 @@ async function dadosDaFaixa() {
   const naFaisca = faixa === 'faisca'
   const comPercurso = desde(faixa, 'construtor')
   const leitura = naFaisca ? lerBlocosDoPerfil() : null
-  const [ligaLida, trilhas] = await Promise.all([
-    naFaisca ? null : getLeagueReadonly().catch(() => null),
-    naFaisca || comPercurso ? bandTracksReadonly().catch(() => null) : null,
-  ])
+  const trilhas = naFaisca || comPercurso ? bandTracksReadonly().catch(() => null) : null
+  const ligaLida = naFaisca ? null : await getLeagueReadonly().catch(() => null)
   return { faixa, naFaisca, comPercurso, leitura, ligaLida, trilhas }
 }
 
@@ -135,7 +133,8 @@ export default async function MeuEspacoPage() {
   )
 
   if (naFaisca) {
-    const cursos = cursosDasTrilhas(trilhas)
+    // Uma só leitura. Nem o nome e o retrato nem as gavetas esperam pelo percurso.
+    const cursos = Promise.resolve(trilhas).then(cursosDasTrilhas)
     const somenteLeitura = isReadonlyImpersonation(session)
     return (
       <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
@@ -144,17 +143,24 @@ export default async function MeuEspacoPage() {
         <QuemEuSouNaFaisca
           {...pessoa}
           moedas={moedas}
-          estrelas={estrelasAcesas(
-            cursos.map(({ lessons }) => ({
-              concluidas: lessons?.done ?? 0,
-              total: lessons?.total ?? 0,
-            })),
+          estrelas={cursos.then((lista) =>
+            estrelasAcesas(
+              lista.map(({ lessons }) => ({
+                concluidas: lessons?.done ?? 0,
+                total: lessons?.total ?? 0,
+              })),
+            ),
           )}
         />
-        {cursos.length && !cursos.some((curso) => curso.done) ? <PrimeiroAdesivo /> : null}
-        <Adesivos cursos={cursos} />
+        <Suspense fallback={<div aria-hidden className="min-h-48" />}>
+          <AdesivosDaTrilha leitura={cursos} />
+        </Suspense>
         {gamification ? <ConquistasNaFaisca medalhas={medalhas} comDias={comDias} /> : null}
-        {trilhas ? <MinhasFaixas faixas={minhasFaixas(trilhas, catalogo)} /> : null}
+        {trilhas ? (
+          <Suspense fallback={null}>
+            <FaixasDaTrilha leitura={trilhas} catalogo={catalogo} />
+          </Suspense>
+        ) : null}
         <nav aria-label="As partes do meu espaço">
           <Grade colunas={2}>
             <li>
@@ -229,17 +235,19 @@ export default async function MeuEspacoPage() {
         }
       />
       {comecando ? <PrimeiraConquista acao="Vamos!" /> : null}
-      {comPercurso && gamification && !comecando ? (
-        <Percurso
-          dias={
-            comDias
-              ? { atual: gamification.streak.current, recorde: gamification.streak.best }
-              : null
-          }
-          xp={gamification.xp}
-          moedas={moedas}
-          trilhas={trilhas ? completedTracks(trilhas).map(({ name }) => name) : null}
-        />
+      {comPercurso && gamification && !comecando && trilhas ? (
+        <Suspense fallback={<div aria-hidden className="min-h-32" />}>
+          <PercursoDaTrilha
+            dias={
+              comDias
+                ? { atual: gamification.streak.current, recorde: gamification.streak.best }
+                : null
+            }
+            xp={gamification.xp}
+            moedas={moedas}
+            leitura={trilhas}
+          />
+        </Suspense>
       ) : null}
       <Portas
         hrefDasCriacoes={faixa === 'explorador' ? '/criar/acervo' : '/criar#acervo'}
@@ -325,4 +333,44 @@ function fraseDaPosicao({
   if (naLiga > 0) return `${naLiga}º lugar`
   if (noMes > 0) return `${noMes}º no mês`
   return comecando ? 'Começa na primeira aula' : 'Veja a sua semana'
+}
+
+type LeituraDasTrilhas = ReturnType<typeof bandTracksReadonly>
+
+async function AdesivosDaTrilha({
+  leitura,
+}: {
+  leitura: Promise<ReturnType<typeof cursosDasTrilhas>>
+}) {
+  const cursos = await leitura
+  return (
+    <>
+      {cursos.length && !cursos.some((curso) => curso.done) ? <PrimeiroAdesivo /> : null}
+      <Adesivos cursos={cursos} />
+    </>
+  )
+}
+
+async function FaixasDaTrilha({
+  leitura,
+  catalogo,
+}: {
+  leitura: LeituraDasTrilhas
+  catalogo: Parameters<typeof minhasFaixas>[1]
+}) {
+  const trilhas = await leitura
+  return trilhas ? <MinhasFaixas faixas={minhasFaixas(trilhas, catalogo)} /> : null
+}
+
+async function PercursoDaTrilha({
+  leitura,
+  ...props
+}: Omit<NumerosDoPercurso, 'trilhas'> & { leitura: LeituraDasTrilhas }) {
+  const trilhas = await leitura
+  return (
+    <Percurso
+      {...props}
+      trilhas={trilhas ? completedTracks(trilhas).map(({ name }) => name) : null}
+    />
+  )
 }

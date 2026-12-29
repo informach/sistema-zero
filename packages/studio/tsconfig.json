@@ -32,6 +32,7 @@
     "e2e-runtime",
     "e2e-python-editor",
     "e2e-pro-full",
+    "e2e-staging",
     "scripts/project-migrations",
     "scripts/build-python-runtime.ts",
     "scripts/serve-pinta-integration-e2e.ts",

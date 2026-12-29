@@ -5,6 +5,7 @@ import {
   type LearningDeliveryActor,
   LearningDeliveryActorSchema,
 } from '@sistemazero/core/learning-identity'
+import { parentRankingShown } from '@sistemazero/core/parent-controls'
 import type { CourseAudience } from '../../domain/course/course'
 import { ContentNotFoundError } from '../../domain/course/course.errors'
 import type { CourseSession } from '../../domain/course/course-distribution'
@@ -176,6 +177,17 @@ export class NativeOwnGamificationService {
     // A coorte pendente não invalida a identidade, o histórico ou a Jornada já qualificados.
     // Nenhuma posição é inventada e nenhum leitor de ranking antigo é acionado.
     if (!withRanking) return view
+    // Não monte a coorte para uma posição que esta tela já sabe que deve ocultar.
+    // Com faixa incerta, mantenha a leitura independente do ranking e suas verificações.
+    if (
+      context.identity.kind === 'learner_profile' &&
+      stored.parentControls &&
+      (stored.parentControls.ranking === false ||
+        (reading.ageBand !== null &&
+          !reading.view.stale &&
+          !parentRankingShown(stored.parentControls, reading.ageBand)))
+    )
+      return view
     if (!this.deps.ranking) return { ...view, rankingUnavailable: true as const }
     const rankingDeadline = Date.parse(context.validUntil) - BAND_WINDOW_MARGIN_MS
     const rankingRemainingMs = rankingDeadline - context.assertCurrent()

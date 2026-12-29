@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+import { comApoiosAmpliados } from './fixtures/medir-apoios.mjs'
 import { conferirAtalho } from './fixtures/medir-atalho.mjs'
 
 /**
@@ -556,6 +557,17 @@ await runKidsComponentBrowser(
                 page.locator('.kz-aula-reproduzir').boundingBox(),
                 page.locator('.kz-aula-reproduzir__icone').boundingBox(),
               ])
+              if (altura < 480) {
+                await comApoiosAmpliados(page, async () => {
+                  const tocar = page.locator('.kz-aula-reproduzir__icone')
+                  const barra = page.locator('.sz-lesson-nav-immersive')
+                  const botao = await tocar.boundingBox()
+                  const pe = await barra.boundingBox()
+                  assert.ok(botao.y + botao.height <= pe.y, 'A barra encobre o vídeo')
+                  await barra.scrollIntoViewIfNeeded()
+                  await peDaAula.locator('.sz-lesson-nav-help').click({ trial: true })
+                })
+              }
               if (largura === 1440 || largura === 834 || largura === 390) {
                 const margem = largura === 1440 ? 60 : largura === 834 ? 28 : 16
                 const especial = pequena && largura === 1440
@@ -642,6 +654,28 @@ await runKidsComponentBrowser(
               const voz = janela.locator('[data-sz-voice-input]')
               if (comVoz) await voz.waitFor()
               else assert.equal(await voz.count(), 0)
+              if (faixa === 'faisca' && largura < 368) {
+                const conferirFiguras = async () => {
+                  await page.evaluate(() => document.fonts.ready)
+                  const figuras = janela.locator('.kz-ajuda__figuras .kz-escolha')
+                  assert.equal(await figuras.count(), 3)
+                  for (const figura of await figuras.all()) {
+                    assert.ok(
+                      await figura.evaluate((cartao) => {
+                        const largura =
+                          cartao.clientWidth -
+                          2 * parseFloat(getComputedStyle(cartao).paddingInlineStart)
+                        return Array.from(cartao.children).every(
+                          (filho) => filho.getBoundingClientRect().width <= largura + 1,
+                        )
+                      }),
+                      'A figura e o texto devem caber entre as margens do cartão de ajuda',
+                    )
+                  }
+                }
+                await conferirFiguras()
+                await comApoiosAmpliados(page, conferirFiguras)
+              }
               if (faixa === 'faisca' || faixa === 'explorador') {
                 await janela.locator('.kz-escolha').nth(1).click()
               } else {
@@ -995,6 +1029,28 @@ await runKidsComponentBrowser(
               // Na aula o pé e a resposta ficam presos à janela, como a criança vê.
               fullPage: !['aula', 'lista', 'retomada'].includes(tela),
             })
+          if (nome === 'AulaGaveta' && faixa !== 'faisca') {
+            const painel = page.getByRole('dialog', { name: 'Aulas do curso' })
+            await painel.waitFor()
+            const focoNaLista = () => painel.evaluate((el) => el.contains(document.activeElement))
+            assert.ok(await focoNaLista(), 'o foco deve entrar na lista de aulas')
+            await page.keyboard.press('Shift+Tab')
+            assert.ok(await focoNaLista(), 'Shift+Tab saiu da lista de aulas')
+            await page.keyboard.press('Tab')
+            assert.ok(await focoNaLista(), 'Tab saiu da lista de aulas')
+            const avaliar = painel.getByRole('button', { name: 'Avalie este curso' })
+            await avaliar.click()
+            const avaliacao = page.locator('dialog[open]')
+            await avaliacao.waitFor()
+            await page.keyboard.press('Escape')
+            await avaliacao.waitFor({ state: 'hidden' })
+            assert.ok(await focoNaLista(), 'ao fechar a avaliação, o foco deve voltar à lista')
+            await page.keyboard.press('Escape')
+            await painel.waitFor({ state: 'hidden' })
+            await page.waitForFunction(
+              () => document.activeElement?.getAttribute('aria-controls') === 'kids-lesson-outline',
+            )
+          }
           if (nome === 'Avaliar') {
             try {
               await avaliarCurso(page, faixa, (passo) =>
@@ -1027,6 +1083,7 @@ await runKidsComponentBrowser(
           const page = await novaPagina()
           try {
             page.setDefaultTimeout(8000)
+            page.setDefaultNavigationTimeout(30000)
             await conferir(page, faixa, roteiros.slice(i, i + porPagina))
           } finally {
             await page.context().close()

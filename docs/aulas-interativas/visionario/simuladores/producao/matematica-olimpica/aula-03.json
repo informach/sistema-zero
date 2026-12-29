@@ -12,10 +12,7 @@
         "aula": 3,
         "titulo": "O cronograma que se repete",
         "duracaoEstimadaS": 109,
-        "elenco": [
-          "helena",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-visionario": "debinha-visionario"
@@ -186,12 +183,7 @@
         "aula": 3,
         "titulo": "O passo quarenta e quatro",
         "duracaoEstimadaS": 99,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
@@ -405,22 +397,14 @@
         "aula": 3,
         "titulo": "Prova ou contraexemplo: o aniversário que anda um dia",
         "duracaoEstimadaS": 94,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
           "debinha-visionario": "debinha-visionario-escola"
         },
         "cenario": "sala-do-ensino-medio",
-        "objetos": [
-          "calendario-do-ano",
-          "prova-em-linhas",
-          "conta-do-resto"
-        ],
+        "objetos": ["calendario-do-ano", "prova-em-linhas", "conta-do-resto"],
         "planos": [
           {
             "ancora": "O aniversário do Dedé caiu numa quarta-feira este ano.",

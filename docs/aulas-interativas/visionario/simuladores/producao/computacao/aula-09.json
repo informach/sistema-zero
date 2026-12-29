@@ -12,11 +12,7 @@
         "aula": 9,
         "titulo": "Dois modos de decidir",
         "duracaoEstimadaS": 68,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "zappy"],
         "cenario": "quarto-do-dede",
         "objetos": [
           "canal-do-dede",
@@ -285,11 +281,7 @@
         "aula": 9,
         "titulo": "O placar por grupo",
         "duracaoEstimadaS": 104,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "cenario": "sala-de-projetos",
         "objetos": [
           "teste-do-classificador",

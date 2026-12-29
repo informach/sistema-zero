@@ -12,11 +12,7 @@
         "aula": 16,
         "titulo": "O mastro da rádio",
         "duracaoEstimadaS": 116,
-        "elenco": [
-          "helena",
-          "debinha-visionario",
-          "dede-visionario"
-        ],
+        "elenco": ["helena", "debinha-visionario", "dede-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-visionario": "debinha-visionario-escola",
@@ -210,11 +206,7 @@
         "aula": 16,
         "titulo": "Tirar os quadrados ou fatorar a diferença",
         "duracaoEstimadaS": 106,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
@@ -381,23 +373,14 @@
         "aula": 16,
         "titulo": "Prova ou contraexemplo: o terceiro lado do suporte",
         "duracaoEstimadaS": 90,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
           "debinha-visionario": "debinha-visionario-escola"
         },
         "cenario": "bancada-de-projeto",
-        "objetos": [
-          "barras",
-          "prateleira",
-          "esquadro",
-          "prova-em-linhas"
-        ],
+        "objetos": ["barras", "prateleira", "esquadro", "prova-em-linhas"],
         "planos": [
           {
             "ancora": "Na robótica, o Dedé vai montar o suporte de uma prateleira com duas barras, de seis e de oito decímetros, e uma terceira barra fechando o triângulo.",

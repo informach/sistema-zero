@@ -12,10 +12,7 @@
         "aula": 30,
         "titulo": "Cada cor com cada acabamento",
         "duracaoEstimadaS": 102,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
@@ -186,11 +183,7 @@
         "aula": 30,
         "titulo": "Contar o que pode ou tirar o que não pode",
         "duracaoEstimadaS": 88,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -362,22 +355,14 @@
         "aula": 30,
         "titulo": "Conferir a solução: as duplas do rodízio",
         "duracaoEstimadaS": 82,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora"
         },
         "cenario": "apartamento-do-andre",
-        "objetos": [
-          "escala-de-entregas",
-          "solucao-em-linhas",
-          "lista-de-duplas"
-        ],
+        "objetos": ["escala-de-entregas", "solucao-em-linhas", "lista-de-duplas"],
         "planos": [
           {
             "ancora": "No grupo de entregas do fim de semana, são cinco entregadores, e o André quer montar a escala com duplas diferentes, sem repetir dupla.",

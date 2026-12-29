@@ -12,11 +12,7 @@
         "aula": 24,
         "titulo": "A regra dos pontos do jogo",
         "duracaoEstimadaS": 116,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
@@ -224,23 +220,14 @@
         "aula": 24,
         "titulo": "Um passo de cada vez ou dobrando",
         "duracaoEstimadaS": 109,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
           "debinha-visionario": "debinha-visionario-escola"
         },
         "cenario": "sala-do-ensino-medio",
-        "objetos": [
-          "quadro-branco",
-          "tabela-de-valores",
-          "cartao-do-plano",
-          "tabela-do-jogo"
-        ],
+        "objetos": ["quadro-branco", "tabela-de-valores", "cartao-do-plano", "tabela-do-jogo"],
         "planos": [
           {
             "ancora": "No treino da olimpíada, a professora deu f de um igual a onze, com a mesma regra da soma, e pediu f de oito com o menor número de escolhas.",

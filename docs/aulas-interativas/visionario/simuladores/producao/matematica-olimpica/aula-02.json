@@ -12,10 +12,7 @@
         "aula": 2,
         "titulo": "O inteiro muda a cada passo",
         "duracaoEstimadaS": 109,
-        "elenco": [
-          "helena",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-visionario": "debinha-visionario"
@@ -186,11 +183,7 @@
         "aula": 2,
         "titulo": "Duas rifas, uma proporção",
         "duracaoEstimadaS": 99,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
@@ -362,23 +355,14 @@
         "aula": 2,
         "titulo": "Prova ou contraexemplo: o desconto que volta",
         "duracaoEstimadaS": 94,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
           "debinha-visionario": "debinha-visionario"
         },
         "cenario": "quarto-da-debinha-visionario",
-        "objetos": [
-          "loja-online",
-          "etiqueta-de-preco",
-          "prova-em-linhas",
-          "notacao-1-menos-p"
-        ],
+        "objetos": ["loja-online", "etiqueta-de-preco", "prova-em-linhas", "notacao-1-menos-p"],
         "planos": [
           {
             "ancora": "Na loja online, o tênis que a Debinha quer custa duzentos reais.",

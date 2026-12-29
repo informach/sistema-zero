@@ -12,10 +12,7 @@
         "aula": 3,
         "titulo": "O que a vista de cima esconde",
         "duracaoEstimadaS": 119,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
@@ -187,11 +184,7 @@
         "aula": 3,
         "titulo": "Tocar uma a uma ou somar as alturas",
         "duracaoEstimadaS": 96,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -362,22 +355,14 @@
         "aula": 3,
         "titulo": "Conferir a solução: as caixas do fundo da prateleira",
         "duracaoEstimadaS": 75,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho",
           "debora": "debora"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "prateleira-funda",
-          "caixas-de-porcelanato",
-          "solucao-em-linhas"
-        ],
+        "objetos": ["prateleira-funda", "caixas-de-porcelanato", "solucao-em-linhas"],
         "planos": [
           {
             "ancora": "Um cliente quer quinze caixas de porcelanato para a obra.",

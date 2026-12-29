@@ -12,17 +12,9 @@
         "aula": 11,
         "titulo": "Uma rota antes de soltar o robô",
         "duracaoEstimadaS": 64,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "cenario": "sala-do-andre",
-        "objetos": [
-          "sala-do-andre",
-          "planta-da-sala",
-          "fita-de-movimentos",
-          "carrinho-da-oficina"
-        ],
+        "objetos": ["sala-do-andre", "planta-da-sala", "fita-de-movimentos", "carrinho-da-oficina"],
         "planos": [
           {
             "ancora": "O André ganhou um robô aspirador.",
@@ -190,10 +182,7 @@
         "aula": 11,
         "titulo": "O sensor decide",
         "duracaoEstimadaS": 86,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "cenario": "garagem-do-predio",
         "objetos": [
           "portao-da-garagem",

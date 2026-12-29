@@ -12,23 +12,14 @@
         "aula": 17,
         "titulo": "A corrida em linha reta",
         "duracaoEstimadaS": 93,
-        "elenco": [
-          "helena",
-          "debinha-visionario",
-          "dede-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "debinha-visionario", "dede-visionario", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-visionario": "debinha-visionario-escola",
           "dede-visionario": "dede-visionario-escola"
         },
         "cenario": "esquina-do-app-de-transporte",
-        "objetos": [
-          "celular",
-          "mapa-do-app",
-          "eixos"
-        ],
+        "objetos": ["celular", "mapa-do-app", "eixos"],
         "planos": [
           {
             "ancora": "A Debinha pediu um carro pelo app de transporte.",
@@ -182,11 +173,7 @@
         "aula": 17,
         "titulo": "Recalcular ou usar a razão",
         "duracaoEstimadaS": 147,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
@@ -390,23 +377,14 @@
         "aula": 17,
         "titulo": "Prova ou contraexemplo: a caixa de som no meio",
         "duracaoEstimadaS": 109,
-        "elenco": [
-          "helena",
-          "debinha-visionario",
-          "dede-visionario"
-        ],
+        "elenco": ["helena", "debinha-visionario", "dede-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-visionario": "debinha-visionario-escola",
           "dede-visionario": "dede-visionario-escola"
         },
         "cenario": "festa-do-gremio-no-patio",
-        "objetos": [
-          "tendas",
-          "caixa-de-som",
-          "eixos",
-          "prova-em-linhas"
-        ],
+        "objetos": ["tendas", "caixa-de-som", "eixos", "prova-em-linhas"],
         "planos": [
           {
             "ancora": "Na festa do grêmio, a Debinha cuida do som.",

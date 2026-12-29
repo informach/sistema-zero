@@ -12,10 +12,7 @@
         "aula": 8,
         "titulo": "A divisão que vira substituição",
         "duracaoEstimadaS": 98,
-        "elenco": [
-          "helena",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-visionario": "debinha-visionario"
@@ -156,11 +153,7 @@
         "aula": 8,
         "titulo": "Parcela por parcela ou encaixado",
         "duracaoEstimadaS": 134,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
@@ -351,22 +344,14 @@
         "aula": 8,
         "titulo": "Prova ou contraexemplo: a curva que zera em dois pontos",
         "duracaoEstimadaS": 110,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
           "debinha-visionario": "debinha-visionario"
         },
         "cenario": "quarto-do-dede-visionario",
-        "objetos": [
-          "notebook",
-          "curva-da-plataforma",
-          "prova-em-linhas"
-        ],
+        "objetos": ["notebook", "curva-da-plataforma", "prova-em-linhas"],
         "planos": [
           {
             "ancora": "No jogo que o Dedé publica no Estúdio, uma plataforma segue a curva de um polinômio P, que vale zero em x igual a dois e em x igual a três.",

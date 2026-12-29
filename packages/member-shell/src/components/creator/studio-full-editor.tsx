@@ -34,6 +34,7 @@ import {
 } from '../../lib/pensa-studio-link'
 import { studentTestRunReporter } from '../../lib/student-test-run-report'
 import { reportStudioError } from '../../lib/studio-error'
+import { autoRunInStudio } from '../../lib/studio-presentation'
 import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import { StudioRuntimeNotice } from '../studio/studio-runtime-notice'
 import { useFocusMode } from './focus-mode'
@@ -65,6 +66,7 @@ export function StudioFullEditor({
   presentationControls,
   showExamples,
   multiplayerLab,
+  teamPreview = false,
   multiplayerRooms,
   multiplayerOnline,
   recordedSpeechAllowed = false,
@@ -101,6 +103,7 @@ export function StudioFullEditor({
   >
   showExamples: boolean
   multiplayerLab?: boolean
+  teamPreview?: boolean
   /** MP-45: a aba "Jogar junto" da criança (só com o adaptador da sala online). */
   multiplayerRooms?: 'child'
   /** A sala online do laboratório (só com `multiplayerLab`): as rotas do BFF deste app. */
@@ -318,6 +321,7 @@ export function StudioFullEditor({
             {...(reportTests ? { onStudentTestsRun: reportTests } : {})}
             ref={editorRef}
             initialProject={state.project}
+            autoRun={autoRunInStudio(teamPreview, state.project)}
             persistence={adapter}
             onProjectOpeningSettled={state.releaseOpening}
             onExit={onExit}

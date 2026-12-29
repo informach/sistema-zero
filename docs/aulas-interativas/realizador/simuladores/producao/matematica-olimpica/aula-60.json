@@ -12,10 +12,7 @@
         "aula": 60,
         "titulo": "A grade da prova de raciocínio",
         "duracaoEstimadaS": 116,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "debora": "debora"
@@ -174,11 +171,7 @@
         "aula": 60,
         "titulo": "Somar de novo ou ver o que cresceu",
         "duracaoEstimadaS": 91,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",

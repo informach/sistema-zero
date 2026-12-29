@@ -11,6 +11,7 @@ import {
   getStudioUnlocksReadonly,
 } from '@/server/members'
 import { getSession } from '@/server/session'
+import { studioToolsForSession } from '@/server/studio-preview'
 import { resolveStudioProAccess } from '@/server/studio-pro-access'
 import { prepareStudioServices } from '@/server/studio-services'
 
@@ -56,8 +57,9 @@ export default async function EstudioProPage({
   if (res.status !== 200 || gam?.status !== 200) {
     return NAO_ABRIU
   }
-  const tools = learnerToolsForSession(gam.body, session)
-  if (!tools) return NAO_ABRIU
+  const learner = learnerToolsForSession(gam.body, session)
+  if (!learner) return NAO_ABRIU
+  const tools = await studioToolsForSession(learner, session)
   const access = resolveStudioProAccess({
     language: 'any',
     session,
@@ -81,7 +83,7 @@ export default async function EstudioProPage({
   }
   // A página é protegida pelo proxy, mas mantém o redirect defensivo para URL direta.
   if (!access.allowed) redirect('/estudio')
-  const services = await readServices(session, tools, gam.body)
+  const services = await readServices(session, learner, gam.body)
 
   return (
     <StudioProClient

@@ -12,23 +12,14 @@
         "aula": 19,
         "titulo": "A inclinação das rampas",
         "duracaoEstimadaS": 116,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
           "debinha-visionario": "debinha-visionario"
         },
         "cenario": "pista-de-skate-do-bairro",
-        "objetos": [
-          "rampas",
-          "trena",
-          "triangulos-semelhantes",
-          "quadro-de-fronteira"
-        ],
+        "objetos": ["rampas", "trena", "triangulos-semelhantes", "quadro-de-fronteira"],
         "planos": [
           {
             "ancora": "Na pista de skate do bairro, o Dedé mediu duas rampas.",
@@ -214,11 +205,7 @@
         "aula": 19,
         "titulo": "Traçar a altura ou usar a fórmula",
         "duracaoEstimadaS": 139,
-        "elenco": [
-          "helena",
-          "debinha-visionario",
-          "dede-visionario"
-        ],
+        "elenco": ["helena", "debinha-visionario", "dede-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-visionario": "debinha-visionario",
@@ -386,22 +373,14 @@
         "aula": 19,
         "titulo": "Prova ou contraexemplo: o seno pelo maior lado",
         "duracaoEstimadaS": 92,
-        "elenco": [
-          "helena",
-          "debinha-visionario",
-          "dede-visionario"
-        ],
+        "elenco": ["helena", "debinha-visionario", "dede-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-visionario": "debinha-visionario-escola",
           "dede-visionario": "dede-visionario-escola"
         },
         "cenario": "estande-do-painel-solar",
-        "objetos": [
-          "painel-solar",
-          "suporte-triangular",
-          "prova-em-linhas"
-        ],
+        "objetos": ["painel-solar", "suporte-triangular", "prova-em-linhas"],
         "planos": [
           {
             "ancora": "Na feira de ciências, o painel solar da robótica fica num suporte triangular.",

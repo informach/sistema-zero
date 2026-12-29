@@ -1,18 +1,14 @@
 'use client'
 
+import { ChevronDown } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { cn } from '@/lib/cn'
 import type { ParteDaConta } from '@/lib/conta'
 
-/**
- * O menu lateral da Conta (Mesa da família, lote 6, prancha `Conta`), na ordem da prancha: as
- * partes desta página (âncoras) e, no fim, Compras e "Tenho um código" (outras páginas). Coluna
- * fixa ao lado no computador, faixa que rola de lado no celular. A parte à vista fica marcada (o
- * link ganha `aria-current`); uma parte que mora numa gaveta fechada abre ao ser escolhida
- * (`ContaGaveta` escuta o `hashchange`).
- */
+// O menu compacto também abre as seções recolhidas, inclusive ao repetir o mesmo link.
 export function ProfileNav({ partes }: { partes: readonly ParteDaConta[] }) {
+  const [expandido, setExpandido] = useState(false)
   const ancoras = partes.filter((parte) => parte.href.startsWith('#'))
   const [active, setActive] = useState(ancoras[0]?.id ?? '')
   const ids = ancoras.map((parte) => parte.id).join(' ')
@@ -33,6 +29,13 @@ export function ProfileNav({ partes }: { partes: readonly ParteDaConta[] }) {
       const line = atBottom ? window.innerHeight : window.innerHeight / 3
       let current = targets[0]
       for (const target of targets) if (target.getBoundingClientRect().top <= line) current = target
+      const alvo = targets.find((t) => `#${t.id}` === window.location.hash)
+      if (
+        alvo &&
+        alvo.getBoundingClientRect().top >= 0 &&
+        alvo.getBoundingClientRect().top < window.innerHeight * 0.85
+      )
+        current = alvo
       if (current) setActive(current.id)
     }
     const schedule = () => {
@@ -50,7 +53,7 @@ export function ProfileNav({ partes }: { partes: readonly ParteDaConta[] }) {
 
   const classe = (atual: boolean) =>
     cn(
-      'flex min-h-11 flex-none items-center whitespace-nowrap rounded-[12px] px-3.5 text-[0.85rem] text-foreground no-underline transition-colors',
+      'flex min-h-11 flex-none items-center [overflow-wrap:anywhere] rounded-[12px] px-3.5 text-[0.85rem] text-foreground no-underline transition-colors',
       atual
         ? 'bg-(--parte-conta-suave) font-black text-(--parte-conta)'
         : 'font-bold hover:bg-(--chao-2)',
@@ -60,28 +63,55 @@ export function ProfileNav({ partes }: { partes: readonly ParteDaConta[] }) {
     // `relative`: o `sr-only` de dentro de uma faixa que rola fica preso nela (lote 5).
     <nav
       aria-label="Partes da conta"
-      className="sz-card scrollbar-subtle relative flex gap-0.5 overflow-x-auto p-2.5 lg:sticky lg:top-6 lg:w-[13.4rem] lg:flex-none lg:flex-col lg:overflow-visible"
+      className="sz-card relative p-2.5 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto"
     >
-      {partes.map((parte) => {
-        if (!parte.href.startsWith('#'))
+      <button
+        type="button"
+        className="flex min-h-11 w-full items-center justify-between px-3 font-extrabold lg:hidden"
+        aria-controls="opcoes-conta"
+        aria-expanded={expandido}
+        onClick={() => setExpandido(!expandido)}
+      >
+        Opções da conta <ChevronDown aria-hidden className={expandido ? 'rotate-180' : ''} />
+      </button>
+      <div
+        id="opcoes-conta"
+        className={cn('grid gap-1 sm:grid-cols-2 lg:grid-cols-1', !expandido && 'max-lg:hidden')}
+      >
+        {partes.map((parte) => {
+          if (!parte.href.startsWith('#'))
+            return (
+              <Link key={parte.id} href={parte.href} prefetch={false} className={classe(false)}>
+                {parte.rotulo}
+              </Link>
+            )
+          const atual = active === parte.id
           return (
-            <Link key={parte.id} href={parte.href} prefetch={false} className={classe(false)}>
+            <a
+              key={parte.id}
+              href={parte.href}
+              aria-current={atual ? 'location' : undefined}
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+                const alvo = document.getElementById(parte.id)
+                if (alvo instanceof HTMLDetailsElement) alvo.open = true
+                setExpandido(false)
+                setActive(parte.id)
+                requestAnimationFrame(() => {
+                  if (!alvo) return
+                  const foco = alvo.querySelector('summary') ?? alvo
+                  if (foco === alvo) alvo.tabIndex = -1
+                  foco.focus({ preventScroll: true })
+                  alvo.scrollIntoView({ block: 'start' })
+                })
+              }}
+              className={classe(atual)}
+            >
               {parte.rotulo}
-            </Link>
+            </a>
           )
-        const atual = active === parte.id
-        return (
-          <a
-            key={parte.id}
-            href={parte.href}
-            aria-current={atual ? 'location' : undefined}
-            onClick={() => setActive(parte.id)}
-            className={classe(atual)}
-          >
-            {parte.rotulo}
-          </a>
-        )
-      })}
+        })}
+      </div>
     </nav>
   )
 }

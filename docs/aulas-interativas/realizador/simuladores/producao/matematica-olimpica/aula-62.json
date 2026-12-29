@@ -12,21 +12,13 @@
         "aula": 62,
         "titulo": "O lado do quadrado e a raiz principal",
         "duracaoEstimadaS": 117,
-        "elenco": [
-          "helena",
-          "andre",
-          "zappy"
-        ],
+        "elenco": ["helena", "andre", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "painel-de-azulejos",
-          "calculadora",
-          "formula-com-legenda"
-        ],
+        "objetos": ["painel-de-azulejos", "calculadora", "formula-com-legenda"],
         "planos": [
           {
             "ancora": "Na loja de materiais, uma cliente pediu ao André azulejos para um painel quadrado com cento e vinte e um azulejos iguais, sem cortar nenhum.",
@@ -193,11 +185,7 @@
         "aula": 62,
         "titulo": "Tentar na calculadora ou partir em quadrados",
         "duracaoEstimadaS": 135,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",

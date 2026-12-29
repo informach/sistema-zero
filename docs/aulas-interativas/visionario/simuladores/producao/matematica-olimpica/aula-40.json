@@ -12,12 +12,7 @@
         "aula": 40,
         "titulo": "As áreas que faltaram",
         "duracaoEstimadaS": 118,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
@@ -209,11 +204,7 @@
         "aula": 40,
         "titulo": "Duas linhas ou quatro áreas",
         "duracaoEstimadaS": 93,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",

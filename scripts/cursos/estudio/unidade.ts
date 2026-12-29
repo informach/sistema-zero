@@ -142,7 +142,10 @@ export function captions(parts: { vtt: string; frames: number }[]) {
         shift + t > limit + 34
       )
         throw Error('Legenda fora da parte')
-      const fala = body.join('\n').replace(/^\[andre\]/, '[André]').replace(/^\[debora\]/, '[Débora]')
+      const fala = body
+        .join('\n')
+        .replace(/^\[andre\]/, '[André]')
+        .replace(/^\[debora\]/, '[Débora]')
       lines.push(stamp(shift + s) + ' --> ' + stamp(Math.min(limit, shift + t)) + '\n' + fala)
     }
   }

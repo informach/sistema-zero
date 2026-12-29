@@ -12,10 +12,7 @@
         "aula": 44,
         "titulo": "O seno depende do ângulo escolhido",
         "duracaoEstimadaS": 135,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
@@ -204,11 +201,7 @@
         "aula": 44,
         "titulo": "A altura pelo seno de trinta graus",
         "duracaoEstimadaS": 138,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -411,22 +404,14 @@
         "aula": 44,
         "titulo": "Conferir a solução: o ângulo que não era o do seno",
         "duracaoEstimadaS": 93,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
           "debora": "debora"
         },
         "cenario": "fachada-do-predio-da-debora",
-        "objetos": [
-          "escada-na-janela",
-          "solucao-em-linhas",
-          "triangulo-retangulo"
-        ],
+        "objetos": ["escada-na-janela", "solucao-em-linhas", "triangulo-retangulo"],
         "planos": [
           {
             "ancora": "Para lavar a janela da sala, a cinco metros do chão, a Débora vai usar uma escada de seis metros.",

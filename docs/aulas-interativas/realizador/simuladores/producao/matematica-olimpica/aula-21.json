@@ -12,21 +12,13 @@
         "aula": 21,
         "titulo": "O mapa do caminho de bicicleta",
         "duracaoEstimadaS": 117,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre"
         },
         "cenario": "apartamento-do-andre",
-        "objetos": [
-          "mapa-do-bairro",
-          "regua",
-          "notacao-da-escala",
-          "quadro-de-decisao"
-        ],
+        "objetos": ["mapa-do-bairro", "regua", "notacao-da-escala", "quadro-de-decisao"],
         "planos": [
           {
             "ancora": "O André vai de bicicleta da loja até o cursinho.",
@@ -180,11 +172,7 @@
         "aula": 21,
         "titulo": "Dois mapas, o mesmo trecho",
         "duracaoEstimadaS": 116,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",
@@ -368,20 +356,13 @@
         "aula": 21,
         "titulo": "Conferir a solução: a tinta da parede maior",
         "duracaoEstimadaS": 90,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "latas-de-tinta",
-          "duas-paredes",
-          "solucao-em-linhas"
-        ],
+        "objetos": ["latas-de-tinta", "duas-paredes", "solucao-em-linhas"],
         "planos": [
           {
             "ancora": "Na loja, uma cliente conta que gastou um galão de tinta numa parede de dois metros por dois e meio.",

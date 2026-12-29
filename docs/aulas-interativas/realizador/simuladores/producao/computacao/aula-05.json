@@ -12,10 +12,7 @@
         "aula": 5,
         "titulo": "Quando a lista dobra",
         "duracaoEstimadaS": 75,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "cenario": "mesa-da-debora",
         "objetos": [
           "lista-de-convidados",
@@ -194,10 +191,7 @@
         "aula": 5,
         "titulo": "Rápido para abrir, lento para refazer",
         "duracaoEstimadaS": 87,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "cenario": "onibus",
         "objetos": [
           "formulario-no-celular",

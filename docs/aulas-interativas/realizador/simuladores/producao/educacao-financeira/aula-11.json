@@ -11,10 +11,7 @@
         "clipe": "olitef-realizador-fundamentos-a11-p01",
         "aula": 11,
         "duracaoEstimadaS": 103,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "cenario": "corretora-tela",
         "objetos": [
           "tela-corretora",
@@ -145,10 +142,7 @@
         "clipe": "olitef-realizador-fundamentos-a11-p02",
         "aula": 11,
         "duracaoEstimadaS": 156,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "cenario": "painel-escudo",
         "objetos": [
           "escudo-regua",

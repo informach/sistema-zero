@@ -68,7 +68,7 @@
 <p>Abra uma linha para conferir a atividade, o enquadramento curricular declarado e a recomendação. “Prioridade” indica uma discrepância antes da gravação ou do simulado. “Ajustar” indica melhoria localizada. “Manter” inclui uma verificação sugerida. As recomendações descrevem trabalho futuro.</p>
 <div class="filters"><label>Curso<select id="curso"><option value="">Todos</option><option value="0">Computação</option><option value="2">Matemática</option><option value="1">Educação financeira</option></select></label>
 <label>Decisão<select id="prioridade"><option value="">Todas</option><option value="1">Prioridade</option><option value="2">Ajustar</option><option value="3">Manter</option></select></label>
-<label>Busca<input type="search" id="busca" placeholder="Ex. fluxo, EM13CO19 ou 44" aria-label="Buscar nas aulas e pareceres"></label><button id="abrir">Expandir lista</button></div>
+<label>Busca<input type="search" id="busca" placeholder="Ex. fluxo, EM13CO19 ou 44" aria-label="Buscar nas aulas e pareceres"></label><button type="button" id="abrir">Expandir lista</button></div>
 <p id="quantos" role="status">97 aulas</p>
 <details class="p2" data-c="0" data-p="2"><summary><span>Ajustar · Computação 01</span>Uma cópia que você consegue abrir</summary>
 <p><strong>Parecer.</strong> Ensaiar abrir, selecionar, copiar e colar antes de avaliar a escolha. Conferir também se o aluno abre a cópia com a Nuvem indisponível.</p><p class="rel">Referência declarada · EM13CO06, EM13CO15</p>
@@ -468,5 +468,5 @@ const el=id=>document.getElementById(id),itens=[...document.querySelectorAll("de
 function filtrar(){let n=0;const q=norm(el("busca").value.trim());itens.forEach((x,i)=>{x.hidden=!!((el("curso").value&&x.dataset.c!==el("curso").value)||(el("prioridade").value&&x.dataset.p!==el("prioridade").value)||!busca[i].includes(q));if(!x.hidden)n++});el("quantos").textContent=n+" de 97 aulas"}
 for(const id of ["curso","prioridade","busca"])el(id).addEventListener('input',filtrar)
 el('abrir').onclick=()=>{const expandir=itens.some(x=>!x.hidden&&!x.open);for(const x of itens)if(!x.hidden)x.open=expandir;el("abrir").textContent=expandir?"Recolher lista":"Expandir lista"}
-let abertos=[];window.onbeforeprint=()=>{abertos=itens.map(x=>x.open);itens.forEach(x=>x.open=true)};window.onafterprint=()=>itens.forEach((x,i)=>x.open=abertos[i])
+let abertos=[];window.onbeforeprint=()=>{abertos=itens.map(x=>x.open);itens.forEach(x=>{x.open=true})};window.onafterprint=()=>itens.forEach((x,i)=>{x.open=abertos[i]})
 </script></body></html>

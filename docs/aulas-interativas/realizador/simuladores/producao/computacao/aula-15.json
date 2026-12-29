@@ -12,16 +12,9 @@
         "aula": 15,
         "titulo": "Vagas onde a procura está",
         "duracaoEstimadaS": 69,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "cenario": "posto-de-saude",
-        "objetos": [
-          "posto-de-saude",
-          "procura-por-turno",
-          "agenda-da-oficina"
-        ],
+        "objetos": ["posto-de-saude", "procura-por-turno", "agenda-da-oficina"],
         "planos": [
           {
             "ancora": "O posto de saúde do bairro tem 12 consultas por dia,",
@@ -180,10 +173,7 @@
         "aula": 15,
         "titulo": "Um plano que aguenta dois dias",
         "duracaoEstimadaS": 97,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "cenario": "cozinha-das-marmitas",
         "objetos": [
           "cozinha-das-marmitas",

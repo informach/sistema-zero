@@ -82,9 +82,9 @@ export function colecoesEmDestaque(
     .slice(0, COLECOES_EM_DESTAQUE)
 }
 
-/** "1 passo a passo", "7 passo a passo" (a contagem real; a prancha só dizia "Passo a passo"). */
+/** A coleção pode ter tanto perguntas como tutoriais. */
 export function contagemDaColecao(collection: Pick<HelpCollectionView, 'publishedCount'>): string {
-  return `${collection.publishedCount} passo a passo`
+  return collection.publishedCount === 1 ? '1 guia' : `${collection.publishedCount} guias`
 }
 
 /** "Passo a passo · Primeiros passos" ou "Pergunta · Conta e acesso" (o resultado da busca). */
@@ -105,13 +105,13 @@ export function contagemDaBusca(total: number): string {
   return total === 1 ? '1 resultado' : `${total} resultados`
 }
 
-/** A situação do chamado com os nomes da prancha ("Esperando você"). */
+/** A situação do chamado com os nomes da prancha ("Aguardando você"). */
 export const SITUACAO_DO_CHAMADO: Readonly<
   Record<CustomerTicketStatus, { rotulo: string; tag: string }>
 > = {
   new: { rotulo: 'Recebido', tag: 'sz-tag-azul' },
   open: { rotulo: 'Em atendimento', tag: 'sz-tag-azul' },
-  waiting: { rotulo: 'Esperando você', tag: 'sz-tag-atencao' },
+  waiting: { rotulo: 'Aguardando você', tag: 'sz-tag-atencao' },
   resolved: { rotulo: 'Resolvido', tag: 'sz-tag-ok' },
   closed: { rotulo: 'Encerrado', tag: '' },
 }
@@ -120,6 +120,7 @@ export const SITUACAO_DO_CHAMADO: Readonly<
 export function tipoDoChamado(
   ticket: Pick<CustomerTicketView, 'queue' | 'purpose' | 'category'>,
 ): string {
+  if (ticket.purpose === 'financial') return 'Pagamento e assinatura'
   const queue = ticket.queue === undefined ? queueOfTicket(ticket) : ticket.queue
   if (queue) return CUSTOMER_TICKET_QUEUE_LABEL[queue]
   return ticket.purpose === 'privacy' ? 'Seus dados' : 'Outro'
@@ -150,7 +151,7 @@ const DIA_MES = new Intl.DateTimeFormat('pt-BR', {
 })
 
 /**
- * "A equipe olhou em 12/12, Ana." (o primeiro nome que o Auth tem; sem ele, só o dia). Hoje e
+ * "Ana consultou o perfil em 12/12." (o primeiro nome que o Auth tem; sem ele, só o dia). Hoje e
  * ontem pelo dia civil de São Paulo.
  */
 export function fraseDaVisita(
@@ -166,13 +167,14 @@ export function fraseDaVisita(
       : DIA.format(at) === DIA.format(ontem)
         ? 'ontem'
         : `em ${DIA_MES.format(at)}`
-  return `A equipe olhou ${quando}${visita.staffName ? `, ${visita.staffName}` : ''}.`
+  return `${visita.staffName || 'A equipe'} consultou o perfil ${quando}.`
 }
 
 /** O que "Falar com a equipe" abre: um assunto, o pedido sobre os dados ou um chamado. */
 export type AbertoNaAjuda =
   | { kind: 'fila'; fila: CustomerTicketQueue }
   | { kind: 'dados' }
+  | { kind: 'financeiro' }
   | { kind: 'chamado'; id: string }
   | null
 
@@ -183,9 +185,11 @@ export function hrefDoAberto(aberto: Exclude<AbertoNaAjuda, null>): string {
   const params = new URLSearchParams(
     aberto.kind === 'fila'
       ? { fila: aberto.fila }
-      : aberto.kind === 'dados'
-        ? { canal: 'privacidade' }
-        : { chamado: aberto.id },
+      : aberto.kind === 'financeiro'
+        ? { canal: 'financeiro' }
+        : aberto.kind === 'dados'
+          ? { canal: 'privacidade' }
+          : { chamado: aberto.id },
   )
   return `/ajuda?${params}#falar`
 }
@@ -200,6 +204,7 @@ export function abertoDoEndereco(query: {
   const fila = um(query.fila)
   const queue = CUSTOMER_TICKET_QUEUES.find((item) => item === fila)
   if (queue) return { kind: 'fila', fila: queue }
+  if (um(query.canal) === 'financeiro') return { kind: 'financeiro' }
   if (um(query.canal) === 'privacidade') return { kind: 'dados' }
   const chamado = um(query.chamado)
   return chamado && TICKET_ID.test(chamado) ? { kind: 'chamado', id: chamado } : null

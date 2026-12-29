@@ -44,6 +44,12 @@ export class AuthorizeFreeRuntimeService {
     return StudioFreeOptionsSchema.parse({
       legacyJavaScript: true,
       catalog,
+      ...(actor.audience === 'kids' &&
+      actor.privileged &&
+      actor.accountId !== actor.userId &&
+      reward.blocks === null
+        ? { teamPreview: true }
+        : {}),
       canCreatePro: reward.pro,
       canCreateJavaScript:
         reward.blocks === null || hasStudioLanguageAchievement('javascript', reward.blocks),

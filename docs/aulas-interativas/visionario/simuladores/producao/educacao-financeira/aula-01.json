@@ -11,11 +11,7 @@
         "clipe": "olitef-visionario-fundamentos-a01-p01",
         "aula": 1,
         "duracaoEstimadaS": 145,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "zappy"],
         "cenario": "praca-festival",
         "objetos": [
           "abertura-curso",
@@ -225,11 +221,7 @@
         "clipe": "olitef-visionario-fundamentos-a01-p02",
         "aula": 1,
         "duracaoEstimadaS": 134,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "zappy"],
         "cenario": "balcao-loja",
         "objetos": [
           "cracha-aprendiz",

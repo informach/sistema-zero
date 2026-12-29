@@ -12,20 +12,13 @@
         "aula": 54,
         "titulo": "O fio que saiu do estoque",
         "duracaoEstimadaS": 120,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre-trabalho"
         },
         "cenario": "loja-de-materiais",
-        "objetos": [
-          "rolos-de-fio",
-          "quadro-de-ordens",
-          "quadro-de-decisao"
-        ],
+        "objetos": ["rolos-de-fio", "quadro-de-ordens", "quadro-de-decisao"],
         "planos": [
           {
             "ancora": "No estoque da loja em que o André trabalha havia sete mil e quatro metros de fio, e saíram dois mil oitocentos e trinta e seis.",
@@ -185,11 +178,7 @@
         "aula": 54,
         "titulo": "Arredondar ou trocar",
         "duracaoEstimadaS": 95,
-        "elenco": [
-          "helena",
-          "andre",
-          "debora"
-        ],
+        "elenco": ["helena", "andre", "debora"],
         "figurino": {
           "helena": "helena-aula",
           "andre": "andre",

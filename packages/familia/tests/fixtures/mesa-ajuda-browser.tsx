@@ -31,6 +31,17 @@ const user = {
 } as never
 
 function leitura(): AjudaLeitura {
+  if (variacao === 'anteriores') {
+    const base = leituraDaAjuda()
+    if (base.chamados.state === 'ok')
+      base.chamados.value = {
+        ...base.chamados.value,
+        items: base.chamados.value.items.slice(0, 1),
+        hasMore: true,
+        nextCursor: 'mais',
+      }
+    return base
+  }
   if (variacao === 'falha')
     return leituraDaAjuda({
       chamados: FALHOU,

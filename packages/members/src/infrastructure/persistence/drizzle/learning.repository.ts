@@ -34,7 +34,11 @@ import {
 import { readLearningEvidence, readLearningEvidenceItem } from './learning-evidence-store'
 import { lockLearningOwner } from './learning-owner-lock'
 import { readSkillFacts, readSkillFactsInLessons, readWeeklyTopics } from './learning-report-facts'
-import { lockLessonStructure, readLessonStructure } from './lesson-structure'
+import {
+  lockLessonStructure,
+  lockLessonStructureForLearning,
+  readLessonStructure,
+} from './lesson-structure'
 import {
   courses,
   learningAttempts,
@@ -153,7 +157,7 @@ export class DrizzleLearningRepository implements LearningRepository {
     options?: { opening?: boolean },
   ) {
     await this.withOwner(owner, async (tx) => {
-      await lockLessonStructure(tx, lessonId)
+      await lockLessonStructureForLearning(tx, lessonId)
       await writeLearningNavigation(
         tx,
         owner,

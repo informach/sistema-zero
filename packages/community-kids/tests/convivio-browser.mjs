@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+import { comApoiosAmpliados, conferirOuvirNaJanela } from './fixtures/medir-apoios.mjs'
 import { conferirBotaoGrande } from './fixtures/medir-atalho.mjs'
 import { depois, esperar, percorrerTelas, tocar } from './fixtures/percorrer-telas.mjs'
 
@@ -8,6 +9,14 @@ import { depois, esperar, percorrerTelas, tocar } from './fixtures/percorrer-tel
  * Construtor em diante, no Chromium. Confere o de sempre (`fixtures/percorrer-telas.mjs`) e, com
  * `--fotos`, guarda tudo em `.cache/fase1-familias/convivio/`.
  */
+const combinados = depois(
+  esperar('Meu peixe não para de pular!'),
+  tocar('Combinados'),
+  async (p) => {
+    await p.locator('dialog[open]').waitFor()
+    await comApoiosAmpliados(p, () => conferirOuvirNaJanela(p))
+  },
+)
 const abrirJogo = (nome) => tocar(`Abrir ${nome}`)
 // O nome do botão leva junto quem começou, do Construtor em diante.
 const abrirConversa = (p) =>
@@ -274,7 +283,26 @@ const AJUDA = (faixa) => {
   const buscar = (texto) => escrever('O que você quer fazer?', texto)
   const proximo = tocar('Próximo')
   return [
-    ['ajuda', 'cheia', 'MeAjuda'],
+    [
+      'ajuda',
+      'cheia',
+      'MeAjuda',
+      async (p) => {
+        if (!faisca && faixa !== 'explorador') return
+        await p.locator('#ajuda-gente').waitFor()
+        const conferir = async () => {
+          const fora = await p
+            .locator('[aria-labelledby="ajuda-gente"] .kz-linha, .kz-porta--mao .kz-nome')
+            .evaluateAll((itens) =>
+              itens.filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent),
+            )
+          assert.deepEqual(fora, [], 'O título com Ouvir ou o nome da opção ultrapassou a coluna')
+        }
+        await p.evaluate(() => document.fonts.ready)
+        await conferir()
+        await comApoiosAmpliados(p, conferir)
+      },
+    ],
     ['ajuda-assunto', 'cheia', 'AjudaAssunto'],
     ['ajuda-assunto', 'vazia', 'AjudaVazia'],
     ['explicacao', 'cheia', 'AjudaPasso'],
@@ -322,12 +350,7 @@ const ROTEIROS = {
     ],
     ['clube', 'cheia', 'Clube', esperar('Meu peixe não para de pular!')],
     ['clube', 'vazia', 'ClubeVazio', esperar('Ninguém começou ainda')],
-    [
-      'clube',
-      'cheia',
-      'ClubeCombinados',
-      depois(esperar('Meu peixe não para de pular!'), tocar('Combinados')),
-    ],
+    ['clube', 'cheia', 'ClubeCombinados', combinados],
     ['clube', 'cheia', 'ClubeConversa', depois(abrirConversa, esperar('Eu também! Coloquei'))],
     [
       'clube',
@@ -388,13 +411,7 @@ const OUTROS_ESTADOS = [
 for (const [faixa, lista] of Object.entries(ROTEIROS)) {
   if (faixa === 'faisca') continue
   lista.push(...OUTROS_ESTADOS)
-  if (faixa !== 'explorador')
-    lista.push([
-      'clube',
-      'cheia',
-      'ClubeCombinados',
-      depois(esperar('Meu peixe não para de pular!'), tocar('Combinados')),
-    ])
+  if (faixa !== 'explorador') lista.push(['clube', 'cheia', 'ClubeCombinados', combinados])
 }
 
 await runKidsComponentBrowser(

@@ -11,10 +11,7 @@
         "clipe": "olitef-realizador-fundamentos-a08-p01",
         "aula": 8,
         "duracaoEstimadaS": 123,
-        "elenco": [
-          "helena",
-          "debora"
-        ],
+        "elenco": ["helena", "debora"],
         "cenario": "extrato-reserva",
         "objetos": [
           "extrato-reserva",
@@ -144,10 +141,7 @@
         "clipe": "olitef-realizador-fundamentos-a08-p02",
         "aula": 8,
         "duracaoEstimadaS": 133,
-        "elenco": [
-          "helena",
-          "andre"
-        ],
+        "elenco": ["helena", "andre"],
         "cenario": "calendario-caucao",
         "objetos": [
           "chave-apartamento",

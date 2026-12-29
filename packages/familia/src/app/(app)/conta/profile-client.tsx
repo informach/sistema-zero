@@ -15,8 +15,8 @@ import { cn } from '@/lib/cn'
 import type { UserView } from '@/lib/types'
 
 const ProfileSchema = z.object({
-  firstName: z.string().min(1, 'Informe o nome').max(100),
-  lastName: z.string().min(1, 'Informe o sobrenome').max(100),
+  firstName: z.string().trim().min(1, 'Informe seu nome.').max(100, 'Use até 100 caracteres.'),
+  lastName: z.string().trim().min(1, 'Informe seu sobrenome.').max(100, 'Use até 100 caracteres.'),
   // Obrigatório: todo comprador cadastra telefone na compra (o funil exige) —
   // mesmas regras/mensagens do ContactSchema do funil (BR: DDD + número).
   phone: z
@@ -29,7 +29,7 @@ const ProfileSchema = z.object({
 })
 
 /** A frase da gaveta "Senha" (a senha é opcional desde 15/11/2026). */
-const SENHA_APOIO = 'Trocar a senha ou entrar só com código por e-mail'
+const SENHA_APOIO = 'Alterar a senha ou recuperar o acesso pelo e-mail.'
 
 const PasswordSchema = z
   .object({
@@ -58,6 +58,7 @@ export function PersonalDataSection({
   apelido?: string | null
 }) {
   const router = useRouter()
+  const [feedback, avisar] = useState<'ok' | 'erro' | null>(null)
   const [firstName, setFirstName] = useState(user.firstName)
   const [lastName, setLastName] = useState(user.lastName)
   // O auth guarda só dígitos (o funil grava DDD+número na compra); dado legado
@@ -68,11 +69,14 @@ export function PersonalDataSection({
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
+    if (readOnly || saving) return
+    avisar(null)
     const parsed = ProfileSchema.safeParse({ firstName, lastName, phone })
     if (!parsed.success) {
       const next: Record<string, string> = {}
       for (const issue of parsed.error.issues) next[String(issue.path[0])] = issue.message
       setErrors(next)
+      document.getElementById(Object.keys(next)[0] ?? '')?.focus()
       return
     }
     setErrors({})
@@ -84,10 +88,12 @@ export function PersonalDataSection({
         // Persiste SÓ DÍGITOS (consistente com o que o funil grava no auth).
         phone: phoneDigits(parsed.data.phone),
       })
-      toast.success('Dados salvos.')
+      setFirstName(parsed.data.firstName)
+      setLastName(parsed.data.lastName)
+      avisar('ok')
       router.refresh()
     } catch {
-      toast.error('Não foi possível salvar. Tente de novo.')
+      avisar('erro')
     } finally {
       setSaving(false)
     }
@@ -99,16 +105,25 @@ export function PersonalDataSection({
       aria-labelledby="perfil-dados"
       className="@container sz-card scroll-mt-28 p-6 md:p-7"
     >
-      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
+      <form
+        onSubmit={onSubmit}
+        onChange={() => avisar(null)}
+        noValidate
+        className="flex flex-col gap-4"
+      >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 id="perfil-dados" className="sz-h2">
             Dados pessoais
           </h2>
-          <span className="text-[0.85rem] text-muted-foreground">Só você vê</span>
         </div>
+        <p className="text-muted-foreground text-[0.93rem]">
+          Confira o nome que vai no seu certificado. Na Comunidade, seu nome e seu telefone ficam
+          privados.
+        </p>
         <div className="grid gap-4 @min-[34rem]:grid-cols-3">
           <ProfileField id="firstName" label="Nome" error={errors.firstName}>
             <Input
+              disabled={readOnly || saving}
               id="firstName"
               autoComplete="given-name"
               value={firstName}
@@ -118,6 +133,7 @@ export function PersonalDataSection({
           </ProfileField>
           <ProfileField id="lastName" label="Sobrenome" error={errors.lastName}>
             <Input
+              disabled={readOnly || saving}
               id="lastName"
               autoComplete="family-name"
               value={lastName}
@@ -127,6 +143,7 @@ export function PersonalDataSection({
           </ProfileField>
           <ProfileField id="phone" label="Telefone" error={errors.phone}>
             <Input
+              disabled={readOnly || saving}
               id="phone"
               type="tel"
               inputMode="tel"
@@ -143,9 +160,9 @@ export function PersonalDataSection({
           label="E-mail"
           hint={
             <>
-              O e-mail não muda por aqui. Para trocar, fale com a equipe em{' '}
-              <a href="/ajuda" className="sz-link">
-                Ajuda
+              Use este e-mail para entrar e encontrar suas compras. Para mudar o endereço,{' '}
+              <a href="/ajuda?fila=acesso_conta_compra#falar" className="sz-link">
+                peça ajuda com sua conta
               </a>
               .
             </>
@@ -163,21 +180,44 @@ export function PersonalDataSection({
         </ProfileField>
         {readOnly ? (
           <p className="text-[0.9rem] text-muted-foreground">
-            Sessão de suporte somente leitura: os dados não podem ser salvos.
+            Esta sessão de suporte permite apenas consultar os dados.
           </p>
         ) : null}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="min-w-0 flex-1 basis-[18rem] text-[0.85rem] text-muted-foreground">
-            Seu nome completo vai no certificado.
-            {apelido
-              ? ` O apelido “${apelido}” é o que aparece nas publicações.`
-              : ' Nas publicações aparece o seu apelido.'}
+            {apelido ? `Seu apelido público é “${apelido}”. ` : ''}
+            <button
+              type="button"
+              aria-controls="identidade"
+              onClick={() => {
+                const alvo = document.getElementById('identidade')
+                if (alvo instanceof HTMLDetailsElement) {
+                  alvo.open = true
+                  alvo.querySelector('summary')?.focus({ preventScroll: true })
+                  alvo.scrollIntoView({ block: 'start' })
+                }
+              }}
+              className="sz-link min-h-11 text-left"
+            >
+              Ver o que aparece na Comunidade
+            </button>
           </p>
-          <button type="submit" disabled={saving || readOnly} className="sz-btn min-h-11">
-            {saving ? <Spinner /> : null}
-            Salvar
-          </button>
+          {!readOnly ? (
+            <button type="submit" disabled={saving} className="sz-btn min-h-11">
+              {saving ? 'Salvando…' : 'Salvar dados'}
+            </button>
+          ) : null}
         </div>
+        {feedback === 'ok' ? (
+          <p role="status" className="font-bold text-(--ok)">
+            Dados salvos.
+          </p>
+        ) : null}
+        {feedback === 'erro' ? (
+          <p role="alert" className="text-destructive">
+            Não foi possível salvar. Mantivemos o que você digitou. Tente de novo.
+          </p>
+        ) : null}
       </form>
     </section>
   )
@@ -204,11 +244,13 @@ export function PasswordSection({
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
+    if (impersonating || saving) return
     const parsed = PasswordSchema.safeParse({ currentPassword, newPassword, confirm })
     if (!parsed.success) {
       const next: Record<string, string> = {}
       for (const issue of parsed.error.issues) next[String(issue.path[0])] = issue.message
       setErrors(next)
+      document.getElementById(Object.keys(next)[0] ?? '')?.focus()
       return
     }
     setErrors({})
@@ -244,24 +286,27 @@ export function PasswordSection({
     }
   }
 
+  if (impersonating)
+    return (
+      <ContaGaveta id="senha" titulo="Senha" apoio="Proteção do acesso à sua conta">
+        <p>Apenas o titular pode criar ou trocar a senha fora da sessão de suporte.</p>
+      </ContaGaveta>
+    )
   if (!passwordSet)
     return (
-      <ContaGaveta id="senha" titulo="Senha" apoio={SENHA_APOIO}>
+      <ContaGaveta
+        id="senha"
+        titulo="Senha"
+        apoio="Você entra com o código do e-mail. Criar uma senha é opcional."
+      >
         <h3 className="sz-h3">Criar senha</h3>
         <p className="text-[0.9rem] text-muted-foreground">
-          A senha é opcional: você já entra pelo código enviado ao seu e-mail. Se quiser uma senha,
-          crie pelo mesmo código, em “Esqueci a senha”. Depois disso, você sai de todos os aparelhos
-          e entra de novo.
+          Para criar sua senha, abra “Esqueci a senha” e confirme o código enviado ao seu e-mail.
+          Depois, entre novamente nos seus aparelhos.
         </p>
-        {impersonating ? (
-          <p className="text-[0.9rem] text-muted-foreground">
-            Numa sessão de suporte a senha não pode ser criada.
-          </p>
-        ) : (
-          <a href="/esqueci-senha" className="sz-btn min-h-11 self-start">
-            Criar senha pelo código do e-mail
-          </a>
-        )}
+        <a href="/esqueci-senha" className="sz-btn min-h-11 self-start">
+          Criar senha pelo e-mail
+        </a>
       </ContaGaveta>
     )
 
@@ -276,6 +321,7 @@ export function PasswordSection({
           className={cn('max-w-[26rem]', PASSWORD_CONTROL)}
         >
           <PasswordInput
+            disabled={saving}
             id="currentPassword"
             autoComplete="current-password"
             value={currentPassword}
@@ -286,10 +332,12 @@ export function PasswordSection({
           <ProfileField
             id="newPassword"
             label="Nova senha"
+            hint="Use pelo menos 10 caracteres."
             error={errors.newPassword}
             className={PASSWORD_CONTROL}
           >
             <PasswordInput
+              disabled={saving}
               id="newPassword"
               autoComplete="new-password"
               value={newPassword}
@@ -303,6 +351,7 @@ export function PasswordSection({
             className={PASSWORD_CONTROL}
           >
             <PasswordInput
+              disabled={saving}
               id="confirm"
               autoComplete="new-password"
               value={confirm}
@@ -311,9 +360,7 @@ export function PasswordSection({
           </ProfileField>
         </div>
         <p className="text-[0.9rem] text-muted-foreground">
-          {impersonating
-            ? 'Numa sessão de suporte a senha não pode ser trocada.'
-            : 'Ao trocar a senha, você sai de todos os aparelhos e entra de novo com a senha nova.'}{' '}
+          Ao trocar a senha, você sai de todos os aparelhos e entra de novo com a nova senha.{' '}
           Esqueceu a senha atual?{' '}
           <a
             href="/esqueci-senha"
@@ -323,11 +370,7 @@ export function PasswordSection({
           </a>
           .
         </p>
-        <button
-          type="submit"
-          disabled={saving || impersonating}
-          className="sz-btn min-h-11 self-start"
-        >
+        <button type="submit" disabled={saving} className="sz-btn min-h-11 self-start">
           {saving ? <Spinner /> : null}
           Alterar senha
         </button>

@@ -12,12 +12,7 @@
         "aula": 10,
         "titulo": "Uma barra parece o triplo",
         "duracaoEstimadaS": 68,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
         "cenario": "sala-do-dede",
         "objetos": [
           "post-sem-autor",
@@ -251,10 +246,7 @@
         "aula": 10,
         "titulo": "Uma versão corrigida",
         "duracaoEstimadaS": 92,
-        "elenco": [
-          "helena",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "debinha-visionario"],
         "cenario": "geladeira-solidaria",
         "objetos": [
           "post-da-campanha",

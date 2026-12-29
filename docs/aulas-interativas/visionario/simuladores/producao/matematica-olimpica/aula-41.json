@@ -12,24 +12,14 @@
         "aula": 41,
         "titulo": "Um resto só",
         "duracaoEstimadaS": 101,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario",
           "debinha-visionario": "debinha-visionario"
         },
         "cenario": "bancada-de-projeto",
-        "objetos": [
-          "caixa-de-convites",
-          "pacotes",
-          "formula-com-legenda",
-          "prova-da-unicidade"
-        ],
+        "objetos": ["caixa-de-convites", "pacotes", "formula-com-legenda", "prova-da-unicidade"],
         "planos": [
           {
             "ancora": "A gráfica entregou três mil duzentos e cinquenta convites da formatura, e o Dedé vai empacotar em pacotes de oito.",
@@ -198,11 +188,7 @@
         "aula": 41,
         "titulo": "Os grupos ou só o que sobra",
         "duracaoEstimadaS": 119,
-        "elenco": [
-          "helena",
-          "dede-visionario",
-          "debinha-visionario"
-        ],
+        "elenco": ["helena", "dede-visionario", "debinha-visionario"],
         "figurino": {
           "helena": "helena-aula",
           "dede-visionario": "dede-visionario-escola",
