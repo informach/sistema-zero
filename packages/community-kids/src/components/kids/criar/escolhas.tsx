@@ -88,7 +88,7 @@ function EscolhaDeProjeto({
         className="kz-escolha-projeto h-full"
         figura={<ArteDaFerramenta id={id} className="size-18 rounded-(--fx-raio) sm:size-24" />}
         nome={
-          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span className="kz-ferramenta-nivel flex flex-wrap items-center">
             {nome}
             {selos}
           </span>
@@ -113,7 +113,7 @@ function EscolhaDeProjeto({
           <span className="kz-nome">{nome}</span>
           <span className="kz-apoio">{frase}</span>
           {selos.length ? (
-            <span className="mt-auto flex flex-wrap gap-1.5 pt-1 max-sm:hidden">{selos}</span>
+            <span className="mt-auto flex flex-wrap gap-1.5 pt-[0.4em] max-sm:hidden">{selos}</span>
           ) : null}
         </span>
         <ChevronRight
@@ -203,8 +203,8 @@ export function Escolhas({
         className={
           faixa === 'faisca'
             ? primeiraVez && escolhas.length === 4 && escolhas.every(abre)
-              ? 'max-sm:grid-cols-2 kz-primeira-criacao'
-              : 'max-sm:grid-cols-2'
+              ? 'kz-criar-blocos max-sm:grid-cols-2 kz-primeira-criacao'
+              : 'kz-criar-blocos max-sm:grid-cols-2'
             : undefined
         }
       >

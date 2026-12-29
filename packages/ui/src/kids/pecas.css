@@ -2374,27 +2374,35 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: calc(var(--fx-vao) * 0.25);
+    height: 100%;
+    gap: calc(var(--fx-vao) * 0.3);
     min-width: 0;
     padding: calc(var(--fx-vao) * 0.7) calc(var(--fx-vao) * 0.5);
     text-align: center;
   }
   .kz-conquista > .kz-ladrilho {
     --kz-lado: calc(var(--fx-ladrilho) * 1.7);
-    margin-bottom: calc(var(--fx-vao) * 0.15);
   }
   .kz-conquista > :is(h3, p) {
     margin: 0;
   }
+  .kz-conquista > h3 {
+    margin-top: 0.2em;
+  }
   .kz-conquista--falta {
     border: 2px dashed var(--kz-estrela-vazia);
     border-radius: var(--fx-raio-carta);
-    background: rgb(255 255 255 / 0.45);
+    background: var(--kz-conquista-pendente);
   }
   .kz-conquista--falta > .kz-ladrilho {
+    border-radius: 28%;
     background: var(--sz-ground-alt);
     box-shadow: none;
     color: var(--sz-ink-muted);
+  }
+  .kz-conquista--falta > .kz-ladrilho > svg {
+    width: calc(var(--fx-ladrilho) * 0.9);
+    height: calc(var(--fx-ladrilho) * 0.9);
   }
   /* Quanto falta: a barra em cima e a conta embaixo, sempre no pé do cartão. */
   .kz-conquista > .kz-progresso {

@@ -264,6 +264,28 @@ async function conferirDestaque(page) {
   const faixa = await page.locator('html').getAttribute('data-band')
   const indice = FAIXAS.indexOf(faixa)
   assert.ok(indice >= 0)
+  if (faixa === 'inventor') {
+    const opcoes = page.getByRole('group', { name: 'Seu jeito de participar' })
+    const botoes = opcoes.getByRole('button')
+    assert.equal(await botoes.count(), 3)
+    if (page.viewportSize().width === 1440) {
+      for (const botao of await botoes.all()) {
+        assert.equal((await botao.boundingBox()).height, 69)
+        const figura = await botao.locator('.kz-ladrilho').boundingBox()
+        assert.equal(figura.x - (await botao.boundingBox()).x, 12)
+      }
+    }
+    await botoes.nth(1).press('Space')
+    assert.equal(await botoes.nth(1).getAttribute('aria-pressed'), 'true')
+    assert.equal(await opcoes.locator('[aria-pressed="true"]').count(), 1)
+  }
+  if (indice >= 2 && page.viewportSize().width === 1440) {
+    const linha = page.locator('[aria-labelledby="oficinas-suas"] .kz-item').first()
+    const figura = await linha.locator('.kz-ladrilho').boundingBox()
+    const lado = [38, 36, 32, 32, 32][indice - 2] * 1.3
+    assert.ok(Math.abs(figura.width - lado) < 0.02)
+    assert.equal(figura.width, figura.height)
+  }
   const cartao = page.locator('[aria-labelledby="proxima-oficina"]')
   const acao = cartao.getByRole(indice === 0 ? 'button' : 'link', {
     name: indice === 0 ? 'Chamar um adulto' : 'Entrar na sala',

@@ -31,6 +31,34 @@ export const stagingRuntimeCiJobs = Object.freeze([
   ]),
 ])
 
+/** Passos de jobs exigidos que testam só o conteúdo dos cursos, nunca o Worker nem o que ele
+ * serve (29/12/2026): `bun test docs/aulas-interativas-tecnico/qa` e os tutoriais do Como Fazer.
+ * Uma falha deles, de outra frente, segurava o deploy do Worker de staging. O job só passa com
+ * eles reprovados se todos os outros passos dele deram certo; passo exigido pulado reprova. */
+export const stagingRuntimeExcludedCiSteps = Object.freeze({
+  'ci-demais': Object.freeze([
+    'Testes dos cursos e guardas de vocabulário',
+    'Tutoriais do Como Fazer',
+  ]),
+})
+const runnerStep = (name) =>
+  name === 'Set up job' || name === 'Complete job' || name.startsWith('Post ')
+
+export function runtimeJobApproved(job) {
+  if (job.status !== 'completed') return false
+  if (job.conclusion === 'success') return true
+  const excluded = stagingRuntimeExcludedCiSteps[job.name]
+  if (!excluded || job.conclusion !== 'failure') return false
+  const steps = Array.isArray(job.steps) ? job.steps : []
+  return (
+    steps.some((step) => excluded.includes(step.name) && step.conclusion === 'failure') &&
+    steps.every(
+      (step) =>
+        excluded.includes(step.name) || runnerStep(step.name) || step.conclusion === 'success',
+    )
+  )
+}
+
 /** Manual staging accepts a fully qualified internal candidate before the app wave.
  * Production continues to require main, the promoted PR and its approved IaC plan.
  */
@@ -81,10 +109,7 @@ export async function resolveStagingRuntimeSource(sha, ref, get) {
   for (const name of stagingRuntimeCiJobs) {
     const matching = jobs.filter((job) => job.name === name)
     assert.equal(matching.length, 1, `Unique CI job required: ${name}`)
-    assert(
-      matching[0].status === 'completed' && matching[0].conclusion === 'success',
-      `CI not approved: ${name}`,
-    )
+    assert(runtimeJobApproved(matching[0]), `CI not approved: ${name}`)
   }
   return {
     sha,

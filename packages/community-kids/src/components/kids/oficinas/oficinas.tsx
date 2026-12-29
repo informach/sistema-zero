@@ -374,7 +374,7 @@ function EmLinhas({
     <>
       {agenda.courses.length ? (
         <Parte id="oficinas-suas" titulo="Suas oficinas">
-          <Lista>
+          <Lista className="kz-agenda-encontros">
             {agenda.courses.map((curso) => (
               <Linha
                 key={curso.id}
@@ -403,7 +403,7 @@ function EmLinhas({
       ) : null}
       {adiante.length ? (
         <Parte id="oficinas-proximos" titulo="Próximos encontros">
-          <Lista>
+          <Lista className="kz-agenda-encontros">
             {adiante.map((item) => (
               <Linha
                 key={item.id}
@@ -428,7 +428,7 @@ function EmLinhas({
       ) : null}
       {passados.length ? (
         <Parte id="oficinas-passados" titulo="Já aconteceram">
-          <Lista>
+          <Lista className="kz-agenda-encontros">
             {passados.map((item) => (
               <Linha
                 key={item.id}
