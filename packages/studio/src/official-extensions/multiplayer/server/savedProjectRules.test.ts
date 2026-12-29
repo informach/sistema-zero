@@ -546,25 +546,43 @@ describe('Pro JavaScript na sala online (MP-44)', () => {
     )
   })
 
-  test('MP-50: o Mundo 3D do Pro continua recusado (a foto do mundo é do Clássico)', async () => {
+  test('MP-44: o Mundo 3D do Pro abre a sala com a foto da árvore do Pro e as regras do Clássico', async () => {
     const classic = familyProject('cooperative', 'world-3d')
     const { convertClassicToProTree } = await import('../../../state/convertToPro')
     const tree = await convertClassicToProTree({ ...classic, extraFiles: [] } as never)
-    const result = await compileSavedMultiplayerProject(
-      {
-        ...classic,
-        kind: 'pro',
-        mode: 'code',
-        tree,
-        proMeta: { templateId: 'vanilla-vite', devScript: 'dev' },
-        files: { 'index.html': '', 'style.css': '', 'script.js': '' },
-        extraFiles: [],
+    const project = {
+      ...classic,
+      kind: 'pro',
+      mode: 'code',
+      tree,
+      proMeta: { templateId: 'vanilla-vite', devScript: 'dev' },
+      files: { 'index.html': '', 'style.css': '', 'script.js': '' },
+      extraFiles: [],
+    }
+    // A porta da foto recebe o projeto Pro; o documento que o serviço manda ao studio-runtime é a
+    // árvore do Pro com o script da foto (a cópia do motor) e o `mp` local.
+    const seen: unknown[] = []
+    const result = await compileSavedMultiplayerProject(project, COMMITTED_KERNEL_HASH, signal(), {
+      captureWorld3dCollisionMap: async (captured) => {
+        seen.push(captured)
+        return flatWorld3dMap()
       },
+    })
+    const fromClassic = await compileSavedMultiplayerProject(
+      classic,
       COMMITTED_KERNEL_HASH,
       signal(),
+      { captureWorld3dCollisionMap: async () => flatWorld3dMap() },
     )
-    expect(result).toMatchObject({ ok: false, reason: 'engine' })
-  })
+    if (!result.ok || !fromClassic.ok) throw new Error(JSON.stringify(result))
+    expect(result.manifest.engine).toMatchObject({ engineId: 'world-3d' })
+    expect(result.manifest.rulesHash).toBe(fromClassic.manifest.rulesHash)
+    expect(seen).toHaveLength(1)
+    const built = await buildWorld3dCaptureDocument(seen[0], '0123456789abcdef0123456789abcdef')
+    expect(built.document).toContain(JSON.stringify('0123456789abcdef0123456789abcdef'))
+    expect(built.document).toContain("Object.defineProperty(window, 'mp'")
+    expect(built.document).not.toContain('<script defer')
+  }, 60_000)
 
   test('a cópia alterada do motor aparece no detalhe e a árvore fica como estava', async () => {
     const project = await savedPro()

@@ -10,7 +10,8 @@ import { expect, type Page, test } from '@playwright/test'
  * porta nativa) e a cópia do Multiplayer vazia; os dados de cada vaga vão no nome do quadro. As
  * quatro telas jogam com o kernel versionado numa sala local.
  *
- * Onde continua recusado, a recusa é a certa: a cópia do motor alterada e o Mundo 3D do Pro.
+ * Onde continua recusado, a recusa é a certa: a cópia do motor alterada. Desde a MP-44 o Mundo 3D
+ * do Pro abre, com a foto do mundo da árvore do Pro.
  */
 const repo = fileURLToPath(new URL('../../../', import.meta.url))
 const fixture = (variant: string) =>
@@ -159,13 +160,69 @@ test('Pro: a cópia do motor alterada continua recusada, com a frase das cópias
   await expect(page.getByRole('button', { name: 'Abrir as quatro telas' })).toBeDisabled()
 })
 
-test('Pro: o Mundo 3D continua recusado, com a frase da foto do mundo', async ({ page }) => {
+// MP-44 (29/12/2026): o Mundo 3D do Pro abre as quatro telas. A foto do mundo sai da árvore do Pro
+// (a cópia do motor com o script da foto e o `mp` local) e o jogo da partida e a foto montam pela
+// execução leve com o three oficial. `@webgl`: no Firefox do CI, com janela sob o xvfb.
+test('Pro: o Mundo 3D tira a foto da árvore do Pro e o personagem a pé vira o jogador nas quatro telas', {
+  tag: '@webgl',
+}, async ({ page }) => {
+  test.setTimeout(180_000)
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => {
+    if (message.type() === 'error' || message.type() === 'warning') errors.push(message.text())
+  })
+  // A foto do mundo: o quadro escondido abre a árvore da foto (o script da foto e o mp local).
+  const photos: { fingerprint: string; capture: boolean; three: boolean }[] = []
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto('/?multiplayer-lab=1&pro-local=1')
   await importProject(page, world)
+  await page.exposeFunction('__szPhotoSeen', (seen: (typeof photos)[number]) => photos.push(seen))
+  await page.evaluate(() => {
+    new MutationObserver((records) => {
+      for (const record of records)
+        for (const node of record.addedNodes) {
+          const frame = node as HTMLIFrameElement
+          if (frame.tagName !== 'IFRAME' || !('labWorldPhoto' in frame.dataset)) continue
+          const text = frame.srcdoc
+          void (window as unknown as { __szPhotoSeen: (value: unknown) => void }).__szPhotoSeen({
+            fingerprint: String(text.length),
+            capture: text.includes('sz-multiplayer-lab-world-photo'),
+            three: text.includes('three.module.js'),
+          })
+        }
+    }).observe(document.body, { childList: true })
+  })
   await page.getByRole('tab', { name: 'Quatro jogadores' }).click()
-  await expect(
-    page.getByText(/o Mundo 3D ainda não abre as quatro telas nem a sala online/),
-  ).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Abrir as quatro telas' })).toBeDisabled()
+  await page.getByRole('button', { name: 'Abrir as quatro telas' }).click()
+  await expect(phase(page)).toHaveAttribute('data-phase', /playing|failed/, { timeout: 120_000 })
+  if ((await phase(page).getAttribute('data-phase')) !== 'playing') {
+    const detail = await page
+      .getByRole('dialog')
+      .textContent()
+      .catch(() => null)
+    throw new Error(`O laboratório parou: ${detail}\n${errors.slice(-12).join('\n')}`)
+  }
+  // A foto foi tirada da árvore do Pro (o script da foto e o three oficial no documento dela).
+  expect(photos).toHaveLength(1)
+  expect(photos[0]).toMatchObject({ capture: true, three: true })
+  await expect(page.locator('iframe[data-lab-world-photo]')).toHaveCount(0)
+  for (const slot of [1, 2, 3, 4]) {
+    const body = page.frameLocator(`iframe[data-player="${slot}"]`).locator('body')
+    await expect(body).toHaveAttribute('data-partida', 'pronta', { timeout: 60_000 })
+    await expect(body).toHaveAttribute('data-vinculo', 'ok')
+  }
+  const element = await page.locator('iframe[data-player="1"]').elementHandle()
+  const frame = await element?.contentFrame()
+  if (!frame) throw new Error('A tela do Jogador 1 não abriu.')
+  type World = { SZWorld3D: { playerPos(axis: string): number } }
+  const heroX = () => frame.evaluate(() => (window as unknown as World).SZWorld3D.playerPos('x'))
+  const before = await heroX()
+  // O teclado vira entrada da partida; o kernel move e a pose volta ao personagem nativo.
+  await page.locator('iframe[data-player="1"]').click()
+  await page.keyboard.down('ArrowRight')
+  await expect.poll(heroX, { timeout: 15_000 }).toBeGreaterThan(before)
+  await page.keyboard.up('ArrowRight')
+  await page.getByRole('button', { name: 'Encerrar' }).click()
+  await expect(page.locator('iframe[data-player]')).toHaveCount(0)
 })

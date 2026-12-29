@@ -8,6 +8,7 @@ import {
 } from '#core'
 import { VITE_CONFIG_VANILLA } from '../../components/code/pro-templates/base'
 import { sameTextExceptLineBreaks } from '../../monaco/lineBreaks'
+import { type LightElement, parseLightHtml } from './lightProHtml'
 
 /**
  * Execução leve do Pro (etapa 3 do plano, "Pro em escala"): o projeto que o navegador consegue
@@ -86,8 +87,25 @@ function localTarget(value: string): string | null {
   return trimmed
 }
 
-function resolveModule(tree: ProjectTree, importer: string, specifier: string): string {
+/** O módulo oficial que a projeção liga a uma biblioteca (`three` no Mundo 3D do Pro, MP-44). */
+const OFFICIAL = 'sz-official:'
+
+function resolveModule(
+  tree: ProjectTree,
+  importer: string,
+  specifier: string,
+  official?: ReadonlyMap<string, string>,
+): string {
   if (/[?#]/.test(specifier)) hosted(`consulta do Vite em ${specifier}`)
+  // A biblioteca que a projeção liga ao módulo oficial (a MESMA versão do package.json). Uma chave
+  // que termina em `/` é um prefixo (`three/addons/`, como no mapa de importação do Clássico).
+  if (official) {
+    const exact = official.get(specifier)
+    if (exact !== undefined) return `${OFFICIAL}${exact}`
+    for (const [prefix, url] of official)
+      if (prefix.endsWith('/') && specifier.startsWith(prefix))
+        return `${OFFICIAL}${url}${specifier.slice(prefix.length)}`
+  }
   let base: string | null
   if (specifier.startsWith('/')) base = normalize(specifier)
   else if (specifier.startsWith('./') || specifier.startsWith('../')) {
@@ -214,6 +232,26 @@ export interface PrivateProPlanProjection {
   scripts: ReadonlyMap<string, string>
   /** Existing asset-bundle paths mapped to the exact project bytes for the isolated iframe. */
   media: ReadonlyMap<string, string>
+  /**
+   * MP-44 (Mundo 3D do Pro, 29/12/2026): as bibliotecas do `package.json` que a projeção liga ao
+   * módulo OFICIAL da mesma versão (o nome, a versão exata e o endereço). É o `three` que o Clássico
+   * já usa em toda prévia 3D; o Vite empacota o mesmo arquivo da mesma versão.
+   */
+  official?: ReadonlyMap<string, { readonly version: string; readonly url: string }>
+  /** Os prefixos oficiais da mesma biblioteca (`three/addons/` → a pasta dos addons da versão). */
+  officialPrefixes?: ReadonlyMap<string, string>
+  /**
+   * MP-44: scripts confiáveis (a foto do mundo) que rodam como módulos em linha logo depois do
+   * módulo do motor conferido (`verifiedEnginePath`), antes de qualquer código da criança.
+   */
+  afterEngine?: readonly string[]
+  /**
+   * MP-44: o script comum do projeto com `defer` (o `script.js` do jogo convertido, depois dos
+   * módulos do motor) entra como um módulo em linha que roda o MESMO texto num script comum, no
+   * escopo global, na mesma vez da lista dos adiados (os módulos e os `defer` rodam em ordem, antes
+   * do `DOMContentLoaded`).
+   */
+  deferredScripts?: boolean
 }
 
 function plan(
@@ -240,13 +278,21 @@ function plan(
       return hosted('package.json inválido')
     }
     const dependencies = (parsed as { dependencies?: unknown }).dependencies
-    if (dependencies && typeof dependencies === 'object' && Object.keys(dependencies).length)
-      return hosted('o projeto usa bibliotecas')
+    if (dependencies && typeof dependencies === 'object')
+      for (const [name, version] of Object.entries(dependencies as Record<string, unknown>))
+        if (projection?.official?.get(name)?.version !== version)
+          return hosted('o projeto usa bibliotecas')
   }
   const indexHtml = fileText(tree, 'index.html')
   if (indexHtml === null) return hosted('sem index.html')
 
-  const document = new DOMParser().parseFromString(indexHtml, 'text/html')
+  const document = parseLightHtml(indexHtml)
+  const official = projection?.official
+    ? new Map([
+        ...[...projection.official].map(([name, item]) => [name, item.url] as const),
+        ...[...(projection.officialPrefixes ?? [])],
+      ])
+    : undefined
   const ids = new Map<string, number>()
   const modules: string[] = []
   const css: string[] = []
@@ -284,7 +330,12 @@ function plan(
     let rewritten = ''
     let cursor = 0
     for (const source of sources) {
-      const resolved = resolveModule(tree, path, source.value)
+      const resolved = resolveModule(tree, path, source.value, official)
+      if (resolved.startsWith(OFFICIAL)) {
+        rewritten += `${code.slice(cursor, source.start)}${JSON.stringify(resolved.slice(OFFICIAL.length))}`
+        cursor = source.end
+        continue
+      }
       if (resolved.endsWith('.css') && !source.sideEffectOnly)
         return hosted(`CSS importado com nome em ${path}`)
       const target = visit(resolved)
@@ -296,7 +347,7 @@ function plan(
   }
 
   if (document.querySelector('base')) return hosted('<base> no index.html')
-  const handled = new Set<Element>()
+  const handled = new Set<LightElement>()
   const projected = new Set<string>()
   for (const script of document.querySelectorAll('script')) {
     const type = (script.getAttribute('type') ?? '').trim().toLowerCase()
@@ -311,15 +362,29 @@ function plan(
         const source = overlay ?? fileText(tree, file)
         // A local script with scheduling/integrity attributes cannot be inlined with the same
         // behavior. The project can keep it and run on the full Pro host when supported.
+        const deferred =
+          projection.deferredScripts === true &&
+          script.hasAttribute('defer') &&
+          !['async', 'integrity'].some((attr) => script.hasAttribute(attr))
         if (
           source === null ||
           !/\.js$/i.test(file) ||
-          ['async', 'defer', 'integrity'].some((attr) => script.hasAttribute(attr))
+          (!deferred && ['async', 'defer', 'integrity'].some((attr) => script.hasAttribute(attr)))
         )
           return hosted(`script local incompatível: ${src}`)
         if (overlay !== undefined) {
           if (projected.has(file)) return hosted(`script projetado em duplicidade: ${src}`)
           projected.add(file)
+        }
+        if (deferred) {
+          // O mesmo texto num script comum, no escopo global, na vez do `defer`: um módulo em
+          // linha está na mesma lista dos adiados, e o script comum inserido roda na hora.
+          const replacement = document.createElement('script')
+          replacement.setAttribute('type', 'module')
+          replacement.textContent = `const s=document.createElement("script");s.textContent=${JSON.stringify(source).replace(/</g, '\\u003c')};document.head.appendChild(s);s.remove()`
+          script.replaceWith(replacement)
+          handled.add(replacement)
+          continue
         }
         script.removeAttribute('src')
         script.textContent = source.replace(/<\/script/gi, '<\\/script')
@@ -330,14 +395,29 @@ function plan(
     if (src === null) return hosted('script de módulo escrito dentro do index.html')
     const local = localTarget(src)
     if (local === null) return hosted('script de módulo de fora do projeto')
-    const entry = visit(
-      resolveModule(tree, 'index.html', local.startsWith('/') ? local : `./${local}`),
+    const resolvedEntry = resolveModule(
+      tree,
+      'index.html',
+      local.startsWith('/') ? local : `./${local}`,
     )
+    const entry = visit(resolvedEntry)
     const replacement = document.createElement('script')
     replacement.setAttribute('type', 'module')
     replacement.textContent = `import ${JSON.stringify(`${KEY}${entry}`)}`
     script.replaceWith(replacement)
     handled.add(replacement)
+    // MP-44: os scripts confiáveis da foto do mundo rodam logo depois do módulo do motor (a mesma
+    // lista dos adiados, em ordem), em texto no documento: o studio-runtime confere o nonce nele.
+    if (resolvedEntry === projection?.verifiedEnginePath && projection.afterEngine?.length) {
+      const trusted = projection.afterEngine.map((text) => {
+        const element = document.createElement('script')
+        element.setAttribute('type', 'module')
+        element.textContent = text.replace(/<\/script/gi, '<\\/script')
+        handled.add(element)
+        return element
+      })
+      replacement.after(...trusted)
+    }
   }
   if (projection && projected.size !== projection.scripts.size)
     return hosted('os scripts do cenário não estão ligados ao index.html')
@@ -388,7 +468,19 @@ function plan(
   bootstrap.textContent = `(()=>{const s=${encoded};const m={};for(let i=0;i<s.length;i++)m[${JSON.stringify(KEY)}+i]=URL.createObjectURL(new Blob([s[i]],{type:"text/javascript"}));const e=document.createElement("script");e.type="importmap";e.textContent=JSON.stringify({imports:m});document.currentScript.after(e)})()`
   const policy = document.createElement('meta')
   policy.setAttribute('http-equiv', 'Content-Security-Policy')
-  policy.setAttribute('content', LIGHT_PRO_CSP)
+  // O módulo oficial (MP-44) é o único endereço de fora que a página carrega.
+  const officialOrigins = [
+    ...new Set([...(official?.values() ?? [])].map((url) => new URL(url).origin)),
+  ]
+  policy.setAttribute(
+    'content',
+    officialOrigins.length
+      ? LIGHT_PRO_CSP.replace(
+          "script-src 'unsafe-inline' blob:",
+          `script-src 'unsafe-inline' blob: ${officialOrigins.join(' ')}`,
+        )
+      : LIGHT_PRO_CSP,
+  )
   const referrer = document.createElement('meta')
   referrer.setAttribute('name', 'referrer')
   referrer.setAttribute('content', 'no-referrer')
