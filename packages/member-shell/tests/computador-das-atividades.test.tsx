@@ -383,7 +383,7 @@ test('na aula, as práticas ficam no cartão, sem mesa nem diálogo de tela chei
         <MissaoNaAula
           faixa={band}
           programa={app}
-          fala={{ pose: 'thinking', children: 'Pratique.' }}
+          fala={{ pose: 'thinking', children: 'Faça você.', ouvir: ['Faça você.'] }}
           comandos={null}
           acao={null}
         >
