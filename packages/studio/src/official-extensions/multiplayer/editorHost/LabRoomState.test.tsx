@@ -60,6 +60,12 @@ describe('O que a sala confirmou (laboratório da equipe)', () => {
     expect(document.querySelector('[data-lab-room-state]') === null).toBe(true)
   })
 
+  test('sem sala (o laboratório parou antes das telas), o quadro não aparece', () => {
+    render(<LabRoomState snapshot={null} />)
+    expect(screen.queryByText('O que a sala confirmou') === null).toBe(true)
+    expect(document.querySelector('[data-lab-room]') === null).toBe(true)
+  })
+
   test('aberto, mostra uma linha por tela e publica o estado que a sala mandou', () => {
     const state = publicState({})
     const room = snapshot({ 1: state, 2: state, 3: state, 4: null })

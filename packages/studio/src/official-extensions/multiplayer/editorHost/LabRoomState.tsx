@@ -92,9 +92,11 @@ export function labRoomLine(view: LabRoomView): string {
   return parts.join(' · ')
 }
 
-export function LabRoomState({ snapshot }: { snapshot: RoomSnapshot | null }): JSX.Element {
+export function LabRoomState({ snapshot }: { snapshot: RoomSnapshot | null }): JSX.Element | null {
   const [open, setOpen] = useState(false)
-  const state = open && snapshot ? labRoomState(snapshot) : null
+  // Sem sala (o laboratório parou antes das telas), não há o que mostrar.
+  if (!snapshot) return null
+  const state = open ? labRoomState(snapshot) : null
   return (
     <details
       className="text-xs"
