@@ -2391,3 +2391,23 @@
     }
   }
 }
+
+/* Os dois assuntos da turma dividem o espaço à esquerda dos recados.
+   O primeiro tem largura limitada para caberem nomes longos em ambos. */
+@media (width >= 88rem) {
+  [data-band="explorador"] .kz-assuntos-com-equipe {
+    grid-template-columns: fit-content(25%) minmax(0, 1fr) calc(50% - var(--fx-vao) * 0.4);
+    & .kz-escolha:not(:last-child) {
+      padding-inline: calc(var(--fx-vao) * 0.35);
+      gap: 0.5rem;
+      & > span:last-child {
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        gap: 0;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+    }
+  }
+}

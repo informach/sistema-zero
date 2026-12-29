@@ -194,21 +194,34 @@ function Assuntos({ navigation }: DosAssuntos) {
   const { channels, channel, onSelectChannel } = navigation
   const deNovo = (canal: HubChannelView) =>
     novidadeDoCanal(canal) ?? (soDaEquipe(canal) ? 'Só a equipe escreve' : 'Nada novo')
+  // Com dois assuntos da turma, preservar a outra metade para os avisos da equipe.
+  const separarEquipe = channels.length === 3 && channels.filter(soDaEquipe).length === 1
+  const opcoes = channels.map((canal, i) => ({
+    equipe: soDaEquipe(canal),
+    id: canal.id,
+    texto: (
+      <>
+        {canal.name}
+        <span className="kz-apoio block">{deNovo(canal)}</span>
+      </>
+    ),
+    figura: figuraDoCanal(canal.slug, i),
+  }))
+  const ordenadas = separarEquipe
+    ? [...opcoes.filter((opcao) => !opcao.equipe), ...opcoes.filter((opcao) => opcao.equipe)]
+    : opcoes
   return (
     <Escolhas
       rotulo="Assuntos"
       emLinha
-      className={channels.length >= 3 ? 'sm:grid-cols-2 min-[88rem]:grid-cols-3' : 'sm:grid-cols-2'}
-      opcoes={channels.map((canal, i) => ({
-        id: canal.id,
-        texto: (
-          <>
-            {canal.name}
-            <span className="kz-apoio block">{deNovo(canal)}</span>
-          </>
-        ),
-        figura: figuraDoCanal(canal.slug, i),
-      }))}
+      className={
+        separarEquipe
+          ? 'kz-assuntos-com-equipe sm:grid-cols-2'
+          : channels.length >= 3
+            ? 'sm:grid-cols-2 min-[88rem]:grid-cols-3'
+            : 'sm:grid-cols-2'
+      }
+      opcoes={ordenadas}
       escolhidas={channel ? [channel.id] : []}
       onEscolher={(id) => {
         const canal = channels.find((item) => item.id === id)
