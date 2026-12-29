@@ -2077,3 +2077,38 @@
     height: calc(var(--fx-toque) * 0.46);
   }
 }
+
+@media (width < 40rem) {
+  [data-band="faisca"] {
+    & .kz-jeito__bloco .kz-chave {
+      width: 5.75rem;
+      height: 3.25rem;
+    }
+    & .kz-ferramentas ul.kz-ferramentas__gavetas {
+      margin-top: 0.875rem;
+    }
+    & .kz-parte-no-cartao [aria-labelledby="minhas-conquistas"] {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1.625rem 1rem;
+      & .kz-secao {
+        justify-self: start;
+      }
+      & .kz-secao,
+      & .kz-ouvir {
+        margin-bottom: 1rem;
+      }
+      & .kz-ouvir {
+        justify-self: start;
+      }
+      & .kz-medalhas {
+        padding: 0;
+        gap: 1.375rem;
+      }
+      & .kz-medalhas > li {
+        gap: 0.875rem;
+        font-size: 1.1875rem;
+        line-height: 1.35;
+      }
+    }
+  }
+}
