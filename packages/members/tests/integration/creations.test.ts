@@ -1552,3 +1552,40 @@ test('Pensa da aula nunca reserva ou confirma no escritor legado', async () => {
   expect(confirmed.status).toBe(409)
   expect((await json(confirmed)).error.code).toBe('CREATION_REOPEN_REQUIRED')
 })
+
+test('Sonora V1 separa as músicas do perfil e do Família na reserva, confirmação, índice e baixa', async () => {
+  const ctx = buildWithTools()
+  grantLifetime(ctx.entitlements, { userId: ACCOUNT, courseRef: 'adult-estudio-completo' })
+  const path = '/members/creations/sonora'
+  const item = `${path}/obra`
+  for (const adult of [false, true]) {
+    const headers = adult
+      ? { 'x-auth-user-id': ACCOUNT, 'content-type': 'application/json' }
+      : kidHeaders
+    const suffix = adult ? '?audience=adult' : ''
+    const name = adult ? 'Família' : 'Infantil'
+    const meta = uploadBody({ name, kind: 'sonora-realizador', formatVersion: 1, baseRevision: 0 })
+    const reserved = await req(ctx.app, 'POST', `${item}/upload${suffix}`, meta, headers)
+    expect(reserved.status).toBe(200)
+    const ticket = await json(reserved)
+    expect(ticket.storageKey).toBe(
+      `creations/${adult ? `adult/${ACCOUNT}` : USER}/sonora/obra/1.json.gz`,
+    )
+    const confirmed = await req(
+      ctx.app,
+      'POST',
+      `${item}/commit${suffix}`,
+      { revision: 1 },
+      headers,
+    )
+    expect(confirmed.status).toBe(200)
+    const list = await json(await req(ctx.app, 'GET', path + suffix, undefined, headers))
+    expect(list.items).toMatchObject([{ name, revision: 1, itemId: 'obra' }])
+    const downloaded = await json(
+      await req(ctx.app, 'GET', `${item}/download${suffix}`, undefined, headers),
+    )
+    expect(downloaded.storageKey).toBe(ticket.storageKey)
+  }
+  expect((await listOf(ctx, 'sonora'))[0].name).toBe('Infantil')
+  expect(await listOf(ctx, 'studio')).toEqual([])
+})
