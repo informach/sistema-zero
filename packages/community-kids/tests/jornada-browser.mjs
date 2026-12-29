@@ -17,6 +17,30 @@ const valor = (nome) => process.argv.find((a) => a.startsWith(`--${nome}=`))?.sp
 const so = valor('so')?.split(',')
 const nomes = valor('nome')?.split(',')
 const soFaixa = valor('faixa')?.split(',')
+// A largura das letras varia entre os sistemas. Conferir o ícone, a letra, o
+// espaço e o ajuste ao texto renderizado em vez de fixar a soma em pixels.
+async function conferirAtalho(link, nome, fonte, icone, intervalo, borda) {
+  const medidas = await link.evaluate((a) => {
+    const palavra = a.querySelector('span')
+    const texto = palavra.getBoundingClientRect()
+    const svg = a.querySelector('svg').getBoundingClientRect()
+    return {
+      palavra: palavra.textContent.trim(),
+      fonte: getComputedStyle(palavra).fontSize,
+      icone: svg.width,
+      intervalo: Math.max(texto.left - svg.right, svg.left - texto.right),
+      livre: a.getBoundingClientRect().width - texto.width - svg.width,
+      cortado: palavra.scrollWidth > palavra.clientWidth,
+    }
+  })
+  assert.equal(medidas.palavra, nome)
+  assert.equal(medidas.fonte, fonte)
+  assert.equal(medidas.icone, icone)
+  assert.ok(Math.abs(medidas.intervalo - intervalo) < 0.1, JSON.stringify(medidas))
+  assert.ok(Math.abs(medidas.livre - intervalo - 2 * borda) < 0.1, JSON.stringify(medidas))
+  assert.equal(medidas.cortado, false)
+}
+
 /** [nome, largura, altura]: a altura, sem dizer, é a do celular ou a do computador. */
 const TELAS = (valor('larguras') ?? '1440,768,390').split(',').map((nome) => {
   const [largura, altura = largura < 500 ? 844 : 900] = nome.split('x').map(Number)
@@ -267,11 +291,7 @@ await runKidsComponentBrowser(
             if (nome === 'Inicio' && faixa === 'explorador' && largura === 390) {
               const ver = page.getByRole('link', { name: /^Ver o curso / }).first()
               const caixa = await ver.boundingBox()
-              assert.equal(
-                Math.round(caixa.width),
-                192,
-                'Ver o curso preserva o tamanho do ícone e do texto',
-              )
+              await conferirAtalho(ver, 'Ver o curso', '20px', 26, 26 * 0.42, 58 * 0.4)
               assert.equal(caixa.height, 58)
             }
             if (nome === 'Trilha' && faixa === 'faisca' && largura === 390) {
@@ -283,11 +303,7 @@ await runKidsComponentBrowser(
               const ajuda = page.getByRole('link', { name: 'Ver exemplos e pedir ajuda' })
               await ajuda.waitFor()
               const caixa = await ajuda.boundingBox()
-              assert.equal(
-                Math.round(caixa.width),
-                236,
-                'texto, espaço e seta da ajuda de Aprender',
-              )
+              await conferirAtalho(ajuda, 'Ver exemplos e pedir ajuda', '16px', 20, 6, 0)
               assert.equal(caixa.height, 44)
             }
             if (nome === 'Inicio' && (faixa === 'construtor' || faixa === 'inventor')) {
