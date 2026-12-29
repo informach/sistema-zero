@@ -1,6 +1,10 @@
 'use client'
 
 import { invBarras, invBarrasMaximos } from '@sistemazero/core/activity-games/explorador/n1'
+import {
+  PLANO_BARRAS_DIFERENTES,
+  PLANO_BARRAS_IGUAIS,
+} from '@sistemazero/core/activity-games/explorador/plano-barras'
 import { QuadroAula, registroCom, type TemaAula, temaAula, useTeclado } from './kit-aulas'
 import { BALOO, COR, em } from './m1-pecas'
 import {
@@ -181,10 +185,12 @@ export function InvBarrasGame({
           rotulo: D === 0 ? 'Cada barra' : 'O maior',
         },
       ]
+  // Edições publicadas antes da correção podiam herdar o plano de barras iguais.
+  const plano = D === 0 ? PLANO_BARRAS_IGUAIS : PLANO_BARRAS_DIFERENTES
   const regTop = m1 ? RY : RY + 34
   return (
     <QuadroAula
-      config={config}
+      config={m1 || !config.plano ? config : { ...config, plano }}
       play={play}
       marks={marks}
       disabled={disabled}

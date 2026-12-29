@@ -1,5 +1,5 @@
 {
-  "id": "c4ddbe8a-cf9d-41fc-a714-161268a11c0c",
+  "id": "ec79431c-b6c7-44d1-afb3-81931f6dcc60",
   "prevId": "7a3d6e61-24f1-46c4-a68a-2b08ded44d88",
   "version": "7",
   "dialect": "postgresql",
@@ -5943,7 +5943,7 @@
       "checkConstraints": {
         "canonical_retirement_receipts_tool_ck": {
           "name": "canonical_retirement_receipts_tool_ck",
-          "value": "\"members\".\"canonical_creation_retirement_receipts\".\"tool\" in ('pinta','studio','molda')"
+          "value": "\"members\".\"canonical_creation_retirement_receipts\".\"tool\" in ('pinta','studio','molda','sonora')"
         },
         "canonical_retirement_receipts_subject_ck": {
           "name": "canonical_retirement_receipts_subject_ck",
@@ -14585,7 +14585,7 @@
         },
         "creation_subject_erasures_prefixes_ck": {
           "name": "creation_subject_erasures_prefixes_ck",
-          "value": "(jsonb_typeof(\"members\".\"creation_subject_erasures\".\"prefixes\")='array' and octet_length(\"members\".\"creation_subject_erasures\".\"prefixes\"::text)<=1048576 and strpos(\"members\".\"creation_subject_erasures\".\"prefixes\"::text,'@')=0 and ((\"members\".\"creation_subject_erasures\".\"subject_kind\"='learner_profile' and replace(\"members\".\"creation_subject_erasures\".\"prefixes\"::text,\"members\".\"creation_subject_erasures\".\"subject_id\"::text,'@') ~ '^.\"(creations/@/|creations/@/(studio|pinta|molda|lesson-studio|lesson-pinta|lesson-molda|lesson-pensa)/|creations/@/lesson-submissions/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/|subject-creations/v1/learner_profile/creations/@/|subject-lesson-creations/v1/learner_profile/[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{6}Z/creations/@/)\"(, \"(creations/@/|creations/@/(studio|pinta|molda|lesson-studio|lesson-pinta|lesson-molda|lesson-pensa)/|creations/@/lesson-submissions/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/|subject-creations/v1/learner_profile/creations/@/|subject-lesson-creations/v1/learner_profile/[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{6}Z/creations/@/)\")*.$') or (\"members\".\"creation_subject_erasures\".\"subject_kind\"='adult_account' and replace(\"members\".\"creation_subject_erasures\".\"prefixes\"::text,\"members\".\"creation_subject_erasures\".\"subject_id\"::text,'@') ~ '^.\"(creations/adult/@/|creations/@/lesson-submissions/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/|subject-creations/v1/adult_account/creations/adult/@/|subject-lesson-creations/v1/adult_account/[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{6}Z/creations/adult/@/)\"(, \"(creations/adult/@/|creations/@/lesson-submissions/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/|subject-creations/v1/adult_account/creations/adult/@/|subject-lesson-creations/v1/adult_account/[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{6}Z/creations/adult/@/)\")*.$'))) is true"
+          "value": "(jsonb_typeof(\"members\".\"creation_subject_erasures\".\"prefixes\")='array' and octet_length(\"members\".\"creation_subject_erasures\".\"prefixes\"::text)<=1048576 and strpos(\"members\".\"creation_subject_erasures\".\"prefixes\"::text,'@')=0 and ((\"members\".\"creation_subject_erasures\".\"subject_kind\"='learner_profile' and replace(\"members\".\"creation_subject_erasures\".\"prefixes\"::text,\"members\".\"creation_subject_erasures\".\"subject_id\"::text,'@') ~ '^.\"(creations/@/|creations/@/(studio|pinta|molda|sonora|lesson-studio|lesson-pinta|lesson-molda|lesson-pensa)/|creations/@/lesson-submissions/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/|subject-creations/v1/learner_profile/creations/@/|subject-lesson-creations/v1/learner_profile/[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{6}Z/creations/@/)\"(, \"(creations/@/|creations/@/(studio|pinta|molda|sonora|lesson-studio|lesson-pinta|lesson-molda|lesson-pensa)/|creations/@/lesson-submissions/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/|subject-creations/v1/learner_profile/creations/@/|subject-lesson-creations/v1/learner_profile/[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{6}Z/creations/@/)\")*.$') or (\"members\".\"creation_subject_erasures\".\"subject_kind\"='adult_account' and replace(\"members\".\"creation_subject_erasures\".\"prefixes\"::text,\"members\".\"creation_subject_erasures\".\"subject_id\"::text,'@') ~ '^.\"(creations/adult/@/|creations/@/lesson-submissions/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/|subject-creations/v1/adult_account/creations/adult/@/|subject-lesson-creations/v1/adult_account/[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{6}Z/creations/adult/@/)\"(, \"(creations/adult/@/|creations/@/lesson-submissions/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/|subject-creations/v1/adult_account/creations/adult/@/|subject-lesson-creations/v1/adult_account/[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{6}Z/creations/adult/@/)\")*.$'))) is true"
         },
         "creation_subject_erasures_state_ck": {
           "name": "creation_subject_erasures_state_ck",
@@ -18290,96 +18290,6 @@
         "hub_moderation_receipts_hash_ck": {
           "name": "hub_moderation_receipts_hash_ck",
           "value": "\"members\".\"hub_moderation_delivery_receipts\".\"payload_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"hub_moderation_delivery_receipts\".\"source_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"hub_moderation_delivery_receipts\".\"receipt_hash\" ~ '^[a-f0-9]{64}$'"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.invite_gift_inviters": {
-      "name": "invite_gift_inviters",
-      "schema": "members",
-      "columns": {
-        "source_id": {
-          "name": "source_id",
-          "type": "varchar(120)",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "user_id": {
-          "name": "user_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "first_name": {
-          "name": "first_name",
-          "type": "varchar(40)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "inviter_account_id": {
-          "name": "inviter_account_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "invite_gift_inviters_user_idx": {
-          "name": "invite_gift_inviters_user_idx",
-          "columns": [
-            {
-              "expression": "user_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "invite_gift_inviters_inviter_idx": {
-          "name": "invite_gift_inviters_inviter_idx",
-          "columns": [
-            {
-              "expression": "inviter_account_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "where": "inviter_account_id is not null",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "invite_gift_inviters_source_ck": {
-          "name": "invite_gift_inviters_source_ck",
-          "value": "\"members\".\"invite_gift_inviters\".\"source_id\" like 'scholarship:%'"
-        },
-        "invite_gift_inviters_name_ck": {
-          "name": "invite_gift_inviters_name_ck",
-          "value": "char_length(\"members\".\"invite_gift_inviters\".\"first_name\") between 1 and 40 and \"members\".\"invite_gift_inviters\".\"first_name\" = btrim(\"members\".\"invite_gift_inviters\".\"first_name\")"
         }
       },
       "isRLSEnabled": false
@@ -22937,6 +22847,174 @@
         "learning_saved_courses_subject_ck": {
           "name": "learning_saved_courses_subject_ck",
           "value": "\"members\".\"learning_saved_courses\".\"subject_kind\" in ('adult_account','learner_profile') and (\"members\".\"learning_saved_courses\".\"subject_kind\"<>'adult_account' or \"members\".\"learning_saved_courses\".\"subject_id\"=\"members\".\"learning_saved_courses\".\"creator_account_snapshot_id\")"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.learning_sonora_objects": {
+      "name": "learning_sonora_objects",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_id": {
+          "name": "subject_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creator_account_snapshot_id": {
+          "name": "creator_account_snapshot_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "storage_origin_key": {
+          "name": "storage_origin_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "generated": {
+            "as": "coalesce(\"creator_account_snapshot_id\"::text,'institution')",
+            "type": "stored"
+          }
+        },
+        "audience": {
+          "name": "audience",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "item_id": {
+          "name": "item_id",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "object_key": {
+          "name": "object_key",
+          "type": "varchar(1024)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "not_before": {
+          "name": "not_before",
+          "type": "timestamp (6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "locked_at": {
+          "name": "locked_at",
+          "type": "timestamp (6) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "attempts": {
+          "name": "attempts",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {
+        "learning_sonora_objects_key_uq": {
+          "name": "learning_sonora_objects_key_uq",
+          "columns": [
+            {
+              "expression": "object_key",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "learning_sonora_objects_due_idx": {
+          "name": "learning_sonora_objects_due_idx",
+          "columns": [
+            {
+              "expression": "not_before",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "learning_sonora_objects_subject_idx": {
+          "name": "learning_sonora_objects_subject_idx",
+          "columns": [
+            {
+              "expression": "subject_kind",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "subject_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "learning_sonora_objects_generation_fk": {
+          "name": "learning_sonora_objects_generation_fk",
+          "tableFrom": "learning_sonora_objects",
+          "tableTo": "creation_subject_generations",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "subject_kind",
+            "subject_id",
+            "storage_origin_key"
+          ],
+          "columnsTo": [
+            "subject_kind",
+            "subject_id",
+            "storage_origin_key"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "learning_sonora_objects_owner_ck": {
+          "name": "learning_sonora_objects_owner_ck",
+          "value": "((\"members\".\"learning_sonora_objects\".\"subject_kind\"='adult_account' and \"members\".\"learning_sonora_objects\".\"audience\"='adult' and \"members\".\"learning_sonora_objects\".\"creator_account_snapshot_id\"=\"members\".\"learning_sonora_objects\".\"subject_id\") or (\"members\".\"learning_sonora_objects\".\"subject_kind\"='learner_profile' and \"members\".\"learning_sonora_objects\".\"audience\"='kids')) is true"
+        },
+        "learning_sonora_objects_attempts_ck": {
+          "name": "learning_sonora_objects_attempts_ck",
+          "value": "\"members\".\"learning_sonora_objects\".\"attempts\">=0"
+        },
+        "learning_sonora_objects_key_ck": {
+          "name": "learning_sonora_objects_key_ck",
+          "value": "starts_with(\"members\".\"learning_sonora_objects\".\"object_key\",concat('subject-creations/v1/',\"members\".\"learning_sonora_objects\".\"subject_kind\",'/creations/',case when \"members\".\"learning_sonora_objects\".\"subject_kind\"='adult_account' then 'adult/' else '' end,\"members\".\"learning_sonora_objects\".\"subject_id\"::text,'/sonora/',\"members\".\"learning_sonora_objects\".\"item_id\",'/'))"
         }
       },
       "isRLSEnabled": false
@@ -28897,7 +28975,7 @@
         },
         "numbered_creation_intents_tool_ck": {
           "name": "numbered_creation_intents_tool_ck",
-          "value": "\"members\".\"numbered_creation_intents\".\"tool\" in ('pinta','molda') and \"members\".\"numbered_creation_intents\".\"revision\">0"
+          "value": "\"members\".\"numbered_creation_intents\".\"tool\" in ('pinta','molda','sonora') and \"members\".\"numbered_creation_intents\".\"revision\">0"
         },
         "numbered_creation_intents_window_ck": {
           "name": "numbered_creation_intents_window_ck",
@@ -41211,7 +41289,8 @@
         "lesson-studio",
         "lesson-pinta",
         "lesson-molda",
-        "lesson-pensa"
+        "lesson-pensa",
+        "sonora"
       ]
     },
     "members.entitlement_source_kind": {

@@ -126,7 +126,7 @@ export function FocusModeProvider({
     path: string
     viewerId: string | null
   } | null>(null)
-  const inCreationTool = ['/estudio', '/pensa', '/pinta', '/molda'].some(
+  const inCreationTool = ['/estudio', '/pensa', '/pinta', '/molda', '/sonora'].some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
   )
   const studioProOpen = pathname.startsWith('/estudio/pro/')

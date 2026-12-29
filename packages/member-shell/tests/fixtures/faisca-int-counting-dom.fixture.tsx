@@ -35,14 +35,14 @@ type Mounted = Readonly<{
   container: HTMLElement
   tap: Tap
   state: () => ActivityFaiscaGameState
-  said: string[]
+  said: (string | null)[]
   unmount: () => Promise<void>
 }>
 
 /** Monta o jogo; o rótulo casa inteiro ou até a vírgula ou os dois pontos (“Minhoca 1” não pega a 10). */
 async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play'): Promise<Mounted> {
   let state: ActivityFaiscaGameState = createFaiscaGameState(item.config)
-  const said: string[] = []
+  const said: (string | null)[] = []
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)

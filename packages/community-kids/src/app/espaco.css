@@ -606,7 +606,11 @@
       grid-template-columns: repeat(6, minmax(0, 1fr));
     }
   }
+  [data-band="faisca"] .kz-dias-parte > .kz-botao--terminar {
+    border-radius: calc(var(--fx-raio) + 3px);
+  }
   .kz-quantos > .kz-escolha {
+    border-radius: calc(var(--fx-raio) + 2px);
     justify-content: center;
     padding-inline: 0;
     font-weight: 900;
@@ -714,6 +718,11 @@
     flex-direction: column;
     gap: calc(var(--fx-vao) * 0.5);
   }
+  /* As preferências em linha e com figura têm o mesmo contorno. */
+  .kz-jeito__bloco .kz-escolhas > .kz-escolha,
+  .kz-chaves--lado > li > .kz-item {
+    border-radius: calc(var(--fx-raio) + 2px);
+  }
   .kz-jeito__bloco > p {
     margin: 0;
   }
@@ -732,7 +741,6 @@
   }
   .kz-chaves--lado > li > .kz-item {
     padding-inline: calc(var(--fx-vao) * 0.6);
-    border-radius: var(--fx-raio);
     background: var(--sz-ground);
   }
   @media (width >= 40rem) {

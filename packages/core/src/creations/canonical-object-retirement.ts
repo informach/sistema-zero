@@ -4,9 +4,10 @@ import { IdentityUuidSchema } from '../identity'
 import { LearningStorageIdentitySchema } from '../learning-identity/storage-identity'
 
 export const CANONICAL_OBJECT_RETIREMENT_PURPOSE = 'canonical_creation_object_retirement_v1'
-const tool = z.enum(['pinta', 'studio', 'molda'])
+const tool = z.enum(['pinta', 'studio', 'molda', 'sonora'])
 const subject = LearningStorageIdentitySchema
 const legacyTail = {
+  sonora: /^[A-Za-z0-9_-]{1,64}\/[1-9]\d*\.json\.gz$/,
   pinta:
     /^[A-Za-z0-9_-]{1,64}\/(?:[1-9]\d*\.json\.gz|units\/[0-9a-f-]{36}\/[1-9]\d*\.(?:upload|sealed)\.gz)$/,
   studio:

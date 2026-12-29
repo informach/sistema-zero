@@ -6,7 +6,7 @@ import {
   type SimConfig,
   type VirtualFile,
 } from './contrato'
-import { treinos } from './digitacao'
+import { fraseDaDigitacao } from './digitacao'
 import { registrarTeste } from './experimentos'
 import { editarFluxo } from './fluxograma'
 import { ensaiarLab } from './laboratorios'
@@ -220,8 +220,7 @@ function acoesDe(c: SimConfig, s: Machine) {
     },
     digitar: (frase) => {
       if (!tem('Digitação') || !c.typing) return FORA
-      const { level, round } = c.typing
-      if (frase !== (c.typing.phrase ?? treinos[c.band][level - 1]?.lines[round - 1])) return FORA
+      if (frase !== fraseDaDigitacao(c.band, c.typing)) return FORA
       v.digitou = 'sim'
       return ''
     },

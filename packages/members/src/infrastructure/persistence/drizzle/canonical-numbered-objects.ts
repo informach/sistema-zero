@@ -14,6 +14,7 @@ import { learningAudience, learningSubjectCoordinates } from './learning-subject
 import {
   learningMoldaObjects,
   learningPintaCausalObjects,
+  learningSonoraObjects,
   learningStudioSealedObjects,
 } from './schema'
 
@@ -74,6 +75,14 @@ async function register(
         set: {
           notBefore: sql`greatest(${learningStudioSealedObjects.notBefore},excluded.not_before)`,
         },
+      })
+  else if (tool === 'sonora')
+    await tx
+      .insert(learningSonoraObjects)
+      .values(records)
+      .onConflictDoUpdate({
+        target: learningSonoraObjects.objectKey,
+        set: { notBefore: sql`greatest(${learningSonoraObjects.notBefore},excluded.not_before)` },
       })
   else
     await tx

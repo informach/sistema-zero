@@ -55,6 +55,7 @@ export async function importedConversationSourceFixture(
   db: Database,
   clock: () => Date,
   count = 1,
+  pageSize = 1,
 ) {
   const checkedAt = clock().getTime()
   const proof: ResolvedStaffConversationAuthorization = {
@@ -115,41 +116,43 @@ export async function importedConversationSourceFixture(
   const classifier = new DrizzleConversationHistoryClassificationRepository(db, clock)
   const captured = []
   let after: string | null = null
-  for (let index = 0; index < count; index++) {
+  for (let index = 0; index < count; index += pageSize) {
     const { plan } = await plans.capture(proof, {
       id: randomUUID(),
       after,
-      limit: 1,
+      limit: pageSize,
       reason: 'Coorte de ensaio da ativação canônica.',
     })
-    const candidate = plan.candidates[0]
-    if (!candidate || !plan.upperBound) throw new Error('Captura da fixture incompleta.')
-    const record = records.find((item) => item.id === candidate.subjectId)
-    if (!record) throw new Error('Fato Auth da fixture ausente.')
-    const inspection: HistoryIdentityInspection = {
-      request: { actor: proof.request.actor, ids: [record.id] },
-      operator: proof,
-      records: [record],
-      snapshotHash: sha256Hex(canonicalHistoryIdentityRecords([record])),
+    if (!plan.candidates.length || !plan.upperBound)
+      throw new Error('Captura da fixture incompleta.')
+    for (const candidate of plan.candidates) {
+      const record = records.find((item) => item.id === candidate.subjectId)
+      if (!record) throw new Error('Fato Auth da fixture ausente.')
+      const inspection: HistoryIdentityInspection = {
+        request: { actor: proof.request.actor, ids: [record.id] },
+        operator: proof,
+        records: [record],
+        snapshotHash: sha256Hex(canonicalHistoryIdentityRecords([record])),
+      }
+      const command = {
+        id: randomUUID(),
+        planId: plan.id,
+        conversationId: candidate.id,
+        subjectId: candidate.subjectId,
+        expectedPlanHash: plan.sourceHash,
+        expectedSourceHash: candidate.sourceHash,
+        expectedIdentityHash: inspection.snapshotHash,
+        replaces: null,
+        reason: 'Histórico pessoal conferido na fonte original desta fixture.',
+        decision: {
+          state: 'classified' as const,
+          basis: 'reviewed_personal_history' as const,
+          subjectKind: 'learner_profile' as const,
+        },
+      }
+      await classifier.classify(inspection, command)
+      captured.push({ plan, candidate, inspection, command })
     }
-    const command = {
-      id: randomUUID(),
-      planId: plan.id,
-      conversationId: candidate.id,
-      subjectId: candidate.subjectId,
-      expectedPlanHash: plan.sourceHash,
-      expectedSourceHash: candidate.sourceHash,
-      expectedIdentityHash: inspection.snapshotHash,
-      replaces: null,
-      reason: 'Histórico pessoal conferido na fonte original desta fixture.',
-      decision: {
-        state: 'classified' as const,
-        basis: 'reviewed_personal_history' as const,
-        subjectKind: 'learner_profile' as const,
-      },
-    }
-    await classifier.classify(inspection, command)
-    captured.push({ plan, candidate, inspection, command })
     after = plan.upperBound
   }
   await new DrizzleConversationSourceControlRepository(db, clock).freeze(proof, {
@@ -192,10 +195,12 @@ export async function importedConversationSourceFixture(
     id: randomUUID(),
     action: 'activate',
     expectedVersion: 1,
-    plans: captured.map((item) => ({
-      planId: item.plan.id,
-      expectedPlanHash: item.plan.sourceHash,
-    })),
+    plans: captured
+      .filter((item, i, items) => i === 0 || items[i - 1]?.plan.id !== item.plan.id)
+      .map((item) => ({
+        planId: item.plan.id,
+        expectedPlanHash: item.plan.sourceHash,
+      })),
     reason: 'Ativação dos consumidores após conferência integral da fonte.',
   }
   return { proof, captured, classifier, activate }

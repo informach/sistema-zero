@@ -27,5 +27,4 @@ export const icones = {
   Telescope,
   Trophy,
 }
-export const niveis = ['Básico', 'Intermediário', 'Avançado', 'Desafio final'] as const
-export const coresDaMissao = ['verde', 'rosa', 'roxo', 'amarelo'] as const
+export const coresDaMissao = ['azul', 'verde', 'roxo', 'laranja'] as const

@@ -195,6 +195,15 @@ const PATHS = {
       <path d="m3 8 9 5 9-5M12 13v8" />
     </>
   ),
+  music: (
+    <path d="M9 17V5l11-2v12M9 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm11-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+  ),
+  monitor: (
+    <>
+      <rect x="2" y="4" width="20" height="13" rx="2" />
+      <path d="M12 17v4m-5 0h10" />
+    </>
+  ),
   pad: (
     <>
       <rect x="2" y="7" width="20" height="11" rx="5" />

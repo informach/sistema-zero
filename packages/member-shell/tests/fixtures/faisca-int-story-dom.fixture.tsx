@@ -33,7 +33,7 @@ const wait = (ms: number) => act(() => new Promise<void>((done) => setTimeout(do
 /** Monta o jogo e devolve toques por rótulo (sem arrastar), o estado e o que o Zappy disse. */
 async function mount(config: FaiscaGameConfig, mode: FaiscaGameMode = 'play') {
   let state: ActivityFaiscaGameState = createFaiscaGameState(config)
-  const said: string[] = []
+  const said: (string | null)[] = []
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
@@ -234,7 +234,7 @@ test('saquinhos: escolher o saquinho, igualar e o brinquedo do azar', async () =
   await toy.tap('Guardar tudo de volta')
   for (let i = 0; i < 4; i++) await toy.tap('Tirar uma')
   expect(toy.buttons('Tirar uma')[0]?.disabled).toBe(true)
-  expect(toy.said.some((text) => text.startsWith('Saiu a estrela!'))).toBe(true)
+  expect(toy.said.some((text) => text?.startsWith('Saiu a estrela!'))).toBe(true)
   await toy.unmount()
 }, 15_000)
 

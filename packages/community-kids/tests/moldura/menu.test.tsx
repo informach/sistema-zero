@@ -267,7 +267,7 @@ describe('onde o menu fica do lado', () => {
 
   test('o HTML das galerias já recolhe o menu só para a Faísca, antes de a página carregar', () => {
     const lugar = document.createElement('div')
-    for (const rota of ['/estudio', '/pinta', '/molda', '/pensa']) {
+    for (const rota of ['/estudio', '/pinta', '/molda', '/pensa', '/sonora']) {
       for (const faixa of AGE_BANDS) {
         lugar.innerHTML = renderToString(
           <Moldura rota={rota}>

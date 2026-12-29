@@ -10,6 +10,10 @@ import { botao, depois, esperar, percorrerTelas, tocar } from './fixtures/percor
  */
 async function conferirCartaoDaFaisca(page) {
   const cartao = page.locator('.kz-eu-faisca')
+  const opcao = page.locator('.kz-jeito__bloco .kz-escolha').first()
+  assert.equal(await opcao.evaluate((el) => getComputedStyle(el).borderRadius), '24px')
+  const porta = page.locator('.kz-porta--mao').first()
+  assert.equal(await porta.evaluate((el) => getComputedStyle(el).borderRadius), '32px')
   await cartao.getByRole('button', { name: 'Ouvir meu nome' }).waitFor()
   await page.evaluate(() => document.fonts.ready)
   const largura = page.viewportSize().width
@@ -100,6 +104,12 @@ async function conferirPreferencias(page) {
   await page.evaluate(() => document.fonts.ready)
   const opcoes = page.locator('.kz-jeito .kz-escolhas--linha > button')
   assert.equal(await opcoes.count(), 2)
+  const faixa = new URL(page.url()).searchParams.get('faixa')
+  const raio = { explorador: 20, construtor: 18, inventor: 17 }[faixa] ?? 16
+  const cantos = await opcoes.evaluateAll((itens) =>
+    itens.map((el) => getComputedStyle(el).borderRadius),
+  )
+  assert.deepEqual(cantos, [`${raio}px`, `${raio}px`])
   const [a, b] = await Promise.all([opcoes.first().boundingBox(), opcoes.last().boundingBox()])
   if (page.viewportSize().width === 1440) {
     assert.equal(a.y, b.y, 'as duas opções de Início ficam lado a lado')

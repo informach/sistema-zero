@@ -86,6 +86,7 @@ export {
 
 import { canonicalLearnerProfiles } from './canonical-learner-profile.schema'
 import { learningMoldaObjects } from './canonical-molda-objects.schema'
+import { learningSonoraObjects } from './canonical-sonora-objects.schema'
 import {
   learningLessonCreationObjects,
   lessonCreationIntents,
@@ -8017,6 +8018,7 @@ export const schema = {
   lessonCreationIntents,
   learningLessonCreationObjects,
   learningMoldaObjects,
+  learningSonoraObjects,
   ...pensaSubjectTables,
   pensaBoards,
   pensaBoardVersions,
@@ -8358,6 +8360,7 @@ export const adultNamespacePurgeArtifacts = members.table(
 
 export { canonicalCreationRetirementReceipts } from './canonical-creation-retirement.schema'
 export { learningMoldaObjects } from './canonical-molda-objects.schema'
+export { learningSonoraObjects } from './canonical-sonora-objects.schema'
 export { contentRoles, editorialChecks, editorialItems } from './editorial.schema'
 export { hubModerationDeliveryReceipts } from './hub-moderation-delivery.schema'
 export { learnerBandSnapshots } from './learner-band.schema'

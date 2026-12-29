@@ -139,6 +139,35 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02: ativação durável da fonte d
     )
   })
 
+  test('captura conjunta conserva a ordem e detecta uma alteração no meio do lote', async () => {
+    const db = database.connection.db
+    const fixture = await importedConversationSourceFixture(db, clock, 5, 5)
+    const [plan] = fixture.activate.plans
+    if (!plan || fixture.activate.plans.length !== 1)
+      throw new Error('Esperava uma captura conjunta.')
+    const reader = new DrizzleConversationHistoryReconciliationReader(db, clock)
+    const read = () => reader.read(fixture.proof, { ...plan, expectedFreezeVersion: 1 })
+    const report = await read()
+    expect(report.wholeSourceMatches).toBe(true)
+    expect(report.items.map((item) => item.conversationId)).toEqual(
+      fixture.captured.map((item) => item.candidate.id),
+    )
+    const middle = fixture.captured[2]
+    if (!middle) throw new Error('Conversa ausente.')
+    await db
+      .update(learningConversationMessages)
+      .set({ body: 'Mudança no meio da captura.' })
+      .where(eq(learningConversationMessages.conversationId, middle.candidate.id))
+    const changed = await read()
+    expect(changed.wholeSourceMatches).toBe(false)
+    expect(
+      changed.items.filter((item) => item.issues.length).map((item) => item.conversationId),
+    ).toEqual([middle.candidate.id])
+    expect(await failure(repo().activate(fixture.proof, fixture.activate))).toBeInstanceOf(
+      ConversationSourceConflictError,
+    )
+  })
+
   test('relatório readonly correspondente continua sem ser autorização de ativar', async () => {
     const fixture = await importedConversationSourceFixture(database.connection.db, clock)
     const plan = fixture.activate.plans[0]

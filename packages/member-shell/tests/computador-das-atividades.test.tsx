@@ -293,11 +293,12 @@ test('a atividade abre a rodada de digitação pedida, sem trocar de missão', (
   }
   const tela = mesa(c, [])
   expect(tela).not.toContain('kz-computador')
-  expect(tela).toContain('kz-pratica-direta')
-  expect(tela).toContain('Voltar')
+  expect(tela).toContain('class="kz-dig"')
   expect(tela).not.toContain('aria-label="Fechar"')
-  expect(tela).toContain('A alface está viçosa.')
+  expect(tela).toContain('aria-label="A alface está viçosa."')
   expect(tela).not.toContain('Missões')
+  // O balão, a Dica e o Conferir são os da tela em volta. Aqui ficam só a frase e o teclado.
+  expect(tela).not.toMatch(/Voltar|Concluir rodada|Rodada completa|Pausar|Conferir/)
   const tarefa = mesa(
     {
       ...c,
@@ -315,14 +316,13 @@ test('a atividade abre a rodada de digitação pedida, sem trocar de missão', (
     },
     [],
   )
-  expect(tarefa).toContain('Hora e h juntos')
-  expect(tarefa).toContain('Às 10h, 4 caixas.')
-  expect(tarefa).toContain('Pausar e rever a dica')
+  expect(tarefa).toContain('aria-label="Às 10h, 4 caixas."')
   expect(tarefa).not.toContain('A alface está viçosa.')
+  // Reaberta depois de pronta: a frase inteira certa e o teclado parado continuam na tela.
   const retomada = mesa(c, [['digitar', 'A alface está viçosa.']])
-  expect(retomada).not.toContain('kz-digitacao')
-  expect(retomada).not.toContain('data-ampliado="true"')
-  expect(retomada).toContain('Digitação')
+  expect(retomada).toContain('data-fim="true"')
+  expect(retomada).toContain('aria-label="A alface está viçosa."')
+  expect(retomada).not.toContain('data-da-vez')
   expect(mesa({ ...c, typing: undefined }, [])).toContain('Missões')
 })
 
@@ -440,7 +440,7 @@ test('na aula, as práticas ficam no cartão, sem mesa nem diálogo de tela chei
       )
       expect(tela).not.toContain('Meu Computador')
       expect(tela).toContain('Expandir')
-      expect(tela).toContain('kz-pratica-na-aula')
+      expect(tela).toContain(app === 'Digitação' ? 'class="kz-dig"' : 'kz-pratica-na-aula')
       expect(tela).not.toContain('kz-computador')
       expect(tela).toContain(app)
       expect(tela).not.toContain('kz-pratica-direta')

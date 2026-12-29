@@ -16,6 +16,7 @@ const missoes = await inicio.evaluate(() =>
     arquivo,
     chave,
     rodada,
+    faixa: config.band,
     apps: config.apps,
   })),
 )
@@ -27,7 +28,7 @@ const medir = () => {
     (e.getAttribute('aria-label') ?? e.textContent ?? '').trim().slice(0, 40) || e.className
   const sobra = document.documentElement.scrollWidth - innerWidth
   if (sobra > 0) achados.push(`a tela passa ${sobra}px`)
-  const pc = document.querySelector('.kz-missao-do-pc')
+  const pc = document.querySelector('.kz-missao-do-pc, .kz-jogo')
   for (const e of pc.querySelectorAll('button, input, textarea, select, a')) {
     const r = e.getBoundingClientRect()
     if (!r.width || !r.height || e.closest('[inert], [hidden]')) continue
@@ -55,13 +56,38 @@ const medir = () => {
 
 const falhas = new Map()
 const anotar = (o, onde) => falhas.set(o, [...(falhas.get(o) ?? []), onde])
+// A mesa livre não aparece quando a missão abre um programa diretamente.
+// O ícone e a legenda precisam manter o eixo da coluna mesmo com nomes de larguras diferentes.
+for (const { arquivo, chave, rodada, faixa } of new Map(
+  missoes.map((m) => [m.faixa, m]),
+).values()) {
+  const p = await contexto.newPage()
+  await p.goto(`${base}?${new URLSearchParams({ m: arquivo, a: chave, r: rodada, livre: '1' })}`)
+  await p.waitForSelector('.kz-programas')
+  await p.evaluate(() => document.fonts.ready)
+  const fora = await p.locator('.kz-programas > li').evaluateAll((itens) => {
+    function centro(elemento) {
+      const r = elemento.getBoundingClientRect()
+      return r.left + r.width / 2
+    }
+    return itens
+      .filter((item) =>
+        [...item.querySelectorAll('.kz-ladrilho, b')].some(
+          (alvo) => Math.abs(centro(item) - centro(alvo)) > 1,
+        ),
+      )
+      .map((item) => item.textContent)
+  })
+  for (const nome of fora) anotar(`atalho desalinhado: ${nome}`, faixa)
+  await p.close()
+}
 let telas = 0
 await emLotes(missoes, 6, async ({ arquivo, chave, rodada, apps }) => {
   const p = await contexto.newPage()
   const onde = `${arquivo} ${chave} r${rodada}`
   p.on('pageerror', (e) => anotar(`erro: ${e.message}`, onde))
   await p.goto(`${base}?${new URLSearchParams({ m: arquivo, a: chave, r: rodada, n: quanto })}`)
-  await p.waitForSelector('.kz-computador')
+  await p.waitForSelector('.kz-computador, .kz-jogo')
   await p.evaluate(() => document.fonts.ready)
   for (const [i, app] of apps.entries()) {
     const aberto = await p.locator('.kz-programa:not([hidden])').count()

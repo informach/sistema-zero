@@ -23,6 +23,7 @@
     "./console.css": "./src/styles/console.css",
     "./kids": "./src/kids/index.ts",
     "./kids/computador": "./src/kids/computador/index.ts",
+    "./kids/computador/fala": "./src/kids/computador/fala-da-digitacao.ts",
     "./kids/galeria": "./src/kids/galeria/index.ts",
     "./kids/galeria/assunto": "./src/kids/galeria/assunto.ts",
     "./kids/galeria/caixa": "./src/kids/galeria/caixa.ts",

@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue cada contrato ao tipo de regra dele.",
+                "prompt": "Ligue cada contrato ao tipo de regra que define o rendimento.",
                 "hints": [
                   "Procure o que é definido hoje e o que acompanha um índice ao longo do tempo.",
                   "Separe a regra do contrato dos números que ela ainda vai usar."
@@ -79,7 +79,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue cada taxa ao que ela representa.",
+                "prompt": "Encontre as duas taxas ligadas ao CDI e identifique o índice de preços. Uma peça sobra.",
                 "hints": [
                   "Comece pela taxa de referência do período. O IPCA mede outra coisa.",
                   "Pergunte de qual grandeza se tomaram 110%."

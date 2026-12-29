@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte o saldo de fechamento da conta.",
+                "prompt": "Selecione o que já entrou ou saiu para descobrir o saldo final.",
                 "hints": [
                   "Pergunte de cada linha: o dinheiro já entrou ou saiu?",
                   "Separe o que a própria pessoa colocou e tirou do que a aplicação acrescentou."
@@ -80,7 +80,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue cada acontecimento ao risco que ele mostra.",
+                "prompt": "Ligue cada acontecimento ao risco que ele representa.",
                 "hints": [
                   "Para cada acontecimento, pergunte o que está em jogo: a data, o preço ou quem paga.",
                   "Compare a data de acesso com a do compromisso sem depender do preço de uma venda."

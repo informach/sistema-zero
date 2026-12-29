@@ -2,6 +2,7 @@
 import { afterEach, expect, mock, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
+import { novoArranjo } from '@sistemazero/core/activity-games/sonora'
 import { canonicalJson, creationStorageKey } from '@sistemazero/core/creations'
 import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
 import {
@@ -71,9 +72,23 @@ function blob(
   }
 }
 function documentFixture(
-  kind: 'pinta' | 'molda1' | 'molda2' | 'molda3' | 'molda4' | 'molda5' | 'molda6',
+  kind: 'sonora' | 'pinta' | 'molda1' | 'molda2' | 'molda3' | 'molda4' | 'molda5' | 'molda6',
   itemId: string,
 ) {
+  if (kind === 'sonora') {
+    const musica = {
+      ...novoArranjo('realizador'),
+      id: itemId,
+      band: 'realizador',
+      nome: 'Minha música',
+    }
+    return {
+      text: JSON.stringify({ v: 1, musica, versoes: [{ p: musica, data: base }] }),
+      name: musica.nome,
+      documentKind: 'sonora-realizador',
+      formatVersion: 1,
+    }
+  }
   if (kind === 'pinta') {
     const asset = {
       ...createAsset({ kind: 'pixel-sprite', name: 'heroi', frameSize: 16 }),
@@ -135,7 +150,15 @@ function documentFixture(
   }
 }
 function fixture(
-  kind: 'pinta' | 'molda1' | 'molda2' | 'molda3' | 'molda4' | 'molda5' | 'molda6' = 'molda1',
+  kind:
+    | 'sonora'
+    | 'pinta'
+    | 'molda1'
+    | 'molda2'
+    | 'molda3'
+    | 'molda4'
+    | 'molda5'
+    | 'molda6' = 'molda1',
   child = false,
   /** A versão declarada, quando difere da do JSON (o piso do passo publicado). */
   declared?: number,
@@ -146,7 +169,7 @@ function fixture(
     authorizer = randomUUID(),
     sid = randomUUID(),
     itemId = randomUUID(),
-    tool: 'pinta' | 'molda' = kind === 'pinta' ? 'pinta' : 'molda',
+    tool: 'pinta' | 'sonora' | 'molda' = kind === 'pinta' || kind === 'sonora' ? kind : 'molda',
     audience: 'kids' | 'adult' = child ? 'kids' : 'adult',
     identity = child
       ? { kind: 'learner_profile' as const, profileId: id, creatorAccountSnapshotId: creator }
@@ -324,6 +347,7 @@ afterEach(() => {
 })
 test.each([
   'pinta',
+  'sonora',
   'molda1',
   'molda2',
   'molda3',

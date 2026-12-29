@@ -2,7 +2,7 @@
   "version": 5,
   "courseSlug": "matematica-olimpica-inventor",
   "lessonSlug": "matematica-olimpica-inventor-28-algoritmos",
-  "title": "Seguir, desfazer e explicar um procedimento",
+  "title": "Como desfazer as operações da máquina?",
   "blocks": [
     {
       "key": "video-28-ideia",
@@ -50,7 +50,7 @@
                   "plano": ["Desfazer o último", "Desfazer o primeiro", "Conferir"],
                   "tema": "#8a5a00",
                   "previsao": {
-                    "pergunta": "Para achar a entrada, você desfaz primeiro qual passo?",
+                    "pergunta": "A máquina dobra e depois soma 5. Para achar a entrada, o que você desfaz primeiro?",
                     "opcoes": ["O × 2", "O + 5"]
                   },
                   "porque": {

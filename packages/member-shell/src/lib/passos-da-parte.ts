@@ -69,7 +69,9 @@ export function ehFacaVoce(activity: {
   if (activity.type !== 'faisca-game') return false
   const mecanicas = (activity.momentos ?? []).map((m) => m.interaction.config.mechanic)
   return (
-    mecanicas.includes('simulador') || !mecanicas.some((m) => /^aula_(exp|ct|iv|aq|vs|rl)_/.test(m))
+    mecanicas.includes('sonora') ||
+    mecanicas.includes('simulador') ||
+    !mecanicas.some((m) => /^aula_(exp|ct|iv|aq|vs|rl)_/.test(m))
   )
 }
 

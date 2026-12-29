@@ -509,7 +509,11 @@ const V41: readonly [PassoVis, PassoVis] = [
 
 const V42: readonly [PassoVis, PassoVis] = [
   {
-    prever: { perg: 'A soma de cada linha passa de 10?', ops: ['Passa', 'Não passa'], certo: 0 },
+    prever: {
+      perg: 'De 1 a 9, sem repetir, em três linhas de mesma soma. Cada linha passa de 10?',
+      ops: ['Passa', 'Não passa'],
+      certo: 0,
+    },
     fronteira: {
       afirmacao: 'Todo quadrado mágico 3 × 3 tem soma 15 em cada linha.',
       casos: [

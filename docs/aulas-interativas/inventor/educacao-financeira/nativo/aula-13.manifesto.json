@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Marque só o que forma o preço confirmado da loja A.",
+                "prompt": "Marque só os valores confirmados que formam o preço final da loja A.",
                 "hints": [
                   "Quais valores vêm da própria loja A? A mensagem é da loja?",
                   "Compare o total de A com o de B. E pense no que alguém faria com o seu código."
@@ -86,7 +86,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Coloque os juros, a base e a taxa do período.",
+                "prompt": "Identifique quanto a equipe pagou de juros, a base e a taxa dos três meses. Uma peça sobra.",
                 "hints": [
                   "Quanto foi só de juros? Compare esse valor com o que foi emprestado.",
                   "Releia se foi pedida uma taxa mensal ou a do período todo."

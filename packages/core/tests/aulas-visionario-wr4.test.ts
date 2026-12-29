@@ -518,7 +518,7 @@ const PROTO: Readonly<
     festa: 'Isso! 950 = 6 × 158 + 2. O resto é 2.',
   },
   '42-1': {
-    prever: 'A soma de cada linha passa de 10?',
+    prever: 'De 1 a 9, sem repetir, em três linhas de mesma soma. Cada linha passa de 10?',
     opcoes: ['Passa', 'Não passa'],
     previsao: 0,
     afirmacao: 'Todo quadrado mágico 3 × 3 tem soma 15 em cada linha.',

@@ -3,7 +3,15 @@
 import type { FaiscaGameMechanic } from '@sistemazero/core/activity-games'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 import { AdultoDoJogo as JanelaDoAdulto } from '@sistemazero/member-shell/components/activity-library/games/faisca-game-chrome'
-import { AvisoCurto, Botao, Festa, Voltar, Zappy } from '@sistemazero/member-shell/components/kids'
+import {
+  AvisoCurto,
+  Botao,
+  desde,
+  Festa,
+  Voltar,
+  Zappy,
+} from '@sistemazero/member-shell/components/kids'
+import { paraTreinarMais } from '@sistemazero/member-shell/components/simulador/rodada'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import {
   BarraDoJogo,
@@ -25,8 +33,20 @@ import { AdultoDoJogo } from './adulto-do-jogo'
 import { jogoNaTrilha, nomeDoJogo } from './na-trilha'
 
 const FEZ_TUDO = 'Você fez o jogo todo!'
+const FEZ_AS_RODADAS = 'Você fez as três rodadas!'
 const VENCEU_O_DESAFIO = 'Você venceu o desafio final!'
 const FIM_DO_CAMINHO = 'Você terminou todas as paradas deste mapa.'
+
+/** As rodadas de Digitação da atividade, pelo nome interno de cada uma. */
+const digitacoesDe = (content: LearnerActivityContent) =>
+  content.steps.flatMap(({ workspace }) =>
+    workspace.kind === 'interactive' &&
+    workspace.interaction.kind === 'faisca_game' &&
+    workspace.interaction.config.mechanic === 'simulador' &&
+    workspace.interaction.config.typing
+      ? [workspace.interaction.config.id]
+      : [],
+  )
 
 /** O fim do jogo: a festa no palco, o mapa, jogar de novo e a próxima parada em amarelo. */
 export function FimDoJogoDaTrilha({
@@ -55,17 +75,21 @@ export function FimDoJogoDaTrilha({
   const jogo = jogoNaTrilha(content.title, mecanica, content)
   const proxima = useProximaParada(libraryId, content.title, mecanica)
   const abre = proxima !== null && typeof proxima === 'object' ? proxima : null
-  const frase = proxima === 'fim' ? FIM_DO_CAMINHO : undefined
+  const digitou = digitacoesDe(content)
+  // Até o Explorador a criança não vê conta de acerto e erro.
+  const treinar = desde(jogo.faixa, 'construtor') ? paraTreinarMais(digitou) : null
+  const frase =
+    [treinar, proxima === 'fim' && FIM_DO_CAMINHO].filter(Boolean).join(' ') || undefined
   const mapa = { como: Link, href: voltar.href, prefetch: false, icone: Mapa } as const
-  const titulo = jogo.desafio ? VENCEU_O_DESAFIO : FEZ_TUDO
-  if (jogo.desafio)
+  const titulo = jogo.final ? VENCEU_O_DESAFIO : digitou.length === 3 ? FEZ_AS_RODADAS : FEZ_TUDO
+  if (jogo.final)
     return (
       <Festa
         cor="azul"
         className="kz-fim-desafio"
         figura={<VitoriaDaFaixa faixa={faixa} />}
         titulo={titulo}
-        ouvir={[titulo]}
+        ouvir={[titulo, ...(treinar ? [treinar] : [])]}
         acoes={
           <>
             <Botao {...mapa} papel="seguir" icone={ArrowLeft}>
@@ -88,7 +112,9 @@ export function FimDoJogoDaTrilha({
             </AvisoCurto>
           ) : undefined
         }
-      />
+      >
+        {treinar}
+      </Festa>
     )
   return (
     <>

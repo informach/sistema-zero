@@ -3,6 +3,9 @@
    O desenho é o mesmo nas sete faixas; o tamanho vem da régua (`--fx-selo`, `--fx-selo-agora`, `--fx-trilha`).
    ============================================================ */
 @layer components {
+  [data-band="faisca"] [aria-labelledby="aprender-outras"] .kz-carta--cor {
+    border-radius: var(--kz-raio-bloco);
+  }
   /* As orientações usam a mesma régua no Aprender, no curso e na trilha. */
   .kz-passos-aprender {
     width: 100%;
@@ -934,5 +937,23 @@
 @media (width < 52rem) {
   .kz-avaliacoes-faisca {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Nas propostas compactas, o selo da matéria acompanha a figura e o texto.
+   O selo não é um botão e não precisa reservar o toque mínimo de Ouvir. */
+@media (width < 64rem) {
+  [data-band]:not([data-band="faisca"])
+    .kz-destaque:is([data-lugar="curso"], [data-lugar="aprender"])
+    .kz-destaque__titulo {
+    line-height: 1.12;
+  }
+  [data-band]:not([data-band="faisca"]) .kz-destaque[data-lugar="curso"] .kz-selo--materia {
+    min-height: 0;
+    padding: 0.3em 1em 0.3em 0.35em;
+    gap: 0.55em;
+    & > .kz-ladrilho {
+      --kz-lado: calc(var(--fx-ladrilho) * 0.7);
+    }
   }
 }
