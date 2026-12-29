@@ -296,7 +296,43 @@ async function conferirDestaque(page) {
     assert.equal((await imagem.boundingBox()).height, [286, 282, 282, 252, 212, 212, 212][indice])
     const caixa = await acao.boundingBox()
     assert.equal(caixa.height, [84, 70, 62, 58, 52, 52, 52][indice])
-    assert.ok(Math.abs(caixa.width - [380, 263, 233, 213, 198, 198, 198][indice]) < 1)
+    if (indice === 0) {
+      assert.ok(Math.abs(caixa.width - 380) < 1)
+    } else {
+      // A largura é natural. O arredondamento dos glifos da Nunito varia no
+      // Chromium. Medir o texto em uma linha e conferir a régua ao redor dele.
+      const medida = await acao.evaluate((botao) => {
+        const estilo = getComputedStyle(botao)
+        const icone = botao.querySelector(':scope > svg').getBoundingClientRect()
+        const palavra = botao.querySelector(':scope > span')
+        const trecho = document.createRange()
+        trecho.selectNodeContents(palavra)
+        return {
+          fonte: estilo.fontFamily,
+          peso: estilo.fontWeight,
+          letra: parseFloat(estilo.fontSize),
+          icone: [icone.width, icone.height],
+          inicio: icone.left - botao.getBoundingClientRect().left,
+          espaco: palavra.getBoundingClientRect().left - icone.right,
+          linhas: trecho.getClientRects().length,
+          texto: trecho.getBoundingClientRect().width,
+          cortado:
+            palavra.scrollWidth > palavra.clientWidth || botao.scrollWidth > botao.clientWidth,
+        }
+      })
+      const icone = [26, 24, 22, 20, 20, 20][indice - 1]
+      const margem = caixa.height * 0.45
+      const espaco = icone * 0.42
+      assert.match(medida.fonte, /^"?Nunito"?[, ]/)
+      assert.equal(medida.peso, '900')
+      assert.equal(medida.letra, [24, 21, 19, 18, 18, 18][indice - 1])
+      assert.deepEqual(medida.icone, [icone, icone])
+      assert.equal(medida.linhas, 1)
+      assert.equal(medida.cortado, false)
+      assert.ok(Math.abs(medida.inicio - margem) < 0.1)
+      assert.ok(Math.abs(medida.espaco - espaco) < 0.1)
+      assert.ok(Math.abs(caixa.width - (medida.texto + icone + espaco + 2 * margem)) < 1)
+    }
   }
   if (indice === 0) {
     assert.equal(
