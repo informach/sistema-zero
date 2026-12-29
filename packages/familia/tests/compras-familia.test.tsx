@@ -423,3 +423,94 @@ describe('Compras: incluir uma criança extra', () => {
     ).toBe(true)
   })
 })
+
+describe('Saída e retorno da família', () => {
+  const encerrada = (dias: number) => ({
+    ...deMariana,
+    items: deMariana.items.map((item) => ({
+      ...item,
+      status: 'CANCELED',
+      canceledAt: recently,
+      cancelRequestedAt: recently,
+      pause: {
+        available: false,
+        reminder: { days: 30 as const, remindAt: '2030-05-28T03:00:00.000Z' },
+      },
+      billing: {
+        ...pacote.billing!,
+        nextExecution: null,
+        paidPeriod: {
+          startsAt: new Date(Date.now() - 25 * 86400000).toISOString(),
+          endsAt: new Date(Date.now() + dias * 86400000).toISOString(),
+        },
+      },
+    })),
+  })
+  function abrir(view: FamilySubscriptionsView) {
+    install({
+      'GET /api/payments/my/subscriptions': () => Response.json({ items: [] }),
+      'GET /api/payments/my/family-subscriptions': () => Response.json(view),
+    })
+    render(
+      <>
+        <SubscriptionsSection lerFamilia />
+        <ConferirPrimeiraCobranca>Nova assinatura disponível</ConferirPrimeiraCobranca>
+      </>,
+    )
+  }
+  test('antes do fim pago, preserva os cursos e não oferece compra nem pelo acesso direto', async () => {
+    abrir(encerrada(3))
+    expect(await screen.findByText('Aproveitem o período já pago')).toBeTruthy()
+    expect(screen.getByText('Antes de assinar novamente')).toBeTruthy()
+    expect(screen.queryByText('Ver planos para voltar')).toBeNull()
+    expect(screen.queryByText('Nova assinatura disponível')).toBeNull()
+    expect(screen.getByText(/Cursos comprados separadamente/)).toBeTruthy()
+    expect(calls.every((c) => c.method === 'GET')).toBe(true)
+  })
+  test('após o fim pago abre apenas a escolha dos planos, mesmo antes do lembrete', async () => {
+    abrir(encerrada(-1))
+    expect(
+      (await screen.findByRole('link', { name: 'Ver planos para voltar' })).getAttribute('href'),
+    ).toBe('/conta/assinar')
+    expect(screen.getByText('Nova assinatura disponível')).toBeTruthy()
+    expect(calls.every((c) => c.method === 'GET')).toBe(true)
+  })
+  test('com pedido em andamento não mostra uma nova assinatura nem declara pausa concluída', async () => {
+    const view = encerrada(-1)
+    abrir({
+      ...view,
+      items: view.items.map((item) => ({ ...item, status: 'ACTIVE', canceledAt: null })),
+    })
+    expect(await screen.findByText('Encerramento em confirmação')).toBeTruthy()
+    expect(screen.queryByText('Renovação pausada')).toBeNull()
+    expect(screen.queryByText('Nova assinatura disponível')).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Cancelar a renovação' })).toBeNull()
+  })
+  test('ver as opções, trocar de motivo e desistir não envia pedido', async () => {
+    abrir(deMariana)
+    const cancelar = await screen.findByRole('button', { name: 'Cancelar a renovação' })
+    fireEvent.click(cancelar)
+    const dialog = within(await screen.findByRole('dialog'))
+    const motivo = dialog.getByRole('combobox')
+    for (const [value, text] of [
+      ['pouco_uso', 'Ver cursos em outra aba'],
+      ['perdeu_interesse', 'Ver cursos em outra aba'],
+      ['problema_tecnico', 'Abrir ajuda em outra aba'],
+      ['preco', 'Ver opções de pausa'],
+      ['sem_tempo', 'Ver opções de pausa'],
+    ] as const) {
+      fireEvent.change(motivo, { target: { value } })
+      expect(dialog.getByText(text)).toBeTruthy()
+      expect(dialog.getByRole('button', { name: 'Cancelar a renovação' })).toBeTruthy()
+    }
+    fireEvent.click(dialog.getByText('Ver opções de pausa'))
+    const pausa = within(await screen.findByRole('dialog'))
+    fireEvent.click(pausa.getByRole('radio', { name: /60 dias/ }))
+    fireEvent.click(pausa.getByRole('button', { name: 'Manter assinatura' }))
+    fireEvent.click(cancelar)
+    expect(
+      (within(await screen.findByRole('dialog')).getByRole('combobox') as HTMLSelectElement).value,
+    ).toBe('')
+    expect(calls.every((c) => c.method === 'GET')).toBe(true)
+  })
+})

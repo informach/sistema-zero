@@ -107,6 +107,14 @@ export function ComprasView({
         <PendingPurchases />
       )}
       <PurchasesClient
+        semRenovacao={
+          destaque &&
+          (destaque.cancelRequestedAt ||
+            destaque.status === 'CANCELED' ||
+            destaque.status === 'EXPIRED')
+            ? destaque.id
+            : undefined
+        }
         onRegularizada={() => atualizar((n) => n + 1)}
         familia={contaPropria !== null}
       />
