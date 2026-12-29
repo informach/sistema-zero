@@ -188,6 +188,7 @@ test('Digitação usa o único cabeçalho Faça você dentro do cartão com as t
   expect(html.match(/data-chip="faisca-game"/g)).toHaveLength(1)
   expect(html.match(/Faça você/g)).toHaveLength(1)
   expect(html).not.toContain('Pratique')
+  expect(html.match(/>Recomeçar</g)).toHaveLength(1)
   expect(html).toContain('kz-pratica-na-aula')
   expect(html).not.toContain('kz-computador')
   expect(html).toMatch(

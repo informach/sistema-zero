@@ -69,6 +69,7 @@ export function LibraryActivities({
   desenho,
   jogo = null,
   trilhaId,
+  niveisDaTrilha,
   final,
   semMapa,
 }: {
@@ -82,6 +83,7 @@ export function LibraryActivities({
   jogo?: number | null
   /** O mapa aberto por dentro de uma trilha: a saída é a trilha e cada jogo volta para o mapa. */
   trilhaId?: string
+  niveisDaTrilha?: PropsDoMapaDasBibliotecas['niveis']
   /** A prova que vem depois desta etapa na trilha. */
   final?: PropsDoMapaDasBibliotecas['final']
   /** O que mostrar se a biblioteca não abrir mapa nenhum; sem isto, a lista das atividades. */
@@ -188,7 +190,14 @@ export function LibraryActivities({
   if (desenho?.materia === 'computacao' && !catalog.page && !catalog.error)
     return <MapaComputacao espera />
   if (digitacao && !catalog.page?.hasMore)
-    return map(<MapaDigitacao {...daBiblioteca} {...digitacao} origem={origem} />)
+    return map(
+      <MapaDigitacao
+        {...daBiblioteca}
+        {...digitacao}
+        origem={origem}
+        niveisDaTrilha={niveisDaTrilha}
+      />,
+    )
   if (computacao && !catalog.page?.hasMore)
     return map(
       <MapaComputacao {...daBiblioteca} items={computacao} subject={subjectKey} jogo={jogo} />,

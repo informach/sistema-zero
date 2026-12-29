@@ -16,7 +16,7 @@ import {
   isConstructorLibrary,
 } from '@/components/kids/construtor/matematica/niveis'
 import { vilaTier } from '@/components/kids/explorador/vila-progress'
-import { libraryActivityHref } from '@/lib/band-tracks'
+import { libraryActivityHref, libraryStepHref } from '@/lib/band-tracks'
 import {
   type FaiscaParada,
   faiscaTrilhaDaBiblioteca,
@@ -24,7 +24,7 @@ import {
 } from '@/lib/faisca-biblioteca'
 import { faixaDaMatematica, nivelDaMatematica } from '../construtor/matematica/nomes'
 import { ordemDaDigitacao } from './catalogo-digitacao'
-import { MATERIAS } from './dados'
+import { MATERIAS, NOME_DO_NIVEL } from './dados'
 import type { PropsDoMapaDasBibliotecas } from './mapa-das-bibliotecas'
 import type { NivelDoMapa } from './mapas'
 
@@ -144,6 +144,20 @@ export function mapaDaEtapa(atividades: readonly Atividade[]): { desenho: Desenh
 
 export function etapaTemMapa(atividades: readonly Atividade[]): boolean {
   return mapaDaEtapa(atividades) !== null
+}
+
+/** Dentro da trilha, a troca de nível mantém o caminho de volta e só oferece etapas dela. */
+export function niveisDaDigitacao(
+  trilha: { id: string; items: readonly LearnerTrackItemView[] },
+  faixa: AgeBand,
+) {
+  return trilha.items.flatMap(({ library }) => {
+    if (!library) return []
+    const mapa = ordemDaDigitacao(library.activities)
+    if (!mapa || mapa.desenho.faixa !== faixa) return []
+    const id = mapa.desenho.nivel
+    return [{ id, nome: NOME_DO_NIVEL[id], href: libraryStepHref(trilha.id, library.libraryId) }]
+  })
 }
 
 /** A última ilha do mapa: a prova que vem logo depois desta biblioteca na trilha. */
