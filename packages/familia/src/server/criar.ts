@@ -198,15 +198,14 @@ async function lerPublicados(): Promise<number | null> {
  */
 async function lerExperimentos(
   criancas: readonly FrameChild[],
-  viewerId: string,
+  session: NonNullable<Sessao>,
 ): Promise<Read<Experimento[]>> {
-  const session = await getSession().catch(() => null)
   const [base, { guardianLibraries }] = await Promise.all([
     homeRequest(session),
     import('@/server/activity-player'),
   ])
   const headers = new Headers(base.headers)
-  headers.set('x-sz-viewer', viewerId)
+  headers.set('x-sz-viewer', session.id)
   const request = new Request(base.url, { headers })
   const demoList = (req: Request, context: { params: Promise<{ id: string }> }) =>
     guardianLibraries.demoList.GET(req, {
@@ -218,12 +217,12 @@ async function lerExperimentos(
     })
   const lidas = await Promise.all(
     criancas.map(async (child) => {
-      const [demos, bibliotecas] = await Promise.all([
-        lerRota(request, demoList, child, 'bibliotecas/demonstracoes?limit=3'),
-        lerRota(request, catalogue, child, 'bibliotecas'),
-      ])
+      const demos = await lerRota(request, demoList, child, 'bibliotecas/demonstracoes?limit=3')
       const page = OwnedActivityDemoPageSchema.safeParse(demos)
       if (!page.success) return null
+      // O catálogo só fornece o nome ao lado do experimento. A página vazia já é completa.
+      if (!page.data.items.length) return []
+      const bibliotecas = await lerRota(request, catalogue, child, 'bibliotecas')
       const catalogo = GuardianCataloguePageSchema.safeParse(bibliotecas)
       const nomes = new Map(
         catalogo.success && catalogo.data.kind === 'libraries'
@@ -288,16 +287,33 @@ export type CriarRead = {
   aquecerEstudio: boolean
 }
 
+/** Só estas duas seções dependem do diretório. Não precisam esperar pelas galerias e pelos cursos. */
+async function lerFamiliaDoCriar(session: Sessao) {
+  const frame = await readFrameChildren(session).catch(() => null)
+  const criancas = frame?.criancas ?? []
+  const [experimentos, mural] = await Promise.all([
+    // Sem criança, o bloco some; sem a leitura das crianças (ou com o diretório fora: há criança,
+    // sem nomes), não deu para ler.
+    !session || frame?.temCrianca === false
+      ? null
+      : criancas.length
+        ? lerExperimentos(criancas, session)
+        : FALHOU,
+    parentSessionOf(session)?.carrier === 'regular' ? lerMuralDaFamilia(criancas) : null,
+  ])
+
+  return { experimentos, mural }
+}
+
 /** Criar (prancha Criar): as seis ferramentas, os recentes, os experimentos e o Mural da família. */
 export async function readCriar(): Promise<CriarRead> {
   const session = await getSession().catch(() => null)
-  const parent = parentSessionOf(session)
   const [
     state,
     mine,
     muralSpace,
     trilha,
-    frame,
+    { experimentos, mural },
     pensa,
     pinta,
     molda,
@@ -310,7 +326,7 @@ export async function readCriar(): Promise<CriarRead> {
     listMyCourses().catch(() => null),
     shell.hub.getSpaceReadonly(CREATOR_SHOWCASE_SLUGS.adult).catch(() => null),
     lerTrilhaDeJogos(),
-    readFrameChildren(session).catch(() => null),
+    lerFamiliaDoCriar(session),
     lerPlanos(),
     lerCriacoes('pinta', session),
     lerCriacoes('molda', session),
@@ -319,18 +335,6 @@ export async function readCriar(): Promise<CriarRead> {
     lerPublicados(),
     listParentCourses().catch(() => null),
   ])
-  const criancas = frame?.criancas ?? []
-  const [experimentos, mural] = await Promise.all([
-    // Sem criança, o bloco some; sem a leitura das crianças (ou com o diretório fora: há criança,
-    // sem nomes), não deu para ler.
-    !session || frame?.temCrianca === false
-      ? null
-      : criancas.length
-        ? lerExperimentos(criancas, session.id)
-        : FALHOU,
-    parent?.carrier === 'regular' ? lerMuralDaFamilia(criancas) : null,
-  ])
-
   const acesso = Object.fromEntries(
     FERRAMENTAS.map((ferramenta): [FerramentaDeCriar, AcessoDaFerramenta] => {
       // O Sonora e o Meu Computador abrem para qualquer conta e trabalham no aparelho.

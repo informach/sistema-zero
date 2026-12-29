@@ -14,7 +14,7 @@ import {
   MuralDosAdultos,
 } from '../../src/components/familia/community/mural-telas'
 import { AvisoDoMural, FamilyShowcase } from '../../src/components/familia/criar/family-showcase'
-import type { ConversaLeitura, ConversasLeitura } from '../../src/lib/comunidade'
+import { type ConversaLeitura, type ConversasLeitura, canalInicial } from '../../src/lib/comunidade'
 import { FALHOU } from '../../src/lib/home-data'
 import type { HubChannelView, HubCommentView, HubThreadView } from '../../src/lib/types'
 
@@ -203,11 +203,40 @@ function conversas(): ConversasLeitura {
   if (variacao === 'fechado') return { estado: 'fechado' }
   if (variacao === 'falha') return { estado: 'falhou' }
   const vazio = variacao === 'vazio'
+  const canal = canalInicial(CANAIS, params.get('canal') ?? 'telas-e-aparelhos')
+  const titulos =
+    canal?.id === 'c2'
+      ? [
+          'Como vocês preparam a saída de casa sem tanta pressa?',
+          'Um desenho para cada passo da manhã',
+          'E quando os planos mudam de última hora?',
+        ]
+      : canal?.id === 'c4'
+        ? [
+            'Testei a porta com duas chaves. Como dar uma pista?',
+            'Meu primeiro jogo de mistério',
+            'Como escolher a dificuldade da primeira fase?',
+          ]
+        : null
+  const items = titulos
+    ? titulos.map((t, i) => ({
+        ...topico(
+          `exemplo-${i}`,
+          t,
+          ['Mar Calmo', 'Bem-te-vi', 'Lua Criadora'][i]!,
+          i * 2,
+          (i + 1) * 180 * MIN,
+          (i + 2) * 4000 * MIN,
+          i === 2,
+        ),
+        channelId: canal!.id,
+      }))
+    : TOPICOS
   return {
     estado: 'ok',
     podeInteragir: variacao !== 'visitante',
     canais: CANAIS,
-    canal: CANAIS[2] ?? null,
+    canal,
     filtro: vazio ? 'sem-resposta' : 'recentes',
     conversas:
       variacao === 'falha-lista'
@@ -216,7 +245,7 @@ function conversas(): ConversasLeitura {
             state: 'ok',
             value: vazio
               ? { items: [], nextCursor: null, hasMore: false }
-              : { items: TOPICOS, nextCursor: 'p2', hasMore: true },
+              : { items, nextCursor: titulos ? null : 'p2', hasMore: !titulos },
           },
   }
 }
@@ -287,6 +316,7 @@ function Tela() {
     return (
       <ComunidadeConversas
         dados={conversas()}
+        origem={params.get('de')}
         viewerId={MARIANA}
         nova={params.get('nova') === '1'}
       />
@@ -360,8 +390,8 @@ function Fixture() {
           <CommunityFrame
             user={user}
             banner={null}
-            temCrianca
-            criancas={CRIANCAS}
+            temCrianca={!params.has('solo')}
+            criancas={params.has('solo') ? [] : CRIANCAS}
             nickname="Lua Criadora"
           >
             <Tela />

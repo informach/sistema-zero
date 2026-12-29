@@ -63,7 +63,8 @@ export function CartaoDaAjuda() {
         Problema com acesso ou pagamento?
       </h2>
       <p className="m-0 text-[0.9375rem]">
-        A comunidade é entre famílias. Para falar com a equipe, use a Ajuda.
+        Fale com a equipe em particular. Guarde seus dados de cadastro e de pagamento fora das
+        conversas.
       </p>
       <Link
         href={FAMILIA_ROUTES.ajuda}
@@ -87,6 +88,7 @@ export function FaixaDosCombinados({ aceite }: { aceite: Aceite }) {
   if (aceite.phase === 'accepted') return null
   return (
     <section
+      id="combinados"
       aria-label="Combinados da Comunidade"
       className="flex flex-col gap-4 rounded-2xl bg-(--parte-comunidade-suave) px-5 py-4"
     >

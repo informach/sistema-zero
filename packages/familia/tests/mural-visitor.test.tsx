@@ -106,7 +106,7 @@ describe('cabeçalho do Mural adulto para o visitante', () => {
       renderToStaticMarkup(<CabecalhoDoMural locked={false} visitor={visitor} studioReady />)
     const membro = cabecalho(false)
     expect(membro).toContain('Publicar um jogo meu')
-    expect(membro).toContain('Jogue, comente e faça a sua versão no Estúdio.')
+    expect(membro).toContain('faça a sua versão no Estúdio quando o jogo permitir.')
     const visitante = cabecalho(true)
     expect(visitante).not.toContain('Publicar um jogo meu')
     expect(visitante).not.toContain('comente')

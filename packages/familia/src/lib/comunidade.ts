@@ -42,20 +42,34 @@ export function conversasHref({
   canal,
   filtro = 'recentes',
   nova = false,
+  origem,
 }: {
   canal?: string | null
   filtro?: ConversaFiltro
   nova?: boolean
+  origem?: string | null
 }): string {
   const params = new URLSearchParams()
   if (canal) params.set('canal', canal)
   if (filtro !== 'recentes') params.set('filtro', filtro)
   if (nova) params.set('nova', '1')
+  if (origem) params.set('de', origem)
   const query = params.toString()
   return query ? `${FAMILIA_ROUTES.comunidade}?${query}` : FAMILIA_ROUTES.comunidade
 }
 
 export { comunidadeCanalHref }
+
+/** Respeita os atalhos do Início e prefere a conversa entre adultos aos avisos da equipe. */
+export function canalInicial(canais: HubChannelView[], slug: string | null) {
+  return (
+    canais.find((c) => c.slug === slug) ??
+    canais.find((c) => c.slug === 'dia-a-dia-em-casa' && c.postingPolicy === 'members') ??
+    canais.find((c) => c.postingPolicy === 'members') ??
+    canais[0] ??
+    null
+  )
+}
 
 /** A lista de conversas lida no servidor (`readConversas`). */
 export type ConversasLeitura =

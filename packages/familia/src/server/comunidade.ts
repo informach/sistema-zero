@@ -4,6 +4,7 @@ import {
   type ConversaFiltro,
   type ConversaLeitura,
   type ConversasLeitura,
+  canalInicial,
   consultaDoFiltro,
 } from '@/lib/comunidade'
 import { MURAL_ADULTOS_NA_FAMILIA, type MuralPedido } from '@/lib/family-showcase'
@@ -94,11 +95,12 @@ export async function readConversas({
   const base = await homeRequest(await getSession())
   const [espaco, canais] = await Promise.all([lerEspaco(base), lerCanais(base)])
   if (espaco?.status === 200 && espaco.body?.locked) return { estado: 'fechado' }
-  if (negado(canais)) return { estado: 'fechado' }
-  if (espaco?.status !== 200 || !espaco.body) return { estado: 'falhou' }
+  if (negado(espaco) || negado(canais)) return { estado: 'fechado' }
+  if (espaco?.status !== 200 || typeof espaco.body?.canInteract !== 'boolean')
+    return { estado: 'falhou' }
   if (canais?.status !== 200 || !Array.isArray(canais.body?.items)) return { estado: 'falhou' }
   const lista = canais.body.items
-  const aberto = lista.find((item) => item.slug === canal) ?? lista[0] ?? null
+  const aberto = canalInicial(lista, canal)
   const conversas = aberto
     ? pagina(
         await chamar<{ id: string }, HubThreadPage>(
@@ -144,7 +146,9 @@ export async function readConversa(id: string): Promise<ConversaLeitura> {
   ])
   if (espaco?.status === 200 && espaco.body?.locked) return { estado: 'fechado' }
   if (topico?.status === 404 || topico?.status === 400) return { estado: 'nao-existe' }
-  if (negado(topico) || negado(canais)) return { estado: 'fechado' }
+  if (negado(espaco) || negado(topico) || negado(canais)) return { estado: 'fechado' }
+  if (espaco?.status !== 200 || typeof espaco.body?.canInteract !== 'boolean')
+    return { estado: 'falhou' }
   if (topico?.status !== 200 || !topico.body?.id) return { estado: 'falhou' }
   const conversa = topico.body
   const lista =
@@ -158,8 +162,7 @@ export async function readConversa(id: string): Promise<ConversaLeitura> {
     conversa,
     canal: canal ? { slug: canal.slug, name: canal.name } : null,
     respostas: pagina(respostas),
-    // Sem a leitura do espaço, quem decide no clique é o Hub (403), como sempre.
-    podeInteragir: espaco?.status === 200 && espaco.body ? espaco.body.canInteract : true,
+    podeInteragir: espaco.body.canInteract,
   }
 }
 

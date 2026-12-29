@@ -490,7 +490,8 @@ export function SpaceViewClient({
             O Mural de adultos não está aberto para a sua conta
           </h2>
           <p>
-            Confira seus acessos em{' '}
+            No Mural, você pode jogar as criações de outros adultos e descobrir como cada um
+            resolveu um desafio. Confira seus acessos em{' '}
             <Link className="sz-link" href="/conta/compras">
               Compras e assinatura
             </Link>
@@ -500,6 +501,13 @@ export function SpaceViewClient({
             </Link>
             .
           </p>
+          <Link
+            href={packageLockHref({ kind: 'mural' })}
+            className="sz-btn min-h-11 self-start"
+            prefetch={false}
+          >
+            Conhecer a assinatura
+          </Link>
         </section>
       )
     if (detail) return <div className="mx-auto w-full max-w-[46rem]">{detail}</div>
@@ -513,8 +521,8 @@ export function SpaceViewClient({
               : showcaseFilter?.origin === 'community'
                 ? 'Ainda não há jogos da comunidade nesta seleção.'
                 : showcaseFilter?.challengeKey
-                  ? 'Nenhum jogo no desafio deste mês ainda. Publique o seu pelo Estúdio.'
-                  : 'Nenhum jogo no Mural ainda. Publique o seu pelo Estúdio.'}
+                  ? 'Ainda não há jogos publicados para o tema deste mês. Experimente o filtro Novidades.'
+                  : 'Os jogos aparecerão aqui assim que forem publicados.'}
           </p>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -594,14 +602,15 @@ export function SpaceViewClient({
               A Comunidade ainda não está aberta para a sua conta
             </h2>
             <p className="m-0 max-w-[40rem] text-muted-foreground">
-              A conversa entre as famílias faz parte da assinatura do Sistema Zero Família.
+              Com a assinatura, você pode conversar com outros adultos sobre a rotina, as telas e as
+              ideias que experimentou.
             </p>
             <Link
               href={packageLockHref({ kind: 'community' })}
               prefetch={false}
               className="sz-btn mt-1"
             >
-              Ver o pacote da família
+              Conhecer a assinatura
             </Link>
           </section>
           {helpLine}

@@ -4,6 +4,7 @@ import { ArrowRight, Lightbulb } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 import { cn } from '@/lib/cn'
+import { conviteHref } from '@/lib/convite-comunidade'
 import { type CriarDados, FERRAMENTA, type FerramentaDeCriar, type IdeiaDeCriar } from '@/lib/criar'
 
 type Proposta = {
@@ -163,6 +164,13 @@ export function Ideias({
               </Link>
             ) : null}
           </div>
+          <Link
+            href={conviteHref(`criar-${escolha}`)}
+            prefetch={false}
+            className="sz-link inline-flex min-h-11 items-center text-[0.9rem]"
+          >
+            Explorar o assunto na Comunidade
+          </Link>
         </div>
         <img src={ideia.imagem} alt="" className="max-h-28 w-full object-contain md:max-h-52" />
       </div>
