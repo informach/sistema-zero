@@ -316,6 +316,20 @@ await runKidsComponentBrowser(
                 'Ouvir só com ícone deve ser redondo',
               )
             }
+            if (nome === 'AulaLista' && faixa === 'faisca') {
+              const lista = page.getByRole('dialog', { name: 'Minhas aulas' })
+              const avaliar = lista.getByRole('button', { name: 'Avalie este curso' })
+              const janela = await lista.boundingBox()
+              assert.equal(janela.width, Math.min(880, largura - 28))
+              assert.equal((await avaliar.boundingBox()).height, 56)
+              if (largura >= 640) {
+                const titulo = lista.getByRole('heading', { name: 'Minhas aulas' })
+                assert.equal(await titulo.evaluate((e) => getComputedStyle(e).fontSize), '42px')
+                const foto = await lista.locator('.kz-foto').first().boundingBox()
+                assert.ok(Math.abs(foto.width / foto.height - 1.5) < 0.01)
+                if (largura >= 768) assert.equal(foto.width, 150)
+              }
+            }
             if (nome === 'AulaVideo') {
               const pequena = faixa === 'faisca'
               const altoDaAula = page.locator('.kz-aula-alto')
