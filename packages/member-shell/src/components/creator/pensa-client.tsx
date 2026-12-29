@@ -245,6 +245,22 @@ export function PensaClient({
             )
           : undefined,
       mascotImages: audience === 'kids' ? ZAPPY_SRC : undefined,
+      galleryArt:
+        audience === 'kids'
+          ? {
+              blank: '/ilustra/explorador/p-vazio.svg',
+              faisca: [
+                '/ilustra/explorador/p-foguete.svg',
+                '/ilustra/explorador/p-gato.svg',
+                '/ilustra/explorador/p-sapo.svg',
+              ],
+              explorador: [
+                '/ilustra/explorador/p-sapo.svg',
+                '/ilustra/explorador/p-foguete.svg',
+                '/ilustra/explorador/p-cao.svg',
+              ],
+            }
+          : undefined,
       onOpenMission: (mission) =>
         navigatePensaMission(pensaMissionPath(mission), (path) => router.push(path)),
       ...(studioIdeas && viewerId && audience === 'kids' && !supportReadOnly

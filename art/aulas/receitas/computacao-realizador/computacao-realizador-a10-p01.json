@@ -1,0 +1,328 @@
+{
+  "versao": 1,
+  "cenario": "oficina-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "debora",
+      "x": 1678,
+      "y": 263,
+      "escala": 1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "oficina-10-1-00",
+      "id": "oficina-10-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "ele criou sozinho a lista de alarmes.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-10-1-01",
+      "id": "oficina-10-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "ele criou sozinho a lista de alarmes.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Neste exemplo, cada alarme vira um comando com dia e hora. Quem toca, depois, é o relógio do celular,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-10-1-02",
+      "id": "oficina-10-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Neste exemplo, cada alarme vira um comando com dia e hora. Quem toca, depois, é o relógio do celular,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quantos alarmes o aplicativo precisa criar?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-10-1-03",
+      "id": "oficina-10-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "quantos alarmes o aplicativo precisa criar?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Seis: três por dia, em dois dias.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-10-1-04",
+      "id": "oficina-10-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Seis: três por dia, em dois dias.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "metaprogramação:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-10-1-05",
+      "id": "oficina-10-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "metaprogramação:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "é só um dado, e não toca nada.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-10-1-06",
+      "id": "oficina-10-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "é só um dado, e não toca nada.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por que conferir a lista de alarmes que o aplicativo criou,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-10-1-07",
+      "id": "oficina-10-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Por que conferir a lista de alarmes que o aplicativo criou,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Ao gerar as senhas da oficina, confira a primeira e a última da lista.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-10-1-08",
+      "id": "oficina-10-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Ao gerar as senhas da oficina, confira a primeira e a última da lista.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "oficina-10-1-01",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "ele criou sozinho a lista de alarmes.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Neste exemplo, cada alarme vira um comando com dia e hora. Quem toca, depois, é o relógio do celular,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debora"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-10-1-04",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Seis: três por dia, em dois dias.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "metaprogramação:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debora"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-10-1-05",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "metaprogramação:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "é só um dado, e não toca nada.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debora"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Neste exemplo, cada alarme vira um comando com dia e hora. Quem toca, depois, é o relógio do celular,",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "é só um dado, e não toca nada.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "quantos alarmes o aplicativo precisa criar? Diga o número.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que conferir a lista de alarmes que o aplicativo criou, antes de confiar nela?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Um programa que cria alarmes",
+      "ilustracao": "oficina-10-1-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

@@ -44,7 +44,7 @@
                   "plano": ["Os dois juntos", "Só A e só B", "Todos"],
                   "tema": "#8a5a00",
                   "previsao": {
-                    "pergunta": "Quem usa pelo menos um: o total é 47 + 39?",
+                    "pergunta": "Dos inscritos, 47 usam A, 39 usam B e 14 usam ambos. Quem usa pelo menos um totaliza 47 + 39?",
                     "opcoes": ["É 47 + 39", "É menos"]
                   },
                   "fronteira": {

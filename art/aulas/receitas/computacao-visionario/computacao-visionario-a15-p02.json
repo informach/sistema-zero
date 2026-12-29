@@ -1,0 +1,428 @@
+{
+  "versao": 1,
+  "cenario": "pulso-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-visionario",
+      "x": 1576,
+      "y": 369,
+      "escala": 0.73
+    },
+    {
+      "id": "debinha-visionario",
+      "x": 1801,
+      "y": 416,
+      "escala": 0.69
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "pulso-15-2-00",
+      "id": "pulso-15-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "Um número grande no painel resolve: a bateria dá conta.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-15-2-01",
+      "id": "pulso-15-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A Debinha propôs testar antes duas condições:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a regra explicada, o gráfico dos dois dias,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-15-2-02",
+      "id": "pulso-15-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a regra explicada, o gráfico dos dois dias,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o crédito da calculadora que eles reaproveitaram de outra turma.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-15-2-03",
+      "id": "pulso-15-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o crédito da calculadora que eles reaproveitaram de outra turma.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O plano passou no dia comum. Que situação falta testar?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-15-2-04",
+      "id": "pulso-15-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O plano passou no dia comum. Que situação falta testar?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Um dia de chuva.",
+        "offset": 0.24,
+        "vez": 2
+      }
+    },
+    {
+      "arte": "pulso-15-2-05",
+      "id": "pulso-15-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Um dia de chuva.",
+        "offset": 0.24,
+        "vez": 2
+      },
+      "ate": {
+        "fala": "Por que um painel feito para outras pessoas decidirem",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-15-2-06",
+      "id": "pulso-15-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Por que um painel feito para outras pessoas decidirem",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Para testar o painel, simulo uma falha do sensor",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-15-2-07",
+      "id": "pulso-15-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Para testar o painel, simulo uma falha do sensor",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora a regra do fluxograma vira uma peça para o conselho",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-15-2-08",
+      "id": "pulso-15-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora a regra do fluxograma vira uma peça para o conselho",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-15-2-09",
+      "id": "pulso-15-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "dede-visionario",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Um número grande no painel resolve: a bateria dá conta.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A Debinha propôs testar antes duas condições:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "dede-visionario"
+          ],
+          "dx": -1198.9041095890411,
+          "dy": -369.4794520547945,
+          "escala": 1.36986301369863
+        },
+        {
+          "ids": [
+            "helena",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-15-2-02",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "a regra explicada, o gráfico dos dois dias,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o crédito da calculadora que eles reaproveitaram de outra turma.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-15-2-07",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Para testar o painel, simulo uma falha do sensor",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora a regra do fluxograma vira uma peça para o conselho",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-15-2-08",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Agora a regra do fluxograma vira uma peça para o conselho",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "A Debinha propôs testar antes duas condições:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "o crédito da calculadora que eles reaproveitaram de outra turma.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Um dia de chuva.",
+        "offset": 0.24,
+        "vez": 2
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "dede-visionario",
+      "em": {
+        "fala": "Um número grande no painel resolve: a bateria dá conta.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "O plano passou no dia comum. Que situação falta testar?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que um painel feito para outras pessoas decidirem precisa dizer o que é simulação e o que foi reaproveitado?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Sua entrega ao conselho",
+      "ilustracao": "pulso-15-2-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-visionario",
+      "fala": "Um número grande no painel resolve: a bateria dá conta.",
+      "tomada": "fala-57411f460170239b50ca0146"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

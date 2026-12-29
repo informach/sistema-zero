@@ -74,7 +74,10 @@ export interface Missao {
   desenho?: SimConfig['draw']
   escrever?: SimConfig['write']
   oficina?: SimConfig['workshop']
+  estudo?: SimConfig['estudo']
   lab?: SimConfig['lab']
+  comparacaoOrientada?: boolean
+  parteDemonstracao?: 1 | 2
   treinoLivre?: string
   montagemLivre?: SimConfig['montagemLivre']
   fluxo?: SimConfig['flow']
@@ -272,7 +275,9 @@ export function montar(m: Missao, faixa: Faixa, id: string): Interacao {
     ...(m.desenho ? { draw: m.desenho } : {}),
     ...(m.treinoLivre ? { treinoLivre: m.treinoLivre } : {}),
     ...(m.montagemLivre ? { montagemLivre: m.montagemLivre } : {}),
+    ...(m.estudo ? { estudo: m.estudo } : {}),
     ...(m.lab ? { lab: m.lab } : {}),
+    ...(m.comparacaoOrientada ? { comparacaoOrientada: true } : {}),
     ...(m.oficina ? { workshop: m.oficina } : {}),
     ...(m.fluxo ? { flow: m.fluxo } : {}),
     ...(m.digitacao ? { typing: m.digitacao } : {}),

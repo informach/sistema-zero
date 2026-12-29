@@ -1,5 +1,5 @@
 /**
- * A galeria das quatro ferramentas (Estúdio, Pinta, Molda e Pensa). Fica fora do `./kids` porque as
+ * A galeria das ferramentas com criações (Estúdio, Pinta, Molda, Pensa e Sonora). Fica fora do `./kids` porque as
  * ferramentas a carregam sob demanda.
  */
 

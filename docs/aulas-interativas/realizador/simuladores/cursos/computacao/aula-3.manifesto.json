@@ -1,0 +1,1279 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador",
+  "lessonSlug": "computacao-realizador-aula-3",
+  "title": "O saldo de vagas",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Uma regra, dois tamanhos\n\nReutilizar uma regra de saldo, investigar um erro de limite e verificar o efeito de uma desistência.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a03-p01"
+    },
+    {
+      "key": "fala-crie",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Monte a regra do saldo e teste nos dois turnos."
+      }
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O lugar que não existia\n\nReutilizar uma regra de saldo, investigar um erro de limite e verificar o efeito de uma desistência.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a03-p02\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nPrimeiro desconto os pedidos das vagas. Quando o saldo chega a zero, bloqueio o próximo pedido. Agora imagine duas pessoas tentando reservar a última vaga ao mesmo tempo. O estoque da tela segue essa mesma lógica. Se duas pessoas leem o mesmo saldo antes de salvar, uma alteração pode apagar a outra. No laboratório vou comparar essa ordem com uma leitura feita depois de salvar a primeira retirada."
+    },
+    {
+      "key": "crie",
+      "content": {
+        "kind": "studio",
+        "purpose": "experiment",
+        "level": "avancado-2d",
+        "allowedModes": ["blocks", "bridge"],
+        "allowLevelReveal": false,
+        "allowBlocks": [
+          "sz_css_body_background",
+          "sz_css_body_text_color",
+          "sz_css_border_radius",
+          "sz_css_decl",
+          "sz_css_font_size",
+          "sz_css_padding",
+          "sz_css_rule",
+          "sz_css_text_color",
+          "sz_frame_appearance",
+          "sz_frame_start",
+          "sz_frame_structure",
+          "sz_html_h3",
+          "sz_html_p",
+          "sz_js_function",
+          "sz_js_if_else",
+          "sz_js_return",
+          "sz_js_set_property",
+          "sz_math_arithmetic",
+          "sz_val_arg",
+          "sz_val_call_function",
+          "sz_val_compare",
+          "sz_val_number",
+          "sz_val_text"
+        ],
+        "initialProject": {
+          "formatVersion": 2,
+          "projectTools": [],
+          "id": "01MAW4ZVACP35YG7G7MH1F3EN0",
+          "name": "O painel de vagas",
+          "createdAt": 1798388575564,
+          "updatedAt": 1798388575564,
+          "mode": "blocks",
+          "files": {
+            "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O painel de vagas</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h3 id=\"caso0\">Manhã</h3>\n    <p id=\"linha0\">Teste o programa</p>\n    <h3 id=\"caso1\">Tarde</h3>\n    <p id=\"linha1\">Teste o programa</p>\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+            "style.css": "body {\n  margin: 0;\n  padding: 18px;\n  background: #e9eef6;\n  color: #0f1a33;\n  font-family: system-ui, sans-serif;\n}\n\nh3 {\n  margin: 0 0 6px;\n  font-size: 16px;\n}\n\np {\n  margin: 0 0 16px;\n  padding: 12px;\n  background: #fff;\n  border-radius: 12px;\n  color: #1b5cf3;\n  font-weight: 700;\n}\n",
+            "script.js": "(function __szProjectRun() {\n  // Ao iniciar\n  function saldo(lugares, reservas) {\n    return lugares - reservas;\n  }\n  function pedido(livres) {\n    if (livres >= 0) {\n      return \"Aceitar pedido\";\n    } else {\n      return \"Lista de espera\";\n    }\n  }\n  {\n    const el = document.getElementById(\"linha0\");\n    if (el) el.textContent = saldo(6, 5) + \" • \" + pedido(saldo(6, 5));\n  }\n  {\n    const el = document.getElementById(\"linha1\");\n    if (el) el.textContent = saldo(4, 4) + \" • \" + pedido(saldo(4, 4));\n  }\n  // Quando acontecer\n  // Enquanto estiver rodando\n})();\n"
+          },
+          "extraFiles": [],
+          "assets": [],
+          "ir": {
+            "version": 2,
+            "html": [
+              {
+                "type": "element",
+                "tag": "h3",
+                "id": "caso0",
+                "text": "Manhã",
+                "__id": "example_html_0"
+              },
+              {
+                "type": "element",
+                "tag": "p",
+                "id": "linha0",
+                "text": "Teste o programa",
+                "__id": "example_html_1"
+              },
+              {
+                "type": "element",
+                "tag": "h3",
+                "id": "caso1",
+                "text": "Tarde",
+                "__id": "example_html_2"
+              },
+              {
+                "type": "element",
+                "tag": "p",
+                "id": "linha1",
+                "text": "Teste o programa",
+                "__id": "example_html_3"
+              }
+            ],
+            "css": [
+              {
+                "selector": "body",
+                "declarations": {
+                  "margin": "0",
+                  "padding": "18px",
+                  "background": "#e9eef6",
+                  "color": "#0f1a33",
+                  "font-family": "system-ui, sans-serif"
+                },
+                "__id": "example_css_0"
+              },
+              {
+                "selector": "h3",
+                "declarations": {
+                  "margin": "0 0 6px",
+                  "font-size": "16px"
+                },
+                "__id": "example_css_1"
+              },
+              {
+                "selector": "p",
+                "declarations": {
+                  "margin": "0 0 16px",
+                  "padding": "12px",
+                  "background": "#fff",
+                  "border-radius": "12px",
+                  "color": "#1b5cf3",
+                  "font-weight": "700"
+                },
+                "__id": "example_css_2"
+              }
+            ],
+            "behavior": {
+              "start": [
+                {
+                  "type": "funcDecl",
+                  "name": "saldo",
+                  "params": ["lugares", "reservas"],
+                  "body": [
+                    {
+                      "type": "return",
+                      "value": {
+                        "type": "binop",
+                        "op": "-",
+                        "left": {
+                          "type": "var",
+                          "name": "lugares",
+                          "__id": "example_start_0_body_0_value_left"
+                        },
+                        "right": {
+                          "type": "var",
+                          "name": "reservas",
+                          "__id": "example_start_0_body_0_value_right"
+                        },
+                        "__id": "example_start_0_body_0_value"
+                      },
+                      "__id": "example_start_0_body_0"
+                    }
+                  ],
+                  "__id": "example_start_0"
+                },
+                {
+                  "type": "funcDecl",
+                  "name": "pedido",
+                  "params": ["livres"],
+                  "body": [
+                    {
+                      "type": "if",
+                      "cond": {
+                        "type": "binop",
+                        "op": ">=",
+                        "left": {
+                          "type": "var",
+                          "name": "livres",
+                          "__id": "example_start_1_body_0_cond_left"
+                        },
+                        "right": {
+                          "type": "num",
+                          "value": 0,
+                          "__id": "example_start_1_body_0_cond_right"
+                        },
+                        "__id": "example_start_1_body_0_cond"
+                      },
+                      "then": [
+                        {
+                          "type": "return",
+                          "value": {
+                            "type": "str",
+                            "value": "Aceitar pedido",
+                            "__id": "example_start_1_body_0_then_0_value"
+                          },
+                          "__id": "example_start_1_body_0_then_0"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "type": "return",
+                          "value": {
+                            "type": "str",
+                            "value": "Lista de espera",
+                            "__id": "example_start_1_body_0_else_0_value"
+                          },
+                          "__id": "example_start_1_body_0_else_0"
+                        }
+                      ],
+                      "__id": "example_start_1_body_0"
+                    }
+                  ],
+                  "__id": "example_start_1"
+                },
+                {
+                  "type": "setText",
+                  "targetId": "linha0",
+                  "value": {
+                    "type": "binop",
+                    "op": "+",
+                    "left": {
+                      "type": "binop",
+                      "op": "+",
+                      "left": {
+                        "type": "call",
+                        "name": "saldo",
+                        "args": [
+                          {
+                            "type": "num",
+                            "value": 6,
+                            "__id": "example_start_2_value_left_left_args_0"
+                          },
+                          {
+                            "type": "num",
+                            "value": 5,
+                            "__id": "example_start_2_value_left_left_args_1"
+                          }
+                        ],
+                        "__id": "example_start_2_value_left_left"
+                      },
+                      "right": {
+                        "type": "str",
+                        "value": " • ",
+                        "__id": "example_start_2_value_left_right"
+                      },
+                      "__id": "example_start_2_value_left"
+                    },
+                    "right": {
+                      "type": "call",
+                      "name": "pedido",
+                      "args": [
+                        {
+                          "type": "call",
+                          "name": "saldo",
+                          "args": [
+                            {
+                              "type": "num",
+                              "value": 6,
+                              "__id": "example_start_2_value_right_args_0_args_0"
+                            },
+                            {
+                              "type": "num",
+                              "value": 5,
+                              "__id": "example_start_2_value_right_args_0_args_1"
+                            }
+                          ],
+                          "__id": "example_start_2_value_right_args_0"
+                        }
+                      ],
+                      "__id": "example_start_2_value_right"
+                    },
+                    "__id": "example_start_2_value"
+                  },
+                  "__id": "example_start_2"
+                },
+                {
+                  "type": "setText",
+                  "targetId": "linha1",
+                  "value": {
+                    "type": "binop",
+                    "op": "+",
+                    "left": {
+                      "type": "binop",
+                      "op": "+",
+                      "left": {
+                        "type": "call",
+                        "name": "saldo",
+                        "args": [
+                          {
+                            "type": "num",
+                            "value": 4,
+                            "__id": "example_start_3_value_left_left_args_0"
+                          },
+                          {
+                            "type": "num",
+                            "value": 4,
+                            "__id": "example_start_3_value_left_left_args_1"
+                          }
+                        ],
+                        "__id": "example_start_3_value_left_left"
+                      },
+                      "right": {
+                        "type": "str",
+                        "value": " • ",
+                        "__id": "example_start_3_value_left_right"
+                      },
+                      "__id": "example_start_3_value_left"
+                    },
+                    "right": {
+                      "type": "call",
+                      "name": "pedido",
+                      "args": [
+                        {
+                          "type": "call",
+                          "name": "saldo",
+                          "args": [
+                            {
+                              "type": "num",
+                              "value": 4,
+                              "__id": "example_start_3_value_right_args_0_args_0"
+                            },
+                            {
+                              "type": "num",
+                              "value": 4,
+                              "__id": "example_start_3_value_right_args_0_args_1"
+                            }
+                          ],
+                          "__id": "example_start_3_value_right_args_0"
+                        }
+                      ],
+                      "__id": "example_start_3_value_right"
+                    },
+                    "__id": "example_start_3_value"
+                  },
+                  "__id": "example_start_3"
+                }
+              ],
+              "events": [],
+              "loops": []
+            },
+            "extensions": []
+          },
+          "blocksState": {
+            "blocks": {
+              "languageVersion": 0,
+              "blocks": [
+                {
+                  "type": "sz_frame_structure",
+                  "inputs": {
+                    "CHILDREN": {
+                      "block": {
+                        "type": "sz_html_h3",
+                        "id": "example_html_0",
+                        "fields": {
+                          "TEXT": "Manhã"
+                        },
+                        "data": "{\"id\":\"caso0\"}",
+                        "next": {
+                          "block": {
+                            "type": "sz_html_p",
+                            "id": "example_html_1",
+                            "fields": {
+                              "TEXT": "Teste o programa"
+                            },
+                            "data": "{\"id\":\"linha0\"}",
+                            "next": {
+                              "block": {
+                                "type": "sz_html_h3",
+                                "id": "example_html_2",
+                                "fields": {
+                                  "TEXT": "Tarde"
+                                },
+                                "data": "{\"id\":\"caso1\"}",
+                                "next": {
+                                  "block": {
+                                    "type": "sz_html_p",
+                                    "id": "example_html_3",
+                                    "fields": {
+                                      "TEXT": "Teste o programa"
+                                    },
+                                    "data": "{\"id\":\"linha1\"}"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "x": 18,
+                  "y": 1050
+                },
+                {
+                  "type": "sz_frame_appearance",
+                  "inputs": {
+                    "CHILDREN": {
+                      "block": {
+                        "type": "sz_css_body_background",
+                        "fields": {
+                          "COLOR": "#e9eef6"
+                        },
+                        "id": "example_css_0",
+                        "next": {
+                          "block": {
+                            "type": "sz_css_body_text_color",
+                            "fields": {
+                              "COLOR": "#0f1a33"
+                            },
+                            "next": {
+                              "block": {
+                                "type": "sz_css_padding",
+                                "fields": {
+                                  "SELECTOR": "body",
+                                  "VALUE": 18
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "sz_css_rule",
+                                    "fields": {
+                                      "SELECTOR": "body"
+                                    },
+                                    "inputs": {
+                                      "CHILDREN": {
+                                        "block": {
+                                          "type": "sz_css_decl",
+                                          "fields": {
+                                            "PROP": "margin",
+                                            "VALUE": "0"
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "sz_css_decl",
+                                              "fields": {
+                                                "PROP": "font-family",
+                                                "VALUE": "system-ui, sans-serif"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "sz_css_font_size",
+                                        "fields": {
+                                          "SELECTOR": "h3",
+                                          "VALUE": 16
+                                        },
+                                        "id": "example_css_1",
+                                        "next": {
+                                          "block": {
+                                            "type": "sz_css_rule",
+                                            "fields": {
+                                              "SELECTOR": "h3"
+                                            },
+                                            "inputs": {
+                                              "CHILDREN": {
+                                                "block": {
+                                                  "type": "sz_css_decl",
+                                                  "fields": {
+                                                    "PROP": "margin",
+                                                    "VALUE": "0 0 6px"
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "next": {
+                                              "block": {
+                                                "type": "sz_css_padding",
+                                                "fields": {
+                                                  "SELECTOR": "p",
+                                                  "VALUE": 12
+                                                },
+                                                "id": "example_css_2",
+                                                "next": {
+                                                  "block": {
+                                                    "type": "sz_css_text_color",
+                                                    "fields": {
+                                                      "SELECTOR": "p",
+                                                      "COLOR": "#1b5cf3"
+                                                    },
+                                                    "next": {
+                                                      "block": {
+                                                        "type": "sz_css_border_radius",
+                                                        "fields": {
+                                                          "SELECTOR": "p",
+                                                          "VALUE": 12
+                                                        },
+                                                        "next": {
+                                                          "block": {
+                                                            "type": "sz_css_rule",
+                                                            "fields": {
+                                                              "SELECTOR": "p"
+                                                            },
+                                                            "inputs": {
+                                                              "CHILDREN": {
+                                                                "block": {
+                                                                  "type": "sz_css_decl",
+                                                                  "fields": {
+                                                                    "PROP": "margin",
+                                                                    "VALUE": "0 0 16px"
+                                                                  },
+                                                                  "next": {
+                                                                    "block": {
+                                                                      "type": "sz_css_decl",
+                                                                      "fields": {
+                                                                        "PROP": "background",
+                                                                        "VALUE": "#fff"
+                                                                      },
+                                                                      "next": {
+                                                                        "block": {
+                                                                          "type": "sz_css_decl",
+                                                                          "fields": {
+                                                                            "PROP": "font-weight",
+                                                                            "VALUE": "700"
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "x": 18,
+                  "y": 1850
+                },
+                {
+                  "type": "sz_frame_start",
+                  "inputs": {
+                    "CHILDREN": {
+                      "block": {
+                        "type": "sz_js_function",
+                        "id": "example_start_0",
+                        "fields": {
+                          "NAME": "saldo"
+                        },
+                        "inputs": {
+                          "BODY": {
+                            "block": {
+                              "type": "sz_js_return",
+                              "id": "example_start_0_body_0",
+                              "inputs": {
+                                "VALUE": {
+                                  "block": {
+                                    "type": "sz_math_arithmetic",
+                                    "fields": {
+                                      "OP": "-"
+                                    },
+                                    "inputs": {
+                                      "A": {
+                                        "block": {
+                                          "type": "sz_val_arg",
+                                          "fields": {
+                                            "NAME": "lugares"
+                                          },
+                                          "id": "example_start_0_body_0_value_left"
+                                        }
+                                      },
+                                      "B": {
+                                        "block": {
+                                          "type": "sz_val_arg",
+                                          "fields": {
+                                            "NAME": "reservas"
+                                          },
+                                          "id": "example_start_0_body_0_value_right"
+                                        }
+                                      }
+                                    },
+                                    "id": "example_start_0_body_0_value"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "extraState": {
+                          "params": [
+                            {
+                              "name": "lugares",
+                              "id": "p0"
+                            },
+                            {
+                              "name": "reservas",
+                              "id": "p1"
+                            }
+                          ]
+                        },
+                        "next": {
+                          "block": {
+                            "type": "sz_js_function",
+                            "id": "example_start_1",
+                            "fields": {
+                              "NAME": "pedido"
+                            },
+                            "inputs": {
+                              "BODY": {
+                                "block": {
+                                  "type": "sz_js_if_else",
+                                  "id": "example_start_1_body_0",
+                                  "inputs": {
+                                    "THEN": {
+                                      "block": {
+                                        "type": "sz_js_return",
+                                        "id": "example_start_1_body_0_then_0",
+                                        "inputs": {
+                                          "VALUE": {
+                                            "block": {
+                                              "type": "sz_val_text",
+                                              "fields": {
+                                                "TEXT": "Aceitar pedido"
+                                              },
+                                              "id": "example_start_1_body_0_then_0_value"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "ELSE": {
+                                      "block": {
+                                        "type": "sz_js_return",
+                                        "id": "example_start_1_body_0_else_0",
+                                        "inputs": {
+                                          "VALUE": {
+                                            "block": {
+                                              "type": "sz_val_text",
+                                              "fields": {
+                                                "TEXT": "Lista de espera"
+                                              },
+                                              "id": "example_start_1_body_0_else_0_value"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "COND": {
+                                      "block": {
+                                        "type": "sz_val_compare",
+                                        "fields": {
+                                          "OP": ">="
+                                        },
+                                        "inputs": {
+                                          "LEFT": {
+                                            "block": {
+                                              "type": "sz_val_arg",
+                                              "fields": {
+                                                "NAME": "livres"
+                                              },
+                                              "id": "example_start_1_body_0_cond_left"
+                                            }
+                                          },
+                                          "RIGHT": {
+                                            "shadow": {
+                                              "type": "sz_val_number",
+                                              "fields": {
+                                                "NUM": 0
+                                              },
+                                              "id": "example_start_1_body_0_cond_right"
+                                            }
+                                          }
+                                        },
+                                        "id": "example_start_1_body_0_cond"
+                                      }
+                                    }
+                                  },
+                                  "extraState": {
+                                    "hasElse": true
+                                  }
+                                }
+                              }
+                            },
+                            "extraState": {
+                              "params": [
+                                {
+                                  "name": "livres",
+                                  "id": "p0"
+                                }
+                              ]
+                            },
+                            "next": {
+                              "block": {
+                                "type": "sz_js_set_property",
+                                "id": "example_start_2",
+                                "fields": {
+                                  "PROP": "textContent",
+                                  "TARGET_KIND": "id",
+                                  "TARGET": "linha0"
+                                },
+                                "inputs": {
+                                  "VALUE": {
+                                    "block": {
+                                      "type": "sz_math_arithmetic",
+                                      "fields": {
+                                        "OP": "+"
+                                      },
+                                      "inputs": {
+                                        "A": {
+                                          "block": {
+                                            "type": "sz_math_arithmetic",
+                                            "fields": {
+                                              "OP": "+"
+                                            },
+                                            "inputs": {
+                                              "A": {
+                                                "block": {
+                                                  "type": "sz_val_call_function",
+                                                  "fields": {
+                                                    "NAME": "saldo"
+                                                  },
+                                                  "inputs": {
+                                                    "ARG0": {
+                                                      "block": {
+                                                        "type": "sz_val_number",
+                                                        "fields": {
+                                                          "NUM": 6
+                                                        },
+                                                        "id": "example_start_2_value_left_left_args_0"
+                                                      }
+                                                    },
+                                                    "ARG1": {
+                                                      "block": {
+                                                        "type": "sz_val_number",
+                                                        "fields": {
+                                                          "NUM": 5
+                                                        },
+                                                        "id": "example_start_2_value_left_left_args_1"
+                                                      }
+                                                    }
+                                                  },
+                                                  "extraState": {
+                                                    "items": 2
+                                                  },
+                                                  "id": "example_start_2_value_left_left"
+                                                }
+                                              },
+                                              "B": {
+                                                "block": {
+                                                  "type": "sz_val_text",
+                                                  "fields": {
+                                                    "TEXT": " • "
+                                                  },
+                                                  "id": "example_start_2_value_left_right"
+                                                }
+                                              }
+                                            },
+                                            "id": "example_start_2_value_left"
+                                          }
+                                        },
+                                        "B": {
+                                          "block": {
+                                            "type": "sz_val_call_function",
+                                            "fields": {
+                                              "NAME": "pedido"
+                                            },
+                                            "inputs": {
+                                              "ARG0": {
+                                                "block": {
+                                                  "type": "sz_val_call_function",
+                                                  "fields": {
+                                                    "NAME": "saldo"
+                                                  },
+                                                  "inputs": {
+                                                    "ARG0": {
+                                                      "block": {
+                                                        "type": "sz_val_number",
+                                                        "fields": {
+                                                          "NUM": 6
+                                                        },
+                                                        "id": "example_start_2_value_right_args_0_args_0"
+                                                      }
+                                                    },
+                                                    "ARG1": {
+                                                      "block": {
+                                                        "type": "sz_val_number",
+                                                        "fields": {
+                                                          "NUM": 5
+                                                        },
+                                                        "id": "example_start_2_value_right_args_0_args_1"
+                                                      }
+                                                    }
+                                                  },
+                                                  "extraState": {
+                                                    "items": 2
+                                                  },
+                                                  "id": "example_start_2_value_right_args_0"
+                                                }
+                                              }
+                                            },
+                                            "extraState": {
+                                              "items": 1
+                                            },
+                                            "id": "example_start_2_value_right"
+                                          }
+                                        }
+                                      },
+                                      "id": "example_start_2_value"
+                                    }
+                                  }
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "sz_js_set_property",
+                                    "id": "example_start_3",
+                                    "fields": {
+                                      "PROP": "textContent",
+                                      "TARGET_KIND": "id",
+                                      "TARGET": "linha1"
+                                    },
+                                    "inputs": {
+                                      "VALUE": {
+                                        "block": {
+                                          "type": "sz_math_arithmetic",
+                                          "fields": {
+                                            "OP": "+"
+                                          },
+                                          "inputs": {
+                                            "A": {
+                                              "block": {
+                                                "type": "sz_math_arithmetic",
+                                                "fields": {
+                                                  "OP": "+"
+                                                },
+                                                "inputs": {
+                                                  "A": {
+                                                    "block": {
+                                                      "type": "sz_val_call_function",
+                                                      "fields": {
+                                                        "NAME": "saldo"
+                                                      },
+                                                      "inputs": {
+                                                        "ARG0": {
+                                                          "block": {
+                                                            "type": "sz_val_number",
+                                                            "fields": {
+                                                              "NUM": 4
+                                                            },
+                                                            "id": "example_start_3_value_left_left_args_0"
+                                                          }
+                                                        },
+                                                        "ARG1": {
+                                                          "block": {
+                                                            "type": "sz_val_number",
+                                                            "fields": {
+                                                              "NUM": 4
+                                                            },
+                                                            "id": "example_start_3_value_left_left_args_1"
+                                                          }
+                                                        }
+                                                      },
+                                                      "extraState": {
+                                                        "items": 2
+                                                      },
+                                                      "id": "example_start_3_value_left_left"
+                                                    }
+                                                  },
+                                                  "B": {
+                                                    "block": {
+                                                      "type": "sz_val_text",
+                                                      "fields": {
+                                                        "TEXT": " • "
+                                                      },
+                                                      "id": "example_start_3_value_left_right"
+                                                    }
+                                                  }
+                                                },
+                                                "id": "example_start_3_value_left"
+                                              }
+                                            },
+                                            "B": {
+                                              "block": {
+                                                "type": "sz_val_call_function",
+                                                "fields": {
+                                                  "NAME": "pedido"
+                                                },
+                                                "inputs": {
+                                                  "ARG0": {
+                                                    "block": {
+                                                      "type": "sz_val_call_function",
+                                                      "fields": {
+                                                        "NAME": "saldo"
+                                                      },
+                                                      "inputs": {
+                                                        "ARG0": {
+                                                          "block": {
+                                                            "type": "sz_val_number",
+                                                            "fields": {
+                                                              "NUM": 4
+                                                            },
+                                                            "id": "example_start_3_value_right_args_0_args_0"
+                                                          }
+                                                        },
+                                                        "ARG1": {
+                                                          "block": {
+                                                            "type": "sz_val_number",
+                                                            "fields": {
+                                                              "NUM": 4
+                                                            },
+                                                            "id": "example_start_3_value_right_args_0_args_1"
+                                                          }
+                                                        }
+                                                      },
+                                                      "extraState": {
+                                                        "items": 2
+                                                      },
+                                                      "id": "example_start_3_value_right_args_0"
+                                                    }
+                                                  }
+                                                },
+                                                "extraState": {
+                                                  "items": 1
+                                                },
+                                                "id": "example_start_3_value_right"
+                                              }
+                                            }
+                                          },
+                                          "id": "example_start_3_value"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "x": 18,
+                  "y": 18
+                }
+              ]
+            }
+          },
+          "installedExtensions": []
+        }
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota. Depois dos dois casos, faça “Duas retiradas no mesmo instante” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "A regra de vagas livres é uma só, lugares menos ocupados, e serve para tamanhos diferentes: no estacionamento do mercado, o térreo e o subsolo usam a mesma conta, e só os números de entrada mudam.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Calcule as vagas livres e indique o turno que ainda pode receber uma pessoa.",
+                "hints": [
+                  "Se a conta der mais vagas livres do que lugares na sala, o que está errado?",
+                  "A mesma regra serve para salas de tamanhos diferentes? Teste nas duas."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "saldo",
+                  "historia": "Na entrada do estacionamento do mercado, um painel mostra quantas vagas estão livres em cada andar. A conta é uma só: vagas do andar menos carros que estão lá dentro. Quando um carro entra, o número desce; quando sai, sobe. No térreo cabem 30 carros, e há 26 lá dentro. Quantas vagas livres o painel mostra? Diga o número. Quatro: 30 menos 26. O subsolo é menor, com 18 vagas, e ninguém escreveu outra conta para ele. A mesma regra foi reaproveitada, e só mudaram os números de entrada. Reaproveitar uma solução que funciona economiza trabalho e erro, desde que você entenda o que cada parte faz. O que precisa ser igual nos dois andares para a mesma regra servir, e o que pode mudar? Guarde essa ideia, porque daqui a pouco é você quem vai calcular as vagas livres dos turnos da oficina.",
+                  "titulo": "Uma regra, dois tamanhos",
+                  "quadro": "Manhã • 6 lugares e 5 reservas. Tarde • 4 lugares e 4 reservas. Considere apenas reservas ativas.",
+                  "grupos": [
+                    {
+                      "nome": "Conta",
+                      "opcoes": ["Capacidade + reservas", "Capacidade − reservas"]
+                    },
+                    {
+                      "nome": "Aceitar em",
+                      "opcoes": ["Tarde", "Manhã"]
+                    }
+                  ],
+                  "exemplo": [0, 0],
+                  "previsao": {
+                    "nome": "Se uma reserva da tarde for cancelada, qual será o novo saldo desse turno?",
+                    "opcoes": ["0", "1", "4"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "saldo",
+                  "planos": [[1, 1]],
+                  "ajuste": "Veja no painel: a conta deu mais vagas livres do que lugares na sala. Isso pode estar certo?",
+                  "tente": "A conta está certa. Qual turno ficou com saldo zero? Ele ainda pode receber alguém?",
+                  "explanation": "Sobra uma vaga de manhã e nenhuma à tarde. A regra funciona para os dois tamanhos."
+                }
+              },
+              "desafio": "Uma vaga volta a ficar livre após um cancelamento. Qual teste revela se a rotina aceita duas pessoas por engano?",
+              "percursoRealizador": "1-3"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O erro de uma regra de vagas costuma morar no limite, onde a resposta muda: na van de 16 lugares, a regra até 16 aceitou a décima sétima pessoa. Teste primeiro o caso de fronteira, com uma vaga e com nenhuma.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Corrija a regra para que, com uma vaga e dois pedidos, só o primeiro seja aceito.",
+                "hints": [
+                  "Com zero vagas, a sua comparação ainda deixa alguém entrar?",
+                  "Quando B consulta o saldo, a vaga de A já foi descontada?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "limite",
+                  "historia": "A associação de moradores fretou uma van de 16 lugares para um passeio. A planilha de inscrição tinha uma regra: aceita mais uma pessoa enquanto o número de inscritos for até 16. A Débora cuidou das inscrições, e a planilha nunca recusou ninguém. Com 16 inscritos, a regra até 16 deixa entrar mais um? Pense e responda. Deixa, porque 16 ainda está dentro do até 16. A planilha aceitou a décima sétima pessoa, e no dia do passeio faltou um banco. O erro mora no limite, onde a regra muda de resposta. Por isso o primeiro teste de uma regra de vagas é o caso de fronteira: com uma vaga e com nenhuma. Que inscrições você testaria antes de abrir a planilha para o bairro, e por quê? Agora é a sua vez: calcule as vagas livres dos turnos e, depois, corrija a regra que aceitava pedido sem vaga.",
+                  "titulo": "O lugar que não existia",
+                  "quadro": "Começo • 1 vaga. Os pedidos A e B chegam um logo depois do outro. Um pedido em espera não diminui o saldo.",
+                  "grupos": [
+                    {
+                      "nome": "Aceitar quando",
+                      "opcoes": ["Saldo ≥ 0", "Saldo > 0"]
+                    },
+                    {
+                      "nome": "Atualizar",
+                      "opcoes": ["A cada aceite", "Só no fim do lote"]
+                    }
+                  ],
+                  "exemplo": [0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "limite",
+                  "planos": [[1, 0]],
+                  "ajuste": "Siga o saldo no painel: com zero vagas, a sua condição ainda aceitou alguém?",
+                  "tente": "A condição está certa. Quando B consultou o saldo, a vaga de A já aparecia como ocupada?",
+                  "explanation": "A recebeu a vaga e o saldo passou a zero. B foi para a espera."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Duas retiradas no mesmo instante",
+              "rever": "Observe o saldo que B leu e o saldo esperado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Registre a sequência 0 com duas retiradas que juntas não passem de cinco. Mantenha as retiradas e mude só a sequência para 1.",
+                "hints": ["Observe o saldo que B leu e o saldo esperado."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-0-3-3",
+                  "band": "realizador",
+                  "title": "Duas retiradas no mesmo instante",
+                  "goal": "Registre a sequência 0 com duas retiradas que juntas não passem de cinco. Mantenha as retiradas e mude só a sequência para 1.",
+                  "help": "Observe o saldo que B leu e o saldo esperado.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que o primeiro registro perdeu uma retirada?",
+                      "choices": ["B usou o saldo antigo", "B recebeu peças novas"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Primeira medida",
+                      "app": "Laboratório",
+                      "say": "Registre a sequência 0 com duas retiradas que juntas não passem de cinco. Use Registrar versão.",
+                      "tip": "Observe o saldo que B leu e o saldo esperado.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste de comparação",
+                      "app": "Laboratório",
+                      "say": "Mantenha as retiradas e mude só a sequência para 1. Registre a nova versão.",
+                      "tip": "Observe o saldo que B leu e o saldo esperado.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar a diferença",
+                      "app": "Laboratório",
+                      "say": "Abra Minhas versões. Compare os resultados, escolha ou escreva uma explicação e use Salvar explicação.",
+                      "tip": "Observe o saldo que B leu e o saldo esperado.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Responda à pergunta com base nas duas versões.",
+                      "tip": "Observe o saldo que B leu e o saldo esperado.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "estoque",
+                  "comparacaoOrientada": true
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-0-3-3",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "Observe o saldo que B leu e o saldo esperado."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Compare as versões e salve sua explicação."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["B usou o saldo antigo"],
+                      "hint": "Observe o saldo que B leu e o saldo esperado."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[2,1,0]"],
+                    ["investigar", "[2,1,1]"],
+                    ["revisarLab", "V1 → V2 · B usou o saldo antigo"],
+                    ["campo:fim", "B usou o saldo antigo"]
+                  ],
+                  "explanation": "B usou o saldo antigo. Observe o saldo que B leu e o saldo esperado."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma regra, dois tamanhos",
+      "objective": "Reutilizar uma regra de saldo, investigar um erro de limite e verificar o efeito de uma desistência.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O lugar que não existia",
+      "objective": "Reutilizar uma regra de saldo, investigar um erro de limite e verificar o efeito de uma desistência.",
+      "intent": "explanation",
+      "blockKeys": ["fala-crie", "video-2", "crie"],
+      "workspaceKey": "crie",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"],
+        "projectChecks": [
+          {
+            "id": "realizador-crie-1",
+            "label": "A manhã mostra 1 vaga livre",
+            "hint": "Tire as cinco reservas dos seis lugares.",
+            "rule": {
+              "type": "functionReturns",
+              "name": "saldo",
+              "cases": [
+                {
+                  "args": [6, 5],
+                  "expected": 1
+                },
+                {
+                  "args": [6, 4],
+                  "expected": 2
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
+            "id": "realizador-crie-2",
+            "label": "A tarde mostra 0 vagas livres",
+            "hint": "Teste com os quatro lugares ocupados.",
+            "rule": {
+              "type": "functionReturns",
+              "name": "saldo",
+              "cases": [
+                {
+                  "args": [4, 4],
+                  "expected": 0
+                },
+                {
+                  "args": [6, 6],
+                  "expected": 0
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
+            "id": "realizador-crie-3",
+            "label": "Um pedido só entra com saldo maior que zero",
+            "hint": "A tarde tem saldo zero. A comparação ainda deixa um pedido entrar?",
+            "rule": {
+              "type": "functionReturns",
+              "name": "pedido",
+              "cases": [
+                {
+                  "args": [1],
+                  "expected": "Aceitar pedido"
+                },
+                {
+                  "args": [0],
+                  "expected": "Lista de espera"
+                },
+                {
+                  "args": [-1],
+                  "expected": "Lista de espera"
+                }
+              ]
+            },
+            "optional": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Reutilizar uma regra de saldo, investigar um erro de limite e verificar o efeito de uma desistência.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

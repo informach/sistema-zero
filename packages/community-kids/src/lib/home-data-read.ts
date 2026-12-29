@@ -1,7 +1,6 @@
 import { ActivityAttemptCardSchema } from '@sistemazero/core/activity-attempts'
 import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
 import type { ExportacaoFormato } from '@sistemazero/core/creations/exportacoes'
-import type { CreativeTool } from '@sistemazero/core/creator-tools'
 import { readKidsPlatformPreferences } from '@sistemazero/core/kids-platform'
 import { StudioGameMarksSchema } from '@sistemazero/core/parent-controls/guardian-studio-games'
 import { PensaBoardListSchema, PensaProjectListItemSchema } from '@sistemazero/core/pensa'
@@ -14,6 +13,12 @@ import type { HomeAction, HomeCreation, HomeCreationRead, HomeSources } from '@/
 import { TOOL_SIGNATURE } from '@/lib/tool-signature'
 import type { getCreativeTools } from '../server/creative-tools'
 import { creationThumb } from './creation-thumb'
+import {
+  COM_INDICE_NA_CONTA,
+  type FerramentaComCriacoes,
+  type FerramentaDoCriar,
+  type RotaDoIndice,
+} from './ferramentas-do-criar'
 
 type Read = GatewayModule['gatewayFetchReadonly']
 export type HomeCourseRead = GatewayResponse<NativeCourseCollectionView> | null
@@ -22,10 +27,7 @@ interface HomeReaders {
   initialCollection?: HomeCourseRead
   tracks: () => Promise<LearnerTracksView | null>
   creative: typeof getCreativeTools
-  cloudIndex?: (
-    tool: 'studio' | 'pinta' | 'molda',
-    limit: number,
-  ) => Promise<{ status: number; body: unknown }>
+  cloudIndex?: (tool: RotaDoIndice, limit: number) => Promise<{ status: number; body: unknown }>
 }
 
 const safe = async <T>(read: () => Promise<T>): Promise<T | null> => {
@@ -58,23 +60,17 @@ const creationPage = z.object({
 // A régua da miniatura mora em `creation-thumb` (a lista do Criar, no cliente, usa a mesma).
 export { creationThumb } from './creation-thumb'
 
-const CLOUD = [
-  { id: 'estudio-completo', tool: 'studio', parameter: 'projeto' },
-  { id: 'pinta', tool: 'pinta', parameter: 'desenho' },
-  { id: 'molda', tool: 'molda', parameter: 'criacao' },
-] as const
-
 async function cloudRead(
   read: Read,
-  space: (typeof CLOUD)[number],
+  space: (typeof COM_INDICE_NA_CONTA)[number],
   editable: boolean,
   cloudIndex?: HomeReaders['cloudIndex'],
   limit = 4,
 ): Promise<HomeCreationRead> {
   const result = await safe(() =>
     cloudIndex
-      ? cloudIndex(space.tool, limit)
-      : read(`/members/creations/${space.tool}`, {
+      ? cloudIndex(space.rota, limit)
+      : read(`/members/creations/${space.rota}`, {
           ...options,
           query: { limit },
         }),
@@ -87,10 +83,8 @@ async function cloudRead(
           {
             kind: 'creation',
             title: item.name,
-            href: editable
-              ? `${TOOL_SIGNATURE[space.id].href}?${space.parameter}=${encodeURIComponent(item.itemId)}`
-              : '/criar#acervo',
-            description: `Guardado em ${TOOL_SIGNATURE[space.id].nome}.`,
+            href: editable ? space.abre + encodeURIComponent(item.itemId) : '/criar#acervo',
+            description: `Guardado em ${space.nome}.`,
             coverImageUrl: creationThumb(item.thumb),
             updatedAt: item.itemUpdatedAt,
             tool: space.id,
@@ -196,21 +190,23 @@ export async function readCreationArchive({
   read: Read
   cloudIndex?: HomeReaders['cloudIndex']
   /** As ferramentas que abrem para a criança (as outras listam, mas levam ao Criar). */
-  available: readonly CreativeTool[]
+  available: readonly FerramentaDoCriar[]
   plannerAvailable: boolean
   limit?: number
   marcas?: AcervoMarcas
 }): Promise<{ items: AcervoItem[]; complete: boolean }> {
   const abre = new Set(available)
   const reads = await Promise.all([
-    ...CLOUD.map((space) => cloudRead(read, space, abre.has(space.id), cloudIndex, limit)),
+    ...COM_INDICE_NA_CONTA.map((space) =>
+      cloudRead(read, space, abre.has(space.id), cloudIndex, limit),
+    ),
     boardRead(read, abre.has('pensa')),
     ...(plannerAvailable ? [pensaRead(read)] : []),
   ])
   const items = reads
     .flatMap((pagina) => pagina.items)
     .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
-  const ids = (tool: CreativeTool) =>
+  const ids = (tool: FerramentaComCriacoes) =>
     items.flatMap((item) => (item.tool === tool && item.itemId ? [item.itemId] : []))
   const jogos = ids('estudio-completo')
   const desenhos = ids('pinta')
@@ -302,11 +298,15 @@ export async function readHomeLearningData({
     (tool) =>
       tool.state === 'available' && (!tool.studioCurriculum || tool.studioCurriculum === 'ready'),
   )
-  const availableIds = new Set<CreativeTool>(
+  const availableIds = new Set<FerramentaComCriacoes>(
     tools.filter((tool) => tool.state === 'available').map((tool) => tool.id),
   )
+  // O Sonora abre para todo perfil com faixa.
+  if (creative?.learner?.band) availableIds.add('sonora')
   const reads = await Promise.all([
-    ...CLOUD.map((space) => cloudRead(read, space, availableIds.has(space.id), cloudIndex)),
+    ...COM_INDICE_NA_CONTA.map((space) =>
+      cloudRead(read, space, availableIds.has(space.id), cloudIndex),
+    ),
     boardRead(read, availableIds.has('pensa')),
     ...(creative?.learner && hasTool(creative.learner, 'pensa') ? [pensaRead(read)] : []),
   ])
@@ -344,7 +344,7 @@ export async function readHomeLearningData({
 
 /**
  * Todas as criações da criança para a grade do Criar (proposta visual do Arquiteto, prancha P9):
- * as do Estúdio, do Pinta e do Molda guardadas na conta (até 24 de cada), os quadros e os planos do
+ * as do Estúdio, do Pinta, do Molda e do Sonora guardadas na conta (até 24 de cada), os quadros e os planos do
  * Pensa, da mais recente para a mais antiga. Só metadados, como no Início.
  */
 export async function readCreationsGrid({
@@ -354,10 +354,12 @@ export async function readCreationsGrid({
 }: {
   read: Read
   cloudIndex?: HomeReaders['cloudIndex']
-  editable: (tool: (typeof CLOUD)[number]['id'] | 'pensa') => boolean
+  editable: (tool: FerramentaComCriacoes) => boolean
 }): Promise<{ items: HomeCreation[]; complete: boolean }> {
   const reads = await Promise.all([
-    ...CLOUD.map((space) => cloudRead(read, space, editable(space.id), cloudIndex, 24)),
+    ...COM_INDICE_NA_CONTA.map((space) =>
+      cloudRead(read, space, editable(space.id), cloudIndex, 24),
+    ),
     boardRead(read, editable('pensa')),
     pensaRead(read),
   ])

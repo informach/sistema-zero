@@ -1,0 +1,286 @@
+{
+  "aula": 10,
+  "titulo": "Poupança e títulos públicos",
+  "manifesto": "cursos/educacao-financeira/aula-10.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Poupar é uma ação: separar parte do dinheiro hoje para usar depois, em qualquer lugar. Poupança é um produto: a caderneta de poupança, com regras próprias. Dedé recebeu a primeira parcela do décimo terceiro do emprego de aprendiz e quer entender como a poupança funciona antes de depositar.\n\n[confident, clear, unhurried voice] A regra tem duas partes: a taxa referencial, a TR, e um adicional. Quando a meta da Selic está acima de oito e meio por cento ao ano, o adicional é de meio por cento ao mês. Quando está nesse nível ou abaixo, o adicional passa a ser setenta por cento da Selic, convertidos para o mês. Nesta aula, a TR vale zero e o adicional é de meio por cento ao mês. E o rendimento não pinga todo dia: o rendimento entra na data de aniversário. Para os dias vinte e nove, trinta e trinta e um, a referência é o primeiro dia do mês seguinte. Se Dedé depositar oitocentos reais em vinte de março, o aniversário é vinte de abril. Meio por cento de oitocentos é metade de um por cento, quatro reais. Se ele consultar o extrato em quinze de abril, quanto de rendimento aparece? [short pause] Nada ainda, porque o ciclo não terminou. Se houver um saque parcial antes do aniversário, o rendimento considera o menor saldo daquele ciclo.\n\n[curious] Agora dois depósitos de uma pessoa: seiscentos reais em cinco de maio e quatrocentos em quinze de maio, com a mesma regra, TR zero e meio por cento ao mês, sem saques. Ela consulta o extrato em dez de junho. Antes de separar os dois ciclos, um palpite: nessa data, os dois depósitos já receberam rendimento? [short pause]",
+      "cena": {
+        "clipe": "olitef-visionario-fundamentos-a10-p01",
+        "aula": 10,
+        "duracaoEstimadaS": 124,
+        "elenco": [
+          "helena",
+          "dede-visionario"
+        ],
+        "cenario": "agencia-poupanca",
+        "objetos": [
+          "cofre-poupar",
+          "caderneta",
+          "faixas-regra",
+          "calendario-aniversario",
+          "extrato-abril",
+          "calendario-caso"
+        ],
+        "planos": [
+          {
+            "ancora": "Poupar é uma ação",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Dedé recebeu a primeira parcela do décimo terceiro",
+            "plano": "médio"
+          },
+          {
+            "ancora": "A regra tem duas partes",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Nada ainda, porque o ciclo não terminou",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora dois depósitos de uma pessoa",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Poupar é uma ação",
+            "alvo": "cofre-poupar",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Dois cartões lado a lado: um cofrinho, um envelope e uma conta (poupar); a caderneta de poupança (produto). Helena entra pela esquerda."
+          },
+          {
+            "ancora": "Poupar é uma ação",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Dedé recebeu a primeira parcela do décimo terceiro",
+            "alvo": "caderneta",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé, de crachá de aprendiz, na agência com o envelope do décimo terceiro."
+          },
+          {
+            "ancora": "A regra tem duas partes",
+            "alvo": "faixas-regra",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Duas faixas da regra: acima de 8,5% ao ano, meio por cento ao mês; nesse nível ou abaixo, 70% da Selic no mês. A TR aparece nas duas, igual a zero nesta aula."
+          },
+          {
+            "ancora": "A regra tem duas partes",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "o rendimento entra na data de aniversário",
+            "alvo": "calendario-aniversario",
+            "mecanismo": "trajeto",
+            "detalhe": "Calendário de março e abril: o depósito de 800 em 20 de março e uma seta até 20 de abril, onde aparecem 4 reais."
+          },
+          {
+            "ancora": "o rendimento entra na data de aniversário",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Se ele consultar o extrato em quinze de abril, quanto de rendimento aparece?",
+            "alvo": "calendario-aniversario",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O calendário parado com 15 de abril contornado e a seta ainda a meio caminho. Pausa de 3 s."
+          },
+          {
+            "ancora": "Se ele consultar o extrato em quinze de abril, quanto de rendimento aparece?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Nada ainda, porque o ciclo não terminou",
+            "alvo": "extrato-abril",
+            "mecanismo": "troca de estado",
+            "detalhe": "O extrato de 15 de abril sem nenhuma linha de rendimento; a seta segue até o dia 20."
+          },
+          {
+            "ancora": "Nada ainda, porque o ciclo não terminou",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Agora dois depósitos de uma pessoa",
+            "alvo": "calendario-caso",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para o calendário de maio e junho: 600 em 5 de maio e 400 em 15 de maio; a data da consulta, 10 de junho, marcada; nenhuma seta de aniversário."
+          },
+          {
+            "ancora": "nessa data, os dois depósitos já receberam rendimento?",
+            "alvo": "calendario-caso",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O calendário parado com os dois depósitos e 10 de junho contornado. Pausa de 4 s."
+          },
+          {
+            "ancora": "nessa data, os dois depósitos já receberam rendimento?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "O calendário de maio e junho com os depósitos de 600 e 400 e o dia 10 de junho contornado, sem seta de aniversário nem rendimento.",
+        "titulo": "Poupar é uma ação; poupança é um produto"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[curious] Quem paga um título público? O governo federal, por meio do Tesouro Nacional, que é o emissor. Quando o governo precisa de dinheiro para escolas, hospitais e estradas, ele pega emprestado vendendo títulos, e o Tesouro Direto é o caminho para uma pessoa comprar, por um banco ou uma corretora. Há títulos prefixados, títulos que acompanham a Selic e títulos que acompanham a inflação pelo IPCA. E quem vende antes do vencimento recebe o preço do dia, que pode ser maior ou menor que o esperado.\n\n[confident, clear, unhurried voice] Dois títulos foram pensados para um objetivo: o Educa mais, para pagar os estudos, e o Renda mais, para a aposentadoria. Depois de um período guardando, eles devolvem o dinheiro em parcelas mensais, por um prazo definido, e não de uma vez. Aí aparece uma armadilha de comparação. Um plano paga quatrocentos reais por mês durante três anos; outro paga cem por mês durante quinze anos. O primeiro tem trinta e seis parcelas e soma catorze mil e quatrocentos; o segundo tem cento e oitenta parcelas e soma dezoito mil. O segundo vale mais? [short pause] Só pela soma não dá para dizer. Ele paga mais reais, mas espalhados por muito mais tempo, e uma parcela distante vale menos hoje do que uma parcela próxima. Somar parcelas de datas diferentes é um primeiro passo, e não a resposta.\n\n[engaging, energetic, conversational voice] Vou acompanhar dois depósitos separados. Ao retirar uma parte antes de fechar o primeiro ciclo, o rendimento acompanha o menor saldo daquele período. Vou mudar só a data e conferir os lançamentos.\n\n[curious] Agora uma simulação em reais de hoje: o Educa mais paga seiscentos reais por mês durante cinco anos, e o Renda mais paga cento e oitenta por mês durante vinte anos. Nesta primeira soma, ignore o valor do dinheiro no tempo. Antes de converter anos em meses, um palpite: qual dos dois tem a maior soma de parcelas? [short pause]",
+      "cena": {
+        "clipe": "olitef-visionario-fundamentos-a10-p02",
+        "aula": 10,
+        "duracaoEstimadaS": 142,
+        "elenco": [
+          "helena",
+          "debinha-visionario"
+        ],
+        "cenario": "rua-governo",
+        "objetos": [
+          "predio-governo",
+          "seta-emprestimo",
+          "tres-titulos",
+          "preco-do-dia",
+          "linhas-parcelas",
+          "linhas-caso",
+          "computador-vi-1-10-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Quem paga um título público?",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "ele pega emprestado vendendo títulos",
+            "plano": "médio"
+          },
+          {
+            "ancora": "quem vende antes do vencimento recebe o preço do dia",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Aí aparece uma armadilha de comparação",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "uma parcela distante vale menos hoje do que uma parcela próxima",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-vi-1-10-3",
+            "ancora": "Vou acompanhar dois depósitos separados",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora uma simulação em reais de hoje",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Quem paga um título público?",
+            "alvo": "predio-governo",
+            "mecanismo": "aparecer",
+            "detalhe": "Rua com a escola, o hospital e a estrada; o prédio do governo, sem bandeira nem brasão, ao fundo. Helena entra pela direita."
+          },
+          {
+            "ancora": "Quem paga um título público?",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "ele pega emprestado vendendo títulos",
+            "alvo": "seta-emprestimo",
+            "mecanismo": "trajeto",
+            "detalhe": "Debinha, com o celular, manda uma seta de dinheiro até o prédio, passando por uma corretora pequena no meio do caminho; o prédio devolve um título."
+          },
+          {
+            "ancora": "ele pega emprestado vendendo títulos",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "quem vende antes do vencimento recebe o preço do dia",
+            "alvo": "preco-do-dia",
+            "mecanismo": "troca de estado",
+            "detalhe": "Uma etiqueta de preço sobe e desce sobre o título."
+          },
+          {
+            "ancora": "quem vende antes do vencimento recebe o preço do dia",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Aí aparece uma armadilha de comparação",
+            "alvo": "linhas-parcelas",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Duas linhas do tempo na mesma escala: uma curta, com 36 marquinhas de 400; outra longa, com 180 marquinhas de 100; as somas 14.400 e 18.000 no fim de cada uma."
+          },
+          {
+            "ancora": "Aí aparece uma armadilha de comparação",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "O segundo vale mais?",
+            "alvo": "linhas-parcelas",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As duas linhas paradas com as somas. Pausa de 3 s."
+          },
+          {
+            "ancora": "O segundo vale mais?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "uma parcela distante vale menos hoje do que uma parcela próxima",
+            "alvo": "linhas-parcelas",
+            "mecanismo": "troca de estado",
+            "detalhe": "As últimas marquinhas da linha longa ficam mais claras, como se estivessem longe."
+          },
+          {
+            "ancora": "uma parcela distante vale menos hoje do que uma parcela próxima",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "alvo": "computador-vi-1-10-3",
+            "ancora": "Vou acompanhar dois depósitos separados",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Visionário. Mostrar Antes ou depois do aniversário?. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora uma simulação em reais de hoje",
+            "alvo": "linhas-caso",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para duas linhas novas: Educa mais com 600 por mês por 5 anos e Renda mais com 180 por mês por 20 anos; as linhas sem marquinhas e sem soma."
+          },
+          {
+            "ancora": "qual dos dois tem a maior soma de parcelas?",
+            "alvo": "linhas-caso",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As duas linhas paradas, sem marquinhas. Pausa de 4 s."
+          },
+          {
+            "ancora": "qual dos dois tem a maior soma de parcelas?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "As linhas do Educa mais e do Renda mais com o valor mensal e o prazo em anos, sem marquinhas e sem soma.",
+        "titulo": "Os títulos do Tesouro e seus objetivos"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

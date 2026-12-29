@@ -1,0 +1,545 @@
+{
+  "aula": 5,
+  "titulo": "Fatores, primos, representações e relações",
+  "manifesto": "cursos/matematica-olimpica/05-estruturas-numericas.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No projeto da feira de ciências, o Dedé ligou dois LEDs: o verde pisca a cada dez segundos, e o azul, a cada catorze. Agora piscaram juntos. [thoughtful] Listando os múltiplos, ele achou o primeiro encontro aos setenta segundos, e o seguinte aos cento e quarenta. A conjectura: todo encontro é múltiplo do primeiro. [confident, clear, unhurried voice] Decomponha em primos: dez é dois vezes cinco, e catorze é dois vezes sete. Um encontro t é múltiplo dos dois, então tem o dois, o cinco e o sete na sua decomposição. [pleased, lively voice] Logo t é múltiplo de dois vezes cinco vezes sete, setenta, o mínimo múltiplo comum, o MMC. Todo encontro é múltiplo do mínimo múltiplo comum, para quaisquer períodos inteiros positivos. [curious] Por que o primeiro encontro não é dez vezes catorze? [short pause] [confident, clear, unhurried voice] O produto conta o dois duas vezes. Por isso o MMC vezes o MDC, que é dois, dá o produto: setenta vezes dois é dez vezes catorze. [thoughtful] No quadro, outra afirmação: o primeiro encontro é sempre maior que os dois períodos. [confident, clear, unhurried voice] Dez e catorze dão setenta: confirma. Mas seis e doze piscam juntos aos doze, que não é maior que doze. [curious] Que condição salva a afirmação? [short pause] [pleased, lively voice] Nenhum período pode ser múltiplo do outro. Se um é múltiplo do outro, o encontro é o próprio período maior. [upbeat, encouraging voice] Diga ou escreva o primeiro encontro de LEDs de oito e de doze segundos, pela decomposição. [short pause]",
+      "cena": {
+        "clipe": "video-5-ideia",
+        "aula": 5,
+        "titulo": "Os LEDs que piscam juntos",
+        "duracaoEstimadaS": 104,
+        "elenco": [
+          "helena",
+          "dede-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "leds-do-projeto",
+          "lista-de-multiplos",
+          "decomposicao-em-primos",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "No projeto da feira de ciências, o Dedé ligou dois LEDs: o verde pisca a cada dez segundos, e o azul, a cada catorze.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Listando os múltiplos, ele achou o primeiro encontro aos setenta segundos, e o seguinte aos cento e quarenta.",
+            "plano": "detalhe",
+            "alvo": "lista-de-multiplos"
+          },
+          {
+            "ancora": "Diga ou escreva o primeiro encontro de LEDs de oito e de doze segundos, pela decomposição.",
+            "plano": "medio",
+            "alvo": "quadro-de-fronteira"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No projeto da feira de ciências, o Dedé ligou dois LEDs: o verde pisca a cada dez segundos, e o azul, a cada catorze.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada de projeto; Dedé com a placa e os dois LEDs acesos, verde e azul, e um cronômetro no notebook. Helena à esquerda."
+          },
+          {
+            "ancora": "No projeto da feira de ciências, o Dedé ligou dois LEDs: o verde pisca a cada dez segundos, e o azul, a cada catorze.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No projeto da feira de ciências, o Dedé ligou dois LEDs: o verde pisca a cada dez segundos, e o azul, a cada catorze.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Listando os múltiplos, ele achou o primeiro encontro aos setenta segundos, e o seguinte aos cento e quarenta.",
+            "alvo": "lista-de-multiplos",
+            "mecanismo": "aparecer",
+            "detalhe": "Duas listas no notebook: 10, 20, …, 70, …, 140 e 14, 28, …, 70, …, 140; o 70 e o 140 acendem nas duas."
+          },
+          {
+            "ancora": "Decomponha em primos: dez é dois vezes cinco, e catorze é dois vezes sete.",
+            "alvo": "decomposicao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: 10 = 2 · 5 e 14 = 2 · 7; “t é múltiplo de 10 e de 14”, com o 2, o 5 e o 7 contornados dentro de t."
+          },
+          {
+            "ancora": "Logo t é múltiplo de dois vezes cinco vezes sete, setenta, o mínimo múltiplo comum, o MMC.",
+            "alvo": "decomposicao",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado: MMC(10, 14) = 2 · 5 · 7 = 70 e “todo encontro é múltiplo do MMC”, com contorno verde."
+          },
+          {
+            "ancora": "Por que o primeiro encontro não é dez vezes catorze?",
+            "alvo": "decomposicao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O produto 10 · 14 = 140 aparece ao lado do 70, com um ponto de interrogação."
+          },
+          {
+            "ancora": "Por que o primeiro encontro não é dez vezes catorze?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Por que o primeiro encontro não é dez vezes catorze?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O produto conta o dois duas vezes.",
+            "alvo": "decomposicao",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo: MDC(10, 14) = 2 e 70 · 2 = 10 · 14 = 140."
+          },
+          {
+            "ancora": "No quadro, outra afirmação: o primeiro encontro é sempre maior que os dois períodos.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira aparece com as três áreas fixas; na área Afirmação: “O primeiro encontro é sempre maior que os dois períodos.”"
+          },
+          {
+            "ancora": "No quadro, outra afirmação: o primeiro encontro é sempre maior que os dois períodos.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro, outra afirmação: o primeiro encontro é sempre maior que os dois períodos.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Dez e catorze dão setenta: confirma.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na área Casos: “10 e 14 → 70” com um visto; “6 e 12 → 12” com um X sobre a afirmação."
+          },
+          {
+            "ancora": "Que condição salva a afirmação?",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A área Condição vazia, tracejada."
+          },
+          {
+            "ancora": "Que condição salva a afirmação?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que condição salva a afirmação?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Nenhum período pode ser múltiplo do outro.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Condição: “nenhum período é múltiplo do outro”."
+          },
+          {
+            "ancora": "Nenhum período pode ser múltiplo do outro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Nenhum período pode ser múltiplo do outro.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga ou escreva o primeiro encontro de LEDs de oito e de doze segundos, pela decomposição.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga ou escreva o primeiro encontro de LEDs de oito e de doze segundos, pela decomposição.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de fronteira com a afirmação “maior que os dois períodos”, os casos 10 e 14 e 6 e 12 e a condição, parados, enquanto quem assiste decompõe oito e doze"
+      },
+      "bloco": "video-5-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha organiza a agenda: a aula de violão é a cada oito dias, e o plantão do estágio, a cada catorze. Hoje os dois caíram no mesmo dia. [engaging, energetic, conversational voice] O Dedé lista: oito, dezesseis, vinte e quatro, até cinquenta e seis; catorze, vinte e oito, quarenta e dois, cinquenta e seis. Coincidem no cinquenta e seis. A Debinha decompõe: oito é dois ao cubo, e catorze é dois vezes sete. O MMC leva cada primo com o maior expoente: dois ao cubo vezes sete, cinquenta e seis. [curious] Qual dos dois métodos você usaria para períodos de oitenta e quatro e de cem dias? [short pause] [pleased, lively voice] A lista mostra cada encontro e não erra, mas cresce até o MMC. A decomposição chega direto, para quaisquer inteiros positivos, desde que se saiba fatorar. [thoughtful] E o maior período só é o encontro quando é múltiplo do menor: catorze não é múltiplo de oito, então o encontro vem depois do catorze. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: toques de A, toques de B e o primeiro encontro. [engaging, energetic, conversational voice] O sino A toca a cada dezoito segundos e o apito B, a cada trinta. [curious] Antes de marcar, aposte: com dezoito e trinta segundos, o primeiro encontro vem antes de dois minutos? [short pause] [upbeat, encouraging voice] Marque os toques e procure o encontro.",
+      "cena": {
+        "clipe": "video-5-ideia-1",
+        "aula": 5,
+        "titulo": "Listar ou decompor",
+        "duracaoEstimadaS": 95,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "quarto-da-debinha-visionario",
+        "objetos": [
+          "agenda-da-semana",
+          "lista-de-multiplos",
+          "decomposicao-em-primos",
+          "cartao-do-plano",
+          "trilhas-dos-sinais"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha organiza a agenda: a aula de violão é a cada oito dias, e o plantão do estágio, a cada catorze.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé lista: oito, dezesseis, vinte e quatro, até cinquenta e seis; catorze, vinte e oito, quarenta e dois, cinquenta e seis.",
+            "plano": "comparacao",
+            "alvo": "lista-do-dede"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O sino A toca a cada dezoito segundos e o apito B, a cada trinta.",
+            "plano": "conjunto",
+            "alvo": "trilhas-dos-sinais"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha organiza a agenda: a aula de violão é a cada oito dias, e o plantão do estágio, a cada catorze.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha; ela com a agenda no notebook e o violão no suporte; Dedé sentado na cama com o caderno. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha organiza a agenda: a aula de violão é a cada oito dias, e o plantão do estágio, a cada catorze.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha organiza a agenda: a aula de violão é a cada oito dias, e o plantão do estágio, a cada catorze.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha organiza a agenda: a aula de violão é a cada oito dias, e o plantão do estágio, a cada catorze.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O Dedé lista: oito, dezesseis, vinte e quatro, até cinquenta e seis; catorze, vinte e oito, quarenta e dois, cinquenta e seis.",
+            "alvo": "lista-do-dede",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, as listas do Dedé crescendo: 8, 16, 24, 32, 40, 48, 56 e 14, 28, 42, 56; o 56 acende nas duas."
+          },
+          {
+            "ancora": "A Debinha decompõe: oito é dois ao cubo, e catorze é dois vezes sete.",
+            "alvo": "decomposicao-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: 8 = 2³, 14 = 2 · 7 e MMC = 2³ · 7 = 56, com o maior expoente de cada primo contornado."
+          },
+          {
+            "ancora": "Qual dos dois métodos você usaria para períodos de oitenta e quatro e de cem dias?",
+            "alvo": "dois-metodos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; embaixo, “84 e 100?”."
+          },
+          {
+            "ancora": "Qual dos dois métodos você usaria para períodos de oitenta e quatro e de cem dias?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual dos dois métodos você usaria para períodos de oitenta e quatro e de cem dias?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Qual dos dois métodos você usaria para períodos de oitenta e quatro e de cem dias?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A lista mostra cada encontro e não erra, mas cresce até o MMC.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, o rótulo “Mostra cada encontro”; embaixo da direita, “Chega direto, se fatorar”."
+          },
+          {
+            "ancora": "A lista mostra cada encontro e não erra, mas cresce até o MMC.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A lista mostra cada encontro e não erra, mas cresce até o MMC.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A lista mostra cada encontro e não erra, mas cresce até o MMC.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "E o maior período só é o encontro quando é múltiplo do menor: catorze não é múltiplo de oito, então o encontro vem depois do catorze.",
+            "alvo": "decomposicao-da-debinha",
+            "mecanismo": "contorno",
+            "detalhe": "Na direita, “14 é múltiplo de 8? não → o encontro vem depois”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 5; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Toques de A”, “Toques de B”, “O primeiro encontro”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O sino A toca a cada dezoito segundos e o apito B, a cada trinta.",
+            "alvo": "trilhas-dos-sinais",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: as duas trilhas vazias, A e B, com os botões +18 s e +30 s."
+          },
+          {
+            "ancora": "O sino A toca a cada dezoito segundos e o apito B, a cada trinta.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de marcar, aposte: com dezoito e trinta segundos, o primeiro encontro vem antes de dois minutos?",
+            "alvo": "trilhas-dos-sinais",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum toque é marcado."
+          },
+          {
+            "ancora": "Antes de marcar, aposte: com dezoito e trinta segundos, o primeiro encontro vem antes de dois minutos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "as duas trilhas do jogo vazias, com os botões +18 s e +30 s, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-5-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No treino para a OBMEP, o Dedé lembrou que, para dois números, o produto é o MDC vezes o MMC. [confident, clear, unhurried voice] Se vale para dois números, tenho certeza que vale para três. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: para dois números, a vezes b é o MDC vezes o MMC. Dois: testei com dois, três e cinco; o produto é trinta, o MDC é um e o MMC é trinta. Três: então, para três números, o produto também é o MDC vezes o MMC. [curious] Procure três números que derrubam a linha três. [short pause] [reassuring, encouraging voice] Dois, quatro e seis: o produto é quarenta e oito, o MDC é dois e o MMC é doze. Dois vezes doze dá vinte e quatro, e não quarenta e oito. [confident, clear, unhurried voice] Com dois números, cada primo entra com o menor expoente no MDC e com o maior no MMC, e os dois somam os expoentes do produto. Com três, o expoente do meio fica de fora. O teste do Dedé usou, sem dizer, números sem nenhum primo em comum. [pleased, lively voice] O Dedé reescreveu a linha três: para três números primos entre si, dois a dois, o produto é o MDC vezes o MMC. [upbeat, encouraging voice] Explique com suas palavras, pelos expoentes de cada primo, por que com dois números a igualdade vale sempre. [short pause]",
+      "cena": {
+        "clipe": "video-5-conferir",
+        "aula": 5,
+        "titulo": "Prova ou contraexemplo: produto, MDC e MMC com três números",
+        "duracaoEstimadaS": 94,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-ensino-medio",
+        "objetos": [
+          "simulado-da-olimpiada",
+          "prova-em-linhas",
+          "decomposicao-em-primos"
+        ],
+        "planos": [
+          {
+            "ancora": "No treino para a OBMEP, o Dedé lembrou que, para dois números, o produto é o MDC vezes o MMC.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha três: para três números primos entre si, dois a dois, o produto é o MDC vezes o MMC.",
+            "plano": "conjunto",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "Explique com suas palavras, pelos expoentes de cada primo, por que com dois números a igualdade vale sempre.",
+            "plano": "medio",
+            "alvo": "prova-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No treino para a OBMEP, o Dedé lembrou que, para dois números, o produto é o MDC vezes o MMC.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do Ensino Médio; Dedé de uniforme com a folha do simulado; Debinha ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "No treino para a OBMEP, o Dedé lembrou que, para dois números, o produto é o MDC vezes o MMC.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No treino para a OBMEP, o Dedé lembrou que, para dois números, o produto é o MDC vezes o MMC.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No treino para a OBMEP, o Dedé lembrou que, para dois números, o produto é o MDC vezes o MMC.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Se vale para dois números, tenho certeza que vale para três.",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Se vale para dois números, tenho certeza que vale para três.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Se vale para dois números, tenho certeza que vale para três.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Prova em linhas numeradas, uma de cada vez: 1. “a · b = MDC · MMC.” 2. “2, 3, 5: produto 30, MDC 1, MMC 30.” 3. “Logo, para três números, produto = MDC · MMC.”"
+          },
+          {
+            "ancora": "Procure três números que derrubam a linha três.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as três linhas paradas."
+          },
+          {
+            "ancora": "Procure três números que derrubam a linha três.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Procure três números que derrubam a linha três.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Procure três números que derrubam a linha três.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Dois, quatro e seis: o produto é quarenta e oito, o MDC é dois e o MMC é doze.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado da linha 3: 2 · 4 · 6 = 48, MDC = 2, MMC = 12 e 2 · 12 = 24 ≠ 48, com um X."
+          },
+          {
+            "ancora": "Dois, quatro e seis: o produto é quarenta e oito, o MDC é dois e o MMC é doze.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Dois, quatro e seis: o produto é quarenta e oito, o MDC é dois e o MMC é doze.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Dois, quatro e seis: o produto é quarenta e oito, o MDC é dois e o MMC é doze.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Com dois números, cada primo entra com o menor expoente no MDC e com o maior no MMC, e os dois somam os expoentes do produto.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo, os expoentes do 2 em 2, 4 e 6: 1, 2 e 1; “mín + máx = 1 + 2”, mas o produto soma 1 + 2 + 1; o do meio fica contornado."
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha três: para três números primos entre si, dois a dois, o produto é o MDC vezes o MMC.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Dedé risca a linha 3 e escreve “Se forem primos entre si, dois a dois, produto = MDC · MMC.”; Debinha confere."
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha três: para três números primos entre si, dois a dois, o produto é o MDC vezes o MMC.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha três: para três números primos entre si, dois a dois, o produto é o MDC vezes o MMC.",
+            "alvo": "dede-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha três: para três números primos entre si, dois a dois, o produto é o MDC vezes o MMC.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique com suas palavras, pelos expoentes de cada primo, por que com dois números a igualdade vale sempre.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique com suas palavras, pelos expoentes de cada primo, por que com dois números a igualdade vale sempre.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique com suas palavras, pelos expoentes de cada primo, por que com dois números a igualdade vale sempre.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a prova do Dedé com a linha três reescrita e a conta 2 · 12 ≠ 48, parada, enquanto quem assiste explica a igualdade para dois números"
+      },
+      "bloco": "video-5-conferir"
+    }
+  ]
+}

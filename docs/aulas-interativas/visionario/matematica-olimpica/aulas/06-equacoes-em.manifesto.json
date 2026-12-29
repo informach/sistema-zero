@@ -40,7 +40,7 @@
                   "plano": ["Testar os pares", "Voltar ao enunciado", "Só um par?"],
                   "tema": "#1b5cf3",
                   "previsao": {
-                    "pergunta": "Quantos pares somam 7 e têm diferença 5?",
+                    "pergunta": "Quantos pares de inteiros positivos têm soma 7 e diferença 5? Conte cada par uma vez, com o maior primeiro.",
                     "opcoes": ["Nenhum", "Um só", "Vários"]
                   },
                   "fronteira": {

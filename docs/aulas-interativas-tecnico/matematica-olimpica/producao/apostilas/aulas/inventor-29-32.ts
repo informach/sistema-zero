@@ -102,7 +102,7 @@ const mesas = retaReal(36, 92, 560, 0, 54, { passo: 6, t: 18, setas: false })
 
 export const aulas: AulaDoAluno[] = [
   {
-    titulo: 'Escolher e conferir as quatro operações',
+    titulo: 'Quando a sobra pede outra caixa?',
     assunto: 'Divisão e sobra',
     ideia:
       'A divisão conta os **grupos cheios** e mostra a **sobra**. Depois da conta, volte à pergunta: é ela que decide o que fazer com a sobra.',
@@ -204,7 +204,7 @@ export const aulas: AulaDoAluno[] = [
     jogo: ['basico', 'Lanches que cabem em 50 reais'],
   },
   {
-    titulo: 'Comprimento, massa e capacidade: a unidade importa',
+    titulo: 'Quanto cabe em gramas e quilogramas?',
     assunto: 'Medidas',
     ideia:
       'Só dá para comparar, somar ou subtrair medidas que estão na **mesma unidade**. Um quilo são mil gramas: **1 kg = 1\u00a0000 g**.',
@@ -346,7 +346,7 @@ export const aulas: AulaDoAluno[] = [
     jogo: ['basico', 'Copos de uma garrafa'],
   },
   {
-    titulo: 'Semanas, meses e intervalos de tempo',
+    titulo: 'Quanto tempo passa da hora marcada?',
     assunto: 'Tempo',
     ideia:
       'Escolha um **marco**: uma hora cheia ou a virada do mês. Ele corta o tempo em dois pedaços, o de antes e o de depois.',

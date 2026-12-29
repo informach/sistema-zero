@@ -26,6 +26,8 @@ import {
   Users,
 } from 'lucide-react'
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
+import { percursoDoErro } from '../../pratica-realizador'
+import { RetomadaRealizador } from '../../retomada-profissional'
 import type { ResumoDoSimulado } from './api-do-realizador'
 import { type PropsDoSimulado, useSimulado } from './estado'
 import { falasDoArquiteto } from './falas-do-arquiteto'
@@ -372,7 +374,9 @@ export function PlayerDoArquiteto({
   const notas: NotasDaRevisao = realizador ? simulado.questoes.map(() => null) : revisao.notas
 
   // ── Realizador: a calculadora, "Ler em partes" e a questão aberta ──
-  const calculadoraLigada = realizador && !computacao && !(olimpica && plano.calculator === 'off')
+  const provaFinanceira = realizador && educacaoFinanceira
+  const calculadoraLigada =
+    realizador && !provaFinanceira && !computacao && !(olimpica && plano.calculator === 'off')
   const [partesAbertas, setPartesAbertas] = useState(false)
   const [visor, setVisor] = useState('')
   /** Onde abre a questão aberta (lido uma vez, no resultado). */
@@ -406,7 +410,8 @@ export function PlayerDoArquiteto({
   const cumprido = (t: number) => planoDeHojeCumprido(hoje, t, comecoDaSessao.current ?? 0)
   cumpridoRef.current = cumprido
   const [consultaAberta, setConsultaAberta] = useState(false)
-  const consultaNaTela = visionario && consultaAberta && (tela === 'questao' || tela === 'correcao')
+  const consultaNaTela =
+    visionario && !provaFinanceira && consultaAberta && (tela === 'questao' || tela === 'correcao')
   // Abrir a folha com a questão na tela manda `consulted` uma vez.
   const consultaNaQuestao = consultaNaTela && tela === 'questao' && !encerrada ? q : null
   const consultarRef = useRef(estado.consultar)
@@ -991,17 +996,18 @@ export function PlayerDoArquiteto({
     </Botao>
   )
   const nomeDaFolha = realizador ? nomeDaConsulta(calculadoraLigada) : 'Folha de consulta'
-  const consulta = visionario ? (
-    <Botao
-      papel="outro"
-      icone={calculadoraLigada ? Calculator : BookOpen}
-      aria-label={nomeDaFolha}
-      aria-haspopup="dialog"
-      onClick={() => abrirConsulta(true)}
-    >
-      {celular ? 'Consulta' : nomeDaFolha}
-    </Botao>
-  ) : null
+  const consulta =
+    visionario && !provaFinanceira ? (
+      <Botao
+        papel="outro"
+        icone={calculadoraLigada ? Calculator : BookOpen}
+        aria-label={nomeDaFolha}
+        aria-haspopup="dialog"
+        onClick={() => abrirConsulta(true)}
+      >
+        {celular ? 'Consulta' : nomeDaFolha}
+      </Botao>
+    ) : null
   const [meio, miolo, pe] = ((): readonly [ReactNode, ReactNode, ReactNode] => {
     if (tela === 'inicio')
       return [
@@ -1349,6 +1355,13 @@ export function PlayerDoArquiteto({
         </PeDoResultado>,
       ]
     if (corr) {
+      const recuperar = realizador ? (
+        <RetomadaRealizador
+          key={questao.stepId}
+          tema={questao.tema}
+          id={percursoDoErro(computacao, educacaoFinanceira, q, corr.aula, corr.missao)}
+        />
+      ) : null
       const comum = { leitura, lugar, treino: treinoDa(corr), onTreinar: verAte }
       const { um, outro } = caminhosDaCorrecao(corr)
       const daEstimativa = visionario
@@ -1402,6 +1415,7 @@ export function PlayerDoArquiteto({
               ) : null
             }
           >
+            {itensCorrigidos.some((it) => !it.correcao.acertou) && recuperar}
             {assuntosDa(
               itensCorrigidos.map((it) => ({ stepId: it.questao.stepId, c: it.correcao })),
             )}
@@ -1426,6 +1440,7 @@ export function PlayerDoArquiteto({
                     metodosDaProva(simulado),
                   )}
                 </p>
+                {!corr.acertou && recuperar}
                 {daEstimativa ? (
                   <p className="kz-apoio" data-estimativa-na-correcao="">
                     {daEstimativa}

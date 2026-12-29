@@ -1,12 +1,12 @@
 # Aula 2 · Frações com um inteiro de referência
 
-Tirar frações seguidas de uma quantidade dizendo qual é o inteiro em cada passo, e prever o que acontece com o resultado quando a quantidade do começo muda. · Faça você: A barra tem 18 peças. Use a metade: corte a barra em 2 partes iguais. Aposta antes de começar: Vão sobrar mais ou menos que 9 peças? Depois, outro caso: Agora são 6 peças. Use a metade, depois um terço do que restou. · Plano do jogo: Usar a metade · Terço do resto · Contar o que sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Tirar frações seguidas de uma quantidade dizendo qual é o inteiro em cada passo, e prever o que acontece com o resultado quando a quantidade do começo muda. · Faça você: A barra tem 18 peças. Use a metade: corte a barra em 2 partes iguais. Aposta antes de começar: De 18, tire metade e depois um terço do resto. Sobram mais ou menos que 9? Depois, outro caso: Agora são 6 peças. Use a metade, depois um terço do que restou. · Plano do jogo: Usar a metade · Terço do resto · Contar o que sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/02-fracoes.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-2-ideia · O que sobrou vira o novo inteiro
 
-Duração estimada: 80 s (pela fala, com as pausas) · Elenco: Helena, Debinha Inventor · Cenário: `quarto-com-celular` · Figurino: Helena `helena-aula`, Debinha Inventor `debinha-inventor`
+Duração estimada: 82 s (pela fala, com as pausas) · Elenco: Helena, Debinha Inventor · Cenário: `quarto-com-celular` · Figurino: Helena `helena-aula`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -25,13 +25,13 @@ Duração estimada: 80 s (pela fala, com as pausas) · Elenco: Helena, Debinha I
 
 ## Clipe video-2-ideia-1 · Se o começo dobra
 
-Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O Dedé tinha quarenta figurinhas repetidas.” | conjunto | Bancada do laboratório; Dedé com um monte de figurinhas e um álbum aberto; Debinha ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | figurinhas | situar |
 | 2 | “Em cada passo, diga qual é o inteiro.” | detalhe | Uma barra de 40 quadradinhos: um quarto, 10, fica cinza; os 30 restantes ganham contorno e se cortam ao meio; 15 ficam claros. | só a voz da Helena | barra | retomar a ideia |
-| 3 | “E se ele tivesse oitenta repetidas, o dobro?” | detalhe | Nada se mexe. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
+| 3 | “E se ele tivesse oitenta repetidas, o dobro? Quantas ficariam com ele?” | detalhe | Nada se mexe. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
 | 4 | “A Debinha refez tudo: um quarto de oitenta são vinte, sobram sessenta, metade são trinta, e ficam trinta.” | comparacao | Na metade esquerda, a folha de contas da Debinha com as três linhas, uma de cada vez. | só a voz da Helena | barra de 40 | mostrar a estratégia 1 |
 | 5 | “O Dedé nem fez conta: ficam trinta, o dobro de quinze.” | comparacao | Na metade direita, na mesma escala, a barra de 40 do Dedé e, embaixo, uma barra de 80 com os mesmos cortes, cada parte com o dobro do tamanho. | só a voz da Helena | folha da Debinha | mostrar a estratégia 2 |
 | 6 | “Por que o Dedé pôde ter certeza sem refazer a conta?” | comparacao | As duas metades paradas. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | comparar estratégias |
@@ -47,7 +47,7 @@ Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-2-conferir · Olho no raciocínio: o terço de quê?
 
-Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `cozinha-de-casa` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `cozinha-de-casa` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 5 | “No segundo passo.” | detalhe | Uma barra de 30 quadradinhos: os 10 primeiros ficam cinza; os 20 restantes ganham contorno grosso. | só a voz da Helena | balão | explicar o engano |
 | 6 | “Metade de vinte são dez para a família, e sobram dez bombons, um terço da caixa.” | detalhe | O trecho de 20 se corta ao meio; 10 ficam cinza, 10 ficam claros; o rótulo 10 aparece nos três pedaços. | só a voz da Helena | primeira parte | contar junto |
 | 7 | “Para conferir, some as três partes: dez, mais dez, mais dez dá trinta, a caixa toda.” | detalhe | Os três pedaços de 10 brilham e somam 30; ao lado, a conta do Dedé com 10 + 15 + 5 riscada. | só a voz da Helena | barra | conferir |
-| 8 | “Explique em voz alta, como se fosse para o Dedé, qual era o inteiro em cada passo.” | medio | A cena parada na barra com as três partes de 10. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 8 | “Como você explicaria ao Dedé qual era o inteiro em cada passo?” | medio | A cena parada na barra com as três partes de 10. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “Moleza: saíram vinte e cinco, então sobraram só cinco bombons.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

@@ -1,0 +1,404 @@
+{
+  "versao": 1,
+  "cenario": "aurora-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-inventor",
+      "x": 1682,
+      "y": 391,
+      "escala": 0.86
+    },
+    {
+      "id": "zappy",
+      "x": 1614,
+      "y": 40,
+      "escala": 0.57
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aurora-06-2-00",
+      "id": "aurora-06-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "pegar a caixa, pôr o manual, pôr as peças e fechar.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-06-2-01",
+      "id": "aurora-06-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "pegar a caixa, pôr o manual, pôr as peças e fechar.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "montar kits,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-06-2-02",
+      "id": "aurora-06-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "montar kits,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O sexto ano A pediu 3 kits, e o sexto B pediu 4.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-06-2-03",
+      "id": "aurora-06-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O sexto ano A pediu 3 kits, e o sexto B pediu 4.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Duas: uma com 3 e outra com 4.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-06-2-04",
+      "id": "aurora-06-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Duas: uma com 3 e outra com 4.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por que é melhor uma rotina que recebe o número do que duas rotinas copiadas, uma para cada turma? O que acontece quando o manual muda?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-06-2-05",
+      "id": "aurora-06-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Por que é melhor uma rotina que recebe o número do que duas rotinas copiadas, uma para cada turma? O que acontece quando o manual muda?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Uma rotina recebe um valor e devolve outro",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-06-2-06",
+      "id": "aurora-06-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Uma rotina recebe um valor e devolve outro",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-06-2-07",
+      "id": "aurora-06-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Em Adicionar bloco",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Adiciono a operação",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aurora-06-2-08",
+      "id": "aurora-06-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Adiciono a operação",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "a seta Seguir",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aurora-06-2-09",
+      "id": "aurora-06-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a seta Seguir",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Na última",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aurora-06-2-10",
+      "id": "aurora-06-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na última",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora acompanho",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aurora-06-2-11",
+      "id": "aurora-06-2-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora acompanho",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "virou seis",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aurora-06-2-12",
+      "id": "aurora-06-2-12",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "virou seis",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "e saiu sete",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aurora-06-2-13",
+      "id": "aurora-06-2-13",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "e saiu sete",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-06-2-14",
+      "id": "aurora-06-2-14",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aurora-06-2-04",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Duas: uma com 3 e outra com 4.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por que é melhor uma rotina que recebe o número do que duas rotinas copiadas, uma para cada turma? O que acontece quando o manual muda?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-inventor",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "aurora-06-2-06",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Uma rotina recebe um valor e devolve outro",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-inventor",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quantas chamadas da rotina atendem as duas turmas? Mostre com os dedos.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que é melhor uma rotina que recebe o número do que duas rotinas copiadas, uma para cada turma? O que acontece quando o manual muda?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Uma rotina, duas turmas",
+      "ilustracao": "aurora-06-2-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Eu copiava a rotina e trocava o número!",
+      "tomada": "fala-d40d5d3b587dfd7067b036fa"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

@@ -27,7 +27,7 @@ Duração estimada: 80 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé
 **Acervo usado:** elenco `helena`, `dede-inventor`, `debinha-inventor`, `zappy`; cenário `bancada-juros`; objetos `meme-bicicleta-alugada`, `barra-azul`, `barra-dourada`, `rotulos-capital-juros-montante`, `linha-meses`, `seta-base`, `barra-centesimos`, `cartao-unidade`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-inventor-fundamentos-a05-p02 · Quando os juros entram na base
-Duração estimada: 94 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cenário: quadro de dois caminhos, simples em cima e compostos embaixo
+Duração estimada: 100 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cenário: quadro de dois caminhos, simples em cima e compostos embaixo
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -41,9 +41,10 @@ Duração estimada: 94 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cen
 | 8 | “numa dívida que fica parada” | médio | Um envelope de conta esquecido na gaveta cresce um pouco, como a bola de neve. | Helena `pensar`, expressão `atencao` | quadro | o outro lado |
 | 9 | “Agora dois caminhos começam com duzentos reais” | comparação | Um quadro novo de duas linhas com 200 no começo e as colunas do primeiro e do segundo período vazias. | Helena sai do quadro | quadro de 500 pequeno no canto | nova situação |
 | 10 | “de quanto é a diferença e de onde ela vem?” | comparação | As colunas vazias pulsando nas duas linhas. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+| 11 | “Calcule os juros do empréstimo.” | médio | Na bancada, mostrar uma linha de três meses com a base inicial e os campos vazios. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução. | Helena `apresentar` | quadro | passar a vez |
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** O quadro dos dois caminhos com 200 no começo e as colunas do primeiro e do segundo período vazias.
+**Último quadro:** O primeiro pedido da atividade com uma linha de três meses com a base inicial e os campos vazios, sem resposta marcada.
 
-**Acervo usado:** elenco `helena`; cenário `quadro-caminhos`; objetos `meme-bola-neve`, `quadro-caminhos`, `seta-base`, `cartao-juros-sobre-juros`, `divida-parada`, `quadro-caminhos-vazio`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`; cenário `quadro-caminhos`; objetos `primeiro-desafio-05`, `meme-bola-neve`, `quadro-caminhos`, `seta-base`, `cartao-juros-sobre-juros`, `divida-parada`, `quadro-caminhos-vazio`. O que ainda falta desenhar está no [README](README.md).

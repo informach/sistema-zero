@@ -1,0 +1,397 @@
+{
+  "versao": 1,
+  "cenario": "aberta-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-arquiteto",
+      "x": 1678,
+      "y": 263,
+      "escala": 1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aberta-07-2-00",
+      "id": "aberta-07-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A Debinha guarda um print com o horário do ônibus,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Com o print, eu nunca perco o ônibus.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-07-2-01",
+      "id": "aberta-07-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Só que hoje",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "o wi-fi caiu.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-07-2-02",
+      "id": "aberta-07-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o wi-fi caiu.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-07-2-03",
+      "id": "aberta-07-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A do celular, a cópia local,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "uma réplica atualizada,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-07-2-04",
+      "id": "aberta-07-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "uma réplica atualizada,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O caminho do wi-fi caiu; o dos dados móveis, não.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-07-2-05",
+      "id": "aberta-07-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O caminho do wi-fi caiu; o dos dados móveis, não.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O print abre sem internet?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-07-2-06",
+      "id": "aberta-07-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O print abre sem internet?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Abre, só que com o horário de ontem.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-07-2-07",
+      "id": "aberta-07-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Abre, só que com o horário de ontem.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Antes de confiar numa cópia,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-07-2-08",
+      "id": "aberta-07-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Antes de confiar numa cópia,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Confira a fonte e a data.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-07-2-09",
+      "id": "aberta-07-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Confira a fonte e a data.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Com os pacotes numerados, consigo notar até uma entrega repetida",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-07-2-10",
+      "id": "aberta-07-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Com os pacotes numerados, consigo notar até uma entrega repetida",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "posição de cada",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-07-2-11",
+      "id": "aberta-07-2-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "posição de cada",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-07-2-12",
+      "id": "aberta-07-2-12",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "debinha-arquiteto",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Com o print, eu nunca perco o ônibus.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Só que hoje",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": [
+            "debinha-arquiteto"
+          ],
+          "dx": -718.0,
+          "dy": -127.0,
+          "escala": 1.0
+        },
+        {
+          "ids": [
+            "helena"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "aberta-07-2-02",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "o wi-fi caiu.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "debinha-arquiteto",
+      "em": {
+        "fala": "Com o print, eu nunca perco o ônibus.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "O print abre sem internet? Responda com o polegar.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Antes de confiar numa cópia, o que você confere nela? E o que precisa estar funcionando para chegar à de hoje?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Qual cópia abrir?",
+      "ilustracao": "aberta-07-2-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-arquiteto",
+      "fala": "Com o print, eu nunca perco o ônibus.",
+      "tomada": "fala-9947d105585f57b995417b98"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "484d50d54594799cc7af98b2f88b8f92af929cff14d6bf0411d9cd1f74e37642",
+    "silenciar": [
+      [
+        5.66,
+        6.03
+      ]
+    ]
+  }
+}

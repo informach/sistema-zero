@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/34-porcentagem-n2.roteiro.md
 
 ## Clipe video-34-ideia · Por cento de quê?
 
-Duração estimada: 126 s (pela fala, com as pausas) · Elenco: Helena, André, Zappy · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
+Duração estimada: 125 s (pela fala, com as pausas) · Elenco: Helena, André, Zappy · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Duração estimada: 126 s (pela fala, com as pausas) · Elenco: Helena, André, 
 | 8 | “Três caminhos: somar as taxas, dez por cento; multiplicar os dois fatores de um vírgula zero cinco; ou comparar com a inflação do ano.” | detalhe | Na área Caminhos, três cartões: “Somar as taxas: 10%”, “Multiplicar os fatores: 1,05 × 1,05”, “Comparar com a inflação”. | só a voz da Helena | situação | mostrar os caminhos |
 | 9 | “Qual caminho responde, e por quê?” | detalhe | Os três cartões parados; a área Razão vazia, tracejada. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 10 | “Multiplicar: um vírgula zero cinco ao quadrado dá um pouco mais de dez por cento, porque o segundo aumento incide sobre o salário já aumentado.” | detalhe | O cartão dos fatores ganha contorno; na área Razão: “1,05 × 1,05 = 1,1025: o 2º aumento é sobre o salário novo”; o “10%” fica riscado. | Helena `apresentar` (satisfeita); André `repouso` | cartões | dar a razão |
-| 11 | “Diga em voz alta por quanto multiplicar um preço que sobe vinte por cento e depois cai vinte por cento.” | medio | Volta ao quadro completo, parado, com a notação ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 11 | “Identifique por quanto multiplicar um preço que sobe vinte por cento e depois cai vinte por cento.” | medio | Volta ao quadro completo, parado, com a notação ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Voz do Zappy:** “Subiu dez por cento e desceu dez: voltou ao preço de antes, não?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -50,7 +50,7 @@ Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-34-conferir · Conferir a solução: o desconto maior
 
-Duração estimada: 89 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ Duração estimada: 89 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 4 | “A linha três.” | detalhe | Ao lado da linha 3: A: 280 − 56 = 224; B: 230 − 11,50 = 218,50; o 218,50 ganha contorno. | Helena `apresentar` (atencao); André `repouso`; Débora `pensar` | linhas 1, 2 e 4 | explicar sem julgar |
 | 5 | “As duas porcentagens são de preços diferentes.” | detalhe | A linha 3 ganha a etiqueta “bases diferentes: 280 e 230”. | só a voz da Helena | linhas | nomear a condição |
 | 6 | “A Débora reescreveu a linha três: com preços diferentes, compare o preço final, e não a porcentagem.” | conjunto | Débora risca a linha 3 e escreve “Bases diferentes: compare o preço final. B: R$ 218,50.”; André confere. | Helena `apresentar` (satisfeita); André `repouso`; Débora `apontar-d` | notebook | reescrever com a condição |
-| 7 | “Diga em voz alta em que caso o desconto maior garante o preço menor.” | medio | A solução reescrita parada, com os dois preços finais ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 7 | “Identifique em que caso o desconto maior garante o preço menor.” | medio | A solução reescrita parada, com os dois preços finais ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução da Débora com a linha três reescrita e os preços finais R$ 224 e R$ 218,50, parada, enquanto quem assiste diz quando o desconto maior garante o preço menor.
 

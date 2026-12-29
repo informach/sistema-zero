@@ -170,15 +170,23 @@ test('o acento vem antes da letra', () => {
   expect(alvoDe('ã', '´').tecla).toBe('~')
 })
 
-const teclado = (faixa: AgeBand, frase: string, letra: string, acesa = true) =>
+const teclado = (faixa: AgeBand, frase: string, letra: string, acesa = true, shift = false) =>
   renderToStaticMarkup(
     <TecladoDoPc
       fileiras={fileirasDa(faixa, frase)}
       alvo={alvoDe(letra)}
       acesa={acesa}
+      shift={shift}
       onTecla={() => {}}
     />,
   )
+
+test('Shift mostra o símbolo na tecla principal mesmo sem a legenda pequena do celular', () => {
+  const tela = teclado('realizador', 'oi!', '!', false, true)
+  expect(tela).toContain('aria-label="Tecla !"')
+  expect(tela).toContain('>1</small>!</button>')
+  expect(teclado('realizador', 'oi!', '!', false)).toContain('>!</small>1</button>')
+})
 
 test('a Faísca só vê as vogais ou os três números, com uma tecla acesa', () => {
   for (const [frase, n] of [

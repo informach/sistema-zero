@@ -1,0 +1,532 @@
+{
+  "aula": 26,
+  "titulo": "Do desenho à generalização",
+  "manifesto": "cursos/matematica-olimpica/26-padroes.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Um cliente quer uma faixa de pastilhas no banheiro, em quatro cores que se repetem: azul, branca, verde e cinza, começando pela azul. [curious] O André precisa saber a cor da pastilha trinta e oito sem contar uma a uma. Qual é? [short pause] [confident, clear, unhurried voice] Escreva a posição como n igual a quatro q mais r: q é o número de blocos inteiros de quatro cores, e r é o resto, de zero a três. Trinta e oito é quatro vezes nove, mais dois: nove blocos inteiros e sobram duas pastilhas. A segunda cor do bloco é a branca. [thoughtful] Por que vale: somar um bloco inteiro troca q por q mais um e não muda r. Blocos inteiros não mudam a cor; só o resto decide. Isso vale se o padrão começa na posição um e nunca muda a ordem. Agora uma decisão do André: a playlist de estudo dele repete seis faixas, e a quarta é a aula de inglês. A faixa vinte e quatro do dia é de inglês? [engaging, energetic, conversational voice] Três caminhos: ver se vinte e quatro menos quatro é múltiplo de seis; confiar no final, porque vinte e quatro termina em quatro; ou ver quanto tempo dura a playlist. [curious] Qual caminho decide, e por quê? [short pause] [pleased, lively voice] Vinte e quatro menos quatro é vinte, que não é múltiplo de seis: não é inglês. O final do número só decidiria com um bloco de dez; a duração responde a outra pergunta. [upbeat, encouraging voice] Identifique a cor da pastilha cinquenta, pelo resto. [short pause] Diferencie posição e valor.",
+      "cena": {
+        "clipe": "video-26-ideia",
+        "aula": 26,
+        "titulo": "A cor da pastilha",
+        "duracaoEstimadaS": 112,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "faixa-de-pastilhas",
+          "notacao-n-4q-r",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "Um cliente quer uma faixa de pastilhas no banheiro, em quatro cores que se repetem: azul, branca, verde e cinza, começando pela azul.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Escreva a posição como n igual a quatro q mais r: q é o número de blocos inteiros de quatro cores, e r é o resto, de zero a três.",
+            "plano": "detalhe",
+            "alvo": "notacao-n-4q-r"
+          },
+          {
+            "ancora": "Identifique a cor da pastilha cinquenta, pelo resto.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Um cliente quer uma faixa de pastilhas no banheiro, em quatro cores que se repetem: azul, branca, verde e cinza, começando pela azul.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; André no balcão com a amostra da faixa: azul, branca, verde, cinza, azul, branca… Helena à esquerda."
+          },
+          {
+            "ancora": "Um cliente quer uma faixa de pastilhas no banheiro, em quatro cores que se repetem: azul, branca, verde e cinza, começando pela azul.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Um cliente quer uma faixa de pastilhas no banheiro, em quatro cores que se repetem: azul, branca, verde e cinza, começando pela azul.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O André precisa saber a cor da pastilha trinta e oito sem contar uma a uma.",
+            "alvo": "faixa-de-pastilhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A amostra parada; a pastilha 38, ao longe, coberta com um ponto de interrogação."
+          },
+          {
+            "ancora": "O André precisa saber a cor da pastilha trinta e oito sem contar uma a uma. Qual é?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O André precisa saber a cor da pastilha trinta e oito sem contar uma a uma.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Escreva a posição como n igual a quatro q mais r: q é o número de blocos inteiros de quatro cores, e r é o resto, de zero a três.",
+            "alvo": "notacao-n-4q-r",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da faixa: n = 4q + r; sob cada letra, o nome: “a posição”, “blocos inteiros”, “o resto, de 0 a 3”."
+          },
+          {
+            "ancora": "Trinta e oito é quatro vezes nove, mais dois: nove blocos inteiros e sobram duas pastilhas.",
+            "alvo": "faixa-de-pastilhas",
+            "mecanismo": "contar",
+            "detalhe": "38 = 4 · 9 + 2 aparece sob a faixa; nove blocos se acendem e as duas pastilhas de sobra ganham contorno; a 38 fica branca."
+          },
+          {
+            "ancora": "Por que vale: somar um bloco inteiro troca q por q mais um e não muda r.",
+            "alvo": "notacao-n-4q-r",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado: 4q + r → 4(q + 1) + r, com o r contornado; embaixo, a condição: “o padrão começa na posição 1 e não muda”."
+          },
+          {
+            "ancora": "Agora uma decisão do André: a playlist de estudo dele repete seis faixas, e a quarta é a aula de inglês.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão aparece com as três áreas fixas; na área Situação: “6 faixas se repetem; a 4ª é inglês. A faixa 24 é de inglês?”"
+          },
+          {
+            "ancora": "Agora uma decisão do André: a playlist de estudo dele repete seis faixas, e a quarta é a aula de inglês.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Agora uma decisão do André: a playlist de estudo dele repete seis faixas, e a quarta é a aula de inglês.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: ver se vinte e quatro menos quatro é múltiplo de seis; confiar no final, porque vinte e quatro termina em quatro; ou ver quanto tempo dura a playlist.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Caminhos, três cartões: “24 − 4 é múltiplo de 6?”, “Termina em 4: é a 4ª”, “Quanto dura a playlist?”."
+          },
+          {
+            "ancora": "Qual caminho decide, e por quê?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A área Razão vazia, tracejada."
+          },
+          {
+            "ancora": "Qual caminho decide, e por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho decide, e por quê?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Vinte e quatro menos quatro é vinte, que não é múltiplo de seis: não é inglês.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Razão: “24 − 4 = 20, não é múltiplo de 6: não é inglês”; o cartão “Termina em 4” ganha “só com bloco de 10”."
+          },
+          {
+            "ancora": "Vinte e quatro menos quatro é vinte, que não é múltiplo de seis: não é inglês.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Vinte e quatro menos quatro é vinte, que não é múltiplo de seis: não é inglês.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique a cor da pastilha cinquenta, pelo resto.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique a cor da pastilha cinquenta, pelo resto.",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão com a playlist, os três caminhos e a razão “24 − 4 = 20, não é múltiplo de 6”, parado, com a faixa de pastilhas ao lado, enquanto quem assiste acha a cor da pastilha cinquenta"
+      },
+      "bloco": "video-26-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No escritório, a Débora arquiva as notas em pastas de cinco cores que se repetem: vermelha, azul, verde, amarela e cinza. A nota cinquenta e cinco vai em qual pasta? [engaging, energetic, conversational voice] O André conta de cinco em cinco nos dedos até chegar a cinquenta e cinco. A contagem para no fim de um bloco, então a nota vai na última cor, a cinza. A Débora divide: cinquenta e cinco é cinco vezes onze, mais zero. Resto zero não é posição zero: é a última do bloco. A nota fecha o décimo primeiro bloco e vai na cinza. [curious] E a nota quinhentos e um? Qual dos dois métodos você usaria? [short pause] [reassuring, encouraging voice] Contar de cinco em cinco leva cem passos só para chegar ao quinhentos. Pelo resto, quinhentos e um é cinco vezes cem, mais um: a vermelha, direto. [pleased, lively voice] A contagem mostra cada bloco e não erra, mas cresce com a posição. O resto chega direto, desde que o padrão comece na posição um e o resto zero conte como a última cor.\n\n[engaging, energetic, conversational voice] Imagine filas com três, cinco e sete lugares. Escrevo a lista também de trás para frente. Cada par soma dez. Três pares dão trinta, mas contei a sala duas vezes. São quinze lugares. Depois dos dois casos, registre sua primeira tentativa e compare com a revisão.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem quatro passos: o bloco, pular blocos, a sobra e o mesmo símbolo. [engaging, energetic, conversational voice] Estrela, círculo, quadrado, e a pergunta é a posição vinte e cinco. [curious] Antes de pular, aposte: de vinte e seis a trinta, quantas posições têm o mesmo símbolo do vinte e cinco? [short pause] [upbeat, encouraging voice] Teste sua previsão na atividade.",
+      "cena": {
+        "clipe": "video-26-ideia-1",
+        "aula": 26,
+        "titulo": "A pasta que fecha o bloco",
+        "duracaoEstimadaS": 119,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora-trabalho"
+        },
+        "cenario": "escritorio-da-debora",
+        "objetos": [
+          "pastas-coloridas",
+          "contagem-de-cinco-em-cinco",
+          "conta-do-resto",
+          "cartao-do-plano",
+          "fila-de-simbolos",
+          "computador-rl-2-26-3"
+        ],
+        "planos": [
+          {
+            "ancora": "No escritório, a Débora arquiva as notas em pastas de cinco cores que se repetem: vermelha, azul, verde, amarela e cinza.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O André conta de cinco em cinco nos dedos até chegar a cinquenta e cinco.",
+            "plano": "comparacao",
+            "alvo": "contagem-de-cinco-em-cinco"
+          },
+          {
+            "alvo": "computador-rl-2-26-3",
+            "ancora": "Imagine filas com três, cinco e sete lugares",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Estrela, círculo, quadrado, e a pergunta é a posição vinte e cinco.",
+            "plano": "conjunto",
+            "alvo": "fila-de-simbolos"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No escritório, a Débora arquiva as notas em pastas de cinco cores que se repetem: vermelha, azul, verde, amarela e cinza.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Escritório da Débora; ela diante do armário de pastas coloridas, na ordem vermelha, azul, verde, amarela, cinza; André de pé ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "No escritório, a Débora arquiva as notas em pastas de cinco cores que se repetem: vermelha, azul, verde, amarela e cinza.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No escritório, a Débora arquiva as notas em pastas de cinco cores que se repetem: vermelha, azul, verde, amarela e cinza.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No escritório, a Débora arquiva as notas em pastas de cinco cores que se repetem: vermelha, azul, verde, amarela e cinza.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O André conta de cinco em cinco nos dedos até chegar a cinquenta e cinco.",
+            "alvo": "contagem-de-cinco-em-cinco",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, a contagem do André: blocos de cinco pastas se acendendo um a um até a nota 55, que cai na cinza."
+          },
+          {
+            "ancora": "A Débora divide: cinquenta e cinco é cinco vezes onze, mais zero.",
+            "alvo": "conta-do-resto",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: 55 = 5 · 11 + 0 e “resto 0 → a última cor, cinza”."
+          },
+          {
+            "ancora": "E a nota quinhentos e um?",
+            "alvo": "dois-metodos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; embaixo, “nota 501?”."
+          },
+          {
+            "ancora": "E a nota quinhentos e um? Qual dos dois métodos você usaria?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E a nota quinhentos e um?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E a nota quinhentos e um?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Contar de cinco em cinco leva cem passos só para chegar ao quinhentos.",
+            "alvo": "conta-do-resto",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na esquerda, a contagem se alonga para fora do quadro; na direita, 501 = 5 · 100 + 1 e “resto 1 → vermelha”."
+          },
+          {
+            "ancora": "A contagem mostra cada bloco e não erra, mas cresce com a posição.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, o rótulo “Mostra cada bloco”; embaixo da direita, “Chega direto, se o padrão começa no 1”."
+          },
+          {
+            "ancora": "A contagem mostra cada bloco e não erra, mas cresce com a posição.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A contagem mostra cada bloco e não erra, mas cresce com a posição.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A contagem mostra cada bloco e não erra, mas cresce com a posição.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "alvo": "computador-rl-2-26-3",
+            "ancora": "Imagine filas com três, cinco e sete lugares",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar A última fila e o total. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 26; o cartão do plano aparece à direita com quatro linhas, acesas uma de cada vez: “O bloco”, “Pular blocos”, “A sobra”, “Mesmo símbolo”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Estrela, círculo, quadrado, e a pergunta é a posição vinte e cinco.",
+            "alvo": "fila-de-simbolos",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a fila com estrela, círculo, quadrado repetidos, o cartão da posição 25 coberto ao longe e a régua até o 30."
+          },
+          {
+            "ancora": "Estrela, círculo, quadrado, e a pergunta é a posição vinte e cinco.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de pular, aposte: de vinte e seis a trinta, quantas posições têm o mesmo símbolo do vinte e cinco?",
+            "alvo": "fila-de-simbolos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum bloco é marcado."
+          },
+          {
+            "ancora": "Antes de pular, aposte: de vinte e seis a trinta, quantas posições têm o mesmo símbolo do vinte e cinco?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a fila de símbolos com estrela, círculo, quadrado e a posição 25 coberta ao longe, a régua até o 30 e o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-26-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na loja, a limpeza do estoque virou rodízio de três pessoas: o André, o colega do caixa e a gerente, nessa ordem, começando pelo André no dia cinco do mês. [engaging, energetic, conversational voice] O André quis saber de quem é o dia vinte e três e escreveu em linhas. Um: o rodízio tem três pessoas. Dois: vinte e três é três vezes sete, mais dois. Três: resto dois, a segunda pessoa, o colega do caixa. Quatro: no dia vinte e três, a limpeza é do colega. [curious] Olhe o quadro de avisos e procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] A linha dois contou a posição a partir do dia um, mas o rodízio começou no dia cinco. O dia cinco é a posição um do rodízio; o dia vinte e três é a posição dezenove. [confident, clear, unhurried voice] Dezenove é três vezes seis, mais um: resto um, a primeira pessoa. A limpeza do dia vinte e três é do próprio André. O resto só funciona quando a contagem começa no começo do padrão. [pleased, lively voice] O André reescreveu a linha dois: a posição no rodízio é o dia menos quatro; dezenove é três vezes seis, mais um. [upbeat, encouraging voice] Identifique de quem é a limpeza no dia trinta e um, contando a partir do começo do rodízio. [short pause] Confira se a condição vale.",
+      "cena": {
+        "clipe": "video-26-conferir",
+        "aula": 26,
+        "titulo": "Conferir a solução: o rodízio que começa no dia cinco",
+        "duracaoEstimadaS": 94,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho",
+          "debora": "debora"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "quadro-de-avisos-da-loja",
+          "solucao-em-linhas"
+        ],
+        "planos": [
+          {
+            "ancora": "Na loja, a limpeza do estoque virou rodízio de três pessoas: o André, o colega do caixa e a gerente, nessa ordem, começando pelo André no dia cinco do mês.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O André quis saber de quem é o dia vinte e três e escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O André reescreveu a linha dois: a posição no rodízio é o dia menos quatro; dezenove é três vezes seis, mais um.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Identifique de quem é a limpeza no dia trinta e um, contando a partir do começo do rodízio.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na loja, a limpeza do estoque virou rodízio de três pessoas: o André, o colega do caixa e a gerente, nessa ordem, começando pelo André no dia cinco do mês.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; André diante do quadro de avisos com a escala de limpeza, que começa no dia 5; Débora, de visita, ao lado do balcão. Helena à esquerda."
+          },
+          {
+            "ancora": "Na loja, a limpeza do estoque virou rodízio de três pessoas: o André, o colega do caixa e a gerente, nessa ordem, começando pelo André no dia cinco do mês.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na loja, a limpeza do estoque virou rodízio de três pessoas: o André, o colega do caixa e a gerente, nessa ordem, começando pelo André no dia cinco do mês.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na loja, a limpeza do estoque virou rodízio de três pessoas: o André, o colega do caixa e a gerente, nessa ordem, começando pelo André no dia cinco do mês.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O André quis saber de quem é o dia vinte e três e escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “Rodízio de 3.” 2. “23 = 3 · 7 + 2.” 3. “Resto 2: a 2ª pessoa, o colega do caixa.” 4. “Dia 23: o colega.”"
+          },
+          {
+            "ancora": "Olhe o quadro de avisos e procure a linha que não se sustenta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas e, ao lado, o quadro de avisos com “começa no dia 5”."
+          },
+          {
+            "ancora": "Olhe o quadro de avisos e procure a linha que não se sustenta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Olhe o quadro de avisos e procure a linha que não se sustenta.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Olhe o quadro de avisos e procure a linha que não se sustenta.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha dois contou a posição a partir do dia um, mas o rodízio começou no dia cinco.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 2 ganha contorno; embaixo, a régua dos dias com o dia 5 marcado “posição 1” e o dia 23 marcado “posição 19”."
+          },
+          {
+            "ancora": "A linha dois contou a posição a partir do dia um, mas o rodízio começou no dia cinco.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A linha dois contou a posição a partir do dia um, mas o rodízio começou no dia cinco.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha dois contou a posição a partir do dia um, mas o rodízio começou no dia cinco.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Dezenove é três vezes seis, mais um: resto um, a primeira pessoa.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado: 19 = 3 · 6 + 1 e “resto 1 → André”; embaixo, a condição: “contar a partir do começo do rodízio”."
+          },
+          {
+            "ancora": "O André reescreveu a linha dois: a posição no rodízio é o dia menos quatro; dezenove é três vezes seis, mais um.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "André risca a linha 2 e escreve “posição = dia − 4; 19 = 3 · 6 + 1.”; Débora confere."
+          },
+          {
+            "ancora": "O André reescreveu a linha dois: a posição no rodízio é o dia menos quatro; dezenove é três vezes seis, mais um.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O André reescreveu a linha dois: a posição no rodízio é o dia menos quatro; dezenove é três vezes seis, mais um.",
+            "alvo": "andre",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O André reescreveu a linha dois: a posição no rodízio é o dia menos quatro; dezenove é três vezes seis, mais um.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique de quem é a limpeza no dia trinta e um, contando a partir do começo do rodízio.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique de quem é a limpeza no dia trinta e um, contando a partir do começo do rodízio.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique de quem é a limpeza no dia trinta e um, contando a partir do começo do rodízio.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução do André com a linha dois reescrita e a conta 19 = 3 · 6 + 1, parada, enquanto quem assiste diz de quem é a limpeza no dia trinta e um"
+      },
+      "bloco": "video-26-conferir"
+    }
+  ]
+}

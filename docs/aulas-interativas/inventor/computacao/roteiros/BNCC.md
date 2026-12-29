@@ -2,13 +2,13 @@
 
 [Fonte curricular](../../../../familias-e-escolas/especificacao/bncc-computacao-anexo-parecer-cne-ceb-2-2022.txt) · Anexo ao Parecer CNE/CEB nº 2/2022, BNCC Computação, páginas 38 a 46.
 
-O quadro relaciona as aulas às habilidades anuais da BNCC Computação. Use as observações para distinguir o que a criança fez sozinha, com apoio ou ainda precisa experimentar. Concluir a tela não comprova domínio. Em dupla, alternem quem monta, quem prevê e quem testa.
+O quadro relaciona as aulas às habilidades anuais da BNCC Computação. Use as observações para distinguir o que a criança fez sozinha, com apoio ou ainda precisa experimentar. Concluir a tela não comprova domínio. O aluno alterna planejamento, previsão e teste na própria tela. A simulação permite avaliar essas decisões individuais. Ela não mede colaboração entre pessoas.
 
 ## EF06CO01 · Aula 1 · O painel de bordo
 
 Classificar informações, agrupando-as em coleções (conjuntos) e associando cada coleção a um ‘tipo de dados’
 
-Peça que o estudante agrupe novas mensagens por tipo. O que muda se 7 for um identificador em vez de uma quantidade?
+No painel, observe se o estudante distingue a quantidade de células do número que identifica o veículo.
 
 ## EF06CO02 · Aula 2 · O primeiro percurso
 
@@ -20,7 +20,7 @@ Monte o caminho com setas. Explique o trecho que se repete e quando a condição
 
 Descrever com precisão a solução de um problema, construindo o programa que implementa a solução descrita.
 
-Antes do teste, descreva a rota de modo que outra pessoa consiga reproduzi-la. Confronte os blocos com a descrição.
+Compare as setas do plano com o trajeto executado. Os dois caminhos que evitam a cratera são válidos.
 
 ## EF06CO04 · Aula 6 · Trabalho em módulos
 
@@ -50,7 +50,7 @@ Reconstrua a mensagem pela numeração, mesmo com chegada fora de ordem. Desenhe
 
 Compreender e utilizar diferentes formas de armazenar, manipular, compactar e recuperar arquivos, documentos e metadados.
 
-Recupere uma versão usando os metadados e desfaça a compactação. Com orientação, salve uma cópia da página da aula 15, compacte, extraia e reabra. Compare nomes, datas e tamanhos.
+No painel, procure a versão editável pela data, preserve o original e confira se a sequência de cores reaparece depois da compactação.
 
 ## EF06CO09 · Aula 11 · Uma equipe, várias ideias
 
@@ -80,7 +80,7 @@ Registre a previsão, execute o contador e identifique o caso de fronteira. Just
 
 Construir soluções computacionais de problemas de diferentes áreas do conhecimento, de forma individual e colaborativa, selecionando as estruturas de dados e técnicas adequadas, aperfeiçoando e articulando saberes escolares.
 
-Em dupla, modele a energia com os dados de luz. Um integrante organiza as medições, outro testa o modelo. Troquem as funções e indiquem um limite da previsão.
+Compare a previsão do modelo para as duas séries e a origem indicada para os dados. A simulação não é uma medição na Lua.
 
 ## EF07CO04 · Aula 7 · Rotas de comunicação
 
@@ -92,7 +92,7 @@ Mostre os vizinhos de um vértice, calcule seu grau e procure caminhos que prese
 
 Criar algoritmos fazendo uso da decomposição e do reúso no processo de solução de forma colaborativa e cooperativa e automatizá-los usando uma linguagem de programação.
 
-Uma pessoa descreve o que a rotina recebe e entrega. A outra reutiliza a rotina com entradas distintas. Troquem de papel e comparem as duas soluções.
+Na entrega, verifique se as duas bases recebem os lotes corretos quando se reutiliza a rotina. A ordem pode mudar.
 
 ## EF07CO06 · Aula 8 · Pacotes em trânsito
 
@@ -110,7 +110,7 @@ Reconheça o pedido suspeito, interrompa a ação e ajuste as permissões simula
 
 Demonstrar empatia sobre opiniões divergentes na web.
 
-Peça que o estudante resuma a proposta da outra pessoa antes de responder. Observe se reconhece um ponto válido da opinião divergente.
+Na conversa simulada, identifique o motivo da colega antes de propor um teste das rotas.
 
 ## EF07CO09 · Aula 11 · Uma equipe, várias ideias
 
@@ -128,7 +128,7 @@ Justifique quando reparar ou encaminhar a um ponto de coleta e relacione o desca
 
 Criar, documentar e publicar, de forma individual ou colaborativa, produtos (vídeos, podcasts, web sites) usando recursos de tecnologia.
 
-Crie a página com manual e peça que outra dupla jogue sem instruções adicionais. Revise os créditos e a explicação. A publicação na tela é simulada. Para completar a experiência, compartilhe a versão revisada em espaço restrito, autorizado e mediado pela escola.
+Na prévia da página, compare meta e manual. Na publicação simulada, escolha a capa autorizada, os créditos e o público da turma.
 
 ## Progressão nos anos finais
 

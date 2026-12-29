@@ -1,0 +1,372 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador",
+  "lessonSlug": "computacao-realizador-aula-8",
+  "title": "Previsões para a sala",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O momento mais cheio\n\nCalcular a ocupação por intervalo e testar o que muda quando as chegadas se concentram.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a08-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O mesmo total, outra fila\n\nCalcular a ocupação por intervalo e testar o que muda quando as chegadas se concentram.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a08-p02\n\nAntes do Faça você, mostre Planilha no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNa planilha, vou comparar o início do atendimento com o turno completo. Se a fila cresce mais tarde, a primeira amostra pode esconder justamente a pior espera.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nQuem desaparece do relatório se só observo o começo do turno? Essa seleção também influencia um classificador. Vou acrescentar um exemplo, sem trocar o teste, e conferir quais decisões mudam."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota. Depois dos dois casos, faça “Quem ficou fora da fila?” e depois “O que o classificador aprendeu?” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Um modelo de ocupação segue os fatos na ordem e registra o estado a cada mudança. No restaurante por quilo, a anotação do fim da hora dizia 7, mas logo depois das chegadas havia 27 pessoas para 25 cadeiras.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Encontre o pico real e o saldo depois do segundo intervalo.",
+                "hints": [
+                  "Em que momento do intervalo a sala fica mais cheia: depois das entradas ou depois das saídas?",
+                  "Anote a ocupação a cada mudança, na ordem em que as mudanças acontecem."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "ocupacao",
+                  "historia": "O restaurante por quilo perto do trabalho da Débora tem 25 cadeiras. O dono anota, de hora em hora, quantas pessoas entraram e quantas saíram, e confere a ocupação no fim de cada hora. Ao meio-dia, entram 18 e saem 6. Quantas pessoas ficam no restaurante no fim dessa hora? Diga o número. Doze. À uma, chegam mais 15, e só depois saem 20. No fim da hora, sobram 7, e a anotação diz que nunca faltou cadeira. Só que, logo depois das chegadas, havia 27 pessoas para 25 cadeiras. Um modelo da ocupação precisa seguir os fatos na ordem em que acontecem, e registrar o estado a cada mudança. E que outra decisão do dono ficaria errada, se ele olhasse só o número do fim da hora? Guarde essa ideia, porque daqui a pouco é você quem vai encontrar o pico da sala da oficina.",
+                  "titulo": "O momento mais cheio",
+                  "quadro": "Começo • sala vazia. Primeiro entram 4 e depois saem 2. No intervalo seguinte entram mais 5 e saem 3. Sem limite de entrada neste teste.",
+                  "grupos": [
+                    {
+                      "nome": "Medir o pico",
+                      "opcoes": ["Após a entrada", "Só após a saída"]
+                    },
+                    {
+                      "nome": "Pico",
+                      "opcoes": ["4", "7", "9"]
+                    },
+                    {
+                      "nome": "Saldo final",
+                      "opcoes": ["4", "7"]
+                    }
+                  ],
+                  "exemplo": [1, 2, 1],
+                  "previsao": {
+                    "nome": "Com capacidade para seis pessoas, quantas precisariam esperar no pico?",
+                    "opcoes": ["1", "2", "3"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "ocupacao",
+                  "planos": [[0, 1, 0]],
+                  "ajuste": "O painel mostrou só o fim de cada intervalo. Em que momento a sala ficou mais cheia?",
+                  "tente": "O momento da medição está certo. Refaça a conta no painel, na ordem: quem ficou, quem chegou e quem saiu.",
+                  "explanation": "O pico foi de sete pessoas. Restaram quatro ao final."
+                }
+              },
+              "desafio": "Um evento dobra as chegadas por meia hora. Que medida da simulação revela o pior momento, mesmo se a fila terminar vazia?",
+              "percursoRealizador": "1-8"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O total do dia não diz sozinho qual será a maior fila: depende de como as chegadas se distribuem. Na lotérica, 80 pessoas espalhadas não formavam fila, e 50 chegando juntas na abertura deixavam 30 esperando. Quem espera entra na conta da meia hora seguinte.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Simule o dia do evento e estime a maior fila.",
+                "hints": [
+                  "Na primeira meia hora do evento, chegam mais pessoas do que a equipe atende?",
+                  "Quem sobra na primeira meia hora entra na conta da segunda?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "pico",
+                  "historia": "Na lotérica do bairro, o caixa atende 20 pessoas a cada meia hora, e 80 pessoas aparecem na manhã de quinta. Se elas chegarem espalhadas, 20 em cada meia hora, ninguém espera. Mas quinta é dia de pagamento, e 50 chegam logo na abertura. Se 50 chegam juntas e o caixa atende 20, quantas ficam na fila depois da primeira meia hora? Diga o número. Trinta. E quem ficou na fila entra na conta da meia hora seguinte, junto com quem chega. O total da manhã é o mesmo, 80, mas a fila depende de como as chegadas se distribuem no tempo. Por isso um modelo de fila precisa de uma hipótese sobre as chegadas, e ela precisa estar escrita. Que dado, além do total do dia, você pediria para prever a fila de amanhã? Agora é a sua vez: encontre o pico da sala e, depois, a maior fila do dia de evento na oficina.",
+                  "titulo": "O mesmo total, outra fila",
+                  "quadro": "Atendimento • até 4 por meia hora. Rotina • 4 e 4 chegadas. Evento • 6 e 2. Quem espera mantém prioridade.",
+                  "grupos": [
+                    {
+                      "nome": "Distribuição",
+                      "opcoes": ["Rotina", "Evento"]
+                    },
+                    {
+                      "nome": "Maior fila",
+                      "opcoes": ["0", "2", "4"]
+                    },
+                    {
+                      "nome": "Hipótese",
+                      "opcoes": ["Chegada uniforme", "Pico no início"]
+                    }
+                  ],
+                  "exemplo": [0, 2, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "pico",
+                  "planos": [[1, 1, 1]],
+                  "ajuste": "Você simulou a rotina. Qual das duas distribuições é a do dia do evento?",
+                  "tente": "Você simulou o evento. Olhe a fila no fim da primeira meia hora: o que ela diz sobre quando as pessoas chegam?",
+                  "explanation": "Duas pessoas aguardaram. No fim do segundo intervalo a fila zerou, embora tenha existido um pico."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Quem ficou fora da fila?",
+              "rever": "Compare as linhas que entraram em cada medida.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Use Conveniência para medir as primeiras quatro esperas. Selecione Censo com intervalo de três minutos e mantenha os dados.",
+                "hints": ["Compare as linhas que entraram em cada medida."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-0-8-3",
+                  "band": "realizador",
+                  "title": "Quem ficou fora da fila?",
+                  "goal": "Use Conveniência para medir as primeiras quatro esperas. Selecione Censo com intervalo de três minutos e mantenha os dados.",
+                  "help": "Compare as linhas que entraram em cada medida.",
+                  "apps": ["Planilha"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que o recorte inicial pode esconder?",
+                      "choices": ["As esperas do fim do turno", "A unidade dos tempos"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Primeira medida",
+                      "app": "Planilha",
+                      "say": "Use Conveniência para medir as primeiras quatro esperas. Use Registrar versão.",
+                      "tip": "Compare as linhas que entraram em cada medida.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste de comparação",
+                      "app": "Planilha",
+                      "say": "Selecione Censo com intervalo de três minutos e mantenha os dados. Registre a nova versão.",
+                      "tip": "Compare as linhas que entraram em cada medida.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar a diferença",
+                      "app": "Planilha",
+                      "say": "Abra Minhas versões. Compare os resultados, escolha ou escreva uma explicação e use Salvar explicação.",
+                      "tip": "Compare as linhas que entraram em cada medida.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Responda à pergunta com base nas duas versões.",
+                      "tip": "Compare as linhas que entraram em cada medida.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "pesquisa",
+                  "comparacaoOrientada": true
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-0-8-3",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "Compare as linhas que entraram em cada medida."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Compare as versões e salve sua explicação."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["As esperas do fim do turno"],
+                      "hint": "Compare as linhas que entraram em cada medida."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[[2,5,4,7,6,8,9,10,13,15,18,17],1,3,0,0]"],
+                    ["investigar", "[[2,5,4,7,6,8,9,10,13,15,18,17],0,3,0,0]"],
+                    ["revisarLab", "V1 → V2 · As esperas do fim do turno"],
+                    ["campo:fim", "As esperas do fim do turno"]
+                  ],
+                  "explanation": "As esperas do fim do turno. Compare as linhas que entraram em cada medida."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "O que o classificador aprendeu?",
+              "rever": "Uma regra de classificação atribui rótulos. Compare cada previsão com o resultado conhecido.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Acrescente um exemplo ao treino por vizinho mais próximo. Mantenha o teste em Todos.",
+                "hints": [
+                  "Uma regra de classificação atribui rótulos. Compare cada previsão com o resultado conhecido."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-0-8-4",
+                  "band": "realizador",
+                  "title": "O que o classificador aprendeu?",
+                  "goal": "Acrescente um exemplo ao treino por vizinho mais próximo. Mantenha o teste em Todos.",
+                  "help": "Uma regra de classificação atribui rótulos. Compare cada previsão com o resultado conhecido.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que permite comparar os acertos?",
+                      "choices": [
+                        "Excluir os erros do segundo teste",
+                        "Usar o mesmo conjunto de teste"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Uma regra de classificação atribui rótulos. Compare cada previsão com o resultado conhecido.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Acrescente um exemplo ao treino por vizinho mais próximo. Mantenha o teste em Todos. Salve a revisão.",
+                      "tip": "Uma regra de classificação atribui rótulos. Compare cada previsão com o resultado conhecido.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "O que permite comparar os acertos?",
+                      "tip": "Uma regra de classificação atribui rótulos. Compare cada previsão com o resultado conhecido.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "ia"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-0-8-4",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Uma regra de classificação atribui rótulos. Compare cada previsão com o resultado conhecido."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Usar o mesmo conjunto de teste"],
+                      "hint": "Uma regra de classificação atribui rótulos. Compare cada previsão com o resultado conhecido."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[0,0,0],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[1,0,0],\"texto\":\"\"}"],
+                    ["campo:fim", "Usar o mesmo conjunto de teste"]
+                  ],
+                  "explanation": "Usar o mesmo conjunto de teste. Uma regra de classificação atribui rótulos. Compare cada previsão com o resultado conhecido."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O momento mais cheio",
+      "objective": "Calcular a ocupação por intervalo e testar o que muda quando as chegadas se concentram.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O mesmo total, outra fila",
+      "objective": "Calcular a ocupação por intervalo e testar o que muda quando as chegadas se concentram.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Calcular a ocupação por intervalo e testar o que muda quando as chegadas se concentram.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

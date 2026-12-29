@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/68-radicais.roteiro.md). As 
 
 ## Clipe video-68-ideia · Entre dois quadrados
 
-Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, Débora `debora`
+Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, Débora 
 | 6 | “No quadro de decisão, a Débora precisa de uma lona quadrada que cubra pelo menos vinte e oito metros quadrados da varanda, e a loja só vende lado de metro inteiro.” | detalhe | Quadro de decisão. Situação: “Lona quadrada que cubra 28 m²; lado inteiro.” Caminhos: “Arredondar a raiz”; “Olhar os quadrados vizinhos”; “Perguntar o preço do metro”. Razão: vazia. | Débora `pensar` | quadro | pôr a decisão à prova |
 | 7 | “Qual caminho garante que a lona cobre a varanda?” | detalhe | Os três caminhos pulsam, um de cada vez. **pausa de 3 s** | Helena `escuta` (curiosa); Débora `pensar` | tudo | passar a vez |
 | 8 | “Os quadrados vizinhos: cinco por cinco dá vinte e cinco, e não cobre; seis por seis dá trinta e seis, e cobre.” | detalhe | Na área Razão: 25 < 28 < 36; lado 6 cobre; √28 ≈ 5,29, “arredondar: 5” riscado. | Débora `apontar-d` | quadro | nomear a razão |
-| 9 | “Explique em voz alta por que a raiz de trinta não é cinco nem seis.” | conjunto | Volta à varanda com os quadrados, a prova e o quadro de decisão, parados. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
+| 9 | “Explique do seu jeito por que a raiz de trinta não é cinco nem seis.” | conjunto | Volta à varanda com os quadrados, a prova e o quadro de decisão, parados. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** os quadrados de cinco e de seis com a prova e o quadro de decisão completo, parados, enquanto quem assiste explica por que a raiz de trinta não é inteira.
 
@@ -26,7 +26,7 @@ Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, Débora 
 
 ## Clipe video-68-aplicar · Calculadora ou quadrados vizinhos
 
-Duração estimada: 103 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `mesa-de-estudo` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 102 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `mesa-de-estudo` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

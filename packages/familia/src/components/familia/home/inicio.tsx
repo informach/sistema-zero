@@ -139,13 +139,22 @@ export function Inicio({
                   Minha família, você autoriza o aparelho e acompanha as descobertas.
                 </p>
               </div>
-              <Link
-                className="sz-btn max-sm:w-full"
-                prefetch={false}
-                href={FAMILIA_ROUTES.novaCrianca}
-              >
-                Adicionar uma criança
-              </Link>
+              <div className="flex flex-col items-center max-sm:w-full">
+                <Link
+                  className="sz-btn max-sm:w-full"
+                  prefetch={false}
+                  href={FAMILIA_ROUTES.novaCrianca}
+                >
+                  Adicionar uma criança
+                </Link>
+                <Link
+                  className="sz-link inline-flex items-center min-h-11 text-sm"
+                  href={FAMILIA_ROUTES.minhaFamilia}
+                  prefetch={false}
+                >
+                  Como funciona o acompanhamento
+                </Link>
+              </div>
             </section>
           ) : (
             <FamilySubscribeSetup viewerId={viewerId} trial>

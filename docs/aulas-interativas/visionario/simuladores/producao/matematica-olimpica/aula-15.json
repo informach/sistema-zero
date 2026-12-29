@@ -1,0 +1,537 @@
+{
+  "aula": 15,
+  "titulo": "Mesma forma, medidas que mudam por fatores",
+  "manifesto": "cursos/matematica-olimpica/15-semelhanca.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Na apresentação da feira de ciências, a Debinha projeta na parede o triângulo de um slide. Afastando o projetor, cada lado da imagem fica três vezes maior. [curious] Se o lado fica três vezes maior, a luz se espalha por uma área três vezes maior? [short pause] [engaging, energetic, conversational voice] Ela contornou as imagens na parede e cobriu cada uma com cópias da menor. Com o lado duas vezes maior, cabem quatro cópias; com o lado três vezes maior, nove. [confident, clear, unhurried voice] A conjectura: A linha é igual a k ao quadrado vezes A. O k é a razão de semelhança, o lado novo dividido pelo lado antigo, e o A, a área da imagem menor. [thoughtful] Por que vale? A área do triângulo é a base vezes a altura, dividido por dois. Se o lado fica k vezes maior, a área fica k vezes k maior, porque a base e a altura crescem juntas. [pleased, lively voice] Se a imagem pequena tem área doze, a grande tem nove vezes doze, cento e oito. E vale para todo k positivo. [thoughtful] No quadro de fronteira, a afirmação: figuras com os mesmos ângulos têm sempre a mesma forma. Dois triângulos com ângulos de trinta, sessenta e noventa graus confirmam. [engaging, energetic, conversational voice] Mas um quadrado e um retângulo comprido têm os quatro ângulos retos e não têm a mesma forma. [pleased, lively voice] A condição: a afirmação vale para triângulos. Com mais lados, os lados também precisam ser proporcionais. [upbeat, encouraging voice] Diga ou escreva quantas cópias da imagem menor cobririam uma imagem com o lado quatro vezes maior. [short pause]",
+      "cena": {
+        "clipe": "video-15-ideia",
+        "aula": 15,
+        "titulo": "A imagem do projetor na parede",
+        "duracaoEstimadaS": 109,
+        "elenco": [
+          "helena",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "feira-de-ciencias-visionario",
+        "objetos": [
+          "projetor",
+          "imagem-na-parede",
+          "copias-da-imagem",
+          "notacao-k-ao-quadrado",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "Na apresentação da feira de ciências, a Debinha projeta na parede o triângulo de um slide.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Se o lado fica três vezes maior, a luz se espalha por uma área três vezes maior?",
+            "plano": "detalhe",
+            "alvo": "imagem-na-parede"
+          },
+          {
+            "ancora": "No quadro de fronteira, a afirmação: figuras com os mesmos ângulos têm sempre a mesma forma.",
+            "plano": "medio",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "Mas um quadrado e um retângulo comprido têm os quatro ângulos retos e não têm a mesma forma.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "Diga ou escreva quantas cópias da imagem menor cobririam uma imagem com o lado quatro vezes maior.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-fronteira"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na apresentação da feira de ciências, a Debinha projeta na parede o triângulo de um slide.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Feira de ciências; Debinha ao lado do projetor, com o triângulo projetado na parede do estande. Helena à esquerda."
+          },
+          {
+            "ancora": "Na apresentação da feira de ciências, a Debinha projeta na parede o triângulo de um slide.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na apresentação da feira de ciências, a Debinha projeta na parede o triângulo de um slide.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Se o lado fica três vezes maior, a luz se espalha por uma área três vezes maior?",
+            "alvo": "imagem-na-parede",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A imagem pequena e a grande na parede, com um ponto de interrogação entre elas."
+          },
+          {
+            "ancora": "Se o lado fica três vezes maior, a luz se espalha por uma área três vezes maior?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Se o lado fica três vezes maior, a luz se espalha por uma área três vezes maior?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Ela contornou as imagens na parede e cobriu cada uma com cópias da menor.",
+            "alvo": "copias-da-imagem",
+            "mecanismo": "copiar",
+            "detalhe": "Uma imagem de lado dobrado coberta por 4 cópias da menor; outra de lado triplicado coberta por 9 cópias, em três faixas."
+          },
+          {
+            "ancora": "A conjectura: A linha é igual a k ao quadrado vezes A.",
+            "alvo": "notacao-k-ao-quadrado",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: A′ = k² · A; sob o k, “lado novo ÷ lado antigo”; sob o A, “área da imagem menor”; sob o A′, “área da imagem ampliada”."
+          },
+          {
+            "ancora": "Por que vale?",
+            "alvo": "notacao-k-ao-quadrado",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado: (k · b)(k · h) ÷ 2 = k² · (b · h ÷ 2); a base e a altura da imagem grande ganham setas de × k."
+          },
+          {
+            "ancora": "Se a imagem pequena tem área doze, a grande tem nove vezes doze, cento e oito.",
+            "alvo": "notacao-k-ao-quadrado",
+            "mecanismo": "troca-estado",
+            "detalhe": "A notação vira 3² · 12 = 108; ao lado, “k > 0”."
+          },
+          {
+            "ancora": "No quadro de fronteira, a afirmação: figuras com os mesmos ângulos têm sempre a mesma forma.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira aparece; Afirmação: “Mesmos ângulos, mesma forma.”; Casos: dois triângulos de 30°, 60° e 90°, de tamanhos diferentes, com um visto."
+          },
+          {
+            "ancora": "No quadro de fronteira, a afirmação: figuras com os mesmos ângulos têm sempre a mesma forma.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro de fronteira, a afirmação: figuras com os mesmos ângulos têm sempre a mesma forma.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Mas um quadrado e um retângulo comprido têm os quatro ângulos retos e não têm a mesma forma.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Casos, embaixo: um quadrado ao lado de um retângulo 1 × 3, os oito ângulos retos marcados, com um X."
+          },
+          {
+            "ancora": "A condição: a afirmação vale para triângulos.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Condição: “vale para triângulos; com mais lados, lados proporcionais também”."
+          },
+          {
+            "ancora": "Diga ou escreva quantas cópias da imagem menor cobririam uma imagem com o lado quatro vezes maior.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "A parede, a notação e o quadro de fronteira, parados."
+          },
+          {
+            "ancora": "Diga ou escreva quantas cópias da imagem menor cobririam uma imagem com o lado quatro vezes maior.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga ou escreva quantas cópias da imagem menor cobririam uma imagem com o lado quatro vezes maior.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de fronteira com a afirmação, os triângulos que confirmam, o quadrado e o retângulo que derrubam e a condição, parado, enquanto quem assiste conta as cópias para a razão quatro"
+      },
+      "bloco": "video-15-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na robótica, o Dedé e a Debinha montam um barco em maquete. A vela pequena tem base sete e altura quatro, área catorze. A vela grande tem a mesma forma, com tudo três vezes maior. [engaging, energetic, conversational voice] O Dedé mediu a vela grande: base vinte e um, altura doze. Vinte e um vezes doze, dividido por dois, cento e vinte e seis. A Debinha usou a razão: três ao quadrado vezes catorze, nove vezes catorze, também cento e vinte e seis. [curious] E se eu triplicar só a base, a área vira nove vezes? [reassuring, encouraging voice] Boa tentativa, Zappy. Com só a base esticada, a altura fica igual, e a área só triplica. O nove vezes pede tudo três vezes maior, a mesma forma. [curious] Qual dos dois métodos serviria para uma vela com a borda curva? [short pause] [pleased, lively voice] O Dedé precisou medir a altura nova; a Debinha, só a razão e a área pequena. A razão ao quadrado vale para qualquer figura com a mesma forma, até para uma vela de borda curva. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: ligar os lados, cobrir com cópias e a área do maior. [engaging, energetic, conversational voice] O menor tem área trinta, e o maior é ele ampliado e girado. [curious] Antes de ligar: a área do menor é trinta. Com o lado dobrado, a do maior passa de cem? [short pause] [upbeat, encouraging voice] Ligue os lados correspondentes.",
+      "cena": {
+        "clipe": "video-15-ideia-1",
+        "aula": 15,
+        "titulo": "A vela da maquete: medir de novo ou usar a razão",
+        "duracaoEstimadaS": 99,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "maquete-do-barco",
+          "vela-triangular",
+          "notacao-k-ao-quadrado",
+          "cartao-do-plano",
+          "triangulos-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "Na robótica, o Dedé e a Debinha montam um barco em maquete.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé mediu a vela grande: base vinte e um, altura doze.",
+            "plano": "comparacao",
+            "alvo": "vela-triangular"
+          },
+          {
+            "ancora": "E se eu triplicar só a base, a área vira nove vezes?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Boa tentativa, Zappy.",
+            "plano": "detalhe",
+            "alvo": "vela-triangular"
+          },
+          {
+            "ancora": "Qual dos dois métodos serviria para uma vela com a borda curva?",
+            "plano": "comparacao",
+            "alvo": "duas-estrategias"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O menor tem área trinta, e o maior é ele ampliado e girado.",
+            "plano": "conjunto",
+            "alvo": "triangulos-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na robótica, o Dedé e a Debinha montam um barco em maquete.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada de projeto; o barco em maquete com duas velas triangulares, a pequena e a grande; Dedé e Debinha diante dele. Helena à esquerda."
+          },
+          {
+            "ancora": "Na robótica, o Dedé e a Debinha montam um barco em maquete.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na robótica, o Dedé e a Debinha montam um barco em maquete.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na robótica, o Dedé e a Debinha montam um barco em maquete.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé mediu a vela grande: base vinte e um, altura doze.",
+            "alvo": "vela-triangular",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, a vela grande com a base 21 e a altura 12 medidas por uma régua; embaixo, 21 · 12 ÷ 2 = 126."
+          },
+          {
+            "ancora": "A Debinha usou a razão: três ao quadrado vezes catorze, nove vezes catorze, também cento e vinte e seis.",
+            "alvo": "notacao-k-ao-quadrado",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: k = 3; 3² · 14 = 126."
+          },
+          {
+            "ancora": "E se eu triplicar só a base, a área vira nove vezes?",
+            "alvo": "zappy",
+            "mecanismo": "mover",
+            "detalhe": "O Zappy aparece ao lado da vela pequena, puxando só a base dela."
+          },
+          {
+            "ancora": "E se eu triplicar só a base, a área vira nove vezes?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "E se eu triplicar só a base, a área vira nove vezes?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "E se eu triplicar só a base, a área vira nove vezes?",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "E se eu triplicar só a base, a área vira nove vezes?",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Boa tentativa, Zappy.",
+            "alvo": "vela-triangular",
+            "mecanismo": "comparar",
+            "detalhe": "A vela com só a base esticada: 21 · 4 ÷ 2 = 42, três vezes 14; um X sobre “× 9”."
+          },
+          {
+            "ancora": "Boa tentativa, Zappy.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Qual dos dois métodos serviria para uma vela com a borda curva?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual dos dois métodos serviria para uma vela com a borda curva?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Qual dos dois métodos serviria para uma vela com a borda curva?",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé precisou medir a altura nova; a Debinha, só a razão e a área pequena.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da medição, “precisa medir de novo”; embaixo da razão, “qualquer figura com a mesma forma”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 15; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Ligar os lados”, “Cobrir com cópias”, “Área do maior”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O menor tem área trinta, e o maior é ele ampliado e girado.",
+            "alvo": "triangulos-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o triângulo menor com “área 30” e o maior, girado, sem nenhum lado ligado."
+          },
+          {
+            "ancora": "O menor tem área trinta, e o maior é ele ampliado e girado.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de ligar: a área do menor é trinta.",
+            "alvo": "triangulos-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum lado se liga."
+          },
+          {
+            "ancora": "Antes de ligar: a área do menor é trinta. Com o lado dobrado, a do maior passa de cem?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "os dois triângulos do jogo, o menor de área trinta e o maior girado, sem nenhum lado ligado, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-15-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na aula de Matemática, o Dedé testou dois retângulos na malha. [confident, clear, unhurried voice] Dobrei o perímetro e a área quadruplicou: vale para qualquer retângulo. [engaging, energetic, conversational voice] Ele escreveu em linhas. Linha um: o retângulo dois por três tem perímetro dez e área seis. Linha dois: o retângulo quatro por seis tem perímetro vinte e área vinte e quatro. Linha três: o perímetro dobrou, e a área ficou quatro vezes maior. Linha quatro: então isso vale para todo retângulo com o perímetro dobrado. [curious] Procure um retângulo de perímetro vinte que derruba a linha quatro. [short pause] [reassuring, encouraging voice] O retângulo um por nove tem perímetro vinte e área nove, nem duas vezes a área seis. O argumento usou, sem dizer, que o retângulo novo tem a mesma forma do primeiro, com os dois lados dobrados. O perímetro dobrar não garante isso. [pleased, lively voice] O Dedé reescreveu a linha quatro: se o retângulo novo é semelhante ao primeiro, com razão dois, a área fica quatro vezes maior. [upbeat, encouraging voice] Formule com suas palavras a condição que faltava, e diga quanto a área multiplica se a razão for três. [short pause]",
+      "cena": {
+        "clipe": "video-15-conferir",
+        "aula": 15,
+        "titulo": "Prova ou contraexemplo: perímetro dobrado, área vezes quatro",
+        "duracaoEstimadaS": 78,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-ensino-medio",
+        "objetos": [
+          "retangulos-na-malha",
+          "prova-em-linhas"
+        ],
+        "planos": [
+          {
+            "ancora": "Na aula de Matemática, o Dedé testou dois retângulos na malha.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: se o retângulo novo é semelhante ao primeiro, com razão dois, a área fica quatro vezes maior.",
+            "plano": "conjunto",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "Formule com suas palavras a condição que faltava, e diga quanto a área multiplica se a razão for três.",
+            "plano": "medio",
+            "alvo": "prova-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na aula de Matemática, o Dedé testou dois retângulos na malha.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do Ensino Médio; Dedé de uniforme à carteira com uma folha de malha quadriculada; Debinha ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "Na aula de Matemática, o Dedé testou dois retângulos na malha.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na aula de Matemática, o Dedé testou dois retângulos na malha.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na aula de Matemática, o Dedé testou dois retângulos na malha.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Dobrei o perímetro e a área quadruplicou: vale para qualquer retângulo.",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Dobrei o perímetro e a área quadruplicou: vale para qualquer retângulo.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Dobrei o perímetro e a área quadruplicou: vale para qualquer retângulo.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Prova em linhas numeradas, uma de cada vez: 1. “2 × 3: perímetro 10, área 6.” 2. “4 × 6: perímetro 20, área 24.” 3. “Perímetro × 2, área × 4.” 4. “Vale para todo retângulo com o perímetro dobrado.”"
+          },
+          {
+            "ancora": "Procure um retângulo de perímetro vinte que derruba a linha quatro.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Procure um retângulo de perímetro vinte que derruba a linha quatro.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Procure um retângulo de perímetro vinte que derruba a linha quatro.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O retângulo um por nove tem perímetro vinte e área nove, nem duas vezes a área seis.",
+            "alvo": "retangulos-na-malha",
+            "mecanismo": "comparar",
+            "detalhe": "Na malha, o retângulo 1 × 9 ao lado do 4 × 6, com “área 9” e “área 24”."
+          },
+          {
+            "ancora": "O argumento usou, sem dizer, que o retângulo novo tem a mesma forma do primeiro, com os dois lados dobrados.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado da linha 4, o rótulo “supôs: os dois lados × 2”."
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: se o retângulo novo é semelhante ao primeiro, com razão dois, a área fica quatro vezes maior.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Dedé risca a linha 4 e escreve: “Se for semelhante, com razão 2: área × 4.”; Debinha confere."
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: se o retângulo novo é semelhante ao primeiro, com razão dois, a área fica quatro vezes maior.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: se o retângulo novo é semelhante ao primeiro, com razão dois, a área fica quatro vezes maior.",
+            "alvo": "dede-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: se o retângulo novo é semelhante ao primeiro, com razão dois, a área fica quatro vezes maior.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Formule com suas palavras a condição que faltava, e diga quanto a área multiplica se a razão for três.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Formule com suas palavras a condição que faltava, e diga quanto a área multiplica se a razão for três.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Formule com suas palavras a condição que faltava, e diga quanto a área multiplica se a razão for três.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a prova do Dedé com a linha quatro reescrita, enquanto quem assiste enuncia a condição que faltava"
+      },
+      "bloco": "video-15-conferir"
+    }
+  ]
+}

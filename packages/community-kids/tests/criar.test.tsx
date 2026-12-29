@@ -70,10 +70,13 @@ const criar = (faixa: AgeBand, props: Partial<ComponentProps<typeof Criar>> = {}
 const amarelos = () => [...document.querySelectorAll('.kz-botao--seguir')]
 
 describe('as palavras', () => {
-  test('a fala da Faísca cita as quatro escolhas com as mesmas palavras', () => {
+  test('a fala da Faísca cita cada escolha com a palavra dela', () => {
     const fala = kidsPageCopy('faisca').create
     for (const id of ORDEM)
-      expect([id, fala.includes(FERRAMENTA[id].faisca.toLowerCase())]).toEqual([id, true])
+      expect([
+        id,
+        fala.includes(FERRAMENTA[id].faisca.titulo.toLowerCase().split(' ').pop()!),
+      ]).toEqual([id, true])
   })
 
   test('o Ouvir lê a página até o Explorador e nunca o nome de uma criação', () => {
@@ -84,6 +87,8 @@ describe('as palavras', () => {
       'Desenhar',
       'Montar',
       'Nova ideia',
+      'Fazer música',
+      'Computador',
       'Minhas criações',
     ])
     expect(falaDoCriar('Frase.', abertas, 'explorador', false)[2]).toBe(
@@ -122,13 +127,26 @@ describe('as palavras', () => {
 describe('as escolhas da faixa', () => {
   const ferramenta = (id: (typeof ORDEM)[number], mais: Partial<KidsCreativeTool> = {}) =>
     ({ id, state: 'available', owned: true, ...mais }) as KidsCreativeTool
+  const AS_DUAS = ['sonora:abre', 'meu-computador:abre']
   const ler = (faixa: AgeBand, tools: KidsCreativeTool[]) =>
-    escolhasDoCriar(tools, faixa, (qual) => qual).map(({ id, estado }) => `${id}:${estado}`)
+    escolhasDoCriar(tools, faixa, (qual) => qual)
+      .map(({ id, estado }) => `${id}:${estado}`)
+      .filter((escolha) => !AS_DUAS.includes(escolha))
 
   test('a Faísca começa pelo desenho; as outras, pelo Estúdio', () => {
     const todas = ORDEM.map((id) => ferramenta(id))
     expect(ler('faisca', todas)[0]).toBe('pinta:abre')
     expect(ler('explorador', todas)[0]).toBe('estudio-completo:abre')
+  })
+
+  test('o Sonora e o Meu Computador vêm no fim e abrem para todo perfil com faixa', () => {
+    for (const faixa of AGE_BANDS)
+      expect(
+        escolhasDoCriar([ferramenta('pinta', { state: 'not-included' })], faixa, String)
+          .slice(-2)
+          .map(({ id, estado }) => `${id}:${estado}`),
+      ).toEqual(AS_DUAS)
+    expect(escolhasDoCriar([], null, String)).toEqual([])
   })
 
   test('fora do acesso some no Construtor e no Inventor; de outra faixa só do Arquiteto em diante', () => {
@@ -196,7 +214,7 @@ describe('a página', () => {
 
   test('primeira vez: o convite de cada faixa, sem Continuar', () => {
     const convite: Partial<Record<AgeBand, RegExp>> = {
-      faisca: /Escolha uma das quatro e faça a primeira!/,
+      faisca: /Escolha uma e faça a primeira!/,
       explorador: /Suas criações vão ficar aqui/,
       inventor: /aparecem aqui assim que você guardar a primeira/,
       arquiteto: /Ainda não há criações guardadas/,
@@ -403,13 +421,16 @@ describe('por ferramenta', () => {
       partes: [
         parte(),
         parte({ id: 'pensa' as never, itens: [{ id: 'q', nome: 'O sapo', capa: null }] }),
+        parte({ id: 'sonora' as never, itens: [{ id: 's', nome: 'Festa', capa: null }] }),
       ],
       planos: [{ id: 'p', nome: 'Gato', feitas: 2, total: 5 }],
     })
     const href = (name: string | RegExp) => screen.getByRole('link', { name }).getAttribute('href')
     expect(href(/Meu desenho/)).toBe('/pinta?desenho=a')
     expect(href(/O sapo/)).toBe('/pensa?quadro=q')
-    expect(href('Abrir galeria')).toBe('/pinta')
+    expect(href(/Festa/)).toBe('/sonora?musica=s')
+    const portas = screen.getAllByRole('link', { name: 'Abrir galeria' })
+    expect(portas.map((porta) => porta.getAttribute('href'))).toEqual(['/pinta', '/sonora'])
     expect(href('Abrir minhas ideias')).toBe('/pensa')
     expect(href('Abrir meus planos')).toBe('/pensa?modo=planos')
     expect(href(/Gato/)).toBe('/pensa?plano=p')

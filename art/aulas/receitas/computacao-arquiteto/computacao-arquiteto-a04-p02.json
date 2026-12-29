@@ -1,0 +1,409 @@
+{
+  "versao": 1,
+  "cenario": "aberta-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-arquiteto",
+      "x": 1678,
+      "y": 263,
+      "escala": 1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aberta-04-2-00",
+      "id": "aberta-04-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A Debinha quer ir de casa até o cinema",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Ela desenhou cada lugar como um ponto",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-04-2-01",
+      "id": "aberta-04-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Ela desenhou cada lugar como um ponto",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-04-2-02",
+      "id": "aberta-04-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "da casa saem linhas para o terminal, para a praça e para a padaria,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o terminal e a praça também se ligam ao cinema.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-04-2-03",
+      "id": "aberta-04-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o terminal e a praça também se ligam ao cinema.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a praça também",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-04-2-04",
+      "id": "aberta-04-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a praça também",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Uma rua vale nos dois sentidos,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-04-2-05",
+      "id": "aberta-04-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Uma rua vale nos dois sentidos,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "se chama grafo.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-04-2-06",
+      "id": "aberta-04-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "se chama grafo.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quantos lugares estão a um trecho da casa?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-04-2-07",
+      "id": "aberta-04-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quantos lugares estão a um trecho da casa?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Três: terminal, praça e padaria.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-04-2-08",
+      "id": "aberta-04-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Três: terminal, praça e padaria.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Se a rua entre a praça e o cinema fechar,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-04-2-09",
+      "id": "aberta-04-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Se a rua entre a praça e o cinema fechar,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Sim, pelo terminal.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-04-2-10",
+      "id": "aberta-04-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Sim, pelo terminal.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Veja o mapa",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-04-2-11",
+      "id": "aberta-04-2-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Veja o mapa",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "consigo chegar a D",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-04-2-12",
+      "id": "aberta-04-2-12",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "consigo chegar a D",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "mudo uma ligação",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-04-2-13",
+      "id": "aberta-04-2-13",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "mudo uma ligação",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Vou desenhar uma ligação e simular o caminho",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-04-2-14",
+      "id": "aberta-04-2-14",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Vou desenhar uma ligação e simular o caminho",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Se a praça fechar",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-04-2-15",
+      "id": "aberta-04-2-15",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Se a praça fechar",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-04-2-16",
+      "id": "aberta-04-2-16",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aberta-04-2-01",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Ela desenhou cada lugar como um ponto",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quantos lugares estão a um trecho da casa? Mostre com os dedos.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Se a rua entre a praça e o cinema fechar, ela ainda chega em dois trechos? Por onde, e por que a padaria não ajuda?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Pontos e ligações",
+      "ilustracao": "aberta-04-2-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

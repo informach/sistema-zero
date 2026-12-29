@@ -1,11 +1,11 @@
 import { type ActivityAttemptCard, isOpenAttemptState } from '@sistemazero/core/activity-attempts'
 import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
-import type { CreativeToolId } from '@sistemazero/core/journey'
 import { type HomeEvidence, kidsHomeState } from '@sistemazero/core/kids-platform'
 import { itemHref, mainTrack, nextItem } from './band-tracks'
 import { fromTrack } from './course-return'
 import { type CourseStateInput, courseState, pickContinueCourse } from './course-state'
+import type { FerramentaComCriacoes } from './ferramentas-do-criar'
 
 export interface HomeCourse extends CourseStateInput {
   title: string
@@ -25,10 +25,10 @@ export interface HomeCreation extends HomeAction {
   kind: 'creation'
   updatedAt: string
   /** A ferramenta onde a criação mora (o selo da miniatura na Faísca). */
-  tool?: CreativeToolId
-  /** O id da criação na conta (Estúdio, Pinta, Molda): a chave dos selos do Meu acervo. */
+  tool?: FerramentaComCriacoes
+  /** O id da criação na conta (Estúdio, Pinta, Molda, Sonora): a chave dos selos do Meu acervo. */
   itemId?: string
-  /** O tamanho guardado na conta, em bytes (Estúdio, Pinta, Molda; o Pensa não tem). */
+  /** O tamanho guardado na conta, em bytes (o Pensa não tem). */
   bytes?: number
 }
 export interface HomeCreationRead {

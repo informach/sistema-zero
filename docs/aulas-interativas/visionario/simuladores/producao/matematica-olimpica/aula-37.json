@@ -1,0 +1,327 @@
+{
+  "aula": 37,
+  "titulo": "Semanas, meses e intervalos de tempo",
+  "manifesto": "cursos/matematica-olimpica/37-calendario.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha marcou no celular a data do Enem: faltam cem dias, e hoje é sábado. O Dedé quer saber em que dia da semana cai a prova. [engaging, energetic, conversational voice] Eles contaram casos: daqui a sete dias é sábado; daqui a catorze, sábado de novo; daqui a vinte e um, também. A conjectura do Dedé: andar um múltiplo de sete dias não muda o dia da semana. [confident, clear, unhurried voice] Para escrever isso, ele dividiu o número de dias por sete: n é igual a sete vezes q, mais r, com r de zero a seis. O q conta as semanas inteiras, e o r é o que sobra. [thoughtful] Por que vale sempre: cada semana inteira volta ao mesmo dia, então as q semanas não mudam nada. Só os r dias que sobram andam no calendário. Vale para qualquer número inteiro de dias, de zero para cima. [curious] Cem dividido por sete dá catorze semanas e sobram dois dias. Em que dia da semana cai a prova? [short pause] [pleased, lively voice] Sábado mais dois dias: segunda-feira. No relógio é igual, com sessenta no lugar de sete. A hora cheia divide o intervalo em antes e depois dela. [thoughtful] No quadro de fronteira, a Debinha pôs outra frase: todo mês tem quatro semanas, então o mesmo dia no mês seguinte cai no mesmo dia da semana. Fevereiro de um ano comum, com vinte e oito dias, confirma. Março, com trinta e um, derruba: sobram três dias. A condição que salva é o mês ter um múltiplo de sete dias. [upbeat, encouraging voice] Explique com suas palavras: por que trinta e um dias mudam o dia da semana, e vinte e oito não mudam? [short pause]",
+      "cena": {
+        "clipe": "video-37-ideia",
+        "aula": 37,
+        "titulo": "Semanas inteiras não mudam o dia",
+        "duracaoEstimadaS": 118,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-ensino-medio",
+        "objetos": [
+          "calendario-de-simulados",
+          "celular",
+          "formula-com-legenda",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha marcou no celular a data do Enem: faltam cem dias, e hoje é sábado.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Eles contaram casos: daqui a sete dias é sábado; daqui a catorze, sábado de novo; daqui a vinte e um, também.",
+            "plano": "detalhe",
+            "alvo": "calendario-de-simulados"
+          },
+          {
+            "ancora": "Explique com suas palavras: por que trinta e um dias mudam o dia da semana, e vinte e oito não mudam?",
+            "plano": "conjunto",
+            "alvo": "quadro-de-fronteira"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha marcou no celular a data do Enem: faltam cem dias, e hoje é sábado.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do Ensino Médio; no mural, o calendário de simulados; no celular da Debinha, a contagem “faltam 100 dias”. Dedé ao lado da carteira. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha marcou no celular a data do Enem: faltam cem dias, e hoje é sábado.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha marcou no celular a data do Enem: faltam cem dias, e hoje é sábado.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha marcou no celular a data do Enem: faltam cem dias, e hoje é sábado.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Eles contaram casos: daqui a sete dias é sábado; daqui a catorze, sábado de novo; daqui a vinte e um, também.",
+            "alvo": "calendario-de-simulados",
+            "mecanismo": "trajeto",
+            "detalhe": "O calendário com setas +7, +14 e +21 saindo do sábado de hoje e caindo sempre num sábado."
+          },
+          {
+            "ancora": "Eles contaram casos: daqui a sete dias é sábado; daqui a catorze, sábado de novo; daqui a vinte e um, também.",
+            "alvo": "dede-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Para escrever isso, ele dividiu o número de dias por sete: n é igual a sete vezes q, mais r, com r de zero a seis.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo do calendário: n = 7q + r, 0 ≤ r ≤ 6; a legenda: n = dias que faltam; q = semanas inteiras; r = dias que sobram."
+          },
+          {
+            "ancora": "Para escrever isso, ele dividiu o número de dias por sete: n é igual a sete vezes q, mais r, com r de zero a seis.",
+            "alvo": "dede-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Por que vale sempre: cada semana inteira volta ao mesmo dia, então as q semanas não mudam nada.",
+            "alvo": "notacao",
+            "mecanismo": "separar-juntar",
+            "detalhe": "As q semanas viram um bloco cinza que volta ao sábado; só os r dias andam, em amarelo."
+          },
+          {
+            "ancora": "Cem dividido por sete dá catorze semanas e sobram dois dias.",
+            "alvo": "notacao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "100 = 7 × 14 + 2; o sábado com duas casas amarelas à frente, sem nome."
+          },
+          {
+            "ancora": "Cem dividido por sete dá catorze semanas e sobram dois dias. Em que dia da semana cai a prova?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Cem dividido por sete dá catorze semanas e sobram dois dias.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Cem dividido por sete dá catorze semanas e sobram dois dias.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Sábado mais dois dias: segunda-feira.",
+            "alvo": "notacao",
+            "mecanismo": "analogia",
+            "detalhe": "A casa da segunda-feira acende. Ao lado, um relógio: 60 no lugar do 7 e uma linha do tempo cortada na hora cheia, “antes” e “depois”."
+          },
+          {
+            "ancora": "Sábado mais dois dias: segunda-feira.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No quadro de fronteira, a Debinha pôs outra frase: todo mês tem quatro semanas, então o mesmo dia no mês seguinte cai no mesmo dia da semana.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de fronteira. Afirmação: “Um mês depois, o mesmo dia da semana.” Casos: fevereiro comum, 28 = 7 × 4 (confirma); março, 31 = 7 × 4 + 3 (derruba, com contorno laranja); dois dias da mesma semana (nem testa). Condição: “o mês tem múltiplo de 7 dias”."
+          },
+          {
+            "ancora": "No quadro de fronteira, a Debinha pôs outra frase: todo mês tem quatro semanas, então o mesmo dia no mês seguinte cai no mesmo dia da semana.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "No quadro de fronteira, a Debinha pôs outra frase: todo mês tem quatro semanas, então o mesmo dia no mês seguinte cai no mesmo dia da semana.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Explique com suas palavras: por que trinta e um dias mudam o dia da semana, e vinte e oito não mudam?",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Volta à sala com o calendário e o quadro de fronteira completos, parados."
+          },
+          {
+            "ancora": "Explique com suas palavras: por que trinta e um dias mudam o dia da semana, e vinte e oito não mudam?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique com suas palavras: por que trinta e um dias mudam o dia da semana, e vinte e oito não mudam?",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique com suas palavras: por que trinta e um dias mudam o dia da semana, e vinte e oito não mudam?",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o calendário com as semanas inteiras marcadas e o quadro de fronteira completo, parados, enquanto quem assiste explica por que trinta e um dias mudam o dia da semana"
+      },
+      "bloco": "video-37-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O ônibus da excursão sai às dezesseis e trinta e oito, e a viagem leva duzentos e trinta minutos. O Dedé e a Debinha querem a hora da chegada. [engaging, energetic, conversational voice] A Debinha desenhou a linha do tempo. Até a hora cheia falta sessenta menos os minutos do relógio: vinte e dois minutos até as dezessete. Sobram duzentos e oito, que são três horas e vinte e oito. [confident, clear, unhurried voice] O Dedé passou tudo para minutos do dia: dezesseis vezes sessenta, mais trinta e oito. Somou a viagem e dividiu por sessenta: o quociente é a hora e o resto são os minutos, vinte horas e vinte e oito. [curious] Os dois chegaram às vinte horas e vinte e oito. O que cada método mostra que o outro não mostra? [short pause] [pleased, lively voice] A linha da Debinha mostra onde a hora vira. O método do Dedé não precisa de desenho e serve para qualquer duração, até as que passam da meia-noite, porque o dia tem vinte e quatro vezes sessenta minutos. Para saber o que passa da hora cheia, conte o pedaço até a hora cheia e tire esse pedaço da duração inteira. [upbeat, encouraging voice] Agora é a sua vez. O plano tem dois passos: primeiro, até as vinte e uma horas; depois, o que passa das vinte e uma horas. [engaging, energetic, conversational voice] O campeonato começa às vinte horas e quarenta e oito minutos e dura cento e quarenta e quatro minutos. [curious] Faça a sua aposta: o campeonato passa das vinte e uma horas por mais de duas horas? [short pause] [upbeat, encouraging voice] Marque os intervalos na linha do tempo.",
+      "cena": {
+        "clipe": "video-37-aplicar",
+        "aula": 37,
+        "titulo": "A linha do tempo ou os minutos do dia",
+        "duracaoEstimadaS": 112,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "quarto-do-dede-visionario",
+        "objetos": [
+          "notebook",
+          "linha-do-tempo",
+          "formula-com-legenda",
+          "cartao-do-plano",
+          "cartao-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "O ônibus da excursão sai às dezesseis e trinta e oito, e a viagem leva duzentos e trinta minutos.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha desenhou a linha do tempo.",
+            "plano": "comparacao",
+            "alvo": "metodo-da-debinha"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O campeonato começa às vinte horas e quarenta e oito minutos e dura cento e quarenta e quatro minutos.",
+            "plano": "conjunto",
+            "alvo": "linha-do-tempo-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O ônibus da excursão sai às dezesseis e trinta e oito, e a viagem leva duzentos e trinta minutos.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; no notebook, o aviso da excursão: saída 16h38, viagem de 230 min. Debinha ao lado da escrivaninha. Helena à esquerda."
+          },
+          {
+            "ancora": "O ônibus da excursão sai às dezesseis e trinta e oito, e a viagem leva duzentos e trinta minutos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O ônibus da excursão sai às dezesseis e trinta e oito, e a viagem leva duzentos e trinta minutos.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O ônibus da excursão sai às dezesseis e trinta e oito, e a viagem leva duzentos e trinta minutos.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha desenhou a linha do tempo.",
+            "alvo": "metodo-da-debinha",
+            "mecanismo": "trajeto",
+            "detalhe": "Metade esquerda: uma linha do tempo de 16h38, cortada às 17h; o pedaço de 22 min antes, e depois blocos de 1 h e um de 28 min até 20h28."
+          },
+          {
+            "ancora": "O Dedé passou tudo para minutos do dia: dezesseis vezes sessenta, mais trinta e oito.",
+            "alvo": "metodo-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Metade direita, mesma altura, a mesma saída 16h38: t = 60h + m = 998; 998 + 230 = 1 228; 1 228 = 60 × 20 + 28 → 20h28; a legenda: h = hora, m = minutos, t = minutos do dia."
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha da Debinha mostra onde a hora vira.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da Debinha, o rótulo “Mostra onde a hora vira”; embaixo do Dedé, “Vale para qualquer duração”, com 1 440 = 24 × 60 em pequeno."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 37; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Até as 21h”, “O que passa das 21h”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O campeonato começa às vinte horas e quarenta e oito minutos e dura cento e quarenta e quatro minutos.",
+            "alvo": "linha-do-tempo-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a linha do tempo de 20h48 com doze pedaços de 12 min e a linha das 21h ainda apagada."
+          },
+          {
+            "ancora": "O campeonato começa às vinte horas e quarenta e oito minutos e dura cento e quarenta e quatro minutos.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Faça a sua aposta: o campeonato passa das vinte e uma horas por mais de duas horas?",
+            "alvo": "linha-do-tempo-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O marcador fica no começo."
+          },
+          {
+            "ancora": "Faça a sua aposta: o campeonato passa das vinte e uma horas por mais de duas horas?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a linha do tempo do campeonato com a linha das vinte e uma horas apagada e o cartão do plano ao lado, parados: a aposta fica com quem assiste"
+      },
+      "bloco": "video-37-aplicar"
+    }
+  ]
+}

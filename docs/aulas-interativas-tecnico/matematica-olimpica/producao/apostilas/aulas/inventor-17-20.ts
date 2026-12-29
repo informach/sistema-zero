@@ -570,7 +570,7 @@ export const aulas: AulaDoAluno[] = [
     jogo: ['basico', 'O número dobrou e ganhou três'],
   },
   {
-    titulo: 'Média, mediana e conclusões sustentadas pelos dados',
+    titulo: 'Média ou mediana?',
     assunto: 'Média e mediana',
     ideia:
       'A **mediana** é o valor do meio, com tudo em ordem. A **média** é a soma repartida igualmente. Um valor exagerado puxa a média, mas quase não mexe na mediana.',

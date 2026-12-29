@@ -1,4 +1,4 @@
-# Aula 1 · Contar, comparar e transformar quantidades
+# Aula 1 · Como formar o maior número?
 
 Formar o maior número com três cartões pondo o maior na casa que vale mais e justificar, pelo valor de cada casa, por que nenhuma outra ordem ganha. · Faça você: Forme o maior número. Siga o plano: comece pela centena. Aposta antes de começar: Com 0, 4 e 8, o maior número vai passar de 800? Depois, outro caso: Agora sem registro: forme o maior número com estes cartões. · Plano do jogo: Maior na centena · Depois a dezena · Ler o número · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
@@ -24,7 +24,7 @@ Duração estimada: 126 s (pela fala, com as pausas) · Elenco: Helena, Dedé In
 | 12 | “Repare no que cada casa vale: oitocentos e sessenta e um é oito vezes cem, mais seis vezes dez, mais um.” | detalhe | Embaixo do 861 aparece 8 × 100 + 6 × 10 + 1, e cada parcela ganha o nome da casa: centenas, dezenas, unidades. | só a voz da Helena | número | notação com significado |
 | 13 | “Agora troque o oito e o seis de lugar: seiscentos e oitenta e um.” | comparacao | Lado a lado, na mesma escala: 861 e 681; embaixo das centenas, uma barra de 800 e uma de 600; embaixo das dezenas, duas barras curtas de 60 e 80. | só a voz da Helena | os dois números | comparar |
 | 14 | “Por isso a regra vale para quaisquer cartas: uma centena a mais vale mais do que tudo o que cabe nas duas casas de trás, que chegam no máximo a noventa e nove.” | detalhe | A barra de 100 aparece ao lado de uma barra de 99, um pouco mais baixa; a área Teste ganha um contorno verde. | só a voz da Helena | os dois números | nomear a ideia |
-| 15 | “Escolha três cartas quaisquer, monte o maior número e explique em voz alta por que nenhuma troca melhora.” | conjunto | Volta ao quadro de investigação completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 15 | “Olhe as cartas oito, um e seis. Como formar o maior número?” | conjunto | O quadro mostra só as três cartas soltas, 8, 1 e 6. Depois da pausa, o Dedé forma 861. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
 **Voz do Zappy:** “É tipo jogo novo, quando eu pulo o tutorial e vou testando?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -34,7 +34,7 @@ Duração estimada: 126 s (pela fala, com as pausas) · Elenco: Helena, Dedé In
 
 ## Clipe video-1-ideia-1 · A tabela e a regra
 
-Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `clube-de-programacao` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-escola`, Debinha Inventor `debinha-inventor-escola`
+Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `clube-de-programacao` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-escola`, Debinha Inventor `debinha-inventor-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 3 | “A Debinha foi casa por casa: o nove na centena, porque é a casa que vale mais.” | comparacao | Na metade direita, na mesma altura, três casas tracejadas da Debinha; o 9 entra na centena; o 2 e o 6 ficam fora, esperando. | só a voz da Helena | tabela do Dedé | mostrar a estratégia 2 |
 | 4 | “Sessenta e dois ou vinte e seis: qual das duas cartas vai na dezena?” | comparacao | Nada se mexe; a casa das dezenas pulsa. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
 | 5 | “O seis.” | comparacao | O 6 entra na dezena e o 2 na unidade; 962 aparece embaixo das casas; na tabela do Dedé, a última linha, 962, ganha contorno. | só a voz da Helena | tabela do Dedé | nomear a ideia |
-| 6 | “O que cada estratégia mostra que a outra não mostra?” | comparacao | As duas metades paradas, lado a lado. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | comparar estratégias |
+| 6 | “Os dois chegaram ao mesmo número. O que cada estratégia mostra que a outra não mostra?” | comparacao | As duas metades paradas, lado a lado. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | comparar estratégias |
 | 7 | “A tabela do Dedé mostra que não sobrou nenhum candidato, porque olhou todos.” | comparacao | Embaixo da tabela, o rótulo “Olhou todos”; embaixo das casas, “Explica o porquê”; atrás da tabela, uma tabela-fantasma muito comprida desce além do quadro. | só a voz da Helena | as duas estratégias | comparar estratégias |
 | 8 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 1; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Maior na centena”, “Depois a dezena”, “Ler o número”. | Helena `apresentar` (curiosa) | palco | ponte |
 | 9 | “As cartas são zero, quatro e oito.” | conjunto | Visual do jogo: três casas vazias e os cartões 4, 0 e 8 fora delas, aparecendo quando nomeados. | Helena `apontar-d` (atencao) | casas vazias | apresentar o caso |
@@ -55,7 +55,7 @@ Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-1-conferir · Olho no raciocínio: setenta e cinco contra oito
 
-Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-esporte`, Debinha Inventor `debinha-inventor-esporte`
+Duração estimada: 80 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-esporte`, Debinha Inventor `debinha-inventor-esporte`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 5 | “Comparando casa por casa, da esquerda para a direita: os dois têm nove inteiros, e nos décimos o Dedé tem sete e a Debinha tem oito.” | detalhe | Uma seta compara os dois 9, iguais, e depois o 7 e o 8; os centésimos ficam apagados. | só a voz da Helena | centésimos | comparar casa por casa |
 | 6 | “E, numa corrida, o menor tempo vence.” | conjunto | O balão do Dedé some; ele olha o placar e sorri; a Debinha bate a mão na dele. | Helena `apresentar` (satisfeita); Dedé `comemorar`; Debinha `surpresa` | placar | mostrar o resultado |
 | 7 | “É a mesma ideia das cartas: a casa da esquerda decide, e as de trás só desempatam.” | medio | Helena de frente; atrás dela, o placar com os dois tempos alinhados. | Helena `apresentar` (satisfeita) | placar | nomear a ideia |
-| 8 | “Explique em voz alta, como se fosse para o Dedé, por que nove vírgula setenta e cinco é menor que nove vírgula oito.” | medio | A cena parada no placar, com os dois tempos alinhados pela vírgula. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 8 | “Como você explicaria ao Dedé por que nove vírgula setenta e cinco é menor que nove vírgula oito?” | medio | A cena parada no placar, com os dois tempos alinhados pela vírgula. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “Perdi: setenta e cinco é maior que oito, então meu tempo foi maior.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

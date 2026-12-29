@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/31-probabilidade.roteiro.md)
 
 ## Clipe video-31-ideia · Casos com a mesma chance
 
-Duração estimada: 99 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, Débora `debora-trabalho`
+Duração estimada: 98 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, Débora `debora-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ Duração estimada: 99 s (pela fala, com as pausas) · Elenco: Helena, Débora �
 | 6 | “Três caminhos: contar setores e dizer um em quatro; comparar o pedaço da volta que o setor ocupa; ou ver qual prêmio vale mais.” | detalhe | Na área Caminhos, três cartões: “Contar setores: 1 em 4”, “Comparar o pedaço da volta”, “Ver o prêmio que vale mais”. | só a voz da Helena | situação | mostrar os caminhos |
 | 7 | “Qual caminho responde à pergunta, e por quê?” | detalhe | Os três cartões parados; a área Razão vazia, tracejada. **pausa de 3 s** | Helena `escuta` (curiosa); Débora `pensar` | tudo | escolher o caminho |
 | 8 | “Comparar o pedaço da volta: o setor grande ocupa metade, então a chance é um meio.” | detalhe | O cartão “Comparar o pedaço da volta” ganha contorno; na área Razão: “setores de tamanhos diferentes não têm a mesma chance”; o “1 em 4” fica riscado. | Helena `apresentar` (satisfeita); Débora `repouso` | cartões | dar a razão |
-| 9 | “Diga em voz alta a chance de sair uma nota de produto na pasta da Débora, e a condição que a conta usa.” | medio | Volta ao quadro completo, parado, com a pasta ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
+| 9 | “Identifique a chance de sair uma nota de produto na pasta da Débora, e a condição que a conta usa.” | medio | Volta ao quadro completo, parado, com a pasta ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão com a roleta, os três caminhos e a razão dos setores de tamanhos diferentes, parado, enquanto quem assiste calcula a chance de sair uma nota de produto.
 
@@ -26,7 +26,7 @@ Duração estimada: 99 s (pela fala, com as pausas) · Elenco: Helena, Débora �
 
 ## Clipe video-31-ideia-1 · A caixinha que muda
 
-Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
+Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, André, D
 
 ## Clipe video-31-conferir · Conferir a solução: a segunda chance que não mudou
 
-Duração estimada: 97 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
+Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ Duração estimada: 97 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 5 | “A linha três.” | detalhe | Ao lado da linha 3, a caixa atualizada: 6 disjuntores, 1 etiqueta vermelha; o segundo 2/7 ganha contorno e o rótulo “a caixa mudou”. | Helena `apresentar` (atencao); André `pensar`; Débora `repouso` | linhas 1, 2 e 4 | explicar sem julgar e nomear a condição |
 | 6 | “Dois sétimos vezes um sexto dá dois quarenta e dois avos, um vinte e um avos.” | detalhe | Embaixo: 2/7 × 1/6 = 2/42 = 1/21; ao lado, “chance, não garantia”. | só a voz da Helena | linhas | refazer e dizer o limite |
 | 7 | “O André reescreveu a linha três: dois sétimos vezes um sexto, com a caixa atualizada depois da primeira retirada.” | conjunto | André risca a linha 3 e escreve “2/7 × 1/6 = 2/42 = 1/21 (a caixa mudou)”; Débora confere. | Helena `apresentar` (satisfeita); André `apontar-d`; Débora `repouso` | caixa | reescrever com a condição |
-| 8 | “Diga em voz alta como fica a conta se o André devolver o primeiro disjuntor antes de pegar o segundo.” | medio | A solução reescrita parada, com a caixa ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 8 | “Identifique como fica a conta se o André devolver o primeiro disjuntor antes de pegar o segundo.” | medio | A solução reescrita parada, com a caixa ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Voz do André:** “Cada disjuntor tem dois em sete de chance de defeito; multiplico e pronto.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

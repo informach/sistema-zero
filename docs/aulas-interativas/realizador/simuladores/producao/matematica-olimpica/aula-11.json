@@ -1,0 +1,533 @@
+{
+  "aula": 11,
+  "titulo": "Compor sem perder a geometria",
+  "manifesto": "cursos/matematica-olimpica/11-composicao-de-figuras.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Um cliente leva ao André a planta de uma cozinha em L: o retângulo de cinco metros por seis, menos um canto de dois por dois, onde fica a área de serviço. Quantos metros quadrados de piso? [confident, clear, unhurried voice] Se faz tempo que você não mede área: um metro quadrado é um quadrado de um metro de lado, e a área conta quantos cabem. No retângulo, são fileiras iguais: base vezes altura, A igual a b vezes h. [curious] Quantos metros quadrados tem o retângulo todo, antes de tirar o canto? [short pause] [confident, clear, unhurried voice] Trinta. Primeiro a área do retângulo todo, depois tire a área do pedaço: dois por dois, quatro. Sobram vinte e seis metros quadrados de piso. [thoughtful] Por que vale: o pedaço sai inteiro, e a área do todo é a soma das áreas das partes. A condição: as partes não se sobrepõem, não há buraco escondido e as medidas têm a mesma unidade. [engaging, energetic, conversational voice] No quadro de decisão, a Débora vai pintar uma parede de três metros por cinco, com uma janela de um por dois. Os caminhos: a parede toda menos a janela; tirar um mais dois da área da parede; ou comprar a lata maior para garantir. [curious] Qual caminho dá a área a pintar? [short pause] [pleased, lively voice] A parede toda menos a janela: a janela é um retângulo de um por dois, que sai inteiro. Somar um mais dois mede lados, não superfície; a lata maior é decisão de compra, que vem depois da conta. [upbeat, encouraging voice] Identifique a área de um piso de quatro por sete metros, sem um canto de dois por dois. [short pause] Compare o todo com as partes.",
+      "cena": {
+        "clipe": "video-11-ideia",
+        "aula": 11,
+        "titulo": "O piso da cozinha em L",
+        "duracaoEstimadaS": 119,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "planta-da-cozinha",
+          "malha-de-metros",
+          "notacao-area",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "Um cliente leva ao André a planta de uma cozinha em L: o retângulo de cinco metros por seis, menos um canto de dois por dois, onde fica a área de serviço.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Se faz tempo que você não mede área: um metro quadrado é um quadrado de um metro de lado, e a área conta quantos cabem.",
+            "plano": "detalhe",
+            "alvo": "malha-de-metros"
+          },
+          {
+            "ancora": "Identifique a área de um piso de quatro por sete metros, sem um canto de dois por dois.",
+            "plano": "conjunto",
+            "alvo": "notacao-area"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Um cliente leva ao André a planta de uma cozinha em L: o retângulo de cinco metros por seis, menos um canto de dois por dois, onde fica a área de serviço.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; André de uniforme no balcão com a planta: retângulo 5 m × 6 m com um canto de 2 m × 2 m tracejado. Helena à esquerda."
+          },
+          {
+            "ancora": "Um cliente leva ao André a planta de uma cozinha em L: o retângulo de cinco metros por seis, menos um canto de dois por dois, onde fica a área de serviço.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Um cliente leva ao André a planta de uma cozinha em L: o retângulo de cinco metros por seis, menos um canto de dois por dois, onde fica a área de serviço.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Se faz tempo que você não mede área: um metro quadrado é um quadrado de um metro de lado, e a área conta quantos cabem.",
+            "alvo": "malha-de-metros",
+            "mecanismo": "contar",
+            "detalhe": "A planta ganha a malha de quadrados de 1 m; uma fileira de 6 acende; embaixo: A = b · h, com “base” e “altura” sob as letras, e a unidade “m²”."
+          },
+          {
+            "ancora": "Se faz tempo que você não mede área: um metro quadrado é um quadrado de um metro de lado, e a área conta quantos cabem.",
+            "alvo": "andre",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Quantos metros quadrados tem o retângulo todo, antes de tirar o canto?",
+            "alvo": "malha-de-metros",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O retângulo inteiro acende; o canto ainda está no lugar."
+          },
+          {
+            "ancora": "Quantos metros quadrados tem o retângulo todo, antes de tirar o canto?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantos metros quadrados tem o retângulo todo, antes de tirar o canto?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Trinta.",
+            "alvo": "planta-da-cozinha",
+            "mecanismo": "separar-juntar",
+            "detalhe": "O canto de 2 × 2 se separa da planta; embaixo: 5 · 6 − 2 · 2 = 30 − 4 = 26 m²."
+          },
+          {
+            "ancora": "Por que vale: o pedaço sai inteiro, e a área do todo é a soma das áreas das partes.",
+            "alvo": "notacao-area",
+            "mecanismo": "contorno",
+            "detalhe": "O canto volta e sai de novo; a etiqueta “sem sobrepor, mesma unidade”."
+          },
+          {
+            "ancora": "No quadro de decisão, a Débora vai pintar uma parede de três metros por cinco, com uma janela de um por dois.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de decisão. Situação: “Parede 3 m × 5 m, janela 1 m × 2 m”. Caminhos: “Parede menos a janela”, “Tirar 1 + 2”, “Comprar a lata maior”."
+          },
+          {
+            "ancora": "No quadro de decisão, a Débora vai pintar uma parede de três metros por cinco, com uma janela de um por dois.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro de decisão, a Débora vai pintar uma parede de três metros por cinco, com uma janela de um por dois.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Qual caminho dá a área a pintar?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três caminhos parados, sem marca."
+          },
+          {
+            "ancora": "Qual caminho dá a área a pintar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho dá a área a pintar?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A parede toda menos a janela: a janela é um retângulo de um por dois, que sai inteiro.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Em Razão: “a janela sai inteira: 1 · 2”; “Tirar 1 + 2” com a etiqueta “soma lados”; “a lata maior” com “outra pergunta”."
+          },
+          {
+            "ancora": "Identifique a área de um piso de quatro por sete metros, sem um canto de dois por dois.",
+            "alvo": "notacao-area",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Volta ao balcão com a cozinha em L, a conta e o quadro, parados."
+          },
+          {
+            "ancora": "Identifique a área de um piso de quatro por sete metros, sem um canto de dois por dois.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique a área de um piso de quatro por sete metros, sem um canto de dois por dois.",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a cozinha em L com a malha de metros, a área do todo menos a do canto e o quadro de decisão com a razão, parados, enquanto quem assiste calcula o piso de quatro por sete sem um canto de dois por dois"
+      },
+      "bloco": "video-11-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Débora vai trocar o piso da sala do apartamento novo, em L: oito metros por cinco, sem um canto de três por dois. O André veio ajudar a medir. [engaging, energetic, conversational voice] O André corta o L em dois retângulos, como faz na obra: um de cinco por cinco e outro de três por três. Vinte e cinco mais nove, trinta e quatro metros quadrados. A Débora completa o retângulo de fora e tira o canto: oito por cinco, quarenta, menos três por dois, seis. Também trinta e quatro. [curious] E se o pedaço que sai ficasse no meio da sala, como um pilar? Qual dos dois jeitos continua simples? [short pause] [pleased, lively voice] Cortar em partes funciona e mostra cada pedaço, mas com o pilar no meio o corte vira quatro retângulos. Tirar o que falta continua igual: o todo menos o pedaço, esteja onde estiver. Os dois se apoiam na mesma ideia: recortar não muda a área de cada parte: o todo é a soma das partes. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: área toda, tirar o pedaço e o que sobra. [engaging, energetic, conversational voice] O retângulo tem seis linhas de nove quadradinhos, e um pedaço de duas linhas de quatro no canto. [curious] Antes de contar, aposte: o pedaço de duas linhas de quatro cobre quantos quadradinhos? [short pause] [upbeat, encouraging voice] Teste sua previsão na atividade.",
+      "cena": {
+        "clipe": "video-11-ideia-1",
+        "aula": 11,
+        "titulo": "Cortar em partes ou tirar o que falta",
+        "duracaoEstimadaS": 97,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "apartamento-da-debora",
+        "objetos": [
+          "planta-da-sala",
+          "duas-partes",
+          "todo-menos-pedaco",
+          "cartao-do-plano",
+          "malha-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "A Débora vai trocar o piso da sala do apartamento novo, em L: oito metros por cinco, sem um canto de três por dois.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O André corta o L em dois retângulos, como faz na obra: um de cinco por cinco e outro de três por três.",
+            "plano": "comparacao",
+            "alvo": "duas-partes"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O retângulo tem seis linhas de nove quadradinhos, e um pedaço de duas linhas de quatro no canto.",
+            "plano": "conjunto",
+            "alvo": "malha-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Débora vai trocar o piso da sala do apartamento novo, em L: oito metros por cinco, sem um canto de três por dois.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Apartamento da Débora; ela com a planta da sala: 8 m × 5 m sem um canto de 3 m × 2 m; André com a trena. Helena à esquerda."
+          },
+          {
+            "ancora": "A Débora vai trocar o piso da sala do apartamento novo, em L: oito metros por cinco, sem um canto de três por dois.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Débora vai trocar o piso da sala do apartamento novo, em L: oito metros por cinco, sem um canto de três por dois.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Débora vai trocar o piso da sala do apartamento novo, em L: oito metros por cinco, sem um canto de três por dois.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O André corta o L em dois retângulos, como faz na obra: um de cinco por cinco e outro de três por três.",
+            "alvo": "duas-partes",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Metade esquerda: o L cortado numa linha vertical em 5 × 5 e 3 × 3; embaixo, 25 + 9 = 34 m²."
+          },
+          {
+            "ancora": "A Débora completa o retângulo de fora e tira o canto: oito por cinco, quarenta, menos três por dois, seis.",
+            "alvo": "todo-menos-pedaco",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Metade direita, a mesma sala: o retângulo 8 × 5 completo, com o canto 3 × 2 tracejado saindo; embaixo, 40 − 6 = 34 m²."
+          },
+          {
+            "ancora": "E se o pedaço que sai ficasse no meio da sala, como um pilar?",
+            "alvo": "dois-metodos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; o canto muda para o meio da sala, com um ponto de interrogação."
+          },
+          {
+            "ancora": "E se o pedaço que sai ficasse no meio da sala, como um pilar? Qual dos dois jeitos continua simples?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se o pedaço que sai ficasse no meio da sala, como um pilar?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se o pedaço que sai ficasse no meio da sala, como um pilar?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Cortar em partes funciona e mostra cada pedaço, mas com o pilar no meio o corte vira quatro retângulos.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, o rótulo “Mostra cada parte”; embaixo da direita, “O todo menos o pedaço, onde ele estiver”."
+          },
+          {
+            "ancora": "Cortar em partes funciona e mostra cada pedaço, mas com o pilar no meio o corte vira quatro retângulos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Cortar em partes funciona e mostra cada pedaço, mas com o pilar no meio o corte vira quatro retângulos.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Cortar em partes funciona e mostra cada pedaço, mas com o pilar no meio o corte vira quatro retângulos.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 11; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Área toda”, “Tirar o pedaço”, “O que sobra”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O retângulo tem seis linhas de nove quadradinhos, e um pedaço de duas linhas de quatro no canto.",
+            "alvo": "malha-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a malha 6 por 9 com o contorno, e o pedaço de 2 linhas de 4 no canto de cima, à direita."
+          },
+          {
+            "ancora": "O retângulo tem seis linhas de nove quadradinhos, e um pedaço de duas linhas de quatro no canto.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de contar, aposte: o pedaço de duas linhas de quatro cobre quantos quadradinhos?",
+            "alvo": "malha-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum quadradinho é contado; o pedaço continua no lugar."
+          },
+          {
+            "ancora": "Antes de contar, aposte: o pedaço de duas linhas de quatro cobre quantos quadradinhos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a malha do jogo de seis linhas de nove quadradinhos com o pedaço de duas linhas de quatro no canto, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-11-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O André vai cercar com tela a horta do quintal do prédio: um retângulo de quatro metros por seis. O síndico pediu um canto de dois por dois para a caixa de compostagem, fora da horta. [confident, clear, unhurried voice] Tirei um canto da horta, então compro menos metros de tela. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: a horta tem quatro por seis metros. Dois: sem o canto de dois por dois, a área cai de vinte e quatro para vinte metros quadrados. Três: tirou área, tirou contorno, então a tela diminui. Quatro: compro menos tela que antes. [curious] Siga a borda da horta antes e depois do canto e procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] A linha três. Antes, a borda mede quatro mais seis mais quatro mais seis, vinte metros. Ao tirar o canto, dois lados de dois metros saem e outros dois de dois metros entram, dobrando para dentro: a borda continua vinte. A linha três usou, sem dizer, que área e contorno andam juntos. [confident, clear, unhurried voice] Área e contorno são medidas diferentes: a área conta os quadrados de dentro, o contorno mede a borda. Tirar um canto diminui a área e não muda o contorno; tirar um pedaço do meio de um lado pode até aumentá-lo. [pleased, lively voice] O André reescreveu as linhas três e quatro: tirar o canto deixa a área em vinte metros quadrados, mas o contorno continua vinte metros; a tela é a mesma. [upbeat, encouraging voice] Identifique um recorte que diminui a área da horta e aumenta o contorno. [short pause] Confira se a condição vale.",
+      "cena": {
+        "clipe": "video-11-conferir",
+        "aula": 11,
+        "titulo": "Conferir a solução: a tela da horta",
+        "duracaoEstimadaS": 110,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "apartamento-do-andre",
+        "objetos": [
+          "quintal-com-horta",
+          "contorno-da-horta",
+          "solucao-em-linhas"
+        ],
+        "planos": [
+          {
+            "ancora": "O André vai cercar com tela a horta do quintal do prédio: um retângulo de quatro metros por seis.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O André reescreveu as linhas três e quatro: tirar o canto deixa a área em vinte metros quadrados, mas o contorno continua vinte metros; a tela é a mesma.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Identifique um recorte que diminui a área da horta e aumenta o contorno.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O André vai cercar com tela a horta do quintal do prédio: um retângulo de quatro metros por seis.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto e sala do André; ele com o desenho do quintal: retângulo 4 m × 6 m e o canto 2 m × 2 m marcado; Débora ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "O André vai cercar com tela a horta do quintal do prédio: um retângulo de quatro metros por seis.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O André vai cercar com tela a horta do quintal do prédio: um retângulo de quatro metros por seis.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O André vai cercar com tela a horta do quintal do prédio: um retângulo de quatro metros por seis.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Tirei um canto da horta, então compro menos metros de tela.",
+            "alvo": "andre",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Tirei um canto da horta, então compro menos metros de tela.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Tirei um canto da horta, então compro menos metros de tela.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “Horta 4 m × 6 m.” 2. “Área: 24 − 4 = 20 m².” 3. “Menos área, menos contorno.” 4. “Menos tela.”"
+          },
+          {
+            "ancora": "Siga a borda da horta antes e depois do canto e procure a linha que não se sustenta.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas e o desenho parados."
+          },
+          {
+            "ancora": "Siga a borda da horta antes e depois do canto e procure a linha que não se sustenta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Siga a borda da horta antes e depois do canto e procure a linha que não se sustenta.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Siga a borda da horta antes e depois do canto e procure a linha que não se sustenta.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "contorno-da-horta",
+            "mecanismo": "contorno",
+            "detalhe": "O contorno da horta se percorre: 4 + 6 + 4 + 6 = 20; ao tirar o canto, os dois lados de fora somem e os dois de dentro acendem; o contador fica em 20; a linha 3 ganha contorno."
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Área e contorno são medidas diferentes: a área conta os quadrados de dentro, o contorno mede a borda.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo, a etiqueta “área: dentro; contorno: borda”."
+          },
+          {
+            "ancora": "O André reescreveu as linhas três e quatro: tirar o canto deixa a área em vinte metros quadrados, mas o contorno continua vinte metros; a tela é a mesma.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "André risca as linhas 3 e 4 e escreve “Contorno: continua 20 m; a mesma tela.”; Débora confere."
+          },
+          {
+            "ancora": "O André reescreveu as linhas três e quatro: tirar o canto deixa a área em vinte metros quadrados, mas o contorno continua vinte metros; a tela é a mesma.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O André reescreveu as linhas três e quatro: tirar o canto deixa a área em vinte metros quadrados, mas o contorno continua vinte metros; a tela é a mesma.",
+            "alvo": "andre",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O André reescreveu as linhas três e quatro: tirar o canto deixa a área em vinte metros quadrados, mas o contorno continua vinte metros; a tela é a mesma.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique um recorte que diminui a área da horta e aumenta o contorno.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A solução reescrita parada, com o quintal antes e depois embaixo."
+          },
+          {
+            "ancora": "Identifique um recorte que diminui a área da horta e aumenta o contorno.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique um recorte que diminui a área da horta e aumenta o contorno.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Identifique um recorte que diminui a área da horta e aumenta o contorno.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução do André com a linha três reescrita e o quintal antes e depois do canto, com o contorno vinte nos dois, parada, enquanto quem assiste propõe um recorte que diminui a área e aumenta o contorno"
+      },
+      "bloco": "video-11-conferir"
+    }
+  ]
+}

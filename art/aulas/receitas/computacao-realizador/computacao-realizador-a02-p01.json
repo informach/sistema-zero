@@ -1,0 +1,368 @@
+{
+  "versao": 1,
+  "cenario": "oficina-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "debora",
+      "x": 1678,
+      "y": 263,
+      "escala": 1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "oficina-02-1-00",
+      "id": "oficina-02-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "a discussão foi parar no grupo dos moradores.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-02-1-01",
+      "id": "oficina-02-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a discussão foi parar no grupo dos moradores.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a portaria vai organizar melhor as reservas.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-02-1-02",
+      "id": "oficina-02-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a portaria vai organizar melhor as reservas.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Organizar melhor é uma regra que o porteiro consegue seguir",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-02-1-03",
+      "id": "oficina-02-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Organizar melhor é uma regra que o porteiro consegue seguir",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Não é.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-02-1-04",
+      "id": "oficina-02-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Não é.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "que dado entra, o que a regra decide e o que sai para cada pessoa,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-02-1-05",
+      "id": "oficina-02-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "que dado entra, o que a regra decide e o que sai para cada pessoa,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o que a regra decide",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "oficina-02-1-06",
+      "id": "oficina-02-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o que a regra decide",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "o que sai para",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "oficina-02-1-07",
+      "id": "oficina-02-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o que sai para",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Se a regra fosse dar o salão para quem precisa mais,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-02-1-08",
+      "id": "oficina-02-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Se a regra fosse dar o salão para quem precisa mais,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na oficina, a regra de reserva precisa dar uma resposta a cada pedido.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "oficina-02-1-09",
+      "id": "oficina-02-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na oficina, a regra de reserva precisa dar uma resposta a cada pedido.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "oficina-02-1-03",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Organizar melhor é uma regra que o porteiro consegue seguir",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Não é.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debora"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-02-1-05",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "que dado entra, o que a regra decide e o que sai para cada pessoa,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o que a regra decide",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debora"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-02-1-06",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "o que a regra decide",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "o que sai para",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debora"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oficina-02-1-07",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "o que sai para",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Se a regra fosse dar o salão para quem precisa mais,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debora"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "a portaria vai organizar melhor as reservas.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Se a regra fosse dar o salão para quem precisa mais,",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Organizar melhor é uma regra que o porteiro consegue seguir e alguém consegue conferir? Pense na resposta.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Se a regra fosse dar o salão para quem precisa mais, que dado o porteiro teria para decidir?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "De uma intenção a uma regra",
+      "ilustracao": "oficina-02-1-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

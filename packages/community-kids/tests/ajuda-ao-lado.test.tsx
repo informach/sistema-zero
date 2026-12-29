@@ -177,8 +177,8 @@ test('sem a lista, os passos continuam; sem o assunto, dá para tentar de novo',
   await screen.findByText('Fica na barra.')
 })
 
-test('as quatro ferramentas têm três passos em todas as faixas com coluna', () => {
-  for (const ferramenta of ['estudio', 'pinta', 'molda', 'pensa'] as const)
+test('as cinco ferramentas têm três passos em todas as faixas com coluna', () => {
+  for (const ferramenta of ['estudio', 'pinta', 'molda', 'pensa', 'sonora'] as const)
     for (const faixa of ['explorador', 'construtor', 'realizador'] as const) {
       abrir(ferramenta, faixa)
       expect([ferramenta, faixa, passosDe().length]).toEqual([ferramenta, faixa, 3])
@@ -190,4 +190,13 @@ test('sem lugar marcado pela ferramenta, a coluna abre ao lado dela inteira', ()
   abrir('estudio', 'explorador', false)
   const painel = screen.getByRole('complementary', { name: 'Me ajuda' })
   expect(painel.closest('.kz-com-painel > .kz-lugar-do-painel') !== null).toBe(true)
+})
+
+test('o leitor dos assuntos vem com o assunto, e não com a ferramenta', async () => {
+  // Ele traz o player de vídeo e o catálogo das aulas: na abertura, atrasa todas as ferramentas.
+  const fonte = await Bun.file(
+    new URL('../../member-shell/src/components/creator/ajuda-ao-lado.tsx', import.meta.url),
+  ).text()
+  expect(fonte).toContain("import('../help-tutorial-view')")
+  expect(fonte).not.toContain("from '../help-tutorial-view'")
 })

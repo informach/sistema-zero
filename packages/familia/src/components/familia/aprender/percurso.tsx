@@ -417,7 +417,7 @@ function OndeParei({
     <Cartao
       id="percurso-onde-parei"
       titulo="Onde parei"
-      apoio="Suas anotações nas aulas, para retomar sem depender da memória"
+      apoio="Releia suas anotações e volte à aula quando quiser"
     >
       {!linhas ? (
         <NaoDeuParaLer>As anotações continuam guardadas.</NaoDeuParaLer>
@@ -520,7 +520,9 @@ function Conquistas({ conquistas }: { conquistas: Read<readonly ConquistaDoPercu
       {conquistas.state !== 'ok' ? (
         <NaoDeuParaLer />
       ) : conquistas.value.length === 0 ? (
-        <p className="text-muted-foreground">As conquistas aparecem aqui quando chegarem.</p>
+        <p className="text-muted-foreground">
+          Aqui você poderá rever as conquistas que desbloquear ao estudar.
+        </p>
       ) : (
         <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(100%,9rem),1fr))] gap-3 p-0">
           {conquistas.value.map((conquista) => (

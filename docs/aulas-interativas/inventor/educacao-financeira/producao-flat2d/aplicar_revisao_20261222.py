@@ -38,7 +38,7 @@ P = {}
 P['a01-p01'] = dict(
     objective='Reconhecer o dinheiro como uma medida comum para comparar e somar preços, proteger a reserva antes de escolher e somar valores com centavos.',
     voiceTags=['[warmly]', '[upbeat, welcoming voice]', '[confident, clear, unhurried voice]', '[curious]'],
-    script='''Oi, eu sou a Helena. Neste curso, a gente vai pensar com números em coisas que já são suas: a mesada, o lanche da cantina, uma compra pela internet e o caixa do clube. Comigo está o Zappy. Eu dou o palpite, e você confere a conta! Combinado, Zappy! Você vai prever antes de calcular, comparar opções pelo total e explicar por que a conta fecha. Primeiro você assiste, e depois é você quem testa no Faça você. Vamos começar?
+    script='''Oi, eu sou a Helena. Neste curso, a gente vai pensar com números em situações que vamos simular juntos. Tem lanche, compra pela internet e até o caixa de um clube. Comigo está o Zappy. Eu dou o palpite, e você confere a conta! Combinado, Zappy! Você vai prever antes de calcular, comparar opções pelo total e explicar por que a conta fecha. Primeiro você assiste, e depois é você quem testa no Faça você. Vamos começar?
 
 O clube de criação da escola resolveu lançar um fanzine, uma revista feita à mão. Na papelaria, Dedé teve uma ideia ousada: pagar o papel com uma ilustração dele. Será que o dono aceitou? Ele achou o desenho bonito, mas explicou que precisava de dinheiro para pagar quem fornece o papel. É para isso que o dinheiro existe: em vez de procurar alguém que queira exatamente o que você tem, todo mundo aceita a mesma medida, o real, e aí dá para comparar e somar qualquer preço.
 
@@ -52,12 +52,14 @@ Ainda falta a encadernação, e há duas opções: espiral, por dezoito reais, o
 P['a01-p02'] = dict(
     title='O que já está na conta hoje?',
     objective='Acompanhar um Pix como dinheiro que muda de conta, calcular o saldo do dia e separar dele o limite, que é crédito, e o que está agendado.',
-    voiceTags=['[curious]', '[thoughtful]', '[upbeat, encouraging voice]'],
+    voiceTags=['[curious]', '[thoughtful]', '[upbeat, encouraging voice]', '[upbeat, encouraging voice]'],
     script='''Sabe quando o celular avisa que o Pix caiu e parece que o dinheiro chegou voando? Ele só mudou de conta. Debinha tinha quarenta reais na conta digital dela. A avó mandou um Pix de trinta, e esses trinta saíram da conta da avó e entraram na dela. Depois, Debinha pagou dezoito no débito, na cantina. Quarenta mais trinta dão setenta, e tirando dezoito ficam cinquenta e dois. O celular só leva as ordens; quem anota cada movimento é o banco, e o que ficou na conta é o saldo de hoje.
 
 Só que o aplicativo mostra mais um número: limite, cem reais. Aposto que dá para gastar cento e cinquenta e dois! Dá para somar esse limite ao saldo? Não dá, porque esse dinheiro não é de Debinha. É um valor que o banco aceita emprestar, e o que for usado vira uma conta para pagar depois. Isso é crédito. E um pagamento agendado para amanhã também não sai do saldo de hoje: ele está no plano, mas o dinheiro ainda não se mexeu.
 
-Agora o extrato do clube: começou o dia com cinquenta, entrou um Pix de noventa, saiu um débito de sessenta e cinco, aparece um limite de cem e tem uma cobrança de vinte marcada para amanhã. Antes de calcular, dá um palpite: o saldo de hoje passa de cem reais?''',
+Agora o extrato do clube: começou o dia com cinquenta, entrou um Pix de noventa, saiu um débito de sessenta e cinco, aparece um limite de cem e tem uma cobrança de vinte marcada para amanhã. Antes de calcular, dá um palpite: o saldo de hoje passa de cem reais?
+
+Monte uma tiragem do fanzine sem tocar na reserva. Depois, confira o saldo do clube.''',
     resolvedExample='Uma conta tinha R$ 20, recebeu R$ 35 por Pix e pagou R$ 12 no débito: o saldo de hoje é R$ 43. O limite de R$ 50 do cartão fica fora, porque é crédito, e a conta de R$ 10 agendada para sexta só sai na sexta.',
     takeaway='Saldo é o que já está na conta hoje; limite é crédito e agendado ainda não saiu.',
 )
@@ -76,12 +78,14 @@ Agora imagine que uma turma vizinha oferece um cabo emprestado, e a gravação c
 
 P['a02-p02'] = dict(
     objective='Calcular o resultado de um mês com as entradas e saídas do mesmo período, somar o saldo inicial para achar o saldo final e deixar fora o dinheiro prometido para depois.',
-    voiceTags=['[upbeat, welcoming voice]', '[confident, clear, unhurried voice]', '[curious]'],
+    voiceTags=['[upbeat, welcoming voice]', '[confident, clear, unhurried voice]', '[curious]', '[upbeat, encouraging voice]'],
     script='''Dedé resolveu descobrir para onde vai a mesada. Ele começou março com quinze reais guardados. No mês, entraram cinquenta de mesada e vinte de um trabalho de fim de semana, ajudando a tia na feira. Saíram vinte e cinco em lanches e doze na recarga do celular. E a tia já prometeu mais vinte para abril.
 
 Então ele separa o que é de março. Entradas: cinquenta mais vinte, setenta. Saídas: vinte e cinco mais doze, trinta e sete. Setenta menos trinta e sete dão trinta e três, e esse é o resultado do mês, o quanto março acrescentou. Só que o mês não começou do zero: com os quinze que já estavam lá, o saldo final de março é quarenta e oito. Já soma os vinte da tia, que é dinheiro certo! Calma, Zappy: e os vinte prometidos entram nessa conta? Ainda não, porque são de abril e nem chegaram.
 
-Agora o caixa do clube: abril começou com trinta reais, entraram cento e quarenta, saíram oitenta e cinco de materiais e vinte e cinco de transporte, e o patrocínio de maio já foi prometido. Qual foi o resultado de abril, e com quanto o caixa termina o mês?''',
+Agora o caixa do clube: abril começou com trinta reais, entraram cento e quarenta, saíram oitenta e cinco de materiais e vinte e cinco de transporte, e o patrocínio de maio já foi prometido. Qual foi o resultado de abril, e com quanto o caixa termina o mês?
+
+Primeiro, separe o que impede a gravação do que pode esperar. Depois, organize o caixa de abril.''',
     resolvedExample='Junho começou com R$ 10. Entraram R$ 60 e saíram R$ 45: o resultado do mês é R$ 15, e o saldo final é R$ 25. Os R$ 30 prometidos para julho ficam fora de junho.',
     takeaway='Resultado do mês é entradas menos saídas do mesmo período; saldo final é o saldo inicial mais esse resultado.',
 )
@@ -100,12 +104,14 @@ Só que tem uma letrinha embaixo do preço: a loja A cobra seis reais de entrega
 
 P['a03-p02'] = dict(
     objective='Calcular quanto falta para uma meta, prever o prazo com aportes iguais e comparar dois ajustes quando um aporte muda.',
-    voiceTags=['[upbeat, welcoming voice]', '[confident, clear, unhurried voice]', '[curious]'],
+    voiceTags=['[upbeat, welcoming voice]', '[confident, clear, unhurried voice]', '[curious]', '[upbeat, encouraging voice]'],
     script='''Dedé quer um fone de ouvido de cento e cinco reais e já tem trinta guardados. Antes de contar semanas, ele descobre quanto falta: de trinta até cento e cinco, setenta e cinco. Cada depósito do plano se chama aporte, e o plano dele é um aporte de quinze por semana, então setenta e cinco divididos por quinze dão cinco semanas. Aqui o dinheiro parado não rende nada: tudo o que cresce vem dos aportes.
 
 Só que, na terceira semana, ele gastou parte da mesada com o presente de aniversário de um amigo e só conseguiu guardar cinco. Valeu a pena, o presente do meu amigo vinha primeiro. Os saldos seguintes ficam todos dez reais para trás, e no fim da quinta semana faltam dez. Como fechar essa diferença? Dá para resolver de dois jeitos: esperar uma sexta semana ou reforçar dois aportes com cinco a mais. Os dois funcionam, e a escolha depende de quando ele quer o fone.
 
-Agora a meta do clube: um equipamento de duzentos e dez reais. O clube já tem sessenta e planeja guardar trinta por semana, mas, na terceira semana, só vai conseguir guardar dez. No fim da quinta semana, a meta fecha?''',
+Agora a meta do clube: um equipamento de duzentos e dez reais. O clube já tem sessenta e planeja guardar trinta por semana, mas, na terceira semana, só vai conseguir guardar dez. No fim da quinta semana, a meta fecha?
+
+Compare os pedidos de adesivos com a entrega. Depois, acompanhe a meta semana a semana.''',
     resolvedExample='Meta de R$ 100, com R$ 40 guardados e aportes de R$ 20 por semana: faltam R$ 60, que fecham em três semanas. Se a segunda semana tiver só R$ 10, faltam R$ 10 no fim: dá para esperar mais uma semana ou reforçar um aporte.',
     takeaway='Primeiro o que falta; depois quantos aportes. Se um aporte muda, todos os saldos seguintes mudam.',
 )
@@ -124,12 +130,14 @@ Repare que a fração, o decimal e a porcentagem continuam iguais se a verba mud
 
 P['a04-p02'] = dict(
     objective='Calcular um aumento e um desconto percentuais seguidos e explicar que a segunda porcentagem usa o preço novo como base.',
-    voiceTags=['[curious]', '[engaging, energetic, conversational voice]', '[thoughtful]'],
+    voiceTags=['[curious]', '[engaging, energetic, conversational voice]', '[thoughtful]', '[upbeat, encouraging voice]'],
     script='''Um fone custava cem reais e subiu dez por cento. Dez por cento de cem são dez, e o fone foi para cento e dez. Semanas depois, a loja anunciou dez por cento de desconto. Subiu dez, desceu dez: o preço volta para cem?
 
 Volta para cem, um desconto cancela o aumento! Não volta, Zappy, porque o desconto é calculado sobre o preço que está na etiqueta agora, cento e dez, e não sobre os cem do começo. Dez por cento de cento e dez são onze, e o fone fica por noventa e nove. A porcentagem é a mesma, mas a base mudou, e por isso o valor em reais também mudou. Antes de calcular uma porcentagem, então, vale perguntar: por cento de quê?
 
-Agora uma mesa de duzentos reais ficou vinte por cento mais cara e, na semana seguinte, ganhou vinte por cento de desconto. As duas taxas parecem se cancelar. O preço final volta a duzentos, fica acima ou fica abaixo?''',
+Agora uma mesa de duzentos reais ficou vinte por cento mais cara e, na semana seguinte, ganhou vinte por cento de desconto. As duas taxas parecem se cancelar. O preço final volta a duzentos, fica acima ou fica abaixo?
+
+Comece pela verba do som. Depois, acompanhe cada mudança no preço da mesa.''',
     resolvedExample='Um jogo de R$ 50 subiu 10% e foi a R$ 55. Depois, 10% de desconto sobre R$ 55 tiram R$ 5,50: o preço final é R$ 49,50, abaixo dos R$ 50 do começo.',
     takeaway='Cada porcentagem tem a sua base: o segundo desconto sai da etiqueta nova.',
 )
@@ -148,12 +156,14 @@ Agora, antes de fazer a conta inteira, um palpite: nos três meses, os juros pas
 
 P['a05-p02'] = dict(
     objective='Comparar juros simples e compostos período a período e explicar que, nos compostos, os juros de antes entram na base do período seguinte.',
-    voiceTags=['[curious]', '[engaging, energetic, conversational voice]', '[thoughtful]'],
+    voiceTags=['[curious]', '[engaging, energetic, conversational voice]', '[thoughtful]', '[upbeat, encouraging voice]'],
     script='''Sabe a bola de neve que desce o morro e vai ficando maior? Ela cresce porque a neve nova gruda em tudo o que ela já juntou. Com os juros pode acontecer a mesma coisa.
 
 Imagine quinhentos reais a dez por cento por período. No primeiro período, dez por cento de quinhentos são cinquenta, e o total vai a quinhentos e cinquenta. E no segundo período, os dois caminhos somam o mesmo valor? Não, e é aí que eles se separam. Nos juros simples, a conta volta aos quinhentos do começo: mais cinquenta, e o total chega a seiscentos. Nos juros compostos, a base passa a ser os quinhentos e cinquenta, juros de antes incluídos: dez por cento disso são cinquenta e cinco, e o total chega a seiscentos e cinco. Esses cinco a mais são juros sobre juros.
 
-E isso vale para os dois lados: numa dívida que fica parada, os juros de antes também passam a ter juros. Agora dois caminhos começam com duzentos reais, a dez por cento por período, por dois períodos, um com juros simples e o outro com juros compostos. Eles terminam iguais? Se não, de quanto é a diferença e de onde ela vem?''',
+E isso vale para os dois lados: numa dívida que fica parada, os juros de antes também passam a ter juros. Agora dois caminhos começam com duzentos reais, a dez por cento por período, por dois períodos, um com juros simples e o outro com juros compostos. Eles terminam iguais? Se não, de quanto é a diferença e de onde ela vem?
+
+Calcule os juros do empréstimo. Depois, compare os dois caminhos de crescimento.''',
     resolvedExample='R$ 1.000 a 10% por período, em dois períodos: nos simples, 1.100 e depois 1.200; nos compostos, 1.100 e depois 1.210. Os R$ 10 a mais são 10% dos R$ 100 de juros do primeiro período.',
     takeaway='Nos juros compostos, os juros de antes entram na base: é a bola de neve, que também faz uma dívida crescer.',
     optionalActivity=dict(
@@ -181,12 +191,14 @@ Agora é com você: antes de calcular, dá um palpite. Dos noventa e cinco da pr
 
 P['a06-p02'] = dict(
     objective='Comparar um aumento de renda com um aumento de preço, reconhecer a perda de poder de compra e distinguir o preço de uma cesta da inflação medida por um índice.',
-    voiceTags=['[curious]', '[engaging, energetic, conversational voice]', '[thoughtful]'],
+    voiceTags=['[curious]', '[engaging, energetic, conversational voice]', '[thoughtful]', '[upbeat, encouraging voice]'],
     script='''A mesada de Dedé subiu dez por cento, de cinquenta para cinquenta e cinco reais. Dez por cento a mais, finalmente uma mesada de respeito! A festa durou até ele ver que o lanche da cantina subiu de cinco para seis. Antes, cinquenta reais pagavam dez lanches. E agora, com cinquenta e cinco?
 
 Agora pagam nove, e ainda sobra um real. Ele tem mais reais na mão, mas compra menos lanches: o dinheiro dele perdeu poder de compra. Quando muitos preços sobem ao longo do tempo, isso tem um nome: inflação. E ela não é medida por um produto só. Um índice de preços, como o IPCA, acompanha uma cesta grande de produtos e serviços, por isso o lanche de Dedé sozinho não mede a inflação, e cada família pode sentir uma alta diferente da média.
 
-Agora a cesta de compras de uma família: antes, duzentos reais pagavam tudo. O orçamento cresceu cinco por cento, e a mesma cesta ficou dez por cento mais cara. Com o orçamento novo, dá para repetir a mesma compra?''',
+Agora a cesta de compras de uma família: antes, duzentos reais pagavam tudo. O orçamento cresceu cinco por cento, e a mesma cesta ficou dez por cento mais cara. Com o orçamento novo, dá para repetir a mesma compra?
+
+Separe as partes da prestação. Depois, compare o novo orçamento com o preço da cesta.''',
     resolvedExample='Uma verba de R$ 80 subiu 5% e foi a R$ 84; o kit que ela comprava subiu 10% e foi a R$ 88. Faltam R$ 4: a verba cresceu em reais, mas compra menos desse kit.',
     takeaway='Ter mais reais não basta: compare com quanto os preços subiram. A inflação é medida por um índice de muitos preços.',
 )
@@ -205,12 +217,14 @@ Agora um boletim de exemplo: a meta da Selic foi de nove para onze por cento ao 
 
 P['a07-p02'] = dict(
     objective='Explicar que o PIB soma os bens e serviços finais produzidos num lugar e num período, sem contar duas vezes nem incluir revendas, e discutir o que esse total não mostra.',
-    voiceTags=['[upbeat, welcoming voice]', '[engaging, energetic, conversational voice]', '[curious]'],
+    voiceTags=['[upbeat, welcoming voice]', '[engaging, energetic, conversational voice]', '[curious]', '[upbeat, encouraging voice]'],
     script='''Numa cidade de exemplo, a fábrica vendeu trinta reais de tecido para uma costureira, que fez camisetas e vendeu todas por cem. Um cabeleireiro fez vinte reais de cortes, e alguém revendeu uma bicicleta usada por quarenta. Se a gente quiser medir o que essa cidade produziu, soma tudo isso?
 
 Não, porque o tecido já está dentro das camisetas: o preço delas já pagou o tecido, e somar de novo seria contar duas vezes. A bicicleta usada também fica de fora, porque foi produzida em outro ano; revender não cria nada novo. Entram as camisetas, que chegam prontas para quem vai usar, e o serviço do cabeleireiro: cem mais vinte, cento e vinte. Somar o valor de tudo o que foi produzido de novo num lugar, durante um período, dá o PIB, o Produto Interno Bruto.
 
-Agora outra cidade: sessenta reais de farinha viraram pães vendidos por cento e cinquenta, houve noventa reais de consertos e um celular usado foi revendido por oitenta. Quanto essa cidade produziu? E esse total, sozinho, conta como vive cada pessoa de lá?''',
+Agora outra cidade: sessenta reais de farinha viraram pães vendidos por cento e cinquenta, houve noventa reais de consertos e um celular usado foi revendido por oitenta. Quanto essa cidade produziu? E esse total, sozinho, conta como vive cada pessoa de lá?
+
+Volte ao boletim e identifique cada indicador. Depois, monte o total da cidade.''',
     resolvedExample='Madeira de R$ 40 vira mesas vendidas por R$ 150; há R$ 30 de aulas de música e a revenda de um sofá usado por R$ 60. O PIB do exemplo é R$ 180: as mesas e as aulas.',
     takeaway='O PIB soma o que foi produzido de novo, sem contar duas vezes; um total não mostra como as pessoas vivem.',
 )
@@ -231,12 +245,14 @@ Então, antes de separar o que veio da própria Debinha, dá um palpite: o saldo
 P['a08-p02'] = dict(
     title='Três riscos, três perguntas',
     objective='Reconhecer os riscos de liquidez, de mercado e de crédito por três perguntas e comparar opções pela data em que o dinheiro é necessário.',
-    voiceTags=['[upbeat, welcoming voice]', '[engaging, energetic, conversational voice]', '[thoughtful]'],
+    voiceTags=['[upbeat, welcoming voice]', '[engaging, energetic, conversational voice]', '[thoughtful]', '[upbeat, encouraging voice]'],
     script='''Dedé precisa de cem reais para o ingresso do festival, no sábado, e pensa onde deixar esse dinheiro até lá. Um amigo promete devolver com cinco a mais, só que esse amigo é famoso por esquecer. Outra ideia é comprar figurinhas raras e revender na sexta, se o preço não cair. E tem uma caixinha que rende um pouco, mas só abre no fim do mês. Aposto nas figurinhas raras, figurinha rara sempre valoriza! Qual dessas ideias te deixa mais tranquilo?
 
 Cada ideia esconde uma pergunta. A caixinha: o dinheiro chega a tempo? Conseguir usar o dinheiro na hora em que precisa, sem perder valor, se chama liquidez. As figurinhas: e se o preço cair justo quando ele precisar vender? Isso é risco de mercado. O amigo: e se quem deve não pagar? Isso é risco de crédito. Render mais não adianta nada se o dinheiro só chega depois do festival.
 
-Agora o clube precisa pagar o ônibus no dia doze. A opção A libera o dinheiro no dia onze. A opção B promete render mais, mas só libera no dia quinze. A opção C pode ser vendida antes, por um preço que ninguém sabe. Qual pergunta pesa mais aqui, e qual opção responde a ela?''',
+Agora o clube precisa pagar o ônibus no dia doze. A opção A libera o dinheiro no dia onze. A opção B promete render mais, mas só libera no dia quinze. A opção C pode ser vendida antes, por um preço que ninguém sabe. Qual pergunta pesa mais aqui, e qual opção responde a ela?
+
+Confira o extrato da conta. Depois, compare os riscos no caso do ônibus.''',
     resolvedExample='A mensalidade do curso vence no dia 5. Uma opção libera no dia 3; outra rende mais e libera no dia 9. Pela data, só a primeira serve; ainda vale perguntar quem paga e se o valor pode cair.',
     takeaway='Liquidez: chega a tempo? Mercado: o preço pode cair? Crédito: quem deve vai pagar?',
 )
@@ -256,12 +272,14 @@ Agora outros três contratos: oito por cento ao ano, cem por cento do CDI, e IPC
 P['a09-p02'] = dict(
     title='Cento e dez por cento de quê?',
     objective='Calcular a porcentagem de uma taxa de referência, aplicando-a à taxa e não ao dinheiro aplicado, e manter separado o índice de preços.',
-    voiceTags=['[curious]', '[confident, clear, unhurried voice]', '[thoughtful]'],
+    voiceTags=['[curious]', '[confident, clear, unhurried voice]', '[thoughtful]', '[upbeat, encouraging voice]'],
     script='''Um anúncio diz: rende cento e cinquenta por cento do CDI! Cento e cinquenta por cento, meu dinheiro vai voar! Será que o dinheiro vai mais que dobrar? Calma, porque a pergunta que decide é: cento e cinquenta por cento de quê?
 
 Do CDI, que é uma taxa. Se o CDI do período foi doze por cento, cem por cento do CDI são doze por cento; cinquenta por cento do CDI são seis; e cento e cinquenta por cento do CDI são dezoito por cento. A porcentagem vale sobre a taxa, e não sobre o dinheiro aplicado. Essa é uma estimativa simples, de um período: contratos de verdade fazem a conta dia a dia e podem ter custos. E o IPCA, que mede preços, fica separado dessa conta.
 
-Agora o CDI do período é dez por cento. Um contrato paga noventa por cento do CDI e outro, cento e dez por cento. O de cento e dez fica acima ou abaixo de dez por cento? E quanto fica cada um?''',
+Agora o CDI do período é dez por cento. Um contrato paga noventa por cento do CDI e outro, cento e dez por cento. O de cento e dez fica acima ou abaixo de dez por cento? E quanto fica cada um?
+
+Compare as regras dos três contratos. Depois, calcule as taxas do anúncio.''',
     resolvedExample='Com CDI de 8% no período, 50% do CDI dá 4% e 125% do CDI dá 10%. A porcentagem incide sobre a taxa de 8%, não sobre o dinheiro.',
     takeaway='X% do CDI é uma parte da taxa, não do dinheiro aplicado.',
 )
@@ -281,12 +299,14 @@ Agora um depósito único foi feito no dia oito de maio. A pessoa pode precisar 
 P['a10-p02'] = dict(
     title='Emprestar ao governo',
     objective='Reconhecer o título público federal como um empréstimo ao governo federal, separar quem emite de quem distribui e comparar a duração de rendas mensais sem concluir o valor recebido.',
-    voiceTags=['[curious]', '[engaging, energetic, conversational voice]', '[thoughtful]'],
+    voiceTags=['[curious]', '[engaging, energetic, conversational voice]', '[thoughtful]', '[upbeat, encouraging voice]'],
     script='''A escola pública, o posto de saúde e a pracinha custam dinheiro, e às vezes o governo federal pega dinheiro emprestado para pagar as contas do país. Um jeito de emprestar para ele é comprar um título público, do Tesouro Nacional. A compra pode acontecer pelo aplicativo de um banco ou de uma corretora, mas quem deve é o governo federal: o banco só faz a ponte.
 
 Alguns títulos têm um objetivo no próprio nome, como juntar para os estudos ou garantir uma renda mensal por muitos anos. Imagine um que paga renda por dois anos e outro, por seis. Dois anos são vinte e quatro meses, e seis anos, setenta e dois: o segundo tem três vezes mais pagamentos. Dá para dizer que ele paga três vezes mais dinheiro? Não dá, porque contar pagamentos não diz o valor de cada um.
 
-Agora dois títulos do Tesouro, o Educa Mais e o Renda Mais, começam a pagar no mesmo ano. Um paga renda mensal por cinco anos, e o outro, por vinte. Quantos pagamentos tem cada um, e o que essa comparação permite concluir?''',
+Agora dois títulos do Tesouro, o Educa Mais e o Renda Mais, começam a pagar no mesmo ano. Um paga renda mensal por cinco anos, e o outro, por vinte. Quantos pagamentos tem cada um, e o que essa comparação permite concluir?
+
+Marque as datas da poupança. Depois, compare os pagamentos dos dois títulos.''',
     resolvedExample='Uma renda de 3 anos tem 36 pagamentos mensais; uma de 9 anos, 108. São três vezes mais pagamentos, mas sem o valor de cada um não dá para comparar quanto dinheiro cada uma paga.',
     takeaway='No título público, quem deve é o governo federal; contar pagamentos não diz quanto cada um vale.',
 )
@@ -305,12 +325,14 @@ Agora pense numa cooperativa de crédito, que funciona como um banco dos própri
 
 P['a11-p02'] = dict(
     objective='Reconhecer o FGC como uma proteção com regras e limite, que cobre alguns produtos e não outros, e aplicar o limite por pessoa em cada grupo de bancos.',
-    voiceTags=['[curious]', '[engaging, energetic, conversational voice]', '[thoughtful]'],
+    voiceTags=['[curious]', '[engaging, energetic, conversational voice]', '[thoughtful]', '[upbeat, encouraging voice]'],
     script='''Lembra do CDB, em que a pessoa empresta para o banco? E se o banco quebrar e não conseguir devolver? Para alguns produtos, como o CDB, o RDB e a poupança, existe uma proteção chamada FGC, o Fundo Garantidor de Créditos. Ele funciona como um escudo: se o banco não pagar, o FGC devolve o dinheiro, até um limite.
 
 Só que o escudo tem regras escritas. Ele não cobre tudo: ação, debênture e título do Tesouro ficam de fora, mesmo quando aparecem no aplicativo de um banco. E o limite é de duzentos e cinquenta mil reais por pessoa, em cada grupo de bancos. Grupo, aqui, é uma família de bancos com o mesmo dono, que os contratos chamam de conglomerado. Se alguém tem duzentos mil num banco do grupo Sol e cento e cinquenta mil num banco do grupo Lua, são dois grupos, cada um com o seu limite, e tudo fica coberto.
 
-Agora uma pessoa tem cento e setenta mil reais num CDB e noventa e cinco mil num RDB, em dois bancos com nomes diferentes, mas do mesmo grupo. Cada banco ganha o seu escudo, ou os dois dividem um só? E quanto ficaria fora?''',
+Agora uma pessoa tem cento e setenta mil reais num CDB e noventa e cinco mil num RDB, em dois bancos com nomes diferentes, mas do mesmo grupo. Cada banco ganha o seu escudo, ou os dois dividem um só? E quanto ficaria fora?
+
+Comece ligando cada aplicação a quem deve o dinheiro. Depois, confira o limite do grupo.''',
     resolvedExample='Com R$ 150 mil e R$ 120 mil em dois bancos do mesmo grupo, a soma é R$ 270 mil e o limite de R$ 250 mil vale uma vez: R$ 20 mil ficam fora. Em grupos diferentes, cada um teria o seu limite.',
     takeaway='O FGC cobre só alguns produtos e tem limite por pessoa em cada grupo de bancos.',
 )
@@ -331,12 +353,14 @@ Agora outra ação: comprada por oitenta, vendida por setenta e seis, com um div
 P['a12-p02'] = dict(
     title='A bolsa, o placar e os fundos',
     objective='Distinguir a bolsa, lugar onde se negociam ações, do índice, que resume um grupo de ações, e reconhecer o ETF e o FII como fundos que variam conforme o que guardam.',
-    voiceTags=['[curious]', '[engaging, energetic, conversational voice]', '[thoughtful]'],
+    voiceTags=['[curious]', '[engaging, energetic, conversational voice]', '[thoughtful]', '[upbeat, encouraging voice]'],
     script='''Onde as pessoas compram e vendem pedaços de empresas? Num lugar parecido com uma feira, só que organizado por computadores, em que quem quer vender encontra quem quer comprar. Esse lugar é a bolsa de valores, e no Brasil ela se chama B3.
 
 Nas notícias aparece também o Ibovespa. Ele não é um lugar: é um índice, um número que resume como foi um grupo grande de ações, como o placar de um time. O placar conta como o time foi no jogo, mas não conta o que cada jogador fez. Na bolsa também se negociam fundos, que são como cestas que juntam vários investimentos. O ETF é um fundo que tenta acompanhar um índice. O FII junta imóveis, como prédios e galpões, e o que ele paga e o preço da cota mudam conforme esses imóveis. Nenhum desses nomes é promessa de ganho.
 
-Agora a manchete do dia diz que o Ibovespa subiu. Só com essa notícia, dá para dizer que todas as ações do grupo subiram?''',
+Agora a manchete do dia diz que o Ibovespa subiu. Só com essa notícia, dá para dizer que todas as ações do grupo subiram?
+
+Marque o que entrou e saiu na negociação. Depois, ligue cada sigla ao que representa.''',
     resolvedExample='Num índice de exemplo com três ações, uma subiu 6%, outra caiu 2% e a terceira ficou parada. O placar do grupo subiu, mesmo com uma ação em queda.',
     takeaway='A B3 é o lugar; o Ibovespa é o placar de um grupo de ações. Um fundo é uma cesta, e o nome não promete ganho.',
 )
@@ -356,12 +380,14 @@ E, de repente, chega uma mensagem: mande o código que chegou no seu celular e g
 P['a13-p02'] = dict(
     title='O que a pergunta pede?',
     objective='Achar a palavra que decide uma pergunta, a unidade e o período da resposta, separar os dados que ela pede e conferir o resultado por estimativa.',
-    voiceTags=['[upbeat, welcoming voice]', '[engaging, energetic, conversational voice]', '[curious]'],
+    voiceTags=['[upbeat, welcoming voice]', '[engaging, energetic, conversational voice]', '[curious]', '[upbeat, encouraging voice]'],
     script='''Numa prova, às vezes a gente erra uma conta que sabia fazer só porque respondeu outra pergunta. Olha este caso: o plano de celular de Dedé custa trinta reais por mês, e a questão pergunta quanto ele gasta no ano. Trinta reais, essa foi fácil! Calma, Zappy: qual é a palavra que decide?
 
 É ano. Então a resposta não é trinta, que é o valor de um mês, e sim doze vezes trinta, trezentos e sessenta reais por ano. Por isso vale seguir quatro passos: ler a pergunta com calma, achar a palavra que decide e a unidade da resposta, separar só os dados que ela pede e, no fim, conferir por estimativa se a resposta faz sentido. Palavras como total, por mês e exceto mudam tudo.
 
-Agora uma questão de prova: uma equipe pegou duzentos e quarenta reais emprestados e devolveu duzentos e setenta e seis, três meses depois, sem outras cobranças. A questão pede a taxa total do período. Qual é a palavra que decide, e quais dados você vai usar?''',
+Agora uma questão de prova: uma equipe pegou duzentos e quarenta reais emprestados e devolveu duzentos e setenta e seis, três meses depois, sem outras cobranças. A questão pede a taxa total do período. Qual é a palavra que decide, e quais dados você vai usar?
+
+Confira a compra na loja. Depois, descubra a taxa do período inteiro.''',
     resolvedExample='Alguém pegou R$ 200 e devolveu R$ 230 depois de dois meses. Os juros foram R$ 30, e 30 dividido por 200 dá 15% no período todo; 7,5% seria a taxa de cada mês, no modelo simples.',
     takeaway='Antes de calcular, ache a palavra que decide e a unidade da resposta; no fim, confira por estimativa.',
 )

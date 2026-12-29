@@ -6,13 +6,13 @@ Fala completa e Na tela: [roteiro da aula](../aulas/23-trocas-posicionais.roteir
 
 ## Clipe video-23-ideia · A troca não muda a quantidade
 
-Duração estimada: 85 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor · Cenário: `quarto-do-dede-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`
+Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor · Cenário: `quarto-do-dede-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “No jogo do Dedé, o personagem juntou três mil e quatro moedas e quer comprar uma armadura que custa mil quinhentas e vinte e oito.” | conjunto | Quarto do Dedé; no notebook, a loja do jogo com a armadura e o preço 1528, e o saldo 3004 no canto. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado` | notebook | situar |
 | 2 | “Para saber quanto sobra, ele montou a conta num quadro de ordens: milhar, centena, dezena e unidade.” | detalhe | Um quadro de ordens com quatro colunas; em cima, 3004 em fichas: três de mil, nenhuma de cem, nenhuma de dez e quatro de um; embaixo, 1528. | só a voz da Helena | notebook | apresentar o problema |
-| 3 | “De onde vem a troca?” | detalhe | As colunas vazias da centena e da dezena pulsam. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | levantar uma hipótese |
+| 3 | “Nas unidades, quatro menos oito não dá, e as casas da centena e da dezena estão vazias. De onde vem a troca?” | detalhe | As colunas vazias da centena e da dezena pulsam. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | levantar uma hipótese |
 | 4 | “Quando falta numa casa, troque uma ficha da casa da esquerda por dez.” | detalhe | Uma ficha de mil se abre em dez de cem; uma de cem se abre em dez de dez; uma de dez se abre em dez de um; as colunas ficam com 2, 9, 9 e 14. | só a voz da Helena | subtraendo | troca em cadeia |
 | 5 | “Depois de tantas trocas, o personagem ficou com menos moedas?” | detalhe | Nada se mexe. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | pôr a hipótese à prova |
 | 6 | “Não: dois mil, mais novecentos, mais noventa, mais catorze continua dando três mil e quatro.” | detalhe | Embaixo do quadro, 2000 + 900 + 90 + 14 = 3004, cada parcela debaixo da sua coluna. | só a voz da Helena | quadro | notação com significado |
@@ -25,7 +25,7 @@ Duração estimada: 85 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-23-aplicar · Conferir somando
 
-Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `clube-de-programacao` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-escola`, Debinha Inventor `debinha-inventor-escola`
+Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `clube-de-programacao` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-escola`, Debinha Inventor `debinha-inventor-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -33,11 +33,11 @@ Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 2 | “Vou no atalho: em cada casa, tiro o menor do maior.” | comparacao | Dedé fala, já com a conta armada na metade esquerda; nada mais se mexe. | Dedé `falando`; Debinha `sentado` | telão | anunciar o plano |
 | 3 | “Com esse atalho, ele chegou a três mil setecentos e trinta e quatro.” | comparacao | Na metade esquerda, a conta armada do Dedé, coluna por coluna: 4, 3, 7 e 3; 3734 embaixo. | só a voz da Helena | telão | mostrar a estratégia 1 |
 | 4 | “A Debinha fez com as trocas, como no jogo das moedas, e chegou a dois mil duzentos e sessenta e seis.” | comparacao | Na metade direita, na mesma altura, a conta da Debinha com as trocas marcadas em cima das colunas: 2266. | só a voz da Helena | conta do Dedé | mostrar a estratégia 2 |
-| 5 | “Como decidir sem refazer tudo?” | comparacao | As duas contas paradas, lado a lado. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | comparar estratégias |
+| 5 | “As duas respostas não podem estar certas. Como decidir sem refazer tudo?” | comparacao | As duas contas paradas, lado a lado. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | comparar estratégias |
 | 6 | “Some o resultado com o que foi tirado: tem de voltar ao número de cima.” | comparacao | Embaixo de cada conta, a soma de conferência: 3734 + 2736 = 6470, com um x vermelho; 2266 + 2736 = 5002, com um visto verde. | só a voz da Helena | as contas | conferir |
 | 7 | “O atalho do Dedé esqueceu que, em três casas, o número de cima era o menor.” | medio | Helena de volta; Dedé olha a conta e faz cara de descoberta; Debinha aponta a coluna das unidades. | Helena `apresentar` (atencao); Dedé `surpresa`; Debinha `apontar-d` | contas | explicar o engano |
 | 8 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 23; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Trocar quando falta”, “Tirar por ordem”, “Conferir somando”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “Antes de começar, aposte: o resultado dá mais ou menos que quatro mil?” | conjunto | Visual do jogo: o quadro de ordens com 5007 em fichas e a conta 5007 menos 1382, sem resultado. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 9 | “A conta é cinco mil e sete menos mil trezentos e oitenta e dois. Antes de começar, aposte: o resultado dá mais ou menos que quatro mil?” | conjunto | Visual do jogo: o quadro de ordens com 5007 em fichas e a conta 5007 menos 1382, sem resultado. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Voz do Dedé:** “Vou no atalho: em cada casa, tiro o menor do maior.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

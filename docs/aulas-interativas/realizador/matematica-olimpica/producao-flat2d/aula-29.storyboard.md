@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/29-espaco.roteiro.md). As â
 
 ## Clipe video-29-ideia · A pirâmide cabe três vezes
 
-Duração estimada: 117 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
+Duração estimada: 116 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Duração estimada: 117 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 8 | “Três caminhos: um terço da caixa por vaso; metade da caixa, porque a pirâmide é pontuda; ou ver o preço do saco.” | detalhe | Na área Caminhos, três cartões: “Um terço por vaso”, “Metade, é pontuda”, “Preço do saco”. | só a voz da Helena | situação | mostrar os caminhos |
 | 9 | “Quantos vasos o saco enche, e por quê?” | detalhe | A área Razão vazia, tracejada. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher |
 | 10 | “Três vasos: cada um é um terço da caixa de mesma base e altura.” | detalhe | Na área Razão: “cada vaso é um terço da caixa: 3 vasos”; o cartão “Metade” ganha “palpite pelo formato”. | Helena `apresentar` (satisfeita); André `repouso` | caminhos | justificar a escolha |
-| 11 | “Diga em voz alta o volume de uma pirâmide de base vinte e quatro e altura seis.” | medio | Volta ao quadro de decisão completo, parado, com os moldes ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 11 | “Identifique o volume de uma pirâmide de base vinte e quatro e altura seis.” | medio | Volta ao quadro de decisão completo, parado, com os moldes ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão com os vasos em pirâmide, os três caminhos e a razão “cada vaso é um terço da caixa”, parado, com os moldes ao lado, enquanto quem assiste calcula o volume de uma pirâmide de base vinte e quatro e altura seis.
 
@@ -28,7 +28,7 @@ Duração estimada: 117 s (pela fala, com as pausas) · Elenco: Helena, André �
 
 ## Clipe video-29-ideia-1 · Montar e dividir ou pensar na base
 
-Duração estimada: 106 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 105 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Duração estimada: 106 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-29-conferir · Conferir a solução: a altura do sabonete
 
-Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 4 | “A linha dois mediu a face inclinada, e a altura da pirâmide é a distância da ponta até a base, na vertical.” | detalhe | A linha 2 ganha contorno; na forma, a régua inclinada na face fica laranja e uma linha vertical da ponta ao centro da base aparece tracejada. | Helena `apresentar` (atencao); André `repouso`; Débora `pensar` | linhas 1, 3 e 4 | explicar sem julgar e nomear a condição |
 | 5 | “No corte da pirâmide aparece um triângulo retângulo: metade do lado, três; a face, cinco; e a altura, quatro, porque três ao quadrado mais quatro ao quadrado dá cinco ao quadrado.” | detalhe | O corte da pirâmide mostra o triângulo retângulo: 3, 4 e 5, com 3² + 4² = 5²; embaixo, 36 · 4 ÷ 3 = 48 cm³. | só a voz da Helena | linhas | mostrar a medida certa |
 | 6 | “A Débora reescreveu a linha dois: a altura vai da ponta ao centro da base, na vertical, e mede quatro centímetros.” | conjunto | Débora risca a linha 2 e escreve “Altura: da ponta ao centro da base, na vertical: 4 cm.”; André confere. | Helena `apresentar` (satisfeita); André `repouso`; Débora `apontar-d` | forma | reescrever com a condição |
-| 7 | “Diga em voz alta qual medida da pirâmide entra como altura na conta do volume.” | medio | A solução reescrita parada, com o corte da pirâmide ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 7 | “Identifique qual medida da pirâmide entra como altura na conta do volume.” | medio | A solução reescrita parada, com o corte da pirâmide ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução da Débora com a linha dois reescrita e o corte da pirâmide com o triângulo 3, 4, 5 ao lado, parada, enquanto quem assiste diz qual medida entra como altura.
 

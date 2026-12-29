@@ -1,0 +1,262 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-visionario",
+  "lessonSlug": "computacao-visionario-aula-13",
+  "title": "Créditos de uma obra coletiva",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O que dá para remixar?\n\nEscolher material autorizado e compor uma publicação acessível em ambiente restrito.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a13-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Uma publicação acessível\n\nEscolher material autorizado e compor uma publicação acessível em ambiente restrito.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a13-p02\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nVou desligar o áudio do boletim. A imagem mostra água, mas quanto foi poupado? A legenda precisa contar o resultado. Também vou mostrar de quem é a arte e para onde vai o boletim."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Resolva os dois casos e faça as experiências no computador. Compare o resultado antes de concluir.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Estar disponível não quer dizer estar autorizado: o que vale é a licença, como nas três faixas do Dedé. Crédito não substitui permissão, e uma licença que permite adaptar pede o crédito completo da obra e o aviso de que ela foi alterada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha uma trilha permitida e o crédito correspondente.",
+                "hints": [
+                  "Qual opção tem autorização conhecida?",
+                  "Atribua a autoria conforme a trilha escolhida."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "licenca",
+                  "historia": "O Dedé edita um vídeo para o canal e quer uma trilha. Achou três: uma música famosa, com todos os direitos reservados; uma faixa de uma artista independente, numa licença Creative Commons que permite adaptar com crédito; e um áudio num site qualquer, sem licença informada. E você, Zappy? “Achei na internet, então é de todo mundo, certo?” Não é. Estar disponível não quer dizer estar autorizado. Dar o crédito autoriza usar a música com todos os direitos reservados? Não autoriza. Crédito não substitui permissão. E o áudio sem licença fica de fora enquanto ninguém confirmar a licença. Se o Dedé cortar a faixa Creative Commons, o que a ficha de créditos diz além do nome da artista? Guarde essa ideia, porque daqui a pouco é você quem vai escolher a trilha do boletim da horta.",
+                  "titulo": "O que dá para remixar?",
+                  "quadro": "Original do grupo ou faixa Chuva de Lia sob CC BY 4.0. O remix deve citar a obra, a fonte, a licença e a edição. A terceira faixa não informa direitos.",
+                  "grupos": [
+                    {
+                      "nome": "Trilha",
+                      "opcoes": ["Faixa sem licença", "Original da equipe", "Chuva de Lia"]
+                    },
+                    {
+                      "nome": "Ficha",
+                      "opcoes": [
+                        "Criação da equipe",
+                        "Chuva, Lia, fonte, CC BY 4.0, corte",
+                        "Omitir crédito"
+                      ]
+                    }
+                  ],
+                  "exemplo": [0, 2]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "licenca",
+                  "planos": [[1, 0], [2, 1]],
+                  "ajuste": "A faixa sem autorização informada precisa de verificação.",
+                  "tente": "Essa trilha pode ser usada. Agora a ficha: ela é a da trilha que você escolheu?",
+                  "explanation": "A trilha e os créditos coincidem. A licença da música não autoriza expor pessoas."
+                }
+              },
+              "desafio": "Imagine que o leitor desligou o áudio. Que dado precisa aparecer na legenda e qual crédito acompanha a imagem?"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Uma publicação acessível leva legenda e transcrição para quem não ouve e uma descrição com os dados para quem não vê, como no vídeo da campanha da Debinha: gráfico colorido não diz nada, e a imagem dos voluntários só vai aonde eles autorizaram.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Publique o boletim da rega no mural.",
+                "hints": [
+                  "Imagine o boletim com o som desligado.",
+                  "Quem não vê o gráfico consegue saber quanto a rega caiu só pela descrição? E para quem a turma autorizou a divulgação?"
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "midia",
+                  "historia": "A Debinha fez um vídeo da campanha da geladeira solidária para a plataforma da escola. Tem narração e um gráfico colorido: a arrecadação subiu de 600 para 1.020 quilos. Uma colega assiste no ônibus, sem fone. Outro usa leitor de tela, que lê o texto, mas não o gráfico. Se o gráfico só tem barras, sem som nem legenda, dá para saber o número exato? Não. Por isso o vídeo leva legenda, e a narração, uma transcrição. E a imagem leva uma descrição em texto. “Na descrição eu ponho gráfico colorido.” Só que isso não diz nada a quem não vê. Que descrição deixa quem não vê o gráfico saber o mesmo que quem vê? E se os voluntários só autorizaram a imagem para a escola, onde o vídeo pode ir? Agora é a sua vez: escolha a trilha do boletim e, depois, publique o boletim com alternativas ao som e à imagem.",
+                  "titulo": "Uma publicação acessível",
+                  "quadro": "A turma precisa saber que a rega caiu de 9 para 6 L. A divulgação foi autorizada só na sala virtual.",
+                  "grupos": [
+                    {
+                      "nome": "Áudio",
+                      "opcoes": ["Com transcrição", "Sem texto"]
+                    },
+                    {
+                      "nome": "Descrição",
+                      "opcoes": ["Gráfico verde", "De 9 para 6 L"]
+                    },
+                    {
+                      "nome": "Público",
+                      "opcoes": ["Turma", "Aberto"]
+                    }
+                  ],
+                  "exemplo": [1, 0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "midia",
+                  "planos": [[0, 1, 0]],
+                  "ajuste": "Sem texto, a narração pode desaparecer para parte da turma.",
+                  "tente": "O áudio ficou acessível. Agora leia a descrição sem olhar o gráfico e confira o público autorizado.",
+                  "explanation": "O mural entrega a mesma informação por caminhos diferentes e mantém o acesso combinado."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Boletim acessível",
+              "rever": "Crédito identifica autoria. Permissão e acessibilidade também importam.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Crie uma legenda com o resultado da horta. Use imagem autorizada, ative a legenda e compartilhe apenas na sala privada.",
+                "hints": [
+                  "Crédito identifica autoria. Permissão e acessibilidade também importam."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "vi-0-13-3",
+                  "band": "visionario",
+                  "title": "Boletim acessível",
+                  "goal": "Crie uma legenda com o resultado da horta. Use imagem autorizada, ative a legenda e compartilhe apenas na sala privada.",
+                  "help": "Crédito identifica autoria. Permissão e acessibilidade também importam.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que permite compreender o dado sem áudio?",
+                      "choices": [
+                        "Somente o nome do autor",
+                        "Uma legenda com a medida e o contexto"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Crédito identifica autoria. Permissão e acessibilidade também importam.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Crie uma legenda com o resultado da horta. Use imagem autorizada, ative a legenda e compartilhe apenas na sala privada. Salve a revisão.",
+                      "tip": "Crédito identifica autoria. Permissão e acessibilidade também importam.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "O que permite compreender o dado sem áudio?",
+                      "tip": "Crédito identifica autoria. Permissão e acessibilidade também importam.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "boletim"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "vi-0-13-3",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Crédito identifica autoria. Permissão e acessibilidade também importam."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Uma legenda com a medida e o contexto"],
+                      "hint": "Crédito identifica autoria. Permissão e acessibilidade também importam."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[0,0,0],\"texto\":\"\"}"],
+                    [
+                      "documentar",
+                      "{\"dados\":[1,2,1],\"texto\":\"No teste, a horta poupou doze litros de água.\"}"
+                    ],
+                    ["campo:fim", "Uma legenda com a medida e o contexto"]
+                  ],
+                  "explanation": "Uma legenda com a medida e o contexto. Crédito identifica autoria. Permissão e acessibilidade também importam."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O que dá para remixar?",
+      "objective": "Escolher material autorizado e compor uma publicação acessível em ambiente restrito.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Uma publicação acessível",
+      "objective": "Escolher material autorizado e compor uma publicação acessível em ambiente restrito.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Escolher material autorizado e compor uma publicação acessível em ambiente restrito.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

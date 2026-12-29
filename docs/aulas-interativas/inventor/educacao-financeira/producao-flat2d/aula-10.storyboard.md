@@ -30,7 +30,7 @@ Duração estimada: 90 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-inventor`, `zappy`; cenário `calendario-poupanca`; objetos `cofrinho`, `gaveta`, `predio-banco`, `caderneta`, `calendario-dois-meses`, `bolo-aniversario`, `linha-ciclo`, `cartao-menor-saldo`, `calendario-maio-junho`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-inventor-fundamentos-a10-p02 · Emprestar ao governo
-Duração estimada: 87 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cenário: rua com a escola, o posto de saúde, a pracinha e o prédio do governo
+Duração estimada: 92 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cenário: rua com a escola, o posto de saúde, a pracinha e o prédio do governo
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -43,9 +43,10 @@ Duração estimada: 87 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cen
 | 7 | “contar pagamentos não diz o valor de cada um” | comparação | Uma casinha de cada linha ganha um ponto de interrogação no lugar do valor. | Helena `apontar-d` | linhas | dado que falta |
 | 8 | “o Educa Mais e o Renda Mais” | comparação | Dois cartões com os nomes Educa Mais e Renda Mais e os prazos de 5 e 20 anos; embaixo, duas linhas de meses vazias, sem casinhas desenhadas. | Helena sai do quadro | linhas anteriores pequenas no canto | nova situação |
 | 9 | “o que essa comparação permite concluir?” | comparação | Os dois cartões e as linhas vazias. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+| 10 | “Marque as datas da poupança.” | médio | Na bancada, mostrar o calendário de maio e junho e os três espaços de data. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução. | Helena `apresentar` | quadro | passar a vez |
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** Os cartões do Educa Mais e do Renda Mais com 5 e 20 anos e as duas linhas de meses vazias.
+**Último quadro:** O primeiro pedido da atividade com o calendário de maio e junho e os três espaços de data, sem resposta marcada.
 
-**Acervo usado:** elenco `helena`; cenário `rua-governo`; objetos `escola`, `posto-saude`, `pracinha`, `predio-governo`, `balao-contas`, `seta-emprestimo`, `celular-banco`, `cartao-titulo`, `linhas-meses`, `cartoes-educa-renda`, `figurantes-familia`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`; cenário `rua-governo`; objetos `primeiro-desafio-10`, `escola`, `posto-saude`, `pracinha`, `predio-governo`, `balao-contas`, `seta-emprestimo`, `celular-banco`, `cartao-titulo`, `linhas-meses`, `cartoes-educa-renda`, `figurantes-familia`. O que ainda falta desenhar está no [README](README.md).

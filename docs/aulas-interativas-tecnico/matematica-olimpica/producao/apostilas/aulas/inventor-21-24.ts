@@ -129,7 +129,7 @@ const retangulo = (
 
 export const aulas: AulaDoAluno[] = [
   {
-    titulo: 'Sinais, frações e operações com significado',
+    titulo: 'Como conferir a soma e a diferença?',
     assunto: 'Soma e diferença',
     ideia:
       'Quando você sabe a **soma** e a **diferença** de dois números, tire a diferença primeiro: as duas partes ficam iguais. Depois reparta e devolva a diferença ao maior.',
@@ -487,7 +487,7 @@ export const aulas: AulaDoAluno[] = [
     jogo: ['intermediario', 'Pedindo emprestado aos zeros'],
   },
   {
-    titulo: 'Multiplicação pela decomposição dos fatores',
+    titulo: 'Multiplicar com a ajuda de um retângulo',
     assunto: 'Multiplicação',
     ideia:
       'Corte cada número em dezenas e unidades. O retângulo vira **quatro pedaços fáceis**, e a soma dos quatro é o resultado da multiplicação.',

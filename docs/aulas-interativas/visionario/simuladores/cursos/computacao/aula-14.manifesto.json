@@ -1,0 +1,260 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-visionario",
+  "lessonSlug": "computacao-visionario-aula-14",
+  "title": "Uma proposta negociável",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Um plano que cabe no prazo\n\nDelimitar uma entrega, compor uma proposta com evidências e negociar compromissos.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a14-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Dois lados, um dado\n\nDelimitar uma entrega, compor uma proposta com evidências e negociar compromissos.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a14-p02\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUma objeção muda o plano. Se eu perder uma hora, o que ainda consigo entregar? Vou preservar os testes e deixar uma melhoria estética para outra versão."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Resolva os dois casos e faça as experiências no computador. Compare o resultado antes de concluir.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Planejar um projeto é recortar a ideia numa entrega que cabe no tempo, com o teste dentro do plano, uma margem e alguém de fora para conferir, como no site do cursinho: a capa animada não cabia nas 8 horas sem tirar o teste.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Planeje a entrega do painel dentro do prazo.",
+                "hints": [
+                  "Quanto tempo sobra para o teste em cada versão do painel?",
+                  "Depois do teste, leia a margem. Sobrou a hora para imprevistos?"
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "escopo",
+                  "historia": "As inscrições do cursinho popular abrem na segunda, e a dupla tem 8 horas no fim de semana para o site. “Sem capa animada, ninguém vai se inscrever.” A capa animada leva 5 horas; a simples, 1. Os textos e o formulário levam 3 horas, e testar com duas pessoas de fora leva 2. Quantas horas com a capa animada? Dez horas. São duas a mais. E o que costuma ser cortado é o teste. Planejar um projeto é recortar a ideia numa entrega que cabe no tempo, com o teste dentro do plano e uma margem para o que der errado. Cada parte tem uma pessoa responsável, e quem confere a entrega é alguém que não a fez. Por que cortar o teste para caber a animação é a pior troca? E o que fazer com a capa animada? Guarde essa ideia, porque daqui a pouco é você quem vai planejar a entrega do painel da horta.",
+                  "titulo": "Um plano que cabe no prazo",
+                  "quadro": "Prazo • 6 h, com 1 h de reserva. Painel simples 3 h ou animado 5 h. Teste e revisão levam 2 h, e quem revisa é outra pessoa da dupla.",
+                  "grupos": [
+                    {
+                      "nome": "Painel",
+                      "opcoes": ["Animado", "Simples"]
+                    },
+                    {
+                      "nome": "Teste e revisão",
+                      "opcoes": ["Incluir", "Pular"]
+                    },
+                    {
+                      "nome": "Validação",
+                      "opcoes": ["Só autor", "Colega da dupla"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "escopo",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "O painel animado consome o tempo do teste.",
+                  "tente": "O painel cabe no prazo. Agora: o teste entrou no plano? E quem confere o trabalho?",
+                  "explanation": "Três horas de construção mais duas de revisão deixam uma de margem."
+                }
+              },
+              "desafio": "O conselho quer menos fila sem atrasar as aulas. Que dois indicadores você compararia antes e depois do piloto?"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Uma proposta convence quem tem outra prioridade quando dá para verificar: um piloto que pode ser desfeito, com o que cada lado valoriza medido e data para rever, como no intervalo escalonado do grêmio, que só tinha dois dias de medição.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte a proposta para o conselho e o cultivo.",
+                "hints": [
+                  "Dois dias de medição permitem prometer o quê?",
+                  "O que a equipe de cultivo precisa ver medido para aceitar o piloto? E quando o acordo volta a ser discutido?"
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "defesa",
+                  "historia": "O grêmio quer intervalos escalonados: metade da escola sai às 10, a outra às 10 e 15. A direção se preocupa com aula atrasada; os estudantes, com a fila. Num teste de dois dias, a fila caiu de 15 para 8 minutos. O que dá para concluir? A fila caiu nesses dois dias. Prever o ano todo ainda é cedo. O Zappy sugere um atalho. “E se o grêmio prometer que vai dar certo?” Promessa não convence quem tem outra prioridade. O que convence é uma proposta que dá para verificar: um piloto de um mês, que pode ser desfeito, medindo o que cada lado valoriza, com data marcada para rever o acordo. O que a direção precisa ver medido para aceitar, e o que o grêmio precisa ver? Agora é a sua vez: planeje a entrega do painel e, depois, defenda um piloto para o conselho sem prometer demais.",
+                  "titulo": "Dois lados, um dado",
+                  "quadro": "Dois dias comparáveis • 9 L e 6 L. Conselho prioriza consumo. Cultivo prioriza umidade. A amostra é curta.",
+                  "grupos": [
+                    {
+                      "nome": "Evidência",
+                      "opcoes": ["Queda de 3 L no teste", "Economia garantida"]
+                    },
+                    {
+                      "nome": "Acordo",
+                      "opcoes": ["Medir só consumo", "Medir consumo e umidade"]
+                    },
+                    {
+                      "nome": "Prazo",
+                      "opcoes": ["Piloto com revisão", "Mudança definitiva"]
+                    }
+                  ],
+                  "exemplo": [1, 0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "defesa",
+                  "planos": [[0, 1, 0]],
+                  "ajuste": "Os números descrevem dois dias, não o futuro inteiro.",
+                  "tente": "A evidência está certa. Agora releia o acordo pelos dois lados: os dois sabem o que vai ser medido e quando rever?",
+                  "explanation": "O acordo considera os dois interesses. A equipe pode reavaliar a proposta com novas medições."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "O conselho mudou o prazo",
+              "rever": "Conte também as três horas de textos e formulário.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Reserve ao menos uma hora das oito, mantenha duas horas ou mais de testes e acompanhe os dois indicadores. Responda ao conselho.",
+                "hints": ["Conte também as três horas de textos e formulário."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "vi-0-14-3",
+                  "band": "visionario",
+                  "title": "O conselho mudou o prazo",
+                  "goal": "Reserve ao menos uma hora das oito, mantenha duas horas ou mais de testes e acompanhe os dois indicadores. Responda ao conselho.",
+                  "help": "Conte também as três horas de textos e formulário.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que torna o piloto verificável?",
+                      "choices": [
+                        "Medir fila e atraso no mesmo período",
+                        "Prometer uma redução anual"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Conte também as três horas de textos e formulário.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Reserve ao menos uma hora das oito, mantenha duas horas ou mais de testes e acompanhe os dois indicadores. Responda ao conselho. Salve a revisão.",
+                      "tip": "Conte também as três horas de textos e formulário.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "O que torna o piloto verificável?",
+                      "tip": "Conte também as três horas de textos e formulário.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "conselho"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "vi-0-14-3",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Conte também as três horas de textos e formulário."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Medir fila e atraso no mesmo período"],
+                      "hint": "Conte também as três horas de textos e formulário."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[0,2,0],\"texto\":\"\"}"],
+                    [
+                      "documentar",
+                      "{\"dados\":[1,2,1],\"texto\":\"Adiei a animação para manter os testes e a reserva.\"}"
+                    ],
+                    ["campo:fim", "Medir fila e atraso no mesmo período"]
+                  ],
+                  "explanation": "Medir fila e atraso no mesmo período. Conte também as três horas de textos e formulário."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Um plano que cabe no prazo",
+      "objective": "Delimitar uma entrega, compor uma proposta com evidências e negociar compromissos.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Dois lados, um dado",
+      "objective": "Delimitar uma entrega, compor uma proposta com evidências e negociar compromissos.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Delimitar uma entrega, compor uma proposta com evidências e negociar compromissos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

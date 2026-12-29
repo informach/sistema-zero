@@ -1,0 +1,284 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-33-equacoes-em",
+  "title": "Equações, restrições e soluções que precisam voltar ao início",
+  "blocks": [
+    {
+      "key": "video-33-ideia",
+      "plannedVideo": "Título: Somar as duas condições\n\nFala integral e direção visual no roteiro 33-equacoes-em.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-33-ideia-1",
+      "plannedVideo": "Título: A solução que não serve\n\nFala integral e direção visual no roteiro 33-equacoes-em.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: somando as duas condições, o menor some e sobra o dobro do maior.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Estes pares somam 8. Toque num par para testar a diferença.",
+                "hints": ["Toque nos pares da tabela e compare a diferença de cada um com 4."],
+                "config": {
+                  "mechanic": "aula_arq_candidatos",
+                  "momento": 1,
+                  "soma": 8,
+                  "diferenca": 4,
+                  "plano": ["Testar os pares", "Voltar ao enunciado", "Só um par?"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "Quantos pares somam 8 e têm diferença 4?",
+                    "opcoes": ["Nenhum", "Um só", "Vários"]
+                  },
+                  "situacao": {
+                    "contexto": "Um sofá e uma poltrona custam R$ 2.100 juntos, e o sofá custa R$ 900 a mais. Quanto custa o sofá?",
+                    "metodos": [
+                      "Dividir 2.100 por 2: R$ 1.050",
+                      "Pegar o preço na etiqueta da loja",
+                      "Somar 2.100 + 900 e dividir por 2"
+                    ],
+                    "pergunta": "O que garante que R$ 1.500 está certo?",
+                    "razoes": [
+                      "Porque 1.500 passa da metade de 2.100.",
+                      "Voltando ao início: 1.500 + 600 = 2.100 e 1.500 − 600 = 900. As duas batem.",
+                      "Porque o sofá é o mais caro dos dois."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_arq_candidatos",
+                  "maior": 6,
+                  "registro": [
+                    {
+                      "certo": 8,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "4 é a diferença. Aqui é a soma: o maior mais o menor."
+                        }
+                      ],
+                      "outro": "Some os dois números da linha marcada."
+                    },
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "8 é a soma. A diferença é o maior menos o menor."
+                        }
+                      ],
+                      "outro": "Tire o menor do maior, na linha marcada."
+                    },
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "8 − 4 tira a diferença: dá menor + menor. Aqui é maior + maior."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "Aqui são dois maiores: maior + maior."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "8 é só a soma. Junte também a outra condição, a diferença."
+                        },
+                        {
+                          "valor": 32,
+                          "fala": "Junte as condições somando, não multiplicando."
+                        }
+                      ],
+                      "outro": "Some as duas condições: a soma e a diferença."
+                    }
+                  ],
+                  "explanation": "Isso! Maior + maior = 12, então o maior é 6. Só o par 6 e 2 serve.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "1.050 e 1.050 têm diferença 0, não 900. Falta usar a segunda condição.",
+                      "Faz sentido na loja, mas não responde: a pergunta é o preço pelas duas condições.",
+                      "É a mesma matemática da aula: 2.100 + 900 = 3.000, e 3.000 ÷ 2 = 1.500. O sofá custa R$ 1.500."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "R$ 1.200 também passa da metade, mas 1.200 e 900 têm diferença 300, não 900.",
+                      "Isso! Maior + maior = 12, então o maior é 6. Só o par 6 e 2 serve.",
+                      "Isso não dá o valor: R$ 1.800 também seria o mais caro, e 1.800 − 300 = 1.500, não 900."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Duas quantidades inteiras somam 9 e a diferença é 2. Como detectar se existe solução antes de testar todos os pares?",
+              "percursoRealizador": "3-33"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: depois de achar, volte ao enunciado e confira as duas condições.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora os pares somam 7 e a diferença é 1. Teste os pares.",
+                "hints": ["Procure o par com diferença 1: o ponto cai na linha tracejada."],
+                "config": {
+                  "mechanic": "aula_arq_candidatos",
+                  "momento": 2,
+                  "soma": 7,
+                  "diferenca": 1,
+                  "plano": ["Testar os pares", "O maior"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "Somam 7 e a diferença é 1. O maior fica acima ou abaixo da metade de 7?",
+                    "opcoes": ["Acima", "Abaixo"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma horta retangular tem 24 m², com um lado 2 m maior que o outro. x(x + 2) = 24 dá x = 4 ou x = −6. E o lado menor?",
+                    "metodos": [
+                      "Ficar com x = 4 e deixar o −6 de fora",
+                      "Dividir 24 por 2: o lado mede 12 m",
+                      "Medir a horta com a trena"
+                    ],
+                    "pergunta": "Por que o −6 fica de fora?",
+                    "razoes": [
+                      "Porque números negativos não resolvem equações.",
+                      "Porque o 4 apareceu primeiro na conta.",
+                      "Lado é medida, x > 0: só o 4 volta ao início e cumpre a condição."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_arq_candidatos",
+                  "maior": 4,
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 7,
+                          "fala": "7 é a soma dos dois. O maior é um número só."
+                        },
+                        {
+                          "valor": 1,
+                          "fala": "1 é a diferença. O maior é um dos números do par."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "Confira: a pergunta pede o maior do par."
+                        }
+                      ],
+                      "outro": "Leia o maior na linha em que as duas condições batem."
+                    }
+                  ],
+                  "explanation": "O maior é 4: só 4 e 3 somam 7 com diferença 1.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: as duas resolvem a equação, mas lado é positivo: 4 m.",
+                      "12 × 14 = 168, não 24. A área é lado vezes lado, não a área dividida por 2.",
+                      "Faz sentido no quintal, mas não responde: a equação já dá o lado."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "(−6) × (−4) = 24: o −6 resolve a equação. Quem o tira é a condição do problema.",
+                      "A ordem não decide: as duas raízes valem na equação. Decide a condição de medida.",
+                      "O maior é 4: só 4 e 3 somam 7 com diferença 1."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-33-conferir",
+      "plannedVideo": "Título: Conferir a solução: a lata que não existe\n\nFala integral e direção visual no roteiro 33-equacoes-em.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Somar as duas condições",
+      "objective": "Resolver um sistema de soma e diferença testando candidatos numa tabela e somando as duas equações, conferir a resposta nas duas condições do enunciado e descartar a solução da equação que não cumpre a restrição do problema.",
+      "intent": "explanation",
+      "blockKeys": ["video-33-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-33-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "A solução que não serve",
+      "objective": "Resolver um sistema de soma e diferença testando candidatos numa tabela e somando as duas equações, conferir a resposta nas duas condições do enunciado e descartar a solução da equação que não cumpre a restrição do problema.",
+      "intent": "explanation",
+      "blockKeys": ["video-33-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-33-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Resolver um sistema de soma e diferença testando candidatos numa tabela e somando as duas equações, conferir a resposta nas duas condições do enunciado e descartar a solução da equação que não cumpre a restrição do problema.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Conferir a solução: a lata que não existe",
+      "objective": "Resolver um sistema de soma e diferença testando candidatos numa tabela e somando as duas equações, conferir a resposta nas duas condições do enunciado e descartar a solução da equação que não cumpre a restrição do problema.",
+      "intent": "explanation",
+      "blockKeys": ["video-33-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-33-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-33-ideia-2",
+    "video-33-ideia-3",
+    "video-33-ideia-4",
+    "video-33-ideia-5"
+  ]
+}

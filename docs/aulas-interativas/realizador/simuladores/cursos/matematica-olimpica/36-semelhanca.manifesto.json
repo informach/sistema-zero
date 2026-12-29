@@ -1,0 +1,357 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-36-semelhanca",
+  "title": "Mesma forma, medidas que mudam por fatores",
+  "blocks": [
+    {
+      "key": "video-36-ideia",
+      "plannedVideo": "Título: O fator dos lados\n\nFala integral e direção visual no roteiro 36-semelhanca.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-36-ideia-1",
+      "plannedVideo": "Título: A área pelo fator ao quadrado\n\nFala integral e direção visual no roteiro 36-semelhanca.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nCom o dobro da aresta cabem duas peças em cada direção. Uma face recebe quatro quadrados e o cubo inteiro recebe oito cubos menores."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Depois dos dois casos, faça “Caixas em outra escala” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: lados correspondentes ficam na mesma posição e mantêm a mesma razão.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O maior é o menor ampliado e girado. Ligue cada lado do menor ao seu par no maior.",
+                "hints": ["Ligue cada lado do menor ao lado do maior que é o dobro dele."],
+                "config": {
+                  "mechanic": "aula_arq_semelhanca",
+                  "momento": 1,
+                  "figura": "retangulo-8-15-17",
+                  "plano": ["Ligar os lados", "Cobrir com cópias", "Área do maior"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "A área do menor é 60. Com o lado dobrado, a do maior passa de 200?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma planta baixa de 20 cm × 30 cm vai ser impressa com os dois lados multiplicados por 3. Quantas vezes a área do papel aumenta?",
+                    "metodos": [
+                      "Usar o fator ao quadrado: 3 × 3",
+                      "Triplicar: a área aumenta 3 vezes",
+                      "Pedir o orçamento na gráfica"
+                    ],
+                    "pergunta": "Por que a área multiplica por 9?",
+                    "razoes": [
+                      "Porque ampliar sempre multiplica a área por 9.",
+                      "Os dois lados triplicam: 60 × 90 = 5.400, e 5.400 ÷ 600 = 9.",
+                      "Porque 3 + 3 + 3 = 9."
+                    ]
+                  },
+                  "pedidoCurto": true
+                },
+                "solution": {
+                  "mechanic": "aula_arq_semelhanca",
+                  "areaMaior": 240,
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 2,
+                          "fala": "2 é o fator do lado. Conte as cópias que cobrem o maior."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "Conte só as cópias dentro do maior."
+                        }
+                      ],
+                      "outro": "O lado é que dobrou. Conte as cópias que cobrem o maior."
+                    },
+                    {
+                      "certo": 240,
+                      "erros": [
+                        {
+                          "valor": 120,
+                          "fala": "120 = 60 × 2 usa o fator do lado. A área segue as cópias que cobrem o maior."
+                        },
+                        {
+                          "valor": 64,
+                          "fala": "60 + 4 soma. Cada cópia tem a área inteira do menor."
+                        }
+                      ],
+                      "outro": "Cada cópia tem a área do menor. Junte todas as que cobrem o maior."
+                    }
+                  ],
+                  "explanation": "Isso! Lado × 2, área × 4: 4 cópias de 60 dão 240.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: lados × 3, área × 9. 600 cm² viram 5.400 cm².",
+                      "× 3 vale para cada lado. A área usa os dois lados, e os dois triplicam juntos.",
+                      "Faz sentido na gráfica, mas não responde: a pergunta é quanto a área cresce."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Depende do fator: com os lados × 2, a área vira × 4, não × 9.",
+                      "Isso! Lado × 2, área × 4: 4 cópias de 60 dão 240.",
+                      "Somar o fator não é a regra: com os lados × 4, 4 + 4 + 4 = 12, e a área vira × 16."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Uma planta baixa é ampliada três vezes em cada direção. Compare o efeito em uma parede e na área de um cômodo.",
+              "percursoRealizador": "3-36"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: com o lado multiplicado por k, a área fica multiplicada por k ao quadrado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora o menor tem área 48. Ligue cada lado do menor ao lado correspondente do maior.",
+                "hints": ["O lado dobrou. Quantas cópias do menor cobrem o maior?"],
+                "config": {
+                  "mechanic": "aula_arq_semelhanca",
+                  "momento": 2,
+                  "figura": "isosceles-10-10-16",
+                  "plano": ["Ligar os lados", "Área do maior"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "Agora o menor tem área 48. O número de cópias que cobrem o maior muda?",
+                    "opcoes": ["Continua o mesmo", "Muda"]
+                  },
+                  "situacao": {
+                    "contexto": "Um piso de 15 m² gastou 3 sacos de argamassa. Outro cômodo, com a mesma forma, tem as medidas dobradas. Quantos sacos ele gasta?",
+                    "metodos": [
+                      "Dobrar os sacos: 6",
+                      "Área × 4: 60 m², então 12 sacos",
+                      "Comprar um saco a mais por garantia"
+                    ],
+                    "pergunta": "O que garante os 12 sacos?",
+                    "razoes": [
+                      "A argamassa segue a área: 15 × 4 = 60 m², e 60 m² pedem 4 × 3 = 12 sacos.",
+                      "Porque 15 × 2 = 30 m².",
+                      "Porque o material sempre dobra quando o cômodo cresce."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_semelhanca",
+                  "areaMaior": 192,
+                  "registro": [
+                    {
+                      "certo": 192,
+                      "erros": [
+                        {
+                          "valor": 96,
+                          "fala": "96 = 48 × 2 usa o fator do lado. Veja: 2 cópias cobrem só metade."
+                        },
+                        {
+                          "valor": 144,
+                          "fala": "144 = 48 × 3: três cópias ainda não cobrem o maior."
+                        },
+                        {
+                          "valor": 52,
+                          "fala": "48 + 4 soma. Cada cópia tem a área inteira do menor."
+                        }
+                      ],
+                      "outro": "O lado dobrou. Quantas cópias de área 48 cobrem o maior?"
+                    }
+                  ],
+                  "explanation": "Área 192: o lado dobrou e cabem 4 cópias de área 48.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Dobrar vale para as medidas. A argamassa segue a área, que cresce mais que o dobro.",
+                      "É a mesma matemática da aula: medidas × 2, área × 4. São 60 m² e 12 sacos.",
+                      "Sobra ajuda na obra, mas não responde: a pergunta é quanto o cômodo pede."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Área 192: o lado dobrou e cabem 4 cópias de área 48.",
+                      "30 m² seria dobrar uma medida só. Com as duas dobradas, 15 vira 60.",
+                      "Não há essa regra: com as medidas × 3, a área vira × 9, e a argamassa também."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Caixas em outra escala",
+              "rever": "Multiplique o fator uma vez por dimensão.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Triplique a aresta inicial de 2 cm. Compare a face e depois o volume.",
+                "hints": ["Multiplique o fator uma vez por dimensão."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-2-36-3",
+                  "band": "realizador",
+                  "title": "Caixas em outra escala",
+                  "goal": "Triplique a aresta inicial de 2 cm. Compare a face e depois o volume.",
+                  "help": "Multiplique o fator uma vez por dimensão.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Qual é o fator no volume?",
+                      "choices": ["Vinte e sete", "Nove"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Multiplique o fator uma vez por dimensão.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Triplique a aresta inicial de 2 cm. Compare a face e depois o volume. Salve a revisão.",
+                      "tip": "Multiplique o fator uma vez por dimensão.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Qual é o fator no volume?",
+                      "tip": "Multiplique o fator uma vez por dimensão.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "caixas"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-2-36-3",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Multiplique o fator uma vez por dimensão."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Vinte e sete"],
+                      "hint": "Multiplique o fator uma vez por dimensão."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[2,1,0],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[2,3,1],\"texto\":\"\"}"],
+                    ["campo:fim", "Vinte e sete"]
+                  ],
+                  "explanation": "Vinte e sete. Multiplique o fator uma vez por dimensão."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-36-conferir",
+      "plannedVideo": "Título: Conferir a solução: a pizza uma vez e meia maior\n\nFala integral e direção visual no roteiro 36-semelhanca.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O fator dos lados",
+      "objective": "Reconhecer figuras semelhantes pelos lados correspondentes em razão constante, calcular uma medida pelo fator de semelhança e justificar, cobrindo a figura ampliada com cópias, que a área cresce pelo quadrado do fator.",
+      "intent": "explanation",
+      "blockKeys": ["video-36-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-36-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "A área pelo fator ao quadrado",
+      "objective": "Reconhecer figuras semelhantes pelos lados correspondentes em razão constante, calcular uma medida pelo fator de semelhança e justificar, cobrindo a figura ampliada com cópias, que a área cresce pelo quadrado do fator.",
+      "intent": "explanation",
+      "blockKeys": ["video-36-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-36-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Reconhecer figuras semelhantes pelos lados correspondentes em razão constante, calcular uma medida pelo fator de semelhança e justificar, cobrindo a figura ampliada com cópias, que a área cresce pelo quadrado do fator.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Conferir a solução: a pizza uma vez e meia maior",
+      "objective": "Reconhecer figuras semelhantes pelos lados correspondentes em razão constante, calcular uma medida pelo fator de semelhança e justificar, cobrindo a figura ampliada com cópias, que a área cresce pelo quadrado do fator.",
+      "intent": "explanation",
+      "blockKeys": ["video-36-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-36-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-36-ideia-2",
+    "video-36-ideia-3",
+    "video-36-ideia-4",
+    "video-36-ideia-5"
+  ]
+}

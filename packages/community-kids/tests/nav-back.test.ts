@@ -60,7 +60,14 @@ describe('backToSection', () => {
     // setinha de voltar deriva. Com duas listas, um destino novo entraria no accordion
     // e a volta continuaria errada, em silêncio.
     const porHref = new Map(NAV_ITEMS.map((item) => [item.href, navMatch(item)]))
-    expect(porHref.get('/criar')).toEqual(['/estudio', '/pinta', '/pensa', '/molda'])
+    expect(porHref.get('/criar')).toEqual([
+      '/estudio',
+      '/pinta',
+      '/pensa',
+      '/molda',
+      '/sonora',
+      '/meu-computador',
+    ])
     expect(porHref.get('/comunidade')).toEqual(['/mural-dos-criadores', '/clube-dos-criadores'])
     // O Ranking virou item do menu (trilhas por faixa, U1): é a página da própria parte, sem seta.
     expect(backToSection('/ranking')).toBeNull()

@@ -1,0 +1,345 @@
+{
+  "aula": 29,
+  "titulo": "Dois números pela soma e pela diferença",
+  "manifesto": "cursos/matematica-olimpica/29-inteiros-racionais.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Para a viagem de formatura, os dois turnos venderam juntos cento e dez rifas, e a manhã vendeu vinte a mais que a tarde. [confident, clear, unhurried voice] Divido ao meio: cinquenta e cinco rifas para cada turno. [curious] Cinquenta e cinco e cinquenta e cinco passam nas duas condições? [short pause] [confident, clear, unhurried voice] A soma passa, mas a diferença dá zero, e não vinte. Nas barras, a da manhã é a da tarde mais um pedaço de vinte. Sem o pedaço da diferença, sobram duas barras iguais: cento e dez menos vinte, noventa, e cada uma tem quarenta e cinco. Em símbolos, eme mais tê igual a cento e dez e eme menos tê igual a vinte; eme é a manhã, e tê, a tarde. Somando as duas equações, dois eme é cento e trinta, e eme é sessenta e cinco. A tarde fica com quarenta e cinco. [thoughtful] Isso vale para qualquer soma S e diferença D: eme é S mais D sobre dois, e tê, S menos D sobre dois. O Dedé levou ao quadro de fronteira uma afirmação: se a soma dobra, o maior dobra. [confident, clear, unhurried voice] Com soma duzentos e vinte e diferença quarenta, o maior é cento e trinta, o dobro: confirma. Com soma duzentos e vinte e a diferença ainda vinte, o maior é cento e vinte, e não cento e trinta. [curious] Que condição deixa a afirmação verdadeira? [short pause]",
+      "cena": {
+        "clipe": "video-29-ideia",
+        "aula": 29,
+        "titulo": "As rifas da formatura",
+        "duracaoEstimadaS": 99,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-gremio-visionario",
+        "objetos": [
+          "bloco-de-rifas",
+          "modelo-de-barras",
+          "notacao-algebrica",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "Para a viagem de formatura, os dois turnos venderam juntos cento e dez rifas, e a manhã vendeu vinte a mais que a tarde.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Divido ao meio: cinquenta e cinco rifas para cada turno.",
+            "plano": "detalhe",
+            "alvo": "debinha-visionario"
+          },
+          {
+            "ancora": "O Dedé levou ao quadro de fronteira uma afirmação: se a soma dobra, o maior dobra.",
+            "plano": "medio",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "Com soma duzentos e vinte e diferença quarenta, o maior é cento e trinta, o dobro: confirma.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "Que condição deixa a afirmação verdadeira?",
+            "plano": "medio",
+            "alvo": "quadro-de-fronteira"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Para a viagem de formatura, os dois turnos venderam juntos cento e dez rifas, e a manhã vendeu vinte a mais que a tarde.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do grêmio; o cartaz da viagem com “110 rifas” e “manhã: 20 a mais”; Dedé e Debinha com os blocos de rifa. Helena à esquerda."
+          },
+          {
+            "ancora": "Para a viagem de formatura, os dois turnos venderam juntos cento e dez rifas, e a manhã vendeu vinte a mais que a tarde.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Para a viagem de formatura, os dois turnos venderam juntos cento e dez rifas, e a manhã vendeu vinte a mais que a tarde.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Para a viagem de formatura, os dois turnos venderam juntos cento e dez rifas, e a manhã vendeu vinte a mais que a tarde.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Divido ao meio: cinquenta e cinco rifas para cada turno.",
+            "alvo": "debinha-visionario",
+            "mecanismo": "aparecer",
+            "detalhe": "Debinha fala, escrevendo ao lado: “110 ÷ 2 = 55 e 55?”; nada mais se mexe."
+          },
+          {
+            "ancora": "Divido ao meio: cinquenta e cinco rifas para cada turno.",
+            "alvo": "debinha-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Divido ao meio: cinquenta e cinco rifas para cada turno.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Divido ao meio: cinquenta e cinco rifas para cada turno.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Cinquenta e cinco e cinquenta e cinco passam nas duas condições?",
+            "alvo": "notacao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; o ponto de interrogação pulsa."
+          },
+          {
+            "ancora": "Cinquenta e cinco e cinquenta e cinco passam nas duas condições?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Cinquenta e cinco e cinquenta e cinco passam nas duas condições?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Cinquenta e cinco e cinquenta e cinco passam nas duas condições?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A soma passa, mas a diferença dá zero, e não vinte.",
+            "alvo": "modelo-de-barras",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Duas barras: a da tarde e a da manhã com um pedaço de 20 a mais; o pedaço sai, sobram duas barras iguais; embaixo, 110 − 20 = 90 e 90 ÷ 2 = 45."
+          },
+          {
+            "ancora": "Em símbolos, eme mais tê igual a cento e dez e eme menos tê igual a vinte; eme é a manhã, e tê, a tarde.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo das barras: m + t = 110 e m − t = 20, com “m: manhã” e “t: tarde” embaixo; a soma das equações: 2m = 130, m = 65, t = 45."
+          },
+          {
+            "ancora": "Isso vale para qualquer soma S e diferença D: eme é S mais D sobre dois, e tê, S menos D sobre dois.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "A generalização: m = (S + D) ÷ 2 e t = (S − D) ÷ 2."
+          },
+          {
+            "ancora": "O Dedé levou ao quadro de fronteira uma afirmação: se a soma dobra, o maior dobra.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira com as três áreas fixas; na área Afirmação: “Se a soma dobra, o maior dobra.”"
+          },
+          {
+            "ancora": "O Dedé levou ao quadro de fronteira uma afirmação: se a soma dobra, o maior dobra.",
+            "alvo": "dede-visionario",
+            "pose": "apontar-e"
+          },
+          {
+            "ancora": "Com soma duzentos e vinte e diferença quarenta, o maior é cento e trinta, o dobro: confirma.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "comparar",
+            "detalhe": "Na área Casos: S = 220, D = 40 → maior 130, com um visto; S = 220, D = 20 → maior 120, com um x vermelho."
+          },
+          {
+            "ancora": "Que condição deixa a afirmação verdadeira?",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Condição, vazia, pulsa."
+          },
+          {
+            "ancora": "Que condição deixa a afirmação verdadeira?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que condição deixa a afirmação verdadeira?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Que condição deixa a afirmação verdadeira?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          }
+        ],
+        "terminaEm": "o quadro de fronteira com a soma dobrada e a diferença que ficou, parado, enquanto quem assiste diz a condição falando ou por escrito"
+      },
+      "bloco": "video-29-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A condição do quadro é a diferença dobrar junto. Agora o grêmio fechou o caixa: dois sabores de bolo somaram sessenta fatias vendidas, e o de chocolate vendeu dezesseis a mais. [engaging, energetic, conversational voice] A Debinha foi pelas barras: tirou o pedaço, sessenta menos dezesseis, quarenta e quatro; repartiu, vinte e dois cada; e devolveu o pedaço: o chocolate vendeu trinta e oito. O Dedé foi direto. O maior é a metade da soma mais a metade da diferença: trinta mais oito, trinta e oito. [curious] Por que é a metade da diferença, e não a diferença inteira? [short pause] [reassuring, encouraging voice] Porque a metade da soma divide o pedaço também: metade dele ficou em cada barra. Para o maior, falta a outra metade. As barras da Debinha mostram isso; a conta do Dedé é a mesma ideia escrita uma vez, para qualquer soma e qualquer diferença. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: tirar a diferença, repartir e achar o maior. [engaging, energetic, conversational voice] Juntos são trinta e três, e o maior tem o pedaço quinze a mais. [curious] Antes de tirar o pedaço, aposte: o menor é maior ou menor que a diferença? [short pause] [upbeat, encouraging voice] Separe a diferença e compare as partes.",
+      "cena": {
+        "clipe": "video-29-aplicar",
+        "aula": 29,
+        "titulo": "Direto ao maior",
+        "duracaoEstimadaS": 86,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-gremio-visionario",
+        "objetos": [
+          "modelo-de-barras",
+          "notacao-algebrica",
+          "cartao-do-plano",
+          "barras-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "A condição do quadro é a diferença dobrar junto.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha foi pelas barras: tirou o pedaço, sessenta menos dezesseis, quarenta e quatro; repartiu, vinte e dois cada; e devolveu o pedaço: o chocolate vendeu trinta e oito.",
+            "plano": "comparacao",
+            "alvo": "barras-da-debinha"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Juntos são trinta e três, e o maior tem o pedaço quinze a mais.",
+            "plano": "conjunto",
+            "alvo": "barras-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A condição do quadro é a diferença dobrar junto.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do grêmio; no quadro branco, “60 fatias” e “chocolate: 16 a mais”; Dedé e Debinha à mesa. Helena à esquerda."
+          },
+          {
+            "ancora": "A condição do quadro é a diferença dobrar junto.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A condição do quadro é a diferença dobrar junto.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A condição do quadro é a diferença dobrar junto.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha foi pelas barras: tirou o pedaço, sessenta menos dezesseis, quarenta e quatro; repartiu, vinte e dois cada; e devolveu o pedaço: o chocolate vendeu trinta e oito.",
+            "alvo": "barras-da-debinha",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Na metade esquerda, as barras da Debinha: o pedaço de 16 sai, 60 − 16 = 44, 44 ÷ 2 = 22, e o pedaço volta: 22 + 16 = 38."
+          },
+          {
+            "ancora": "O Dedé foi direto.",
+            "alvo": "conta-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: maior = S ÷ 2 + D ÷ 2 = 30 + 8 = 38."
+          },
+          {
+            "ancora": "Por que é a metade da diferença, e não a diferença inteira?",
+            "alvo": "barras-da-debinha",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; o pedaço de 16 pisca nas barras."
+          },
+          {
+            "ancora": "Por que é a metade da diferença, e não a diferença inteira?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Por que é a metade da diferença, e não a diferença inteira?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Por que é a metade da diferença, e não a diferença inteira?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Porque a metade da soma divide o pedaço também: metade dele ficou em cada barra.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "O pedaço de 16 se parte em dois de 8, um em cada barra; a barra do maior recebe o outro 8; embaixo, “S ÷ 2 + D ÷ 2 = (S + D) ÷ 2”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 29; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tirar a diferença”, “Repartir”, “Achar o maior”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Juntos são trinta e três, e o maior tem o pedaço quinze a mais.",
+            "alvo": "barras-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: as duas barras com a chave “juntos: 33” e o pedaço 15 na barra do maior."
+          },
+          {
+            "ancora": "Juntos são trinta e três, e o maior tem o pedaço quinze a mais.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de tirar o pedaço, aposte: o menor é maior ou menor que a diferença?",
+            "alvo": "barras-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O pedaço não sai da barra."
+          },
+          {
+            "ancora": "Antes de tirar o pedaço, aposte: o menor é maior ou menor que a diferença?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "as barras do jogo com a chave juntos trinta e três e o pedaço quinze ainda na barra do maior, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-29-aplicar"
+    }
+  ]
+}

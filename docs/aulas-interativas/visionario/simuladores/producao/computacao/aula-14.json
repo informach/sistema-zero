@@ -1,0 +1,499 @@
+{
+  "aula": 14,
+  "titulo": "Uma proposta negociável",
+  "manifesto": "cursos/computacao/aula-14.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] As inscrições do cursinho popular abrem na segunda, e a dupla tem 8 horas no fim de semana para o site. [playful] Sem capa animada, ninguém vai se inscrever. [engaging, energetic, conversational voice] A capa animada leva 5 horas; a simples, 1. Os textos e o formulário levam 3 horas, e testar com duas pessoas de fora leva 2. [interested, animated voice] Quantas horas com a capa animada? [short pause] [pleased, lively voice] Dez horas. São duas a mais. E o que costuma ser cortado é o teste. [confident, clear, unhurried voice] Planejar um projeto é recortar a ideia numa entrega que cabe no tempo, com o teste dentro do plano e uma margem para o que der errado. Cada parte tem uma pessoa responsável, e quem confere a entrega é alguém que não a fez. [thoughtful] Por que cortar o teste para caber a animação é a pior troca? E o que fazer com a capa animada? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai planejar a entrega do painel da horta.",
+      "cena": {
+        "clipe": "computacao-visionario-a14-p01",
+        "aula": 14,
+        "titulo": "Um plano que cabe no prazo",
+        "duracaoEstimadaS": 67,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "cenario": "sala-de-projetos",
+        "objetos": [
+          "site-do-cursinho",
+          "oito-horas",
+          "capa-animada",
+          "capa-simples",
+          "textos-e-formulario",
+          "teste-com-pessoas",
+          "conta-que-nao-fecha",
+          "margem",
+          "plano-da-horta"
+        ],
+        "planos": [
+          {
+            "ancora": "As inscrições do cursinho popular abrem na segunda,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "a dupla tem 8 horas no fim de semana",
+            "plano": "detalhe",
+            "alvo": "oito-horas"
+          },
+          {
+            "ancora": "Sem capa animada, ninguém vai se inscrever.",
+            "plano": "proximo",
+            "alvo": "dede-visionario"
+          },
+          {
+            "ancora": "A capa animada leva 5 horas;",
+            "plano": "detalhe",
+            "alvo": "capa-animada"
+          },
+          {
+            "ancora": "Os textos e o formulário levam 3 horas,",
+            "plano": "detalhe",
+            "alvo": "teste-com-pessoas"
+          },
+          {
+            "ancora": "Quantas horas com a capa animada?",
+            "plano": "detalhe",
+            "alvo": "conta-que-nao-fecha"
+          },
+          {
+            "ancora": "Dez horas. São duas a mais",
+            "plano": "detalhe",
+            "alvo": "conta-que-nao-fecha"
+          },
+          {
+            "ancora": "Planejar um projeto é recortar a ideia numa entrega que cabe no tempo,",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "quem confere a entrega é alguém que não a fez.",
+            "plano": "detalhe",
+            "alvo": "textos-e-formulario"
+          },
+          {
+            "ancora": "Por que cortar o teste para caber a animação é a pior troca?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "As inscrições do cursinho popular abrem na segunda,",
+            "alvo": "site-do-cursinho",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de projetos num sábado: os dois na bancada com o site do cursinho em construção na tela grande e um calendário com a segunda circulada"
+          },
+          {
+            "ancora": "As inscrições do cursinho popular abrem na segunda,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "As inscrições do cursinho popular abrem na segunda,",
+            "alvo": "dede-visionario",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "As inscrições do cursinho popular abrem na segunda,",
+            "alvo": "debinha-visionario",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "a dupla tem 8 horas no fim de semana",
+            "alvo": "oito-horas",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "No painel do meio da bancada, uma régua de 8 horas em escala fixa, vazia"
+          },
+          {
+            "ancora": "a dupla tem 8 horas no fim de semana",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Sem capa animada, ninguém vai se inscrever.",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "expressao": "satisfeita",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "A capa animada leva 5 horas;",
+            "alvo": "capa-animada",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Um bloco de 5 horas com estrelinhas de animação, ao lado de um bloco de 1 hora, liso, da capa simples; os dois ficam fora da régua"
+          },
+          {
+            "ancora": "A capa animada leva 5 horas;",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Os textos e o formulário levam 3 horas,",
+            "alvo": "teste-com-pessoas",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Mais dois blocos fora da régua: textos e formulário, 3 horas, e teste com duas pessoas de fora, 2 horas, com o ícone de duas silhuetas"
+          },
+          {
+            "ancora": "Os textos e o formulário levam 3 horas,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Quantas horas com a capa animada?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantas horas com a capa animada?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Dez horas. São duas a mais",
+            "alvo": "conta-que-nao-fecha",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "Os três blocos entram na régua e passam da marca de 8; o bloco do teste fica para fora, com textura riscada"
+          },
+          {
+            "ancora": "Dez horas. São duas a mais",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Dez horas. São duas a mais",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Dez horas. São duas a mais",
+            "alvo": "dede-visionario",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Planejar um projeto é recortar a ideia numa entrega que cabe no tempo,",
+            "alvo": "margem",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado da régua, com as etiquetas \"teste dentro\" e \"margem\" sobre dois espaços vazios da régua"
+          },
+          {
+            "ancora": "Planejar um projeto é recortar a ideia numa entrega que cabe no tempo,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "quem confere a entrega é alguém que não a fez.",
+            "alvo": "textos-e-formulario",
+            "mecanismo": "aparecer",
+            "detalhe": "Em cada bloco aparece um crachá pequeno de responsável, e no fim da régua, um crachá de revisor com outro rosto"
+          },
+          {
+            "ancora": "quem confere a entrega é alguém que não a fez.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "quem confere a entrega é alguém que não a fez.",
+            "alvo": "debinha-visionario",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Por que cortar o teste para caber a animação é a pior troca?",
+            "alvo": "capa-simples",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Lado a lado, duas réguas de 8: uma com a capa animada e sem o teste, outra com a capa simples e um espaço vazio no fim; nenhuma é marcada"
+          },
+          {
+            "ancora": "Por que cortar o teste para caber a animação é a pior troca? E o que fazer com a capa animada?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "plano-da-horta",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; na tela grande, uma régua de horas da horta e blocos de trabalho virados"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "as duas réguas lado a lado sem veredito e, ao fundo, a régua de horas da horta com os blocos virados; Helena em escuta"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[curious] O grêmio quer intervalos escalonados: metade da escola sai às 10, a outra às 10 e 15. A direção se preocupa com aula atrasada; os estudantes, com a fila. Num teste de dois dias, a fila caiu de 15 para 8 minutos. [interested, animated voice] O que dá para concluir? [short pause] [pleased, lively voice] A fila caiu nesses dois dias. Prever o ano todo ainda é cedo. [engaging, energetic, conversational voice] O Zappy sugere um atalho. [playful] E se o grêmio prometer que vai dar certo? [confident, clear, unhurried voice] Promessa não convence quem tem outra prioridade. O que convence é uma proposta que dá para verificar: um piloto de um mês, que pode ser desfeito, medindo o que cada lado valoriza, com data marcada para rever o acordo. [thoughtful] O que a direção precisa ver medido para aceitar, e o que o grêmio precisa ver? [short pause]\n\n[engaging, energetic, conversational voice] Uma objeção muda o plano. Se eu perder uma hora, o que ainda consigo entregar? Vou preservar os testes e deixar uma melhoria estética para outra versão.\n\n[upbeat, encouraging voice] Agora é a sua vez: planeje a entrega do painel e, depois, defenda um piloto para o conselho sem prometer demais.",
+      "cena": {
+        "clipe": "computacao-visionario-a14-p02",
+        "aula": 14,
+        "titulo": "Dois lados, um dado",
+        "duracaoEstimadaS": 77,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario",
+          "zappy"
+        ],
+        "cenario": "sala-da-direcao",
+        "objetos": [
+          "intervalo-escalonado",
+          "prioridade-da-direcao",
+          "prioridade-dos-estudantes",
+          "fila-de-dois-dias",
+          "promessa",
+          "piloto-com-data",
+          "indicadores-a-escolher",
+          "conselho-da-horta",
+          "computador-vi-0-14-3"
+        ],
+        "planos": [
+          {
+            "ancora": "O grêmio quer intervalos escalonados:",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "A direção se preocupa com aula atrasada;",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Num teste de dois dias, a fila caiu de 15 para 8 minutos.",
+            "plano": "detalhe",
+            "alvo": "fila-de-dois-dias"
+          },
+          {
+            "ancora": "O que dá para concluir?",
+            "plano": "detalhe",
+            "alvo": "fila-de-dois-dias"
+          },
+          {
+            "ancora": "A fila caiu nesses dois dias.",
+            "plano": "detalhe",
+            "alvo": "fila-de-dois-dias"
+          },
+          {
+            "ancora": "O Zappy sugere um atalho.",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "E se o grêmio prometer que vai dar certo?",
+            "plano": "proximo",
+            "alvo": "promessa"
+          },
+          {
+            "ancora": "O que convence é uma proposta que dá para verificar:",
+            "plano": "detalhe",
+            "alvo": "piloto-com-data"
+          },
+          {
+            "ancora": "O que a direção precisa ver medido para aceitar,",
+            "plano": "comparacao"
+          },
+          {
+            "alvo": "computador-vi-0-14-3",
+            "ancora": "Uma objeção muda o plano",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O grêmio quer intervalos escalonados:",
+            "alvo": "intervalo-escalonado",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala da direção: o Dedé e a Debinha, com crachás do grêmio, diante de uma mesa; atrás da mesa, uma diretora em silhueta simples"
+          },
+          {
+            "ancora": "O grêmio quer intervalos escalonados:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O grêmio quer intervalos escalonados:",
+            "alvo": "dede-visionario",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "O grêmio quer intervalos escalonados:",
+            "alvo": "debinha-visionario",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "A direção se preocupa com aula atrasada;",
+            "alvo": "prioridade-da-direcao",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Dois cartões de prioridade lado a lado: um relógio de aula do lado da direção e uma fila de cantina do lado dos estudantes"
+          },
+          {
+            "ancora": "A direção se preocupa com aula atrasada;",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Num teste de dois dias, a fila caiu de 15 para 8 minutos.",
+            "alvo": "fila-de-dois-dias",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Duas barras em escala fixa, 15 e 8 minutos, com dois quadradinhos de dia embaixo"
+          },
+          {
+            "ancora": "Num teste de dois dias, a fila caiu de 15 para 8 minutos.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "O que dá para concluir?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que dá para concluir?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A fila caiu nesses dois dias.",
+            "alvo": "fila-de-dois-dias",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Um contorno marca só os dois dias medidos no calendário do ano; o resto continua em branco"
+          },
+          {
+            "ancora": "A fila caiu nesses dois dias.",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A fila caiu nesses dois dias.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A fila caiu nesses dois dias.",
+            "alvo": "debinha-visionario",
+            "pose": "comemorar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "O Zappy sugere um atalho.",
+            "alvo": "zappy",
+            "mecanismo": "aparecer",
+            "detalhe": "O Zappy aparece no canto da sala, longe da mesa e das barras"
+          },
+          {
+            "ancora": "O Zappy sugere um atalho.",
+            "alvo": "zappy",
+            "pose": "saudacao",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Zappy sugere um atalho.",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "E se o grêmio prometer que vai dar certo?",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "E se o grêmio prometer que vai dar certo?",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "O que convence é uma proposta que dá para verificar:",
+            "alvo": "piloto-com-data",
+            "mecanismo": "aparecer",
+            "detalhe": "Na mesa, uma folha de proposta com três ícones: um mês no calendário, uma seta de desfazer e uma data circulada de revisão; o Zappy fica parado no canto"
+          },
+          {
+            "ancora": "O que convence é uma proposta que dá para verificar:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "O que convence é uma proposta que dá para verificar:",
+            "alvo": "zappy",
+            "pose": "pensando",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O que a direção precisa ver medido para aceitar,",
+            "alvo": "indicadores-a-escolher",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "Os dois cartões de prioridade com um espaço vazio de indicador pulsando embaixo de cada um; o Zappy sai pelo canto"
+          },
+          {
+            "ancora": "O que a direção precisa ver medido para aceitar, e o que o grêmio precisa ver?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "alvo": "computador-vi-0-14-3",
+            "ancora": "Uma objeção muda o plano",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Visionário. Mostrar O conselho mudou o prazo. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "conselho-da-horta",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, a régua de horas da horta e uma mesa de conselho com dois cartões de prioridade em branco"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "os dois cartões de prioridade com os indicadores vazios e, ao fundo, a régua e a mesa do conselho da horta; Helena em escuta"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

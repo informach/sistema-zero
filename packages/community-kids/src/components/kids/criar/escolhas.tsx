@@ -1,6 +1,5 @@
 'use client'
 
-import type { CreativeToolId } from '@sistemazero/core/journey'
 import {
   Botao,
   Cartao,
@@ -17,6 +16,7 @@ import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouv
 import { BookOpen, ChevronRight, Cloud, Flag, Lock, Route } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import type { FerramentaDoCriar } from '@/lib/ferramentas-do-criar'
 import { ChamarAdulto } from '../moldura/chamar-adulto'
 import { useFaixa } from '../moldura/faixa'
 import { ToolArt } from '../tool-art'
@@ -25,7 +25,7 @@ import { type Escolha, FERRAMENTA, motivo, sobreAFerramenta } from './ferramenta
 export const O_QUE_FAZER = 'O que você quer fazer?'
 
 /** A imagem da ferramenta num quadrado claro da cor dela. */
-function ArteDaFerramenta({ id, className }: { id: CreativeToolId; className?: string }) {
+function ArteDaFerramenta({ id, className }: { id: FerramentaDoCriar; className?: string }) {
   return (
     <span
       aria-hidden
@@ -42,7 +42,8 @@ function ArteDaFerramenta({ id, className }: { id: CreativeToolId; className?: s
 
 /** Até o Explorador, a ferramenta é o que se faz nela: um bloco grande da cor, com a arte. */
 function EscolhaPequena({ escolha, faisca }: { escolha: Escolha; faisca: boolean }) {
-  const { nome, href, icone, cor, faisca: verbo, explorador } = FERRAMENTA[escolha.id]
+  const { href, icone, cor, faisca: naFaisca, explorador } = FERRAMENTA[escolha.id]
+  const { titulo, frase } = faisca ? naFaisca : explorador
   return (
     <Comeco
       como={Link}
@@ -51,8 +52,8 @@ function EscolhaPequena({ escolha, faisca }: { escolha: Escolha; faisca: boolean
       prefetch={false}
       cor={cor}
       icone={icone}
-      nome={faisca ? verbo : explorador.titulo}
-      frase={faisca ? `no ${nome}` : explorador.frase}
+      nome={titulo}
+      frase={frase}
       arte={
         faisca ? (
           <ToolArt tool={escolha.id} />
@@ -70,7 +71,7 @@ function EscolhaDeProjeto({
   comZappy,
   emCartao,
 }: {
-  id: CreativeToolId
+  id: FerramentaDoCriar
   comZappy: boolean
   /** Do Arquiteto em diante, do tablet para cima: a arte em cima e o texto embaixo. */
   emCartao: boolean
@@ -134,7 +135,8 @@ function EscolhaFechada({ escolha }: { escolha: Escolha }) {
   const faixa = useFaixa()
   const crianca = faixa === 'faisca' || faixa === 'explorador'
   const { nome, faisca, explorador } = FERRAMENTA[escolha.id]
-  const titulo = faixa === 'faisca' ? faisca : faixa === 'explorador' ? explorador.titulo : nome
+  const titulo =
+    faixa === 'faisca' ? faisca.titulo : faixa === 'explorador' ? explorador.titulo : nome
   const porque = motivo(escolha, faixa)
   if (escolha.estado === 'abre') return null
   return (
@@ -176,7 +178,7 @@ function EscolhaFechada({ escolha }: { escolha: Escolha }) {
   )
 }
 
-/** As quatro ferramentas. Na primeira vez a Faísca vê as quatro juntas no desktop. */
+/** As ferramentas da faixa. Na primeira vez a Faísca vê todas juntas no desktop. */
 export function Escolhas({
   escolhas,
   comZappy,
@@ -198,11 +200,11 @@ export function Escolhas({
         <TituloDaParte ouvir={crianca ? [titulo] : null}>{titulo}</TituloDaParte>
       )}
       <Grade
-        colunas={emCartao ? 4 : 2}
+        colunas={emCartao ? 3 : 2}
         noTablet={2}
         className={
           faixa === 'faisca'
-            ? primeiraVez && escolhas.length === 4 && escolhas.every(abre)
+            ? primeiraVez && escolhas.length > 2 && escolhas.every(abre)
               ? 'kz-criar-blocos max-sm:grid-cols-2 kz-primeira-criacao'
               : 'kz-criar-blocos max-sm:grid-cols-2'
             : undefined

@@ -1,0 +1,325 @@
+{
+  "aula": 32,
+  "titulo": "Seguir, desfazer e explicar um procedimento",
+  "manifesto": "cursos/matematica-olimpica/32-algoritmos.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No jogo que o Dedé publicou no Estúdio, a pontuação final é o tempo de sobrevivência vezes quatro, menos dez. Uma jogadora fez setenta pontos e quer saber o tempo dela. [curious] Qual passo da pontuação você desfaria primeiro? [short pause] [confident, clear, unhurried voice] Escreva a pontuação como uma função: f de x é igual a quatro x menos dez, em que x é o tempo e f de x, os pontos. [pleased, lively voice] O último passo feito é o primeiro a ser desfeito, como tirar o tênis antes da meia. Setenta mais dez, oitenta; oitenta dividido por quatro, vinte segundos. [confident, clear, unhurried voice] Em geral, f inversa de y é igual a y mais dez, dividido por quatro. E vale sempre: aplicando a volta depois da ida, quatro x menos dez mais dez, dividido por quatro, dá x, para qualquer número x. [thoughtful] No quadro, a afirmação: toda máquina de dois passos pode ser desfeita. A máquina do Dedé confirma. Mas uma máquina que multiplica por zero e soma três dá três para qualquer entrada, e a saída não diz de onde veio. [pleased, lively voice] A condição que a salva: nenhum passo multiplica por zero. Aí cada passo tem o seu inverso. [upbeat, encouraging voice] Explique com suas palavras, para o Dedé, por que a volta começa somando dez e não dividindo por quatro. [short pause]",
+      "cena": {
+        "clipe": "video-32-ideia",
+        "aula": 32,
+        "titulo": "A pontuação do jogo do Dedé",
+        "duracaoEstimadaS": 93,
+        "elenco": [
+          "helena",
+          "dede-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario"
+        },
+        "cenario": "quarto-do-dede-visionario",
+        "objetos": [
+          "jogo-no-estudio",
+          "maquina-de-dois-passos",
+          "notacao-funcao",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "No jogo que o Dedé publicou no Estúdio, a pontuação final é o tempo de sobrevivência vezes quatro, menos dez.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Qual passo da pontuação você desfaria primeiro?",
+            "plano": "detalhe",
+            "alvo": "maquina-de-dois-passos"
+          },
+          {
+            "ancora": "Explique com suas palavras, para o Dedé, por que a volta começa somando dez e não dividindo por quatro.",
+            "plano": "conjunto",
+            "alvo": "maquina-de-dois-passos"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No jogo que o Dedé publicou no Estúdio, a pontuação final é o tempo de sobrevivência vezes quatro, menos dez.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; ele na escrivaninha com o jogo aberto no segundo monitor e o placar 70 na tela. Helena à esquerda."
+          },
+          {
+            "ancora": "No jogo que o Dedé publicou no Estúdio, a pontuação final é o tempo de sobrevivência vezes quatro, menos dez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No jogo que o Dedé publicou no Estúdio, a pontuação final é o tempo de sobrevivência vezes quatro, menos dez.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Qual passo da pontuação você desfaria primeiro?",
+            "alvo": "maquina-de-dois-passos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A máquina de dois passos: caixa “× 4”, depois caixa “− 10”, e a saída 70; a entrada é um ponto de interrogação."
+          },
+          {
+            "ancora": "Qual passo da pontuação você desfaria primeiro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual passo da pontuação você desfaria primeiro?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Escreva a pontuação como uma função: f de x é igual a quatro x menos dez, em que x é o tempo e f de x, os pontos.",
+            "alvo": "notacao-funcao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da máquina, f(x) = 4x − 10; sob o x, “tempo”; sob f(x), “pontos”."
+          },
+          {
+            "ancora": "O último passo feito é o primeiro a ser desfeito, como tirar o tênis antes da meia.",
+            "alvo": "maquina-de-dois-passos",
+            "mecanismo": "trajeto",
+            "detalhe": "Setas de volta embaixo da máquina: 70 + 10 = 80, depois 80 ÷ 4 = 20; o tênis e a meia em miniatura ao lado."
+          },
+          {
+            "ancora": "Em geral, f inversa de y é igual a y mais dez, dividido por quatro.",
+            "alvo": "notacao-funcao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: f⁻¹(y) = (y + 10) ÷ 4 e a linha f⁻¹(f(x)) = (4x − 10 + 10) ÷ 4 = x."
+          },
+          {
+            "ancora": "No quadro, a afirmação: toda máquina de dois passos pode ser desfeita.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "troca-estado",
+            "detalhe": "Quadro de fronteira: em Afirmação, “Toda máquina de dois passos pode ser desfeita”; em Casos, “× 4, − 10” com um visto e “× 0, + 3” com as entradas 1, 5 e 9 saindo todas 3."
+          },
+          {
+            "ancora": "No quadro, a afirmação: toda máquina de dois passos pode ser desfeita.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro, a afirmação: toda máquina de dois passos pode ser desfeita.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A condição que a salva: nenhum passo multiplica por zero.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Em Condição: “nenhum passo multiplica por zero”."
+          },
+          {
+            "ancora": "Explique com suas palavras, para o Dedé, por que a volta começa somando dez e não dividindo por quatro.",
+            "alvo": "maquina-de-dois-passos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Volta ao quarto com a máquina, a notação e o quadro, parados."
+          },
+          {
+            "ancora": "Explique com suas palavras, para o Dedé, por que a volta começa somando dez e não dividindo por quatro.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique com suas palavras, para o Dedé, por que a volta começa somando dez e não dividindo por quatro.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a máquina com as setas de ida e de volta, a notação f inversa e o quadro de fronteira com a condição, parados, enquanto quem assiste explica a ordem da volta"
+      },
+      "bloco": "video-32-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na feira de ciências, a máquina da dupla soma oito ao número de entrada e depois multiplica por três. Saiu cinquenta e um. [engaging, energetic, conversational voice] O Dedé tentou entradas numa tabela: cinco deu trinta e nove, pouco; nove deu cinquenta e um. A Debinha desfez do fim para o começo: cinquenta e um dividido por três, dezessete; dezessete menos oito, nove. [curious] As duas acharam nove. Qual delas serviria para qualquer saída, sem sorte? [short pause] [pleased, lively voice] A tabela mostra a máquina rodando para a frente e serve para conferir, mas acha a entrada por tentativa. A volta da Debinha acha a entrada direto, para qualquer saída. E as duas se completam: depois de desfazer, rode a máquina para a frente e confira a saída.\n\n[engaging, energetic, conversational voice] Se a máquina soma cinco e dobra, para voltar eu divido por dois e depois tiro cinco. Vou percorrer o caminho de volta e testar a resposta na ida.\n\n[engaging, energetic, conversational voice] Cada linha do programa transforma o valor anterior. Se escrevo somar dois e depois multiplicar três, a entrada um vira três e depois nove. Para desfazer, começo pela última transformação. Vou testar mais de uma entrada.\n\n[upbeat, encouraging voice] Agora é a sua vez, com outra máquina. O plano tem três passos: desfazer o último, desfazer o primeiro e conferir. [engaging, energetic, conversational voice] A máquina divide por três e depois soma catorze. Saiu trinta e nove. [curious] Antes de desfazer, aposte: a entrada é maior ou menor que a saída trinta e nove? [short pause] [upbeat, encouraging voice] Desfaça as operações e teste a entrada.",
+      "cena": {
+        "clipe": "video-32-aplicar",
+        "aula": 32,
+        "titulo": "Tentar entradas ou desfazer",
+        "duracaoEstimadaS": 106,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "maquina-de-dois-passos",
+          "tabela-de-tentativas",
+          "cartao-do-plano",
+          "maquina-do-jogo",
+          "computador-vi-2-32-3",
+          "computador-vi-2-32-4"
+        ],
+        "planos": [
+          {
+            "ancora": "Na feira de ciências, a máquina da dupla soma oito ao número de entrada e depois multiplica por três.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé tentou entradas numa tabela: cinco deu trinta e nove, pouco; nove deu cinquenta e um.",
+            "plano": "comparacao",
+            "alvo": "tabela-de-tentativas"
+          },
+          {
+            "alvo": "computador-vi-2-32-3",
+            "ancora": "Se a máquina soma cinco e dobra, para voltar eu divido por dois e depois tiro cinco",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-vi-2-32-4",
+            "ancora": "Cada linha do programa transforma o valor anterior",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez, com outra máquina.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "A máquina divide por três e depois soma catorze.",
+            "plano": "conjunto",
+            "alvo": "maquina-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na feira de ciências, a máquina da dupla soma oito ao número de entrada e depois multiplica por três.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada de projeto; Dedé e Debinha diante de uma máquina de papelão com duas caixas, “+ 8” e “× 3”, e a saída 51. Helena à esquerda."
+          },
+          {
+            "ancora": "Na feira de ciências, a máquina da dupla soma oito ao número de entrada e depois multiplica por três.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na feira de ciências, a máquina da dupla soma oito ao número de entrada e depois multiplica por três.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na feira de ciências, a máquina da dupla soma oito ao número de entrada e depois multiplica por três.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé tentou entradas numa tabela: cinco deu trinta e nove, pouco; nove deu cinquenta e um.",
+            "alvo": "tabela-de-tentativas",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a tabela do Dedé cresce linha a linha: entrada 5 → 39; entrada 9 → 51 com um visto."
+          },
+          {
+            "ancora": "A Debinha desfez do fim para o começo: cinquenta e um dividido por três, dezessete; dezessete menos oito, nove.",
+            "alvo": "volta-da-debinha",
+            "mecanismo": "trajeto",
+            "detalhe": "Na metade direita, na mesma altura, as setas de volta: 51 ÷ 3 = 17, 17 − 8 = 9."
+          },
+          {
+            "ancora": "As duas acharam nove.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "As duas metades paradas, lado a lado."
+          },
+          {
+            "ancora": "As duas acharam nove. Qual delas serviria para qualquer saída, sem sorte?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "As duas acharam nove.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "As duas acharam nove.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A tabela mostra a máquina rodando para a frente e serve para conferir, mas acha a entrada por tentativa.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da tabela, o rótulo “Confere”; embaixo das setas, “Acha direto”; a seta (9 + 8) × 3 = 51 liga as duas."
+          },
+          {
+            "alvo": "computador-vi-2-32-3",
+            "ancora": "Se a máquina soma cinco e dobra, para voltar eu divido por dois e depois tiro cinco",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Fluxograma no computador do Visionário. Mostrar Adicionar bloco, a entrada e o caminho com Um passo. Rodar e conferir a saída. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "alvo": "computador-vi-2-32-4",
+            "ancora": "Cada linha do programa transforma o valor anterior",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Visionário. Mostrar Da seta ao programa. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez, com outra máquina.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 32; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Desfazer o último”, “Desfazer o primeiro”, “Conferir”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com outra máquina.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A máquina divide por três e depois soma catorze.",
+            "alvo": "maquina-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: as caixas “÷ 3” e “+ 14” em fila, a saída 39 e a entrada vazia."
+          },
+          {
+            "ancora": "A máquina divide por três e depois soma catorze.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de desfazer, aposte: a entrada é maior ou menor que a saída trinta e nove?",
+            "alvo": "maquina-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma seta de volta aparece."
+          },
+          {
+            "ancora": "Antes de desfazer, aposte: a entrada é maior ou menor que a saída trinta e nove?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a máquina do jogo com as caixas “÷ 3” e “+ 14”, a saída 39 e a entrada vazia, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-32-aplicar"
+    }
+  ]
+}

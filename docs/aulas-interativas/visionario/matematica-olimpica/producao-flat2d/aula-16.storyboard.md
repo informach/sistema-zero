@@ -1,12 +1,12 @@
 # Aula 16 · Distâncias com triângulos retângulos
 
-Identificar a hipotenusa como o lado de frente para o ângulo reto, justificar a² + b² = c² pela área do quadrado de lado a + b, achar um cateto pela diferença dos quadrados (c² − a², também como (c − a)(c + a)) e explicar por que o cateto que falta não é a diferença dos lados, mesmo quando dois lados quase empatam. · Faça você: Um retângulo tem lado 12 e diagonal 37. Qual é o outro lado? Toque primeiro na hipotenusa. Previsão antes de começar: O outro lado vai dar mais ou menos que 37 − 12 = 25? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora lado 60 e diagonal 61. Toque na hipotenusa. · Plano do jogo: Achar a hipotenusa · Tirar os quadrados · O outro lado · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (prova ou contraexemplo, que fecha a aula).
+Identificar a hipotenusa como o lado de frente para o ângulo reto, justificar a² + b² = c² pela área do quadrado de lado a + b, achar um cateto pela diferença dos quadrados (c² − a², também como (c − a)(c + a)) e explicar por que o cateto que falta não é a diferença dos lados, mesmo quando dois lados quase empatam. · Faça você: Um retângulo tem lado 12 e diagonal 37. Qual é o outro lado? Toque primeiro na hipotenusa. Previsão antes de começar: Um retângulo tem um lado de 12 e diagonal de 37. O outro lado mede mais ou menos que 37 − 12 = 25? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora lado 60 e diagonal 61. Toque na hipotenusa. · Plano do jogo: Achar a hipotenusa · Tirar os quadrados · O outro lado · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (prova ou contraexemplo, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/16-pitagoras.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-16-ideia · O mastro da rádio
 
-Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, Debinha Visionário, Dedé Visionário · Cenário: `patio-da-radio-da-escola` · Figurino: Helena `helena-aula`, Debinha Visionário `debinha-visionario-escola`, Dedé Visionário `dede-visionario-escola`
+Duração estimada: 116 s (pela fala, com as pausas) · Elenco: Helena, Debinha Visionário, Dedé Visionário · Cenário: `patio-da-radio-da-escola` · Figurino: Helena `helena-aula`, Debinha Visionário `debinha-visionario-escola`, Dedé Visionário `dede-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ Duração estimada: 106 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 
 ## Clipe video-16-conferir · Prova ou contraexemplo: o terceiro lado do suporte
 
-Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 90 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

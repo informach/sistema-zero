@@ -42,7 +42,7 @@
                   "plano": ["Somar todos", "Repartir em 3", "Completar"],
                   "tema": "#1f6f5c",
                   "previsao": {
-                    "pergunta": "Os números vão de 11 a 19. A soma de cada linha passa de 40?",
+                    "pergunta": "Distribua os números de 11 a 19 sem repetir, em três linhas de mesma soma. A soma de cada linha passa de 40?",
                     "opcoes": ["Passa", "Não passa"]
                   },
                   "fronteira": {

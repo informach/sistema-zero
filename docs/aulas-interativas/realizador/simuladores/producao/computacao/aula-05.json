@@ -1,0 +1,380 @@
+{
+  "aula": 5,
+  "titulo": "Escolher uma ferramenta",
+  "manifesto": "cursos/computacao/aula-5.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] A Débora vai casar e quer achar nomes repetidos na lista de convidados antes de imprimir os convites. Um jeito é comparar cada nome com a lista inteira. Até a própria posição é visitada, mas ela não conta como repetição. Com dez nomes, são cem comparações. [curious] E se a lista dobrar para vinte nomes? Diga quantas comparações. [short pause] [pleased, lively voice] Quatrocentas: vinte vezes vinte. O dobro de nomes deu quatro vezes o trabalho. [engaging, energetic, conversational voice] Outro jeito, com a lista em ordem alfabética, é passar uma vez só, olhando cada nome ao lado do vizinho: são vinte nomes lidos e dezenove pares de vizinhos. Os dois dão o mesmo resultado, mas gastam recursos bem diferentes, e a diferença cresce com o tamanho da lista. [thoughtful] Para uma lista de cinco nomes, vale a pena se preocupar com o jeito mais econômico? E para uma de quinhentos? [short pause] [upbeat, encouraging voice] A rotina que economiza tempo em uma inscrição pode dar trabalho quando chegam centenas.",
+      "cena": {
+        "clipe": "computacao-realizador-a05-p01",
+        "aula": 5,
+        "titulo": "Quando a lista dobra",
+        "duracaoEstimadaS": 75,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "cenario": "mesa-da-debora",
+        "objetos": [
+          "lista-de-convidados",
+          "grade-de-comparacoes",
+          "passagem-unica",
+          "barras-de-custo",
+          "lista-da-oficina"
+        ],
+        "planos": [
+          {
+            "ancora": "A Débora vai casar",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "comparar cada nome com a lista inteira. Até a própria posição é visitada, mas ela não conta como repetição.",
+            "plano": "detalhe",
+            "alvo": "grade-de-comparacoes"
+          },
+          {
+            "ancora": "Com dez nomes, são cem comparações.",
+            "plano": "detalhe",
+            "alvo": "grade-de-comparacoes"
+          },
+          {
+            "ancora": "E se a lista dobrar para vinte nomes?",
+            "plano": "detalhe",
+            "alvo": "grade-de-comparacoes"
+          },
+          {
+            "ancora": "Quatrocentas: vinte vezes vinte.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "olhando cada nome ao lado do vizinho:",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "a diferença cresce com o tamanho da lista.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Para uma lista de cinco nomes,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "A rotina que economiza tempo em uma inscrição pode dar trabalho quando chegam centenas.",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Débora vai casar",
+            "alvo": "lista-de-convidados",
+            "mecanismo": "aparecer",
+            "detalhe": "Mesa da casa da Débora: um caderno aberto com uma lista de convidados, os nomes como risquinhos, e uma pilha de convites ainda sem nome"
+          },
+          {
+            "ancora": "A Débora vai casar",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Débora vai casar",
+            "alvo": "debora",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "comparar cada nome com a lista inteira. Até a própria posição é visitada, mas ela não conta como repetição.",
+            "alvo": "grade-de-comparacoes",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "A lista vira uma grade, com cada nome na linha e na coluna; um traço liga um nome a todos os outros, um de cada vez"
+          },
+          {
+            "ancora": "comparar cada nome com a lista inteira. Até a própria posição é visitada, mas ela não conta como repetição.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Com dez nomes, são cem comparações.",
+            "alvo": "grade-de-comparacoes",
+            "mecanismo": "contar",
+            "detalhe": "A grade de dez por dez se completa, quadradinho por quadradinho, e um contador para em 100"
+          },
+          {
+            "ancora": "Com dez nomes, são cem comparações.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "E se a lista dobrar para vinte nomes? Diga quantas comparações.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "E se a lista dobrar para vinte nomes?",
+            "alvo": "debora",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Quatrocentas: vinte vezes vinte.",
+            "alvo": "grade-de-comparacoes",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "A grade grande se preenche; duas barras na mesma escala mostram 100 e 400"
+          },
+          {
+            "ancora": "Quatrocentas: vinte vezes vinte.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Quatrocentas: vinte vezes vinte.",
+            "alvo": "debora",
+            "pose": "surpresa",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "olhando cada nome ao lado do vizinho:",
+            "alvo": "passagem-unica",
+            "mecanismo": "trajeto",
+            "detalhe": "A lista em ordem alfabética, e uma seta desce uma vez por ela, comparando cada nome com o de baixo; um contador ao lado para em 20"
+          },
+          {
+            "ancora": "olhando cada nome ao lado do vizinho:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "a diferença cresce com o tamanho da lista.",
+            "alvo": "barras-de-custo",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Duas barras por tamanho de lista, lado a lado e na mesma escala: a da grade dispara e a da passagem cresce devagar"
+          },
+          {
+            "ancora": "a diferença cresce com o tamanho da lista.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Para uma lista de cinco nomes, vale a pena se preocupar com o jeito mais econômico? E para uma de quinhentos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 7
+          },
+          {
+            "ancora": "A rotina que economiza tempo em uma inscrição pode dar trabalho quando chegam centenas.",
+            "alvo": "lista-da-oficina",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, uma lista de inscrições com as linhas viradas"
+          },
+          {
+            "ancora": "A rotina que economiza tempo em uma inscrição pode dar trabalho quando chegam centenas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a lista de inscrições da oficina com as linhas viradas; Helena olha para quem assiste"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[engaging, energetic, conversational voice] O André vai se inscrever num curso de manipulação de alimentos, e o formulário tem vinte campos. Ele testou dois aplicativos. O primeiro abre em 2 segundos e não guarda nada até o fim. O segundo abre em 6 e salva cada campo preenchido. [confident, clear, unhurried voice] Fico com o rápido, tempo é dinheiro. [engaging, energetic, conversational voice] Ele preenche no ônibus, e o sinal cai no meio do caminho. [curious] Se o sinal cair no campo quinze, quanto o aplicativo rápido guarda? Pense e responda. [short pause] [pleased, lively voice] Nada. Ele começa do zero, e os 4 segundos ganhos na abertura viram minutos de retrabalho. [engaging, energetic, conversational voice] Avaliar um programa é medir a tarefa inteira, nas condições reais de quem usa, e não só o número mais fácil. [thoughtful] Além da abertura, que medida você anotaria para comparar os dois? [short pause]\n\n[engaging, energetic, conversational voice] A tela pode abrir depressa e mesmo assim impedir a inscrição. Vou manter a rede e o teclado, trocar a versão do formulário e verificar se consigo salvar. Depois dos dois casos, registre sua primeira tentativa e compare com a revisão.\n\n[upbeat, encouraging voice] Agora é a sua vez: escolha a rotina mais econômica e, depois, a ferramenta que aguenta a conexão da oficina.",
+      "cena": {
+        "clipe": "computacao-realizador-a05-p02",
+        "aula": 5,
+        "titulo": "Rápido para abrir, lento para refazer",
+        "duracaoEstimadaS": 87,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "cenario": "onibus",
+        "objetos": [
+          "formulario-no-celular",
+          "dois-aplicativos",
+          "tarefa-inteira",
+          "lista-da-oficina",
+          "computador-rl-0-5-3"
+        ],
+        "planos": [
+          {
+            "ancora": "O André vai se inscrever num curso de manipulação de alimentos,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "O primeiro abre em 2 segundos",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Fico com o rápido, tempo é dinheiro.",
+            "plano": "proximo",
+            "alvo": "andre"
+          },
+          {
+            "ancora": "o sinal cai no meio do caminho.",
+            "plano": "detalhe",
+            "alvo": "formulario-no-celular"
+          },
+          {
+            "ancora": "Se o sinal cair no campo quinze,",
+            "plano": "detalhe",
+            "alvo": "dois-aplicativos"
+          },
+          {
+            "ancora": "Nada.",
+            "plano": "detalhe",
+            "alvo": "dois-aplicativos"
+          },
+          {
+            "ancora": "Avaliar um programa é medir a tarefa inteira,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Além da abertura, que medida você anotaria para comparar os dois?",
+            "plano": "comparacao"
+          },
+          {
+            "alvo": "computador-rl-0-5-3",
+            "ancora": "A tela pode abrir depressa e mesmo assim impedir a inscrição",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O André vai se inscrever num curso de manipulação de alimentos,",
+            "alvo": "formulario-no-celular",
+            "mecanismo": "aparecer",
+            "detalhe": "O André sentado num banco de ônibus, com o celular na mão; na tela, um formulário longo com campos vazios"
+          },
+          {
+            "ancora": "O André vai se inscrever num curso de manipulação de alimentos,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O André vai se inscrever num curso de manipulação de alimentos,",
+            "alvo": "andre",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "O primeiro abre em 2 segundos",
+            "alvo": "dois-aplicativos",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Dois celulares lado a lado, com barras de abertura na mesma escala, 2 e 6 segundos; o primeiro tem os campos sem marca, e o segundo, um pequeno símbolo de salvo em cada campo"
+          },
+          {
+            "ancora": "O primeiro abre em 2 segundos",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Fico com o rápido, tempo é dinheiro.",
+            "alvo": "andre",
+            "pose": "falando",
+            "expressao": "satisfeita",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "o sinal cai no meio do caminho.",
+            "alvo": "formulario-no-celular",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O ícone de sinal do celular cai para zero, com o formulário preenchido até a metade"
+          },
+          {
+            "ancora": "o sinal cai no meio do caminho.",
+            "alvo": "andre",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Se o sinal cair no campo quinze, quanto o aplicativo rápido guarda? Pense e responda.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Nada.",
+            "alvo": "dois-aplicativos",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Os quinze campos do primeiro celular esvaziam de uma vez; o segundo mantém os seus, cada um com o símbolo de salvo"
+          },
+          {
+            "ancora": "Nada.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Nada.",
+            "alvo": "andre",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Avaliar um programa é medir a tarefa inteira,",
+            "alvo": "tarefa-inteira",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Duas barras novas, na mesma escala, da tarefa inteira (abrir, preencher e refazer); a barra do primeiro fica bem mais comprida"
+          },
+          {
+            "ancora": "Avaliar um programa é medir a tarefa inteira,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Além da abertura, que medida você anotaria para comparar os dois?",
+            "alvo": "tarefa-inteira",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "Uma tabela com a coluna tempo de abertura preenchida e uma segunda coluna em branco, pulsando"
+          },
+          {
+            "ancora": "Além da abertura, que medida você anotaria para comparar os dois?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 7
+          },
+          {
+            "alvo": "computador-rl-0-5-3",
+            "ancora": "A tela pode abrir depressa e mesmo assim impedir a inscrição",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar Inscrição usando o teclado. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "lista-da-oficina",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, a lista de inscrições e dois formulários virados"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a lista de inscrições e os dois formulários virados na tela grande; Helena olha para quem assiste"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

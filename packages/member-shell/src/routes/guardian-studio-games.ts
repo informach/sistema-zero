@@ -1,6 +1,7 @@
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { GuardianCreationItemIdSchema } from '@sistemazero/core/parent-controls/guardian-creations'
 import {
+  type GuardianGameTool,
   GuardianPensaIdeaDownloadSchema,
   GuardianStudioGameActionSchema,
   GuardianStudioGamesSchema,
@@ -29,8 +30,8 @@ type GameParams = ProfileParams & { gameId: string }
 
 /**
  * As palavras e os caminhos de cada ferramenta (19/12/2026): os jogos do Estúdio, os desenhos do
- * Pinta, os modelos do Molda e as ideias do Pensa seguem as mesmas regras e as mesmas rotas do
- * Members, cada uma no seu endereço.
+ * Pinta, os modelos do Molda, as ideias do Pensa e as músicas do Sonora seguem as mesmas regras e
+ * as mesmas rotas do Members, cada uma no seu endereço.
  */
 const FERRAMENTA = {
   studio: {
@@ -68,6 +69,15 @@ const FERRAMENTA = {
     o: 'a ideia',
     este: 'Esta ideia',
     tirado: 'A ideia tirada não foi registrada.',
+  },
+  // Só o lado da criança: o responsável não tem a lista das músicas.
+  sonora: {
+    marks: 'sonora-song-marks',
+    os: 'as músicas',
+    dos: 'das músicas',
+    o: 'a música',
+    este: 'Esta música',
+    tirado: 'A música tirada não foi registrada.',
   },
 } as const satisfies Record<StudioGameMarkTool, Record<string, string>>
 type Palavras = (typeof FERRAMENTA)[StudioGameMarkTool]
@@ -123,7 +133,7 @@ export function createParentStudioGamesRoutes(
   session: Pick<SessionModule, 'getSession'>,
   gateway: Gateway,
   /** Os desenhos do Pinta (19/12/2026) usam as mesmas rotas, com `pinta`. */
-  tool: StudioGameMarkTool = 'studio',
+  tool: GuardianGameTool = 'studio',
 ) {
   const p = FERRAMENTA[tool]
   const base = (profileId: string) => `/members/parents/children/${profileId}/${p.parent}`

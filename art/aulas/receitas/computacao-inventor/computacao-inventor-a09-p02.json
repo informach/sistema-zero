@@ -1,0 +1,276 @@
+{
+  "versao": 1,
+  "cenario": "aurora-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1678,
+      "y": 263,
+      "escala": 1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aurora-09-2-00",
+      "id": "aurora-09-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "4 amarelas, 3 vermelhas, 2 amarelas.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-09-2-01",
+      "id": "aurora-09-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "4 amarelas, 3 vermelhas, 2 amarelas.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quantas bandeirinhas tem o varal inteiro? Diga em voz alta.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-09-2-02",
+      "id": "aurora-09-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quantas bandeirinhas tem o varal inteiro? Diga em voz alta.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "num varal em que cada bandeirinha tem uma cor diferente da vizinha, esse jeito ainda economiza símbolos?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-09-2-03",
+      "id": "aurora-09-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Nove: quatro, mais três, mais duas.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "num varal em que cada bandeirinha tem uma cor diferente da vizinha, esse jeito ainda economiza símbolos?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-09-2-04",
+      "id": "aurora-09-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "num varal em que cada bandeirinha tem uma cor diferente da vizinha, esse jeito ainda economiza símbolos?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Antes de editar, comparo autor e data",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-09-2-05",
+      "id": "aurora-09-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Não. Cada cor precisaria de um número um ao lado. O recado ficaria até maior.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Antes de editar, comparo autor e data",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-09-2-06",
+      "id": "aurora-09-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Antes de editar, comparo autor e data",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-09-2-07",
+      "id": "aurora-09-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Copiar e colar",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Dou um nome",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aurora-09-2-08",
+      "id": "aurora-09-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Dou um nome",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-09-2-09",
+      "id": "aurora-09-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aurora-09-2-01",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "4 amarelas, 3 vermelhas, 2 amarelas.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quantas bandeirinhas tem o varal inteiro? Diga em voz alta.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-inventor"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quantas bandeirinhas tem o varal inteiro? Diga em voz alta.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "num varal em que cada bandeirinha tem uma cor diferente da vizinha, esse jeito ainda economiza símbolos?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Nove bandeirinhas em três grupos",
+      "ilustracao": "aurora-09-2-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

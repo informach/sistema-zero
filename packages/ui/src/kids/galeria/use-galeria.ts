@@ -24,7 +24,7 @@ export type JanelaDaGaleria = { tipo: 'opcoes' | 'nome' | 'presa' | 'apagar'; id
 const sem = (ids: ReadonlySet<string>, fora: string) => new Set([...ids].filter((i) => i !== fora))
 
 /**
- * O que acontece na galeria, igual nas quatro ferramentas e nas sete faixas: procurar, pôr em ordem,
+ * O que acontece na galeria, igual em todas as ferramentas e nas sete faixas: procurar, pôr em ordem,
  * abrir, mudar o nome, copiar, tirar com o tempo de desfazer e trazer de volta da caixa.
  */
 export function useGaleria(

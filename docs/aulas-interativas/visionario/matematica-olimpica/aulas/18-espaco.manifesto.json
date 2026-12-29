@@ -53,7 +53,7 @@
                   "plano": ["O prisma", "Encher com a pirâmide", "O volume"],
                   "tema": "#b5470a",
                   "previsao": {
-                    "pergunta": "Uma camada do prisma tem 63 cubinhos. A pirâmide vai ter mais ou menos que uma camada?",
+                    "pergunta": "Uma pirâmide tem base de 63 unidades de área e altura 2. Seu volume é maior ou menor que uma camada de 63 cubinhos unitários?",
                     "opcoes": [
                       "Mais que uma camada",
                       "Menos que uma camada",

@@ -1,5 +1,7 @@
 # Educação financeira • Realizador: Estudar e resolver problemas financeiros
 
+Para gravar, abra o [roteiro integrado](../simuladores/leitura/educacao-financeira.md). A [pasta de produção](../simuladores/README.md) reúne os manifestos com as atividades e as demonstrações que entram antes da prática.
+
 Curso com dois vídeos previstos por aula, uma prática interativa obrigatória e apostila ilustrada opcional. Os roteiros são arquivos da equipe; não são aulas obrigatórias em texto.
 
 - [Abrir o percurso](index.html).

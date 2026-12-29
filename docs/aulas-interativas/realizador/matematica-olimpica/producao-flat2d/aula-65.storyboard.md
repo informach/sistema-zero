@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/65-analitica-espacial.roteir
 
 ## Clipe video-65-ideia · Da reta para uma equação só
 
-Duração estimada: 117 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`
+Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ Duração estimada: 117 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 5 | “Em que segundo o drone toca a cobertura?” | detalhe | O ponto do drone para antes do plano, com um ponto de interrogação. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | passar a vez |
 | 6 | “Troque x, y e z da equação do plano pelas coordenadas da reta: dois t mais t mais dois t é cinco t, igual a trinta e cinco.” | detalhe | 2t + t + 2t = 5t = 35 ⇒ t = 7; P = (14, 7, 14), e 14 + 7 + 14 = 35; o ponto acende no plano. | André `apontar-d` | eixos | resolver |
 | 7 | “E se as coordenadas da direção somassem zero?” | detalhe | Ao lado: “0t = 35: nenhum ponto” e “0t = 0: a reta inteira no plano”, com uma reta paralela ao plano e outra deitada nele. | só a voz da Helena | eixos | dizer a condição |
-| 8 | “Explique em voz alta por que substituir a reta no plano deixa uma equação com uma letra só.” | conjunto | Volta ao quarto com o desenho e a equação, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 8 | “Explique do seu jeito por que substituir a reta no plano deixa uma equação com uma letra só.” | conjunto | Volta ao quarto com o desenho e a equação, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** o desenho com a reta do drone furando a cobertura e a equação em t, parados, enquanto quem assiste explica a substituição.
 
@@ -25,7 +25,7 @@ Duração estimada: 117 s (pela fala, com as pausas) · Elenco: Helena, André �
 
 ## Clipe video-65-aplicar · Andar na reta ou substituir
 
-Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `mesa-de-estudo` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `mesa-de-estudo` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

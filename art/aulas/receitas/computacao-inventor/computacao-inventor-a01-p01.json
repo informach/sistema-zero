@@ -1,0 +1,388 @@
+{
+  "versao": 1,
+  "cenario": "aurora-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-inventor",
+      "x": 1682,
+      "y": 391,
+      "escala": 0.86
+    },
+    {
+      "id": "zappy",
+      "x": 1614,
+      "y": 40,
+      "escala": 0.57
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aurora-01-1-00",
+      "id": "aurora-01-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Sabe o jogo do celular?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Comigo está o Zappy.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-01-1-01",
+      "id": "aurora-01-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "você vai planejar o caminho de um veículo lunar,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Primeiro a gente assiste,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-01-1-02",
+      "id": "aurora-01-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "remontar um recado que chega em pedaços",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Primeiro a gente assiste,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-01-1-03",
+      "id": "aurora-01-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "programar um jogo seu.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Primeiro a gente assiste,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-01-1-04",
+      "id": "aurora-01-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Repare no aplicativo de ônibus da Debinha.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "esses jeitos de usar se chamam tipos de dados:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-01-1-05",
+      "id": "aurora-01-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Com o 4 dá para fazer conta:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Já o 702 é o nome da linha,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-01-1-06",
+      "id": "aurora-01-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Já o 702 é o nome da linha,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E o lotado só pode ser sim ou não.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-01-1-07",
+      "id": "aurora-01-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "E o lotado só pode ser sim ou não.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "esses jeitos de usar se chamam tipos de dados:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-01-1-08",
+      "id": "aurora-01-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "esses jeitos de usar se chamam tipos de dados:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Qual das três informações você usaria numa conta? Aponte.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-01-1-09",
+      "id": "aurora-01-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Qual das três informações você usaria numa conta? Aponte.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E o número da sua casa: ele é texto ou número? Por quê?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-01-1-10",
+      "id": "aurora-01-1-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Isso, os 4 minutos.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E o número da sua casa: ele é texto ou número? Por quê?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-01-1-11",
+      "id": "aurora-01-1-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "E o número da sua casa: ele é texto ou número? Por quê?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na placa, ele identifica a casa.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-01-1-12",
+      "id": "aurora-01-1-12",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na placa, ele identifica a casa.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.08,
+      "centroX": 960,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": {
+        "fala": "Sabe o jogo do celular?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "dx": 742,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "aurora-01-1-04",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Com o 4 dá para fazer conta:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "esses jeitos de usar se chamam tipos de dados:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-inventor",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "aceno",
+      "segundos": 1.55
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "você vai planejar o caminho de um veículo lunar,",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Na placa, ele identifica a casa.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Qual das três informações você usaria numa conta? Aponte.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "E o número da sua casa: ele é texto ou número? Por quê?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Que tipo de dado é esse?",
+      "ilustracao": "aurora-01-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Eu topo testar tudo, mas aviso que adoro apertar o botão errado!",
+      "tomada": "fala-dabf170f23619312b2341c6e"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

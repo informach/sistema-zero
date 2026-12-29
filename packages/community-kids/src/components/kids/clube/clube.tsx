@@ -102,7 +102,12 @@ export function Clube({
           context.space.description ||
           'Troque ideias, tire dúvidas e mostre o que você está criando.'
         }
-        fala={['Clube dos Criadores.', equipe, 'Escolha um assunto para ver as conversas.']}
+        fala={[
+          'Clube dos Criadores.',
+          ...(crianca ? [respeito] : []),
+          equipe,
+          'Escolha um assunto para ver as conversas.',
+        ]}
         voltar={crianca ? voltarPara(MURAL) : null}
         ladoDesce={!crianca}
       >

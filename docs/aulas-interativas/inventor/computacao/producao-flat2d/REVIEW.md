@@ -1,5 +1,7 @@
 # Review · Missão Aurora (Computação do Inventor)
 
+> Na revisão de 28/12/2026, as 15 aulas passaram a conferir a hipótese antes da prática. A história da atividade omite a abertura e o convite já ouvido. O teste da página na aula 15 é individual, no simulador. A referência abaixo ao trabalho de outra dupla pertence à versão anterior. [Mapa dos desafios](../../REVISAO-2026-12-28.md)
+
 Review do curso inteiro e das quinze aulas: didática, adequação à faixa de 11 e 12 anos e ao Guia de Perfis Pedagógicos (seção Inventor e parte comum), coesão entre as aulas, coerência entre vídeo, Faça você, pistas, manifesto e BNCC, eficácia, eficiência e envolvimento real de quem tem 11 e 12 anos. Cada achado traz o trecho que o comprova e a correção feita na fonte. As falas corrigidas estão nos [roteiros](../roteiros/), nos manifestos (história, título e retomada de cada momento) e no [arquivo de voz](../vozes/aulas-inventor.elevenlabs.txt); a produção está nos storyboards desta pasta, e a fonte única de tudo isso é o [gerador](gerador/README.md).
 
 ## O curso como um todo

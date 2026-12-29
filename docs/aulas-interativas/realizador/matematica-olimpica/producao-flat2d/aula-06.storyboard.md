@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/06-orientacao-espacial.rotei
 
 ## Clipe video-6-ideia · Os trajetos que passam pela esquina
 
-Duração estimada: 129 s (pela fala, com as pausas) · Elenco: Helena, Débora, Zappy · Cenário: `mesa-de-estudo` · Figurino: Helena `helena-aula`, Débora `debora`
+Duração estimada: 128 s (pela fala, com as pausas) · Elenco: Helena, Débora, Zappy · Cenário: `mesa-de-estudo` · Figurino: Helena `helena-aula`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -21,7 +21,7 @@ Duração estimada: 129 s (pela fala, com as pausas) · Elenco: Helena, Débora,
 | 9 | “Os caminhos: somar as entradas de cada esquina no mapa; multiplicar as quadras, uma vezes duas; ou ir pelo trajeto com menos semáforo.” | medio | Na área Caminhos, três cartões: “Somar as entradas no mapa”, “Multiplicar as quadras”, “Menos semáforo”. | só a voz da Helena | situação | mostrar os caminhos |
 | 10 | “Qual caminho responde se dá um trajeto por noite?” | medio | Os três cartões parados. **pausa de 3 s** | Helena `escuta` (curiosa); Débora `pensar` | tudo | escolher o caminho |
 | 11 | “Somar as entradas: são três trajetos, menos que as cinco noites.” | medio | O primeiro cartão ganha um visto; na área Razão: “Cada trajeto chega à esquina por baixo ou pela esquerda: somar conta cada um uma vez.” | Helena `apresentar` (satisfeita); Débora `repouso` | caminhos | dar a razão |
-| 12 | “Diga em voz alta quantos trajetos levam a duas quadras a leste e duas ao norte.” | medio | Volta ao quadro de decisão completo, parado, com a malha ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
+| 12 | “Identifique quantos trajetos levam a duas quadras a leste e duas ao norte.” | medio | Volta ao quadro de decisão completo, parado, com a malha ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
 
 **Voz do Zappy:** “Três antes e três depois: então são seis trajetos, não é?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -51,7 +51,7 @@ Duração estimada: 103 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-6-conferir · Conferir a solução: a esquina em obra
 
-Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
+Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 4 | “A linha três somou os trechos, como se cada trajeto fosse um trecho de antes ou um de depois.” | detalhe | A linha 3 ganha contorno; ao lado, cada um dos três trechos até a obra se liga ao único trecho depois: 3 · 1 = 3. | Helena `apresentar` (atencao); André `repouso`; Débora `pensar` | linhas 1, 2 e 4 | explicar sem julgar e nomear a condição |
 | 5 | “Então evitam a obra cinco menos três, dois trajetos.” | detalhe | Embaixo: 5 − 3 = 2; os dois trajetos sem obra aparecem desenhados na malha, os dois subindo depois da esquina da obra; o “não dá” da linha 4 é riscado. | só a voz da Helena | linhas | mostrar o limite da resposta |
 | 6 | “A Débora reescreveu a linha três: passam pela obra três vezes um, porque os trechos se combinam.” | conjunto | Débora risca a linha 3 e escreve “Passam: 3 · 1 = 3.”; André confere no celular. | Helena `apresentar` (satisfeita); André `repouso`; Débora `apontar-d` | tela | reescrever a linha |
-| 7 | “Diga em voz alta quando os trechos se somam e quando se multiplicam, com um exemplo seu.” | medio | A solução reescrita parada, com os dois trajetos embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 7 | “Identifique quando os trechos se somam e quando se multiplicam, com um exemplo seu.” | medio | A solução reescrita parada, com os dois trajetos embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução da Débora com a linha três reescrita e os dois trajetos sem obra desenhados embaixo, parada, enquanto quem assiste diz quando os trechos se somam e quando se multiplicam.
 

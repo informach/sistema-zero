@@ -1,0 +1,378 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador",
+  "lessonSlug": "computacao-realizador-aula-15",
+  "title": "Sua agenda de atendimento",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Vagas onde a procura está\n\nMontar, testar e exportar uma agenda que distribui vagas por turno e mostra a fila esperada.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a15-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Um plano que aguenta dois dias\n\nMontar, testar e exportar uma agenda que distribui vagas por turno e mostra a fila esperada.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a15-p02\n\nAntes do Faça você, mostre Fluxograma no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nSe há mais vagas que pedidos, ninguém espera. Vou testar também a situação em que as vagas acabam exatamente no último pedido.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nSe chegam quatro pedidos para três vagas, a planilha mostra uma pessoa na fila. Vou defender minha distribuição com esse número. Se a demanda mudar, preciso conferir os dois turnos antes de responder."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota. Depois dos dois casos, faça “Fila depois do atendimento” e depois “Uma contraproposta para a fila” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "O total de vagas não diz se elas estão no horário em que as pessoas podem ir. No posto de saúde, dividir 12 consultas em seis e seis deixava três pessoas da manhã sem consulta e três vagas vazias à tarde. A divisão nasce dos dados da procura.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Divida as oito vagas do dia entre manhã e tarde e estime a espera.",
+                "hints": [
+                  "Quantas pessoas pediram cada turno?",
+                  "Compare, turno a turno, a procura com as vagas."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "acordo",
+                  "historia": "O posto de saúde do bairro tem 12 consultas por dia, entre manhã e tarde. Pelos registros, a procura é de 9 pessoas de manhã e 3 à tarde. “Seis e seis é o mais justo, ninguém pode reclamar.” Dividindo seis e seis, quantas pessoas da manhã ficam sem consulta? Diga o número. Três, e à tarde sobram três vagas vazias. São 12 vagas para 12 pessoas, e mesmo assim gente fica sem atendimento, porque a vaga só serve no horário em que a pessoa pode ir. Uma boa divisão nasce dos dados da procura, e não da conta mais simples. E nem sempre é você quem decide: às vezes, é preciso negociar. Se a direção só aceitar até 8 consultas de manhã, que proposta você levaria, e que dado usaria para defendê-la? Guarde essa ideia, porque daqui a pouco é você quem vai dividir as vagas da oficina.",
+                  "titulo": "Vagas onde a procura está",
+                  "quadro": "Pedidos • 5 de manhã e 3 à tarde. Há 8 vagas no dia, e a tarde fica com as que sobram. Cada pessoa só pode ir no turno que pediu.",
+                  "grupos": [
+                    {
+                      "nome": "Vagas de manhã",
+                      "opcoes": ["3", "4", "5"]
+                    },
+                    {
+                      "nome": "Pedidos em espera",
+                      "opcoes": ["0", "1", "2"]
+                    }
+                  ],
+                  "exemplo": [0, 1],
+                  "previsao": {
+                    "nome": "Se houver quatro vagas em cada turno, quantas pessoas ficarão em espera?",
+                    "opcoes": ["0", "1", "2"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "acordo",
+                  "planos": [[2, 0]],
+                  "ajuste": "Compare a procura de cada turno com as vagas nesse horário.",
+                  "tente": "A divisão está certa. Confira no painel quantas pessoas ficaram em espera.",
+                  "explanation": "Com cinco vagas de manhã e três à tarde, não há espera nem ociosidade."
+                }
+              },
+              "desafio": "Uma vaga fica indisponível à tarde. Teste mentalmente sua divisão nos dois cenários. Qual critério faria você redistribuir as vagas?",
+              "percursoRealizador": "1-15"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Um plano bom é testado em mais de um cenário, com os resultados guardados lado a lado. A divisão que o André fez olhando só a segunda sobrava no almoço e faltava no jantar da sexta. Ao apresentar, diga a escolha, o que ela resolve e o que o teste não cobriu.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Divida 10 vagas para que, nos dois cenários, no máximo uma pessoa espere.",
+                "hints": [
+                  "Teste primeiro a maior procura de manhã e depois a maior procura da tarde.",
+                  "Qual divisão deixa no máximo uma pessoa esperando em A? E em B?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "agenda",
+                  "historia": "O André vai contratar uma ajudante e precisa decidir quantas marmitas fazer para o almoço e quantas para o jantar. A procura muda: na segunda, os pedidos se concentram no almoço; na sexta, no jantar. Ele montou uma divisão olhando só a segunda. Uma divisão que funciona na segunda serve também para a sexta? Pense e responda. Nem sempre. A procura mudou, e a mesma divisão pode sobrar num turno e faltar no outro. Um plano bom é testado em mais de um cenário, e os resultados ficam guardados lado a lado. Ao apresentar, você diz a escolha, o que ela resolve e o que o teste não cobriu. Ao apresentar a sua escolha à equipe, que limite do seu teste você contaria junto? Agora é a sua vez: divida as vagas da oficina entre os turnos e, depois, monte a agenda que aguenta os dois cenários.",
+                  "titulo": "Um plano que aguenta dois dias",
+                  "quadro": "Cenário A • 6 pedidos de manhã e 3 à tarde. Cenário B • 4 de manhã e 5 à tarde. Cada pessoa só vai no turno que pediu.",
+                  "grupos": [
+                    {
+                      "nome": "Vagas de manhã",
+                      "opcoes": ["4", "5", "6", "7"]
+                    },
+                    {
+                      "nome": "Excedente",
+                      "opcoes": ["Mostrar espera", "Omitir pedido"]
+                    },
+                    {
+                      "nome": "Comparação",
+                      "opcoes": ["Só último cenário", "Preservar os dois"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "agenda",
+                  "planos": [[1, 0, 1], [2, 0, 1]],
+                  "ajuste": "Veja nos dois cenários quantas pessoas ficaram esperando com essa divisão.",
+                  "tente": "A divisão funciona nos dois cenários. Quem espera aparece na agenda? E os dois testes ficaram guardados?",
+                  "explanation": "O plano limita a espera nos dois cenários. Compare agora o efeito de mudar uma vaga de turno."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Fila depois do atendimento",
+              "rever": "Compare a procura com a capacidade antes de calcular a sobra.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O turno tem seis vagas. A entrada é a quantidade de pedidos. Devolva quantos ficam na fila, sem gerar valores negativos.",
+                "hints": ["Compare a procura com a capacidade antes de calcular a sobra."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-0-15-3",
+                  "band": "realizador",
+                  "title": "Fila depois do atendimento",
+                  "goal": "O turno tem seis vagas. A entrada é a quantidade de pedidos. Devolva quantos ficam na fila, sem gerar valores negativos.",
+                  "help": "Compare a procura com a capacidade antes de calcular a sobra.",
+                  "apps": ["Fluxograma"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Programar",
+                      "app": "Fluxograma",
+                      "say": "O turno tem seis vagas. A entrada é a quantidade de pedidos. Devolva quantos ficam na fila, sem gerar valores negativos.",
+                      "tip": "Compare a procura com a capacidade antes de calcular a sobra.",
+                      "done": [
+                        {
+                          "key": "fluxo"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Testar as entradas",
+                      "app": "Fluxograma",
+                      "say": "Selecione cada entrada e use Rodar. Ao editar, repita os testes.",
+                      "tip": "Compare a procura com a capacidade antes de calcular a sobra.",
+                      "done": [
+                        {
+                          "key": "resultado:0"
+                        },
+                        {
+                          "key": "resultado:1"
+                        },
+                        {
+                          "key": "resultado:2"
+                        },
+                        {
+                          "key": "resultado:3"
+                        },
+                        {
+                          "key": "resultado:4"
+                        }
+                      ]
+                    }
+                  ],
+                  "flow": {
+                    "entradas": [0, 5, 6, 7, 12],
+                    "inicial": []
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-0-15-3",
+                  "rules": [
+                    {
+                      "key": "resultado:0",
+                      "accept": ["0"],
+                      "hint": "Com a entrada 0, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:1",
+                      "accept": ["0"],
+                      "hint": "Com a entrada 5, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:2",
+                      "accept": ["0"],
+                      "hint": "Com a entrada 6, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:3",
+                      "accept": ["1"],
+                      "hint": "Com a entrada 7, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:4",
+                      "accept": ["6"],
+                      "hint": "Com a entrada 12, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "caminhos",
+                      "accept": ["sim"],
+                      "hint": "Use uma pergunta para separar os dois caminhos."
+                    }
+                  ],
+                  "example": [
+                    ["fluxo", "[[\"maior\",6,2,3],[\"subtrair\",6,0,0],[\"definir\",0,0,0]]"],
+                    ["rodar", "0"],
+                    ["rodar", "1"],
+                    ["rodar", "2"],
+                    ["rodar", "3"],
+                    ["rodar", "4"]
+                  ],
+                  "explanation": "A fila mede só a procura que ultrapassou a capacidade do turno."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Uma contraproposta para a fila",
+              "rever": "Some as vagas e preserve os pedidos prioritários da tarde. Mostre onde sobra fila.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Distribua as vagas. Responda à nova demanda com o mesmo total e explique a espera.",
+                "hints": [
+                  "Some as vagas e preserve os pedidos prioritários da tarde. Mostre onde sobra fila."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-0-15-4",
+                  "band": "realizador",
+                  "title": "Uma contraproposta para a fila",
+                  "goal": "Distribua as vagas. Responda à nova demanda com o mesmo total e explique a espera.",
+                  "help": "Some as vagas e preserve os pedidos prioritários da tarde. Mostre onde sobra fila.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que a fila não zera?",
+                      "choices": [
+                        "Os pedidos superam o total de vagas",
+                        "Sobram vagas nos dois turnos"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira o pedido, monte a mensagem e envie a primeira proposta simulada.",
+                      "tip": "Some as vagas e preserve os pedidos prioritários da tarde. Mostre onde sobra fila.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Leia a resposta recebida. Revise os dados e a mensagem e envie a nova versão.",
+                      "tip": "Some as vagas e preserve os pedidos prioritários da tarde. Mostre onde sobra fila.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Por que a fila não zera?",
+                      "tip": "Some as vagas e preserve os pedidos prioritários da tarde. Mostre onde sobra fila.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "agendaTurno"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-0-15-4",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Some as vagas e preserve os pedidos prioritários da tarde. Mostre onde sobra fila."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Os pedidos superam o total de vagas"],
+                      "hint": "Some as vagas e preserve os pedidos prioritários da tarde. Mostre onde sobra fila."
+                    }
+                  ],
+                  "example": [
+                    [
+                      "documentar",
+                      "{\"dados\":[6,6,1],\"texto\":\"Envio minha primeira versão.\"}"
+                    ],
+                    [
+                      "documentar",
+                      "{\"dados\":[7,5,1],\"texto\":\"Mantive a tarde e mostrei que treze pedidos disputam doze vagas.\"}"
+                    ],
+                    ["campo:fim", "Os pedidos superam o total de vagas"]
+                  ],
+                  "explanation": "Os pedidos superam o total de vagas. Some as vagas e preserve os pedidos prioritários da tarde. Mostre onde sobra fila."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Vagas onde a procura está",
+      "objective": "Montar, testar e exportar uma agenda que distribui vagas por turno e mostra a fila esperada.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Um plano que aguenta dois dias",
+      "objective": "Montar, testar e exportar uma agenda que distribui vagas por turno e mostra a fila esperada.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Montar, testar e exportar uma agenda que distribui vagas por turno e mostra a fila esperada.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

@@ -1438,26 +1438,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Júlio comprou uma ação por R$ 40, recebeu R$ 3 de dividendo e vendeu a ação por R$ 38. Sem custos, qual foi o resultado?",
+                    "prompt": "Júlio comprou uma ação por R$ 60, recebeu R$ 4 de dividendo e vendeu a ação por R$ 58. Sem custos, qual foi o resultado?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Ganhou R$ 3."
+                          "label": "Ganhou R$ 4."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Ganhou R$ 1."
+                          "label": "Ganhou R$ 2."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Ganhou R$ 41."
+                          "label": "Ganhou R$ 62."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Perdeu R$ 5."
+                          "label": "Perdeu R$ 6."
                         },
                         {
                           "id": "opcao-5",
@@ -1471,13 +1471,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "Entraram 38 + 3 = R$ 41. A ação custou R$ 40. O ganho foi de 41 − 40 = R$ 1.",
+                      "explanation": "Entraram 58 + 4 = R$ 62. A ação custou R$ 60. O ganho foi de 62 − 60 = R$ 2.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "R$ 3 é só o dividendo. A venda foi por R$ 2 a menos que a compra.",
-                        "opcao-2": "Entraram 38 + 3 = R$ 41. A ação custou R$ 40. O ganho foi de 41 − 40 = R$ 1.",
-                        "opcao-3": "R$ 41 é tudo o que entrou. Falta tirar os R$ 40 da compra.",
+                        "opcao-1": "R$ 4 é só o dividendo. A venda foi por R$ 2 a menos que a compra.",
+                        "opcao-2": "Entraram 58 + 4 = R$ 62. A ação custou R$ 60. O ganho foi de 62 − 60 = R$ 2.",
+                        "opcao-3": "R$ 62 é tudo o que entrou. Falta tirar os R$ 60 da compra.",
                         "opcao-4": "Você tirou o dividendo. Dividendo é dinheiro que entra.",
-                        "opcao-5": "Você comparou só os preços, 40 e 38. Faltou o dividendo de R$ 3.",
+                        "opcao-5": "Você comparou só os preços, 60 e 58. Faltou o dividendo de R$ 4.",
                         "blank": "Ficou em branco."
                       }
                     }

@@ -123,6 +123,11 @@ async function abrir(faixa: string, semInternet = false) {
     }
     const botoes = () => [...cartao.querySelectorAll<HTMLElement>('.kz-pe-da-missao button')]
     return {
+      mostrar: () => {
+        const rodada = um('.kz-dig')
+        if (!rodada) throw new Error('Faltou a rodada.')
+        rodada.getBoundingClientRect = () => new DOMRect(0, 0, 320, 240)
+      },
       frase: () => um('.kz-dig-frase')?.getAttribute('aria-label') ?? '',
       feitas: () => cartao.querySelectorAll('.kz-dig-letra[data-estado="feita"]').length,
       pronta: () => um('.kz-dig')?.hasAttribute('data-fim') ?? false,
@@ -207,11 +212,19 @@ test('o teclado de verdade escreve, e o Recomeçar limpa só aquele cartão', as
   const [um, outro] = await abrir('construtor')
   if (!um || !outro) throw new Error('Faltou um cartão.')
   const letra = um.frase().charAt(0)
-  await act(async () => {
-    document.body.dispatchEvent(
-      new KeyboardEvent('keydown', { key: letra, bubbles: true, cancelable: true }),
-    )
-  })
+  const digitar = async () => {
+    const evento = new KeyboardEvent('keydown', { key: letra, bubbles: true, cancelable: true })
+    await act(async () => {
+      document.body.dispatchEvent(evento)
+    })
+    return evento.defaultPrevented
+  }
+  // Sem geometria no DOM de teste, os dois cartões começam fora da área visível.
+  expect(await digitar()).toBe(false)
+  expect(um.feitas() + outro.feitas()).toBe(0)
+  um.mostrar()
+  outro.mostrar()
+  expect(await digitar()).toBe(true)
   // Uma tecla escreve num cartão só.
   expect(um.feitas() + outro.feitas()).toBe(1)
   await um.apertar('Recomeçar')
@@ -227,4 +240,52 @@ test('sem internet, a frase fica pronta na tela e o Conferir aparece para tentar
   await ate('o Conferir', () => um.botoes().includes('Conferir'))
   await um.apertar('Conferir')
   expect(um.pronta()).toBe(true)
+})
+
+test('no Meu Computador, consultar as outras abas mantém a frase em andamento ou pronta', async () => {
+  const { DigitacaoDoPc } = await import('@sistemazero/ui/kids/computador')
+  const { treinos } = await import('@sistemazero/core/activity-games/simulador')
+  const { programaDe } = await import('../../src/components/simulador/programas')
+  const el = document.createElement('div')
+  document.body.append(el)
+  const root = createRoot(el)
+  abertos.push(async () => {
+    await act(async () => root.unmount())
+    el.remove()
+  })
+  await act(async () => {
+    root.render(
+      <DigitacaoDoPc
+        janela={{ programa: programaDe('explorador', 'Digitação') }}
+        faixa="explorador"
+        missoes={treinos.explorador}
+        ativo
+        balao={() => null}
+        som={() => {}}
+      />,
+    )
+  })
+  const tocar = async (botao: HTMLButtonElement | undefined | null) => {
+    if (!botao) throw new Error('Faltou um botão.')
+    await act(async () => botao.click())
+  }
+  const aba = (nome: string) =>
+    tocar(
+      [...el.querySelectorAll<HTMLButtonElement>('.kz-abas-do-programa button')].find(
+        (b) => b.textContent === nome,
+      ),
+    )
+  const acertar = () => tocar(el.querySelector<HTMLButtonElement>('button[data-da-vez]'))
+  const feitas = () => el.querySelectorAll('.kz-dig-letra[data-estado="feita"]').length
+  const total = el.querySelectorAll('.kz-dig-letra').length
+  expect(total).toBeGreaterThan(1)
+  await acertar()
+  await aba('Evolução')
+  await aba('Treino')
+  expect(feitas()).toBe(1)
+  for (let i = 1; i < total; i++) await acertar()
+  await aba('Missões')
+  await aba('Treino')
+  expect(feitas()).toBe(total)
+  expect(el.querySelector('.kz-dig[data-fim]')).not.toBeNull()
 })

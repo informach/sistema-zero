@@ -1,0 +1,524 @@
+{
+  "aula": 23,
+  "titulo": "Escrever para que outra pessoa possa conferir",
+  "manifesto": "cursos/matematica-olimpica/23-argumentacao-em.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Na planilha da viagem de formatura, o caixa do transporte tem cinco mil reais, e o da hospedagem, dezesseis mil. Cada transferência passa mil reais da hospedagem para o transporte. A Debinha quer onze mil em cada um. [thoughtful] O Dedé testou cinco transferências, não chegou e escreveu: não dá. Mas quem lê a planilha não tem como conferir as que ele não testou. [curious] O que precisa estar escrito para outra pessoa conferir que não dá? [short pause] [confident, clear, unhurried voice] Primeiro, dar nome: seja t o caixa do transporte e h o da hospedagem, em milhares de reais, e S igual a t mais h, o total. Escreva o que não muda e prove para uma jogada qualquer, com letras: t mais um, mais h menos um, é t mais h. [pleased, lively voice] Depois, comparar o começo e o alvo: vinte e um mil contra vinte e dois mil. E concluir o que foi pedido: nenhuma sequência de transferências chega lá. [thoughtful] Ponha à prova no quadro: uma propriedade que não mudou nas jogadas testadas nunca muda. [engaging, energetic, conversational voice] O total confirma. Mas a frase a hospedagem tem mais que o transporte valeu nas cinco transferências testadas e cai na sexta, com onze mil no transporte e dez na hospedagem. [pleased, lively voice] A condição que salva: a prova com letras, para uma jogada qualquer, e não a lista das jogadas testadas. [upbeat, encouraging voice] Leia no seu ritmo as linhas da prova, na ordem, como se fosse para a banca da olimpíada. [short pause]",
+      "cena": {
+        "clipe": "video-23-ideia",
+        "aula": 23,
+        "titulo": "A planilha que a banca confere",
+        "duracaoEstimadaS": 105,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "planilha-da-viagem",
+          "prova-em-linhas",
+          "notacao",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "Na planilha da viagem de formatura, o caixa do transporte tem cinco mil reais, e o da hospedagem, dezesseis mil.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé testou cinco transferências, não chegou e escreveu: não dá.",
+            "plano": "detalhe",
+            "alvo": "conjectura"
+          },
+          {
+            "ancora": "Ponha à prova no quadro: uma propriedade que não mudou nas jogadas testadas nunca muda.",
+            "plano": "medio",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "Leia no seu ritmo as linhas da prova, na ordem, como se fosse para a banca da olimpíada.",
+            "plano": "conjunto",
+            "alvo": "prova-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na planilha da viagem de formatura, o caixa do transporte tem cinco mil reais, e o da hospedagem, dezesseis mil.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada de projeto; no notebook, a planilha com “Transporte: R$ 5 mil” e “Hospedagem: R$ 16 mil” e o botão “transferir R$ 1 mil”; Debinha e Dedé lado a lado. Helena à esquerda."
+          },
+          {
+            "ancora": "Na planilha da viagem de formatura, o caixa do transporte tem cinco mil reais, e o da hospedagem, dezesseis mil.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na planilha da viagem de formatura, o caixa do transporte tem cinco mil reais, e o da hospedagem, dezesseis mil.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na planilha da viagem de formatura, o caixa do transporte tem cinco mil reais, e o da hospedagem, dezesseis mil.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé testou cinco transferências, não chegou e escreveu: não dá.",
+            "alvo": "conjectura",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado da planilha, a nota do Dedé: cinco transferências riscadas e “não dá”."
+          },
+          {
+            "ancora": "O Dedé testou cinco transferências, não chegou e escreveu: não dá.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O que precisa estar escrito para outra pessoa conferir que não dá?",
+            "alvo": "conjectura",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a nota do Dedé parada."
+          },
+          {
+            "ancora": "O que precisa estar escrito para outra pessoa conferir que não dá?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que precisa estar escrito para outra pessoa conferir que não dá?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O que precisa estar escrito para outra pessoa conferir que não dá?",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Primeiro, dar nome: seja t o caixa do transporte e h o da hospedagem, em milhares de reais, e S igual a t mais h, o total.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A prova em linhas cresce: “1. Seja S = t + h.” com “transporte” sob t, “hospedagem” sob h e “total” sob S; “2. Numa transferência qualquer: (t + 1) + (h − 1) = t + h.”"
+          },
+          {
+            "ancora": "Depois, comparar o começo e o alvo: vinte e um mil contra vinte e dois mil.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "As linhas 3 e 4: “3. Começo: S = 21. Alvo: S = 22.” “4. Logo, nenhuma sequência chega ao alvo.”"
+          },
+          {
+            "ancora": "Ponha à prova no quadro: uma propriedade que não mudou nas jogadas testadas nunca muda.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira, com as três áreas fixas; na área Afirmação: “Não mudou nas jogadas testadas ⇒ nunca muda”."
+          },
+          {
+            "ancora": "Ponha à prova no quadro: uma propriedade que não mudou nas jogadas testadas nunca muda.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "O total confirma.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na área Casos: “S = t + h” com um visto; “h > t” com cinco vistos e, na sexta transferência, (11, 10) com um X vermelho."
+          },
+          {
+            "ancora": "O total confirma.",
+            "alvo": "dede-visionario",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "A condição que salva: a prova com letras, para uma jogada qualquer, e não a lista das jogadas testadas.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Condição: “provada com letras, para uma jogada qualquer”, com contorno verde."
+          },
+          {
+            "ancora": "A condição que salva: a prova com letras, para uma jogada qualquer, e não a lista das jogadas testadas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Leia no seu ritmo as linhas da prova, na ordem, como se fosse para a banca da olimpíada.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Volta à prova em linhas e ao quadro, parados."
+          },
+          {
+            "ancora": "Leia no seu ritmo as linhas da prova, na ordem, como se fosse para a banca da olimpíada.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Leia no seu ritmo as linhas da prova, na ordem, como se fosse para a banca da olimpíada.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Leia no seu ritmo as linhas da prova, na ordem, como se fosse para a banca da olimpíada.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a prova em linhas da planilha e o quadro de fronteira, parados, enquanto quem assiste lê as linhas na ordem"
+      },
+      "bloco": "video-23-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O elevador do prédio da Debinha está com defeito: só sobe três andares ou desce três. Ela está no segundo andar e quer chegar ao nono. [engaging, energetic, conversational voice] A Debinha listou os andares a que chega: segundo, quinto, oitavo, décimo primeiro, e de volta ao oitavo. Nada de nono, mas a lista não acaba. O Dedé escreveu em linhas. Um: seja n o andar, n igual a três q mais r, com r a sobra na divisão por três. Dois: numa viagem qualquer, n mais ou menos três é três vezes q mais ou menos um, mais r. Três: o r começa dois e não muda. Quatro: o nono tem r zero, então nenhuma sequência de viagens chega lá. [curious] Que linha do Dedé a lista da Debinha não consegue substituir? [short pause] [pleased, lively voice] Tentar e não chegar não prova nada. Quem prova é o que não muda. A lista mostra os andares possíveis; as linhas do Dedé cobrem todas as viagens, e cada uma pode ser conferida por outra pessoa.\n\n[engaging, energetic, conversational voice] Antes de ler uma resposta pronta, vou escrever o que quero provar. Depois vou escolher uma propriedade que vale em toda jogada e mostrar como ela decide se o alvo é possível.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: jogar, olhar o histórico e concluir. [engaging, energetic, conversational voice] No jogo, são dois montes: o a com sete peças e o b com doze. Cada jogada passa uma peça de b para a, e a bandeira está em dez e dez. [curious] Antes de jogar, aposte: de sete e doze, passando uma de cada vez, dá para chegar a dez e dez? [short pause] [upbeat, encouraging voice] Faça as trocas e justifique sua conclusão.",
+      "cena": {
+        "clipe": "video-23-ideia-1",
+        "aula": 23,
+        "titulo": "O elevador de três em três: a lista ou as linhas",
+        "duracaoEstimadaS": 119,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "quarto-da-debinha-visionario",
+        "objetos": [
+          "predio-da-debinha",
+          "lista-de-andares",
+          "prova-do-dede",
+          "cartao-do-plano",
+          "montes-do-jogo",
+          "bandeira-do-alvo",
+          "computador-vi-2-23-3"
+        ],
+        "planos": [
+          {
+            "ancora": "O elevador do prédio da Debinha está com defeito: só sobe três andares ou desce três.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha listou os andares a que chega: segundo, quinto, oitavo, décimo primeiro, e de volta ao oitavo.",
+            "plano": "comparacao",
+            "alvo": "lista-de-andares"
+          },
+          {
+            "alvo": "computador-vi-2-23-3",
+            "ancora": "Antes de ler uma resposta pronta, vou escrever o que quero provar",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "No jogo, são dois montes: o a com sete peças e o b com doze.",
+            "plano": "conjunto",
+            "alvo": "montes-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O elevador do prédio da Debinha está com defeito: só sobe três andares ou desce três.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha; pela janela, o prédio em corte com o elevador e o aviso “só ± 3 andares”; Debinha com a mochila, Dedé ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "O elevador do prédio da Debinha está com defeito: só sobe três andares ou desce três.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O elevador do prédio da Debinha está com defeito: só sobe três andares ou desce três.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O elevador do prédio da Debinha está com defeito: só sobe três andares ou desce três.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha listou os andares a que chega: segundo, quinto, oitavo, décimo primeiro, e de volta ao oitavo.",
+            "alvo": "lista-de-andares",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a lista da Debinha cresce: 2, 5, 8, 11, 8…, com reticências embaixo."
+          },
+          {
+            "ancora": "A Debinha listou os andares a que chega: segundo, quinto, oitavo, décimo primeiro, e de volta ao oitavo.",
+            "alvo": "debinha-visionario",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "O Dedé escreveu em linhas.",
+            "alvo": "prova-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura, a prova em linhas do Dedé: “1. n = 3q + r, r = sobra por 3.” “2. n ± 3 = 3(q ± 1) + r.” “3. Começo: r = 2; não muda.” “4. 9 = 3 × 3 + 0: r = 0. Não chega.”"
+          },
+          {
+            "ancora": "Que linha do Dedé a lista da Debinha não consegue substituir?",
+            "alvo": "prova-do-dede",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; a linha 2 do Dedé pulsa."
+          },
+          {
+            "ancora": "Que linha do Dedé a lista da Debinha não consegue substituir?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que linha do Dedé a lista da Debinha não consegue substituir?",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Que linha do Dedé a lista da Debinha não consegue substituir?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Tentar e não chegar não prova nada.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da lista, “mostra os andares”; embaixo das linhas, “cobre todas as viagens; cada linha se confere”, com contorno verde."
+          },
+          {
+            "alvo": "computador-vi-2-23-3",
+            "ancora": "Antes de ler uma resposta pronta, vou escrever o que quero provar",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Visionário. Mostrar Uma prova sem lacunas. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 23; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Jogar”, “Olhar o histórico”, “Concluir”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No jogo, são dois montes: o a com sete peças e o b com doze.",
+            "alvo": "montes-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: os montes a = 7 e b = 12, a bandeira com (10, 10) e o botão “passa 1 de b para a”."
+          },
+          {
+            "ancora": "No jogo, são dois montes: o a com sete peças e o b com doze.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de jogar, aposte: de sete e doze, passando uma de cada vez, dá para chegar a dez e dez?",
+            "alvo": "montes-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma jogada acontece."
+          },
+          {
+            "ancora": "Antes de jogar, aposte: de sete e doze, passando uma de cada vez, dá para chegar a dez e dez?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "os dois montes do jogo, sete e doze, e a bandeira em dez e dez, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-23-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No treino para a segunda fase da olimpíada, a Debinha me trouxe uma prova para conferir. [confident, clear, unhurried voice] Soma de dois ímpares sempre dá múltiplo de quatro, prova pronta. Linha um: sejam os ímpares dois k mais um e dois k mais três. Linha dois: a soma é quatro k mais quatro. Linha três: quatro k mais quatro é quatro vezes k mais um. Linha quatro: múltiplo de quatro, vale sempre. [curious] Procure dois ímpares que derrubam a conclusão. [short pause] [reassuring, encouraging voice] Um mais cinco dá seis, que não é múltiplo de quatro. A linha um escolheu, sem dizer, dois ímpares seguidos: o segundo é o primeiro mais dois. [confident, clear, unhurried voice] Quem confere uma prova lê cada letra: para dois ímpares quaisquer, as letras precisam ser diferentes, dois k mais um e dois m mais um. A conta da Debinha vale só para ímpares seguidos. [pleased, lively voice] A Debinha reescreveu a linha um com k e m. A soma vira dois vezes k mais m mais um: par, sempre. [upbeat, encouraging voice] Complete a prova falando ou por escrito: com dois ímpares quaisquer, quando a soma é múltiplo de quatro? [short pause]",
+      "cena": {
+        "clipe": "video-23-conferir",
+        "aula": 23,
+        "titulo": "Prova ou contraexemplo: dois ímpares quaisquer",
+        "duracaoEstimadaS": 79,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-ensino-medio",
+        "objetos": [
+          "caderno-da-olimpiada",
+          "prova-em-linhas",
+          "notacao"
+        ],
+        "planos": [
+          {
+            "ancora": "No treino para a segunda fase da olimpíada, a Debinha me trouxe uma prova para conferir.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Linha um: sejam os ímpares dois k mais um e dois k mais três.",
+            "plano": "detalhe",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "Complete a prova falando ou por escrito: com dois ímpares quaisquer, quando a soma é múltiplo de quatro?",
+            "plano": "medio",
+            "alvo": "prova-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No treino para a segunda fase da olimpíada, a Debinha me trouxe uma prova para conferir.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala da 2ª série; Debinha de uniforme com o caderno do treino aberto; Dedé na carteira ao lado. Helena à esquerda, com a caneta de correção."
+          },
+          {
+            "ancora": "No treino para a segunda fase da olimpíada, a Debinha me trouxe uma prova para conferir.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No treino para a segunda fase da olimpíada, a Debinha me trouxe uma prova para conferir.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No treino para a segunda fase da olimpíada, a Debinha me trouxe uma prova para conferir.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Soma de dois ímpares sempre dá múltiplo de quatro, prova pronta.",
+            "alvo": "debinha-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Soma de dois ímpares sempre dá múltiplo de quatro, prova pronta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Soma de dois ímpares sempre dá múltiplo de quatro, prova pronta.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Linha um: sejam os ímpares dois k mais um e dois k mais três.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A prova em linhas da Debinha: “1. Sejam os ímpares 2k + 1 e 2k + 3.” “2. A soma é 4k + 4.” “3. 4k + 4 = 4(k + 1).” “4. Múltiplo de 4. Vale sempre.”"
+          },
+          {
+            "ancora": "Procure dois ímpares que derrubam a conclusão.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Procure dois ímpares que derrubam a conclusão.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Procure dois ímpares que derrubam a conclusão.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Procure dois ímpares que derrubam a conclusão.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Um mais cinco dá seis, que não é múltiplo de quatro.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado, 1 + 5 = 6, com “6 ÷ 4?” em laranja; a linha 1 ganha um contorno laranja, com “seguidos” sobre o 2k + 3."
+          },
+          {
+            "ancora": "Quem confere uma prova lê cada letra: para dois ímpares quaisquer, as letras precisam ser diferentes, dois k mais um e dois m mais um.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da prova: “quaisquer: 2k + 1 e 2m + 1”; sob k e m, “inteiros, podem ser diferentes”; ao lado, “seguidos: m = k + 1”."
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha um com k e m.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "A linha 1 riscada e, ao lado, “1. Sejam 2k + 1 e 2m + 1.”; a soma (2k + 1) + (2m + 1) = 2(k + m + 1), com “par” embaixo."
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha um com k e m.",
+            "alvo": "debinha-visionario",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha um com k e m.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Complete a prova falando ou por escrito: com dois ímpares quaisquer, quando a soma é múltiplo de quatro?",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A cena parada na prova reescrita."
+          },
+          {
+            "ancora": "Complete a prova falando ou por escrito: com dois ímpares quaisquer, quando a soma é múltiplo de quatro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Complete a prova falando ou por escrito: com dois ímpares quaisquer, quando a soma é múltiplo de quatro?",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Complete a prova falando ou por escrito: com dois ímpares quaisquer, quando a soma é múltiplo de quatro?",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a prova da Debinha com a linha um reescrita com k e m, parada enquanto quem assiste completa a prova"
+      },
+      "bloco": "video-23-conferir"
+    }
+  ]
+}

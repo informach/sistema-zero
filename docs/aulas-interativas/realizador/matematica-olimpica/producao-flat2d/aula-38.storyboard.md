@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/38-combinacoes.roteiro.md). 
 
 ## Clipe video-38-ideia · Uma fila para cada jeito
 
-Duração estimada: 114 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, Débora `debora-trabalho`
+Duração estimada: 113 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, Débora `debora-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ Duração estimada: 114 s (pela fala, com as pausas) · Elenco: Helena, Débora 
 | 7 | “Três caminhos: três vezes três, nove, cada vale escolhe o estagiário; uma fila de vales e duas barras, duas posições em quatro; ou dar a quem fica mais horas.” | detalhe | Na área Caminhos, três cartões: “3 × 3 = 9”, “Vales e barras: 2 lugares em 4”, “Para quem fica mais horas”. | só a voz da Helena | situação | mostrar os caminhos |
 | 8 | “Qual caminho conta certo, e por quê?” | detalhe | Os três cartões parados; a área Razão vazia, tracejada. **pausa de 3 s** | Helena `escuta` (curiosa); Débora `pensar` | tudo | decidir |
 | 9 | “A fila.” | detalhe | Na área Razão: “vales iguais: trocar não muda o jeito”; embaixo, 4 × 3 ÷ 2 = 6; o cartão “3 × 3” ganha o rótulo “conta a troca”. | Helena `apresentar` (satisfeita); Débora `repouso` | caminhos | justificar a escolha |
-| 10 | “Monte em voz alta a fila do jeito em que a terceira sala recebe as três caixas de papel.” | medio | Volta ao quadro de decisão completo, parado, com a fila de cinco posições vazia ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
+| 10 | “Monte mentalmente a fila do jeito em que a terceira sala recebe as três caixas de papel.” | medio | Volta ao quadro de decisão completo, parado, com a fila de cinco posições vazia ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão dos vales, com os três caminhos e a razão, parado, enquanto quem assiste monta a fila de um jeito.
 
@@ -47,7 +47,7 @@ Duração estimada: 107 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-38-conferir · Conferir a solução: os plantões da equipe
 
-Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
+Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 4 | “A linha dois deixa as barras lado a lado, e barra encostada em barra é uma pessoa sem plantão.” | detalhe | Na fila da linha 2, duas barras encostadas acendem com o rótulo “pessoa sem plantão”; a linha 2 ganha contorno. | Helena `apresentar` (atencao); André `repouso`; Débora `pensar` | linhas 1, 3 e 4 | explicar sem julgar e nomear a condição |
 | 5 | “A Débora reescreveu a linha dois: reservo um plantão para cada pessoa, e sobram sete; cada jeito é uma fila de sete plantões e duas barras.” | conjunto | Débora risca a linha 2 e escreve “Reservo 1 para cada: sobram 7. Fila de 7 plantões e 2 barras: 9 × 8 ÷ 2 = 36.”; André confere da porta. | Helena `apresentar` (satisfeita); André `repouso`; Débora `apontar-d` | planilha | reescrever com a condição |
 | 6 | “O limite: a conta vale porque os plantões são iguais e as pessoas não.” | detalhe | Embaixo, “plantões iguais, pessoas com nome”. | só a voz da Helena | linhas | nomear o limite |
-| 7 | “Diga em voz alta como fica a conta se cada pessoa precisar de pelo menos dois plantões.” | medio | A solução reescrita parada, com a fila de sete plantões e duas barras embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 7 | “Identifique como fica a conta se cada pessoa precisar de pelo menos dois plantões.” | medio | A solução reescrita parada, com a fila de sete plantões e duas barras embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução da Débora com a linha dois reescrita e a fila de sete plantões e duas barras, parada, enquanto quem assiste diz a conta com pelo menos dois para cada.
 

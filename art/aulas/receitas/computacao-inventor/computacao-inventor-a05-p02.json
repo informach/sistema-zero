@@ -1,0 +1,397 @@
+{
+  "versao": 1,
+  "cenario": "aurora-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-inventor",
+      "x": 1682,
+      "y": 391,
+      "escala": 0.86
+    },
+    {
+      "id": "zappy",
+      "x": 1614,
+      "y": 40,
+      "escala": 0.57
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aurora-05-2-00",
+      "id": "aurora-05-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "em cada posição, faz a mesma pergunta:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-05-2-01",
+      "id": "aurora-05-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "em cada posição, faz a mesma pergunta:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Então todo mundo fica com 4?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-05-2-02",
+      "id": "aurora-05-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Então todo mundo fica com 4?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O Raio tinha 2 e fica com 6,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-05-2-03",
+      "id": "aurora-05-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O Raio tinha 2 e fica com 6,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A Brisa, com 8, passa direto.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-05-2-04",
+      "id": "aurora-05-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A Brisa, com 8, passa direto.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "com quanto ele fica? Diga em voz alta.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-05-2-05",
+      "id": "aurora-05-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "com quanto ele fica? Diga em voz alta.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Fica com 7,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-05-2-06",
+      "id": "aurora-05-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Fica com 7,",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "troque a pergunta para vida menor que 3. Quem ficaria sem cura sem merecer, e por quê?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-05-2-07",
+      "id": "aurora-05-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "troque a pergunta para vida menor que 3. Quem ficaria sem cura sem merecer, e por quê?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "No fluxograma de cura, quero aumentar em quatro a vida de quem tem menos de quatro pontos",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-05-2-08",
+      "id": "aurora-05-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O Tora. Três é igual a três. A regra nova deixaria ele de fora.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "No fluxograma de cura, quero aumentar em quatro a vida de quem tem menos de quatro pontos",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-05-2-09",
+      "id": "aurora-05-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "No fluxograma de cura, quero aumentar em quatro a vida de quem tem menos de quatro pontos",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-05-2-10",
+      "id": "aurora-05-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Adiciono o teste",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Ligo o Sim",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aurora-05-2-11",
+      "id": "aurora-05-2-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Ligo o Sim",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "A seta do Não",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aurora-05-2-12",
+      "id": "aurora-05-2-12",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A seta do Não",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Testo com três",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aurora-05-2-13",
+      "id": "aurora-05-2-13",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Testo com três",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "e com quatro",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aurora-05-2-14",
+      "id": "aurora-05-2-14",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "e com quatro",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-05-2-15",
+      "id": "aurora-05-2-15",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aurora-05-2-09",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "No fluxograma de cura, quero aumentar em quatro a vida de quem tem menos de quatro pontos",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-inventor",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "com quanto ele fica? Diga em voz alta.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "troque a pergunta para vida menor que 3. Quem ficaria sem cura sem merecer, e por quê?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A fonte de cura",
+      "ilustracao": "aurora-05-2-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Então todo mundo fica com 4?",
+      "tomada": "fala-2aa608a51243111b43a8d196"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

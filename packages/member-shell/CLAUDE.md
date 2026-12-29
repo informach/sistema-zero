@@ -7258,3 +7258,29 @@ cor feita à mão. O pedido, a dica, a devolutiva e o Ouvir moram só no balão 
   página (`PaginasParaEscolher`). Missão com `offline` ganha a chave da internet nos Ajustes.
 - O que a tela manda numa ação composta vai inteiro nela: o Guardar do Texto levava o rascunho do desenho anterior e o primeiro
   toque não guardava.
+
+## O Sonora (29/12/2026)
+
+- **Duas entradas:** `components/sonora/livre.tsx` (Kids `/sonora` e Família `/sonora`: "Minhas músicas" e a mesa) e
+  `components/sonora.tsx` (o bloco da aula e das bibliotecas: só a mesa, `atividade.jsx`). A mesa (`mesa.jsx`) é a mesma: o que muda
+  nela muda também nas aulas.
+- **A galeria** (`galeria-de-musicas.tsx`) usa as peças de `@sistemazero/ui/kids/galeria`. A capa nasce das notas (`capa.ts`) e vai como
+  `thumb` para a conta. "Ouvir" toca sem abrir a música. As prontas da Faísca e do Explorador ficam em `prontas.ts`.
+- **A faixa da música** (`faixaDaMusica`): a galeria mostra a faixa da criança e as de antes. Uma sequência nunca vira grade.
+- **Onde a música está** (`conta.ts`, `EstadoSonora`): `guardado`, `guardando`, `aqui` (ainda não subiu, e "Guardar na conta" tenta de
+  novo) e `soAqui` (a conta não guarda músicas: adulto sem o Estúdio, ou perfil sem licença). Em `soAqui` a tela diz que as músicas
+  ficam neste computador e **não** oferece "Guardar na conta", que seria recusado.
+- **Tirar:** a criança marca (`SONORA_SONG_MARKS_API`, `/api/criacoes/musicas-do-sonora`), e a música volta por 30 dias (`marcas.ts`); a música tirada some também dos sons que o Estúdio oferece. O
+  adulto não tem marcas: a tela pergunta antes e apaga de vez.
+- **Tamanho:** toda casa e toda peça tem 44 px (no celular, dentro da aula, a casa fica com 40 de largura e 44 de altura). Num notebook
+  de 1366x650 o Tocar e a última linha da grade cabem sem rolar, nas cinco abas.
+- Prova: `node packages/community-kids/tests/sonora-browser.mjs [--fotos] [--faixa=faisca] [--so=SonEd] [--sem-telas]`, em 1440, 1366x650,
+  1024x768, 834, 390 e 320. Roda no CI (`ci-pacotes`). Por dentro da Família: `packages/familia/tests/ferramenta-original-browser.mjs`.
+
+## O alto do Meu Computador (29/12/2026)
+
+- `AltoDoComputador` (`@sistemazero/ui/kids/computador`) põe a plaquinha verde, Voltar, Ouvir, o recado e Apoios em cima da mesa, só no uso
+  livre. Num programa aberto quem fala é a janela dele, e a frase sai sem a plaquinha mudar de altura.
+- No Família a faixa marinha já traz a volta e o nome: a plaquinha fica só para o leitor de tela, o computador ocupa a página e o recado
+  passa por cima da mesa e some sozinho (`ferramentas-no-familia.css`). Um aviso que vale até ser resolvido usa `fica` e continua à vista.
+- Prova: `node packages/community-kids/tests/meu-computador-browser.mjs [--fotos]`.

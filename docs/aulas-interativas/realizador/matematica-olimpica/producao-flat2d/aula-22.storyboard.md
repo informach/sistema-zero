@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/22-restos.roteiro.md). As â
 
 ## Clipe video-22-ideia · Latas na prateleira
 
-Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
+Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 6 | “No quadro de decisão: uma granja produziu quatrocentos e setenta ovos, e só bandeja completa, de trinta, vai para o mercado.” | detalhe | O quadro de decisão com as três áreas fixas; na área Situação: “470 ovos. Bandejas de 30. Só bandeja completa vai ao mercado.” | Helena `apontar-d` (atencao); André `repouso` | notação | apresentar a decisão |
 | 7 | “Três caminhos: escrever quatrocentos e setenta como trinta vezes q, mais r; dividir na calculadora e arredondar para cima; ou contar quantos ovos faltam para a próxima bandeja.” | detalhe | Na área Caminhos: “470 = 30 · q + r”, “470 ÷ 30 ≈ 15,7 → 16”, “quanto falta para a próxima bandeja”. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 8 | “O primeiro: trinta vezes quinze, mais vinte.” | detalhe | Na área Razão: “470 = 30 · 15 + 20; o resto 20 < 30 não completa bandeja.”; o primeiro cartão com contorno. | Helena `apresentar` (satisfeita); André `repouso` | caminhos | justificar a decisão |
-| 9 | “Diga em voz alta como ficam cento e quarenta e cinco latas em fileiras de doze, na forma n igual a d vezes q, mais r.” | medio | Volta ao quadro de decisão completo, parado, com a notação ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 9 | “Identifique como ficam cento e quarenta e cinco latas em fileiras de doze, na forma n igual a d vezes q, mais r.” | medio | Volta ao quadro de decisão completo, parado, com a notação ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão com os ovos e as bandejas, os três caminhos e a razão, parados, com a notação n = d · q + r ao lado, enquanto quem assiste escreve outra divisão nessa forma.
 
@@ -46,7 +46,7 @@ Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-22-conferir · Conferir a solução: o rodízio do café
 
-Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, Débora `debora-trabalho`
+Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, Débora `debora-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, Débora �
 | 4 | “É a linha três.” | detalhe | A linha 3 ganha contorno; embaixo, a fila dos dias 1 a 8 com as posições 1, 2, 3, 4, 1, 2, 3, 4; o dia 4 e o dia 8 marcados “resto 0 → a 4ª”. | Helena `apresentar` (atencao); Débora `surpresa` | linhas 1, 2 e 4 | explicar sem julgar e nomear a condição |
 | 5 | “A linha três usou, sem dizer, uma contagem que começa no zero.” | detalhe | Ao lado: “começa em 1: resto 0 → o último; resto r → a posição r”. | só a voz da Helena | linhas | nomear a condição |
 | 6 | “A Débora reescreveu.” | conjunto | Débora risca as linhas 3 e 4 e escreve “3. Resto 0: fecha o rodízio, a 4ª.” e “4. O dia 40 é meu.” | Helena `apresentar` (satisfeita); Débora `apontar-d` | lista | reescrever com a condição |
-| 7 | “Diga em voz alta quem faz o café no dia útil quarenta e um, e como o resto mostra isso.” | medio | A solução reescrita parada, com a fila dos dias embaixo. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
+| 7 | “Identifique quem faz o café no dia útil quarenta e um, e como o resto mostra isso.” | medio | A solução reescrita parada, com a fila dos dias embaixo. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução da Débora com as linhas três e quatro reescritas e a fila dos dias embaixo, parada, enquanto quem assiste diz quem faz o café no dia quarenta e um.
 

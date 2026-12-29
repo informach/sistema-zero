@@ -1,0 +1,312 @@
+{
+  "versao": 1,
+  "cenario": "aurora-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1576,
+      "y": 394,
+      "escala": 0.65
+    },
+    {
+      "id": "debinha-inventor",
+      "x": 1801,
+      "y": 438,
+      "escala": 0.62
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aurora-02-1-00",
+      "id": "aurora-02-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "sobe a escada, vira à esquerda e entra na terceira porta.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-02-1-01",
+      "id": "aurora-02-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "sobe a escada, vira à esquerda e entra na terceira porta.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "trocou duas instruções de lugar.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-02-1-02",
+      "id": "aurora-02-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "trocou duas instruções de lugar.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e abriu a porta da sala dos professores.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-02-1-03",
+      "id": "aurora-02-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "sem pular nenhuma,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e abriu a porta da sala dos professores.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-02-1-04",
+      "id": "aurora-02-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "e abriu a porta da sala dos professores.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "é um algoritmo.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-02-1-05",
+      "id": "aurora-02-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "é um algoritmo.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "aponte as instruções que trocaram de lugar.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-02-1-06",
+      "id": "aurora-02-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "aponte as instruções que trocaram de lugar.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Existe só um caminho certo até o laboratório? Por quê?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-02-1-07",
+      "id": "aurora-02-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Isso, o vira à esquerda e o entra na terceira porta.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Existe só um caminho certo até o laboratório? Por quê?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-02-1-08",
+      "id": "aurora-02-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Existe só um caminho certo até o laboratório? Por quê?",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aurora-02-1-02",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "trocou duas instruções de lugar.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e abriu a porta da sala dos professores.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-inventor",
+            "debinha-inventor"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "aurora-02-1-06",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "aponte as instruções que trocaram de lugar.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Existe só um caminho certo até o laboratório? Por quê?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-inventor",
+            "debinha-inventor"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Outra rota também pode servir.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "debinha-inventor",
+      "em": {
+        "fala": "Eu mandei certinho, conferi antes de enviar!",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "aponte as instruções que trocaram de lugar.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Existe só um caminho certo até o laboratório? Por quê?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O caminho por mensagem",
+      "ilustracao": "aurora-02-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-inventor",
+      "fala": "Eu mandei certinho, conferi antes de enviar!",
+      "tomada": "fala-7c4324c7153b4c1955c58267"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

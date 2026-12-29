@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/57-poligonos.roteiro.md). As
 
 ## Clipe video-57-ideia · Os cantos do canteiro
 
-Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
+Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 7 | “No quadro de decisão, uma placa de oito lados iguais: quanto mede cada canto, para a moldura?” | detalhe | Quadro de decisão. Situação: “Placa de 8 lados iguais: cada canto?”. Caminhos: “Triângulos e ÷ 8”, “360 ÷ 8”, “Medir o lado”. | Helena `apresentar` (atencao); André `repouso` | planta | pôr a decisão à prova |
 | 8 | “Qual caminho dá o canto da moldura?” | detalhe | Os três caminhos parados, sem marca. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 9 | “Os triângulos: seis deles, mil e oitenta graus, e como os oito cantos são iguais, cada um mede cento e trinta e cinco.” | detalhe | Em Razão: 6 × 180° = 1080°, 1080 ÷ 8 = 135°, “só porque os cantos são iguais”; 360 ÷ 8 riscado. | só a voz da Helena | caminhos | justificar a decisão |
-| 10 | “Explique em voz alta por que o canteiro de cinco lados vira três triângulos, e não cinco.” | conjunto | Volta ao balcão com o canteiro em triângulos, a fórmula e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 10 | “Explique do seu jeito por que o canteiro de cinco lados vira três triângulos, e não cinco.” | conjunto | Volta ao balcão com o canteiro em triângulos, a fórmula e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** o canteiro cortado em três triângulos, a fórmula com a legenda e o quadro de decisão com a razão, parados, enquanto quem assiste explica por que são três triângulos e não cinco.
 

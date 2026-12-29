@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/25-equacoes.roteiro.md). As 
 
 ## Clipe video-25-ideia · Dois pedidos, uma diferença
 
-Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
+Duração estimada: 117 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 8 | “Três caminhos: tirar as quatro, repartir e devolver; metade para cada; ou perguntar quanto rende a hora.” | detalhe | Na área Caminhos, três cartões: “Tirar 4, repartir, devolver”, “Metade para cada”, “Quanto rende a hora?”. | só a voz da Helena | situação | mostrar os caminhos |
 | 9 | “Qual caminho responde à pergunta, e por quê?” | detalhe | A área Razão vazia, tracejada. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher |
 | 10 | “Tirar as quatro: dezoito, nove para o colega e treze para o André.” | detalhe | Na área Razão: “13 + 9 = 22 e 13 − 9 = 4: as duas condições batem”; o cartão “Metade para cada” ganha “11 e 11: diferença 0”. | Helena `apresentar` (satisfeita); André `repouso` | caminhos | justificar a escolha |
-| 11 | “Diga em voz alta a conta se o André tivesse feito seis horas a mais.” | medio | Volta ao quadro de decisão completo, parado, com as barras ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 11 | “Identifique a conta se o André tivesse feito seis horas a mais.” | medio | Volta ao quadro de decisão completo, parado, com as barras ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão com as horas extras, os três caminhos e a razão “13 + 9 = 22 e 13 − 9 = 4”, parado, com as barras ao lado, enquanto quem assiste refaz a conta com seis horas a mais.
 
@@ -48,7 +48,7 @@ Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-25-conferir · Conferir a solução: as duas turmas do cursinho
 
-Duração estimada: 100 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 98 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ Duração estimada: 100 s (pela fala, com as pausas) · Elenco: Helena, André, 
 | 5 | “Vinte mais quinze dá trinta e cinco, mas vinte menos quinze dá cinco, e não quatro.” | detalhe | Ao lado da linha 3: 20 + 15 = 35 com um visto e 20 − 15 = 5 com um X; a linha 3 ganha contorno e o rótulo “arredondou”. | Helena `apresentar` (atencao); André `repouso`; Débora `pensar` | linhas 1, 2 e 4 | explicar sem julgar e nomear a condição |
 | 6 | “Com soma ímpar e diferença par, não existe resposta inteira: a soma e a diferença precisam ser as duas pares ou as duas ímpares.” | detalhe | Embaixo: “35 ímpar, 4 par: sem solução inteira”; a condição “S e D com a mesma paridade” aparece em destaque. | só a voz da Helena | linhas | nomear o limite da resposta |
 | 7 | “A Débora reescreveu a linha três: sem solução inteira; conferir a contagem das turmas antes de dividir as salas.” | conjunto | Débora risca a linha 3 e escreve “Sem solução inteira: conferir a contagem das turmas.”; André confere da carteira. | Helena `apresentar` (satisfeita); André `sentado`; Débora `apontar-d` | quadro | reescrever com a condição |
-| 8 | “Diga em voz alta a condição sobre a soma e a diferença para haver uma resposta inteira.” | medio | A solução reescrita parada, com a condição embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 8 | “Identifique a condição sobre a soma e a diferença para haver uma resposta inteira.” | medio | A solução reescrita parada, com a condição embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Voz da Débora:** “Deu dezenove e meio: arredondo para vinte e fecho a lista das salas.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 

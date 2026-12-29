@@ -1,0 +1,369 @@
+{
+  "aula": 25,
+  "titulo": "Retas, planos e distâncias em três dimensões",
+  "manifesto": "cursos/matematica-olimpica/25-analitica-espacial.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No laboratório de robótica, o drone da Debinha sai do chão e sobe em linha reta: a cada segundo, anda dois para leste, um para norte e dois para cima. [confident, clear, unhurried voice] Em símbolos, P igual a t vezes dois, um, dois. O t é o tempo em segundos, e P é o ponto onde o drone está. [engaging, energetic, conversational voice] A gaiola tem um plano de segurança: xis mais ípsilon mais zê igual a quarenta. Quando o drone chega nele? [confident, clear, unhurried voice] É só pegar o número do plano: t igual a quarenta. [curious] Como conferir essa hipótese sem voar o drone? [short pause] [confident, clear, unhurried voice] Substituir as coordenadas da reta na equação do plano dá uma equação só em t. Dois t mais t mais dois t é cinco t, e cinco t igual a quarenta dá t igual a oito. Com quarenta, o drone teria passado muito do plano. [thoughtful] Isso vale para qualquer direção a, b, c que sai da origem: a soma dá t vezes a mais b mais c, e o t é o número do plano dividido por essa soma, desde que ela não seja zero. A Debinha levou ao quadro de fronteira uma afirmação: o ponto em que o drone fura o plano sempre tem coordenadas inteiras. [confident, clear, unhurried voice] Com o plano quarenta, o ponto é dezesseis, oito, dezesseis: confirma. Com o plano quarenta e dois, cinco t igual a quarenta e dois dá t igual a oito vírgula quatro, e o ponto tem vírgula. [curious] Que condição deixa a afirmação verdadeira? [short pause]",
+      "cena": {
+        "clipe": "video-25-ideia",
+        "aula": 25,
+        "titulo": "O drone e o teto de segurança",
+        "duracaoEstimadaS": 108,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "laboratorio-de-robotica-visionario",
+        "objetos": [
+          "drone",
+          "eixos-tridimensionais",
+          "notacao-algebrica",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "No laboratório de robótica, o drone da Debinha sai do chão e sobe em linha reta: a cada segundo, anda dois para leste, um para norte e dois para cima.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Em símbolos, P igual a t vezes dois, um, dois.",
+            "plano": "detalhe",
+            "alvo": "notacao"
+          },
+          {
+            "ancora": "A Debinha levou ao quadro de fronteira uma afirmação: o ponto em que o drone fura o plano sempre tem coordenadas inteiras.",
+            "plano": "medio",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "Com o plano quarenta, o ponto é dezesseis, oito, dezesseis: confirma.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "Que condição deixa a afirmação verdadeira?",
+            "plano": "medio",
+            "alvo": "quadro-de-fronteira"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No laboratório de robótica, o drone da Debinha sai do chão e sobe em linha reta: a cada segundo, anda dois para leste, um para norte e dois para cima.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Laboratório de robótica; o drone parado na bancada, os eixos x, y e z desenhados por cima, com a seta (2, 1, 2). Dedé e Debinha diante da gaiola. Helena à esquerda."
+          },
+          {
+            "ancora": "No laboratório de robótica, o drone da Debinha sai do chão e sobe em linha reta: a cada segundo, anda dois para leste, um para norte e dois para cima.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No laboratório de robótica, o drone da Debinha sai do chão e sobe em linha reta: a cada segundo, anda dois para leste, um para norte e dois para cima.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No laboratório de robótica, o drone da Debinha sai do chão e sobe em linha reta: a cada segundo, anda dois para leste, um para norte e dois para cima.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Em símbolos, P igual a t vezes dois, um, dois.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da cena: P = t · (2, 1, 2), com “t: tempo em segundos” e “P: a posição do drone” escritos embaixo de cada símbolo."
+          },
+          {
+            "ancora": "A gaiola tem um plano de segurança: xis mais ípsilon mais zê igual a quarenta.",
+            "alvo": "eixos-tridimensionais",
+            "mecanismo": "aparecer",
+            "detalhe": "Um triângulo transparente corta os três eixos em 40; o drone parado na origem."
+          },
+          {
+            "ancora": "É só pegar o número do plano: t igual a quarenta.",
+            "alvo": "dede-visionario",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé fala, escrevendo ao lado: “t = 40?”; nada mais se mexe."
+          },
+          {
+            "ancora": "É só pegar o número do plano: t igual a quarenta.",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "É só pegar o número do plano: t igual a quarenta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "É só pegar o número do plano: t igual a quarenta.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Como conferir essa hipótese sem voar o drone?",
+            "alvo": "notacao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; o ponto de interrogação pulsa."
+          },
+          {
+            "ancora": "Como conferir essa hipótese sem voar o drone?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Como conferir essa hipótese sem voar o drone?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Como conferir essa hipótese sem voar o drone?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Substituir as coordenadas da reta na equação do plano dá uma equação só em t.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: x = 2t, y = t, z = 2t; depois 2t + t + 2t = 5t = 40 e t = 8; o “t = 40?” fica riscado."
+          },
+          {
+            "ancora": "Isso vale para qualquer direção a, b, c que sai da origem: a soma dá t vezes a mais b mais c, e o t é o número do plano dividido por essa soma, desde que ela não seja zero.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "A generalização: P = t · (a, b, c) ⇒ x + y + z = t(a + b + c), t = d ÷ (a + b + c), com “a + b + c ≠ 0” embaixo."
+          },
+          {
+            "ancora": "A Debinha levou ao quadro de fronteira uma afirmação: o ponto em que o drone fura o plano sempre tem coordenadas inteiras.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira com as três áreas fixas; na área Afirmação: “O ponto de encontro tem coordenadas inteiras.”"
+          },
+          {
+            "ancora": "A Debinha levou ao quadro de fronteira uma afirmação: o ponto em que o drone fura o plano sempre tem coordenadas inteiras.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-e"
+          },
+          {
+            "ancora": "Com o plano quarenta, o ponto é dezesseis, oito, dezesseis: confirma.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "comparar",
+            "detalhe": "Na área Casos: plano 40 → (16, 8, 16) com um visto verde; plano 42 → t = 8,4 e (16,8; 8,4; 16,8) com um x vermelho."
+          },
+          {
+            "ancora": "Que condição deixa a afirmação verdadeira?",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Condição, vazia, pulsa."
+          },
+          {
+            "ancora": "Que condição deixa a afirmação verdadeira?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que condição deixa a afirmação verdadeira?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Que condição deixa a afirmação verdadeira?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          }
+        ],
+        "terminaEm": "o quadro de fronteira com o plano quarenta e dois e o ponto de coordenadas com vírgula, parado, enquanto quem assiste diz a condição falando ou por escrito"
+      },
+      "bloco": "video-25-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na condição do quadro, o número do plano precisa ser múltiplo da soma das coordenadas da direção. Agora o drone vai na direção dois, dois, um, e o plano muda de vinte para quarenta e cinco. [engaging, energetic, conversational voice] A Debinha foi andando com o ponto no desenho, um segundo de cada vez, e somando: cinco, dez, quinze, vinte. No vinte, t igual a quatro. Para quarenta e cinco, seguiu até t igual a nove. O Dedé escreveu cinco t igual ao número do plano. Se o número do plano muda, o t muda na mesma proporção. Vinte dividido por cinco, quatro; quarenta e cinco dividido por cinco, nove. [curious] E se a reta não saísse da origem, as duas contas ainda dariam o mesmo t? [short pause] [thoughtful] O desenho da Debinha continua funcionando, porque ela soma o ponto de verdade. A divisão do Dedé precisa de um ajuste: a soma ganha o número do ponto de partida, e a proporção só vale quando a reta sai da origem. [pleased, lively voice] O método do Dedé chega a qualquer plano sem andar ponto a ponto; o desenho da Debinha mostra o ponto atravessando e serve de conferência.\n\n[engaging, energetic, conversational voice] Num bloco retangular, primeiro traço a diagonal no chão. Essa distância e a altura formam outro triângulo retângulo. Pitágoras entra uma segunda vez e dá a distância de um canto ao canto oposto no espaço.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: substituir, achar t e conferir no desenho. [engaging, energetic, conversational voice] O ponto P anda na reta t vezes um, dois, três, e o plano é xis mais ípsilon mais zê igual a quarenta e dois. [curious] Antes de substituir, aposte: o t fica perto de quarenta e dois, perto de vinte e um ou abaixo de dez? [short pause] [upbeat, encouraging voice] Confira a interseção no desenho.",
+      "cena": {
+        "clipe": "video-25-aplicar",
+        "aula": 25,
+        "titulo": "Mudar o número do plano",
+        "duracaoEstimadaS": 128,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "laboratorio-de-robotica-visionario",
+        "objetos": [
+          "eixos-tridimensionais",
+          "notacao-algebrica",
+          "cartao-do-plano",
+          "desenho-do-jogo",
+          "computador-vi-2-25-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Na condição do quadro, o número do plano precisa ser múltiplo da soma das coordenadas da direção.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha foi andando com o ponto no desenho, um segundo de cada vez, e somando: cinco, dez, quinze, vinte.",
+            "plano": "comparacao",
+            "alvo": "desenho-da-debinha"
+          },
+          {
+            "alvo": "computador-vi-2-25-3",
+            "ancora": "Num bloco retangular, primeiro traço a diagonal no chão",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O ponto P anda na reta t vezes um, dois, três, e o plano é xis mais ípsilon mais zê igual a quarenta e dois.",
+            "plano": "conjunto",
+            "alvo": "desenho-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na condição do quadro, o número do plano precisa ser múltiplo da soma das coordenadas da direção.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Laboratório; no notebook, P = t · (2, 2, 1) e dois planos: x + y + z = 20 e x + y + z = 45. Dedé e Debinha à bancada. Helena à esquerda."
+          },
+          {
+            "ancora": "Na condição do quadro, o número do plano precisa ser múltiplo da soma das coordenadas da direção.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na condição do quadro, o número do plano precisa ser múltiplo da soma das coordenadas da direção.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na condição do quadro, o número do plano precisa ser múltiplo da soma das coordenadas da direção.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha foi andando com o ponto no desenho, um segundo de cada vez, e somando: cinco, dez, quinze, vinte.",
+            "alvo": "desenho-da-debinha",
+            "mecanismo": "trajeto",
+            "detalhe": "Na metade esquerda, o desenho com o ponto subindo pela reta e o mostrador: 5, 10, 15, 20 → t = 4; depois até 45 → t = 9."
+          },
+          {
+            "ancora": "O Dedé escreveu cinco t igual ao número do plano.",
+            "alvo": "conta-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: 5t = d, t = d ÷ 5; 20 ÷ 5 = 4 e 45 ÷ 5 = 9."
+          },
+          {
+            "ancora": "E se a reta não saísse da origem, as duas contas ainda dariam o mesmo t?",
+            "alvo": "conta-do-dede",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; a reta ganha um ponto de partida fora da origem, piscando."
+          },
+          {
+            "ancora": "E se a reta não saísse da origem, as duas contas ainda dariam o mesmo t?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se a reta não saísse da origem, as duas contas ainda dariam o mesmo t?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se a reta não saísse da origem, as duas contas ainda dariam o mesmo t?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O desenho da Debinha continua funcionando, porque ela soma o ponto de verdade.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Na metade esquerda, um visto; na direita, 5t vira 3 + 5t, e “sai da origem” aparece embaixo da proporção."
+          },
+          {
+            "ancora": "O método do Dedé chega a qualquer plano sem andar ponto a ponto; o desenho da Debinha mostra o ponto atravessando e serve de conferência.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "As duas metades lado a lado; embaixo da do Dedé, “qualquer plano, sem andar”; embaixo da da Debinha, “conferir no desenho”."
+          },
+          {
+            "alvo": "computador-vi-2-25-3",
+            "ancora": "Num bloco retangular, primeiro traço a diagonal no chão",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Visionário. Mostrar A diagonal no espaço. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 25; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Substituir”, “Achar t”, “Conferir no desenho”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O ponto P anda na reta t vezes um, dois, três, e o plano é xis mais ípsilon mais zê igual a quarenta e dois.",
+            "alvo": "desenho-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: os eixos, a reta t · (1, 2, 3) com marcas nos t inteiros, o triângulo do plano x + y + z = 42 e o ponto P na origem."
+          },
+          {
+            "ancora": "O ponto P anda na reta t vezes um, dois, três, e o plano é xis mais ípsilon mais zê igual a quarenta e dois.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de substituir, aposte: o t fica perto de quarenta e dois, perto de vinte e um ou abaixo de dez?",
+            "alvo": "desenho-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O ponto P não sai da origem."
+          },
+          {
+            "ancora": "Antes de substituir, aposte: o t fica perto de quarenta e dois, perto de vinte e um ou abaixo de dez?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o desenho do jogo com a reta t vezes um, dois, três, o plano quarenta e dois e o ponto P na origem, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-25-aplicar"
+    }
+  ]
+}

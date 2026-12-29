@@ -134,7 +134,7 @@ Helena comprou duas debêntures da mesma empresa, com nomes diferentes. Qual ris
 
 ## Questão 14
 
-A aplicação A paga 90% do CDI, sem imposto. A aplicação B paga 110% do CDI, com 20% de imposto sobre o ganho. No período, o CDI foi de 10%. Qual rende mais?
+A aplicação A paga 90% do CDI, sem imposto. A aplicação B paga 110% do CDI, com 20% de imposto sobre o ganho. No período, o CDI foi de 10%. Usando a aproximação proporcional, qual rende mais?
 
 - A. B, com 13,2% contra 9%.
 - B. B, com 11% contra 9%.
@@ -144,7 +144,7 @@ A aplicação A paga 90% do CDI, sem imposto. A aplicação B paga 110% do CDI, 
 
 ## Questão 15
 
-A meta da Selic está em 8% ao ano. Sem contar a TR, quanto rende em um ano um depósito novo na poupança?
+A meta da Selic fica em 8% ao ano durante todo o período. Sem contar a TR, quanto rende em um ano um depósito novo na poupança?
 
 - A. 5,6%
 - B. 8%
@@ -164,7 +164,7 @@ Júlio tem R$ 180 mil em um CDB e R$ 120 mil em outro. Os dois bancos são do me
 
 ## Questão 17
 
-Um título paga R$ 1.210 daqui a dois anos. Os títulos novos iguais rendem 10% ao ano. Por quanto ele deve ser vendido hoje?
+Um título paga R$ 1.210 daqui a dois anos. Os títulos novos iguais rendem 10% ao ano. Qual é o preço teórico hoje, sem custos ou impostos?
 
 - A. R$ 968
 - B. R$ 1.008

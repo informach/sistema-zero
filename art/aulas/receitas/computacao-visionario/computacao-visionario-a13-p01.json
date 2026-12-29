@@ -1,0 +1,350 @@
+{
+  "versao": 1,
+  "cenario": "pulso-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-visionario",
+      "x": 1682,
+      "y": 391,
+      "escala": 0.86
+    },
+    {
+      "id": "zappy",
+      "x": 1614,
+      "y": 40,
+      "escala": 0.57
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "pulso-13-1-00",
+      "id": "pulso-13-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "uma música famosa, com todos os direitos reservados;",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-13-1-01",
+      "id": "pulso-13-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "uma música famosa, com todos os direitos reservados;",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "numa licença Creative Commons que permite adaptar com crédito;",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-13-1-02",
+      "id": "pulso-13-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "numa licença Creative Commons que permite adaptar com crédito;",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e um áudio num site qualquer, sem licença informada.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-13-1-03",
+      "id": "pulso-13-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "e um áudio num site qualquer, sem licença informada.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E você, Zappy?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-13-1-04",
+      "id": "pulso-13-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Estar disponível não quer dizer estar autorizado.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Dar o crédito autoriza usar a música com todos os direitos reservados?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-13-1-05",
+      "id": "pulso-13-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Dar o crédito autoriza usar a música com todos os direitos reservados?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Crédito não substitui permissão.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-13-1-06",
+      "id": "pulso-13-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Crédito não substitui permissão.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o que a ficha de créditos diz além do nome da artista?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-13-1-07",
+      "id": "pulso-13-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o que a ficha de créditos diz além do nome da artista?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-13-1-08",
+      "id": "pulso-13-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "pulso-13-1-02",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "numa licença Creative Commons que permite adaptar com crédito;",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e um áudio num site qualquer, sem licença informada.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "zappy",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Achei na internet, então é de todo mundo, certo?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Estar disponível não quer dizer estar autorizado.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "zappy"
+          ],
+          "dx": -654,
+          "dy": 148,
+          "escala": 1
+        },
+        {
+          "ids": [
+            "helena",
+            "dede-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-13-1-06",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Crédito não substitui permissão.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o que a ficha de créditos diz além do nome da artista?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Estar disponível não quer dizer estar autorizado.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Dar o crédito autoriza usar a música com todos os direitos reservados?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "o que a ficha de créditos diz além do nome da artista?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O que dá para remixar?",
+      "ilustracao": "pulso-13-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Achei na internet, então é de todo mundo, certo?",
+      "tomada": "fala-b62bcf30d88a2f90bf337ee3"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

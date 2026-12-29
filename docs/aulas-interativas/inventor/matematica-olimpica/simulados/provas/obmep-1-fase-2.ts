@@ -225,7 +225,7 @@ export const OBMEP_1_FASE_2: ProvaDoInventor = {
     {
       tipo: 'itens',
       tema: 'Códigos sem letras vizinhas iguais: cada letra a mais dobra',
-      aula: 19,
+      aula: 14,
       treino: { nivel: 'basico', jogo: 5, caso: 'mo.inventor.contagem.basic.1' },
       enunciado:
         'Um código usa só as letras A, B e C, que podem se repetir, mas nunca lado a lado: ABA vale, AAB não vale.',

@@ -14,7 +14,7 @@ export const CANGURU_E: ProvaDoInventor = {
     // 1–8 · 3 pontos
     {
       tema: 'Frações na reta numérica',
-      aula: 21,
+      aula: 2,
       treino: { nivel: 'basico', jogo: 3, caso: 'mo.inventor.medidas-unidades.basic.3' },
       pontos: 3,
       enunciado:
@@ -209,7 +209,7 @@ export const CANGURU_E: ProvaDoInventor = {
     },
     {
       tema: 'Ler um gráfico de colunas com escala',
-      aula: 1,
+      aula: 20,
       treino: { nivel: 'basico', jogo: 23, caso: 'mo.inventor.dados.basic.1' },
       pontos: 3,
       enunciado:
@@ -243,7 +243,7 @@ export const CANGURU_E: ProvaDoInventor = {
     // 9–16 · 4 pontos
     {
       tema: 'Área por decomposição',
-      aula: 26,
+      aula: 12,
       treino: { nivel: 'basico', jogo: 17, caso: 'mo.inventor.perimetro.basic.2' },
       pontos: 4,
       enunciado:
@@ -559,7 +559,7 @@ export const CANGURU_E: ProvaDoInventor = {
     },
     {
       tema: 'Descobrir a regra da máquina e voltar',
-      aula: 27,
+      aula: 28,
       treino: { nivel: 'intermediario', jogo: 12, caso: 'padroes-recuperacao-1#3' },
       pontos: 5,
       enunciado:
@@ -642,7 +642,7 @@ export const CANGURU_E: ProvaDoInventor = {
     },
     {
       tema: 'A menor diferença com cartões',
-      aula: 7,
+      aula: 1,
       treino: { nivel: 'basico', jogo: 6, caso: 'mo.inventor.extremos.basic.2' },
       pontos: 5,
       enunciado:

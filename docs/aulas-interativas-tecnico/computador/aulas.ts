@@ -8,6 +8,10 @@ import {
 } from '../../aulas-interativas/arquiteto/simuladores/missoes/estrategias'
 import { AULAS } from '../../aulas-interativas/construtor/simuladores/missoes/aulas'
 import { INVENTOR } from '../../aulas-interativas/inventor/simuladores/missoes/aulas'
+import { REALIZADOR } from '../../aulas-interativas/realizador/simuladores/missoes/aulas'
+import { desafiosRealizador } from '../../aulas-interativas/realizador/simuladores/missoes/caderno'
+import { VISIONARIO } from '../../aulas-interativas/visionario/simuladores/missoes/aulas'
+import { desafios } from '../../aulas-interativas/visionario/simuladores/missoes/caderno'
 import type { MissaoDoAdmin } from './admin'
 import { AULAS_DA_FAIXA } from './bibliotecas'
 import { type Interacao, montar } from './missao'
@@ -17,7 +21,16 @@ interface Bloco {
   plannedVideo?: string
   content: {
     instructions?: string
-    activity: { momentos: { key: string; title: string; rever: string; interaction: Interacao }[] }
+    activity: {
+      momentos: {
+        key: string
+        title: string
+        rever: string
+        desafio?: string
+        percursoRealizador?: string
+        interaction: Interacao
+      }[]
+    }
   }
 }
 interface Aula {
@@ -39,6 +52,20 @@ export const FAIXAS_COM_AULAS = {
     missoes: INVENTOR,
     totais: { computacao: 15, 'educacao-financeira': 13, 'matematica-olimpica': 32 },
     guia: 'Use os 60 manifestos em cursos e os arquivos de voz e cenas em producao. A fala de cada demonstração já entra na segunda parte antes do convite à prática.',
+  },
+  realizador: {
+    nome: 'Realizador',
+    prefixo: 'rl',
+    missoes: REALIZADOR,
+    totais: { computacao: 15, 'educacao-financeira': 14, 'matematica-olimpica': 68 },
+    guia: 'Use os 97 manifestos de cursos e as falas integradas de producao. O Faça você vem depois dos dois vídeos. Nas aulas 1 a 47 de Matemática a revisão vem depois da prática. O caderno é opcional.',
+  },
+  visionario: {
+    nome: 'Visionário',
+    prefixo: 'vi',
+    missoes: VISIONARIO,
+    totais: { computacao: 15, 'educacao-financeira': 14, 'matematica-olimpica': 42 },
+    guia: 'Use os 71 manifestos em cursos e os cadernos em producao. A prática segue a segunda parte. Nas aulas 1 a 23 de Matemática, a discussão da prova vem depois da prática.',
   },
   arquiteto: {
     nome: 'Arquiteto',
@@ -94,9 +121,9 @@ export function aulasDaFaixa(
       if (!bloco) throw Error(`${caminho}: sem o Faça você.`)
       const nome = caminho.slice(caminho.lastIndexOf('/') + 1)
       // A ponte fica no fim da explicação. O vídeo de revisão vem depois da prática.
-      const ponte = doc.blocks
+      const videos = doc.blocks
         .slice(0, doc.blocks.indexOf(bloco))
-        .findLast((b) => b.plannedVideo !== undefined)
+        .filter((b) => b.plannedVideo !== undefined)
       let mudou = false
       guia.push(`### ${n} · ${doc.title}`, '')
       const momentos = bloco.content.activity.momentos
@@ -138,23 +165,50 @@ export function aulasDaFaixa(
           ...(missao.passos ?? []).map(([titulo, , fala]) => `  - ${titulo}: ${fala}`),
           `  - Aguarde o resultado antes do corte. ${t.solution.explanation}`,
         )
+        const ponte = missao.parteDemonstracao
+          ? videos[missao.parteDemonstracao - 1]
+          : videos.at(-1)
         if (!ponte) throw Error(`${caminho}: sem vídeo planejado para a missão.`)
         if (faixa !== 'construtor') {
           const fala = missao.demonstracao
           if (!fala) throw Error(`Falta a demonstração de ${missao.nome}`)
           const cena =
-            'Antes do Faça você, mostre ' +
+            (missao.parteDemonstracao === 1
+              ? 'Na primeira parte, mostre '
+              : 'Antes do Faça você, mostre ') +
             missao.apps.split(',')[0] +
             ' no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.'
           ponte.plannedVideo += `\n\n${cena}\n${fala}`
-          guia.push(`  - ${cena}`, `  - Fala para o fim da segunda parte · ${fala}`)
+          const parte = missao.parteDemonstracao === 1 ? 'primeira' : 'segunda'
+          guia.push(`  - ${cena}`, `  - Fala para o fim da ${parte} parte · ${fala}`)
           return
         }
         ponte.plannedVideo += `\n\nDemonstração dentro da plataforma. ${t.prompt} ${t.config.help} Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você.`
       })
-      if (arq) {
+      if (faixa === 'visionario' || faixa === 'realizador') {
+        const perguntas = faixa === 'realizador' ? desafiosRealizador : desafios
+        const desafio = perguntas[curso.id][n - 1]
+        if (!desafio || !momentos[0]) throw Error(`Sem pergunta de transferência em ${caminho}`)
+        momentos[0].desafio = desafio
+        if (faixa === 'realizador')
+          momentos[0].percursoRealizador = `${curso.id === 'computacao' ? 1 : curso.id === 'educacao-financeira' ? 2 : 3}-${n}`
+        guia.push(`- Caderno de decisões · ${desafio}`)
+      }
+      if (arq || faixa === 'visionario' || faixa === 'realizador') {
         const instrucoes = bloco.content.instructions ?? ''
-        if (mudou)
+        if (faixa === 'realizador') {
+          const passos = [instrucoes]
+          const oficinas = momentos.slice(2).map((m) => `“${m.title}”`)
+          if (oficinas.length)
+            passos.push(
+              `Depois dos dois casos, faça ${oficinas.join(' e depois ')} no computador da aula.`,
+            )
+          passos.push('Se quiser, registre seu raciocínio no Caderno de decisões.')
+          bloco.content.instructions = passos.join(' ')
+        } else if (mudou && faixa === 'visionario') {
+          bloco.content.instructions =
+            'Resolva os dois casos e faça as experiências no computador. Compare o resultado antes de concluir.'
+        } else if (mudou)
           bloco.content.instructions = `${instrucoes} Por fim, abra o computador e siga as etapas da missão.`
         salvar(resolve(saida, 'cursos', curso.id, nome), doc)
       } else if (mudou) {

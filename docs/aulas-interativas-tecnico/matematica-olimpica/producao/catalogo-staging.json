@@ -261,8 +261,8 @@
       "ageBand": "inventor",
       "modules": [
         {
-          "title": "Contar, comparar e transformar quantidades",
-          "summary": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "title": "Números, frações e escalas",
+          "summary": "Monte o maior número com cartões, acompanhe o que sobra de uma barra, descubra a base de cada porcentagem e use a escala de um mapa.",
           "lessons": [
             "docs/aulas-interativas/inventor/matematica-olimpica/aulas/01-contar-e-comparar.manifesto.json",
             "docs/aulas-interativas/inventor/matematica-olimpica/aulas/02-fracoes.manifesto.json",
@@ -271,8 +271,8 @@
           ]
         },
         {
-          "title": "Divisibilidade e o que sobra",
-          "summary": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "title": "Grupos, ritmos e diferenças",
+          "summary": "Organize peças em grupos, investigue o que sobra, encontre o instante em que dois sinais coincidem e descubra dois valores usando barras.",
           "lessons": [
             "docs/aulas-interativas/inventor/matematica-olimpica/aulas/05-restos.manifesto.json",
             "docs/aulas-interativas/inventor/matematica-olimpica/aulas/06-paridade.manifesto.json",
@@ -281,8 +281,8 @@
           ]
         },
         {
-          "title": "Do desenho à generalização",
-          "summary": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "title": "Padrões e desenhos na malha",
+          "summary": "Descubra uma figura distante na sequência, compare trajetos, trace diagonais e calcule a área que sobrou de um recorte.",
           "lessons": [
             "docs/aulas-interativas/inventor/matematica-olimpica/aulas/09-padroes.manifesto.json",
             "docs/aulas-interativas/inventor/matematica-olimpica/aulas/10-coordenadas.manifesto.json",
@@ -291,8 +291,8 @@
           ]
         },
         {
-          "title": "Construções, vistas, planificações e volume",
-          "summary": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "title": "Volumes, combinações e chances",
+          "summary": "Monte um prisma, compare volumes e investigue o que é possível, o que é garantido e o que muda a cada sorteio.",
           "lessons": [
             "docs/aulas-interativas/inventor/matematica-olimpica/aulas/13-espaco.manifesto.json",
             "docs/aulas-interativas/inventor/matematica-olimpica/aulas/14-contagem-casos.manifesto.json",
@@ -301,8 +301,8 @@
           ]
         },
         {
-          "title": "Pistas, certezas e contraexemplos",
-          "summary": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "title": "Pistas, códigos e dados",
+          "summary": "Teste regras com cartões, descubra o que uma jogada mantém, decifre um código e compare a média com a mediana.",
           "lessons": [
             "docs/aulas-interativas/inventor/matematica-olimpica/aulas/17-logica.manifesto.json",
             "docs/aulas-interativas/inventor/matematica-olimpica/aulas/18-invariantes.manifesto.json",
@@ -311,8 +311,8 @@
           ]
         },
         {
-          "title": "Sinais, frações e operações com significado",
-          "summary": "Aplicar e justificar a relação apresentada no complemento. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "title": "Dois caminhos para conferir a conta",
+          "summary": "Teste a soma e a diferença do mesmo par, evite contar alguém duas vezes e confira as contas com trocas e retângulos.",
           "lessons": [
             "docs/aulas-interativas/inventor/matematica-olimpica/aulas/21-inteiros-racionais.manifesto.json",
             "docs/aulas-interativas/inventor/matematica-olimpica/aulas/22-conjuntos.manifesto.json",
@@ -321,8 +321,8 @@
           ]
         },
         {
-          "title": "Dividir em etapas e interpretar o resto",
-          "summary": "Aplicar e justificar a relação apresentada no complemento. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "title": "Estratégias para descobrir o que falta",
+          "summary": "Retire grupos do estoque, divida polígonos em triângulos, complete um quadrado mágico e inverta os passos de uma máquina.",
           "lessons": [
             "docs/aulas-interativas/inventor/matematica-olimpica/aulas/25-divisao-euclidiana.manifesto.json",
             "docs/aulas-interativas/inventor/matematica-olimpica/aulas/26-poligonos.manifesto.json",
@@ -331,8 +331,8 @@
           ]
         },
         {
-          "title": "Escolher e conferir as quatro operações",
-          "summary": "Aplicar e justificar a relação apresentada no complemento. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "title": "Qual é a melhor escolha?",
+          "summary": "Decida se falta uma caixa, compare massas na mesma unidade, calcule o tempo que passou e prove que um retângulo tem o menor perímetro.",
           "lessons": [
             "docs/aulas-interativas/inventor/matematica-olimpica/aulas/29-operacoes.manifesto.json",
             "docs/aulas-interativas/inventor/matematica-olimpica/aulas/30-medidas-unidades.manifesto.json",

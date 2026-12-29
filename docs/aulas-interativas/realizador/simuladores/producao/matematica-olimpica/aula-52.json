@@ -1,0 +1,366 @@
+{
+  "aula": 52,
+  "titulo": "Como saber que não existe uma escolha melhor",
+  "manifesto": "cursos/matematica-olimpica/52-extremos.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O André vai cercar uma horta retangular de quarenta metros quadrados no quintal da mãe, com lados inteiros em metros, gastando o mínimo de tela. [confident, clear, unhurried voice] Área é o que cabe dentro, em quadrados de um metro; o contorno é a volta. Em símbolos, P é igual a dois vezes a mais b: a e b são os lados, e P é o contorno. [curious] Como ter certeza de que nenhum retângulo ficou de fora? [short pause] [confident, clear, unhurried voice] Testando o lado menor de um em um. Um por quarenta, contorno oitenta e dois; dois por vinte, quarenta e quatro; quatro por dez, vinte e oito; cinco por oito, vinte e seis. Três e seis não dividem quarenta, e com sete o lado menor já passaria do maior. [thoughtful] Só a lista completa garante que não há escolha melhor: cinco por oito, com vinte e seis metros de tela. Isso vale para lados inteiros; com lados quebrados, a lista seria outra. No quadro de decisão, o André tem três entregas no sábado e quer a ordem que roda menos quilômetros. [engaging, energetic, conversational voice] Três caminhos: somar os quilômetros de todas as ordens; ir sempre à entrega mais perto; ou escolher a rua com menos trânsito. [curious] Qual caminho garante a menor, e por quê? [short pause] [reassuring, encouraging voice] O primeiro: com três entregas há só seis ordens, e somar todas garante a menor. Ir sempre à mais perto pode deixar a última lá longe, e o trânsito responde outra pergunta. [upbeat, encouraging voice] Explique do seu jeito por que a lista da horta pode parar quando o lado menor passaria do maior. [short pause] Justifique por que a busca terminou.",
+      "cena": {
+        "clipe": "video-52-ideia",
+        "aula": 52,
+        "titulo": "A horta de quarenta metros quadrados",
+        "duracaoEstimadaS": 117,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre"
+        },
+        "cenario": "apartamento-do-andre",
+        "objetos": [
+          "planta-do-quintal",
+          "notacao-do-perimetro",
+          "lista-de-retangulos",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "O André vai cercar uma horta retangular de quarenta metros quadrados no quintal da mãe, com lados inteiros em metros, gastando o mínimo de tela.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Área é o que cabe dentro, em quadrados de um metro; o contorno é a volta.",
+            "plano": "detalhe",
+            "alvo": "notacao-do-perimetro"
+          },
+          {
+            "ancora": "No quadro de decisão, o André tem três entregas no sábado e quer a ordem que roda menos quilômetros.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          },
+          {
+            "ancora": "Explique do seu jeito por que a lista da horta pode parar quando o lado menor passaria do maior.",
+            "plano": "conjunto",
+            "alvo": "lista-de-retangulos"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O André vai cercar uma horta retangular de quarenta metros quadrados no quintal da mãe, com lados inteiros em metros, gastando o mínimo de tela.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto e sala do André; no notebook, a planta do quintal com um retângulo pontilhado e “40 m²”. André à escrivaninha. Helena à esquerda."
+          },
+          {
+            "ancora": "O André vai cercar uma horta retangular de quarenta metros quadrados no quintal da mãe, com lados inteiros em metros, gastando o mínimo de tela.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O André vai cercar uma horta retangular de quarenta metros quadrados no quintal da mãe, com lados inteiros em metros, gastando o mínimo de tela.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Área é o que cabe dentro, em quadrados de um metro; o contorno é a volta.",
+            "alvo": "notacao-do-perimetro",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da planta: a área em quadrados de 1 m e a volta em destaque; depois P = 2 · (a + b), com “a, b: lados” e “P: contorno” embaixo de cada símbolo."
+          },
+          {
+            "ancora": "Como ter certeza de que nenhum retângulo ficou de fora?",
+            "alvo": "lista-de-retangulos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a lista ao lado, vazia, pulsa."
+          },
+          {
+            "ancora": "Como ter certeza de que nenhum retângulo ficou de fora?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Como ter certeza de que nenhum retângulo ficou de fora?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Testando o lado menor de um em um.",
+            "alvo": "lista-de-retangulos",
+            "mecanismo": "contar",
+            "detalhe": "A lista cresce uma linha por vez: 1 × 40 → 82; 2 × 20 → 44; 4 × 10 → 28; 5 × 8 → 26; ao lado, 3 e 6 riscados e “7 × 7 > 40: para”."
+          },
+          {
+            "ancora": "Só a lista completa garante que não há escolha melhor: cinco por oito, com vinte e seis metros de tela.",
+            "alvo": "lista-de-retangulos",
+            "mecanismo": "contorno",
+            "detalhe": "O 5 × 8 ganha contorno; embaixo, “lista completa: o menor é 26 m”, com “lados inteiros” ao lado."
+          },
+          {
+            "ancora": "No quadro de decisão, o André tem três entregas no sábado e quer a ordem que roda menos quilômetros.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão com as três áreas fixas; na área Situação: “3 entregas. Qual ordem roda menos?”, com um mapinha de três pontos."
+          },
+          {
+            "ancora": "No quadro de decisão, o André tem três entregas no sábado e quer a ordem que roda menos quilômetros.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro de decisão, o André tem três entregas no sábado e quer a ordem que roda menos quilômetros.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: somar os quilômetros de todas as ordens; ir sempre à entrega mais perto; ou escolher a rua com menos trânsito.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Caminhos, três cartões: “Somar todas as ordens”; “Sempre a mais perto”; “Rua com menos trânsito”."
+          },
+          {
+            "ancora": "Qual caminho garante a menor, e por quê?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Razão, vazia, pulsa."
+          },
+          {
+            "ancora": "Qual caminho garante a menor, e por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho garante a menor, e por quê?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O primeiro: com três entregas há só seis ordens, e somar todas garante a menor.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Razão: as seis ordens em lista, com a menor marcada; no segundo cartão, “a última pode ficar longe”; no terceiro, “outra pergunta”."
+          },
+          {
+            "ancora": "O primeiro: com três entregas há só seis ordens, e somar todas garante a menor.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Explique do seu jeito por que a lista da horta pode parar quando o lado menor passaria do maior.",
+            "alvo": "lista-de-retangulos",
+            "mecanismo": "contorno",
+            "detalhe": "Volta à lista da horta e ao quadro de decisão, parados."
+          },
+          {
+            "ancora": "Explique do seu jeito por que a lista da horta pode parar quando o lado menor passaria do maior.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique do seu jeito por que a lista da horta pode parar quando o lado menor passaria do maior.",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a lista dos retângulos da horta e o quadro de decisão com as entregas, parados, enquanto quem assiste explica por que a lista pode parar"
+      },
+      "bloco": "video-52-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Débora vai montar no chão da sala um tapete retangular de trinta e quatro placas quadradas de borracha, e quer a menor borda de acabamento. [engaging, energetic, conversational voice] O André usou a regra prática de quem monta piso: o formato mais parecido com um quadrado tem a menor borda. Ele tentou seis por seis, mas isso dá trinta e seis placas, não trinta e quatro. A Débora listou os pares: um por trinta e quatro, borda setenta; dois por dezessete, borda trinta e oito. Três, quatro e cinco não dividem trinta e quatro, e com seis o lado menor passaria do maior. [curious] Aqui, a regra prática do André acerta ou erra? [short pause] [thoughtful] Acerta: o dois por dezessete é o par mais parecido com um quadrado e tem a menor borda. Mas foi a lista que mostrou que ele existe. A regra prática diz onde olhar; a lista diz quais pares existem. [pleased, lively voice] A regra prática poupa tempo e serve de conferência. A lista completa prova, para qualquer número de placas.\n\n[engaging, energetic, conversational voice] O caminho precisa tocar a margem. Reflito o destino para o outro lado. A distância do toque até o reflexo é igual à distância até o destino. A reta até o reflexo dá um limite que posso atingir.\n\n[engaging, energetic, conversational voice] Para um retângulo de perímetro oito, os lados são x e quatro menos x. A área vale quatro vezes x menos x ao quadrado. Somar quatro unidades fixas ao desenho sobe a curva sem deslocar o melhor valor de x. Depois dos dois casos, registre sua primeira tentativa e compare com a revisão.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: listar todos, medir o contorno e escolher o menor. [engaging, energetic, conversational voice] Com quinze quadradinhos, o um por quinze já está na lista. [curious] Antes de mudar as linhas, aposte: além do um por quinze, dá para fazer um retângulo de duas linhas? [short pause] [upbeat, encouraging voice] Compare sua ideia com o resultado.",
+      "cena": {
+        "clipe": "video-52-aplicar",
+        "aula": 52,
+        "titulo": "O tapete de placas da sala",
+        "duracaoEstimadaS": 136,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "apartamento-da-debora",
+        "objetos": [
+          "placas-de-eva",
+          "lista-de-retangulos",
+          "cartao-do-plano",
+          "quadriculado-do-jogo",
+          "computador-rl-2-52-3",
+          "computador-rl-2-52-4"
+        ],
+        "planos": [
+          {
+            "ancora": "A Débora vai montar no chão da sala um tapete retangular de trinta e quatro placas quadradas de borracha, e quer a menor borda de acabamento.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O André usou a regra prática de quem monta piso: o formato mais parecido com um quadrado tem a menor borda.",
+            "plano": "comparacao",
+            "alvo": "tentativa-do-andre"
+          },
+          {
+            "alvo": "computador-rl-2-52-3",
+            "ancora": "O caminho precisa tocar a margem",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-rl-2-52-4",
+            "ancora": "Para um retângulo de perímetro oito, os lados são x e quatro menos x",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Com quinze quadradinhos, o um por quinze já está na lista.",
+            "plano": "conjunto",
+            "alvo": "quadriculado-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Débora vai montar no chão da sala um tapete retangular de trinta e quatro placas quadradas de borracha, e quer a menor borda de acabamento.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do apartamento da Débora; uma pilha de placas quadradas com “34 placas” e um rolo de borda. Débora e André no chão. Helena à esquerda."
+          },
+          {
+            "ancora": "A Débora vai montar no chão da sala um tapete retangular de trinta e quatro placas quadradas de borracha, e quer a menor borda de acabamento.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Débora vai montar no chão da sala um tapete retangular de trinta e quatro placas quadradas de borracha, e quer a menor borda de acabamento.",
+            "alvo": "andre",
+            "pose": "agachado"
+          },
+          {
+            "ancora": "A Débora vai montar no chão da sala um tapete retangular de trinta e quatro placas quadradas de borracha, e quer a menor borda de acabamento.",
+            "alvo": "debora",
+            "pose": "agachado"
+          },
+          {
+            "ancora": "O André usou a regra prática de quem monta piso: o formato mais parecido com um quadrado tem a menor borda.",
+            "alvo": "tentativa-do-andre",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, o André monta 6 × 6 e conta 36, com um x; ao lado, “mais quadrado = menor borda?”."
+          },
+          {
+            "ancora": "A Débora listou os pares: um por trinta e quatro, borda setenta; dois por dezessete, borda trinta e oito.",
+            "alvo": "lista-de-retangulos",
+            "mecanismo": "contar",
+            "detalhe": "Na metade direita, na mesma altura: 1 × 34 → 70; 2 × 17 → 38; 3, 4 e 5 riscados; “6 × 6 > 34: para”."
+          },
+          {
+            "ancora": "Aqui, a regra prática do André acerta ou erra?",
+            "alvo": "duas-estrategias",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; o 2 × 17 piscando nas duas."
+          },
+          {
+            "ancora": "Aqui, a regra prática do André acerta ou erra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Aqui, a regra prática do André acerta ou erra?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Aqui, a regra prática do André acerta ou erra?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Acerta: o dois por dezessete é o par mais parecido com um quadrado e tem a menor borda.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da do André, “onde olhar”; embaixo da da Débora, “quais existem”; o 2 × 17 com um visto nas duas."
+          },
+          {
+            "ancora": "A regra prática poupa tempo e serve de conferência.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "As duas metades lado a lado; embaixo da do André, “poupa tempo”; embaixo da da Débora, “prova”."
+          },
+          {
+            "alvo": "computador-rl-2-52-3",
+            "ancora": "O caminho precisa tocar a margem",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar Atalho pela margem. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "alvo": "computador-rl-2-52-4",
+            "ancora": "Para um retângulo de perímetro oito, os lados são x e quatro menos x",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar Maior área possível. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 52; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Listar todos”, “Medir o contorno”, “Escolher o menor”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Com quinze quadradinhos, o um por quinze já está na lista.",
+            "alvo": "quadriculado-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o quadriculado com 15 quadradinhos numa linha, o controle de linhas em 1 e a lista com “1 × 15”."
+          },
+          {
+            "ancora": "Com quinze quadradinhos, o um por quinze já está na lista.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de mudar as linhas, aposte: além do um por quinze, dá para fazer um retângulo de duas linhas?",
+            "alvo": "quadriculado-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O controle de linhas parado em 1."
+          },
+          {
+            "ancora": "Antes de mudar as linhas, aposte: além do um por quinze, dá para fazer um retângulo de duas linhas?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o quadriculado do jogo com quinze quadradinhos, o um por quinze já na lista e o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-52-aplicar"
+    }
+  ]
+}

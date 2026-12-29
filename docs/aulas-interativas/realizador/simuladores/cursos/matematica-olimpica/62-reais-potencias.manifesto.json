@@ -1,0 +1,329 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-62-reais-potencias",
+  "title": "Reais, raízes e potências sem regras inventadas",
+  "blocks": [
+    {
+      "key": "video-62-ideia",
+      "plannedVideo": "Título: O lado do quadrado e a raiz principal\n\nFala integral e direção visual no roteiro 62-reais-potencias.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-62-aplicar",
+      "plannedVideo": "Título: Tentar na calculadora ou partir em quadrados\n\nFala integral e direção visual no roteiro 62-reais-potencias.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nVou manter a base e variar o expoente. Acompanhe o fator que leva de um resultado ao seguinte e use essa relação para chegar ao alvo."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Depois dos dois casos, faça “Do alvo ao expoente” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a raiz quadrada de um número é o lado do quadrado com aquela área. A metade não é o lado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte um quadrado de 169 quadradinhos: toque em + borda, ou arraste o canto.",
+                "hints": [
+                  "O lado é a quantidade de quadradinhos de uma fila. Cresça até o quadrado ter 169."
+                ],
+                "config": {
+                  "mechanic": "aula_arq_raiz",
+                  "momento": 1,
+                  "area": 169,
+                  "plano": ["Montar 169", "Ler o lado", "Raiz principal"],
+                  "tema": "#7a4b14",
+                  "previsao": {
+                    "pergunta": "Um quadrado com 169 quadradinhos. O lado fica perto de qual número?",
+                    "opcoes": ["Perto de 10", "Perto de 50", "Perto de 85"]
+                  },
+                  "situacao": {
+                    "contexto": "Um terreno quadrado tem 400 m². Quantos metros de muro vão em cada lado dele?",
+                    "metodos": [
+                      "Dividir a área pelos 4 lados: 400 ÷ 4",
+                      "Achar o número que vezes ele mesmo dá 400",
+                      "Medir com a trena do pedreiro"
+                    ],
+                    "pergunta": "O que garante os 20 m?",
+                    "razoes": [
+                      "20 × 20 = 400, e um lado não é negativo: a raiz principal é 20.",
+                      "400 termina em 00, e a raiz de todo número assim termina em 0.",
+                      "−20 × −20 também dá 400, então tanto faz o sinal."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_raiz",
+                  "lado": 13,
+                  "registro": [
+                    {
+                      "certo": 13,
+                      "erros": [
+                        {
+                          "valor": 84,
+                          "fala": "169 ÷ 2 = 84,5 é a metade, não o lado. Confira: lado × lado tem de dar 169."
+                        },
+                        {
+                          "valor": 85,
+                          "fala": "169 ÷ 2 = 84,5 é a metade, não o lado. Confira: lado × lado tem de dar 169."
+                        }
+                      ],
+                      "outro": "O lado é quantos quadradinhos tem uma fila. Conte a de cima."
+                    }
+                  ],
+                  "ladoErrado": "Com lado {n} seriam {n} × {n} = {q}, não 169. Conte a fila de cima.",
+                  "negativa": "−13 × −13 também dá 169, mas a raiz principal não é negativa. E um lado não mede −13.",
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "marca": "fila"
+                    }
+                  ],
+                  "explanation": "Isso! 13 × 13 = 169, e 13 não é negativo: √169 = 13. A raiz é o número não negativo que, ao quadrado, dá o valor.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "400 ÷ 4 = 100 trata a área como se fosse o contorno: um lado de 100 m daria 10.000 m².",
+                      "É a mesma matemática da aula: 20 × 20 = 400. Cada lado tem 20 m.",
+                      "Faz sentido na obra, mas não responde: com a área dada, a conta já acha o lado."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 13 × 13 = 169, e 13 não é negativo: √169 = 13. A raiz é o número não negativo que, ao quadrado, dá o valor.",
+                      "Regra inventada: 1.000 termina em 00 e não tem raiz inteira: 31 × 31 = 961 e 32 × 32 = 1.024.",
+                      "Dá 400, mas um muro não mede −20 m: a raiz principal é a não negativa."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Qual é a diferença entre a raiz quadrada de 49 e as soluções da equação x ao quadrado igual a 49?",
+              "percursoRealizador": "3-62"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: raiz de a vezes b é raiz de a vezes raiz de b, para a e b maiores ou iguais a zero. A raiz da soma não é a soma das raízes.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 225 quadradinhos. Monte o quadrado e leia o lado.",
+                "hints": ["Cresça o quadrado até 225 e conte os quadradinhos de uma fila."],
+                "config": {
+                  "mechanic": "aula_arq_raiz",
+                  "momento": 2,
+                  "area": 225,
+                  "plano": ["Montar 225", "Ler o lado"],
+                  "tema": "#7a4b14",
+                  "previsao": {
+                    "pergunta": "De 169 para 225 quadradinhos. O lado ganha quantas fileiras?",
+                    "opcoes": ["1", "2", "56"]
+                  },
+                  "situacao": {
+                    "contexto": "Um portão tem 120 cm por 160 cm. A barra diagonal mede √(120² + 160²) = √40.000 cm. Quanto mede a barra?",
+                    "metodos": [
+                      "Achar o número que ao quadrado dá 40.000",
+                      "Tirar a raiz de cada parte: 120 + 160",
+                      "Usar a barra que sobrou da última obra"
+                    ],
+                    "pergunta": "Por que dá para confiar nos 200 cm?",
+                    "razoes": [
+                      "A raiz de uma soma é a soma das raízes.",
+                      "40.000 tem 4 zeros, então a raiz é 2 com 2 zeros.",
+                      "200 × 200 = 40.000 exato, e uma medida não é negativa."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_raiz",
+                  "lado": 15,
+                  "registro": [
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 25,
+                          "fala": "225 termina em 25, mas 25 × 25 = 625. O lado é uma fila: conte a de cima."
+                        },
+                        {
+                          "valor": 45,
+                          "fala": "225 ÷ 5 = 45: dividir não dá o lado. Confira: lado × lado tem de dar 225."
+                        }
+                      ],
+                      "outro": "O lado é quantos quadradinhos tem uma fila. Conte a de cima."
+                    }
+                  ],
+                  "ladoErrado": "Com lado {n} seriam {n} × {n} = {q}, não 225. Conte a fila de cima.",
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "marca": "fila"
+                    }
+                  ],
+                  "explanation": "√225 = 15: 15 × 15 = 225, exato. A raiz de um quadrado perfeito é um inteiro, e não negativo.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 200 × 200 = 40.000. A barra mede 200 cm.",
+                      "A raiz não se distribui na soma: 280 × 280 = 78.400, e não 40.000.",
+                      "Faz sentido na obra, mas não responde: a conta dá a medida exata antes de cortar."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Regra inventada: √(36 + 64) = √100 = 10, e não 6 + 8 = 14.",
+                      "Contar zeros não basta: 90.000 também tem 4 zeros, e √90.000 = 300.",
+                      "√225 = 15: 15 × 15 = 225, exato. A raiz de um quadrado perfeito é um inteiro, e não negativo."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Do alvo ao expoente",
+              "rever": "Aumente o expoente de uma em uma unidade e compare os resultados.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Mantenha a base 2 e o alvo 64. Encontre o expoente que produz exatamente o alvo.",
+                "hints": ["Aumente o expoente de uma em uma unidade e compare os resultados."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-2-62-3",
+                  "band": "realizador",
+                  "title": "Do alvo ao expoente",
+                  "goal": "Mantenha a base 2 e o alvo 64. Encontre o expoente que produz exatamente o alvo.",
+                  "help": "Aumente o expoente de uma em uma unidade e compare os resultados.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que acontece a cada aumento unitário do expoente nessa base?",
+                      "choices": ["O resultado cresce por uma parcela fixa", "O resultado dobra"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Aumente o expoente de uma em uma unidade e compare os resultados.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Mantenha a base 2 e o alvo 64. Encontre o expoente que produz exatamente o alvo. Salve a revisão.",
+                      "tip": "Aumente o expoente de uma em uma unidade e compare os resultados.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "O que acontece a cada aumento unitário do expoente nessa base?",
+                      "tip": "Aumente o expoente de uma em uma unidade e compare os resultados.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "potencias"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-2-62-3",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Aumente o expoente de uma em uma unidade e compare os resultados."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["O resultado dobra"],
+                      "hint": "Aumente o expoente de uma em uma unidade e compare os resultados."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[0,2,64],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[0,6,64],\"texto\":\"\"}"],
+                    ["campo:fim", "O resultado dobra"]
+                  ],
+                  "explanation": "O resultado dobra. Aumente o expoente de uma em uma unidade e compare os resultados."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O lado do quadrado e a raiz principal",
+      "objective": "Montar um quadrado com a área dada e ler o lado como a raiz quadrada principal, justificar que ela não é negativa (√(x²) = |x|) e separar as regras que valem, como √(ab) = √a · √b para a e b não negativos, das inventadas, como a raiz de uma soma ser a soma das raízes.",
+      "intent": "explanation",
+      "blockKeys": ["video-62-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-62-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Tentar na calculadora ou partir em quadrados",
+      "objective": "Montar um quadrado com a área dada e ler o lado como a raiz quadrada principal, justificar que ela não é negativa (√(x²) = |x|) e separar as regras que valem, como √(ab) = √a · √b para a e b não negativos, das inventadas, como a raiz de uma soma ser a soma das raízes.",
+      "intent": "explanation",
+      "blockKeys": ["video-62-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-62-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Montar um quadrado com a área dada e ler o lado como a raiz quadrada principal, justificar que ela não é negativa (√(x²) = |x|) e separar as regras que valem, como √(ab) = √a · √b para a e b não negativos, das inventadas, como a raiz de uma soma ser a soma das raízes.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+}

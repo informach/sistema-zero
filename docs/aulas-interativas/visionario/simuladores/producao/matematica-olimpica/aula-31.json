@@ -1,0 +1,341 @@
+{
+  "aula": 31,
+  "titulo": "Duas condições precisam valer ao mesmo tempo",
+  "manifesto": "cursos/matematica-olimpica/31-sistemas.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Na festa do grêmio, o Dedé pagou vinte e seis reais por três salgados e um suco. A Debinha pagou catorze por um salgado e um suco. [confident, clear, unhurried voice] Vou testando pares de preços até servir nas duas notas. [engaging, energetic, conversational voice] Quatro e dez servem na nota dela, mas na do Dedé dariam vinte e dois. [confident, clear, unhurried voice] Escreva x para o preço do salgado e y para o do suco. As notas viram três x mais y igual a vinte e seis, e x mais y igual a catorze. [pleased, lively voice] Subtrair uma equação da outra mantém a igualdade e faz sumir o que as duas têm igual. Sobra dois x igual a doze: o salgado custa seis, e o suco, oito. [confident, clear, unhurried voice] A conferência fecha o argumento: dezoito mais oito dá vinte e seis, e seis mais oito, catorze. O mesmo par vale nas duas. [curious] Subtrair uma equação da outra sempre faz sumir uma incógnita? [short pause] [thoughtful] Com as notas da festa, sim: o y estava uma vez em cada uma. Mas com três x mais y igual a vinte e seis e x mais dois y igual a dezessete, sobra dois x menos y igual a nove, e as duas incógnitas continuam. [pleased, lively voice] A condição: uma incógnita precisa aparecer o mesmo número de vezes nas duas equações. Se não aparece, antes se multiplica uma delas. [upbeat, encouraging voice] Diga ou escreva o que sumiu na subtração das notas da festa, e por que a igualdade continua valendo. [short pause]",
+      "cena": {
+        "clipe": "video-31-ideia",
+        "aula": 31,
+        "titulo": "O lanche da festa do grêmio",
+        "duracaoEstimadaS": 104,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "nota-do-lanche",
+          "barras-de-preco",
+          "notacao-sistema",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "Na festa do grêmio, o Dedé pagou vinte e seis reais por três salgados e um suco.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Vou testando pares de preços até servir nas duas notas.",
+            "plano": "detalhe",
+            "alvo": "debinha-visionario"
+          },
+          {
+            "ancora": "Diga ou escreva o que sumiu na subtração das notas da festa, e por que a igualdade continua valendo.",
+            "plano": "conjunto",
+            "alvo": "barras-de-preco"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na festa do grêmio, o Dedé pagou vinte e seis reais por três salgados e um suco.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada de projeto; Dedé e Debinha com duas notas do lanche na mesa: 3 salgados e 1 suco, R$ 26; 1 salgado e 1 suco, R$ 14. Helena à esquerda."
+          },
+          {
+            "ancora": "Na festa do grêmio, o Dedé pagou vinte e seis reais por três salgados e um suco.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na festa do grêmio, o Dedé pagou vinte e seis reais por três salgados e um suco.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na festa do grêmio, o Dedé pagou vinte e seis reais por três salgados e um suco.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Vou testando pares de preços até servir nas duas notas.",
+            "alvo": "debinha-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Vou testando pares de preços até servir nas duas notas.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Vou testando pares de preços até servir nas duas notas.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quatro e dez servem na nota dela, mas na do Dedé dariam vinte e dois.",
+            "alvo": "nota-do-lanche",
+            "mecanismo": "troca-estado",
+            "detalhe": "Ao lado das notas, o par (4, 10): na nota da Debinha 4 + 10 = 14 com um visto; na do Dedé, 3 × 4 + 10 = 22 riscado."
+          },
+          {
+            "ancora": "Quatro e dez servem na nota dela, mas na do Dedé dariam vinte e dois.",
+            "alvo": "debinha-visionario",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Quatro e dez servem na nota dela, mas na do Dedé dariam vinte e dois.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Escreva x para o preço do salgado e y para o do suco.",
+            "alvo": "notacao-sistema",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo das notas: 3x + y = 26 e x + y = 14; sob o x, “salgado”; sob o y, “suco”."
+          },
+          {
+            "ancora": "Subtrair uma equação da outra mantém a igualdade e faz sumir o que as duas têm igual.",
+            "alvo": "barras-de-preco",
+            "mecanismo": "separar-juntar",
+            "detalhe": "As duas barras em escala: a 2ª sai de dentro da 1ª; sobra 2x = 12; embaixo, x = 6 e y = 8."
+          },
+          {
+            "ancora": "A conferência fecha o argumento: dezoito mais oito dá vinte e seis, e seis mais oito, catorze.",
+            "alvo": "notacao-sistema",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado das notas, 3 × 6 + 8 = 26 e 6 + 8 = 14, cada um com um visto."
+          },
+          {
+            "ancora": "Subtrair uma equação da outra sempre faz sumir uma incógnita?",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Quadro de fronteira: em Afirmação, “Subtrair uma da outra sempre deixa uma incógnita só”; Casos e Condição vazios."
+          },
+          {
+            "ancora": "Subtrair uma equação da outra sempre faz sumir uma incógnita?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Subtrair uma equação da outra sempre faz sumir uma incógnita?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Subtrair uma equação da outra sempre faz sumir uma incógnita?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Com as notas da festa, sim: o y estava uma vez em cada uma.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "troca-estado",
+            "detalhe": "Em Casos, o caso da festa com um visto e o caso 3x + y = 26, x + 2y = 17 com 2x − y = 9 e um x vermelho."
+          },
+          {
+            "ancora": "A condição: uma incógnita precisa aparecer o mesmo número de vezes nas duas equações.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Em Condição: “a mesma quantidade de y nas duas”."
+          },
+          {
+            "ancora": "Diga ou escreva o que sumiu na subtração das notas da festa, e por que a igualdade continua valendo.",
+            "alvo": "barras-de-preco",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Volta à bancada com as barras, as equações e o quadro, parados."
+          },
+          {
+            "ancora": "Diga ou escreva o que sumiu na subtração das notas da festa, e por que a igualdade continua valendo.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga ou escreva o que sumiu na subtração das notas da festa, e por que a igualdade continua valendo.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga ou escreva o que sumiu na subtração das notas da festa, e por que a igualdade continua valendo.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "as duas barras, as duas equações com a subtração e o quadro de fronteira com a condição, parados, enquanto quem assiste diz o que sumiu na subtração"
+      },
+      "bloco": "video-31-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na cantina, dois pães de queijo e um suco custam onze reais. Um pão de queijo e um suco custam sete. [engaging, energetic, conversational voice] A Debinha substituiu: da segunda equação, y é sete menos x; na primeira, dois x mais sete menos x dá onze, e x é quatro. O Dedé desenhou as duas equações no plano: cada uma é uma reta, e as duas se cruzam no ponto quatro, três. [curious] As duas chegam ao mesmo par. O que cada uma mostra que a outra esconde? [short pause] [pleased, lively voice] A substituição dá o número exato, mesmo com preços quebrados. As retas mostram por que o par certo precisa valer nas duas equações ao mesmo tempo: é o único ponto que está nas duas. E mostram quantos pares existem antes de qualquer conta. [upbeat, encouraging voice] Agora é a sua vez, com as barras. O plano tem três passos: tirar a segunda da primeira, achar o inteiro e achar o reduzido. [engaging, energetic, conversational voice] Dois inteiros e um reduzido custam sessenta e três. Um inteiro e um reduzido custam trinta e nove. [curious] Antes de tirar, aposte: se os três custassem igual, seriam vinte e um cada. O inteiro custa mais que vinte e um? [short pause] [upbeat, encouraging voice] Compare as barras dos dois pedidos.",
+      "cena": {
+        "clipe": "video-31-aplicar",
+        "aula": 31,
+        "titulo": "Substituir ou desenhar as retas",
+        "duracaoEstimadaS": 88,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-ensino-medio",
+        "objetos": [
+          "cardapio-da-cantina",
+          "notacao-sistema",
+          "plano-cartesiano",
+          "cartao-do-plano",
+          "barras-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "Na cantina, dois pães de queijo e um suco custam onze reais.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha substituiu: da segunda equação, y é sete menos x; na primeira, dois x mais sete menos x dá onze, e x é quatro.",
+            "plano": "comparacao",
+            "alvo": "substituicao-da-debinha"
+          },
+          {
+            "ancora": "Agora é a sua vez, com as barras.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Dois inteiros e um reduzido custam sessenta e três.",
+            "plano": "conjunto",
+            "alvo": "barras-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na cantina, dois pães de queijo e um suco custam onze reais.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala da 2ª série; Dedé e Debinha de uniforme com o cardápio da cantina na carteira. Helena à esquerda."
+          },
+          {
+            "ancora": "Na cantina, dois pães de queijo e um suco custam onze reais.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na cantina, dois pães de queijo e um suco custam onze reais.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na cantina, dois pães de queijo e um suco custam onze reais.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha substituiu: da segunda equação, y é sete menos x; na primeira, dois x mais sete menos x dá onze, e x é quatro.",
+            "alvo": "substituicao-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a substituição em linhas: y = 7 − x; 2x + 7 − x = 11; x = 4; y = 3."
+          },
+          {
+            "ancora": "O Dedé desenhou as duas equações no plano: cada uma é uma reta, e as duas se cruzam no ponto quatro, três.",
+            "alvo": "plano-cartesiano",
+            "mecanismo": "trajeto",
+            "detalhe": "Na metade direita, na mesma altura, o plano cartesiano com as retas x + y = 7 e 2x + y = 11 se cruzando no ponto (4, 3)."
+          },
+          {
+            "ancora": "As duas chegam ao mesmo par.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "As duas metades paradas, lado a lado."
+          },
+          {
+            "ancora": "As duas chegam ao mesmo par. O que cada uma mostra que a outra esconde?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "As duas chegam ao mesmo par.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "As duas chegam ao mesmo par.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A substituição dá o número exato, mesmo com preços quebrados.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo das linhas, o rótulo “O número exato”; embaixo do plano, “Quantos pares existem”; o ponto (4, 3) pisca nas duas retas."
+          },
+          {
+            "ancora": "Agora é a sua vez, com as barras.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 31; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tirar a 2ª da 1ª”, “Achar o inteiro”, “Achar o reduzido”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com as barras.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Dois inteiros e um reduzido custam sessenta e três.",
+            "alvo": "barras-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: as duas barras inteiras, a 1ª com 63 e a 2ª com 39, uma embaixo da outra."
+          },
+          {
+            "ancora": "Dois inteiros e um reduzido custam sessenta e três.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de tirar, aposte: se os três custassem igual, seriam vinte e um cada.",
+            "alvo": "barras-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma barra se mexe."
+          },
+          {
+            "ancora": "Antes de tirar, aposte: se os três custassem igual, seriam vinte e um cada. O inteiro custa mais que vinte e um?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "as duas barras do jogo, inteiras, com sessenta e três e trinta e nove e o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-31-aplicar"
+    }
+  ]
+}

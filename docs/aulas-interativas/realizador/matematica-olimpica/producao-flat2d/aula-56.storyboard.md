@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/56-divisao-euclidiana.roteir
 
 ## Clipe video-56-ideia · Parafusos em pacotes de seis
 
-Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
+Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 6 | “No quadro de decisão, um caso da Débora: cento e quarenta pessoas de um treinamento vão em vans de quinze lugares.” | detalhe | Quadro de decisão. Situação: “140 pessoas, vans de 15 lugares”. Caminhos: “Grupos de 15 e o resto”, “Só o quociente: 9 vans”, “Alugar um ônibus”. | Helena `apresentar` (atencao); André `repouso` | caixa | pôr a decisão à prova |
 | 7 | “Qual caminho decide quantas vans contratar?” | detalhe | Os três caminhos parados, sem marca. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 8 | “Grupos de quinze e o resto: cento e quarenta é quinze vezes nove, mais cinco.” | detalhe | Em Razão: 140 = 15 × 9 + 5, e uma van a mais para os 5; o quociente sozinho com as 5 pessoas de fora riscado. | só a voz da Helena | caminhos | justificar a decisão |
-| 9 | “Diga em voz alta por que o resto dos parafusos não pode chegar a seis.” | conjunto | Volta ao estoque com as tiradas, o registro e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 9 | “Identifique por que o resto dos parafusos não pode chegar a seis.” | conjunto | Volta ao estoque com as tiradas, o registro e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** as tiradas de cem, de dez e de um, o registro a igual a b vezes q mais r e o quadro de decisão com a razão, parados, enquanto quem assiste explica por que o resto não chega a seis.
 

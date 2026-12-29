@@ -1,0 +1,254 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador",
+  "lessonSlug": "computacao-realizador-aula-5",
+  "title": "Escolher uma ferramenta",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Quando a lista dobra\n\nComparar custos de processamento e testar se uma ferramenta permite retomar uma tarefa interrompida.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a05-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Rápido para abrir, lento para refazer\n\nComparar custos de processamento e testar se uma ferramenta permite retomar uma tarefa interrompida.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a05-p02\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nA tela pode abrir depressa e mesmo assim impedir a inscrição. Vou manter a rede e o teclado, trocar a versão do formulário e verificar se consigo salvar."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota. Depois dos dois casos, faça “Inscrição usando o teclado” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Comparar cada item com todos os outros cresce muito depressa: na lista de convidados da Débora, dez nomes davam cem comparações, e vinte davam quatrocentas. Uma passagem pela lista cresce junto com ela, no mesmo passo. O custo pesa mais quanto maior a lista.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha a rotina com menos operações para oito linhas e estime a contagem.",
+                "hints": [
+                  "Quantas vezes cada rotina percorre a lista inteira?",
+                  "Com quatro linhas, quanto custa cada rotina? O que muda com oito?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "custo",
+                  "historia": "A Débora vai casar e quer achar nomes repetidos na lista de convidados antes de imprimir os convites. Um jeito é comparar cada nome com todos os outros. Com dez nomes, são cem comparações. E se a lista dobrar para vinte nomes? Diga quantas comparações. Quatrocentas: vinte vezes vinte. O dobro de nomes deu quatro vezes o trabalho. Outro jeito, com a lista em ordem alfabética, é passar uma vez só, olhando cada nome ao lado do vizinho: vinte nomes, vinte olhadas. Os dois dão o mesmo resultado, mas gastam recursos bem diferentes, e a diferença cresce com o tamanho da lista. Para uma lista de cinco nomes, vale a pena se preocupar com o jeito mais econômico? E para uma de quinhentos? Guarde essa ideia, porque daqui a pouco é você quem vai escolher a rotina que dá menos trabalho na oficina.",
+                  "titulo": "Quando a lista dobra",
+                  "quadro": "Cada comparação ou visita custa uma operação. As duas rotinas dão o resultado certo.",
+                  "grupos": [
+                    {
+                      "nome": "Rotina",
+                      "opcoes": ["Todas com todas", "Duas passagens"]
+                    },
+                    {
+                      "nome": "Operações com 8",
+                      "opcoes": ["8", "16", "64"]
+                    }
+                  ],
+                  "exemplo": [0, 0],
+                  "previsao": {
+                    "nome": "Ao dobrar de quatro para oito linhas, por quanto se multiplica o custo de todas com todas?",
+                    "opcoes": ["2", "4", "8"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "custo",
+                  "planos": [[1, 1]],
+                  "ajuste": "Veja no painel: quantas operações a grade fez com oito linhas?",
+                  "tente": "A rotina está certa. Quantas vezes ela percorre as oito linhas?",
+                  "explanation": "Com oito linhas são 16 visitas em duas passagens e 64 comparações na grade."
+                }
+              },
+              "desafio": "Uma ferramenta é rápida, mas depende de uma conexão estável. Qual teste faria você rever a escolha para a recepção?",
+              "percursoRealizador": "1-5"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Avaliar um programa é medir a tarefa inteira, nas condições reais de quem usa. O aplicativo que o André achou mais rápido abria em 2 segundos, mas perdia tudo quando o sinal caía no ônibus.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha a ferramenta para uma rede instável e o teste que comprova a escolha.",
+                "hints": [
+                  "Quando a rede cai, o que acontece com o que já foi digitado em cada ferramenta?",
+                  "Medir só a abertura mostra o retrabalho depois da queda?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "retomada",
+                  "historia": "O André vai se inscrever num curso de manipulação de alimentos, e o formulário tem vinte campos. Ele testou dois aplicativos. O primeiro abre em 2 segundos e não guarda nada até o fim. O segundo abre em 6 e salva cada campo preenchido. “Fico com o rápido, tempo é dinheiro.” Ele preenche no ônibus, e o sinal cai no meio do caminho. Se o sinal cair no campo quinze, quanto o aplicativo rápido guarda? Pense e responda. Nada. Ele começa do zero, e os 4 segundos ganhos na abertura viram minutos de retrabalho. Avaliar um programa é medir a tarefa inteira, nas condições reais de quem usa, e não só o número mais fácil. Além da abertura, que medida você anotaria para comparar os dois? Agora é a sua vez: escolha a rotina mais econômica e, depois, a ferramenta que aguenta a conexão da oficina.",
+                  "titulo": "Rápido para abrir, lento para refazer",
+                  "quadro": "X abre em 1 s e não guarda rascunhos. Y abre em 2 s e salva após cada campo. A rede cai depois do segundo de três campos.",
+                  "grupos": [
+                    {
+                      "nome": "Ferramenta",
+                      "opcoes": ["X", "Y"]
+                    },
+                    {
+                      "nome": "Teste",
+                      "opcoes": ["Interromper e reabrir", "Só medir a abertura"]
+                    }
+                  ],
+                  "exemplo": [0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "retomada",
+                  "planos": [[1, 0]],
+                  "ajuste": "Depois da queda, os campos de X voltaram vazios. Abrir um segundo mais rápido compensa refazer tudo?",
+                  "tente": "A ferramenta está certa. O teste que você escolheu chega a mostrar o que acontece na queda?",
+                  "explanation": "Y recuperou dois campos. A equipe só precisou concluir o último."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Inscrição usando o teclado",
+              "rever": "Mantenha o modo de entrada e a rede. Observe o foco.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Na rede Escola e com Teclado, teste a outra versão e encontre uma que permita salvar.",
+                "hints": ["Mantenha o modo de entrada e a rede. Observe o foco."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-0-5-3",
+                  "band": "realizador",
+                  "title": "Inscrição usando o teclado",
+                  "goal": "Na rede Escola e com Teclado, teste a outra versão e encontre uma que permita salvar.",
+                  "help": "Mantenha o modo de entrada e a rede. Observe o foco.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Qual resultado comprova que a barreira foi removida?",
+                      "choices": [
+                        "A inscrição pôde ser salva pelo teclado",
+                        "A página abriu mais rápido"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Mantenha o modo de entrada e a rede. Observe o foco.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Na rede Escola e com Teclado, teste a outra versão e encontre uma que permita salvar. Salve a revisão.",
+                      "tip": "Mantenha o modo de entrada e a rede. Observe o foco.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Qual resultado comprova que a barreira foi removida?",
+                      "tip": "Mantenha o modo de entrada e a rede. Observe o foco.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "acesso"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-0-5-3",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Mantenha o modo de entrada e a rede. Observe o foco."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["A inscrição pôde ser salva pelo teclado"],
+                      "hint": "Mantenha o modo de entrada e a rede. Observe o foco."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[0,1,0],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[1,1,0],\"texto\":\"\"}"],
+                    ["campo:fim", "A inscrição pôde ser salva pelo teclado"]
+                  ],
+                  "explanation": "A inscrição pôde ser salva pelo teclado. Mantenha o modo de entrada e a rede. Observe o foco."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Quando a lista dobra",
+      "objective": "Comparar custos de processamento e testar se uma ferramenta permite retomar uma tarefa interrompida.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Rápido para abrir, lento para refazer",
+      "objective": "Comparar custos de processamento e testar se uma ferramenta permite retomar uma tarefa interrompida.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar custos de processamento e testar se uma ferramenta permite retomar uma tarefa interrompida.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

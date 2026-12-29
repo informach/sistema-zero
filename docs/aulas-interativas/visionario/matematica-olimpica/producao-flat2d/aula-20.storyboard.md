@@ -1,12 +1,12 @@
 # Aula 20 · Dependência, condicionamento e equiprobabilidade
 
-Montar a tabela dos casos igualmente prováveis de duas moedas e de dois dados, calcular pela contagem a chance de ao menos uma cara (pelo contrário, nenhuma cara) e a de uma soma, e decidir quando resultados listados têm a mesma chance e quando duas chances podem ser multiplicadas. · Faça você: Duas moedas. Toque numa face da 1ª moeda para testar as faces da 2ª. Previsão antes de começar: Ao menos uma cara em 2 moedas: a chance passa de 1/2? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora dois dados. Toque num número do 1º dado: a linha ganha as somas. · Plano do jogo: Todos os casos · Tirar sem cara · A chance · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (prova ou contraexemplo, que fecha a aula).
+Montar a tabela dos casos igualmente prováveis de duas moedas e de dois dados, calcular pela contagem a chance de ao menos uma cara (pelo contrário, nenhuma cara) e a de uma soma, e decidir quando resultados listados têm a mesma chance e quando duas chances podem ser multiplicadas. · Faça você: Duas moedas. Toque numa face da 1ª moeda para testar as faces da 2ª. Previsão antes de começar: Lançando duas moedas justas de forma independente, a chance de sair pelo menos uma cara passa de 1/2? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora dois dados. Toque num número do 1º dado: a linha ganha as somas. · Plano do jogo: Todos os casos · Tirar sem cara · A chance · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (prova ou contraexemplo, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/20-probabilidade-em.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-20-ideia · Dois chutes no simulado
 
-Duração estimada: 103 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ Duração estimada: 107 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 
 ## Clipe video-20-conferir · Prova ou contraexemplo: o quarto da viagem
 
-Duração estimada: 90 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

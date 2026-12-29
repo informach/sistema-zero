@@ -1,0 +1,450 @@
+{
+  "versao": 1,
+  "cenario": "pulso-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-visionario",
+      "x": 1576,
+      "y": 369,
+      "escala": 0.73
+    },
+    {
+      "id": "debinha-visionario",
+      "x": 1801,
+      "y": 416,
+      "escala": 0.69
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "pulso-08-1-00",
+      "id": "pulso-08-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "O primeiro passo é uma consulta:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-08-1-01",
+      "id": "pulso-08-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O primeiro passo é uma consulta:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Lá estão 70, 80, uma célula vazia e 90.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-08-1-02",
+      "id": "pulso-08-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Lá estão 70, 80, uma célula vazia e 90.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A célula vazia é do Dedé, que faltou.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-08-1-03",
+      "id": "pulso-08-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A célula vazia é do Dedé, que faltou.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Minha turma não foi tão mal assim!",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-08-1-04",
+      "id": "pulso-08-1-04",
+      "x": 606,
+      "y": 529,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A célula vazia é do Dedé, que faltou.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Minha turma não foi tão mal assim!",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "A célula vazia é do Dedé, que faltou.",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 1016,
+          "y": 425,
+          "duracao": 1.12,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "pulso-08-1-05",
+      "id": "pulso-08-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Contando o zero, quanto dá a média?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "60: a soma é 240, dividida por 4.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-08-1-06",
+      "id": "pulso-08-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "60: a soma é 240, dividida por 4.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Ele não fez a prova.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-08-1-07",
+      "id": "pulso-08-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Ele não fez a prova.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O número que divide, o denominador,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-08-1-08",
+      "id": "pulso-08-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O número que divide, o denominador,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por que a média sem a falta também precisa dizer que só três pessoas fizeram a prova?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-08-1-09",
+      "id": "pulso-08-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Por que a média sem a falta também precisa dizer que só três pessoas fizeram a prova?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-08-1-10",
+      "id": "pulso-08-1-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "pulso-08-1-03",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "A célula vazia é do Dedé, que faltou.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Minha turma não foi tão mal assim!",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "debinha-visionario",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Minha turma não foi tão mal assim!",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Contando o zero, quanto dá a média?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "debinha-visionario"
+          ],
+          "dx": -1650.1449275362324,
+          "dy": -466.89855072463774,
+          "escala": 1.4492753623188408
+        },
+        {
+          "ids": [
+            "helena",
+            "dede-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-08-1-06",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "60: a soma é 240, dividida por 4.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Ele não fez a prova.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-08-1-07",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Ele não fez a prova.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O número que divide, o denominador,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Lá estão 70, 80, uma célula vazia e 90.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "O número que divide, o denominador,",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "debinha-visionario",
+      "em": {
+        "fala": "Minha turma não foi tão mal assim!",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Contando o zero, quanto dá a média? Pode responder falando ou escrever no caderno da atividade.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que a média sem a falta também precisa dizer que só três pessoas fizeram a prova?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Uma pergunta aos dados",
+      "ilustracao": "pulso-08-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-visionario",
+      "fala": "Minha turma não foi tão mal assim!",
+      "tomada": "fala-2f9e5067a2bf78cf8471dc9b"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

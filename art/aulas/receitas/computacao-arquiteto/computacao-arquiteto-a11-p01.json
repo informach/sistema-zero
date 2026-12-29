@@ -1,0 +1,303 @@
+{
+  "versao": 1,
+  "cenario": "aberta-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-arquiteto",
+      "x": 1678,
+      "y": 263,
+      "escala": 1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aberta-11-1-00",
+      "id": "aberta-11-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O Dedé fez uma enquete no grupo do time de futsal:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Nove dos doze jogadores votaram sim.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-11-1-01",
+      "id": "aberta-11-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Nove dos doze jogadores votaram sim.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Com essa ideia, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-11-1-02",
+      "id": "aberta-11-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "75% dos alunos da escola preferem treinar no sábado.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A conta está certa: 9 de 12 é 75%.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-11-1-03",
+      "id": "aberta-11-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A conta está certa: 9 de 12 é 75%.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Só o time viu a pergunta, e o resumo falou da escola inteira.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-11-1-04",
+      "id": "aberta-11-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Só o time viu a pergunta, e o resumo falou da escola inteira.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "se chama amostra,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-11-1-05",
+      "id": "aberta-11-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "se chama amostra,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quem respondeu à enquete do Dedé?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-11-1-06",
+      "id": "aberta-11-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quem respondeu à enquete do Dedé?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Só os doze do time.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-11-1-07",
+      "id": "aberta-11-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Só os doze do time.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Que informação você pediria antes de repassar essa frase?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-11-1-08",
+      "id": "aberta-11-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Que informação você pediria antes de repassar essa frase?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Peça a pergunta original e veja quem respondeu.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-11-1-09",
+      "id": "aberta-11-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Peça a pergunta original e veja quem respondeu.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Com essa ideia, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-11-1-10",
+      "id": "aberta-11-1-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Com essa ideia, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aberta-11-1-01",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Nove dos doze jogadores votaram sim.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Com essa ideia, você vai",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Com essa ideia, você vai",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quem respondeu à enquete do Dedé? Aponte.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Que informação você pediria antes de repassar essa frase? E por que uma resposta bem escrita não prova que está certa?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Quem foi ouvido?",
+      "ilustracao": "aberta-11-1-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

@@ -40,9 +40,14 @@ const topoN = (k, w, aberto) => { const [n, c, i] = FER.find(([x]) => x === k), 
 const comTopo = (h, k, w, aberto) => h.replace(/(<div[^>]*class="[^"]*\btela\b[^"]*"[^>]*>)/, `$1${topoN(k, w, aberto)}`)
 /** O botão principal da Família é azul: o amarelo de seguir é do Kids. */
 const azul = (h) => h.replaceAll('--c:var(--cor-amarelo);--g:var(--cor-amarelo-degrau);--t:#0f1a33', '--c:var(--sz-action);--g:var(--sz-action-step);--t:#fff')
-const galFam = (aberto) => (f, w) => { const c = cel(w), g = TELAS.find((t) => t.arq === (c ? 'SonGalC' : 'SonGal')).html(R, w), m = g.match(/<main[^>]*>([\s\S]*)<\/main>/)[1].replace(/<header>[\s\S]*?<\/header>/, '')
+/** A conta do adulto não tem a caixa “Tirei daqui”: lá, tirar pergunta antes e apaga de vez. */
+const semCaixa = (h) => { const t = h.indexOf('Tirei daqui'); if (t < 0) return h; const abre = [...h.slice(0, t).matchAll(/<(div|a|button|section)\b[^>]*>/g)]
+  const i = abre.findLast((m) => /border-top:2px|class="[^"]*carta/.test(m[0])), tag = i[1]; let n = 0
+  for (const m of h.slice(i.index).matchAll(new RegExp(`<(/?)${tag}\\b[^>]*>`, 'g'))) if (!(n += m[1] ? -1 : 1)) return h.slice(0, i.index) + h.slice(i.index + m.index + m[0].length)
+  return h }
+const galFam = (aberto) => (f, w) => { const c = cel(w), g = TELAS.find((t) => t.arq === (c ? 'SonGalC' : 'SonGal')).html(R, w), m = g.match(/<main[^>]*>([\s\S]*)<\/main>/)[1].replace(/<header>[\s\S]*?<\/header>/, ''), corpo = semCaixa(m)
   const topo = `<div class="linha" style="gap:14px;flex-wrap:wrap"><h1 class="d" style="font-size:var(--fx-titulo)">Minhas músicas</h1><span class="solto linha" style="gap:14px">${c ? '' : T.guardado()}${T.botao('azul', 'plus', 'Nova música')}</span></div>`
-  return comTopo(T.raiz(R, w, `<main style="width:100%;max-width:1240px;margin:0 auto;padding:${c ? '20px 16px 28px' : '30px 40px 44px'};display:flex;flex-direction:column;gap:var(--fx-vao)">${topo}${azul(m)}</main>`, `min-height:${c ? 800 : 900}px;display:flex;flex-direction:column`), 'Sonora', w, aberto) }
+  return comTopo(T.raiz(R, w, `<main style="width:100%;max-width:1240px;margin:0 auto;padding:${c ? '20px 16px 28px' : '30px 40px 44px'};display:flex;flex-direction:column;gap:var(--fx-vao)">${topo}${azul(corpo)}</main>`, `min-height:${c ? 800 : 900}px;display:flex;flex-direction:column`), 'Sonora', w, aberto) }
 const edFam = (o) => (f, w) => comTopo(azul(editorS(R, w, { h: 900, semAlca: 1, ...o })), 'Sonora', w)
 const pcFam = (f, w) => { const c = cel(w), h = TELAS.find((t) => t.arq === (c ? 'PcMesaC' : 'PcMesa')).html(R, w), i = h.lastIndexOf('<div', h.indexOf('aria-label="Computador da atividade"')); let n = 0, j = i
   for (const m of h.slice(i).matchAll(/<(\/?)div\b/g)) if (!(n += m[1] ? -1 : 1)) { j = i + m.index + 6; break }
@@ -54,7 +59,7 @@ fam('FamCriarVazio', 'Criar, antes da primeira criação', 1440, criarFam('vazio
 fam('FamCriarFechado', 'Criar, para quem não tem o pacote', 1440, criarFam('fechado'), 'O Sonora e o Meu Computador hoje abrem para qualquer conta, então aparecem sem cadeado.', 1)
 fam('FamCriarC', 'Criar no celular', 390, criarFam(), '', 1)
 fam('FamTroca', 'Minhas músicas, com o seletor de ferramentas aberto', 1440, galFam(1), 'O seletor de hoje lista quatro ferramentas. Passa a listar as seis, cada uma com a cor dela.')
-fam('FamSonGal', 'Minhas músicas', 1440, galFam(), 'Hoje a tela repete o nome “Sonora” em duas barras, mostra a mesma figura em todas as músicas e usa um botão amarelo, que é do Kids. Agora é uma barra só, com a galeria das outras ferramentas e o azul da Família.')
+fam('FamSonGal', 'Minhas músicas', 1440, galFam(), 'Hoje a tela repete o nome “Sonora” em duas barras, mostra a mesma figura em todas as músicas e usa um botão amarelo, que é do Kids. Agora é uma barra só, com a galeria das outras ferramentas e o azul da Família. Tirar uma música pergunta antes e apaga de vez, como já é no Pinta e no Molda da Família.')
 fam('FamSonEd', 'Dentro do Sonora', 1440, edFam(), 'Hoje são três barras empilhadas, e o Tocar fica cortado no pé da tela. Sem a barra do meio, cabe tudo.')
 fam('FamSonMix', 'A Mixagem', 1440, edFam({ at: 'mix' }), '')
 fam('FamSonEdT', 'O Sonora no tablet', 834, edFam(), '')

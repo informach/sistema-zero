@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/35-funcoes.roteiro.md). As �
 
 ## Clipe video-35-ideia · Entrada, saída e empate
 
-Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, Débora `debora`
+Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, Débora 
 | 7 | “Três caminhos: igualar as regras; dividir a diferença das visitas pelo preço do metro; ou escolher a empresa mais bem avaliada.” | detalhe | Na área Caminhos, três cartões: “Igualar as regras”, “Dividir 18 por 6”, “A mais bem avaliada”. | só a voz da Helena | situação | mostrar os caminhos |
 | 8 | “Qual caminho decide, e o que ele mostra?” | detalhe | Os três cartões parados; a área Razão vazia, tracejada. **pausa de 3 s** | Helena `escuta` (curiosa); Débora `pensar` | tudo | escolher o caminho |
 | 9 | “Igualar: os seis x somem dos dois lados, e sobra setenta igual a cinquenta e dois, falso.” | detalhe | O cartão “Igualar as regras” ganha contorno; na área Razão: “70 = 52 é falso: mesma taxa, distância fixa, nunca empatam”; o “18 ÷ 6” fica riscado. | Helena `apresentar` (satisfeita); Débora `repouso` | cartões | dar a razão |
-| 10 | “Diga em voz alta o que duas regras como estas precisam ter de diferente para empatar.” | medio | Volta ao quadro completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
+| 10 | “Identifique o que duas regras como estas precisam ter de diferente para empatar.” | medio | Volta ao quadro completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão com as duas empresas de pintura, os três caminhos e a razão da mesma taxa, parado, enquanto quem assiste diz o que precisa mudar para existir empate.
 
@@ -47,7 +47,7 @@ Duração estimada: 116 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-35-conferir · Conferir a solução: quem começa mais barato
 
-Duração estimada: 99 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `mesa-de-estudo` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 98 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `mesa-de-estudo` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ Duração estimada: 99 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 4 | “A linha três.” | detalhe | Ao lado, o gráfico das duas retas cruzando em m = 5 (R$ 700); embaixo, “10 meses: A = 1300, B = 1150”. | Helena `apresentar` (atencao); André `pensar`; Débora `repouso` | linhas 1, 2 e 4 | explicar sem julgar |
 | 5 | “A linha três usou, sem dizer, que a mensalidade do A não é maior que a do B.” | detalhe | A linha 3 ganha a etiqueta “só vale se a taxa de A ≤ a de B”. | só a voz da Helena | linhas | nomear a condição |
 | 6 | “O André reescreveu a linha três: o B sobe menos e alcança o A no quinto mês; para dez meses, o B sai mais barato.” | conjunto | André risca a linha 3 e escreve “B sobe menos: empata no 5º mês e depois fica abaixo. 10 meses: B.”; Débora confere. | Helena `apresentar` (satisfeita); André `apontar-d`; Débora `repouso` | mesa | reescrever com a condição |
-| 7 | “Diga em voz alta até quantos meses de curso o A seria a melhor escolha.” | medio | A solução reescrita parada, com o gráfico ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 7 | “Identifique até quantos meses de curso o A seria a melhor escolha.” | medio | A solução reescrita parada, com o gráfico ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução do André com a linha três reescrita e as duas retas cruzando no quinto mês, parada, enquanto quem assiste diz até quantos meses o A compensa.
 

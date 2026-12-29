@@ -1,0 +1,270 @@
+{
+  "aula": 2,
+  "titulo": "Escolhas e organização",
+  "manifesto": "cursos/educacao-financeira/aula-2.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] Debinha precisa gravar um vídeo de apresentação para uma vaga de estágio, e a câmera do celular não dá conta. No mesmo dia aparece um anúncio: câmera profissional por quatrocentos e noventa reais, com um relógio dizendo que a oferta acaba em duas horas. O relógio prova que ela precisa comprar a câmera? [short pause]\n\n[confident, clear, unhurried voice] Não prova. Ele fala do prazo da oferta, e não da necessidade dela. O que Debinha precisa é usar uma câmera por três dias de gravação, e comprar é só um jeito de conseguir esse uso. Uma locadora aluga a mesma câmera por setenta reais a diária. Para comparar com justiça, as duas opções precisam atender ao mesmo número de usos: três diárias custam duzentos e dez, contra os quatrocentos e noventa da compra, e a compra só empataria com sete diárias. Tem mais uma conta, que não aparece no anúncio. Os duzentos e oitenta que ela deixaria de gastar pagam a inscrição do vestibular. O que você deixa de fazer quando escolhe uma coisa tem nome: custo de oportunidade.\n\n[curious] Agora o podcast do grêmio. Um microfone custa trezentos e sessenta reais ou pode ser alugado por quarenta e cinco por sessão, e seis sessões de gravação estão confirmadas. A oferta da compra termina hoje. Sem outros custos, um palpite: qual opção custa menos para seis sessões? [short pause]",
+      "cena": {
+        "clipe": "olitef-visionario-fundamentos-a02-p01",
+        "aula": 2,
+        "duracaoEstimadaS": 103,
+        "elenco": [
+          "helena",
+          "debinha-visionario"
+        ],
+        "cenario": "quarto-debinha",
+        "objetos": [
+          "notebook",
+          "anuncio-relogio",
+          "camera",
+          "cartao-locadora",
+          "barras-tres-diarias",
+          "ficha-vestibular",
+          "microfone",
+          "cartao-aluguel"
+        ],
+        "planos": [
+          {
+            "ancora": "Debinha precisa gravar um vídeo de apresentação para uma vaga de estágio",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "com um relógio dizendo que a oferta acaba em duas horas",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Ele fala do prazo da oferta, e não da necessidade dela",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Os duzentos e oitenta que ela deixaria de gastar pagam a inscrição do vestibular",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora o podcast do grêmio",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Debinha precisa gravar um vídeo de apresentação para uma vaga de estágio",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto de Debinha: ela grava com o celular apoiado em livros, a imagem treme na tela do notebook. Helena entra pela direita."
+          },
+          {
+            "ancora": "Debinha precisa gravar um vídeo de apresentação para uma vaga de estágio",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "com um relógio dizendo que a oferta acaba em duas horas",
+            "alvo": "anuncio-relogio",
+            "mecanismo": "troca de estado",
+            "detalhe": "O anúncio desenhado salta na tela do notebook: a câmera, o preço 490 e um relógio vermelho correndo."
+          },
+          {
+            "ancora": "O relógio prova que ela precisa comprar a câmera?",
+            "alvo": "anuncio-relogio",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O relógio congela; o anúncio fica parado. Pausa de 3 s."
+          },
+          {
+            "ancora": "O relógio prova que ela precisa comprar a câmera?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Ele fala do prazo da oferta, e não da necessidade dela",
+            "alvo": "anuncio-relogio",
+            "mecanismo": "separar e juntar",
+            "detalhe": "O relógio sai do anúncio e vai para uma coluna própria, prazo da oferta; na outra coluna aparece uma claquete com três dias marcados."
+          },
+          {
+            "ancora": "Ele fala do prazo da oferta, e não da necessidade dela",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "três diárias custam duzentos e dez",
+            "alvo": "barras-tres-diarias",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Duas barras na mesma escala: a da compra, 490, e a do aluguel, três blocos de 70 empilhados, 210; uma linha tracejada mostra que sete blocos alcançariam a barra da compra."
+          },
+          {
+            "ancora": "três diárias custam duzentos e dez",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Os duzentos e oitenta que ela deixaria de gastar pagam a inscrição do vestibular",
+            "alvo": "ficha-vestibular",
+            "mecanismo": "troca de estado",
+            "detalhe": "O pedaço de 280 que separa as barras se destaca e vira a ficha de inscrição do vestibular."
+          },
+          {
+            "ancora": "Agora o podcast do grêmio",
+            "alvo": "cartao-aluguel",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Fusão para a mesa do grêmio: o cartão do microfone, 360, e o cartão do aluguel, 45 por sessão, lado a lado; seis marcas de sessão abaixo, sem conta."
+          },
+          {
+            "ancora": "qual opção custa menos para seis sessões?",
+            "alvo": "cartao-aluguel",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os dois cartões e as seis marcas parados, sem barra preenchida. Pausa de 4 s."
+          },
+          {
+            "ancora": "qual opção custa menos para seis sessões?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "O cartão do microfone e o do aluguel lado a lado, com as seis marcas de sessão abaixo e nenhuma barra preenchida.",
+        "titulo": "O que importa nesta escolha?"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Dedé montou o orçamento do mês e ficou orgulhoso: fecha no azul. Ele começa com cinquenta reais, o salário de setecentos cai no dia vinte, a mensalidade do curso de inglês, de cento e vinte, vence no dia dez, e as outras despesas, quatrocentos reais, ficam todas para depois do salário. No fim do mês, sobram duzentos e trinta. Sobrou no fim, então o mês inteiro está garantido. Fechar no azul garante dinheiro no dia de cada pagamento? [short pause]\n\n[confident, clear, unhurried voice] Não garante. O orçamento olha o mês inteiro de uma vez: tudo o que deve entrar e tudo o que deve sair. O fluxo de caixa olha as datas, uma linha depois da outra, e cada saldo abre a linha seguinte. No dia dez, Dedé tem só os cinquenta do começo, porque o salário ainda não chegou, e a mensalidade é de cento e vinte. Faltam setenta naquele dia, mesmo com o mês terminando com sobra. O fechamento esconde o pior momento do caminho. Para enxergar esse momento, vale procurar o menor saldo do mês, e não só o último. E dá para agir antes: pedir para mudar o vencimento para depois do dia vinte, por exemplo.\n\n[curious] Agora o caixa do projeto, que começa com cento e vinte reais. No dia cinco entram cento e oitenta, no dia dez saem duzentos e setenta, no dia vinte entram duzentos e sessenta e no dia vinte e cinco saem cento e sessenta. Antes de montar o caixa na ordem das datas, um palpite: o menor saldo do mês fica abaixo de cinquenta reais? [short pause]",
+      "cena": {
+        "clipe": "olitef-visionario-fundamentos-a02-p02",
+        "aula": 2,
+        "duracaoEstimadaS": 120,
+        "elenco": [
+          "helena",
+          "dede-visionario"
+        ],
+        "cenario": "escrivaninha-dede",
+        "objetos": [
+          "orcamento-mes",
+          "calendario-mes",
+          "linha-caixa",
+          "cartao-salario",
+          "cartao-ingles",
+          "marca-menor-saldo",
+          "tabela-caixa-projeto"
+        ],
+        "planos": [
+          {
+            "ancora": "Dedé montou o orçamento do mês e ficou orgulhoso",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "No fim do mês, sobram duzentos e trinta",
+            "plano": "médio"
+          },
+          {
+            "ancora": "O fluxo de caixa olha as datas, uma linha depois da outra",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Faltam setenta naquele dia",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "vale procurar o menor saldo do mês, e não só o último",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Dedé montou o orçamento do mês e ficou orgulhoso",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Escrivaninha de Dedé: uma folha do orçamento com um selo verde, no azul, ao lado do calendário do mês. Helena entra pela esquerda."
+          },
+          {
+            "ancora": "Dedé montou o orçamento do mês e ficou orgulhoso",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "No fim do mês, sobram duzentos e trinta",
+            "alvo": "orcamento-mes",
+            "mecanismo": "aparecer",
+            "detalhe": "Na folha, entradas e saídas em duas colunas e o total 230 no pé, com o selo."
+          },
+          {
+            "ancora": "Sobrou no fim, então o mês inteiro está garantido.",
+            "alvo": "dede-visionario",
+            "mecanismo": "troca de estado",
+            "detalhe": "Dedé fala, apontando o total 230 com o selo verde."
+          },
+          {
+            "ancora": "Sobrou no fim, então o mês inteiro está garantido.",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Fechar no azul garante dinheiro no dia de cada pagamento?",
+            "alvo": "orcamento-mes",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A folha parada, o selo verde em destaque. Pausa de 3 s."
+          },
+          {
+            "ancora": "Fechar no azul garante dinheiro no dia de cada pagamento?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O fluxo de caixa olha as datas, uma linha depois da outra",
+            "alvo": "linha-caixa",
+            "mecanismo": "trajeto",
+            "detalhe": "O calendário vira uma linha do tempo: o salário vai para o dia 20 e a mensalidade para o dia 10, cada um com o seu cartão."
+          },
+          {
+            "ancora": "O fluxo de caixa olha as datas, uma linha depois da outra",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Faltam setenta naquele dia",
+            "alvo": "marca-menor-saldo",
+            "mecanismo": "troca de estado",
+            "detalhe": "No dia 10, a caixa de 50 encontra o cartão de 120 e fica com um buraco vermelho de 70."
+          },
+          {
+            "ancora": "vale procurar o menor saldo do mês, e não só o último",
+            "alvo": "marca-menor-saldo",
+            "mecanismo": "mover",
+            "detalhe": "Uma lupa passa pela linha e para no dia 10; o selo do fim do mês continua verde."
+          },
+          {
+            "ancora": "vale procurar o menor saldo do mês, e não só o último",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Agora o caixa do projeto, que começa com cento e vinte reais",
+            "alvo": "tabela-caixa-projeto",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para uma tabela de quatro datas: dia 5 entra 180, dia 10 sai 270, dia 20 entra 260, dia 25 sai 160; a coluna do saldo fica vazia."
+          },
+          {
+            "ancora": "o menor saldo do mês fica abaixo de cinquenta reais?",
+            "alvo": "tabela-caixa-projeto",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A tabela parada com a coluna do saldo vazia e uma linha tracejada em 50. Pausa de 4 s."
+          },
+          {
+            "ancora": "o menor saldo do mês fica abaixo de cinquenta reais?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "A tabela das quatro datas com a coluna do saldo vazia e a linha tracejada em 50, sem nenhum saldo calculado.",
+        "titulo": "Entradas, saídas e saldo"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

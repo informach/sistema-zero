@@ -1,0 +1,452 @@
+{
+  "versao": 1,
+  "cenario": "pulso-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-visionario",
+      "x": 1576,
+      "y": 369,
+      "escala": 0.73
+    },
+    {
+      "id": "debinha-visionario",
+      "x": 1801,
+      "y": 416,
+      "escala": 0.69
+    },
+    {
+      "id": "zappy",
+      "x": 1614,
+      "y": 40,
+      "escala": 0.57
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "pulso-05-2-00",
+      "id": "pulso-05-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "A equipe pôs um sensor de cor no robô",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-05-2-01",
+      "id": "pulso-05-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A equipe pôs um sensor de cor no robô",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "no chão branco, avança; na faixa amarela, avança devagar;",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-05-2-02",
+      "id": "pulso-05-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "no chão branco, avança; na faixa amarela, avança devagar;",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Sensor, regra, ação:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-05-2-03",
+      "id": "pulso-05-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Sensor, regra, ação:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "As leituras foram branco, amarelo e vermelho.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-05-2-04",
+      "id": "pulso-05-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "As leituras foram branco, amarelo e vermelho.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Em qual delas o robô para?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-05-2-05",
+      "id": "pulso-05-2-05",
+      "x": 634,
+      "y": 410,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "As leituras foram branco, amarelo e vermelho.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Em qual delas o robô para?",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "As leituras foram branco, amarelo e vermelho.",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 1121,
+          "y": 409,
+          "duracao": 1.8,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "pulso-05-2-06",
+      "id": "pulso-05-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Em qual delas o robô para?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na terceira, a vermelha,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-05-2-07",
+      "id": "pulso-05-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na terceira, a vermelha,",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Que foi, Zappy?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-05-2-08",
+      "id": "pulso-05-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Que teste mostraria se o robô parou por causa da pista ou por causa do sensor?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "No fluxograma, acompanhe o valor com Um passo",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-05-2-09",
+      "id": "pulso-05-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "No fluxograma, acompanhe o valor com Um passo",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-05-2-10",
+      "id": "pulso-05-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "pulso-05-2-02",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "no chão branco, avança; na faixa amarela, avança devagar;",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Sensor, regra, ação:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-05-2-04",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "As leituras foram branco, amarelo e vermelho.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Em qual delas o robô para?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-05-2-07",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Na terceira, a vermelha,",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Que foi, Zappy?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "zappy",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "E se o sensor estiver sujo e ler vermelho sem motivo?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Que teste mostraria se o robô parou por causa da pista ou por causa do sensor?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "zappy"
+          ],
+          "dx": -654,
+          "dy": 148,
+          "escala": 1
+        },
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-05-2-09",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "No fluxograma, acompanhe o valor com Um passo",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Em qual delas o robô para?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Que teste mostraria se o robô parou por causa da pista ou por causa do sensor?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O sensor decide",
+      "ilustracao": "pulso-05-2-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "E se o sensor estiver sujo e ler vermelho sem motivo?",
+      "tomada": "fala-5745e079723727dc90b558c1"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

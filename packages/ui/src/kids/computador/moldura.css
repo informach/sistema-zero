@@ -1636,6 +1636,18 @@
       --pc-programa: 4.5rem;
       --pc-vao-da-mesa: 1rem;
     }
+    /* Duas colunas de atalhos cabem inteiras no menor celular. */
+    .kz-computador:is(
+        [data-band="arquiteto"],
+        [data-band="visionario"],
+        [data-band="realizador"]
+      ) .kz-programas:not(.kz-programas--menu) {
+      column-gap: 0.25rem;
+      b {
+        padding-inline: 0.6em;
+        font-size: var(--fx-apoio);
+      }
+    }
     /* Muitos programas: três por linha, com o nome menor. */
     .kz-programas:is(
         [data-quantos="7"],
@@ -1787,42 +1799,79 @@
       padding: 0.5rem 0.5rem 0.875rem;
     }
   }
-  /* No celular o alto do app já diz onde a pessoa está: fica só a frase, com o Ouvir. */
+  /* O alto é o das galerias. A plaquinha não muda de altura quando a frase sai: a mesa fica parada. */
   .kz-alto-do-pc {
     flex: none;
-    @media (width < 40rem) {
-      .kz-linha > .kz-quadrado {
+    flex-wrap: nowrap;
+    > .kz-linha {
+      flex: 0 1 auto;
+      flex-wrap: nowrap;
+      min-width: 0;
+    }
+    > .kz-galeria__lado {
+      flex: none;
+    }
+    .kz-placa__lugar {
+      display: block;
+    }
+    @media (width >= 40rem) {
+      .kz-placa {
+        min-height: calc(var(--fx-titulo) * 0.82 + var(--fx-apoio) * 1.2 + 0.7em);
+      }
+    }
+    /* Numa linha só até no celular: o Ouvir fica com o desenho, como nas galerias. */
+    @media (width < 60rem) {
+      .kz-ouvir:not(.kz-ouvir--apoios) {
+        width: var(--fx-ouvir);
+        padding: 0;
+      }
+      .kz-ouvir__palavra {
         display: none;
       }
-      h1 {
+    }
+    @media (width < 40rem) {
+      flex-wrap: wrap;
+      gap: 8px;
+      > .kz-linha {
+        flex: 1 1 0;
+        gap: 8px;
+        min-width: min-content;
+      }
+      .kz-placa {
+        padding-inline: 0.7em;
+      }
+      .kz-placa .kz-nome {
+        font-size: min(var(--fx-letra), 1rem);
+      }
+      /* A frase fica com o Ouvir. O recado, quando vem, ganha a linha de baixo inteira. */
+      .kz-placa__lugar {
+        display: none;
+      }
+    }
+    @media (width < 23rem) {
+      --fx-toque: 3rem;
+      --fx-ouvir: 2.75rem;
+      gap: 6px;
+      > .kz-linha {
+        gap: 6px;
+      }
+    }
+  }
+  .kz-alto-do-pc__recado {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    color: var(--sz-ink);
+    font-weight: 700;
+    font-size: var(--fx-apoio);
+    line-height: 1.3;
+    text-wrap: balance;
+    @media (width < 40rem) {
+      flex: 1 0 100%;
+      order: 3;
+      /* Vazio não ocupa a linha, e continua lá para o leitor de tela anunciar o que chegar. */
+      &:empty {
         position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-      }
-      .kz-cabecalho__frase {
-        order: -1;
-        flex: 1;
-        width: auto;
-        min-width: 0;
-        margin: 0;
-      }
-      .kz-cabecalho__titulo {
-        flex: none;
-      }
-      /* Com um programa aberto, quem fala é a janela dele: o Ouvir da página sai, e o título continua
-         para o leitor de tela. */
-      &:has([role="status"]:empty) .kz-cabecalho__titulo {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-        visibility: hidden;
-        > h1 {
-          visibility: visible;
-        }
       }
     }
   }

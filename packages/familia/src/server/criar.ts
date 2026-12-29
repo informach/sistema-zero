@@ -10,15 +10,18 @@ import {
   type AcessoDaFerramenta,
   type CriarDados,
   type Experimento,
+  ehDaAssinatura,
   experimentosMaisNovos,
   FERRAMENTA,
   FERRAMENTAS,
+  type FerramentaComCriacoes,
   type FerramentaDeCriar,
+  hrefCriacao,
   type ItemCriado,
   JOGOS_NA_PREVIA,
   type ResumoDaFerramenta,
 } from '@/lib/criar'
-import { estudioProjetoHref, FAMILIA_ROUTES, trilhaHref } from '@/lib/familia-routes'
+import { cursoHref, FAMILIA_ROUTES, trilhaHref } from '@/lib/familia-routes'
 import { familyShowcaseHref, readFamilyShowcase } from '@/lib/family-showcase'
 import type { FrameChild } from '@/lib/frame-child'
 import { FALHOU, lido, type Read } from '@/lib/home-data'
@@ -35,7 +38,7 @@ import { getCreativeToolsState } from '@/server/creative-tools'
 import { readFrameChildren } from '@/server/family-children'
 import { readHomeChannels } from '@/server/home-channels'
 import { kidsBaseUrl } from '@/server/kids-url'
-import { listMyCourses } from '@/server/members'
+import { listMyCourses, listParentCourses } from '@/server/members'
 import { lerRota } from '@/server/pending-decisions'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
@@ -57,11 +60,12 @@ async function ler<R, T>(call: () => Promise<R>, pick: (result: R) => Read<T>): 
   }
 }
 
-type FerramentaDaConta = 'studio' | 'pinta' | 'molda'
-const DA_CONTA: Record<Exclude<FerramentaDeCriar, 'pensa'>, FerramentaDaConta> = {
+type RotaDaConta = Parameters<typeof readAccountCreations>[1]
+const DA_CONTA: Record<Exclude<FerramentaComCriacoes, 'pensa'>, RotaDaConta> = {
   pinta: 'pinta',
   molda: 'molda',
   estudio: 'studio',
+  sonora: 'sonora',
 }
 
 type Sessao = Awaited<ReturnType<typeof getSession>>
@@ -93,17 +97,17 @@ async function lerPintaCausal(
     id: item.itemId,
     nome: item.name,
     mudouEm: item.itemUpdatedAt,
-    href: FERRAMENTA.pinta.href,
+    href: hrefCriacao('pinta', item.itemId),
   }))
   return lido({ total: itens.length, mais: entries.length > itens.length || !!nextCursor, itens })
 }
 
 /**
- * O que a conta guardou no Pinta, no Molda ou no Estúdio: a primeira página (24), sem as lápides.
+ * O que a conta guardou no Pinta, no Molda, no Estúdio ou no Sonora: a primeira página (24), sem as lápides.
  * Com mais páginas, a contagem vira "mais de N".
  */
 async function lerCriacoes(
-  key: Exclude<FerramentaDeCriar, 'pensa'>,
+  key: Exclude<FerramentaComCriacoes, 'pensa'>,
   session: Sessao,
 ): Promise<Read<ResumoDaFerramenta>> {
   try {
@@ -133,7 +137,7 @@ async function lerCriacoes(
                 id: item.itemId,
                 nome: item.name,
                 mudouEm: item.itemUpdatedAt,
-                href: key === 'estudio' ? estudioProjetoHref(item.itemId) : FERRAMENTA[key].href,
+                href: hrefCriacao(key, item.itemId),
               },
             ]
           : [],
@@ -194,15 +198,14 @@ async function lerPublicados(): Promise<number | null> {
  */
 async function lerExperimentos(
   criancas: readonly FrameChild[],
-  viewerId: string,
+  session: NonNullable<Sessao>,
 ): Promise<Read<Experimento[]>> {
-  const session = await getSession().catch(() => null)
   const [base, { guardianLibraries }] = await Promise.all([
     homeRequest(session),
     import('@/server/activity-player'),
   ])
   const headers = new Headers(base.headers)
-  headers.set('x-sz-viewer', viewerId)
+  headers.set('x-sz-viewer', session.id)
   const request = new Request(base.url, { headers })
   const demoList = (req: Request, context: { params: Promise<{ id: string }> }) =>
     guardianLibraries.demoList.GET(req, {
@@ -214,12 +217,12 @@ async function lerExperimentos(
     })
   const lidas = await Promise.all(
     criancas.map(async (child) => {
-      const [demos, bibliotecas] = await Promise.all([
-        lerRota(request, demoList, child, 'bibliotecas/demonstracoes?limit=3'),
-        lerRota(request, catalogue, child, 'bibliotecas'),
-      ])
+      const demos = await lerRota(request, demoList, child, 'bibliotecas/demonstracoes?limit=3')
       const page = OwnedActivityDemoPageSchema.safeParse(demos)
       if (!page.success) return null
+      // O catálogo só fornece o nome ao lado do experimento. A página vazia já é completa.
+      if (!page.data.items.length) return []
+      const bibliotecas = await lerRota(request, catalogue, child, 'bibliotecas')
       const catalogo = GuardianCataloguePageSchema.safeParse(bibliotecas)
       const nomes = new Map(
         catalogo.success && catalogo.data.kind === 'libraries'
@@ -284,23 +287,9 @@ export type CriarRead = {
   aquecerEstudio: boolean
 }
 
-/** Criar (prancha Criar): as quatro ferramentas, os recentes, os experimentos e o Mural da família. */
-export async function readCriar(): Promise<CriarRead> {
-  const session = await getSession().catch(() => null)
-  const parent = parentSessionOf(session)
-  const [state, mine, muralSpace, trilha, frame, pensa, pinta, molda, estudio, publicados] =
-    await Promise.all([
-      getCreativeToolsState(),
-      listMyCourses().catch(() => null),
-      shell.hub.getSpaceReadonly(CREATOR_SHOWCASE_SLUGS.adult).catch(() => null),
-      lerTrilhaDeJogos(),
-      readFrameChildren(session).catch(() => null),
-      lerPlanos(),
-      lerCriacoes('pinta', session),
-      lerCriacoes('molda', session),
-      lerCriacoes('estudio', session),
-      lerPublicados(),
-    ])
+/** Só estas duas seções dependem do diretório. Não precisam esperar pelas galerias e pelos cursos. */
+async function lerFamiliaDoCriar(session: Sessao) {
+  const frame = await readFrameChildren(session).catch(() => null)
   const criancas = frame?.criancas ?? []
   const [experimentos, mural] = await Promise.all([
     // Sem criança, o bloco some; sem a leitura das crianças (ou com o diretório fora: há criança,
@@ -308,13 +297,49 @@ export async function readCriar(): Promise<CriarRead> {
     !session || frame?.temCrianca === false
       ? null
       : criancas.length
-        ? lerExperimentos(criancas, session.id)
+        ? lerExperimentos(criancas, session)
         : FALHOU,
-    parent?.carrier === 'regular' ? lerMuralDaFamilia(criancas) : null,
+    parentSessionOf(session)?.carrier === 'regular' ? lerMuralDaFamilia(criancas) : null,
   ])
 
+  return { experimentos, mural }
+}
+
+/** Criar (prancha Criar): as seis ferramentas, os recentes, os experimentos e o Mural da família. */
+export async function readCriar(): Promise<CriarRead> {
+  const session = await getSession().catch(() => null)
+  const [
+    state,
+    mine,
+    muralSpace,
+    trilha,
+    { experimentos, mural },
+    pensa,
+    pinta,
+    molda,
+    estudio,
+    sonora,
+    publicados,
+    cursosPais,
+  ] = await Promise.all([
+    getCreativeToolsState(),
+    listMyCourses().catch(() => null),
+    shell.hub.getSpaceReadonly(CREATOR_SHOWCASE_SLUGS.adult).catch(() => null),
+    lerTrilhaDeJogos(),
+    lerFamiliaDoCriar(session),
+    lerPlanos(),
+    lerCriacoes('pinta', session),
+    lerCriacoes('molda', session),
+    lerCriacoes('estudio', session),
+    lerCriacoes('sonora', session),
+    lerPublicados(),
+    listParentCourses().catch(() => null),
+  ])
   const acesso = Object.fromEntries(
     FERRAMENTAS.map((ferramenta): [FerramentaDeCriar, AcessoDaFerramenta] => {
+      // O Sonora e o Meu Computador abrem para qualquer conta e trabalham no aparelho.
+      if (!ehDaAssinatura(ferramenta.key))
+        return [ferramenta.key, { kind: state.kind === 'readonly' ? 'consultando' : 'aberta' }]
       if (state.kind !== 'ready') return [ferramenta.key, { kind: 'consultando' }]
       const motivo = toolLockReason(ferramenta.key, state)
       return [ferramenta.key, motivo ? { kind: 'fechada', motivo } : { kind: 'aberta' }]
@@ -322,13 +347,31 @@ export async function readCriar(): Promise<CriarRead> {
   ) as Record<FerramentaDeCriar, AcessoDaFerramenta>
   const primeira = FERRAMENTAS.find((ferramenta) => acesso[ferramenta.key].kind === 'aberta')
 
+  // A conta guarda as músicas para quem tem o Estúdio (a régua do members).
+  const { estudio: cadeado } = acesso
+  const semLugarNaConta = cadeado.kind === 'fechada' && cadeado.motivo !== 'no-blocks'
+  const musicas =
+    semLugarNaConta && sonora.state === 'ok' && !sonora.value.total && !sonora.value.mais
+      ? lido({ ...sonora.value, soNoAparelho: true })
+      : sonora
+
   // "Se um avulso já inclui Mural, oferecer um atalho direto 'Mural do meu curso'": criação livre
   // fechada pelo plano, curso comprado avulso e o Mural aberto no hub.
   const meus = mine?.status === 200 ? mine.body : null
+  const matriculas = [
+    ...(studyCoursesOf(meus) ?? []),
+    ...(studyCoursesOf(cursosPais?.status === 200 ? cursosPais.body : null) ?? []),
+  ]
+  const cursos: NonNullable<CriarDados['cursos']> = {}
+  for (const { courseSlug } of matriculas) {
+    if (courseSlug === 'transformando-o-vilao-em-aliado') cursos.helena = cursoHref(courseSlug)
+    if (courseSlug === 'como-ajudar-seu-filho-autista-nas-frustracoes')
+      cursos.vivi = cursoHref(courseSlug)
+  }
   const muralDoCurso =
     state.kind === 'ready' &&
     toolLockReason('estudio', state) === 'plan' &&
-    (studyCoursesOf(meus) ?? []).some((course) => course.accessReason === 'direct-purchase') &&
+    matriculas.some((course) => course.accessReason === 'direct-purchase') &&
     muralOpen(muralSpace)
 
   return {
@@ -339,12 +382,15 @@ export async function readCriar(): Promise<CriarRead> {
         pinta,
         molda,
         estudio: estudio.state === 'ok' ? lido({ ...estudio.value, publicados }) : FALHOU,
+        sonora: musicas,
       },
       trilha,
       experimentos,
       mural,
       acessoFalhou: state.kind === 'unavailable',
       muralDoCurso,
+      cursos,
+      somenteLeitura: state.kind === 'readonly',
     },
     previa: meus?.viewMode === 'content_preview' ? meus.courses : null,
     aquecerEstudio: primeira?.key === 'estudio',

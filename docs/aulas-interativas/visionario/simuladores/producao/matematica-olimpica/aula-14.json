@@ -1,0 +1,512 @@
+{
+  "aula": 14,
+  "titulo": "Relações geométricas que explicam a figura",
+  "manifesto": "cursos/matematica-olimpica/14-geometria-plana.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O grêmio vai montar um tablado de oito lados para a apresentação de dança, e o Dedé desenha as tábuas do contorno. Para cortar os cantos, ele precisa da soma dos ângulos internos. [curious] Como somar oito ângulos sem medir nenhum? [short pause] [engaging, energetic, conversational voice] Ele testou nos menores: o triângulo soma cento e oitenta graus; o quadrilátero, cortado por uma diagonal, vira dois triângulos, trezentos e sessenta; o pentágono, três triângulos, quinhentos e quarenta. [confident, clear, unhurried voice] A conjectura: S de n é igual a n menos dois vezes cento e oitenta graus. O n é o número de lados, e o S de n, a soma dos ângulos internos. [thoughtful] Por que vale? De um canto saem n menos três diagonais e n menos dois triângulos. Os ângulos dos triângulos juntos formam exatamente os ângulos do polígono, porque eles só se encontram nos cantos. [pleased, lively voice] Para o octógono, seis vezes cento e oitenta, mil e oitenta graus. E vale para todo polígono convexo de n lados, com n maior ou igual a três. [thoughtful] No quadro de fronteira, a afirmação: de qualquer canto, as diagonais cortam o polígono em n menos dois triângulos. O tablado convexo confirma. [engaging, energetic, conversational voice] Mas num tablado em forma de L, com um canto para dentro, uma diagonal de um dos cantos passa por fora do tablado. [pleased, lively voice] A condição: o polígono é convexo, sem canto para dentro. [upbeat, encouraging voice] Diga ou escreva quantas diagonais e quantos triângulos saem de um canto de um polígono de dez lados. [short pause]",
+      "cena": {
+        "clipe": "video-14-ideia",
+        "aula": 14,
+        "titulo": "O tablado de oito lados",
+        "duracaoEstimadaS": 106,
+        "elenco": [
+          "helena",
+          "dede-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario"
+        },
+        "cenario": "quarto-do-dede-visionario",
+        "objetos": [
+          "tablado-octogonal",
+          "diagonais-de-um-canto",
+          "notacao-s-de-n",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "O grêmio vai montar um tablado de oito lados para a apresentação de dança, e o Dedé desenha as tábuas do contorno.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Como somar oito ângulos sem medir nenhum?",
+            "plano": "detalhe",
+            "alvo": "tablado-octogonal"
+          },
+          {
+            "ancora": "No quadro de fronteira, a afirmação: de qualquer canto, as diagonais cortam o polígono em n menos dois triângulos.",
+            "plano": "medio",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "Mas num tablado em forma de L, com um canto para dentro, uma diagonal de um dos cantos passa por fora do tablado.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "Diga ou escreva quantas diagonais e quantos triângulos saem de um canto de um polígono de dez lados.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-fronteira"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O grêmio vai montar um tablado de oito lados para a apresentação de dança, e o Dedé desenha as tábuas do contorno.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; no segundo monitor, o desenho do tablado octogonal visto de cima. Helena à esquerda."
+          },
+          {
+            "ancora": "O grêmio vai montar um tablado de oito lados para a apresentação de dança, e o Dedé desenha as tábuas do contorno.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O grêmio vai montar um tablado de oito lados para a apresentação de dança, e o Dedé desenha as tábuas do contorno.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Como somar oito ângulos sem medir nenhum?",
+            "alvo": "tablado-octogonal",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O tablado com os oito cantos marcados por arcos."
+          },
+          {
+            "ancora": "Como somar oito ângulos sem medir nenhum?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Como somar oito ângulos sem medir nenhum?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Ele testou nos menores: o triângulo soma cento e oitenta graus; o quadrilátero, cortado por uma diagonal, vira dois triângulos, trezentos e sessenta; o pentágono, três triângulos, quinhentos e quarenta.",
+            "alvo": "diagonais-de-um-canto",
+            "mecanismo": "contar",
+            "detalhe": "Em fila: o triângulo, o quadrilátero com 1 diagonal e o pentágono com 2 diagonais saindo do mesmo canto; embaixo, 180°, 360° e 540°."
+          },
+          {
+            "ancora": "A conjectura: S de n é igual a n menos dois vezes cento e oitenta graus.",
+            "alvo": "notacao-s-de-n",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: S(n) = (n − 2) · 180°; sob o n, “lados”; sob o S(n), “soma dos ângulos internos”."
+          },
+          {
+            "ancora": "Por que vale?",
+            "alvo": "tablado-octogonal",
+            "mecanismo": "separar-juntar",
+            "detalhe": "No tablado, do canto de cima saem 5 diagonais; os 6 triângulos se pintam, e os arcos dos cantos se dividem entre eles."
+          },
+          {
+            "ancora": "Para o octógono, seis vezes cento e oitenta, mil e oitenta graus.",
+            "alvo": "notacao-s-de-n",
+            "mecanismo": "troca-estado",
+            "detalhe": "A notação vira 6 · 180° = 1080°; ao lado, “convexo, n ≥ 3”."
+          },
+          {
+            "ancora": "No quadro de fronteira, a afirmação: de qualquer canto, as diagonais cortam o polígono em n menos dois triângulos.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira aparece; Afirmação: “De qualquer canto: n − 2 triângulos.”; Casos: “octógono convexo”, com um visto."
+          },
+          {
+            "ancora": "No quadro de fronteira, a afirmação: de qualquer canto, as diagonais cortam o polígono em n menos dois triângulos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro de fronteira, a afirmação: de qualquer canto, as diagonais cortam o polígono em n menos dois triângulos.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Mas num tablado em forma de L, com um canto para dentro, uma diagonal de um dos cantos passa por fora do tablado.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Casos, embaixo: o tablado em L com uma diagonal tracejada por fora dela, com um X."
+          },
+          {
+            "ancora": "A condição: o polígono é convexo, sem canto para dentro.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Condição: “convexo: nenhum canto para dentro”."
+          },
+          {
+            "ancora": "Diga ou escreva quantas diagonais e quantos triângulos saem de um canto de um polígono de dez lados.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "O tablado, a notação e o quadro de fronteira, parados."
+          },
+          {
+            "ancora": "Diga ou escreva quantas diagonais e quantos triângulos saem de um canto de um polígono de dez lados.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga ou escreva quantas diagonais e quantos triângulos saem de um canto de um polígono de dez lados.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de fronteira com a afirmação, o tablado convexo que confirma, o tablado em L que derruba e a condição, parado, enquanto quem assiste conta as diagonais de um polígono de dez lados"
+      },
+      "bloco": "video-14-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O grêmio aumentou o tablado: agora é um eneágono, com nove lados. O Dedé e a Debinha querem a soma nova. [engaging, energetic, conversational voice] A Debinha recomeçou do zero: do canto de cima, seis diagonais e sete triângulos, sete vezes cento e oitenta, mil duzentos e sessenta graus. O Dedé partiu do octógono e colou um triângulo num lado, abrindo um canto novo. Cada lado a mais cola um triângulo, cento e oitenta graus a mais. [confident, clear, unhurried voice] Em símbolos, S de n mais um é igual a S de n mais cento e oitenta graus. [curious] O que cada método mostra que o outro não mostra? [short pause] [pleased, lively voice] A recontagem mostra a figura inteira dividida. A colagem mostra por que a soma cresce sempre cento e oitenta de um polígono para o seguinte, e vale quando o triângulo colado deixa o polígono convexo.\n\n[engaging, energetic, conversational voice] Na geometria, imagine caminhar pela borda de um quadrado. Em cada canto, viro um quarto de volta. Vou mudar o número de lados e observar o giro externo.\n\n[engaging, energetic, conversational voice] Vou encostar vértices de polígonos regulares. Se a soma dos ângulos aqui for menor que uma volta, fica uma abertura. Se passar, as peças se sobrepõem. Teste também o que muda na área e no perímetro quando o lado dobra.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: diagonais de um canto, contar triângulos e cento e oitenta cada. [engaging, energetic, conversational voice] O polígono tem quinze lados, e o canto de cima é o amarelo. [curious] Antes de traçar: quantos triângulos saem de um canto do polígono de quinze lados? [short pause] [upbeat, encouraging voice] Trace as diagonais e conte os triângulos.",
+      "cena": {
+        "clipe": "video-14-ideia-1",
+        "aula": 14,
+        "titulo": "Um lado a mais",
+        "duracaoEstimadaS": 115,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "tablado-de-nove-lados",
+          "triangulo-colado",
+          "notacao-s-de-n-mais-um",
+          "cartao-do-plano",
+          "poligono-do-jogo",
+          "computador-vi-2-14-3",
+          "computador-vi-2-14-4"
+        ],
+        "planos": [
+          {
+            "ancora": "O grêmio aumentou o tablado: agora é um eneágono, com nove lados.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha recomeçou do zero: do canto de cima, seis diagonais e sete triângulos, sete vezes cento e oitenta, mil duzentos e sessenta graus.",
+            "plano": "comparacao",
+            "alvo": "tablado-de-nove-lados"
+          },
+          {
+            "alvo": "computador-vi-2-14-3",
+            "ancora": "Na geometria, imagine caminhar pela borda de um quadrado",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-vi-2-14-4",
+            "ancora": "Vou encostar vértices de polígonos regulares",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O polígono tem quinze lados, e o canto de cima é o amarelo.",
+            "plano": "conjunto",
+            "alvo": "poligono-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O grêmio aumentou o tablado: agora é um eneágono, com nove lados.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada de projeto; no notebook, o tablado de oito lados ao lado do de nove; Dedé e Debinha diante dele. Helena à esquerda."
+          },
+          {
+            "ancora": "O grêmio aumentou o tablado: agora é um eneágono, com nove lados.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O grêmio aumentou o tablado: agora é um eneágono, com nove lados.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O grêmio aumentou o tablado: agora é um eneágono, com nove lados.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha recomeçou do zero: do canto de cima, seis diagonais e sete triângulos, sete vezes cento e oitenta, mil duzentos e sessenta graus.",
+            "alvo": "tablado-de-nove-lados",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, o eneágono com 6 diagonais de um canto e 7 triângulos pintados; embaixo, 7 · 180° = 1260°."
+          },
+          {
+            "ancora": "O Dedé partiu do octógono e colou um triângulo num lado, abrindo um canto novo.",
+            "alvo": "triangulo-colado",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Na metade direita, na mesma altura, o octógono com um triângulo colado num lado, formando o eneágono; o triângulo novo pisca; 1080° + 180° = 1260°."
+          },
+          {
+            "ancora": "Em símbolos, S de n mais um é igual a S de n mais cento e oitenta graus.",
+            "alvo": "notacao-s-de-n-mais-um",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo do método do Dedé: S(n + 1) = S(n) + 180°; sob o S(n + 1), “um lado a mais”."
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A recontagem mostra a figura inteira dividida.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da recontagem, “a figura inteira”; embaixo da colagem, “de n para n + 1”."
+          },
+          {
+            "alvo": "computador-vi-2-14-3",
+            "ancora": "Na geometria, imagine caminhar pela borda de um quadrado",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Geometria no computador do Visionário. Usar Registrar versão. Variar o controle do exemplo. Mostrar a segunda medida e a comparação em Minhas versões. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "alvo": "computador-vi-2-14-4",
+            "ancora": "Vou encostar vértices de polígonos regulares",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Visionário. Mostrar O piso sem lacunas. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 14; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Diagonais de um canto”, “Contar triângulos”, “180 cada”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O polígono tem quinze lados, e o canto de cima é o amarelo.",
+            "alvo": "poligono-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o polígono de 15 lados com os cantos marcados e o canto de cima amarelo, sem diagonais."
+          },
+          {
+            "ancora": "O polígono tem quinze lados, e o canto de cima é o amarelo.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de traçar: quantos triângulos saem de um canto do polígono de quinze lados?",
+            "alvo": "poligono-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma diagonal aparece."
+          },
+          {
+            "ancora": "Antes de traçar: quantos triângulos saem de um canto do polígono de quinze lados?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o polígono de quinze lados do jogo, sem nenhuma diagonal, com o canto de cima amarelo e o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-14-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na feira de ciências, a Debinha monta um piso de mosaico só com peças regulares iguais. [confident, clear, unhurried voice] Qualquer polígono regular serve: é só ir juntando peças em volta. [engaging, energetic, conversational voice] Ela escreveu um argumento em linhas. Linha um: em volta de um ponto do piso cabem trezentos e sessenta graus. Linha dois: cada ângulo do polígono regular de n lados mede n menos dois vezes cento e oitenta, dividido por n. Linha três: junto peças em volta do ponto até fechar. Linha quatro: então todo polígono regular ladrilha o piso. [curious] Qual polígono regular derruba a linha quatro? [short pause] [reassuring, encouraging voice] O pentágono. Cada ângulo dele mede cento e oito graus: três peças dão trezentos e vinte e quatro, e sobra um vão; quatro dão quatrocentos e trinta e dois, e as peças se sobrepõem. A linha três supôs, sem dizer, que as peças fecham a volta exatamente. Isso só acontece quando trezentos e sessenta dividido pelo ângulo dá um número inteiro. [pleased, lively voice] A Debinha reescreveu a linha quatro: o polígono regular ladrilha sozinho quando trezentos e sessenta dividido pelo ângulo é inteiro, o que dá o triângulo, o quadrado e o hexágono. [upbeat, encouraging voice] Explique com suas palavras por que o octógono regular também não ladrilha sozinho. [short pause]",
+      "cena": {
+        "clipe": "video-14-conferir",
+        "aula": 14,
+        "titulo": "Prova ou contraexemplo: todo polígono regular ladrilha?",
+        "duracaoEstimadaS": 88,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "feira-de-ciencias-visionario",
+        "objetos": [
+          "pecas-de-mosaico",
+          "prova-em-linhas",
+          "ponto-do-piso"
+        ],
+        "planos": [
+          {
+            "ancora": "Na feira de ciências, a Debinha monta um piso de mosaico só com peças regulares iguais.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela escreveu um argumento em linhas.",
+            "plano": "detalhe",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha quatro: o polígono regular ladrilha sozinho quando trezentos e sessenta dividido pelo ângulo é inteiro, o que dá o triângulo, o quadrado e o hexágono.",
+            "plano": "conjunto",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "Explique com suas palavras por que o octógono regular também não ladrilha sozinho.",
+            "plano": "medio",
+            "alvo": "prova-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na feira de ciências, a Debinha monta um piso de mosaico só com peças regulares iguais.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Feira de ciências; Debinha de uniforme diante de uma mesa com peças de mosaico, triângulos, quadrados, pentágonos e hexágonos regulares; Dedé ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "Na feira de ciências, a Debinha monta um piso de mosaico só com peças regulares iguais.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na feira de ciências, a Debinha monta um piso de mosaico só com peças regulares iguais.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na feira de ciências, a Debinha monta um piso de mosaico só com peças regulares iguais.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Qualquer polígono regular serve: é só ir juntando peças em volta.",
+            "alvo": "debinha-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Qualquer polígono regular serve: é só ir juntando peças em volta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Qualquer polígono regular serve: é só ir juntando peças em volta.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ela escreveu um argumento em linhas.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Prova em linhas numeradas, uma de cada vez: 1. “Em volta de um ponto: 360°.” 2. “Ângulo do regular: (n − 2) · 180° ÷ n.” 3. “Junto peças até fechar.” 4. “Todo regular ladrilha.”"
+          },
+          {
+            "ancora": "Qual polígono regular derruba a linha quatro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual polígono regular derruba a linha quatro?",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Qual polígono regular derruba a linha quatro?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O pentágono.",
+            "alvo": "ponto-do-piso",
+            "mecanismo": "comparar",
+            "detalhe": "Em volta de um ponto, três pentágonos com um vão de 36°; ao lado, quatro pentágonos sobrepostos, em vermelho."
+          },
+          {
+            "ancora": "A linha três supôs, sem dizer, que as peças fecham a volta exatamente.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado da linha 3, o rótulo “supôs: fecha exatamente”; embaixo, “360 ÷ ângulo inteiro”."
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha quatro: o polígono regular ladrilha sozinho quando trezentos e sessenta dividido pelo ângulo é inteiro, o que dá o triângulo, o quadrado e o hexágono.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Debinha risca a linha 4 e escreve: “Ladrilha quando 360 ÷ ângulo é inteiro: triângulo, quadrado e hexágono.”; Dedé confere com as peças."
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha quatro: o polígono regular ladrilha sozinho quando trezentos e sessenta dividido pelo ângulo é inteiro, o que dá o triângulo, o quadrado e o hexágono.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha quatro: o polígono regular ladrilha sozinho quando trezentos e sessenta dividido pelo ângulo é inteiro, o que dá o triângulo, o quadrado e o hexágono.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha quatro: o polígono regular ladrilha sozinho quando trezentos e sessenta dividido pelo ângulo é inteiro, o que dá o triângulo, o quadrado e o hexágono.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique com suas palavras por que o octógono regular também não ladrilha sozinho.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique com suas palavras por que o octógono regular também não ladrilha sozinho.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique com suas palavras por que o octógono regular também não ladrilha sozinho.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o argumento da Debinha com a linha quatro reescrita, enquanto quem assiste explica o caso do octógono"
+      },
+      "bloco": "video-14-conferir"
+    }
+  ]
+}

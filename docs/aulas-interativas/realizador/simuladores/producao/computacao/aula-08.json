@@ -1,0 +1,429 @@
+{
+  "aula": 8,
+  "titulo": "Previsões para a sala",
+  "manifesto": "cursos/computacao/aula-8.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] O restaurante por quilo perto do trabalho da Débora tem 25 cadeiras. O dono anota, de hora em hora, quantas pessoas entraram e quantas saíram, e confere a ocupação no fim de cada hora. Ao meio-dia, a sala está vazia. Entram 18 pessoas e saem 6. [curious] Quantas pessoas ficam no restaurante no fim dessa hora? Diga o número. [short pause] [pleased, lively voice] Doze. [engaging, energetic, conversational voice] À uma, chegam mais 15, e só depois saem 20. No fim da hora, sobram 7, e a anotação diz que nunca faltou cadeira. Só que, logo depois das chegadas, havia 27 pessoas para 25 cadeiras. Um modelo da ocupação precisa seguir os fatos na ordem em que acontecem, e registrar o estado a cada mudança. [thoughtful] E que outra decisão do dono ficaria errada, se ele olhasse só o número do fim da hora? [short pause] [upbeat, encouraging voice] Para dimensionar a sala, preste atenção ao momento de maior movimento.",
+      "cena": {
+        "clipe": "computacao-realizador-a08-p01",
+        "aula": 8,
+        "titulo": "O momento mais cheio",
+        "duracaoEstimadaS": 67,
+        "elenco": [
+          "helena"
+        ],
+        "cenario": "restaurante-por-quilo",
+        "objetos": [
+          "restaurante-por-quilo",
+          "caderno-do-caixa",
+          "ocupacao-hora-a-hora",
+          "grafico-da-ocupacao",
+          "sala-da-oficina"
+        ],
+        "planos": [
+          {
+            "ancora": "O restaurante por quilo perto do trabalho da Débora tem 25 cadeiras.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "confere a ocupação no fim de cada hora.",
+            "plano": "detalhe",
+            "alvo": "caderno-do-caixa"
+          },
+          {
+            "ancora": "Ao meio-dia, a sala está vazia. Entram 18 pessoas e saem 6.",
+            "plano": "detalhe",
+            "alvo": "ocupacao-hora-a-hora"
+          },
+          {
+            "ancora": "Quantas pessoas ficam no restaurante no fim dessa hora?",
+            "plano": "detalhe",
+            "alvo": "ocupacao-hora-a-hora"
+          },
+          {
+            "ancora": "Doze.",
+            "plano": "detalhe",
+            "alvo": "caderno-do-caixa"
+          },
+          {
+            "ancora": "À uma, chegam mais 15,",
+            "plano": "detalhe",
+            "alvo": "ocupacao-hora-a-hora"
+          },
+          {
+            "ancora": "No fim da hora, sobram 7,",
+            "plano": "detalhe",
+            "alvo": "caderno-do-caixa"
+          },
+          {
+            "ancora": "havia 27 pessoas para 25 cadeiras.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Um modelo da ocupação precisa seguir os fatos na ordem em que acontecem,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "E que outra decisão do dono ficaria errada,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Para dimensionar a sala, preste atenção ao momento de maior movimento.",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O restaurante por quilo perto do trabalho da Débora tem 25 cadeiras.",
+            "alvo": "restaurante-por-quilo",
+            "mecanismo": "aparecer",
+            "detalhe": "Um restaurante por quilo: balcão de comida, mesas e 25 cadeiras desenhadas em fileiras, todas vazias; um caderno de anotações no caixa"
+          },
+          {
+            "ancora": "O restaurante por quilo perto do trabalho da Débora tem 25 cadeiras.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "confere a ocupação no fim de cada hora.",
+            "alvo": "caderno-do-caixa",
+            "mecanismo": "aparecer",
+            "detalhe": "O caderno do caixa com uma coluna por hora e um espaço só no fim de cada hora"
+          },
+          {
+            "ancora": "confere a ocupação no fim de cada hora.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Ao meio-dia, a sala está vazia. Entram 18 pessoas e saem 6.",
+            "alvo": "ocupacao-hora-a-hora",
+            "mecanismo": "contar",
+            "detalhe": "Dezoito figuras entram e ocupam cadeiras, uma a uma; depois, seis saem"
+          },
+          {
+            "ancora": "Ao meio-dia, a sala está vazia. Entram 18 pessoas e saem 6.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Quantas pessoas ficam no restaurante no fim dessa hora? Diga o número.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Doze.",
+            "alvo": "caderno-do-caixa",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "No caderno, a coluna do meio-dia mostra 12"
+          },
+          {
+            "ancora": "Doze.",
+            "alvo": "helena",
+            "pose": "joinha-cima",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Doze.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "À uma, chegam mais 15,",
+            "alvo": "ocupacao-hora-a-hora",
+            "mecanismo": "contar",
+            "detalhe": "Quinze figuras entram; as cadeiras acabam, e duas figuras ficam de pé, com a bandeja, ao lado do balcão"
+          },
+          {
+            "ancora": "À uma, chegam mais 15,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No fim da hora, sobram 7,",
+            "alvo": "caderno-do-caixa",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Vinte figuras saem; o caderno mostra 7, com um selo de tudo certo"
+          },
+          {
+            "ancora": "No fim da hora, sobram 7,",
+            "alvo": "helena",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "havia 27 pessoas para 25 cadeiras.",
+            "alvo": "grafico-da-ocupacao",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "A cena vira gráfico: barras da ocupação a cada mudança, 18, 12, 27 e 7, na mesma escala, com a linha das 25 cadeiras; a barra de 27 passa da linha"
+          },
+          {
+            "ancora": "havia 27 pessoas para 25 cadeiras.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Um modelo da ocupação precisa seguir os fatos na ordem em que acontecem,",
+            "alvo": "grafico-da-ocupacao",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Um contorno percorre as barras na ordem das mudanças, uma de cada vez"
+          },
+          {
+            "ancora": "Um modelo da ocupação precisa seguir os fatos na ordem em que acontecem,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "E que outra decisão do dono ficaria errada, se ele olhasse só o número do fim da hora?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 7
+          },
+          {
+            "ancora": "Para dimensionar a sala, preste atenção ao momento de maior movimento.",
+            "alvo": "sala-da-oficina",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, a sala da oficina com cadeiras e os números escondidos"
+          },
+          {
+            "ancora": "Para dimensionar a sala, preste atenção ao momento de maior movimento.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a sala da oficina com cadeiras e os números escondidos; Helena olha para quem assiste"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[engaging, energetic, conversational voice] Na lotérica do bairro, o caixa atende 20 pessoas a cada meia hora, e 80 pessoas aparecem na manhã de quinta. Se elas chegarem espalhadas, 20 em cada meia hora, a fila zera ao fim de cada intervalo. Mas quinta é dia de pagamento, e 50 chegam logo na abertura. [curious] Se 50 chegam juntas e o caixa atende 20, quantas ficam na fila depois da primeira meia hora? Diga o número. [short pause] [pleased, lively voice] Trinta. [engaging, energetic, conversational voice] E quem ficou na fila entra na conta da meia hora seguinte, junto com quem chega. O total da manhã é o mesmo, 80, mas a fila depende de como as chegadas se distribuem no tempo. Por isso um modelo de fila precisa de uma hipótese sobre as chegadas, e ela precisa estar escrita. [thoughtful] Que dado, além do total do dia, você pediria para prever a fila de amanhã? [short pause]\n\n[engaging, energetic, conversational voice] Na planilha, vou comparar o início do atendimento com o turno completo. Se a fila cresce mais tarde, a primeira amostra pode esconder justamente a pior espera.\n\n[engaging, energetic, conversational voice] Quem desaparece do relatório se só observo o começo do turno? Essa seleção também influencia um classificador. Vou acrescentar um exemplo, sem trocar o teste, e conferir quais decisões mudam. Depois dos dois casos, registre sua primeira tentativa e compare com a revisão.\n\n[upbeat, encouraging voice] Agora é a sua vez: encontre o pico da sala e, depois, a maior fila do dia de evento na oficina.",
+      "cena": {
+        "clipe": "computacao-realizador-a08-p02",
+        "aula": 8,
+        "titulo": "O mesmo total, outra fila",
+        "duracaoEstimadaS": 101,
+        "elenco": [
+          "helena"
+        ],
+        "cenario": "loterica",
+        "objetos": [
+          "loterica",
+          "ritmo-do-caixa",
+          "chegadas-no-tempo",
+          "fila-da-loterica",
+          "sala-da-oficina",
+          "computador-rl-0-8-3",
+          "computador-rl-0-8-4"
+        ],
+        "planos": [
+          {
+            "ancora": "Na lotérica do bairro,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "o caixa atende 20 pessoas a cada meia hora,",
+            "plano": "detalhe",
+            "alvo": "ritmo-do-caixa"
+          },
+          {
+            "ancora": "Se elas chegarem espalhadas, 20 em cada meia hora,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "e 50 chegam logo na abertura.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "quantas ficam na fila depois da primeira meia hora?",
+            "plano": "detalhe",
+            "alvo": "fila-da-loterica"
+          },
+          {
+            "ancora": "Trinta.",
+            "plano": "detalhe",
+            "alvo": "fila-da-loterica"
+          },
+          {
+            "ancora": "quem ficou na fila entra na conta da meia hora seguinte,",
+            "plano": "detalhe",
+            "alvo": "fila-da-loterica"
+          },
+          {
+            "ancora": "a fila depende de como as chegadas se distribuem no tempo.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Que dado, além do total do dia,",
+            "plano": "comparacao"
+          },
+          {
+            "alvo": "computador-rl-0-8-3",
+            "ancora": "Na planilha, vou comparar o início do atendimento com o turno completo",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-rl-0-8-4",
+            "ancora": "Quem desaparece do relatório se só observo o começo do turno? Essa seleção também influencia um classificador",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na lotérica do bairro,",
+            "alvo": "loterica",
+            "mecanismo": "aparecer",
+            "detalhe": "Fachada de uma lotérica com um caixa e uma faixa de chão para a fila, vazia; um relógio marca a abertura"
+          },
+          {
+            "ancora": "Na lotérica do bairro,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "o caixa atende 20 pessoas a cada meia hora,",
+            "alvo": "ritmo-do-caixa",
+            "mecanismo": "contar",
+            "detalhe": "Ao lado do caixa, um marcador de meia hora com 20 bolinhas que acendem em fila"
+          },
+          {
+            "ancora": "o caixa atende 20 pessoas a cada meia hora,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Se elas chegarem espalhadas, 20 em cada meia hora,",
+            "alvo": "chegadas-no-tempo",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Quatro barras iguais de chegadas, uma por meia hora, na mesma escala do marcador; a faixa da fila continua vazia"
+          },
+          {
+            "ancora": "Se elas chegarem espalhadas, 20 em cada meia hora,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "e 50 chegam logo na abertura.",
+            "alvo": "chegadas-no-tempo",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Ao lado, outra fileira de barras: a primeira muito alta e as outras baixas; as duas fileiras na mesma escala"
+          },
+          {
+            "ancora": "e 50 chegam logo na abertura.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "quantas ficam na fila depois da primeira meia hora? Diga o número.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Trinta.",
+            "alvo": "fila-da-loterica",
+            "mecanismo": "contar",
+            "detalhe": "Vinte figuras passam pelo caixa; trinta continuam na faixa"
+          },
+          {
+            "ancora": "Trinta.",
+            "alvo": "helena",
+            "pose": "joinha-cima",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Trinta.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "quem ficou na fila entra na conta da meia hora seguinte,",
+            "alvo": "fila-da-loterica",
+            "mecanismo": "mover",
+            "detalhe": "As trinta figuras andam para a frente da faixa, e as novas chegadas entram atrás delas"
+          },
+          {
+            "ancora": "quem ficou na fila entra na conta da meia hora seguinte,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "a fila depende de como as chegadas se distribuem no tempo.",
+            "alvo": "chegadas-no-tempo",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "As duas fileiras de barras lado a lado, com a mesma soma embaixo de cada uma, 80, e a fila desenhada só no segundo dia"
+          },
+          {
+            "ancora": "a fila depende de como as chegadas se distribuem no tempo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Que dado, além do total do dia,",
+            "alvo": "chegadas-no-tempo",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "As duas fileiras paradas e uma terceira fileira vazia, a de amanhã, pulsando"
+          },
+          {
+            "ancora": "Que dado, além do total do dia, você pediria para prever a fila de amanhã?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 7
+          },
+          {
+            "alvo": "computador-rl-0-8-3",
+            "ancora": "Na planilha, vou comparar o início do atendimento com o turno completo",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Planilha no computador do Realizador. Usar Registrar versão. Variar o controle do exemplo. Mostrar a segunda medida e a comparação em Minhas versões. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "alvo": "computador-rl-0-8-4",
+            "ancora": "Quem desaparece do relatório se só observo o começo do turno? Essa seleção também influencia um classificador",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar O que o classificador aprendeu?. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "sala-da-oficina",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, a sala da oficina e duas agendas de chegada viradas"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a sala da oficina e as duas agendas de chegada viradas; Helena olha para quem assiste"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

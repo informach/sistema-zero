@@ -112,9 +112,9 @@ O Copom decide a meta da Selic, que influencia os juros dos contratos novos. Na 
 
 ## Questão 19 • B
 
-Ganhou R$ 1.
+Ganhou R$ 2.
 
-Entraram 38 + 3 = R$ 41. A ação custou R$ 40. O ganho foi de 41 − 40 = R$ 1.
+Entraram 58 + 4 = R$ 62. A ação custou R$ 60. O ganho foi de 62 − 60 = R$ 2.
 
 ## Questão 20 • D
 

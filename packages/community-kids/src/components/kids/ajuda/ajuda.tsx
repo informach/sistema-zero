@@ -48,6 +48,7 @@ const ICONE_DA_DICA: Record<DicaDeUso['icone'], LucideIcon> = {
   dinheiro: Wallet,
   conta: Calculator,
 }
+const FALA_DA_AJUDA = ['Precisa de alguém?', 'Chame um adulto. Ele faz junto com você.']
 const ESCOLHA_UMA_FIGURA = 'Ou escolha uma figura que eu mostro como faz.'
 
 /**
@@ -69,15 +70,17 @@ export function Ajuda({
   const crianca = useCrianca()
   const [busca, setBusca] = useState('')
   const resultados = useRef<HTMLDivElement>(null)
-  const [mostrarExemplo, setMostrarExemplo] = useState(false)
+  const [telaAmpla, setTelaAmpla] = useState(false)
   useEffect(() => {
-    if (crianca || !window.matchMedia) return
+    if (!window.matchMedia) return
     const ampla = window.matchMedia('(min-width: 40rem)')
-    const atualizar = () => setMostrarExemplo(ampla.matches)
+    const atualizar = () => setTelaAmpla(ampla.matches)
     atualizar()
     ampla.addEventListener('change', atualizar)
     return () => ampla.removeEventListener('change', atualizar)
-  }, [crianca])
+  }, [])
+  // No celular do Explorador o botão do alto lê também a primeira pergunta.
+  const lerAjudaNoAlto = faixa === 'explorador' && !telaAmpla
   const procurando = busca.trim().length >= 2
   const assuntos = assuntosDaAjuda(collections, crianca)
   const dicas = dicasDaFaixa(faixa)
@@ -91,7 +94,7 @@ export function Ajuda({
         className="kz-ajuda__busca"
         rotulo="O que você quer fazer?"
         dica={
-          !crianca && mostrarExemplo
+          !crianca && telaAmpla
             ? 'O que você quer fazer? Escreva uma palavra, como jogo ou camada'
             : undefined
         }
@@ -103,7 +106,11 @@ export function Ajuda({
 
   return (
     <>
-      <AltoDaPagina titulo={titulo} frase={frase} fala={[titulo, frase]} />
+      <AltoDaPagina
+        titulo={titulo}
+        frase={frase}
+        fala={lerAjudaNoAlto ? [titulo, frase, ...FALA_DA_AJUDA] : [titulo, frase]}
+      />
       {procurando || !crianca ? procurar : null}
       {procurando ? (
         <Encontrados
@@ -117,7 +124,7 @@ export function Ajuda({
         />
       ) : (
         <div key="assuntos" className="flex flex-col gap-(--fx-vao)">
-          {crianca ? <Gente /> : null}
+          {crianca ? <Gente lerNoAlto={lerAjudaNoAlto} /> : null}
           {faixa === 'faisca' ? (
             <Balao pose="happy" ouvir={[ESCOLHA_UMA_FIGURA]}>
               {ESCOLHA_UMA_FIGURA}
@@ -163,7 +170,7 @@ function LinhaDaDica({ dica }: { dica: DicaDeUso }) {
 }
 
 /** Até o Explorador: quem pode ajudar agora, antes de qualquer explicação. */
-function Gente() {
+function Gente({ lerNoAlto }: { lerNoAlto: boolean }) {
   const faixa = useFaixa()
   return (
     <Cartao
@@ -173,10 +180,7 @@ function Gente() {
     >
       <Familia arte="adulto" faixa={faixa} className="h-30 w-auto lg:h-38" />
       <div className="min-w-40 flex-1">
-        <TituloDaParte
-          id="ajuda-gente"
-          ouvir={['Precisa de alguém?', 'Chame um adulto. Ele faz junto com você.']}
-        >
+        <TituloDaParte id="ajuda-gente" ouvir={lerNoAlto ? null : FALA_DA_AJUDA}>
           Precisa de alguém?
         </TituloDaParte>
       </div>

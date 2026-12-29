@@ -14,6 +14,7 @@ const THEO = '44444444-aaaa-4444-8444-444444444444'
 /** As fontes que falham neste caso. */
 const falhar = new Set<string>()
 let criancas: { temCrianca: boolean; criancas: { id: string; band: string | null }[] } | null
+let semExperimentos = false
 let regular = true
 let fechadas: Record<string, string | null> = {}
 let estado: 'ready' | 'unavailable' = 'ready'
@@ -68,6 +69,13 @@ mock.module('@/server/home-channels', () => ({
 }))
 mock.module('@/server/kids-url', () => ({ kidsBaseUrl: () => new URL('https://kids.test') }))
 mock.module('@/server/members', () => ({
+  listParentCourses: async () => ({
+    status: 200,
+    body: {
+      viewMode: 'study',
+      courses: [{ courseSlug: 'transformando-o-vilao-em-aliado', accessReason: 'direct-purchase' }],
+    },
+  }),
   listMyCourses: async () => ({ status: 200, body: { viewMode: 'student', courses: [] } }),
 }))
 mock.module('@/server/activity-player', () => ({
@@ -80,6 +88,8 @@ mock.module('@/server/pending-decisions', () => ({
       detalhe: { viewer: request.headers.get('x-sz-viewer'), caminho },
     })
     if (falha('experimentos')) return null
+    if (caminho.startsWith('bibliotecas/demonstracoes') && semExperimentos)
+      return { items: [], nextCursor: null, hasMore: false }
     if (caminho.startsWith('bibliotecas/demonstracoes'))
       return {
         items: [
@@ -215,6 +225,13 @@ mock.module('@/server/shell-context', () => ({
             nextCursor: 'mais',
           })
         if (tool === 'molda') return ok('molda', { items: [], nextCursor: null })
+        if (tool === 'sonora')
+          return ok('sonora', {
+            items: falha('sem-musicas')
+              ? []
+              : [criacao('s1', 'Festa na lua', '2026-12-10T10:00:00Z')],
+            nextCursor: null,
+          })
         return ok('estudio', {
           items: [
             criacao('e1', 'Noite de estrelas', '2026-12-15T17:20:00Z'),
@@ -285,6 +302,7 @@ mock.module('@/server/shell-context', () => ({
 const { readCriar, readTemaDoMes } = await import('@/server/criar')
 
 beforeEach(() => {
+  semExperimentos = false
   falhar.clear()
   pedidos.length = 0
   criancas = { temCrianca: true, criancas: [{ id: THEO, band: 'explorador' }] }
@@ -302,7 +320,11 @@ describe('readCriar', () => {
     const { dados } = await readCriar()
     expect(dados.resumos.pinta).toMatchObject({
       state: 'ok',
-      value: { mais: false, total: 1, itens: [{ id: 'tela', nome: 'Um desenho' }] },
+      value: {
+        mais: false,
+        total: 1,
+        itens: [{ id: 'tela', nome: 'Um desenho', href: '/pinta?desenho=tela' }],
+      },
     })
     expect(pedidos.filter((p) => p.fonte === 'galeria').map((p) => p.detalhe)).toEqual([
       [MARIANA, 's1', false],
@@ -321,11 +343,15 @@ describe('readCriar', () => {
   test('após a migração, lê as galerias da própria conta e reabre o quadro do Pensa', async () => {
     falhar.add('antiga')
     const { dados } = await readCriar()
-    for (const tool of ['molda', 'estudio'] as const)
+    for (const tool of ['molda', 'estudio', 'sonora'] as const)
       expect(dados.resumos[tool]).toMatchObject({
         state: 'ok',
         value: { total: 1, itens: [{ nome: 'Pássaro' }] },
       })
+    expect(dados.resumos.molda).toMatchObject({
+      state: 'ok',
+      value: { itens: [{ href: `/molda?criacao=${THEO}` }] },
+    })
     expect(pedidos.filter((p) => p.fonte === 'conta').map((p) => p.detalhe)).toContainEqual([
       'studio',
       MARIANA,
@@ -353,6 +379,7 @@ describe('readCriar', () => {
     const estudio = dados.resumos.estudio
     expect(estudio.state === 'ok' && estudio.value.publicados).toBe(1)
     expect(estudio.state === 'ok' && estudio.value.itens[0]?.nome).toBe('Noite de estrelas')
+    expect(dados.cursos?.helena).toBe('/cursos/transformando-o-vilao-em-aliado')
     expect(dados.trilha).toEqual({ href: '/aprender/trilhas/trilha-jogos' })
     expect(dados.acessoFalhou).toBe(false)
     expect(aquecerEstudio).toBe(false)
@@ -367,6 +394,25 @@ describe('readCriar', () => {
     expect(dados.resumos.pensa.state).toBe('falhou')
     expect(dados.resumos.molda.state).toBe('ok')
     expect(dados.trilha).toBeNull()
+  })
+
+  test('o Sonora abre sem a assinatura; sem o Estúdio e sem música na conta, elas ficam no aparelho', async () => {
+    const musicas = async () => (await readCriar()).dados.resumos.sonora
+    expect(await musicas()).toMatchObject({
+      value: { total: 1, itens: [{ href: '/sonora?musica=s1' }] },
+    })
+    fechadas = { pensa: 'plan', pinta: 'plan', molda: 'plan', estudio: 'plan' }
+    // O que a conta já guardou continua contado.
+    expect(await musicas()).toMatchObject({ value: { total: 1 } })
+    falhar.add('sem-musicas')
+    expect(await musicas()).toMatchObject({ value: { total: 0, soNoAparelho: true } })
+    const { acesso } = (await readCriar()).dados
+    expect([acesso.sonora, acesso['meu-computador']]).toEqual([
+      { kind: 'aberta' },
+      { kind: 'aberta' },
+    ])
+    fechadas = { estudio: 'no-blocks' }
+    expect(await musicas()).not.toMatchObject({ value: { soNoAparelho: true } })
   })
 
   test('sem a leitura dos publicados, o Estúdio conta os jogos sem dizer quantos estão publicados', async () => {
@@ -385,7 +431,19 @@ describe('readCriar', () => {
     estado = 'unavailable'
     const sem = await readCriar()
     expect(sem.dados.acesso.pinta).toEqual({ kind: 'consultando' })
+    expect(sem.dados.acesso.sonora).toEqual({ kind: 'aberta' })
     expect(sem.dados.acessoFalhou).toBe(true)
+  })
+
+  test('sem experimentos ou com falha nas demonstrações não busca o catálogo', async () => {
+    semExperimentos = true
+    expect((await readCriar()).dados.experimentos).toEqual({ state: 'ok', value: [] })
+    falhar.add('experimentos')
+    expect((await readCriar()).dados.experimentos?.state).toBe('falhou')
+    expect(pedidos.filter((p) => p.fonte === 'rota').map((p) => p.detalhe)).toEqual([
+      { viewer: MARIANA, caminho: 'bibliotecas/demonstracoes?limit=3' },
+      { viewer: MARIANA, caminho: 'bibliotecas/demonstracoes?limit=3' },
+    ])
   })
 
   test('"Meus experimentos" lê a rota de cada criança com a conta da página; sem criança, some', async () => {

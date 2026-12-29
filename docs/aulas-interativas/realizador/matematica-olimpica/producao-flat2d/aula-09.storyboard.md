@@ -18,7 +18,7 @@ Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 6 | “No quadro de decisão, a conta de luz da Débora: cento e quarenta reais, vinte de taxa de iluminação, e o consumo dela e o da colega foram iguais.” | detalhe | Quadro de decisão. Situação: “Conta de R$ 140; taxa de R$ 20; consumos iguais”. Caminhos: “140 ÷ 2”, “Tirar a taxa e dividir por 2”, “Comparar com o mês passado”. | Helena `apresentar` (atencao); André `repouso` | balança | pôr a decisão à prova |
 | 7 | “Qual caminho dá o consumo de cada uma?” | detalhe | Os três caminhos parados, sem marca. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 8 | “Tirar a taxa e dividir: dois x mais vinte é igual a cento e quarenta, e a taxa não é consumo.” | detalhe | Em Razão: 2x + 20 = 140, com a taxa saindo dos dois lados; “140 ÷ 2” com a etiqueta “reparte a taxa junto”. | só a voz da Helena | caminhos | justificar a decisão |
-| 9 | “Diga em voz alta como você confere, na balança, o peso de um saco de rejunte.” | conjunto | Volta à balança com os três sacos, a igualdade e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 9 | “Identifique como você confere, na balança, o peso de um saco de rejunte.” | conjunto | Volta à balança com os três sacos, a igualdade e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** a balança com só os três sacos contra dezoito quilos, a igualdade três x mais quatro igual a vinte e dois e o quadro de decisão com a razão, parados, enquanto quem assiste diz como conferir o peso de um saco.
 
@@ -45,7 +45,7 @@ Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-9-conferir · Conferir a solução: a mensalidade do curso de inglês
 
-Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 4 | “Quatro vezes setenta e cinco, mais cem, dá quatrocentos, e não setecentos.” | detalhe | Ao lado: 4 × 75 + 100 = 400 ≠ 700 com um X; embaixo da linha 2, “175 = x + 25”; a linha 3 ganha contorno. | Helena `apresentar` (atencao); André `pensar`; Débora `repouso` | linhas 1 e 4 | explicar sem julgar e nomear a condição |
 | 5 | “A operação vale quando vai inteira para os dois lados, e na mesma ordem para todas as partes.” | detalhe | Embaixo, a etiqueta “tirar a parte fixa, depois dividir”. | só a voz da Helena | linhas | nomear o limite |
 | 6 | “O André reescreveu as linhas dois e três: tiro a matrícula dos dois lados, seiscentos; divido por quatro, cento e cinquenta reais.” | conjunto | André risca as linhas 2 e 3 e escreve “700 − 100 = 600; 600 ÷ 4 = 150.”; Débora confere: 4 × 150 + 100 = 700. | Helena `apresentar` (satisfeita); André `apontar-d`; Débora `repouso` | carteira | reescrever a linha |
-| 7 | “Diga em voz alta como você confere os cento e cinquenta reais na conta do curso.” | medio | A solução reescrita parada, com a conferência embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 7 | “Identifique como você confere os cento e cinquenta reais na conta do curso.” | medio | A solução reescrita parada, com a conferência embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução do André com as linhas dois e três reescritas e a conferência quatro vezes cento e cinquenta mais cem, parada, enquanto quem assiste diz como conferir o valor na conta do curso.
 

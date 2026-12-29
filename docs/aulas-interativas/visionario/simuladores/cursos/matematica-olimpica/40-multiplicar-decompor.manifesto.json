@@ -1,0 +1,275 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-40-multiplicar-decompor",
+  "title": "Multiplicação pela decomposição dos fatores",
+  "blocks": [
+    {
+      "key": "video-40-ideia",
+      "plannedVideo": "Título: As áreas que faltaram\n\nFala integral e direção visual no roteiro 40-multiplicar-decompor.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-40-aplicar",
+      "plannedVideo": "Título: Duas linhas ou quatro áreas\n\nFala integral e direção visual no roteiro 40-multiplicar-decompor.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a mais b, vezes c mais d, é igual a a c mais a d mais b c mais b d.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O retângulo mede 47 por 23. Corte cada lado em dezenas e unidades.",
+                "hints": [
+                  "Corte cada lado em dezenas e unidades. Depois faça a área de cada parte."
+                ],
+                "config": {
+                  "mechanic": "aula_con_produtos",
+                  "momento": 1,
+                  "largura": 47,
+                  "altura": 23,
+                  "cortesLargura": [[40, 7], [23, 24], [37, 10]],
+                  "cortesAltura": [[13, 10], [11, 12], [20, 3]],
+                  "prontas": [0, 3],
+                  "malha": true,
+                  "ordem": [0, 2, 1, 3],
+                  "lacunas": [3, 3, 3, 3, 4],
+                  "plano": ["Cortar os lados", "Quatro áreas", "Somar"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "47 × 23 passa de 1000?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "(a + b)² = a² + b², para quaisquer números a e b.",
+                    "casos": ["(40 + 0)²", "(40 + 7)²", "(40 + 7)(20 + 3)"],
+                    "pergunta": "Quando (a + b)² = a² + b² vale de verdade?",
+                    "condicoes": [
+                      "Quando a e b são positivos.",
+                      "Quando a ou b é zero: as áreas do meio, 2ab, somem.",
+                      "Quando a é múltiplo de 10."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_con_produtos",
+                  "registro": [
+                    {
+                      "certo": 800
+                    },
+                    {
+                      "certo": 140
+                    },
+                    {
+                      "certo": 120
+                    },
+                    {
+                      "certo": 21
+                    },
+                    {
+                      "certo": 1081,
+                      "erros": [
+                        {
+                          "valor": 821,
+                          "fala": "Faltaram dois retângulos."
+                        },
+                        {
+                          "valor": 281,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 941,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 961,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 1060,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        }
+                      ],
+                      "outro": "Some as quatro áreas, uma por uma."
+                    }
+                  ],
+                  "explanation": "Isso! 800 + 140 + 120 + 21 = 1081. Então 47 × 23 = (40 + 7)(20 + 3) = 1081.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "(40 + 0)² = 1600 e 40² + 0² = 1600. Este caso só confirma.",
+                      "47² = 2209, mas 40² + 7² = 1649: faltam as duas áreas do meio, 2 × 40 × 7 = 560. A afirmação cai!",
+                      "Os dois fatores são diferentes: não é um quadrado. Nem testa a afirmação."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "40 e 7 são positivos, e faltaram 560.",
+                      "Isso! 800 + 140 + 120 + 21 = 1081. Então 47 × 23 = (40 + 7)(20 + 3) = 1081.",
+                      "40 é múltiplo de 10, e 47² não é 40² + 7²."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Calcule 49 vezes 28 por duas decomposições. Qual exige menos operações e por quê?"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: corte cada fator em dezenas e unidades e some as quatro áreas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 39 por 28, sem nenhuma área pronta. Corte os lados.",
+                "hints": ["Corte cada lado em dezenas e unidades. Faça as 4 áreas e some todas."],
+                "config": {
+                  "mechanic": "aula_con_produtos",
+                  "momento": 2,
+                  "largura": 39,
+                  "altura": 28,
+                  "cortesLargura": [[19, 20], [29, 10], [30, 9]],
+                  "cortesAltura": [[20, 8], [14, 14], [18, 10]],
+                  "prontas": [],
+                  "lacunas": [3, 3, 3, 3, 4],
+                  "plano": ["Cortar os lados", "Quatro áreas", "Somar"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "39 × 28 passa de 1200?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "(a − 1) × b = a × b − 1: tirar 1 de um fator tira 1 do produto.",
+                    "casos": ["39 × 1, como 40 × 1 − 1", "40 × 28", "39 × 28, como 40 × 28 − 1"],
+                    "pergunta": "Quando tirar 1 de um fator tira só 1 do produto?",
+                    "condicoes": [
+                      "Quando o outro fator é 1.",
+                      "Quando o fator que perde 1 termina em 9.",
+                      "Quando o outro fator tem 2 algarismos."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_con_produtos",
+                  "registro": [
+                    {
+                      "certo": 600
+                    },
+                    {
+                      "certo": 180
+                    },
+                    {
+                      "certo": 240
+                    },
+                    {
+                      "certo": 72
+                    },
+                    {
+                      "certo": 1092,
+                      "erros": [
+                        {
+                          "valor": 672,
+                          "fala": "Faltaram dois retângulos: 9 × 20 e 30 × 8."
+                        },
+                        {
+                          "valor": 492,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 912,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 852,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 1020,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        }
+                      ],
+                      "outro": "Some as quatro áreas, uma por uma."
+                    }
+                  ],
+                  "explanation": "Isso! 600 + 180 + 240 + 72 = 1092. Então 39 × 28 = 1092.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 2,
+                    "falasCasos": [
+                      "40 × 1 − 1 = 39 = 39 × 1. Este caso só confirma.",
+                      "Aqui nenhum fator perdeu 1: nem testa a afirmação.",
+                      "40 × 28 − 1 = 1119, mas 39 × 28 = 1092: tirar 1 do 40 tira 28 do produto, não 1. A afirmação cai!"
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 600 + 180 + 240 + 72 = 1092. Então 39 × 28 = 1092.",
+                      "39 termina em 9, e o produto perdeu 28, não 1.",
+                      "28 tem 2 algarismos, e o produto perdeu 28."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "As áreas que faltaram",
+      "objective": "Multiplicar dois números de dois algarismos cortando cada fator em dezenas e unidades, achar as quatro áreas e somá-las, justificando pela distributiva, (a + b)(c + d) = ac + ad + bc + bd, e reconhecer as áreas que um atalho deixa de fora.",
+      "intent": "explanation",
+      "blockKeys": ["video-40-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-40-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Duas linhas ou quatro áreas",
+      "objective": "Multiplicar dois números de dois algarismos cortando cada fator em dezenas e unidades, achar as quatro áreas e somá-las, justificando pela distributiva, (a + b)(c + d) = ac + ad + bc + bd, e reconhecer as áreas que um atalho deixa de fora.",
+      "intent": "explanation",
+      "blockKeys": ["video-40-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-40-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Multiplicar dois números de dois algarismos cortando cada fator em dezenas e unidades, achar as quatro áreas e somá-las, justificando pela distributiva, (a + b)(c + d) = ac + ad + bc + bd, e reconhecer as áreas que um atalho deixa de fora.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

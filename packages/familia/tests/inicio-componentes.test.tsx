@@ -76,10 +76,11 @@ test('os cartões de espaços fechados mantêm o caminho para conferir o acesso'
       <MuralCard mural={{ state: 'fechado' }} now={now} />
     </>,
   )
-  expect(screen.getAllByText('Acesso fechado para esta conta')).toHaveLength(2)
+  expect(screen.getByText('Acesso fechado para esta conta')).toBeTruthy()
+  expect(screen.getByText('Conversas incluídas na assinatura')).toBeTruthy()
   expect(screen.queryByText('Não deu para ler agora')).toBeNull()
   expect(screen.queryByText('Nada novo')).toBeNull()
-  expect(screen.getByRole('link', { name: 'Ir para a Comunidade' }).getAttribute('href')).toBe(
+  expect(screen.getByRole('link', { name: 'Conhecer a Comunidade' }).getAttribute('href')).toBe(
     '/comunidade',
   )
   expect(screen.getByRole('link', { name: 'Ver o Mural' }).getAttribute('href')).toBe(

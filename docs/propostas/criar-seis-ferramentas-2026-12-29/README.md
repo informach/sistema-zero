@@ -1,6 +1,16 @@
 # Criar com seis ferramentas: Sonora e Meu Computador, proposta (29/12/2026)
 
-Só proposta: nada do app mudou, e nada entra no app antes do sim dela.
+Aprovada em 29/12/2026 e implementada no Kids e na Família em cinco entregas: a conta conhece as músicas, a página Criar, o Sonora
+por dentro, o alto do Meu Computador e a Família. O funcionamento de cada parte está nos `CLAUDE.md` do member-shell ("O Sonora" e "O
+alto do Meu Computador"), do community-kids ("Criar e Minhas criações") e do familia ("O Sonora e o Meu Computador em Criar").
+
+O que ficou diferente do desenho, e por quê:
+
+- **Família, tirar uma música:** pergunta antes e apaga de vez, como no Pinta e no Molda do adulto. Não há "Tirei daqui" (o canvas
+  já foi corrigido).
+- **Família, conta sem o Estúdio:** as músicas ficam só no aparelho. O cartão e o Sonora dizem isso.
+- **Meu Computador no celular:** o Ouvir continua ao lado do nome.
+- **Sonora dentro da aula, no celular:** a casa tem 40 px de largura e 44 de altura, para caberem as oito.
 
 O que ela pediu: a página Criar de cada faixa e da Família com as entradas do Sonora e do Meu Computador, mudando o mínimo
 possível do desenho já aprovado; e as duas ferramentas por dentro, com o que estiver fora do design system ajustado.

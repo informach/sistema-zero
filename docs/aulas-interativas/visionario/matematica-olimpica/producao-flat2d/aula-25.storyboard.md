@@ -1,12 +1,12 @@
 # Aula 25 · Retas, planos e distâncias em três dimensões
 
-Achar o parâmetro t em que a reta t · (1, 2, 3) encontra o plano x + y + z = d substituindo as coordenadas da reta na equação do plano, conferir o ponto no desenho e explicar quando a reta encontra o plano e como o t muda com o número do plano. · Faça você: P anda na reta t(1, 2, 3). Qual t põe P no plano x + y + z = 42? Substitua primeiro. Previsão antes de começar: O t que leva P ao plano x + y + z = 42 fica: Depois do acerto, o teste da fronteira. Depois, outro caso: Agora o plano é x + y + z = 30. Qual t põe P nele? · Plano do jogo: Substituir · Achar t · Conferir no desenho · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Achar o parâmetro t em que a reta t · (1, 2, 3) encontra o plano x + y + z = d substituindo as coordenadas da reta na equação do plano, conferir o ponto no desenho e explicar quando a reta encontra o plano e como o t muda com o número do plano. · Faça você: P anda na reta t(1, 2, 3). Qual t põe P no plano x + y + z = 42? Substitua primeiro. Previsão antes de começar: Na reta P = (t, 2t, 3t), qual é a faixa do valor de t que põe P no plano x + y + z = 42? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora o plano é x + y + z = 30. Qual t põe P nele? · Plano do jogo: Substituir · Achar t · Conferir no desenho · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/25-analitica-espacial.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-25-ideia · O drone e o teto de segurança
 
-Duração estimada: 110 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `laboratorio-de-robotica-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 108 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `laboratorio-de-robotica-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

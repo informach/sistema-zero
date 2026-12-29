@@ -122,7 +122,14 @@ export function Saidas({
   )
 }
 
-const FERRAMENTAS: readonly MomentoDaEspera[] = ['estudio', 'pinta', 'molda', 'cenarios', 'pensa']
+const FERRAMENTAS: readonly MomentoDaEspera[] = [
+  'estudio',
+  'pinta',
+  'molda',
+  'cenarios',
+  'pensa',
+  'sonora',
+]
 
 /** Do Arquiteto em diante, uma frase conta o que está acontecendo. */
 function fraseDoJovem(momento: MomentoDaEspera): string | null {
@@ -156,11 +163,8 @@ function EsperaNoLugar({
   const figura = useFiguraDaEspera(momento, capa)
   const faixa = usePlatformBand()
   const ferramenta =
-    galeria &&
-    faixa &&
-    lugar === 'tela' &&
-    (momento === 'pinta' || momento === 'estudio' || momento === 'molda' || momento === 'pensa')
-      ? momento
+    galeria && faixa && lugar === 'tela' && momento in ASSUNTO
+      ? (momento as keyof typeof ASSUNTO)
       : null
   if (ferramenta && !demorando) {
     const { icone, cor } = ASSUNTO[ferramenta]

@@ -1,106 +1,99 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import {
   Cartao,
-  Ladrilho,
   Recolhivel,
-  Selo,
   TituloDaParte,
   VerMais,
 } from '@sistemazero/member-shell/components/kids'
-import {
-  groupDrawersByFamily,
-  type StudioDrawer,
-} from '@sistemazero/member-shell/server/studio-unlocks'
 import Link from 'next/link'
-import { iconeDaGaveta, nomeDaGaveta } from '@/lib/gaveta-visual'
+import type { CSSProperties } from 'react'
+import type { ExtensaoDoPerfil } from '@/server/meus-blocos'
 import { ToolArt } from '../tool-art'
 
-const gavetas = (n: number) => (n === 1 ? '1 gaveta' : `${n} gavetas`)
 const blocos = (n: number) => (n === 1 ? '1 bloco' : `${n} blocos`)
 
 interface Props {
-  gavetas: readonly StudioDrawer[]
-  /** O Estúdio livre está aberto para esta pessoa: só então há o caminho para ele. */
+  faixa: AgeBand
+  grupos: readonly ExtensaoDoPerfil[]
   abreOEstudio: boolean
 }
 
-const AbrirOEstudio = () => (
-  <VerMais como={Link} href="/estudio" prefetch={false}>
-    Abrir o Estúdio
-  </VerMais>
-)
+function resumo(grupos: readonly ExtensaoDoPerfil[]) {
+  const extensoes = grupos.filter((g) => g.id !== 'nucleo')
+  const total = blocos(grupos.reduce((soma, grupo) => soma + grupo.total, 0))
+  // O núcleo do Estúdio não é uma extensão.
+  if (extensoes.length !== grupos.length) return total
+  return `${total} em ${extensoes.length === 1 ? '1 extensão' : `${extensoes.length} extensões`}`
+}
 
-/**
- * As gavetas de blocos que a pessoa conquistou nos cursos, por família: nomes de gaveta se repetem
- * entre famílias ("Som" existe em quatro), então soltas elas não se distinguem. Sem nenhuma, a parte
- * não aparece.
- */
-export function MinhasFerramentas({ gavetas: lista, abreOEstudio }: Props) {
-  if (!lista.length) return null
-  const total = lista.reduce((soma, gaveta) => soma + gaveta.count, 0)
+/** Consulta sem demonstração. O bloco é informativo e não recebe foco nem inicia uma ação. */
+export function MeusBlocos({ faixa, grupos, abreOEstudio }: Props) {
+  if (!grupos.length) return null
+  const contar = faixa !== 'faisca'
+  const ouvir = faixa === 'faisca' || faixa === 'explorador'
   return (
-    <Cartao como="section" aria-labelledby="minhas-ferramentas" className="kz-ferramentas">
+    <Cartao como="section" aria-labelledby="meus-blocos" className="kz-ferramentas">
       <div className="kz-ferramentas__alto">
-        <ToolArt tool="estudio-completo" className="size-16" />
+        <ToolArt tool="estudio-completo" />
         <div>
-          <h2 id="minhas-ferramentas" className="kz-secao">
-            Minhas ferramentas
-          </h2>
-          <p className="kz-apoio">
-            Você conquistou {gavetas(lista.length)} com {blocos(total)} no seu Estúdio.
-          </p>
+          {ouvir ? (
+            <TituloDaParte
+              id="meus-blocos"
+              ouvir={['Meus blocos', 'Aqui estão os blocos que você já pode usar no Estúdio.']}
+            >
+              Meus blocos
+            </TituloDaParte>
+          ) : (
+            <h2 id="meus-blocos" className="kz-secao">
+              Meus blocos
+            </h2>
+          )}
+          {contar ? <p className="kz-apoio">{resumo(grupos)}</p> : null}
         </div>
-        {abreOEstudio ? <AbrirOEstudio /> : null}
+        {abreOEstudio ? (
+          <VerMais como={Link} href="/estudio" prefetch={false}>
+            Abrir o Estúdio
+          </VerMais>
+        ) : null}
       </div>
-      <ul>
-        {groupDrawersByFamily(lista).map((familia, i) => (
-          <li key={familia.family}>
-            {/* A mais cheia já vem aberta. */}
+      <ul className="kz-extensoes">
+        {grupos.map((grupo, i) => (
+          <li key={grupo.id}>
             <Recolhivel
-              titulo={nomeDaGaveta(familia.family)}
-              conta={`${gavetas(familia.drawerCount)}, ${blocos(familia.blockCount)}`}
+              titulo={grupo.nome}
+              emLinha
+              conta={contar ? blocos(grupo.total) : null}
               aberto={i === 0}
             >
-              <ul>
-                {familia.drawers.map((gaveta) => (
-                  <li key={gaveta.key}>
-                    {nomeDaGaveta(gaveta.label)}
-                    <Selo tipo="lembrete">{gaveta.count}</Selo>
-                  </li>
-                ))}
-              </ul>
+              {grupo.gavetas.map((gaveta) => (
+                <div
+                  key={gaveta.nome}
+                  className="kz-gaveta"
+                  style={{ '--cor-bloco': gaveta.cor } as CSSProperties}
+                >
+                  <h3>{gaveta.nome}</h3>
+                  <ul>
+                    {gaveta.blocos.map(({ type, nome, figura, icone: Icone }) => (
+                      <li key={type}>
+                        {figura ? (
+                          <span aria-hidden="true">
+                            <img src={figura} alt="" width={34} height={34} loading="lazy" />
+                          </span>
+                        ) : Icone ? (
+                          <span aria-hidden="true">
+                            <Icone strokeWidth={2.5} />
+                          </span>
+                        ) : null}
+                        <b>{nome}</b>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </Recolhivel>
           </li>
         ))}
       </ul>
-    </Cartao>
-  )
-}
-
-/** Na Faísca: só o desenho de cada gaveta, sem contagem. */
-export function MinhasGavetas({ gavetas: lista, abreOEstudio }: Props) {
-  if (!lista.length) return null
-  return (
-    <Cartao como="section" aria-labelledby="minhas-gavetas" className="kz-ferramentas">
-      <div className="kz-ferramentas__alto">
-        <ToolArt tool="estudio-completo" className="size-16" />
-        <div>
-          <TituloDaParte
-            id="minhas-gavetas"
-            ouvir={['Minhas gavetas de blocos', 'São os blocos que você já ganhou nas aulas.']}
-          >
-            Minhas gavetas de blocos
-          </TituloDaParte>
-          <ul className="kz-ferramentas__gavetas">
-            {lista.map((gaveta) => (
-              <li key={gaveta.key}>
-                <Ladrilho icone={iconeDaGaveta(gaveta.label)} />
-                <span className="sr-only">{nomeDaGaveta(gaveta.label)}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        {abreOEstudio ? <AbrirOEstudio /> : null}
-      </div>
     </Cartao>
   )
 }

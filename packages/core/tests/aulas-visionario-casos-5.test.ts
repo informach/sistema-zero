@@ -287,7 +287,8 @@ const PASSO: Readonly<
   Record<string, Readonly<{ prever: string; previsao: number; caso: number; certa: number }>>
 > = {
   '20-1': {
-    prever: 'Ao menos uma cara em 2 moedas: a chance passa de 1/2?',
+    prever:
+      'Lançando duas moedas justas de forma independente, a chance de sair pelo menos uma cara passa de 1/2?',
     previsao: 0,
     caso: 1,
     certa: 2,
@@ -299,12 +300,17 @@ const PASSO: Readonly<
     certa: 0,
   },
   '21-1': {
-    prever: 'A regra fala de todo triângulo. Ela diz algo dos quadrados?',
+    prever: 'Uma regra descreve a textura de todos os triângulos. Ela determina a textura dos quadrados?',
     previsao: 1,
     caso: 2,
     certa: 0,
   },
-  '21-2': { prever: 'Um cartão liso precisa ser quadrado?', previsao: 1, caso: 0, certa: 2 },
+  '21-2': {
+    prever: 'A única regra é que todo quadrado é liso. Um cartão liso precisa ser quadrado?',
+    previsao: 1,
+    caso: 0,
+    certa: 2,
+  },
   '22-1': {
     prever: 'Começando em 10, com +2 e −2, dá para chegar a 13?',
     previsao: 1,

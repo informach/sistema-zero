@@ -1,12 +1,12 @@
 # Aula 7 · Ligar tabelas, expressões e gráficos
 
-Achar a entrada em que duas funções afins têm a mesma saída pela tabela, pelo gráfico e pela equação ax + b = cx + d, explicar pela distância entre as saídas por que o empate é x = (d − b)/(a − c) quando a ≠ c, responder com a entrada (não com a saída) e dizer quando o empate cai num x inteiro e quando a tabela não basta para vê-lo. · Faça você: Em x = 0, f dá 1 e g dá 7. Avance x, um passo por vez. Previsão antes de começar: f começa em 1 e g em 7. Quando as saídas empatarem, vão passar de 10? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora f(x) = 2x + 4 e g(x) = x + 9. Avance x e ache o empate. · Plano do jogo: Avançar x · Achar o empate · Pela regra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (prova ou contraexemplo, que fecha a aula).
+Achar a entrada em que duas funções afins têm a mesma saída pela tabela, pelo gráfico e pela equação ax + b = cx + d, explicar pela distância entre as saídas por que o empate é x = (d − b)/(a − c) quando a ≠ c, responder com a entrada (não com a saída) e dizer quando o empate cai num x inteiro e quando a tabela não basta para vê-lo. · Faça você: Em x = 0, f dá 1 e g dá 7. Avance x, um passo por vez. Previsão antes de começar: Com f(x) = 2x + 1 e g(x) = x + 7, o valor comum das duas funções no ponto de encontro passa de 10? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora f(x) = 2x + 4 e g(x) = x + 9. Avance x e ache o empate. · Plano do jogo: Avançar x · Achar o empate · Pela regra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (prova ou contraexemplo, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/07-funcoes.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-7-ideia · Dois aplicativos, um empate
 
-Duração estimada: 117 s (pela fala, com as pausas) · Elenco: Helena, Debinha Visionário · Cenário: `quarto-da-debinha-visionario` · Figurino: Helena `helena-aula`, Debinha Visionário `debinha-visionario`
+Duração estimada: 115 s (pela fala, com as pausas) · Elenco: Helena, Debinha Visionário · Cenário: `quarto-da-debinha-visionario` · Figurino: Helena `helena-aula`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Duração estimada: 117 s (pela fala, com as pausas) · Elenco: Helena, Debinha 
 
 ## Clipe video-7-ideia-1 · Onde a tabela termina
 
-Duração estimada: 114 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário, Zappy · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 116 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário, Zappy · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -50,7 +50,7 @@ Duração estimada: 114 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 
 ## Clipe video-7-conferir · Prova ou contraexemplo: a poupança que sempre ganha
 
-Duração estimada: 102 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 99 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

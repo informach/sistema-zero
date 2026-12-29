@@ -1,0 +1,347 @@
+{
+  "aula": 64,
+  "titulo": "Equações funcionais: escolhas que revelam a regra",
+  "manifesto": "cursos/matematica-olimpica/64-funcoes-funcionais.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No escritório de contabilidade, a Débora repara que o sistema cobra a taxa de dois lotes de notas juntos somando a taxa de cada lote. Um lote sozinho paga sete reais. [confident, clear, unhurried voice] Se faz tempo que você não vê função: f de x é a saída quando a entrada é x, aqui a taxa de x lotes. A regra do sistema se escreve f de x mais y igual a f de x mais f de y, e f de um é sete. [engaging, energetic, conversational voice] A Débora fez uma tabela e escolheu entradas que ela já tinha: com x e y iguais a um, sai f de dois, sete mais sete, catorze. Com x igual a dois e y igual a um, sai f de três, catorze mais sete, vinte e um. [curious] E se ela escolher x igual a zero e y igual a um, o que a tabela ganha? [short pause] [thoughtful] Só f de zero, que é zero, porque f de zero mais um é f de zero mais f de um. É verdade, mas não aproxima de nenhum valor novo. A escolha que revela usa saídas que a tabela já tem. Repetindo, cada passo soma f de um mais uma vez. Por isso f de n é n vezes f de um, para n inteiro positivo: f de seis é seis vezes sete, quarenta e dois. Nas frações também vale: f de meio é metade de f de um. Para todos os reais, falta uma condição, como ser contínua. [upbeat, encouraging voice] Explique do seu jeito por que f de n é n vezes f de um, e para quais entradas isso está garantido. [short pause] Escolha entradas que revelem a regra.",
+      "cena": {
+        "clipe": "video-64-ideia",
+        "aula": 64,
+        "titulo": "Escolhas que revelam a regra",
+        "duracaoEstimadaS": 120,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debora": "debora-trabalho"
+        },
+        "cenario": "escritorio-da-debora",
+        "objetos": [
+          "tabela-de-lotes",
+          "formula-com-legenda"
+        ],
+        "planos": [
+          {
+            "ancora": "No escritório de contabilidade, a Débora repara que o sistema cobra a taxa de dois lotes de notas juntos somando a taxa de cada lote.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Se faz tempo que você não vê função: f de x é a saída quando a entrada é x, aqui a taxa de x lotes.",
+            "plano": "detalhe",
+            "alvo": "formula-com-legenda"
+          },
+          {
+            "ancora": "Explique do seu jeito por que f de n é n vezes f de um, e para quais entradas isso está garantido.",
+            "plano": "conjunto",
+            "alvo": "formula-com-legenda"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No escritório de contabilidade, a Débora repara que o sistema cobra a taxa de dois lotes de notas juntos somando a taxa de cada lote.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Escritório da Débora; no monitor, o relatório: “taxa de 2 lotes = taxa de 1 + taxa de 1”, “1 lote: R$ 7”. Débora à mesa; Helena à esquerda."
+          },
+          {
+            "ancora": "No escritório de contabilidade, a Débora repara que o sistema cobra a taxa de dois lotes de notas juntos somando a taxa de cada lote.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No escritório de contabilidade, a Débora repara que o sistema cobra a taxa de dois lotes de notas juntos somando a taxa de cada lote.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Se faz tempo que você não vê função: f de x é a saída quando a entrada é x, aqui a taxa de x lotes.",
+            "alvo": "formula-com-legenda",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: f(x + y) = f(x) + f(y); f(1) = 7; a legenda: x, y = número de lotes, inteiros; f(x) = a taxa de x lotes."
+          },
+          {
+            "ancora": "Se faz tempo que você não vê função: f de x é a saída quando a entrada é x, aqui a taxa de x lotes.",
+            "alvo": "debora",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "A Débora fez uma tabela e escolheu entradas que ela já tinha: com x e y iguais a um, sai f de dois, sete mais sete, catorze.",
+            "alvo": "tabela-de-lotes",
+            "mecanismo": "contar",
+            "detalhe": "A tabela n = 0 a 6 com f(1) = 7; acendem, uma de cada vez, f(2) = 7 + 7 = 14 e f(3) = 14 + 7 = 21."
+          },
+          {
+            "ancora": "A Débora fez uma tabela e escolheu entradas que ela já tinha: com x e y iguais a um, sai f de dois, sete mais sete, catorze.",
+            "alvo": "debora",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "E se ela escolher x igual a zero e y igual a um, o que a tabela ganha?",
+            "alvo": "tabela-de-lotes",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os cartões x = 0 e y = 1 acendem; a coluna f(0) fica com um ponto de interrogação."
+          },
+          {
+            "ancora": "E se ela escolher x igual a zero e y igual a um, o que a tabela ganha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se ela escolher x igual a zero e y igual a um, o que a tabela ganha?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Só f de zero, que é zero, porque f de zero mais um é f de zero mais f de um.",
+            "alvo": "tabela-de-lotes",
+            "mecanismo": "aparecer",
+            "detalhe": "f(0 + 1) = f(0) + f(1) ⇒ f(0) = 0; a coluna f(0) ganha 0 em cinza."
+          },
+          {
+            "ancora": "Só f de zero, que é zero, porque f de zero mais um é f de zero mais f de um.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Repetindo, cada passo soma f de um mais uma vez.",
+            "alvo": "formula-com-legenda",
+            "mecanismo": "aparecer",
+            "detalhe": "f(n) = f(n − 1) + f(1) = … = n · f(1); f(6) = 6 × 7 = 42; a legenda: n inteiro positivo; ao lado, f(½) + f(½) = f(1) ⇒ f(½) = 3,5; para todos os reais, falta uma hipótese."
+          },
+          {
+            "ancora": "Explique do seu jeito por que f de n é n vezes f de um, e para quais entradas isso está garantido.",
+            "alvo": "formula-com-legenda",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao escritório com a tabela e a prova, paradas."
+          },
+          {
+            "ancora": "Explique do seu jeito por que f de n é n vezes f de um, e para quais entradas isso está garantido.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique do seu jeito por que f de n é n vezes f de um, e para quais entradas isso está garantido.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a tabela dos lotes com a regra e a prova de f(n) = n · f(1), paradas, enquanto quem assiste explica para quais entradas ela está garantida"
+      },
+      "bloco": "video-64-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na mesa de estudo, o André e a Débora treinam para o vestibular: a mesma regra da soma, f de um igual a três, e a pergunta é f de oito. [confident, clear, unhurried voice] O André somou um de cada vez, de f de dois até f de oito: sete escolhas. [engaging, energetic, conversational voice] A Débora dobrou: um mais um, dois mais dois, quatro mais quatro. Três escolhas. [curious] Os dois chegaram a vinte e quatro. O que cada método mostra que o outro não mostra? [short pause] [pleased, lively voice] O passo a passo do André mostra a tabela inteira. O dobro da Débora chega longe com poucas escolhas: escreva o alvo como soma de entradas que a tabela já tem. [thoughtful] No quadro de decisão, um frete de quinze reais fixos mais quatro por quilômetro. O frete de dois quilômetros mais o de três dá o de cinco? Os caminhos: somar os dois fretes; separar a taxa e somar só os quilômetros; ou trocar de transportadora. [curious] Qual caminho dá o frete de cinco quilômetros? [short pause] [pleased, lively voice] Separar a taxa: quinze mais vinte, trinta e cinco reais. Somar os fretes cobra a taxa duas vezes: a regra da soma só vale para a parte que cresce com os quilômetros. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: primeiro, escolher x e y; depois, registrar o novo; e, por fim, chegar a f de cinco. [engaging, energetic, conversational voice] No jogo, f de um é dezoito, e o alvo é f de cinco. [curious] Faça a sua aposta: f de cinco é dezoito mais quatro, cinco vezes dezoito, ou não dá para saber? [short pause] [upbeat, encouraging voice] Experimente e revise sua previsão.",
+      "cena": {
+        "clipe": "video-64-aplicar",
+        "aula": 64,
+        "titulo": "Somar um de cada vez ou dobrar",
+        "duracaoEstimadaS": 117,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "mesa-de-estudo",
+        "objetos": [
+          "caderno",
+          "tabela-de-valores",
+          "quadro-de-decisao",
+          "cartao-do-plano",
+          "cartao-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "Na mesa de estudo, o André e a Débora treinam para o vestibular: a mesma regra da soma, f de um igual a três, e a pergunta é f de oito.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O André somou um de cada vez, de f de dois até f de oito: sete escolhas.",
+            "plano": "comparacao",
+            "alvo": "metodo-do-andre"
+          },
+          {
+            "ancora": "No quadro de decisão, um frete de quinze reais fixos mais quatro por quilômetro.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-decisao"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "No jogo, f de um é dezoito, e o alvo é f de cinco.",
+            "plano": "conjunto",
+            "alvo": "tabela-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na mesa de estudo, o André e a Débora treinam para o vestibular: a mesma regra da soma, f de um igual a três, e a pergunta é f de oito.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Mesa de estudo; no caderno: f(x + y) = f(x) + f(y), f(1) = 3, f(8) = ?. André e Débora sentados; Helena à esquerda."
+          },
+          {
+            "ancora": "Na mesa de estudo, o André e a Débora treinam para o vestibular: a mesma regra da soma, f de um igual a três, e a pergunta é f de oito.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na mesa de estudo, o André e a Débora treinam para o vestibular: a mesma regra da soma, f de um igual a três, e a pergunta é f de oito.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na mesa de estudo, o André e a Débora treinam para o vestibular: a mesma regra da soma, f de um igual a três, e a pergunta é f de oito.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O André somou um de cada vez, de f de dois até f de oito: sete escolhas.",
+            "alvo": "metodo-do-andre",
+            "mecanismo": "contar",
+            "detalhe": "Metade esquerda: a cadeia 1 + 1, 2 + 1, 3 + 1, … , 7 + 1, com a tabela enchendo até f(8) = 24."
+          },
+          {
+            "ancora": "A Débora dobrou: um mais um, dois mais dois, quatro mais quatro.",
+            "alvo": "metodo-da-debora",
+            "mecanismo": "trajeto",
+            "detalhe": "Metade direita, o mesmo f(1) = 3 de partida: 1 + 1 → f(2) = 6; 2 + 2 → f(4) = 12; 4 + 4 → f(8) = 24."
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O passo a passo do André mostra a tabela inteira.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo do André, o rótulo “Mostra a tabela inteira”; embaixo da Débora, “Poucas escolhas, qualquer alvo”."
+          },
+          {
+            "ancora": "No quadro de decisão, um frete de quinze reais fixos mais quatro por quilômetro.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de decisão. Situação: “Frete = R$ 15 fixos + R$ 4 por km.” Caminhos: “Somar os fretes de 2 km e de 3 km”; “Separar a taxa e somar só os km”; “Trocar de transportadora”. Razão: vazia."
+          },
+          {
+            "ancora": "No quadro de decisão, um frete de quinze reais fixos mais quatro por quilômetro.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "No quadro de decisão, um frete de quinze reais fixos mais quatro por quilômetro.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Qual caminho dá o frete de cinco quilômetros?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três caminhos pulsam, um de cada vez."
+          },
+          {
+            "ancora": "Qual caminho dá o frete de cinco quilômetros?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho dá o frete de cinco quilômetros?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Qual caminho dá o frete de cinco quilômetros?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Separar a taxa: quinze mais vinte, trinta e cinco reais.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Razão: 15 + 5 × 4 = 35; a soma dos dois fretes com as duas taxas de 15 destacadas, riscada."
+          },
+          {
+            "ancora": "Separar a taxa: quinze mais vinte, trinta e cinco reais.",
+            "alvo": "debora",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 64; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Escolher x e y”, “Registrar o novo”, “Chegar a f(5)”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No jogo, f de um é dezoito, e o alvo é f de cinco.",
+            "alvo": "tabela-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a tabela n = 0 a 5 só com f(1) = 18, o alvo f(5) marcado e os cartões de entrada 0 a 4."
+          },
+          {
+            "ancora": "No jogo, f de um é dezoito, e o alvo é f de cinco.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Faça a sua aposta: f de cinco é dezoito mais quatro, cinco vezes dezoito, ou não dá para saber?",
+            "alvo": "tabela-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum cartão sai do lugar."
+          },
+          {
+            "ancora": "Faça a sua aposta: f de cinco é dezoito mais quatro, cinco vezes dezoito, ou não dá para saber?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a tabela do jogo só com f(1) e o cartão do plano ao lado, parados: a aposta fica com quem assiste"
+      },
+      "bloco": "video-64-aplicar"
+    }
+  ]
+}

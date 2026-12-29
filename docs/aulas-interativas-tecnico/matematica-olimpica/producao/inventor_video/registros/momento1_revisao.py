@@ -9,7 +9,7 @@ p = RAIZ / 'packages/core/src/activity-games/explorador/nr2-aulas.ts'
 L = p.read_text(encoding='utf-8').split('\n')
 C = {}
 C[14] = ("  // I14 · A tabela dos pares (base C09). Caso do Inventor: 5 × 4 − 1 = 19; verificação 4 × 4 − 1 = 15.", r"""      {
-        pergunta: '5 símbolos e 4 molduras: há mais de 9 pares?',
+        pergunta: 'Com 5 símbolos, 4 molduras e um par proibido, há mais de 9 pares possíveis?',
         opcoes: ['Mais de 9', 'Até 9'],
         certo: 0,
       },
@@ -117,7 +117,7 @@ C[19] = ("  // I19 · O código dos símbolos (base C17). Caso do Inventor: duas
         },
       },""")
 C[22] = ("  // I22 · Os dois aros (base C16). Caso do Inventor: 26, 18, 6 → 38; verificação 15, 12, 5 → 22.", r"""      {
-        pergunta: 'Quem usa pelo menos um: dá 26 + 18 = 44?',
+        pergunta: '26 usam A, 18 usam B e 6 usam ambos. Há 44 pessoas diferentes?',
         opcoes: ['Dá 44', 'Dá menos'],
         certo: 1,
       },
@@ -163,13 +163,13 @@ C[31] = ("  // I31 · A linha do tempo (base C23). Caso do Inventor: 8h30 + 150 
         certo: 0,
       },
       {
-        pergunta: 'Por que 120?',
+        pergunta: 'Por que passam 120 minutos das 9h?',
         certo: 0,
         cartoes: [
           ['Dos 150 minutos, 30 ficam antes das 9h: 150 − 30.', ''],
           [
-            'Porque o ensaio acaba às 11h.',
-            '11h é a hora do fim. A pergunta é quantos minutos passam das 9h.',
+            'Porque o ensaio começa às 9h e dura 2 horas.',
+            'O ensaio começa às 8h30. Que parte dos 150 minutos já passou às 9h?',
           ],
           ['Porque 150 − 60 = 90.', 'Antes das 9h faltam 30, não 60.'],
         ],

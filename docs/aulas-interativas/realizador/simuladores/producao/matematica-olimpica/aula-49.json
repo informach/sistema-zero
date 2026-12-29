@@ -1,0 +1,375 @@
+{
+  "aula": 49,
+  "titulo": "Escolher e conferir as quatro operações",
+  "manifesto": "cursos/matematica-olimpica/49-operacoes.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Um cliente da loja precisa de cento e trinta e quatro telhas, e o André só vende telha em pacotes fechados de vinte e quatro. [engaging, energetic, conversational voice] Se faz tempo que você não divide com resto: dividir cento e trinta e quatro por vinte e quatro é perguntar quantos grupos de vinte e quatro cabem em cento e trinta e quatro, e quanto sobra. [confident, clear, unhurried voice] Em símbolos, a é igual a d vezes q mais r: a é o total, d o tamanho do pacote, q os pacotes cheios e r o resto. Aqui, cento e trinta e quatro é vinte e quatro vezes cinco, mais catorze. [thoughtful] O resto é sempre menor que o tamanho do pacote: se sobrassem vinte e quatro ou mais, caberia outro pacote cheio. [curious] Quantos pacotes o André separa para o cliente? [short pause] [reassuring, encouraging voice] Seis: as catorze telhas que faltam também precisam vir num pacote, mesmo que sobre telha no último. [thoughtful] No quadro de decisão, o cursinho do André vai levar cento e dez pessoas a um simulado em vans de quinze lugares. [engaging, energetic, conversational voice] Três caminhos: dividir e arredondar para o mais perto; dividir e dar uma van para o resto; ou dividir o preço da van por pessoa. [curious] Qual caminho dá as vans, e por quê? [short pause] [reassuring, encouraging voice] O segundo: sete vans levam cento e cinco, e as cinco pessoas que sobram também viajam. Arredondar para o mais perto deixaria cinco pessoas na calçada, e o preço por pessoa responde outra pergunta. [upbeat, encouraging voice] Identifique o que o resto significa nas telhas e nas vans. [short pause] O uso define o arredondamento.",
+      "cena": {
+        "clipe": "video-49-ideia",
+        "aula": 49,
+        "titulo": "As telhas em pacotes fechados",
+        "duracaoEstimadaS": 115,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "pilha-de-telhas",
+          "notacao-da-divisao",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "Um cliente da loja precisa de cento e trinta e quatro telhas, e o André só vende telha em pacotes fechados de vinte e quatro.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Se faz tempo que você não divide com resto: dividir cento e trinta e quatro por vinte e quatro é perguntar quantos grupos de vinte e quatro cabem em cento e trinta e quatro, e quanto sobra.",
+            "plano": "detalhe",
+            "alvo": "pilha-de-telhas"
+          },
+          {
+            "ancora": "No quadro de decisão, o cursinho do André vai levar cento e dez pessoas a um simulado em vans de quinze lugares.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          },
+          {
+            "ancora": "Identifique o que o resto significa nas telhas e nas vans.",
+            "plano": "conjunto",
+            "alvo": "notacao-da-divisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Um cliente da loja precisa de cento e trinta e quatro telhas, e o André só vende telha em pacotes fechados de vinte e quatro.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; no balcão, o pedido “134 telhas” e, ao lado, pacotes fechados com a etiqueta “24 telhas”. André atrás do balcão. Helena à esquerda."
+          },
+          {
+            "ancora": "Um cliente da loja precisa de cento e trinta e quatro telhas, e o André só vende telha em pacotes fechados de vinte e quatro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Um cliente da loja precisa de cento e trinta e quatro telhas, e o André só vende telha em pacotes fechados de vinte e quatro.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Se faz tempo que você não divide com resto: dividir cento e trinta e quatro por vinte e quatro é perguntar quantos grupos de vinte e quatro cabem em cento e trinta e quatro, e quanto sobra.",
+            "alvo": "pilha-de-telhas",
+            "mecanismo": "separar-juntar",
+            "detalhe": "As telhas em pilha formam grupos de 24, um de cada vez: cinco grupos cheios e uma pilha menor ao lado."
+          },
+          {
+            "ancora": "Em símbolos, a é igual a d vezes q mais r: a é o total, d o tamanho do pacote, q os pacotes cheios e r o resto.",
+            "alvo": "notacao-da-divisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo das pilhas: a = d · q + r, com “a: total”, “d: tamanho do pacote”, “q: pacotes cheios”, “r: resto” embaixo de cada letra; depois 134 = 24 · 5 + 14."
+          },
+          {
+            "ancora": "O resto é sempre menor que o tamanho do pacote: se sobrassem vinte e quatro ou mais, caberia outro pacote cheio.",
+            "alvo": "notacao-da-divisao",
+            "mecanismo": "comparar",
+            "detalhe": "Ao lado da escrita: “0 ≤ r < d”; a pilha de 14 ao lado de um pacote de 24, menor."
+          },
+          {
+            "ancora": "Quantos pacotes o André separa para o cliente?",
+            "alvo": "pilha-de-telhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; os cinco pacotes e a pilha de 14 parados."
+          },
+          {
+            "ancora": "Quantos pacotes o André separa para o cliente?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantos pacotes o André separa para o cliente?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Seis: as catorze telhas que faltam também precisam vir num pacote, mesmo que sobre telha no último.",
+            "alvo": "pilha-de-telhas",
+            "mecanismo": "mover",
+            "detalhe": "Um sexto pacote aparece ao lado dos cinco; a pilha de 14 entra nele."
+          },
+          {
+            "ancora": "No quadro de decisão, o cursinho do André vai levar cento e dez pessoas a um simulado em vans de quinze lugares.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão com as três áreas fixas; na área Situação: “110 pessoas, vans de 15 lugares. Quantas vans?”"
+          },
+          {
+            "ancora": "No quadro de decisão, o cursinho do André vai levar cento e dez pessoas a um simulado em vans de quinze lugares.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro de decisão, o cursinho do André vai levar cento e dez pessoas a um simulado em vans de quinze lugares.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: dividir e arredondar para o mais perto; dividir e dar uma van para o resto; ou dividir o preço da van por pessoa.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Caminhos, três cartões: “Dividir e arredondar”; “Dividir e uma van para o resto”; “Preço da van por pessoa”."
+          },
+          {
+            "ancora": "Qual caminho dá as vans, e por quê?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Razão, vazia, pulsa."
+          },
+          {
+            "ancora": "Qual caminho dá as vans, e por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho dá as vans, e por quê?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O segundo: sete vans levam cento e cinco, e as cinco pessoas que sobram também viajam.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Razão: “110 = 15 · 7 + 5: mais 1 van”; no primeiro cartão, “deixa 5 de fora”; no terceiro, “outra pergunta”."
+          },
+          {
+            "ancora": "O segundo: sete vans levam cento e cinco, e as cinco pessoas que sobram também viajam.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Identifique o que o resto significa nas telhas e nas vans.",
+            "alvo": "notacao-da-divisao",
+            "mecanismo": "contorno",
+            "detalhe": "Volta à escrita das telhas e ao quadro de decisão, parados."
+          },
+          {
+            "ancora": "Identifique o que o resto significa nas telhas e nas vans.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique o que o resto significa nas telhas e nas vans.",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a escrita da divisão das telhas e o quadro de decisão com as vans, parados, enquanto quem assiste diz o que o resto significa em cada caso"
+      },
+      "bloco": "video-49-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na mesa de estudo, a Débora tem trezentos e vinte reais da verba do escritório para comprar cadeiras dobráveis de quarenta e cinco reais cada uma. [confident, clear, unhurried voice] Deu sete vírgula um: arredondo para cima e compro oito cadeiras. [engaging, energetic, conversational voice] Na calculadora, trezentos e vinte dividido por quarenta e cinco dá sete vírgula um um um. Ela é rápida e mostra quantas cadeiras inteiras cabem: sete. O André escreveu com quociente e resto. Para conferir, multiplique e junte o resto: quarenta e cinco vezes sete dá trezentos e quinze, e sobram cinco reais. [curious] Aqui, a sobra pede mais uma cadeira ou fica como troco? [short pause] [thoughtful] Fica como troco: cinco reais não compram outra cadeira, e oito cadeiras custariam trezentos e sessenta. Nas telhas, o resto pedia mais um pacote; aqui, é troco. Quem decide é o que o resto significa. [pleased, lively voice] A calculadora dá a parte inteira, mas o zero vírgula um um um não é o troco em reais. A escrita do André dá o resto na unidade da conta, e a multiplicação de volta confere. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: encher caixas, ver a sobra e contar caixas. [engaging, energetic, conversational voice] Cinquenta e duas peças, e cabem seis em cada caixa. [curious] Antes de encher, aposte: cinquenta e duas peças em caixas de seis, bastam oito caixas? [short pause] [upbeat, encouraging voice] Experimente e revise sua previsão.",
+      "cena": {
+        "clipe": "video-49-aplicar",
+        "aula": 49,
+        "titulo": "A calculadora e o resto",
+        "duracaoEstimadaS": 98,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "mesa-de-estudo",
+        "objetos": [
+          "calculadora",
+          "notacao-da-divisao",
+          "cartao-do-plano",
+          "caixas-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "Na mesa de estudo, a Débora tem trezentos e vinte reais da verba do escritório para comprar cadeiras dobráveis de quarenta e cinco reais cada uma.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Deu sete vírgula um: arredondo para cima e compro oito cadeiras.",
+            "plano": "medio",
+            "alvo": "debora"
+          },
+          {
+            "ancora": "Na calculadora, trezentos e vinte dividido por quarenta e cinco dá sete vírgula um um um.",
+            "plano": "comparacao",
+            "alvo": "calculadora"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Cinquenta e duas peças, e cabem seis em cada caixa.",
+            "plano": "conjunto",
+            "alvo": "caixas-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na mesa de estudo, a Débora tem trezentos e vinte reais da verba do escritório para comprar cadeiras dobráveis de quarenta e cinco reais cada uma.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Mesa de estudo à noite; no notebook, o pedido: “Verba R$ 320” e “Cadeira R$ 45”. Débora com a calculadora, André ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "Na mesa de estudo, a Débora tem trezentos e vinte reais da verba do escritório para comprar cadeiras dobráveis de quarenta e cinco reais cada uma.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na mesa de estudo, a Débora tem trezentos e vinte reais da verba do escritório para comprar cadeiras dobráveis de quarenta e cinco reais cada uma.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na mesa de estudo, a Débora tem trezentos e vinte reais da verba do escritório para comprar cadeiras dobráveis de quarenta e cinco reais cada uma.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Deu sete vírgula um: arredondo para cima e compro oito cadeiras.",
+            "alvo": "debora",
+            "mecanismo": "aparecer",
+            "detalhe": "Débora mostra a calculadora com “7,111…”; nada mais se mexe."
+          },
+          {
+            "ancora": "Deu sete vírgula um: arredondo para cima e compro oito cadeiras.",
+            "alvo": "debora",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Deu sete vírgula um: arredondo para cima e compro oito cadeiras.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Deu sete vírgula um: arredondo para cima e compro oito cadeiras.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na calculadora, trezentos e vinte dividido por quarenta e cinco dá sete vírgula um um um.",
+            "alvo": "calculadora",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a calculadora: 320 ÷ 45 = 7,111…, com “7 inteiras” embaixo."
+          },
+          {
+            "ancora": "O André escreveu com quociente e resto.",
+            "alvo": "notacao-da-divisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: 320 = 45 · 7 + 5, com “resto: R$ 5” embaixo; depois 45 · 7 + 5 = 320 com um visto."
+          },
+          {
+            "ancora": "Aqui, a sobra pede mais uma cadeira ou fica como troco?",
+            "alvo": "duas-estrategias",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; ao lado, uma cadeira a mais com um ponto de interrogação."
+          },
+          {
+            "ancora": "Aqui, a sobra pede mais uma cadeira ou fica como troco?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Aqui, a sobra pede mais uma cadeira ou fica como troco?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Aqui, a sobra pede mais uma cadeira ou fica como troco?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Fica como troco: cinco reais não compram outra cadeira, e oito cadeiras custariam trezentos e sessenta.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "A cadeira a mais some; embaixo, “8 · 45 = 360 > 320” e “resto = troco”."
+          },
+          {
+            "ancora": "A calculadora dá a parte inteira, mas o zero vírgula um um um não é o troco em reais.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "As duas metades lado a lado; embaixo da calculadora, “parte inteira”; embaixo da escrita, “resto em reais, e confere”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 49; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Encher caixas”, “Ver a sobra”, “Contar caixas”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Cinquenta e duas peças, e cabem seis em cada caixa.",
+            "alvo": "caixas-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o montinho de 52 peças e nove caixas vazias de 6 lugares."
+          },
+          {
+            "ancora": "Cinquenta e duas peças, e cabem seis em cada caixa.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de encher, aposte: cinquenta e duas peças em caixas de seis, bastam oito caixas?",
+            "alvo": "caixas-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma peça sai do montinho."
+          },
+          {
+            "ancora": "Antes de encher, aposte: cinquenta e duas peças em caixas de seis, bastam oito caixas?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "as caixas do jogo vazias, as cinquenta e duas peças no montinho e o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-49-aplicar"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-7.md). V
 
 ## Clipe computacao-visionario-a07-p01 · Só o que a finalidade pede
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `patio-da-escola`
+Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `patio-da-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Visionário, Debin
 
 ## Clipe computacao-visionario-a07-p02 · Uma vaga que pede demais
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Visionário, Zappy · Cenário: `quarto-do-dede`
+Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Visionário, Zappy · Cenário: `quarto-do-dede`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Visionário, Zappy
 | 2 | “é só mandar foto do documento e o código que chegou por SMS.” | detalhe | Dois pedidos aparecem na conversa, com ícones: um documento e um código de seis casas, todas escondidas. | Helena `apontar-d`; Dedé `pensar`, câmera parada na conversa | conversa | o pedido |
 | 3 | “Uma empresa precisa desse código para contratar alguém?” | detalhe | A conversa parada com os dois pedidos; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | reconhecer o pedido indevido |
 | 4 | “Esse código é a chave da sua conta,” | detalhe | O código vira uma chave, e a chave encaixa numa porta com o ícone de conta; a mão do perfil sem rosto se estica para ela e para no ar. | Helena `apresentar` e `joinha-baixo`; Dedé `surpresa` | conversa | confirmar o aquecimento |
-| 5 | “O Zappy fica na dúvida.” | próximo | O Zappy aparece no canto da cena, longe do celular, coçando a cabeça. | Zappy `pensando`; Helena `repouso` | conversa | contraponto |
+| 5 | “E aí, Zappy?” | próximo | O Zappy aparece no canto da cena, longe do celular, coçando a cabeça. | Zappy `pensando`; Helena `repouso` | conversa | contraponto |
 | 6 | “E se a vaga for de verdade e eu perder a chance?” | próximo | O Zappy fala; a conversa e a chave continuam paradas. | Zappy `falando`; Dedé `pensar` | conversa | a pressa |
 | 7 | “O caminho é parar, não mandar nada,” | comparação | Três passos acendem em sequência, com ícones: a mão espalmada de parar, o site oficial da empresa num navegador genérico e um adulto em silhueta ao lado do Dedé. | Helena `contar-dedos`; Zappy `alivio` | conversa | a resposta segura |
 | 8 | “Por que mandar o print da conversa no grupo da turma pode piorar as coisas?” | comparação | Um print da conversa, com balões cinza, parado diante de um grupo de turma com muitas silhuetas; nada é enviado, e o Zappy sai pelo canto. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | pedir ajuda sem expor |

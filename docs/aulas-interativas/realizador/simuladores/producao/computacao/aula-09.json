@@ -1,0 +1,403 @@
+{
+  "aula": 9,
+  "titulo": "Conferir antes de divulgar",
+  "manifesto": "cursos/computacao/aula-9.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] No grupo da família chega uma mensagem em letras grandes: quem não fizer o recadastramento até segunda perde o benefício. Não tem data, não diz quem escreveu e já tem quinhentos compartilhamentos. [confident, clear, unhurried voice] Vou mandar no grupo da igreja também, melhor prevenir. [curious] Quinhentos compartilhamentos provam que a notícia é verdadeira? Pense e responda. [short pause] [pleased, lively voice] Não provam. Mostram só que muita gente repassou. [engaging, energetic, conversational voice] Conferir é procurar quem tem autoridade sobre o assunto: o site ou o aplicativo oficial do benefício, o telefone oficial, o posto de atendimento. E olhar quem publicou, quando e com base em quê. Enquanto nada confirma, a mensagem é só uma alegação. [thoughtful] Onde você procuraria primeiro, e por que lá? [short pause] [upbeat, encouraging voice] Antes de divulgar uma promessa, a oficina precisa saber de onde veio a informação.",
+      "cena": {
+        "clipe": "computacao-realizador-a09-p01",
+        "aula": 9,
+        "titulo": "Quem pode confirmar?",
+        "duracaoEstimadaS": 67,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "cenario": "cozinha-da-debora",
+        "objetos": [
+          "mensagem-do-beneficio",
+          "fontes-oficiais",
+          "anuncio-da-oficina"
+        ],
+        "planos": [
+          {
+            "ancora": "No grupo da família chega uma mensagem em letras grandes:",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Não tem data,",
+            "plano": "detalhe",
+            "alvo": "mensagem-do-beneficio"
+          },
+          {
+            "ancora": "Vou mandar no grupo da igreja também, melhor prevenir.",
+            "plano": "proximo",
+            "alvo": "debora"
+          },
+          {
+            "ancora": "Quinhentos compartilhamentos provam que a notícia é verdadeira?",
+            "plano": "detalhe",
+            "alvo": "mensagem-do-beneficio"
+          },
+          {
+            "ancora": "Não provam.",
+            "plano": "detalhe",
+            "alvo": "mensagem-do-beneficio"
+          },
+          {
+            "ancora": "procurar quem tem autoridade sobre o assunto:",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "quem publicou, quando e com base em quê.",
+            "plano": "detalhe",
+            "alvo": "mensagem-do-beneficio"
+          },
+          {
+            "ancora": "a mensagem é só uma alegação.",
+            "plano": "detalhe",
+            "alvo": "mensagem-do-beneficio"
+          },
+          {
+            "ancora": "Onde você procuraria primeiro, e por que lá?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Antes de divulgar uma promessa, a oficina precisa saber de onde veio a informação.",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No grupo da família chega uma mensagem em letras grandes:",
+            "alvo": "mensagem-do-beneficio",
+            "mecanismo": "aparecer",
+            "detalhe": "A Débora na cozinha, com o celular; na tela, uma imagem com letras grandes e um sinal de alerta, sem texto legível, e um contador de compartilhamentos"
+          },
+          {
+            "ancora": "No grupo da família chega uma mensagem em letras grandes:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No grupo da família chega uma mensagem em letras grandes:",
+            "alvo": "debora",
+            "pose": "surpresa",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Não tem data,",
+            "alvo": "mensagem-do-beneficio",
+            "mecanismo": "contar",
+            "detalhe": "Três lugares vazios acendem embaixo da imagem, um de cada vez: data, autor e fonte, todos em branco"
+          },
+          {
+            "ancora": "Não tem data,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Vou mandar no grupo da igreja também, melhor prevenir.",
+            "alvo": "debora",
+            "pose": "falando",
+            "expressao": "satisfeita",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Quinhentos compartilhamentos provam que a notícia é verdadeira? Pense e responda.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Não provam.",
+            "alvo": "mensagem-do-beneficio",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O contador fica esmaecido, com textura de rascunho; os três lugares vazios continuam vazios"
+          },
+          {
+            "ancora": "Não provam.",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Não provam.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "procurar quem tem autoridade sobre o assunto:",
+            "alvo": "fontes-oficiais",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado da mensagem, três ícones de fonte oficial entram um por um: um site com selo, um telefone com selo e um balcão de atendimento"
+          },
+          {
+            "ancora": "procurar quem tem autoridade sobre o assunto:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "quem publicou, quando e com base em quê.",
+            "alvo": "mensagem-do-beneficio",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Um contorno passa pelos três lugares vazios: autor, data e fonte"
+          },
+          {
+            "ancora": "quem publicou, quando e com base em quê.",
+            "alvo": "helena",
+            "pose": "apontar-e",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "a mensagem é só uma alegação.",
+            "alvo": "mensagem-do-beneficio",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A mensagem ganha um selo redondo com um ponto de interrogação, nem verdadeiro nem falso"
+          },
+          {
+            "ancora": "a mensagem é só uma alegação.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Onde você procuraria primeiro, e por que lá?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 7
+          },
+          {
+            "ancora": "Antes de divulgar uma promessa, a oficina precisa saber de onde veio a informação.",
+            "alvo": "anuncio-da-oficina",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, um anúncio de formação com um selo de certificado e comentários, o texto escondido"
+          },
+          {
+            "ancora": "Antes de divulgar uma promessa, a oficina precisa saber de onde veio a informação.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "o anúncio de formação com o selo de certificado e o texto escondido; Helena olha para quem assiste"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[engaging, energetic, conversational voice] A Débora pediu a um assistente de inteligência artificial um resumo da conta de luz, para o grupo da casa. O texto ficou claro e diz que a conta vence no dia 15. Na conta, é dia 10. [curious] Escreveu tão bem que deve estar certo, não? [engaging, energetic, conversational voice] Não necessariamente, Zappy. Um assistente desses gera o texto mais provável a partir de muitos exemplos, e escrever bem não garante acertar o dado. [interested, animated voice] Entre o resumo e a conta, qual é a fonte da data? Pense e responda. [short pause] [pleased, lively voice] A conta. O resumo ajuda a escrever; o dado se confere no documento. E quem lê merece saber como ele foi feito: com uma ferramenta, e conferido por quem. [thoughtful] Por que contar no grupo que o resumo teve ajuda de uma ferramenta? [short pause]\n\n[engaging, energetic, conversational voice] No navegador da aula, o mesmo aviso aparece em duas páginas. Ao ler como cada uma obteve a informação, descubro que houve um repasse. Vou procurar um registro independente antes de divulgar.\n\n[engaging, energetic, conversational voice] Um classificador separa registros por categoria. Um gerador de texto redige uma síntese e pode confundir previsão com entrega. Uma pessoa também pode errar. Vou conferir os dois textos na ficha de expedição. Depois dos dois casos, registre sua primeira tentativa e compare com a revisão.\n\n[upbeat, encouraging voice] Agora é a sua vez: decida o que dá para afirmar sobre o anúncio e, depois, corrija o aviso preparado com inteligência artificial.",
+      "cena": {
+        "clipe": "computacao-realizador-a09-p02",
+        "aula": 9,
+        "titulo": "Um texto bonito e errado",
+        "duracaoEstimadaS": 102,
+        "elenco": [
+          "helena",
+          "debora",
+          "zappy"
+        ],
+        "cenario": "cozinha-da-debora",
+        "objetos": [
+          "resumo-e-conta",
+          "assistente-de-ia",
+          "credito-do-resumo",
+          "anuncio-da-oficina",
+          "computador-rl-0-9-3",
+          "computador-rl-0-9-4"
+        ],
+        "planos": [
+          {
+            "ancora": "A Débora pediu a um assistente de inteligência artificial um resumo da conta de luz,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "diz que a conta vence no dia 15.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Escreveu tão bem que deve estar certo, não?",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Não necessariamente, Zappy.",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "gera o texto mais provável a partir de muitos exemplos,",
+            "plano": "detalhe",
+            "alvo": "assistente-de-ia"
+          },
+          {
+            "ancora": "qual é a fonte da data?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "A conta.",
+            "plano": "detalhe",
+            "alvo": "resumo-e-conta"
+          },
+          {
+            "ancora": "com uma ferramenta, e conferido por quem.",
+            "plano": "detalhe",
+            "alvo": "credito-do-resumo"
+          },
+          {
+            "ancora": "Por que contar no grupo que o resumo teve ajuda de uma ferramenta?",
+            "plano": "detalhe",
+            "alvo": "credito-do-resumo"
+          },
+          {
+            "alvo": "computador-rl-0-9-3",
+            "ancora": "No navegador da aula, o mesmo aviso aparece em duas páginas",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-rl-0-9-4",
+            "ancora": "Um classificador separa registros por categoria",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Débora pediu a um assistente de inteligência artificial um resumo da conta de luz,",
+            "alvo": "resumo-e-conta",
+            "mecanismo": "aparecer",
+            "detalhe": "A Débora na mesa, com a conta de luz em papel e o celular; na tela do celular, um balão de assistente com linhas regulares de texto, sem palavras legíveis"
+          },
+          {
+            "ancora": "A Débora pediu a um assistente de inteligência artificial um resumo da conta de luz,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Débora pediu a um assistente de inteligência artificial um resumo da conta de luz,",
+            "alvo": "debora",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "diz que a conta vence no dia 15.",
+            "alvo": "resumo-e-conta",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Lado a lado, na mesma altura: no balão do resumo, um calendário com o 15; na conta de papel, um calendário com o 10"
+          },
+          {
+            "ancora": "diz que a conta vence no dia 15.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Escreveu tão bem que deve estar certo, não?",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Não necessariamente, Zappy.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Não necessariamente, Zappy.",
+            "alvo": "zappy",
+            "pose": "pensando",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "gera o texto mais provável a partir de muitos exemplos,",
+            "alvo": "assistente-de-ia",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Um esquema simples: muitos textos pequenos entram numa caixa, e dela sai uma frase bem arrumada; um selo de conferido, apagado, fica do lado de fora"
+          },
+          {
+            "ancora": "gera o texto mais provável a partir de muitos exemplos,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "qual é a fonte da data? Pense e responda.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "A conta.",
+            "alvo": "resumo-e-conta",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A conta de papel ganha um contorno; o 15 do resumo fica esmaecido"
+          },
+          {
+            "ancora": "A conta.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "com uma ferramenta, e conferido por quem.",
+            "alvo": "credito-do-resumo",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo do resumo, uma linha curta com dois ícones: uma engrenagem e uma pessoa com uma lupa"
+          },
+          {
+            "ancora": "com uma ferramenta, e conferido por quem.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Por que contar no grupo que o resumo teve ajuda de uma ferramenta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 7
+          },
+          {
+            "alvo": "computador-rl-0-9-3",
+            "ancora": "No navegador da aula, o mesmo aviso aparece em duas páginas",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Navegador no computador do Realizador. Mostrar a busca local. Destacar autoria, origem e data de dois resultados antes de citar. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "alvo": "computador-rl-0-9-4",
+            "ancora": "Um classificador separa registros por categoria",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar Dois relatos e uma fonte. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "anuncio-da-oficina",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, o anúncio da formação e um aviso de vagas com o número escondido"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "o anúncio da formação e o aviso de vagas com o número escondido; Helena olha para quem assiste"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

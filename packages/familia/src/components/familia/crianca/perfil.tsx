@@ -76,8 +76,8 @@ export function PerfilAba({ pagina }: { pagina: CriancaPagina }) {
           ) : (
             <>
               <p className="text-[0.9rem] text-muted-foreground">
-                Você pode usar as ações que foram autorizadas para este perfil. Mudar o cadastro
-                pede a autorização para organizar as atividades e o cadastro.
+                Você pode consultar este perfil. Para editar os dados, peça ao responsável principal
+                a permissão de organizar atividades e cadastro.
               </p>
               <ul className="flex list-disc flex-col gap-1 pl-5 text-[0.9rem]">
                 {permissoes.lista.map((permissao) => (

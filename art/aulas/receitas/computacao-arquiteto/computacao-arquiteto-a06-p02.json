@@ -1,0 +1,346 @@
+{
+  "versao": 1,
+  "cenario": "aberta-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-arquiteto",
+      "x": 1576,
+      "y": 394,
+      "escala": 0.65
+    },
+    {
+      "id": "debinha-arquiteto",
+      "x": 1801,
+      "y": 438,
+      "escala": 0.62
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aberta-06-2-00",
+      "id": "aberta-06-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na gincana, o placar da sala fica numa planilha",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O Dedé abriu, leu 10",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-06-2-01",
+      "id": "aberta-06-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O Dedé abriu, leu 10",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-06-2-02",
+      "id": "aberta-06-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "também leu 10",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O Dedé gravou 13.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-06-2-03",
+      "id": "aberta-06-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O Dedé gravou 13.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a Debinha gravou 15,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-06-2-04",
+      "id": "aberta-06-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a Debinha gravou 15,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a ordem de ler e gravar muda o resultado;",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-06-2-05",
+      "id": "aberta-06-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a ordem de ler e gravar muda o resultado;",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quanto o placar deveria mostrar?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-06-2-06",
+      "id": "aberta-06-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quanto o placar deveria mostrar?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "18: 10, mais 3, mais 5.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-06-2-07",
+      "id": "aberta-06-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "18: 10, mais 3, mais 5.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por que a planilha não percebeu nada,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-06-2-08",
+      "id": "aberta-06-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Por que a planilha não percebeu nada,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Os dois partiram do mesmo dez.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-06-2-09",
+      "id": "aberta-06-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Os dois partiram do mesmo dez.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Como autora, preparo a retirada",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-06-2-10",
+      "id": "aberta-06-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Como autora, preparo a retirada",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "mudar só a ordem",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-06-2-11",
+      "id": "aberta-06-2-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "mudar só a ordem",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-06-2-12",
+      "id": "aberta-06-2-12",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aberta-06-2-01",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "O Dedé abriu, leu 10",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto",
+            "debinha-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quanto o placar deveria mostrar? Diga em voz alta.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que a planilha não percebeu nada, se cada conta estava certa?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A última gravação",
+      "ilustracao": "aberta-06-2-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

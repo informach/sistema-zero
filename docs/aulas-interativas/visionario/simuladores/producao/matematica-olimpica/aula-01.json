@@ -1,0 +1,635 @@
+{
+  "aula": 1,
+  "titulo": "Contar, comparar e transformar quantidades",
+  "manifesto": "cursos/matematica-olimpica/01-contar-e-comparar.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Oi, eu sou a Helena, e este é o curso Matemática para pensar longe, com a matemática das olimpíadas e do Ensino Médio. [curious] Pensar longe é testar até o caso que ninguém testou? [pleased, lively voice] Isso mesmo, Zappy! Você vai transformar casos numa conjectura, provar quando ela vale sempre e achar o caso que a derruba. [engaging, energetic, conversational voice] Em cada aula, primeiro você assiste, depois põe a ideia à prova no Faça você. [curious] Vamos começar? [upbeat, welcoming voice] O Dedé publicou no Estúdio um jogo: cada rodada sorteia três algarismos, e vale o maior número que der para montar. [thoughtful] A conjectura dele, tirada de vários testes: em ordem decrescente, da casa que vale mais para a que vale menos, sai sempre o maior. [curious] Alguns testes que deram certo bastam para dizer que vale sempre? [short pause] [confident, clear, unhurried voice] Não bastam. Escreva o número como cem vezes a mais dez vezes b mais c: a é o algarismo da centena, b, o da dezena, e c, o da unidade. Com mais casas, a casa de posição k vale dez elevado a k. Troque um algarismo x, na casa i, com um algarismo y, na casa j, sendo i maior que j: o número de antes menos o de depois dá x menos y, vezes dez elevado a i menos dez elevado a j. [pleased, lively voice] O segundo fator é sempre positivo. Então a troca só aumenta o número quando o algarismo maior sobe para a casa mais alta, e na ordem decrescente nenhuma troca melhora, com qualquer número de casas. [thoughtful] A mesma conta põe à prova outra afirmação: trocar dois algarismos de lugar sempre muda o número. [confident, clear, unhurried voice] Quarenta e sete vira setenta e quatro: confirma. Mas em quinhentos e cinquenta e dois, trocar os dois cincos deixa tudo igual. [curious] Que condição salva a afirmação? [short pause] [pleased, lively voice] A diferença só é zero quando x é igual a y. A condição: os algarismos trocados são diferentes. [upbeat, encouraging voice] Escolha três algarismos com um zero e diga ou escreva que troca leva o maior número ao segundo maior. [short pause]",
+      "cena": {
+        "clipe": "video-1-ideia",
+        "aula": 1,
+        "titulo": "Uma regra para quaisquer cartas",
+        "duracaoEstimadaS": 146,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario"
+        },
+        "cenario": "quarto-do-dede-visionario",
+        "objetos": [
+          "abertura-do-curso",
+          "jogo-de-cartas-do-dede",
+          "carta-de-algarismo",
+          "notacao-100a-10b-c",
+          "conta-da-troca",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "Oi, eu sou a Helena, e este é o curso Matemática para pensar longe, com a matemática das olimpíadas e do Ensino Médio.",
+            "plano": "medio",
+            "alvo": "abertura"
+          },
+          {
+            "ancora": "Vamos começar?",
+            "plano": "conjunto",
+            "alvo": "abertura",
+            "transicao": "iris"
+          },
+          {
+            "ancora": "A conjectura dele, tirada de vários testes: em ordem decrescente, da casa que vale mais para a que vale menos, sai sempre o maior.",
+            "plano": "detalhe",
+            "alvo": "testes"
+          },
+          {
+            "ancora": "Escolha três algarismos com um zero e diga ou escreva que troca leva o maior número ao segundo maior.",
+            "plano": "medio",
+            "alvo": "quadro-de-fronteira"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Oi, eu sou a Helena, e este é o curso Matemática para pensar longe, com a matemática das olimpíadas e do Ensino Médio.",
+            "alvo": "abertura",
+            "mecanismo": "aparecer",
+            "detalhe": "Fundo claro do curso; Helena de frente, com o título “Matemática para pensar longe” ao lado dela."
+          },
+          {
+            "ancora": "Oi, eu sou a Helena, e este é o curso Matemática para pensar longe, com a matemática das olimpíadas e do Ensino Médio.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Pensar longe é testar até o caso que ninguém testou?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Pensar longe é testar até o caso que ninguém testou?",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Isso mesmo, Zappy!",
+            "alvo": "abertura",
+            "mecanismo": "aparecer",
+            "detalhe": "Três desenhos aparecem um de cada vez, quando nomeados: uma pilha de casos que vira uma frase; uma prova em linhas com um visto; um quadro com uma afirmação riscada."
+          },
+          {
+            "ancora": "Isso mesmo, Zappy!",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Isso mesmo, Zappy!",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "Em cada aula, primeiro você assiste, depois põe a ideia à prova no Faça você.",
+            "alvo": "abertura",
+            "mecanismo": "aparecer",
+            "detalhe": "Os três desenhos ficam pequenos em fila; ao lado, um vídeo e, depois dele, a tela do Faça você."
+          },
+          {
+            "ancora": "Em cada aula, primeiro você assiste, depois põe a ideia à prova no Faça você.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Em cada aula, primeiro você assiste, depois põe a ideia à prova no Faça você.",
+            "alvo": "zappy",
+            "pose": "saudacao"
+          },
+          {
+            "ancora": "Vamos começar?",
+            "alvo": "abertura",
+            "mecanismo": "troca-estado",
+            "detalhe": "A abertura sai da tela; entra o quarto do Dedé."
+          },
+          {
+            "ancora": "Vamos começar?",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé publicou no Estúdio um jogo: cada rodada sorteia três algarismos, e vale o maior número que der para montar.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; ele sentado diante do notebook, com o jogo aberto no segundo monitor: três cartas viradas e o placar. Helena à esquerda."
+          },
+          {
+            "ancora": "O Dedé publicou no Estúdio um jogo: cada rodada sorteia três algarismos, e vale o maior número que der para montar.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé publicou no Estúdio um jogo: cada rodada sorteia três algarismos, e vale o maior número que der para montar.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A conjectura dele, tirada de vários testes: em ordem decrescente, da casa que vale mais para a que vale menos, sai sempre o maior.",
+            "alvo": "testes",
+            "mecanismo": "aparecer",
+            "detalhe": "No quadro branco pequeno, três testes: 5, 2, 7 → 752; 1, 9, 4 → 941; 3, 3, 8 → 833; embaixo, “conjectura: ordem decrescente”."
+          },
+          {
+            "ancora": "Alguns testes que deram certo bastam para dizer que vale sempre?",
+            "alvo": "testes",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três testes parados; um ponto de interrogação ao lado da conjectura."
+          },
+          {
+            "ancora": "Alguns testes que deram certo bastam para dizer que vale sempre?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Alguns testes que deram certo bastam para dizer que vale sempre?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Escreva o número como cem vezes a mais dez vezes b mais c: a é o algarismo da centena, b, o da dezena, e c, o da unidade.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo dos testes aparece N = 100a + 10b + c; sob cada letra, o nome escrito: “centena”, “dezena”, “unidade”."
+          },
+          {
+            "ancora": "Com mais casas, a casa de posição k vale dez elevado a k.",
+            "alvo": "notacao",
+            "mecanismo": "comparar",
+            "detalhe": "Ao lado: x·10ⁱ + y·10ʲ antes e y·10ⁱ + x·10ʲ depois; embaixo, a diferença (x − y)(10ⁱ − 10ʲ), com “i > j” escrito sob o segundo parêntese."
+          },
+          {
+            "ancora": "O segundo fator é sempre positivo.",
+            "alvo": "notacao",
+            "mecanismo": "contorno",
+            "detalhe": "O parêntese (10ⁱ − 10ʲ) ganha o rótulo “> 0”; a conjectura ganha contorno verde e vira “vale sempre”."
+          },
+          {
+            "ancora": "A mesma conta põe à prova outra afirmação: trocar dois algarismos de lugar sempre muda o número.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira aparece com as três áreas fixas; na área Afirmação: “Trocar dois algarismos de lugar sempre muda o número.”"
+          },
+          {
+            "ancora": "A mesma conta põe à prova outra afirmação: trocar dois algarismos de lugar sempre muda o número.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A mesma conta põe à prova outra afirmação: trocar dois algarismos de lugar sempre muda o número.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quarenta e sete vira setenta e quatro: confirma.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na área Casos: 47 → 74 com um visto; 552 → 552 com o par de 5 destacado e um X sobre a afirmação."
+          },
+          {
+            "ancora": "Que condição salva a afirmação?",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A área Condição vazia, tracejada."
+          },
+          {
+            "ancora": "Que condição salva a afirmação?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que condição salva a afirmação?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A diferença só é zero quando x é igual a y.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Condição: “x ≠ y”; o fator (x − y) da conta ganha contorno."
+          },
+          {
+            "ancora": "A diferença só é zero quando x é igual a y.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A diferença só é zero quando x é igual a y.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Escolha três algarismos com um zero e diga ou escreva que troca leva o maior número ao segundo maior.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Escolha três algarismos com um zero e diga ou escreva que troca leva o maior número ao segundo maior.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de fronteira com a afirmação, os casos 47 e 552, a condição x ≠ y e a conta (x − y)(10ⁱ − 10ʲ), parados, enquanto quem assiste escolhe três algarismos com um zero"
+      },
+      "bloco": "video-1-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na sala, a Debinha e o Dedé testam a carta especial da nova versão do jogo: ela aumenta em um uma das três cartas da rodada. [engaging, energetic, conversational voice] A rodada tinha dois, cinco e sete, e o maior era setecentos e cinquenta e dois. A carta especial transforma o sete em oito. O Dedé remonta tudo: oito, cinco e dois dão oitocentos e cinquenta e dois, cem a mais. A Debinha não remonta. O sete estava na centena, e cada unidade a mais na centena vale cem: se a vira a mais um, o número cresce cem. [curious] E se a carta especial transformar o dois em nove? A conta da Debinha ainda vale? [short pause] [reassuring, encouraging voice] Assim, não. O nove passa a ser o maior, e as três cartas mudam de casa. Remontando, o Dedé chega a novecentos e setenta e cinco. [pleased, lively voice] Remontar sempre funciona, mas não explica a mudança. A notação explica e prevê sem remontar, com uma condição: a ordem das cartas não pode mudar. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: maior na centena, depois a dezena e ler o número. [engaging, energetic, conversational voice] Os cartões são zero, seis e oito. [curious] Antes de montar, aposte: com zero, seis e oito, o maior número passa de oitocentos e cinquenta? [short pause] [upbeat, encouraging voice] Monte os números e teste sua previsão.",
+      "cena": {
+        "clipe": "video-1-ideia-1",
+        "aula": 1,
+        "titulo": "A carta que aumenta um",
+        "duracaoEstimadaS": 95,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-ensino-medio",
+        "objetos": [
+          "tela-do-jogo-projetada",
+          "carta-de-algarismo",
+          "notacao-100a-10b-c",
+          "cartao-do-plano",
+          "casas-e-cartoes"
+        ],
+        "planos": [
+          {
+            "ancora": "Na sala, a Debinha e o Dedé testam a carta especial da nova versão do jogo: ela aumenta em um uma das três cartas da rodada.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A rodada tinha dois, cinco e sete, e o maior era setecentos e cinquenta e dois.",
+            "plano": "detalhe",
+            "alvo": "tela-do-jogo"
+          },
+          {
+            "ancora": "O Dedé remonta tudo: oito, cinco e dois dão oitocentos e cinquenta e dois, cem a mais.",
+            "plano": "comparacao",
+            "alvo": "metodo-do-dede"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Os cartões são zero, seis e oito.",
+            "plano": "conjunto",
+            "alvo": "casas-e-cartoes"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na sala, a Debinha e o Dedé testam a carta especial da nova versão do jogo: ela aumenta em um uma das três cartas da rodada.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do Ensino Médio; Dedé e Debinha de uniforme, sentados lado a lado, com o jogo projetado no quadro. Helena à esquerda."
+          },
+          {
+            "ancora": "Na sala, a Debinha e o Dedé testam a carta especial da nova versão do jogo: ela aumenta em um uma das três cartas da rodada.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na sala, a Debinha e o Dedé testam a carta especial da nova versão do jogo: ela aumenta em um uma das três cartas da rodada.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na sala, a Debinha e o Dedé testam a carta especial da nova versão do jogo: ela aumenta em um uma das três cartas da rodada.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A rodada tinha dois, cinco e sete, e o maior era setecentos e cinquenta e dois.",
+            "alvo": "tela-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na tela projetada: as cartas 2, 5 e 7 e o número 752; o 7 brilha e vira 8."
+          },
+          {
+            "ancora": "O Dedé remonta tudo: oito, cinco e dois dão oitocentos e cinquenta e dois, cem a mais.",
+            "alvo": "metodo-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda do quadro, o método do Dedé: 8, 5, 2 → 852; embaixo, 852 − 752 = 100."
+          },
+          {
+            "ancora": "A Debinha não remonta.",
+            "alvo": "metodo-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: 100(a + 1) + 10b + c − (100a + 10b + c) = 100, com “a = 7” ao lado."
+          },
+          {
+            "ancora": "E se a carta especial transformar o dois em nove?",
+            "alvo": "tela-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; o 2 da tela pisca."
+          },
+          {
+            "ancora": "E se a carta especial transformar o dois em nove? A conta da Debinha ainda vale?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se a carta especial transformar o dois em nove?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se a carta especial transformar o dois em nove?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Assim, não.",
+            "alvo": "metodo-da-debinha",
+            "mecanismo": "troca-estado",
+            "detalhe": "O 2 vira 9; na esquerda, 9, 7, 5 → 975; na direita, a conta “+100” riscada, com a etiqueta “a ordem mudou”."
+          },
+          {
+            "ancora": "Remontar sempre funciona, mas não explica a mudança.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, o rótulo “Sempre funciona”; embaixo da direita, “Explica e prevê, se a ordem não muda”."
+          },
+          {
+            "ancora": "Remontar sempre funciona, mas não explica a mudança.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Remontar sempre funciona, mas não explica a mudança.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Remontar sempre funciona, mas não explica a mudança.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 1; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Maior na centena”, “Depois a dezena”, “Ler o número”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Os cartões são zero, seis e oito.",
+            "alvo": "casas-e-cartoes",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: três casas vazias e os cartões 6, 0 e 8 fora delas, aparecendo quando nomeados."
+          },
+          {
+            "ancora": "Os cartões são zero, seis e oito.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de montar, aposte: com zero, seis e oito, o maior número passa de oitocentos e cinquenta?",
+            "alvo": "casas-e-cartoes",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum cartão entra nas casas."
+          },
+          {
+            "ancora": "Antes de montar, aposte: com zero, seis e oito, o maior número passa de oitocentos e cinquenta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "três casas vazias e os cartões 6, 0 e 8 fora delas, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-1-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na eleição do grêmio, cada chapa escolhe o número da cédula. A regra da comissão: três cartões diferentes, e o número tem de ser par. [confident, clear, unhurried voice] Quero a cédula com o maior número par: vou de ordem decrescente. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: a ordem decrescente dá o maior número. Dois: com dois, cinco e oito, sai oitocentos e cinquenta e dois, par. Três: com dois, seis e quatro, sai seiscentos e quarenta e dois, par. Quatro: então a ordem decrescente sempre dá o maior número par. [curious] Procure três cartões que derrubam a linha quatro. [short pause] [reassuring, encouraging voice] Com três, cinco e oito, a ordem decrescente dá oitocentos e cinquenta e três, que é ímpar. O argumento usou, sem dizer, que o menor cartão é par: na ordem decrescente, é ele que fica na unidade. [confident, clear, unhurried voice] Se o menor cartão é ímpar e há algum par, o maior número par põe na unidade o menor cartão par e os outros em ordem decrescente: quinhentos e trinta e oito. [pleased, lively voice] O Dedé reescreveu a linha quatro: se o menor cartão é par, a ordem decrescente dá o maior número par. [upbeat, encouraging voice] Formule com suas palavras a regra para o maior número ímpar, com a condição que ela precisa. [short pause]",
+      "cena": {
+        "clipe": "video-1-conferir",
+        "aula": 1,
+        "titulo": "Prova ou contraexemplo: o maior número par",
+        "duracaoEstimadaS": 89,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "cedula-da-eleicao",
+          "carta-de-algarismo",
+          "prova-em-linhas",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "Na eleição do grêmio, cada chapa escolhe o número da cédula.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: se o menor cartão é par, a ordem decrescente dá o maior número par.",
+            "plano": "conjunto",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "Formule com suas palavras a regra para o maior número ímpar, com a condição que ela precisa.",
+            "plano": "medio",
+            "alvo": "prova-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na eleição do grêmio, cada chapa escolhe o número da cédula.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada de projeto com cartazes da eleição; Dedé com três cartões na mão; Debinha recortando a cédula de exemplo. Helena à esquerda."
+          },
+          {
+            "ancora": "Na eleição do grêmio, cada chapa escolhe o número da cédula.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na eleição do grêmio, cada chapa escolhe o número da cédula.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na eleição do grêmio, cada chapa escolhe o número da cédula.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quero a cédula com o maior número par: vou de ordem decrescente.",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Quero a cédula com o maior número par: vou de ordem decrescente.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Quero a cédula com o maior número par: vou de ordem decrescente.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele escreveu em linhas.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Prova em linhas numeradas, uma de cada vez: 1. “Decrescente dá o maior.” 2. “2, 5, 8 → 852, par.” 3. “2, 6, 4 → 642, par.” 4. “Logo, decrescente dá sempre o maior par.”"
+          },
+          {
+            "ancora": "Procure três cartões que derrubam a linha quatro.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Procure três cartões que derrubam a linha quatro.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Procure três cartões que derrubam a linha quatro.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Procure três cartões que derrubam a linha quatro.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Com três, cinco e oito, a ordem decrescente dá oitocentos e cinquenta e três, que é ímpar.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado da linha 4, os cartões 3, 5 e 8 formam 853 com um X; a unidade 3 ganha contorno e o rótulo “o menor cartão”."
+          },
+          {
+            "ancora": "Com três, cinco e oito, a ordem decrescente dá oitocentos e cinquenta e três, que é ímpar.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Com três, cinco e oito, a ordem decrescente dá oitocentos e cinquenta e três, que é ímpar.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Com três, cinco e oito, a ordem decrescente dá oitocentos e cinquenta e três, que é ímpar.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Se o menor cartão é ímpar e há algum par, o maior número par põe na unidade o menor cartão par e os outros em ordem decrescente: quinhentos e trinta e oito.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "mover",
+            "detalhe": "Embaixo, os cartões se reorganizam: 5 e 3 em ordem decrescente na frente, 8 na unidade: 538."
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: se o menor cartão é par, a ordem decrescente dá o maior número par.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Dedé risca a linha 4 e escreve “Se o menor cartão é par, decrescente dá o maior par.”; Debinha confere por cima do ombro."
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: se o menor cartão é par, a ordem decrescente dá o maior número par.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: se o menor cartão é par, a ordem decrescente dá o maior número par.",
+            "alvo": "dede-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha quatro: se o menor cartão é par, a ordem decrescente dá o maior número par.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Formule com suas palavras a regra para o maior número ímpar, com a condição que ela precisa.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Formule com suas palavras a regra para o maior número ímpar, com a condição que ela precisa.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Formule com suas palavras a regra para o maior número ímpar, com a condição que ela precisa.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a prova do Dedé com a linha quatro reescrita, os cartões 3, 5 e 8 e o 538 embaixo, enquanto quem assiste enuncia a regra do maior ímpar"
+      },
+      "bloco": "video-1-conferir"
+    }
+  ]
+}

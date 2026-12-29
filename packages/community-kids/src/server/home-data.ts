@@ -1,7 +1,7 @@
 import { listOwnCreationIndex } from './own-creation-index'
 import 'server-only'
-import type { CreativeTool } from '@sistemazero/core/creator-tools'
 import { cache } from 'react'
+import type { FerramentaDoCriar } from '@/lib/ferramentas-do-criar'
 import {
   type HomeCourseRead,
   readCreationArchive,
@@ -28,7 +28,10 @@ export const getHomeLearningData = cache((initialCollection: HomeCourseRead) =>
 )
 
 /** O Meu acervo do Construtor: as criações de todas as ferramentas numa lista só. */
-export function getCreationArchive(available: readonly CreativeTool[], plannerAvailable: boolean) {
+export function getCreationArchive(
+  available: readonly FerramentaDoCriar[],
+  plannerAvailable: boolean,
+) {
   return readCreationArchive({
     read: shell.gateway.gatewayFetchReadonly,
     cloudIndex: listOwnCreationIndex,

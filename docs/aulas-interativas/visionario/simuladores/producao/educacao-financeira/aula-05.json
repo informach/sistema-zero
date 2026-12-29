@@ -1,0 +1,285 @@
+{
+  "aula": 5,
+  "titulo": "O tempo e os juros",
+  "manifesto": "cursos/educacao-financeira/aula-5.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[curious] Dedé quer uma guitarra usada de mil reais, e o vendedor topou receber em três meses, com juros simples de vinte e quatro por cento ao ano. Dedé fez a conta rápida e se assustou. Vinte e quatro por cento de mil, duzentos e quarenta de juros! Será que é isso? [short pause]\n\n[confident, clear, unhurried voice] Não é, porque a taxa é ao ano e o prazo é de três meses: as duas precisam falar a mesma língua antes da conta. Juros são o aluguel do dinheiro. O valor emprestado é o capital, o aluguel são os juros, e capital mais juros é o montante. Nos juros simples, a base fica fixa: todo mês a conta volta ao capital do começo. Então vinte e quatro por cento ao ano viram dois por cento ao mês, a décima segunda parte. Dois por cento de mil são vinte reais por mês, e em três meses, sessenta. O montante é de mil e sessenta. Num gráfico, os saldos de cada mês ficam numa reta, porque todo mês soma o mesmo valor, como numa progressão aritmética.\n\n[curious] Agora um contrato de exemplo cobra juros simples de dezoito por cento ao ano sobre oitocentos reais, por oito meses, sem outros custos e com o ano de doze meses. Antes de converter a taxa, um palpite: os juros passam de cem reais? [short pause]",
+      "cena": {
+        "clipe": "olitef-visionario-fundamentos-a05-p01",
+        "aula": 5,
+        "duracaoEstimadaS": 103,
+        "elenco": [
+          "helena",
+          "dede-visionario"
+        ],
+        "cenario": "loja-guitarra",
+        "objetos": [
+          "guitarra",
+          "etiqueta-24-ano",
+          "regua-unidades",
+          "blocos-juros",
+          "reta-saldos",
+          "cartao-contrato"
+        ],
+        "planos": [
+          {
+            "ancora": "Dedé quer uma guitarra usada de mil reais",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Vinte e quatro por cento de mil, duzentos e quarenta de juros!",
+            "plano": "médio"
+          },
+          {
+            "ancora": "as duas precisam falar a mesma língua antes da conta",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "os saldos de cada mês ficam numa reta",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora um contrato de exemplo cobra juros simples de dezoito por cento ao ano sobre oitocentos reais",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Dedé quer uma guitarra usada de mil reais",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de instrumentos usados: Dedé olha a guitarra na parede, com a etiqueta 1.000; o vendedor, figurante, mostra uma proposta. Helena entra pela direita."
+          },
+          {
+            "ancora": "Dedé quer uma guitarra usada de mil reais",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Vinte e quatro por cento de mil, duzentos e quarenta de juros!",
+            "alvo": "cartao-contrato",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé fala, de olhos arregalados; no papel da proposta, a conta 24% de 1.000 = 240 aparece rabiscada."
+          },
+          {
+            "ancora": "Vinte e quatro por cento de mil, duzentos e quarenta de juros!",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "tom": "[thoughtful]"
+          },
+          {
+            "ancora": "Será que é isso?",
+            "alvo": "cartao-contrato",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O papel parado com a conta rabiscada. Pausa de 3 s."
+          },
+          {
+            "ancora": "Será que é isso?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "as duas precisam falar a mesma língua antes da conta",
+            "alvo": "regua-unidades",
+            "mecanismo": "separar e juntar",
+            "detalhe": "Duas réguas lado a lado: a da taxa, marcada ao ano, e a do prazo, em meses; a régua do ano se divide em doze partes."
+          },
+          {
+            "ancora": "as duas precisam falar a mesma língua antes da conta",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Nos juros simples, a base fica fixa",
+            "alvo": "blocos-juros",
+            "mecanismo": "contar",
+            "detalhe": "O bloco do capital, 1.000, fica parado; a cada mês, um bloco de juros de 20 sai dele e empilha ao lado."
+          },
+          {
+            "ancora": "Nos juros simples, a base fica fixa",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "os saldos de cada mês ficam numa reta",
+            "alvo": "reta-saldos",
+            "mecanismo": "contorno progressivo",
+            "detalhe": "Os saldos 1.020, 1.040 e 1.060 viram pontos num gráfico e se ligam numa reta, com degraus iguais."
+          },
+          {
+            "ancora": "os saldos de cada mês ficam numa reta",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Agora um contrato de exemplo cobra juros simples de dezoito por cento ao ano sobre oitocentos reais",
+            "alvo": "cartao-contrato",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para o cartão do contrato: 800, 18% ao ano, 8 meses; as réguas do ano e dos meses aparecem vazias."
+          },
+          {
+            "ancora": "os juros passam de cem reais?",
+            "alvo": "cartao-contrato",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O cartão parado com as réguas vazias e uma marca tracejada em 100. Pausa de 4 s."
+          },
+          {
+            "ancora": "os juros passam de cem reais?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "O cartão do contrato de 800 a 18% ao ano por 8 meses, com as réguas vazias e a marca tracejada em 100, sem taxa mensal.",
+        "titulo": "O valor inicial como referência"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[curious] Debinha abriu uma planilha no estágio para simular uma aplicação de mil reais a dez por cento por período, em duas colunas: uma com juros simples e outra com juros compostos. Na primeira linha, as duas mostram mil e cem. Se as duas colunas começam iguais, como saber qual é a composta? [short pause]\n\n[confident, clear, unhurried voice] A diferença está no que cada fórmula usa como base. Na coluna simples, a fórmula soma sempre cem, os juros sobre o capital do começo: mil e cem, mil e duzentos, mil e trezentos. É crescimento linear, por acréscimos iguais. Na coluna composta, a fórmula multiplica o saldo da linha anterior por um vírgula um: mil e cem, depois mil duzentos e dez, depois mil trezentos e trinta e um. Os dez reais a mais da segunda linha são juros sobre os primeiros cem de juros. É crescimento exponencial, por fatores iguais, como numa progressão geométrica. E um cuidado de planilha: o valor guardado na célula pode ter mais casas do que o valor que aparece, então arredonde para centavos só no final.\n\n[engaging, energetic, conversational voice] No laboratório, dois contratos de exemplo começam com o mesmo valor. Vou registrar o primeiro mês e avançar no tempo sem mexer na taxa. Qual saldo vira a base dos próximos juros?\n\n[curious] Agora duas simulações começam com seiscentos reais a cinco por cento por período: A com juros simples e B com juros compostos, sem aportes nem custos. Antes de preencher a planilha, um palpite: em qual período B começa a passar A? [short pause]",
+      "cena": {
+        "clipe": "olitef-visionario-fundamentos-a05-p02",
+        "aula": 5,
+        "duracaoEstimadaS": 114,
+        "elenco": [
+          "helena",
+          "debinha-visionario"
+        ],
+        "cenario": "escritorio-estagio",
+        "objetos": [
+          "planilha-duas-colunas",
+          "formula-simples",
+          "formula-composta",
+          "grafico-reta-curva",
+          "celula-arredondada",
+          "planilha-ab",
+          "computador-vi-1-5-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Debinha abriu uma planilha no estágio",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Na primeira linha, as duas mostram mil e cem",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Os dez reais a mais da segunda linha são juros sobre os primeiros cem de juros",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-vi-1-5-3",
+            "ancora": "No laboratório, dois contratos de exemplo começam com o mesmo valor",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora duas simulações começam com seiscentos reais a cinco por cento por período",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Debinha abriu uma planilha no estágio",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Escritório do estágio: Debinha ao computador; a planilha desenhada ocupa a tela grande, com duas colunas, simples e composta. Helena entra pela esquerda."
+          },
+          {
+            "ancora": "Debinha abriu uma planilha no estágio",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Na primeira linha, as duas mostram mil e cem",
+            "alvo": "planilha-duas-colunas",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "As duas células da primeira linha acendem com 1.100, iguais."
+          },
+          {
+            "ancora": "Se as duas colunas começam iguais, como saber qual é a composta?",
+            "alvo": "planilha-duas-colunas",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As duas colunas paradas, a primeira linha acesa, as fórmulas escondidas. Pausa de 3 s."
+          },
+          {
+            "ancora": "Se as duas colunas começam iguais, como saber qual é a composta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Na coluna simples, a fórmula soma sempre cem",
+            "alvo": "formula-simples",
+            "mecanismo": "aparecer",
+            "detalhe": "A fórmula da coluna simples aparece na barra: soma 100; a coluna desce 1.100, 1.200 e 1.300."
+          },
+          {
+            "ancora": "Na coluna simples, a fórmula soma sempre cem",
+            "alvo": "helena",
+            "pose": "apontar-e"
+          },
+          {
+            "ancora": "Na coluna composta, a fórmula multiplica o saldo da linha anterior por um vírgula um",
+            "alvo": "formula-composta",
+            "mecanismo": "trajeto",
+            "detalhe": "A fórmula da coluna composta aparece com uma seta para a célula de cima: vezes 1,1; a coluna desce 1.100, 1.210 e 1.331."
+          },
+          {
+            "ancora": "Na coluna composta, a fórmula multiplica o saldo da linha anterior por um vírgula um",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Os dez reais a mais da segunda linha são juros sobre os primeiros cem de juros",
+            "alvo": "formula-composta",
+            "mecanismo": "trajeto",
+            "detalhe": "Os 10 a mais se destacam e ganham uma seta que volta aos primeiros 100 de juros."
+          },
+          {
+            "ancora": "Os dez reais a mais da segunda linha são juros sobre os primeiros cem de juros",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "arredonde para centavos só no final",
+            "alvo": "celula-arredondada",
+            "mecanismo": "troca de estado",
+            "detalhe": "Uma célula mostra 2 casas; a barra de fórmula mostra o valor com mais casas guardado."
+          },
+          {
+            "alvo": "computador-vi-1-5-3",
+            "ancora": "No laboratório, dois contratos de exemplo começam com o mesmo valor",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Visionário. Usar Registrar versão. Variar o controle do exemplo. Mostrar a segunda medida e a comparação em Minhas versões. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora duas simulações começam com seiscentos reais a cinco por cento por período",
+            "alvo": "planilha-ab",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para uma planilha nova: colunas A, simples, e B, composta, com 600 no período zero e as linhas seguintes vazias."
+          },
+          {
+            "ancora": "em qual período B começa a passar A?",
+            "alvo": "planilha-ab",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A planilha parada com as células vazias pulsando de leve. Pausa de 4 s."
+          },
+          {
+            "ancora": "em qual período B começa a passar A?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "A planilha com as colunas A e B, 600 no período zero e as linhas seguintes vazias, sem fórmula à vista.",
+        "titulo": "Quando os juros entram na base"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

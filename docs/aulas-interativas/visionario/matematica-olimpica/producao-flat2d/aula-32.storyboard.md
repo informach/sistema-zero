@@ -1,12 +1,12 @@
 # Aula 32 · Seguir, desfazer e explicar um procedimento
 
-Desfazer um procedimento de dois passos do último para o primeiro com as operações inversas, escrever o procedimento como função e a volta como a inversa na ordem contrária, conferir rodando para a frente e reconhecer quando a ordem dos passos importa e quando a volta não dá uma entrada inteira. · Faça você: Saiu 39. Qual era a entrada? Desfaça um passo da máquina. Previsão antes de começar: A entrada é maior ou menor que a saída 39? Depois do acerto, o teste da fronteira. Depois, outro caso: Nova máquina: − 6 e depois × 4. Saiu 92: desfaça os passos. · Plano do jogo: Desfazer o último · Desfazer o primeiro · Conferir · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Desfazer um procedimento de dois passos do último para o primeiro com as operações inversas, escrever o procedimento como função e a volta como a inversa na ordem contrária, conferir rodando para a frente e reconhecer quando a ordem dos passos importa e quando a volta não dá uma entrada inteira. · Faça você: Saiu 39. Qual era a entrada? Desfaça um passo da máquina. Previsão antes de começar: A máquina divide por 3 e depois soma 14. A entrada é maior ou menor que a saída 39? Depois do acerto, o teste da fronteira. Depois, outro caso: Nova máquina: − 6 e depois × 4. Saiu 92: desfaça os passos. · Plano do jogo: Desfazer o último · Desfazer o primeiro · Conferir · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/32-algoritmos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-32-ideia · A pontuação do jogo do Dedé
 
-Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`
+Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

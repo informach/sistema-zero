@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/26-padroes.roteiro.md). As �
 
 ## Clipe video-26-ideia · A cor da pastilha
 
-Duração estimada: 114 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
+Duração estimada: 112 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ Duração estimada: 114 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 7 | “Três caminhos: ver se vinte e quatro menos quatro é múltiplo de seis; confiar no final, porque vinte e quatro termina em quatro; ou ver quanto tempo dura a playlist.” | detalhe | Na área Caminhos, três cartões: “24 − 4 é múltiplo de 6?”, “Termina em 4: é a 4ª”, “Quanto dura a playlist?”. | só a voz da Helena | situação | mostrar os caminhos |
 | 8 | “Qual caminho decide, e por quê?” | detalhe | A área Razão vazia, tracejada. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher |
 | 9 | “Vinte e quatro menos quatro é vinte, que não é múltiplo de seis: não é inglês.” | detalhe | Na área Razão: “24 − 4 = 20, não é múltiplo de 6: não é inglês”; o cartão “Termina em 4” ganha “só com bloco de 10”. | Helena `apresentar` (satisfeita); André `repouso` | caminhos | justificar a escolha |
-| 10 | “Diga em voz alta a cor da pastilha cinquenta, pelo resto.” | medio | Volta ao quadro de decisão completo, parado, com a faixa de pastilhas ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 10 | “Identifique a cor da pastilha cinquenta, pelo resto.” | medio | Volta ao quadro de decisão completo, parado, com a faixa de pastilhas ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão com a playlist, os três caminhos e a razão “24 − 4 = 20, não é múltiplo de 6”, parado, com a faixa de pastilhas ao lado, enquanto quem assiste acha a cor da pastilha cinquenta.
 
@@ -27,7 +27,7 @@ Duração estimada: 114 s (pela fala, com as pausas) · Elenco: Helena, André �
 
 ## Clipe video-26-ideia-1 · A pasta que fecha o bloco
 
-Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
+Duração estimada: 100 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-26-conferir · Conferir a solução: o rodízio que começa no dia cinco
 
-Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
+Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 4 | “A linha dois contou a posição a partir do dia um, mas o rodízio começou no dia cinco.” | detalhe | A linha 2 ganha contorno; embaixo, a régua dos dias com o dia 5 marcado “posição 1” e o dia 23 marcado “posição 19”. | Helena `apresentar` (atencao); André `pensar`; Débora `repouso` | linhas 1, 3 e 4 | explicar sem julgar e nomear a condição |
 | 5 | “Dezenove é três vezes seis, mais um: resto um, a primeira pessoa.” | detalhe | Ao lado: 19 = 3 · 6 + 1 e “resto 1 → André”; embaixo, a condição: “contar a partir do começo do rodízio”. | só a voz da Helena | linhas | nomear a condição |
 | 6 | “O André reescreveu a linha dois: a posição no rodízio é o dia menos quatro; dezenove é três vezes seis, mais um.” | conjunto | André risca a linha 2 e escreve “posição = dia − 4; 19 = 3 · 6 + 1.”; Débora confere. | Helena `apresentar` (satisfeita); André `apontar-d`; Débora `repouso` | quadro de avisos | reescrever com a condição |
-| 7 | “Diga em voz alta de quem é a limpeza no dia trinta e um, contando a partir do começo do rodízio.” | medio | A solução reescrita parada, com o quadro de avisos ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 7 | “Identifique de quem é a limpeza no dia trinta e um, contando a partir do começo do rodízio.” | medio | A solução reescrita parada, com o quadro de avisos ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução do André com a linha dois reescrita e a conta 19 = 3 · 6 + 1, parada, enquanto quem assiste diz de quem é a limpeza no dia trinta e um.
 

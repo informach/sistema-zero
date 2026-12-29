@@ -1,0 +1,588 @@
+{
+  "aula": 17,
+  "titulo": "Escolher coordenadas para revelar relações",
+  "manifesto": "cursos/matematica-olimpica/17-coordenadas-em.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha pediu um carro pelo app de transporte. O destino fica cinco quadras para o leste e doze para o norte, e o app cobra pelo caminho nas ruas: dezessete quadras. [curious] O Dedé quer a distância em linha reta, a do drone de entregas. Ela dá mais ou menos que dezessete? [short pause] [confident, clear, unhurried voice] Ponha A na origem e use pares ordenados: x é quanto anda para o leste, y é quanto sobe para o norte. As diferenças das coordenadas, delta x e delta y, são os catetos de um triângulo retângulo, e a reta é a hipotenusa. Então a distância de A até B é a raiz de delta x ao quadrado mais delta y ao quadrado. [pleased, lively voice] Vinte e cinco mais cento e quarenta e quatro dá cento e sessenta e nove, e treze vezes treze é cento e sessenta e nove. A reta tem treze quadras. [curious] E se o destino ficar para o sul, com y negativo? [reassuring, encouraging voice] Boa pergunta, Zappy! Vale do mesmo jeito: menos doze vezes menos doze também dá cento e quarenta e quatro. O quadrado apaga o sinal, então a fórmula serve para quaisquer dois pontos do plano, em qualquer ordem. [upbeat, encouraging voice] Explique com os catetos por que a reta nunca passa do caminho pelas ruas. [short pause]",
+      "cena": {
+        "clipe": "video-17-ideia",
+        "aula": 17,
+        "titulo": "A corrida em linha reta",
+        "duracaoEstimadaS": 93,
+        "elenco": [
+          "helena",
+          "debinha-visionario",
+          "dede-visionario",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debinha-visionario": "debinha-visionario-escola",
+          "dede-visionario": "dede-visionario-escola"
+        },
+        "cenario": "esquina-do-app-de-transporte",
+        "objetos": [
+          "celular",
+          "mapa-do-app",
+          "eixos"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha pediu um carro pelo app de transporte.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé quer a distância em linha reta, a do drone de entregas.",
+            "plano": "detalhe",
+            "alvo": "mapa-do-app"
+          },
+          {
+            "ancora": "E se o destino ficar para o sul, com y negativo?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "plano": "detalhe",
+            "alvo": "mapa-do-app"
+          },
+          {
+            "ancora": "Explique com os catetos por que a reta nunca passa do caminho pelas ruas.",
+            "plano": "conjunto",
+            "alvo": "mapa-do-app"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha pediu um carro pelo app de transporte.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Esquina; na tela do celular, o mapa em quadras com A na esquina e B a 5 quadras para o leste e 12 para o norte, e o caminho em degraus “5 + 12 = 17”; Debinha com o celular, Dedé ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha pediu um carro pelo app de transporte.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha pediu um carro pelo app de transporte.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha pediu um carro pelo app de transporte.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé quer a distância em linha reta, a do drone de entregas.",
+            "alvo": "mapa-do-app",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A reta de A até B, tracejada, com um ponto de interrogação; o caminho em degraus parado."
+          },
+          {
+            "ancora": "O Dedé quer a distância em linha reta, a do drone de entregas. Ela dá mais ou menos que dezessete?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O Dedé quer a distância em linha reta, a do drone de entregas.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O Dedé quer a distância em linha reta, a do drone de entregas.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Ponha A na origem e use pares ordenados: x é quanto anda para o leste, y é quanto sobe para o norte.",
+            "alvo": "mapa-do-app",
+            "mecanismo": "aparecer",
+            "detalhe": "Eixos sobre o mapa: A = (0, 0), B = (5, 12); embaixo, Δx = x_B − x_A e Δy = y_B − y_A, com “Δx: quanto anda em x” e “Δy: quanto anda em y”; d(A, B) = √(Δx² + Δy²)."
+          },
+          {
+            "ancora": "Vinte e cinco mais cento e quarenta e quatro dá cento e sessenta e nove, e treze vezes treze é cento e sessenta e nove.",
+            "alvo": "mapa-do-app",
+            "mecanismo": "troca-estado",
+            "detalhe": "25 + 144 = 169 = 13 × 13; “d = 13” na reta e “17” no caminho."
+          },
+          {
+            "ancora": "E se o destino ficar para o sul, com y negativo?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "E se o destino ficar para o sul, com y negativo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "E se o destino ficar para o sul, com y negativo?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "mapa-do-app",
+            "mecanismo": "copiar",
+            "detalhe": "B passa para (5, −12); (−12)² = 144; a mesma reta de 13 espelhada para baixo; embaixo, “vale para quaisquer A e B do plano”."
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique com os catetos por que a reta nunca passa do caminho pelas ruas.",
+            "alvo": "mapa-do-app",
+            "mecanismo": "contorno",
+            "detalhe": "O mapa parado com o caminho em degraus e a reta lado a lado."
+          },
+          {
+            "ancora": "Explique com os catetos por que a reta nunca passa do caminho pelas ruas.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique com os catetos por que a reta nunca passa do caminho pelas ruas.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique com os catetos por que a reta nunca passa do caminho pelas ruas.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o mapa do app com o caminho em degraus e a reta lado a lado, parado, enquanto quem assiste explica por que a reta nunca passa do caminho"
+      },
+      "bloco": "video-17-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No jogo do Dedé, o tesouro fica cinco quadrados à direita e doze acima da base: com quadrados de dois metros, a vinte e seis metros. Na fase dois, cada quadrado vale três. [engaging, energetic, conversational voice] A Debinha recalculou com as coordenadas novas, quinze e trinta e seis: a soma dos quadrados dá trinta e nove ao quadrado. O Dedé partiu dos mesmos vinte e seis e usou a razão: as duas coordenadas ficaram três meios maiores, então a distância também, trinta e nove. [confident, clear, unhurried voice] Com k vezes x e k vezes y, a raiz tira o k ao quadrado da soma dos quadrados. Se as duas coordenadas são multiplicadas pela mesma razão, a distância também é. A conta da Debinha confere qualquer ponto; a razão do Dedé vale para todo k positivo. [thoughtful] Uma afirmação: se B dobra as duas coordenadas, a distância de A até B dobra. Com A na origem e B em cinco e doze, vai de treze a vinte e seis. [curious] Que ponto A derruba a afirmação? [short pause] [reassuring, encouraging voice] A em um e um, com B em quatro e cinco: distância cinco. Dobrando B, vira raiz de cento e trinta, e não dez. Vale com A na origem: por isso se escolhem as coordenadas.\n\n[engaging, energetic, conversational voice] Se deslizo uma figura inteira na malha, quais medidas permanecem? Vou anotar as coordenadas antes e depois de mover os pontos.\n\n[engaging, energetic, conversational voice] No globo, imagine uma região bem pequena e circular. Levá-la para um mapa plano pode alterar a forma ou a área. Em Mercator, os ângulos locais são preservados, mas a área aparente aumenta longe do equador. Compare com uma projeção que conserva áreas.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano: andar até B, olhar os dois lados e traçar a reta AB. [engaging, energetic, conversational voice] A está em zero e zero, B em trinta e seis e vinte e sete, e cada quadrado vale nove. [curious] Antes de andar, aposte: a reta AB fica mais perto de sessenta e três, o caminho pela malha, ou de trinta e seis, o maior lado? [short pause] [upbeat, encouraging voice] Percorra a malha e compare as distâncias.",
+      "cena": {
+        "clipe": "video-17-ideia-1",
+        "aula": 17,
+        "titulo": "Recalcular ou usar a razão",
+        "duracaoEstimadaS": 147,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "quarto-do-dede-visionario",
+        "objetos": [
+          "monitor",
+          "mapa-do-jogo",
+          "contas-da-debinha",
+          "contas-do-dede",
+          "quadro-de-fronteira",
+          "cartao-do-plano",
+          "malha-do-jogo",
+          "computador-vi-2-17-3",
+          "computador-vi-2-17-4"
+        ],
+        "planos": [
+          {
+            "ancora": "No jogo do Dedé, o tesouro fica cinco quadrados à direita e doze acima da base: com quadrados de dois metros, a vinte e seis metros.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha recalculou com as coordenadas novas, quinze e trinta e seis: a soma dos quadrados dá trinta e nove ao quadrado.",
+            "plano": "comparacao",
+            "alvo": "contas-da-debinha"
+          },
+          {
+            "ancora": "Uma afirmação: se B dobra as duas coordenadas, a distância de A até B dobra.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "alvo": "computador-vi-2-17-3",
+            "ancora": "Se deslizo uma figura inteira na malha, quais medidas permanecem? Vou anotar as coordenadas antes e depois de mover os pontos",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-vi-2-17-4",
+            "ancora": "No globo, imagine uma região bem pequena e circular",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "A está em zero e zero, B em trinta e seis e vinte e sete, e cada quadrado vale nove.",
+            "plano": "conjunto",
+            "alvo": "malha-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No jogo do Dedé, o tesouro fica cinco quadrados à direita e doze acima da base: com quadrados de dois metros, a vinte e seis metros.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; no monitor, o mapa do jogo em quadrados com a base em (0, 0) e o tesouro; os cartões “fase 1: 2 m, d = 26” e “fase 2: 3 m”. Dedé e Debinha diante do monitor. Helena à esquerda."
+          },
+          {
+            "ancora": "No jogo do Dedé, o tesouro fica cinco quadrados à direita e doze acima da base: com quadrados de dois metros, a vinte e seis metros.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No jogo do Dedé, o tesouro fica cinco quadrados à direita e doze acima da base: com quadrados de dois metros, a vinte e seis metros.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No jogo do Dedé, o tesouro fica cinco quadrados à direita e doze acima da base: com quadrados de dois metros, a vinte e seis metros.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha recalculou com as coordenadas novas, quinze e trinta e seis: a soma dos quadrados dá trinta e nove ao quadrado.",
+            "alvo": "contas-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, as contas da Debinha: B = (15, 36); 225 + 1296 = 1521 = 39 × 39."
+          },
+          {
+            "ancora": "O Dedé partiu dos mesmos vinte e seis e usou a razão: as duas coordenadas ficaram três meios maiores, então a distância também, trinta e nove.",
+            "alvo": "contas-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: k = 3/2; d′ = k · d = 3/2 · 26 = 39."
+          },
+          {
+            "ancora": "Com k vezes x e k vezes y, a raiz tira o k ao quadrado da soma dos quadrados.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo das contas do Dedé: √((kx)² + (ky)²) = √(k²(x² + y²)) = k · √(x² + y²), para k > 0; embaixo das da Debinha, “confere qualquer ponto”."
+          },
+          {
+            "ancora": "Uma afirmação: se B dobra as duas coordenadas, a distância de A até B dobra.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira com as três áreas fixas; em Afirmação, “B dobra → AB dobra”; em Casos, “A = (0, 0), B = (5, 12) → (10, 24): 13 → 26 ✓”."
+          },
+          {
+            "ancora": "Uma afirmação: se B dobra as duas coordenadas, a distância de A até B dobra.",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Que ponto A derruba a afirmação?",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; uma linha vazia em Casos."
+          },
+          {
+            "ancora": "Que ponto A derruba a afirmação?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que ponto A derruba a afirmação?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Que ponto A derruba a afirmação?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A em um e um, com B em quatro e cinco: distância cinco.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "Em Casos, “A = (1, 1), B = (4, 5) → (8, 10): 5 → √130 ✗”; em Condição, “A na origem”."
+          },
+          {
+            "ancora": "A em um e um, com B em quatro e cinco: distância cinco.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "alvo": "computador-vi-2-17-3",
+            "ancora": "Se deslizo uma figura inteira na malha, quais medidas permanecem? Vou anotar as coordenadas antes e depois de mover os pontos",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Geometria no computador do Visionário. Usar Registrar versão. Variar o controle do exemplo. Mostrar a segunda medida e a comparação em Minhas versões. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "alvo": "computador-vi-2-17-4",
+            "ancora": "No globo, imagine uma região bem pequena e circular",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Visionário. Mostrar O que o mapa preserva?. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 17; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Andar até B”, “Os dois lados”, “A reta AB”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A está em zero e zero, B em trinta e seis e vinte e sete, e cada quadrado vale nove.",
+            "alvo": "malha-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a malha de 5 × 5 com rótulos de 9 em 9, A = (0, 0) e B = (36, 27)."
+          },
+          {
+            "ancora": "A está em zero e zero, B em trinta e seis e vinte e sete, e cada quadrado vale nove.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de andar, aposte: a reta AB fica mais perto de sessenta e três, o caminho pela malha, ou de trinta e seis, o maior lado?",
+            "alvo": "malha-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum passo dado."
+          },
+          {
+            "ancora": "Antes de andar, aposte: a reta AB fica mais perto de sessenta e três, o caminho pela malha, ou de trinta e seis, o maior lado?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a malha do jogo com A e B marcados, sem nenhum passo dado, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-17-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na festa do grêmio, a Debinha cuida do som. [confident, clear, unhurried voice] Quero a caixa de som à mesma distância das três tendas. [thoughtful] Ela marcou as tendas num plano: A em zero e zero, B em oito e zero, C em zero e seis. Ela escreveu quatro linhas: o ponto médio de B e C é quatro e três; ele está a cinco de A, de B e de C; a caixa vai nele; logo, em todo triângulo, o ponto médio de um lado está à mesma distância dos três vértices. [curious] Que posição da tenda C derruba a linha quatro? [short pause] [reassuring, encouraging voice] C em dois e seis: o ponto médio de B e C vai para cinco e três. Ao quadrado, a distância até A dá trinta e quatro, e até B dá dezoito. A linha dois só deu certo porque o ângulo em A era reto. [confident, clear, unhurried voice] Com o ângulo reto em A, escolha as coordenadas: A na origem, B em b e zero, C em zero e c. O ponto médio de B e C é b meios e c meios, e a distância dele a cada vértice, ao quadrado, dá b ao quadrado mais c ao quadrado, sobre quatro. Vale em todo triângulo retângulo, para o ponto médio da hipotenusa. [pleased, lively voice] A Debinha reescreveu a linha quatro: em todo triângulo retângulo, o ponto médio da hipotenusa está à mesma distância dos três vértices. [upbeat, encouraging voice] Diga ou escreva a condição que faltava e por que pôr A na origem facilitou a prova. [short pause]",
+      "cena": {
+        "clipe": "video-17-conferir",
+        "aula": 17,
+        "titulo": "Prova ou contraexemplo: a caixa de som no meio",
+        "duracaoEstimadaS": 109,
+        "elenco": [
+          "helena",
+          "debinha-visionario",
+          "dede-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debinha-visionario": "debinha-visionario-escola",
+          "dede-visionario": "dede-visionario-escola"
+        },
+        "cenario": "festa-do-gremio-no-patio",
+        "objetos": [
+          "tendas",
+          "caixa-de-som",
+          "eixos",
+          "prova-em-linhas"
+        ],
+        "planos": [
+          {
+            "ancora": "Na festa do grêmio, a Debinha cuida do som.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela marcou as tendas num plano: A em zero e zero, B em oito e zero, C em zero e seis.",
+            "plano": "superior",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela escreveu quatro linhas: o ponto médio de B e C é quatro e três; ele está a cinco de A, de B e de C; a caixa vai nele; logo, em todo triângulo, o ponto médio de um lado está à mesma distância dos três vértices.",
+            "plano": "detalhe",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha quatro: em todo triângulo retângulo, o ponto médio da hipotenusa está à mesma distância dos três vértices.",
+            "plano": "conjunto",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "Diga ou escreva a condição que faltava e por que pôr A na origem facilitou a prova.",
+            "plano": "medio",
+            "alvo": "prova-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na festa do grêmio, a Debinha cuida do som.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Pátio visto de cima, como um plano cartesiano, com três tendas; a caixa de som num tripé; Debinha com o caderno, Dedé ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "Na festa do grêmio, a Debinha cuida do som.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na festa do grêmio, a Debinha cuida do som.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na festa do grêmio, a Debinha cuida do som.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quero a caixa de som à mesma distância das três tendas.",
+            "alvo": "debinha-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Quero a caixa de som à mesma distância das três tendas.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Quero a caixa de som à mesma distância das três tendas.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ela marcou as tendas num plano: A em zero e zero, B em oito e zero, C em zero e seis.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "As tendas ganham os rótulos A = (0, 0), B = (8, 0) e C = (0, 6), um de cada vez, quando nomeadas."
+          },
+          {
+            "ancora": "Ela escreveu quatro linhas: o ponto médio de B e C é quatro e três; ele está a cinco de A, de B e de C; a caixa vai nele; logo, em todo triângulo, o ponto médio de um lado está à mesma distância dos três vértices.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "O argumento da Debinha em linhas numeradas: 1. “M, ponto médio de BC: (4, 3).” 2. “MA = MB = MC = 5.” 3. “A caixa vai em M.” 4. “Logo, em todo triângulo, o ponto médio de um lado está à mesma distância dos três vértices.”"
+          },
+          {
+            "ancora": "Ela escreveu quatro linhas: o ponto médio de B e C é quatro e três; ele está a cinco de A, de B e de C; a caixa vai nele; logo, em todo triângulo, o ponto médio de um lado está à mesma distância dos três vértices.",
+            "alvo": "debinha-visionario",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Que posição da tenda C derruba a linha quatro?",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Que posição da tenda C derruba a linha quatro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que posição da tenda C derruba a linha quatro?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Que posição da tenda C derruba a linha quatro?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "C em dois e seis: o ponto médio de B e C vai para cinco e três.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A tenda C passa para (2, 6); M = (5, 3); MA² = 25 + 9 = 34 e MB² = 9 + 9 = 18; “34 ≠ 18 ✗”; o ângulo reto em A, no caso de antes, pisca."
+          },
+          {
+            "ancora": "C em dois e seis: o ponto médio de B e C vai para cinco e três.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Com o ângulo reto em A, escolha as coordenadas: A na origem, B em b e zero, C em zero e c.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A = (0, 0), B = (b, 0), C = (0, c); M = (b/2, c/2); MA² = MB² = MC² = (b² + c²)/4; embaixo, “vale se: ângulo reto em A, M no meio da hipotenusa”."
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha quatro: em todo triângulo retângulo, o ponto médio da hipotenusa está à mesma distância dos três vértices.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "A Debinha troca a linha 4 pela frase nova; a caixa de som fica em M = (4, 3)."
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha quatro: em todo triângulo retângulo, o ponto médio da hipotenusa está à mesma distância dos três vértices.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha quatro: em todo triângulo retângulo, o ponto médio da hipotenusa está à mesma distância dos três vértices.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha quatro: em todo triângulo retângulo, o ponto médio da hipotenusa está à mesma distância dos três vértices.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga ou escreva a condição que faltava e por que pôr A na origem facilitou a prova.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "O argumento corrigido parado, com as coordenadas escolhidas."
+          },
+          {
+            "ancora": "Diga ou escreva a condição que faltava e por que pôr A na origem facilitou a prova.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga ou escreva a condição que faltava e por que pôr A na origem facilitou a prova.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga ou escreva a condição que faltava e por que pôr A na origem facilitou a prova.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o argumento corrigido da Debinha, com as coordenadas escolhidas e a caixa de som no ponto médio da hipotenusa, parado, enquanto quem assiste enuncia a condição"
+      },
+      "bloco": "video-17-conferir"
+    }
+  ]
+}

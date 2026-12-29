@@ -51,7 +51,8 @@ const V6_M1 = {
     explanation: 'Isso! Maior + maior = 12, então o maior é 6. Só o par 6 e 1 serve.',
   },
   prever: {
-    pergunta: 'Quantos pares somam 7 e têm diferença 5?',
+    pergunta:
+      'Quantos pares de inteiros positivos têm soma 7 e diferença 5? Conte cada par uma vez, com o maior primeiro.',
     opcoes: ['Nenhum', 'Um só', 'Vários'],
     certo: 1,
   },
@@ -172,7 +173,8 @@ const V7_M1 = {
     explanation: 'Isso! x = 6: as duas regras dão 13. A resposta é a entrada.',
   },
   prever: {
-    pergunta: 'f começa em 1 e g em 7. Quando as saídas empatarem, vão passar de 10?',
+    pergunta:
+      'Com f(x) = 2x + 1 e g(x) = x + 7, o valor comum das duas funções no ponto de encontro passa de 10?',
     opcoes: ['Passam de 10', 'Não passam'],
     certo: 0,
   },
@@ -446,7 +448,8 @@ const V9_M1 = {
     explanation: 'Isso! a₃ = 7, a₄ = 12 e a₅ = 19.',
   },
   prever: {
-    pergunta: 'Com a₁ = 2 e a₂ = 5, o a₅ vai passar de 20?',
+    pergunta:
+      'Cada termo é a soma dos dois anteriores. Começando com 2 e 5, o quinto termo passa de 20?',
     opcoes: ['Passa de 20', 'Não passa'],
     certo: 1,
   },
@@ -528,7 +531,8 @@ const V9_M2 = {
     explanation: 'a₅ = 21: a sequência é 3, 5, 8, 13, 21.',
   },
   prever: {
-    pergunta: 'Agora a₁ = 3 em vez de 2, e a₂ continua 5. Quanto o a₅ muda?',
+    pergunta:
+      'Some sempre os dois termos anteriores. Se o início muda de 2 e 5 para 3 e 5, quanto muda o quinto termo?',
     opcoes: ['Sobe 1', 'Sobe 2', 'Sobe 3'],
     certo: 1,
   },

@@ -725,7 +725,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "realizador-aula-28",
+                  "skillKey": "realizador-aula-57",
                   "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:treino-intermediario-21:q3:a",
                   "purpose": "assessment",
                   "domain": "common",
@@ -786,7 +786,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "realizador-aula-28",
+                  "skillKey": "realizador-aula-57",
                   "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:treino-intermediario-21:q3:b",
                   "purpose": "assessment",
                   "domain": "common",
@@ -863,7 +863,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "realizador-aula-28",
+                  "skillKey": "realizador-aula-57",
                   "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:treino-intermediario-21:q3:c",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1531,11 +1531,11 @@
           "sourceKey": "exam.mo.obmep-3-fase-2.realizador",
           "sourceKind": "assessment-bank",
           "skillKeys": [
-            "realizador-aula-28",
             "realizador-aula-30",
             "realizador-aula-35",
             "realizador-aula-41",
             "realizador-aula-47",
+            "realizador-aula-57",
             "realizador-aula-58"
           ],
           "prerequisiteKeys": [],

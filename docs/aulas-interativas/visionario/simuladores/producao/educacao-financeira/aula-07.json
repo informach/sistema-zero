@@ -1,0 +1,262 @@
+{
+  "aula": 7,
+  "titulo": "Entender a economia",
+  "manifesto": "cursos/educacao-financeira/aula-7.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[curious] Dedé abriu o celular e deu de cara com a manchete: o Copom subiu a Selic. No grupo da família, o tio que financiou uma moto já reclamou. Mas o que essa notícia diz? A Selic é a taxa básica de juros da economia, e quem define a meta dela é o Copom, um comitê do Banco Central. Ele sobe ou desce essa meta para tentar manter a inflação perto do alvo. A taxa básica influencia o crédito e o consumo, mas com atraso, e não decide sozinha os juros de cada contrato, que dependem também do prazo e do risco. Nas notícias aparecem ainda a taxa DI, ligada ao CDI, que é a referência dos empréstimos de um dia entre os bancos, e o IPCA, que acompanha os preços ao consumidor.\n\n[confident, clear, unhurried voice] Quando uma taxa muda, a mesma notícia pode ser contada de dois jeitos. Imagine uma taxa que foi de quatro para cinco por cento. De quatro para cinco, subiu um por cento, simples assim. Será mesmo, Zappy? Qual leitura está certa? [short pause] A distância entre os dois números é de um ponto percentual. Comparada com os quatro do começo, a alta foi de um quarto, ou seja, de vinte e cinco por cento. As duas contas estão certas, cada uma na sua unidade: pontos percentuais medem a distância entre taxas, e a variação relativa divide essa distância pela taxa de antes. O que não vale é chamar um ponto percentual de um por cento.\n\n[curious] Agora um boletim de exemplo, com dados do mesmo ano: a meta da Selic sobe de dez para doze por cento ao ano, a taxa DI acumula onze por cento e o IPCA, cinco. Antes de separar as três medidas, um palpite: em termos relativos, a meta cresceu mais de dez por cento? [short pause]",
+      "cena": {
+        "clipe": "olitef-visionario-fundamentos-a07-p01",
+        "aula": 7,
+        "duracaoEstimadaS": 137,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "zappy"
+        ],
+        "cenario": "sala-manchete",
+        "objetos": [
+          "celular-manchete",
+          "mesa-copom",
+          "ponteiro-selic",
+          "cartao-di",
+          "cartao-ipca",
+          "escala-taxas",
+          "boletim-tres-linhas"
+        ],
+        "planos": [
+          {
+            "ancora": "Dedé abriu o celular e deu de cara com a manchete",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "quem define a meta dela é o Copom, um comitê do Banco Central",
+            "plano": "médio"
+          },
+          {
+            "ancora": "a taxa DI, ligada ao CDI",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "De quatro para cinco, subiu um por cento, simples assim.",
+            "plano": "médio"
+          },
+          {
+            "ancora": "A distância entre os dois números é de um ponto percentual",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Dedé abriu o celular e deu de cara com a manchete",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de Dedé: no celular desenhado, a manchete fictícia sobre o Copom, sem logotipo; o grupo da família vibra ao lado. Helena entra pela direita."
+          },
+          {
+            "ancora": "Dedé abriu o celular e deu de cara com a manchete",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "quem define a meta dela é o Copom, um comitê do Banco Central",
+            "alvo": "ponteiro-selic",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma mesa de reunião de figurantes de terno e blazer gira um ponteiro grande, a Selic, que puxa ponteiros menores ao fundo."
+          },
+          {
+            "ancora": "quem define a meta dela é o Copom, um comitê do Banco Central",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "a taxa DI, ligada ao CDI",
+            "alvo": "cartao-di",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Dois cartões aparecem em linhas próprias: taxa DI com dois bancos trocando dinheiro de um dia; IPCA com uma cestinha de compras."
+          },
+          {
+            "ancora": "a taxa DI, ligada ao CDI",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "De quatro para cinco, subiu um por cento, simples assim.",
+            "alvo": "escala-taxas",
+            "mecanismo": "aparecer",
+            "detalhe": "Numa escala de taxas, uma seta vai de 4 a 5; o Zappy escreve 1% ao lado dela."
+          },
+          {
+            "ancora": "De quatro para cinco, subiu um por cento, simples assim.",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "De quatro para cinco, subiu um por cento, simples assim.",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Qual leitura está certa?",
+            "alvo": "escala-taxas",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A seta de 4 a 5 parada com o 1% do Zappy; o Zappy se afasta. Pausa de 3 s."
+          },
+          {
+            "ancora": "Qual leitura está certa?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A distância entre os dois números é de um ponto percentual",
+            "alvo": "escala-taxas",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "O 1% vira 1 p.p. sobre a seta; ao lado, um colchete compara a distância com o 4 de antes e mostra 25%."
+          },
+          {
+            "ancora": "A distância entre os dois números é de um ponto percentual",
+            "alvo": "helena",
+            "pose": "apontar-e"
+          },
+          {
+            "ancora": "Agora um boletim de exemplo",
+            "alvo": "boletim-tres-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para um boletim de três linhas: meta da Selic de 10 para 12, taxa DI 11 e IPCA 5; nenhuma ligação nem diferença escrita."
+          },
+          {
+            "ancora": "em termos relativos, a meta cresceu mais de dez por cento?",
+            "alvo": "boletim-tres-linhas",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O boletim parado, com a linha da meta pulsando e um espaço vazio ao lado. Pausa de 4 s."
+          },
+          {
+            "ancora": "em termos relativos, a meta cresceu mais de dez por cento?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "O boletim com a meta de 10 para 12, a taxa DI 11 e o IPCA 5, sem ligação e sem diferença calculada.",
+        "titulo": "A taxa de referência e o Copom"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[curious] Uma cidade vizinha publicou: o valor da produção subiu vinte e um por cento em um ano. A prefeitura comemorou como se a cidade tivesse produzido vinte e um por cento a mais de coisas. Isso é verdade? [short pause]\n\n[confident, clear, unhurried voice] Depende dos preços. O PIB, Produto Interno Bruto, soma em reais o valor dos bens e serviços finais produzidos num lugar, num período, cada coisa uma vez. Como ele é medido em reais, pode subir porque se produziu mais ou porque tudo ficou mais caro. Para separar as duas coisas, use fatores. Crescer vinte e um por cento é multiplicar por um vírgula vinte e um. Se os preços da produção subiram dez por cento, o fator deles é um vírgula um. Dividindo um pelo outro, sobra um vírgula um: o volume produzido cresceu dez por cento, e não vinte e um. Esse é o crescimento real. E mais um cuidado: dividir o PIB pela população dá o PIB por habitante, que é uma média. A mesma média cabe numa cidade em que todos recebem parecido e noutra em que poucos recebem quase tudo.\n\n[curious] Agora uma região que produziu seiscentos milhões de reais em bens e serviços finais e tem trinta mil habitantes. O PIB nominal cresceu vinte por cento, e o índice de preços da produção também cresceu vinte por cento. Antes de deflacionar, um palpite: o volume real produzido cresceu, caiu ou ficou igual? [short pause]",
+      "cena": {
+        "clipe": "olitef-visionario-fundamentos-a07-p02",
+        "aula": 7,
+        "duracaoEstimadaS": 109,
+        "elenco": [
+          "helena",
+          "debinha-visionario"
+        ],
+        "cenario": "mapa-cidade",
+        "objetos": [
+          "jornal-cidade",
+          "cesta-producao",
+          "regua-fatores",
+          "cidades-mesma-media",
+          "painel-regiao"
+        ],
+        "planos": [
+          {
+            "ancora": "Uma cidade vizinha publicou",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Isso é verdade?",
+            "plano": "médio"
+          },
+          {
+            "ancora": "soma em reais o valor dos bens e serviços finais",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Uma cidade vizinha publicou",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Mapa desenhado da cidade vizinha; um jornal fictício mostra +21% sobre a produção, e uma faixa da prefeitura comemora. Helena entra pela esquerda."
+          },
+          {
+            "ancora": "Uma cidade vizinha publicou",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Isso é verdade?",
+            "alvo": "jornal-cidade",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O jornal parado com o +21% em destaque. Pausa de 3 s."
+          },
+          {
+            "ancora": "Isso é verdade?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "soma em reais o valor dos bens e serviços finais",
+            "alvo": "cesta-producao",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma cesta da produção com pão, conserto e consulta; o trigo dentro do pão aparece apagado, para não contar duas vezes."
+          },
+          {
+            "ancora": "soma em reais o valor dos bens e serviços finais",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Para separar as duas coisas, use fatores",
+            "alvo": "regua-fatores",
+            "mecanismo": "separar e juntar",
+            "detalhe": "Régua dos fatores: 1,21 em cima, 1,1 dos preços no meio, e a divisão dá 1,1 do volume, embaixo."
+          },
+          {
+            "ancora": "Para separar as duas coisas, use fatores",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "o PIB por habitante, que é uma média",
+            "alvo": "cidades-mesma-media",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Duas cidadezinhas com a mesma média: numa, casas iguais; noutra, uma casa enorme e várias pequenas."
+          },
+          {
+            "ancora": "o PIB por habitante, que é uma média",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Agora uma região que produziu seiscentos milhões de reais",
+            "alvo": "painel-regiao",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para o painel da região: 600 milhões, 30 mil habitantes, +20% nominal e +20% nos preços; a régua dos fatores fica vazia."
+          },
+          {
+            "ancora": "o volume real produzido cresceu, caiu ou ficou igual?",
+            "alvo": "painel-regiao",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O painel parado com a régua vazia pulsando de leve. Pausa de 4 s."
+          },
+          {
+            "ancora": "o volume real produzido cresceu, caiu ou ficou igual?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "O painel da região com 600 milhões, 30 mil habitantes e as duas altas de 20%, com a régua dos fatores vazia.",
+        "titulo": "Produção não conta toda a história"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

@@ -25,7 +25,7 @@ Duração estimada: 72 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-inventor`; cenário `cozinha-avo`; objetos `geladeira`, `barra-divida`, `faixa-prestacao`, `meme-bicicleta-alugada`, `coluna-juros`, `coluna-amortizacao`, `calendario-meses`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-inventor-fundamentos-a06-p02 · O mesmo dinheiro compra a mesma coisa?
-Duração estimada: 83 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Inventor · Cenário: cantina da escola com o balcão do lanche e as barras de verba
+Duração estimada: 90 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Inventor · Cenário: cantina da escola com o balcão do lanche e as barras de verba
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,11 +39,12 @@ Duração estimada: 83 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 | 8 | “Um índice de preços, como o IPCA” | comparação | Uma cesta grande com muitos itens e o cartão IPCA; o lanche de Dedé é um item pequeno dentro dela. | Helena `pensar` | etiquetas | um preço não é a inflação |
 | 9 | “Agora a cesta de compras de uma família” | comparação | Duas barras de 200 alinhadas, uma do orçamento e outra da cesta; ao lado delas, as setas 5% e 10%, sem barras novas. | Helena sai do quadro | cesta do índice pequena no canto | nova situação |
 | 10 | “dá para repetir a mesma compra?” | comparação | As duas barras iguais e as setas paradas; nenhum trecho novo desenhado. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+| 11 | “Separe as partes da prestação.” | médio | Na bancada, mostrar a prestação de R$ 95 e os lugares dos juros e da amortização. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução. | Helena `apresentar` | quadro | passar a vez |
 
 **Voz do Dedé:** “Dez por cento a mais, finalmente uma mesada de respeito!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** As barras de 200 do orçamento e da cesta, com as setas de 5% e 10% ao lado e nenhum aumento desenhado.
+**Último quadro:** O primeiro pedido da atividade com a prestação de R$ 95 e os lugares dos juros e da amortização, sem resposta marcada.
 
-**Acervo usado:** elenco `helena`, `dede-inventor`; cenário `cantina-escola`; objetos `barra-mesada`, `etiqueta-lanche`, `lanches`, `foto-antes`, `etiquetas-cidade`, `cesta-indice`, `barras-cesta`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `dede-inventor`; cenário `cantina-escola`; objetos `primeiro-desafio-06`, `barra-mesada`, `etiqueta-lanche`, `lanches`, `foto-antes`, `etiquetas-cidade`, `cesta-indice`, `barras-cesta`. O que ainda falta desenhar está no [README](README.md).

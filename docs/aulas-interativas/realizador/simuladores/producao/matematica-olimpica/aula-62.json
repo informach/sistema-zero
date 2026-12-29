@@ -1,0 +1,406 @@
+{
+  "aula": 62,
+  "titulo": "Reais, raízes e potências sem regras inventadas",
+  "manifesto": "cursos/matematica-olimpica/62-reais-potencias.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Na loja de materiais, uma cliente pediu ao André azulejos para um painel quadrado com cento e vinte e um azulejos iguais, sem cortar nenhum. [curious] Quantos azulejos vão em cada lado do painel? [short pause] E se o lado for a metade da área, uns sessenta azulejos? [reassuring, encouraging voice] Boa tentativa, Zappy. O quadrado responde: um lado de sessenta azulejos daria sessenta vezes sessenta, três mil e seiscentos azulejos. A metade não é o lado. [confident, clear, unhurried voice] Se faz tempo que você não mexe com raiz: a raiz quadrada de um número é o lado do quadrado com aquela área. O André montou o painel fila por fila e chegou a onze por onze. Na escrita, raiz de cento e vinte e um é igual a onze, porque onze ao quadrado é cento e vinte e um. Em geral, raiz de n é o número a, maior ou igual a zero, tal que a ao quadrado é n. [curious] Menos onze vezes menos onze também dá cento e vinte e um. Então a raiz de cento e vinte e um tem dois valores? [short pause] [thoughtful] Não. A equação x ao quadrado igual a cento e vinte e um tem duas soluções, onze e menos onze. A raiz é uma só, a principal, que não é negativa, como um lado. Por isso a raiz de x ao quadrado é o módulo de x, para qualquer x real. [upbeat, encouraging voice] Explique do seu jeito a diferença entre a raiz de cento e vinte e um e as soluções de x ao quadrado igual a cento e vinte e um. [short pause] Compare potências e raízes.",
+      "cena": {
+        "clipe": "video-62-ideia",
+        "aula": 62,
+        "titulo": "O lado do quadrado e a raiz principal",
+        "duracaoEstimadaS": 117,
+        "elenco": [
+          "helena",
+          "andre",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "painel-de-azulejos",
+          "calculadora",
+          "formula-com-legenda"
+        ],
+        "planos": [
+          {
+            "ancora": "Na loja de materiais, uma cliente pediu ao André azulejos para um painel quadrado com cento e vinte e um azulejos iguais, sem cortar nenhum.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Quantos azulejos vão em cada lado do painel?",
+            "plano": "detalhe",
+            "alvo": "painel-de-azulejos"
+          },
+          {
+            "ancora": "E se o lado for a metade da área, uns sessenta azulejos?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "O quadrado responde",
+            "plano": "detalhe",
+            "alvo": "painel-de-azulejos"
+          },
+          {
+            "ancora": "Explique do seu jeito a diferença entre a raiz de cento e vinte e um e as soluções de x ao quadrado igual a cento e vinte e um.",
+            "plano": "conjunto",
+            "alvo": "formula-com-legenda"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na loja de materiais, uma cliente pediu ao André azulejos para um painel quadrado com cento e vinte e um azulejos iguais, sem cortar nenhum.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; no balcão, a caixa de azulejos e um esboço do painel quadrado com “121 azulejos”. André no balcão com a calculadora; Helena à esquerda."
+          },
+          {
+            "ancora": "Na loja de materiais, uma cliente pediu ao André azulejos para um painel quadrado com cento e vinte e um azulejos iguais, sem cortar nenhum.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na loja de materiais, uma cliente pediu ao André azulejos para um painel quadrado com cento e vinte e um azulejos iguais, sem cortar nenhum.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quantos azulejos vão em cada lado do painel?",
+            "alvo": "painel-de-azulejos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O esboço do painel vazio, com um lado marcado por um ponto de interrogação."
+          },
+          {
+            "ancora": "Quantos azulejos vão em cada lado do painel?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantos azulejos vão em cada lado do painel?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se o lado for a metade da área, uns sessenta azulejos?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "E se o lado for a metade da área, uns sessenta azulejos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "E se o lado for a metade da área, uns sessenta azulejos?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O quadrado responde",
+            "alvo": "painel-de-azulejos",
+            "mecanismo": "comparar",
+            "detalhe": "Um quadrado de 60 por 60 cresce até sair do balcão, com “3 600” embaixo; o “121 ÷ 2” fica riscado."
+          },
+          {
+            "ancora": "O quadrado responde",
+            "alvo": "andre",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "Se faz tempo que você não mexe com raiz: a raiz quadrada de um número é o lado do quadrado com aquela área.",
+            "alvo": "formula-com-legenda",
+            "mecanismo": "contar",
+            "detalhe": "O painel se monta fila por fila até 11 por 11; embaixo: √121 = 11, porque 11² = 121; a legenda: √ = raiz quadrada; 11 = o lado; 121 = a área."
+          },
+          {
+            "ancora": "Se faz tempo que você não mexe com raiz: a raiz quadrada de um número é o lado do quadrado com aquela área.",
+            "alvo": "andre",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Em geral, raiz de n é o número a, maior ou igual a zero, tal que a ao quadrado é n.",
+            "alvo": "formula-com-legenda",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: √n = a ⇔ a² = n e a ≥ 0; a legenda: n = a área, n ≥ 0; a = o lado."
+          },
+          {
+            "ancora": "Menos onze vezes menos onze também dá cento e vinte e um.",
+            "alvo": "formula-com-legenda",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "(−11) × (−11) = 121 aparece ao lado, com um ponto de interrogação."
+          },
+          {
+            "ancora": "Menos onze vezes menos onze também dá cento e vinte e um. Então a raiz de cento e vinte e um tem dois valores?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Menos onze vezes menos onze também dá cento e vinte e um.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Não.",
+            "alvo": "formula-com-legenda",
+            "mecanismo": "comparar",
+            "detalhe": "Duas colunas: “x² = 121 → x = 11 ou x = −11” e “√121 = 11”; embaixo: √(x²) = |x|, x real; a legenda: |x| = o valor sem o sinal."
+          },
+          {
+            "ancora": "Não.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique do seu jeito a diferença entre a raiz de cento e vinte e um e as soluções de x ao quadrado igual a cento e vinte e um.",
+            "alvo": "formula-com-legenda",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao balcão com o painel e as duas colunas, parados."
+          },
+          {
+            "ancora": "Explique do seu jeito a diferença entre a raiz de cento e vinte e um e as soluções de x ao quadrado igual a cento e vinte e um.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique do seu jeito a diferença entre a raiz de cento e vinte e um e as soluções de x ao quadrado igual a cento e vinte e um.",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o painel de onze por onze e as duas colunas, a equação e a raiz, paradas, enquanto quem assiste explica a diferença entre elas"
+      },
+      "bloco": "video-62-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No escritório, a Débora e o André planejam a reforma da quadra do condomínio, um quadrado de quinhentos e setenta e seis metros quadrados. [confident, clear, unhurried voice] O André tentou na calculadora: vinte e três ao quadrado dá quinhentos e vinte e nove, pouco; vinte e quatro ao quadrado acerta. [engaging, energetic, conversational voice] A Débora partiu em quadrados conhecidos: quinhentos e setenta e seis é dezesseis vezes trinta e seis, e quatro vezes seis dá vinte e quatro. [curious] Os dois chegaram a vinte e quatro. O que cada método mostra que o outro não mostra? [short pause] [pleased, lively voice] A tentativa do André confere na hora, mas depende do chute. A Débora usou uma regra que vale: raiz de a vezes b é raiz de a vezes raiz de b, para a e b maiores ou iguais a zero. [thoughtful] Para a soma, não vale. No quadro de decisão, dois cômodos quadrados, de nove e de dezesseis metros quadrados, viram um só. Os caminhos: somar os lados; somar as áreas e tirar a raiz; ou medir o contorno. [curious] Qual caminho dá o lado do cômodo novo? [short pause] [pleased, lively voice] Somar as áreas: a raiz de vinte e cinco é cinco metros. Sete daria quarenta e nove. A raiz da soma não é a soma das raízes.\n\n[engaging, energetic, conversational voice] Vou manter a base e variar o expoente. Acompanhe o fator que leva de um resultado ao seguinte e use essa relação para chegar ao alvo. Depois dos dois casos, registre sua primeira tentativa e compare com a revisão.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: primeiro, montar cento e sessenta e nove; depois, ler o lado; e, por fim, a raiz principal. [engaging, energetic, conversational voice] O quadrado do jogo precisa de cento e sessenta e nove quadradinhos. [curious] Faça a sua aposta: o lado fica perto de dez, de cinquenta ou de oitenta e cinco? [short pause] [upbeat, encouraging voice] Compare sua ideia com o resultado.",
+      "cena": {
+        "clipe": "video-62-aplicar",
+        "aula": 62,
+        "titulo": "Tentar na calculadora ou partir em quadrados",
+        "duracaoEstimadaS": 135,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora-trabalho"
+        },
+        "cenario": "escritorio-da-debora",
+        "objetos": [
+          "planta-da-quadra",
+          "calculadora",
+          "formula-com-legenda",
+          "quadro-de-decisao",
+          "cartao-do-plano",
+          "cartao-do-jogo",
+          "computador-rl-2-62-3"
+        ],
+        "planos": [
+          {
+            "ancora": "No escritório, a Débora e o André planejam a reforma da quadra do condomínio, um quadrado de quinhentos e setenta e seis metros quadrados.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O André tentou na calculadora: vinte e três ao quadrado dá quinhentos e vinte e nove, pouco; vinte e quatro ao quadrado acerta.",
+            "plano": "comparacao",
+            "alvo": "metodo-do-andre"
+          },
+          {
+            "ancora": "Para a soma, não vale.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-decisao"
+          },
+          {
+            "alvo": "computador-rl-2-62-3",
+            "ancora": "Vou manter a base e variar o expoente",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O quadrado do jogo precisa de cento e sessenta e nove quadradinhos.",
+            "plano": "conjunto",
+            "alvo": "malha-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No escritório, a Débora e o André planejam a reforma da quadra do condomínio, um quadrado de quinhentos e setenta e seis metros quadrados.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Escritório da Débora; no monitor, a planta da quadra quadrada com “576 m²”. André de pé com a calculadora; Débora à mesa; Helena à esquerda."
+          },
+          {
+            "ancora": "No escritório, a Débora e o André planejam a reforma da quadra do condomínio, um quadrado de quinhentos e setenta e seis metros quadrados.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No escritório, a Débora e o André planejam a reforma da quadra do condomínio, um quadrado de quinhentos e setenta e seis metros quadrados.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No escritório, a Débora e o André planejam a reforma da quadra do condomínio, um quadrado de quinhentos e setenta e seis metros quadrados.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O André tentou na calculadora: vinte e três ao quadrado dá quinhentos e vinte e nove, pouco; vinte e quatro ao quadrado acerta.",
+            "alvo": "metodo-do-andre",
+            "mecanismo": "aparecer",
+            "detalhe": "Metade esquerda: a calculadora com 23 × 23 = 529 (pouco) e 24 × 24 = 576 (certo)."
+          },
+          {
+            "ancora": "A Débora partiu em quadrados conhecidos: quinhentos e setenta e seis é dezesseis vezes trinta e seis, e quatro vezes seis dá vinte e quatro.",
+            "alvo": "metodo-da-debora",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Metade direita, o mesmo 576 de partida: 576 = 16 × 36; √16 = 4; √36 = 6; 4 × 6 = 24."
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A tentativa do André confere na hora, mas depende do chute.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo do André, o rótulo “Confere, mas depende do chute”; embaixo da Débora, “Vale para qualquer produto”; no centro: √(ab) = √a · √b, com a ≥ 0 e b ≥ 0."
+          },
+          {
+            "ancora": "Para a soma, não vale.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de decisão. Situação: “Dois quadrados, 9 m² e 16 m², viram um só.” Caminhos: “Somar os lados: 3 + 4”; “Somar as áreas e tirar a raiz”; “Medir o contorno dos dois”. Razão: vazia."
+          },
+          {
+            "ancora": "Para a soma, não vale.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Para a soma, não vale.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Qual caminho dá o lado do cômodo novo?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três caminhos pulsam, um de cada vez."
+          },
+          {
+            "ancora": "Qual caminho dá o lado do cômodo novo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho dá o lado do cômodo novo?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Qual caminho dá o lado do cômodo novo?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Somar as áreas: a raiz de vinte e cinco é cinco metros.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Razão: √(9 + 16) = √25 = 5; 7² = 49 riscado; “√(a + b) ≠ √a + √b”."
+          },
+          {
+            "ancora": "Somar as áreas: a raiz de vinte e cinco é cinco metros.",
+            "alvo": "debora",
+            "pose": "apontar-d"
+          },
+          {
+            "alvo": "computador-rl-2-62-3",
+            "ancora": "Vou manter a base e variar o expoente",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar Do alvo ao expoente. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 62; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Montar 169”, “Ler o lado”, “Raiz principal”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O quadrado do jogo precisa de cento e sessenta e nove quadradinhos.",
+            "alvo": "malha-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a malha 15 × 15 com o quadrado de 1 quadradinho no canto, o botão + borda e o alvo 169."
+          },
+          {
+            "ancora": "O quadrado do jogo precisa de cento e sessenta e nove quadradinhos.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Faça a sua aposta: o lado fica perto de dez, de cinquenta ou de oitenta e cinco?",
+            "alvo": "malha-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma borda entra."
+          },
+          {
+            "ancora": "Faça a sua aposta: o lado fica perto de dez, de cinquenta ou de oitenta e cinco?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a malha do jogo com o quadrado de um quadradinho e o cartão do plano ao lado, parados: a aposta fica com quem assiste"
+      },
+      "bloco": "video-62-aplicar"
+    }
+  ]
+}

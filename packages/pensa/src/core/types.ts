@@ -57,6 +57,12 @@ export interface PensaHostAdapter {
   theme?: 'light' | 'dark'
   /** Kids only: the Zappy poses. Adult hosts omit them and the planner shows no mascot. */
   mascotImages?: Partial<Record<PensaMascotPose, string>>
+  /** Ilustrações dos cartões de início. As ideias salvas usam os quadros da conta. */
+  galleryArt?: {
+    blank: string
+    faisca: readonly [string, string, string]
+    explorador: readonly [string, string, string]
+  }
   /**
    * The host already knows this is a read-only support session. Without it the planner still
    * switches to read-only when the BFF answers `IMPERSONATION_READONLY`.

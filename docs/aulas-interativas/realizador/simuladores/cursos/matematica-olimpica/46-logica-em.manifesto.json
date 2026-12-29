@@ -1,0 +1,258 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-46-logica-em",
+  "title": "Argumentos com quantificadores e conectivos",
+  "blocks": [
+    {
+      "key": "video-46-ideia",
+      "plannedVideo": "Título: O que uma regra com todo garante\n\nFala integral e direção visual no roteiro 46-logica-em.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-46-ideia-1",
+      "plannedVideo": "Título: A volta da regra\n\nFala integral e direção visual no roteiro 46-logica-em.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: uma regra sobre todos de um grupo não diz nada sobre quem está fora dele.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Comece pelo plano: toque na placa e leia a regra.",
+                "hints": [
+                  "Leia a regra: de que forma ela fala?",
+                  "Compare a forma do cartão com a da regra."
+                ],
+                "config": {
+                  "mechanic": "aula_con_pistas",
+                  "momento": 1,
+                  "regra": {
+                    "forma": "quadrado",
+                    "pintura": "listrado"
+                  },
+                  "cartao": "triangulo",
+                  "plano": ["Ler a regra", "Olhar o cartão", "Concluir"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "A regra diz “todo quadrado é listrado”. Pode existir um triângulo liso?",
+                    "opcoes": ["Pode", "Não pode"]
+                  },
+                  "situacao": {
+                    "contexto": "O aviso da empresa diz: todo turno da noite recebe adicional. Um funcionário é do turno da tarde. O aviso diz se ele recebe?",
+                    "metodos": [
+                      "Concluir que não recebe: não é da noite",
+                      "Ver que o aviso não fala da tarde",
+                      "Comparar o salário com o de um colega"
+                    ],
+                    "pergunta": "Por que o aviso não decide o caso da tarde?",
+                    "razoes": [
+                      "Uma regra sobre a noite não diz nada sobre os outros turnos.",
+                      "Se a noite recebe, a tarde não recebe.",
+                      "A tarde é o turno com mais gente."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_pistas",
+                  "falas": [
+                    "Comece pelo plano: toque na placa e leia a regra.",
+                    "A regra: todo quadrado é listrado. Agora toque no cartão.",
+                    "O cartão é um triângulo. Como ele é por dentro?"
+                  ],
+                  "conclusao": {
+                    "certa": "nao",
+                    "erros": [
+                      {
+                        "valor": "listrado",
+                        "fala": "Listrado pode ser, mas confira: de que forma a regra fala? E o cartão, que forma tem?"
+                      },
+                      {
+                        "valor": "liso",
+                        "fala": "Liso pode ser, mas confira: a regra fala de quadrados, e o cartão é um triângulo."
+                      }
+                    ]
+                  },
+                  "explanation": "Isso! A regra só fala de quadrados. O cartão é um triângulo: pode ser listrado ou liso.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "O aviso só fala da noite. Concluir que a tarde não recebe é ler nele o que ele não diz.",
+                      "É a mesma lógica da aula: a regra fala de todo turno da noite; da tarde, não diz nada. Falta outra regra.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o que o aviso garante."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! A regra só fala de quadrados. O cartão é um triângulo: pode ser listrado ou liso.",
+                      "Isso não está no aviso: a tarde pode receber adicional por outra regra.",
+                      "Quantas pessoas trabalham à tarde não muda o que o aviso garante."
+                    ]
+                  }
+                }
+              },
+              "desafio": "O que basta para derrubar uma afirmação sobre todos os casos? Diferencie provar que existe de provar que sempre vale.",
+              "percursoRealizador": "3-46"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a volta de uma regra precisa ser conferida, e um caso basta para derrubá-la.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Um cartão é liso. Precisa ser círculo? Monte cartões e teste a regra.",
+                "hints": [
+                  "Monte cartões lisos de formas diferentes e leia o porquê de cada linha.",
+                  "Para cada cartão liso, a regra aceita? Olhe a forma de cada um."
+                ],
+                "config": {
+                  "mechanic": "aula_con_pistas",
+                  "momento": 2,
+                  "regra": {
+                    "forma": "circulo",
+                    "pintura": "liso"
+                  },
+                  "plano": ["Montar cartões", "Conferir a regra", "Concluir"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "A regra diz “todo círculo é liso”. Então todo cartão liso é círculo?",
+                    "opcoes": ["É", "Não é"]
+                  },
+                  "situacao": {
+                    "contexto": "O gerente diz: todos os 8 caixas aceitam cartão. Um cliente quer mostrar que ele está errado. O que basta mostrar?",
+                    "metodos": [
+                      "Achar 1 caixa que não aceita cartão",
+                      "Mostrar que nenhum caixa aceita cartão",
+                      "Juntar reclamações de outros clientes"
+                    ],
+                    "pergunta": "Por que 1 caixa basta?",
+                    "razoes": [
+                      "1 em 8 é pouco e não muda a média.",
+                      "\"Todos\" e \"nenhum\" são o contrário um do outro.",
+                      "Negar \"todos aceitam\" é dizer \"pelo menos 1 não aceita\"."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_pistas",
+                  "falas": [
+                    "Um cartão é liso. Precisa ser círculo? Monte cartões e teste a regra.",
+                    "Então: um cartão liso precisa ser círculo?"
+                  ],
+                  "dica": "Monte um cartão liso de outra forma.",
+                  "explanation": "Não precisa! Um liso de outra forma também respeita a regra, que só fala de círculos.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma lógica da aula: para negar \"todos\", basta 1 contraexemplo. Um caixa sem cartão.",
+                      "É mais do que precisa: com 7 aceitando e 1 não, o gerente já errou.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o que derruba o \"todos\"."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Não é média: \"todos\" cai com 1 caixa fora, seja em 8 ou em 100.",
+                      "Não são a negação: com 7 aceitando e 1 não, as duas frases são falsas.",
+                      "Não precisa! Um liso de outra forma também respeita a regra, que só fala de círculos."
+                    ]
+                  },
+                  "resposta": {
+                    "certa": "nao",
+                    "erros": [
+                      {
+                        "valor": "sim",
+                        "fala": "Olhe a tabela: os cartões lisos que a regra aceita são todos círculos?"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-46-conferir",
+      "plannedVideo": "Título: Conferir a solução: a volta usada como regra\n\nFala integral e direção visual no roteiro 46-logica-em.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O que uma regra com todo garante",
+      "objective": "Ler uma regra com “todo”, concluir o que ela garante para um caso do grupo, reconhecer que ela não diz nada sobre quem está fora do grupo e derrubar a volta da regra com um contraexemplo.",
+      "intent": "explanation",
+      "blockKeys": ["video-46-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-46-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "A volta da regra",
+      "objective": "Ler uma regra com “todo”, concluir o que ela garante para um caso do grupo, reconhecer que ela não diz nada sobre quem está fora do grupo e derrubar a volta da regra com um contraexemplo.",
+      "intent": "explanation",
+      "blockKeys": ["video-46-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-46-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ler uma regra com “todo”, concluir o que ela garante para um caso do grupo, reconhecer que ela não diz nada sobre quem está fora do grupo e derrubar a volta da regra com um contraexemplo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Conferir a solução: a volta usada como regra",
+      "objective": "Ler uma regra com “todo”, concluir o que ela garante para um caso do grupo, reconhecer que ela não diz nada sobre quem está fora do grupo e derrubar a volta da regra com um contraexemplo.",
+      "intent": "explanation",
+      "blockKeys": ["video-46-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-46-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-46-ideia-2",
+    "video-46-ideia-3",
+    "video-46-ideia-4",
+    "video-46-ideia-5"
+  ]
+}

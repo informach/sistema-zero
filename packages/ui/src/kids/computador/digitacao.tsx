@@ -6,7 +6,14 @@ import type {
 } from '@sistemazero/core/activity-games/simulador'
 import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import { ArrowRight, Keyboard, Play, RotateCcw, Star, TrendingUp } from 'lucide-react'
-import { type ComponentProps, type ComponentType, type ReactNode, useEffect, useState } from 'react'
+import {
+  Activity,
+  type ComponentProps,
+  type ComponentType,
+  type ReactNode,
+  useEffect,
+  useState,
+} from 'react'
 import { Botao, BotaoComFigura } from '../botao'
 import { Abas } from '../escolha'
 import type { Balao } from '../fala'
@@ -233,9 +240,9 @@ export function DigitacaoDoPc({
         />
       }
     >
-      {aba === 'treino' ? (
-        treino
-      ) : aba === 'missoes' ? (
+      {/* Ao consultar as outras abas, conserva a frase e desliga os ouvintes do treino. */}
+      <Activity mode={aba === 'treino' ? 'visible' : 'hidden'}>{treino}</Activity>
+      {aba === 'missoes' ? (
         <Missoes
           faixa={faixa}
           missoes={missoes}
@@ -246,9 +253,9 @@ export function DigitacaoDoPc({
             abrirRodada(m, estrelasDe(historico, m) === 3 ? 0 : rodadaDe(historico, m))
           }
         />
-      ) : (
+      ) : aba === 'evolucao' ? (
         <Evolucao faixa={faixa} missoes={missoes} historico={historico} balao={Fala} />
-      )}
+      ) : null}
     </Programa>
   )
 }

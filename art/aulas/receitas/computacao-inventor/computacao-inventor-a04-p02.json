@@ -1,0 +1,444 @@
+{
+  "versao": 1,
+  "cenario": "aurora-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1576,
+      "y": 394,
+      "escala": 0.65
+    },
+    {
+      "id": "debinha-inventor",
+      "x": 1801,
+      "y": 438,
+      "escala": 0.62
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aurora-04-2-00",
+      "id": "aurora-04-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "Minha regra é simples: o saldo é 20 menos 4.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-04-2-01",
+      "id": "aurora-04-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Minha regra é simples: o saldo é 20 menos 4.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Com três, continuava dizendo 16,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-04-2-02",
+      "id": "aurora-04-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Com três, continuava dizendo 16,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O gasto da semana inteira é o número de viagens vezes o preço de uma.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-04-2-03",
+      "id": "aurora-04-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O gasto da semana inteira é o número de viagens vezes o preço de uma.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "menos esse gasto,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-04-2-04",
+      "id": "aurora-04-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "menos esse gasto,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Com duas viagens, quanto sobra no cartão? Diga em voz alta.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-04-2-05",
+      "id": "aurora-04-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Com duas viagens, quanto sobra no cartão? Diga em voz alta.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "por que a regra de tirar 4 uma vez só acertou justamente no teste com uma viagem?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-04-2-06",
+      "id": "aurora-04-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Sobram 12,",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "por que a regra de tirar 4 uma vez só acertou justamente no teste com uma viagem?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-04-2-07",
+      "id": "aurora-04-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "por que a regra de tirar 4 uma vez só acertou justamente no teste com uma viagem?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "No Fluxograma, uso Adicionar bloco e escolho Multiplicar",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-04-2-08",
+      "id": "aurora-04-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "No Fluxograma, uso Adicionar bloco e escolho Multiplicar",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-04-2-09",
+      "id": "aurora-04-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "multiplico por menos dois",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Com três trechos",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aurora-04-2-10",
+      "id": "aurora-04-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Com três trechos",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Adiciono outro bloco",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aurora-04-2-11",
+      "id": "aurora-04-2-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Adiciono outro bloco",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "A seta Seguir",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aurora-04-2-12",
+      "id": "aurora-04-2-12",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A seta Seguir",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Sobram quatro",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aurora-04-2-13",
+      "id": "aurora-04-2-13",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Sobram quatro",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "uma viagem de zero",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aurora-04-2-14",
+      "id": "aurora-04-2-14",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "uma viagem de zero",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-04-2-15",
+      "id": "aurora-04-2-15",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aurora-04-2-03",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "O gasto da semana inteira é o número de viagens vezes o preço de uma.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "menos esse gasto,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-inventor",
+            "debinha-inventor"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "aurora-04-2-08",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "No Fluxograma, uso Adicionar bloco e escolho Multiplicar",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-inventor",
+            "debinha-inventor"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Com três, continuava dizendo 16,",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "cara-surpresa",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Minha regra é simples: o saldo é 20 menos 4.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Com duas viagens, quanto sobra no cartão? Diga em voz alta.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "por que a regra de tirar 4 uma vez só acertou justamente no teste com uma viagem?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Quanto sobra no cartão",
+      "ilustracao": "aurora-04-2-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-inventor",
+      "fala": "Minha regra é simples: o saldo é 20 menos 4.",
+      "tomada": "fala-568f50c7eaf00a6a5a31c3eb"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

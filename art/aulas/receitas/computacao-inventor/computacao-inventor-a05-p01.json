@@ -1,0 +1,237 @@
+{
+  "versao": 1,
+  "cenario": "aurora-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1678,
+      "y": 263,
+      "escala": 1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aurora-05-1-00",
+      "id": "aurora-05-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "Isso: segunda posição, campo vida.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-05-1-01",
+      "id": "aurora-05-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "na primeira, o Raio; na segunda, a Brisa; na terceira, o Tora.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Vou dar 8 de vida para a Brisa, rapidinho.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-05-1-02",
+      "id": "aurora-05-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "qual posição da lista e qual campo da ficha.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Aponte onde fica a vida da Brisa.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-05-1-03",
+      "id": "aurora-05-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Isso: segunda posição, campo vida.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ele mudou a coluna inteira,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-05-1-04",
+      "id": "aurora-05-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "ele mudou a coluna inteira,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Mudar um item é uma coisa; mudar a lista toda é outra.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-05-1-05",
+      "id": "aurora-05-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Mudar um item é uma coisa; mudar a lista toda é outra.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Compare as outras fichas antes e depois.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-05-1-06",
+      "id": "aurora-05-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Compare as outras fichas antes e depois.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aurora-05-1-03",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Isso: segunda posição, campo vida.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ele mudou a coluna inteira,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-inventor"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Compare as outras fichas antes e depois.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Vou dar 8 de vida para a Brisa, rapidinho.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Aponte onde fica a vida da Brisa.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "o que você conferiria para ter certeza de que só ela mudou?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A ficha certa",
+      "ilustracao": "aurora-05-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-inventor",
+      "fala": "Vou dar 8 de vida para a Brisa, rapidinho.",
+      "tomada": "fala-2f5b2fd3d615ce75faba056c"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-realizador",
+  "lessonSlug": "educacao-financeira-realizador-aula-7",
+  "title": "Entender a economia",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: A taxa de referência e o Copom\n\nLigar a Selic, o Copom, a taxa DI e o IPCA à sua função e distinguir a diferença em pontos percentuais da variação relativa de uma taxa.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a07-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Produção não conta toda a história\n\nSeparar no PIB o efeito dos preços e o do volume por fatores, calcular o PIB por habitante como média e reconhecer o que a média não mostra.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a07-p02\n\nAntes do Faça você, mostre Jornal no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nVou separar no jornal uma opinião e uma medição. Para verificar a mudança no preço da cesta, preciso de dois registros comparáveis."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Teste uma previsão, confira o quadro e calcule o efeito de uma mudança. Consulte o exemplo e a calculadora quando quiser. Use apenas os dados do caso. Depois dos dois casos, faça “A manchete e a série” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Cenário fictício: a meta Selic vai de 8% para 10% ao ano, o DI acumula 9% e o IPCA, 4%. Toque numa peça e depois no espaço dela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Relacione cada indicador à sua função.",
+                "hints": [
+                  "A variação de uma taxa em pontos percentuais é uma diferença. A relativa usa uma divisão.",
+                  "Na queda, a variação é comparada com qual taxa?",
+                  "O que decide a taxa de um contrato já assinado?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 13,
+                  "depois": "O que se pode concluir sobre um empréstimo já contratado a taxa fixa?",
+                  "apoio": "Quando uma taxa passa de 4% para 5%, a mudança é de um ponto percentual. Dividindo um por quatro, obtemos alta relativa de 25%.",
+                  "titulo": "Comparar dois boletins",
+                  "consulta": "Em um cenário fictício, a meta Selic passa de 8% para 10% ao ano. A taxa DI acumulada no ano é 9% e o IPCA é 4%.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["IPCA · 4%", "Selic · 10%", "DI · 9%"],
+                    "alvos": [
+                      "Meta definida pelo Copom",
+                      "Referência interbancária",
+                      "Preços ao consumidor"
+                    ]
+                  },
+                  "respostas": [
+                    "Sua taxa cai automaticamente 15%.",
+                    "Sua prestação passa a seguir o IPCA.",
+                    "A taxa fixa do contrato não muda com a meta."
+                  ],
+                  "leituras": [
+                    "Em um cenário fictício, a meta Selic passa de 8% para 10% ao ano. A taxa DI acumulada no ano é 9% e o IPCA é 4%. Destinos. Meta definida pelo Copom, Referência interbancária, Preços ao consumidor. Peças. IPCA · 4%, Selic · 10%, DI · 9%.",
+                    "Opção 1. Sua taxa cai automaticamente 15%. Opção 2. Sua prestação passa a seguir o IPCA. Opção 3. A taxa fixa do contrato não muda com a meta."
+                  ],
+                  "previsao": {
+                    "pergunta": "A meta aumentou 2% em termos relativos?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se a meta cair de 10% para 8,5%, qual será o tamanho da redução relativa em %? Informe o valor positivo.",
+                    "unidade": "%",
+                    "modelo": "Queda relativa = (taxa inicial − taxa final) ÷ taxa inicial × 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 13,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "revisao": 1500,
+                  "variacao": "Teste o seu valor: aplique a queda percentual aos 10%. Você chega a 8,5%?",
+                  "ajuste": "Releia a função escrita em cada espaço. O indicador escolhido faz exatamente isso?",
+                  "tente": "O que decide a taxa de um contrato já assinado?",
+                  "explanation": "A subida foi de dois pontos percentuais, ou 25% sobre 8%. A queda posterior foi de 1,5 ponto, ou 15% sobre 10%. A transmissão da política monetária depende de vários fatores."
+                }
+              },
+              "desafio": "A produção em reais cresceu. Que dados ajudam a distinguir aumento de preços de aumento na quantidade por pessoa?",
+              "percursoRealizador": "2-7"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "PIB nominal de R$ 400 milhões para R$ 462 milhões, preços 10% maiores e população 5% maior. Toque numa peça e depois no espaço dela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Separe preços e volume antes de comparar por pessoa.",
+                "hints": [
+                  "Quanto do crescimento veio só dos preços? E quanto sobra para cada habitante?",
+                  "Com a população parada, por qual fator você divide?",
+                  "O que uma média diz e o que ela não diz?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 14,
+                  "depois": "Por que não podemos inferir quanto cada morador recebeu?",
+                  "apoio": "Se o volume cresce 12% e a população 4%, o fator por pessoa é 1,12 dividido por 1,04, cerca de 1,077. A produção por pessoa sobe perto de 7,7%.",
+                  "titulo": "Produção e população",
+                  "consulta": "O PIB nominal de uma cidade passa de R$ 400 milhões para R$ 462 milhões. O índice de preços da produção sobe 10%. A população cresce 5%.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["1,05", "1,155", "1,10", "1,55"],
+                    "alvos": ["Fator do PIB nominal", "Fator dos preços", "Fator do volume total"]
+                  },
+                  "respostas": [
+                    "A produção média por pessoa não descreve a distribuição de renda.",
+                    "A população sempre recebe parcelas iguais.",
+                    "O PIB mede apenas salários."
+                  ],
+                  "leituras": [
+                    "O PIB nominal de uma cidade passa de R$ 400 milhões para R$ 462 milhões. O índice de preços da produção sobe 10%. A população cresce 5%. Destinos. Fator do PIB nominal, Fator dos preços, Fator do volume total. Peças. 1,05, 1,155, 1,10, 1,55.",
+                    "Opção 1. A produção média por pessoa não descreve a distribuição de renda. Opção 2. A população sempre recebe parcelas iguais. Opção 3. O PIB mede apenas salários."
+                  ],
+                  "previsao": {
+                    "pergunta": "O volume produzido por habitante cresceu?",
+                    "opcoes": ["Subiu", "Caiu", "Ficou igual"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se a população tivesse ficado constante, qual seria a alta real por habitante em %?",
+                    "unidade": "%",
+                    "modelo": "Fator por pessoa = fator do volume ÷ fator da população. Para obter a taxa, retire 1 e multiplique por 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 14,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 0,
+                  "previsao": 2,
+                  "revisao": 500,
+                  "variacao": "Teste o seu percentual: escreva-o como fator e multiplique pelo fator da população. Dá o fator do volume?",
+                  "ajuste": "Todos os espaços pedem fatores. Releia o nome de cada um e veja de que dados ele sai.",
+                  "tente": "O que uma média diz e o que ela não diz?",
+                  "explanation": "O fator nominal é 1,155. Dividindo por 1,10, o fator real é 1,05. Com 5% mais pessoas, a produção real por pessoa fica igual. Com população constante, cresce 5%."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "A manchete e a série",
+              "rever": "Observe a origem do trecho antes de usar o número.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Em Março, escolha Registro de preços. Compare os testes antes de concluir.",
+                "hints": ["Observe a origem do trecho antes de usar o número."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-1-7-3",
+                  "band": "realizador",
+                  "title": "A manchete e a série",
+                  "goal": "Em Março, escolha Registro de preços. Compare os testes antes de concluir.",
+                  "help": "Observe a origem do trecho antes de usar o número.",
+                  "apps": ["Jornal"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O boletim permite concluir que tudo vai dobrar?",
+                      "choices": [
+                        "Apenas a cesta observada pode ser comparada",
+                        "A coluna já comprovou a previsão"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Jornal",
+                      "say": "Em Março, escolha Registro de preços. Use Testar.",
+                      "tip": "Observe a origem do trecho antes de usar o número.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Jornal",
+                      "say": "Veja o mesmo registro em Abril. Use Testar.",
+                      "tip": "Observe a origem do trecho antes de usar o número.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 3",
+                      "app": "Jornal",
+                      "say": "Em Abril, leia Comentário. Use Testar.",
+                      "tip": "Observe a origem do trecho antes de usar o número.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Observe a origem do trecho antes de usar o número.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "jornal"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-1-7-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:0,0",
+                      "accept": ["sim"],
+                      "hint": "Em Março, escolha Registro de preços."
+                    },
+                    {
+                      "key": "ensaio:1,0",
+                      "accept": ["sim"],
+                      "hint": "Veja o mesmo registro em Abril."
+                    },
+                    {
+                      "key": "ensaio:1,1",
+                      "accept": ["sim"],
+                      "hint": "Em Abril, leia Comentário."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Apenas a cesta observada pode ser comparada"],
+                      "hint": "Observe a origem do trecho antes de usar o número."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "0,0"],
+                    ["ensaiar", "1,0"],
+                    ["ensaiar", "1,1"],
+                    ["campo:fim", "Apenas a cesta observada pode ser comparada"]
+                  ],
+                  "explanation": "O preço observado passou de R$ 80 a R$ 84. A opinião vai além do que esses registros demonstram."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "A taxa de referência e o Copom",
+      "objective": "Ligar a Selic, o Copom, a taxa DI e o IPCA à sua função e distinguir a diferença em pontos percentuais da variação relativa de uma taxa.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Produção não conta toda a história",
+      "objective": "Separar no PIB o efeito dos preços e o do volume por fatores, calcular o PIB por habitante como média e reconhecer o que a média não mostra.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ler indicadores com atenção à unidade, à base e ao que o dado deixa de informar.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2", "faca-voce-explorar", "faca-voce-aplicar"]
+}
