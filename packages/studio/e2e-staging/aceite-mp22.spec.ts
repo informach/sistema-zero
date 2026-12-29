@@ -371,10 +371,47 @@ test('aceite MP-22 na staging: release Python, salas e objetivos', async ({ brow
     })
   }
 
-  // A lista da galeria não trouxe o id: o projeto da prova de sala da staging (MP-20, 25/12).
-  const origemDoProjeto = projetoId ? 'galeria' : 'recibo MP-20-24-STAGING-20261225'
-  projetoId ??= '01MAP3MZE2KNX39PBBAYEKEBZB'
-  registrar('projeto-da-sala', { origem: origemDoProjeto })
+  // A galeria guarda a cópia da nuvem no IndexedDB da página: o id do projeto vem de lá.
+  if (!projetoId)
+    projetoId = await equipe.page.evaluate(async () => {
+      const bancos = await indexedDB.databases()
+      for (const { name } of bancos) {
+        if (!name) continue
+        const db = await new Promise<IDBDatabase>((ok, erro) => {
+          const r = indexedDB.open(name)
+          r.onsuccess = () => ok(r.result)
+          r.onerror = () => erro(r.error)
+        })
+        for (const loja of Array.from(db.objectStoreNames)) {
+          const todos = await new Promise<unknown[]>((ok) => {
+            const r = db.transaction(loja, 'readonly').objectStore(loja).getAll(null, 200)
+            r.onsuccess = () => ok(r.result as unknown[])
+            r.onerror = () => ok([])
+          })
+          for (const item of todos) {
+            const texto = JSON.stringify(item) ?? ''
+            if (!texto.includes('Coleta da fam')) continue
+            const id = /"id":"([0-9A-Z]{26})"/.exec(texto)?.[1]
+            if (id) {
+              db.close()
+              return id
+            }
+          }
+        }
+        db.close()
+      }
+      return null
+    })
+  registrar('projeto-da-sala', {
+    achado: Boolean(projetoId),
+    pedidosDaGaleria: [
+      ...new Set(
+        equipe.rede
+          .filter((l) => l.includes('/api/'))
+          .map((l) => l.replace(/[0-9a-f-]{36}|[0-9A-Z]{26}/g, ':id')),
+      ),
+    ].slice(0, 60),
+  })
 
   const convidada = await novaPessoa(browser, 'convidada')
   await entrarNoKids(
