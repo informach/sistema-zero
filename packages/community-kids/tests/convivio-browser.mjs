@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+import { conferirBotaoGrande } from './fixtures/medir-atalho.mjs'
 import { depois, esperar, percorrerTelas, tocar } from './fixtures/percorrer-telas.mjs'
 
 /**
@@ -49,7 +50,18 @@ const muralVazio = (titulo) =>
 
 /** Cada roteiro: [tela, cena, nome da foto, toques]. O Mural das duas faixas menores. */
 const MURAL = ({ convite, vazio, falha, motivo, avisar, obrigado }) => [
-  ['mural', 'cheia', 'Mural', esperar('O sapo feliz')],
+  [
+    'mural',
+    'cheia',
+    'Mural',
+    depois(esperar('O sapo feliz'), async (p) => {
+      if (convite !== 'Mostrar o meu' || p.viewportSize()?.width !== 1440) return
+      const alvo = p.getByRole('button', { name: convite, exact: true })
+      await p.evaluate(() => document.fonts.ready)
+      assert.equal((await alvo.boundingBox()).height, 84)
+      await conferirBotaoGrande(alvo, convite, '28px', 30, 12, 42)
+    }),
+  ],
   ['mural', 'vazia', 'MuralVazio', muralVazio(vazio)],
   ['mural', 'falha', 'MuralNao', esperar(falha)],
   ['mural-fechado', 'cheia', 'MuralFechado'],
@@ -197,7 +209,26 @@ const RECADOS = ({ assunto, campo, contar, obrigado }) => {
   const relatar = depois(tocar(/^Algo me incomodou/), contar)
   return [
     ['recados', 'cheia', 'Recados'],
-    ['recados', 'vazia', 'RecadosVazio'],
+    [
+      'recados',
+      'vazia',
+      'RecadosVazio',
+      async (p) => {
+        const dicas = p.locator('.kz-recados-acoes .kz-item__texto > .kz-apoio')
+        const faixa = await p.locator('html').getAttribute('data-band')
+        if (faixa === 'faisca' || faixa === 'explorador') return
+        const estilos = await dicas.evaluateAll((itens) =>
+          itens.map((dica) => {
+            const estilo = getComputedStyle(dica)
+            return [estilo.fontWeight, estilo.lineHeight]
+          }),
+        )
+        assert.deepEqual(estilos, [
+          ['400', 'normal'],
+          ['400', 'normal'],
+        ])
+      },
+    ],
     ['recados', 'sem-lista', 'RecadosNao'],
     ['recados', 'guardado', 'RecadosGuardado', esperar(/O som do meu jogo sumiu/)],
     ['recados', 'cheia', 'PedirAjuda', pedir],

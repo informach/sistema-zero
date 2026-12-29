@@ -19,13 +19,22 @@ import { cn } from '@/lib/cn'
 import { Parte } from '../moldura/parte'
 
 /** A capa redonda, com o aro branco sobre a cor ou da cor sobre o branco. */
-function Rosto({ track, cor }: { track: LearnerTrackView; cor?: CorDeFuncao }) {
+function Rosto({
+  track,
+  cor,
+  faixa,
+}: {
+  track: LearnerTrackView
+  cor?: CorDeFuncao
+  faixa: AgeBand
+}) {
   return (
     <Foto
       src={capaDaTrilha(track)}
       icone={areaDaTrilha(track.areaSlug).icone}
       className={cn(
-        'aspect-square w-[calc(var(--fx-selo)*0.9)] shrink-0 rounded-full bg-white text-(--sz-action) ring-4',
+        'kz-outras-capa aspect-square shrink-0 rounded-full bg-white text-(--sz-action) ring-4',
+        faixa === 'faisca' && 'lg:ring-6',
         cor ? 'ring-(--da-area)' : 'ring-white',
       )}
     />
@@ -51,8 +60,13 @@ function Trilha({
   const linha = 'flex min-w-0 flex-1 items-start gap-[calc(var(--fx-vao)*0.6)]'
   const resumo = (
     <>
-      <Rosto track={track} cor={jovem ? cor : undefined} />
-      <div className="flex min-w-0 flex-1 flex-col gap-[0.35em] self-center">
+      <Rosto faixa={faixa} track={track} cor={jovem ? cor : undefined} />
+      <div
+        className={cn(
+          'flex min-w-0 flex-1 flex-col',
+          faixa === 'faisca' ? 'self-center gap-[0.35em] lg:gap-3' : 'gap-[0.35em]',
+        )}
+      >
         <h3 className="kz-nome">{nome}</h3>
         {faixa !== 'faisca' && track.objective ? (
           <p className="kz-apoio line-clamp-2">{track.objective}</p>
@@ -108,7 +122,10 @@ function Trilha({
   const comum = {
     solto: true,
     cor: jovem ? undefined : cor,
-    className: 'flex h-full flex-col gap-[calc(var(--fx-vao)*0.5)] p-[calc(var(--fx-vao)*0.65)]',
+    className: cn(
+      'flex h-full flex-col gap-[calc(var(--fx-vao)*0.5)] p-[calc(var(--fx-vao)*0.65)]',
+      faixa === 'faisca' && 'lg:px-5 lg:py-[1.125rem]',
+    ),
   }
   return (
     <li style={{ '--da-area': `var(--kz-${cor})` } as CSSProperties}>
@@ -143,6 +160,7 @@ export function OutrasTrilhas({
   return (
     <Parte
       id="aprender-outras"
+      className={faixa === 'faisca' ? 'lg:gap-5' : undefined}
       titulo={titulo}
       ouvir={
         desde(faixa, 'construtor')

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+import { conferirBotaoGrande } from './fixtures/medir-atalho.mjs'
 import { depois, esperar, percorrerTelas, tocar } from './fixtures/percorrer-telas.mjs'
 
 /**
@@ -296,7 +297,20 @@ async function conferirDestaque(page) {
     assert.equal((await imagem.boundingBox()).height, [286, 282, 282, 252, 212, 212, 212][indice])
     const caixa = await acao.boundingBox()
     assert.equal(caixa.height, [84, 70, 62, 58, 52, 52, 52][indice])
-    assert.ok(Math.abs(caixa.width - [380, 263, 233, 213, 198, 198, 198][indice]) < 1)
+    if (indice === 0) {
+      assert.ok(Math.abs(caixa.width - 380) < 1)
+    } else {
+      const icone = [26, 24, 22, 20, 20, 20][indice - 1]
+      const letra = [24, 21, 19, 18, 18, 18][indice - 1]
+      await conferirBotaoGrande(
+        acao,
+        'Entrar na sala',
+        `${letra}px`,
+        icone,
+        icone * 0.42,
+        caixa.height * 0.45,
+      )
+    }
   }
   if (indice === 0) {
     assert.equal(

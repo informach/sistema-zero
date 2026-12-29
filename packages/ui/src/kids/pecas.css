@@ -2431,7 +2431,7 @@
     color: var(--sz-action);
     font-weight: 900;
     font-size: var(--fx-texto);
-    line-height: 1.2;
+    line-height: 1.35;
     text-decoration: none;
   }
   .kz-ver:focus-visible {
@@ -2452,6 +2452,7 @@
       background: none;
       box-shadow: none;
       font-size: var(--fx-texto);
+      line-height: 1.35;
     }
     .kz-ver.kz-botao:not(:is([data-band="faisca"], [data-band="explorador"]) *) > svg {
       display: none;
@@ -6436,8 +6437,10 @@
     .kz-montar[data-montando="quarto"] .kz-familias:not([data-grandes]) > .kz-escolha.kz-em-pe {
       line-height: normal;
     }
-    :is([data-band="explorador"], [data-band="faisca"])
-      .kz-montar:where([data-montando="quarto"])
+    :is(
+        [data-band="explorador"] .kz-montar,
+        [data-band="faisca"] .kz-montar:where([data-montando="quarto"])
+      )
       .kz-editor__fim
       > .kz-botao--figura
       .kz-ladrilho {

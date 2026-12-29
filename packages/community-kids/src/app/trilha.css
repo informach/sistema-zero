@@ -6,6 +6,32 @@
   [data-band="faisca"] [aria-labelledby="aprender-outras"] .kz-carta--cor {
     border-radius: var(--kz-raio-bloco);
   }
+  .kz-outras-capa {
+    width: calc(var(--fx-selo) * 0.9);
+  }
+  .kz-carta:not(.kz-carta--cor) .kz-outras-capa {
+    width: calc(var(--fx-selo) * 0.95);
+  }
+  [aria-labelledby="aprender-outras"] .kz-bolinhas--menor {
+    --kz-lado: 0.9375rem;
+  }
+  [data-band="faisca"] [aria-labelledby="aprender-outras"] .kz-bolinhas--menor {
+    --kz-lado: 1.125rem;
+    --kz-entre: 0.4375rem;
+  }
+  @media (width >= 64rem) {
+    [data-band="faisca"] [aria-labelledby="aprender-outras"] {
+      & .kz-secao {
+        line-height: 1.08;
+      }
+      & .kz-outras-capa {
+        width: 6.5rem;
+      }
+      & .kz-nome {
+        font-size: var(--fx-letra-g);
+      }
+    }
+  }
   /* As orientações usam a mesma régua no Aprender, no curso e na trilha. */
   .kz-passos-aprender {
     width: 100%;

@@ -1749,6 +1749,8 @@
     --kz-logo: 13.25rem;
   }
   /* A mesma entrelinha no menu lateral, na conta e na barra inferior. */
+  .kids-menu.kz-lateral .kz-menu__nome,
+  .kz-menu--aberto .kz-menu__nome,
   .kids-menu.kz-menu--barra:not(:has(> :nth-child(6))) .kz-menu__nome,
   .kids-menu .kz-menu__item,
   .kids-menu .kz-menu__quadrado {
@@ -2353,16 +2355,32 @@
   }
 }
 
-/* Na retomada do Explorador, o Ouvir fica ao lado da chamada e do selo.
-   Em telas estreitas o texto pode quebrar sem passar por baixo do botão. */
-@media (width < 64rem) {
-  [data-band="explorador"] .kz-destaque[data-lugar="inicio"]:has(.kz-partes) {
-    & .kz-destaque__placas .kz-selo {
-      min-height: 0;
-      padding: 0.3em 0.8em;
-      line-height: 1.35;
-      white-space: normal;
+/* A contagem da retomada e do desafio usa o mesmo peso da legenda em negrito da prancha. */
+.kz-progresso-desafio .kz-progresso__conta,
+.kz-destaque[data-lugar="inicio"] .kz-progresso__conta {
+  font-weight: 900;
+}
+[data-band="explorador"] .kz-destaque[data-lugar="inicio"]:has(.kz-partes) {
+  & .kz-destaque__placas .kz-selo {
+    min-height: 0;
+    padding: 0.3em 0.8em;
+    line-height: 1.35;
+    white-space: normal;
+  }
+  @media (width >= 64rem) {
+    & .kz-partes > ol {
+      gap: 0.625rem;
     }
+    & .kz-partes li {
+      font-weight: 800;
+    }
+    & .kz-partes__bola {
+      width: var(--fx-ladrilho);
+      height: var(--fx-ladrilho);
+      font-size: var(--fx-letra);
+    }
+  }
+  @media (width < 64rem) {
     & .kz-partes {
       gap: calc(var(--fx-vao) * 0.55);
     }
@@ -2412,5 +2430,80 @@
         overflow-wrap: anywhere;
       }
     }
+  }
+}
+
+/* O título da trilha fica na capa. No alto há espaço para o nome do botão. */
+@media (width < 40rem) {
+  [data-band="faisca"] .kz-cabecalho:has(+ .kz-trilha) {
+    & .kz-cabecalho__apoios {
+      align-self: center;
+    }
+    & .kz-ouvir--apoios {
+      width: auto;
+      padding-inline: 1em;
+    }
+    & .kz-ouvir--apoios > span {
+      position: static;
+      width: auto;
+      height: auto;
+      clip-path: none;
+      overflow: visible;
+    }
+  }
+}
+
+/* No desktop, o primeiro acervo e o ranking desligado usam o mesmo recado da Faísca. */
+@media (width >= 80rem) {
+  .kids-pagina:has(> .kz-ranking-desligado) {
+    min-height: 100dvh;
+    padding-bottom: 4rem;
+  }
+  .kz-ranking-desligado .kz-recado__texto > .kz-acoes {
+    margin-top: 0;
+  }
+  [data-band="faisca"] section:has(> .kz-primeira-criacao) + #acervo > .kz-recado,
+  .kz-recado.kz-ranking-desligado {
+    flex: 1;
+    min-height: 32.5rem;
+    padding: 3.25rem 2.5rem;
+    gap: 1.625rem;
+    & .kz-figura {
+      width: 11.875rem;
+      height: 11.875rem;
+    }
+    & .kz-recado__texto {
+      gap: 1.625rem;
+    }
+    & .kz-linha {
+      gap: 1rem;
+    }
+    & .kz-secao {
+      font-size: 2.625rem;
+      line-height: 1.08;
+    }
+    & p {
+      font-size: 1.5rem;
+      max-width: 30ch;
+      line-height: 1.35;
+      text-wrap: balance;
+      font-weight: 800;
+    }
+  }
+}
+
+@media (width >= 64rem) {
+  [data-band="faisca"] .kz-mural-mostrar {
+    --fx-icone: 1.875rem;
+  }
+}
+
+.kz-recados-acoes .kz-item__texto > .kz-apoio {
+  font-weight: 400;
+  line-height: normal;
+}
+@media (width >= 64rem) {
+  [data-band="faisca"] .kz-janela--apoios .kz-secao {
+    line-height: 1.08;
   }
 }
