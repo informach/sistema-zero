@@ -192,7 +192,7 @@ describe('a galeria em cada faixa', () => {
       for (const nome of ['Abrir cópia de um quadro', 'Meus planos de jogos'])
         expect(await botao(nome)).toBeTruthy()
       expect(nomes()).toEqual(['Aventura', 'Castelo'])
-      fireEvent.click(screen.getByRole('tab', { name: 'Mais antigos' }))
+      fireEvent.click(screen.getByRole('tab', { name: 'Mais antigas' }))
       expect(nomes()).toEqual(['Castelo', 'Aventura'])
     })
 
