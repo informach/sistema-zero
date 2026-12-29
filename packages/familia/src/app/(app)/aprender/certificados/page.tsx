@@ -23,7 +23,7 @@ export default async function CertificatesPage() {
       <CabecalhoAprender
         atual="certificados"
         titulo="Meus certificados"
-        lead="Cada curso concluído gera um certificado com o seu nome completo e um link para qualquer pessoa conferir."
+        lead="Baixe seus certificados ou compartilhe o link de validação. Confira seu nome completo antes de enviar."
         temCrianca={frame?.temCrianca ?? true}
       />
       <PageBody>

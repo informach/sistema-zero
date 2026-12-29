@@ -248,7 +248,7 @@ await runFamiliaComponentBrowser(
           const secoes = await main.locator('h2').allTextContents()
           assert.ok(secoes.indexOf('Meus cursos') < secoes.indexOf('Trilhas para você'))
           await main.getByRole('heading', { name: 'Minha lista' }).waitFor()
-          await main.getByRole('heading', { name: 'A trilha das crianças' }).waitFor()
+          await main.getByRole('heading', { name: 'Para fazer juntos no Kids' }).waitFor()
           const guia = main.getByRole('link', { name: 'Abrir o guia da faixa de Theo' })
           await guia.waitFor()
           // O botão pode ir para a próxima linha. A faixa não deve partir no meio da palavra.
@@ -294,7 +294,7 @@ await runFamiliaComponentBrowser(
               method: 'PUT',
             })
             // O filtro "Na minha lista" e a busca moram na URL.
-            await todos.getByRole('button', { name: 'Na minha lista' }).click()
+            await todos.getByRole('button', { name: 'Na minha lista', exact: true }).click()
             await page.waitForURL((u) => u.searchParams.get('acesso') === 'lista')
             assert.equal(await todos.locator('tbody tr').count(), 2)
             await todos.getByRole('button', { name: 'Todos' }).click()
@@ -326,7 +326,7 @@ await runFamiliaComponentBrowser(
         if (nome === 'aprender-sem-crianca') {
           await main.getByRole('heading', { name: 'Minha lista' }).waitFor()
           assert.equal(
-            await main.getByRole('heading', { name: 'A trilha das crianças' }).count(),
+            await main.getByRole('heading', { name: 'Para fazer juntos no Kids' }).count(),
             0,
           )
           assert.equal(
@@ -395,7 +395,7 @@ await runFamiliaComponentBrowser(
           await main.getByText('Onde você parou: “Testar a frase', { exact: false }).waitFor()
           await main.getByText('Continue aqui').waitFor()
           await main
-            .getByText('Fica pronto quando você concluir as 7 aulas, com o seu nome completo.')
+            .getByText('Para receber o certificado com seu nome completo, conclua as 7 aulas.')
             .waitFor()
           await main.getByRole('heading', { name: 'Materiais de apoio' }).waitFor()
           await main.getByRole('heading', { name: 'Avaliar o curso' }).waitFor()
@@ -537,6 +537,138 @@ await runFamiliaComponentBrowser(
         await alvosDeToque(page, onde)
         await letraMinima(page, onde)
         await page.screenshot({ path: join(artifacts, `${nome}-${largura}.png`), fullPage: true })
+      }
+    }
+    for (const largura of [1440, 390, 320, 768]) {
+      // Libere o processo de renderização entre larguras, inclusive em máquinas com pouca memória.
+      const tela = await page.context().newPage()
+      const erros = []
+      tela.on('pageerror', (e) => erros.push(e))
+      tela.setDefaultTimeout(15000)
+      try {
+        await tela.setViewportSize({ width: largura, height: 900 })
+        for (const nome of [
+          'compra',
+          'retomar',
+          'dupla',
+          'concluido',
+          'formacao',
+          'estudo',
+          'kids',
+          'lista',
+          'busca',
+          'falha-lista',
+        ]) {
+          const filtro = nome === 'lista' || nome === 'falha-lista' ? '&acesso=lista' : ''
+          await tela.goto(`${origin}/aprender?variacao=familia-${nome}${filtro}`)
+          const main = tela.locator('#conteudo')
+          const busca = main.getByRole('searchbox', { name: 'Buscar curso' })
+          await busca.waitFor()
+          const cursos = main.locator('#todos-os-cursos article')
+          if (nome === 'busca') {
+            await busca.fill('Vivi')
+            await cursos.filter({ hasText: 'vilão' }).waitFor({ state: 'detached' })
+            assert.equal(await cursos.count(), 1)
+            await busca.fill('telas')
+            await cursos.filter({ hasText: 'vilão' }).waitFor()
+            assert.equal(await cursos.count(), 1)
+          } else if (nome === 'falha-lista') {
+            await main.getByText(/Não deu para ler a sua lista agora/).waitFor()
+            assert.equal(await cursos.count(), 0)
+          } else {
+            assert.equal(await cursos.count(), nome === 'lista' ? 1 : 2)
+            assert.equal(
+              await main.getByText(/Conhecer a assinatura/).count(),
+              ['retomar', 'dupla', 'concluido'].includes(nome) ? 1 : 0,
+            )
+            if (['retomar', 'kids', 'estudo', 'dupla'].includes(nome)) {
+              assert.ok(
+                (
+                  await cursos
+                    .first()
+                    .getByRole('link', { name: /Continuar a aula 3/ })
+                    .getAttribute('href')
+                ).endsWith(id(103)),
+              )
+              await main.getByText(/Avisar antes de guardar/).waitFor()
+            }
+            if (nome === 'dupla') assert.equal(await main.getByText(/Acesso até/).count(), 2)
+            if (nome === 'compra') {
+              await cursos
+                .first()
+                .getByRole('link', { name: /Começar o curso/ })
+                .waitFor()
+              assert.equal(
+                await cursos
+                  .last()
+                  .getByRole('link', { name: /Ver opções/ })
+                  .getAttribute('href'),
+                '/pacote?curso=transformando-o-vilao-em-aliado',
+              )
+            }
+            if (nome === 'concluido')
+              await main.getByRole('link', { name: 'Meus certificados' }).waitFor()
+            assert.equal(
+              await main.getByRole('link', { name: /Ver atividades para/ }).count(),
+              nome === 'kids' ? 2 : 0,
+            )
+          }
+          await tela.evaluate(async () => {
+            await Promise.all(Array.from(document.images).map((i) => i.decode()))
+          })
+          await semRolagemLateral(tela, nome)
+          await alvosDeToque(tela, nome)
+          await letraMinima(tela, nome)
+          if (largura < 768)
+            await tela.setViewportSize({
+              width: largura,
+              height: await tela.evaluate(() => document.documentElement.scrollHeight),
+            })
+          await tela.screenshot({
+            path: join(artifacts, `familia-${nome}-${largura}.png`),
+            fullPage: true,
+          })
+          if (nome === 'formacao') {
+            await cursos
+              .filter({ hasText: 'autista' })
+              .getByRole('button', { name: /Guardar/ })
+              .click()
+            if (largura < 768)
+              await main.getByRole('button', { name: 'Filtros', exact: true }).click()
+            await main.getByRole('button', { name: 'Na minha lista', exact: true }).click()
+            await cursos.last().filter({ hasText: 'autista' }).waitFor()
+            assert.equal(await cursos.count(), 1)
+          }
+          await tela.setViewportSize({ width: largura, height: 900 })
+        }
+        for (const [slug, nome] of [
+          ['transformando-o-vilao-em-aliado', 'helena'],
+          ['como-ajudar-seu-filho-autista-nas-frustracoes', 'vivi'],
+        ]) {
+          await tela.goto(`${origin}/cursos/${slug}?variacao=familia-curso`)
+          await tela
+            .getByRole('link', {
+              name: nome === 'vivi' ? 'Continuar de onde parei' : 'Começar a primeira aula',
+            })
+            .waitFor()
+          await tela
+            .locator('header img[src^="/entrada/"]')
+            .first()
+            .evaluate((img) => img.decode())
+          await semRolagemLateral(tela, nome)
+          if (largura < 768)
+            await tela.setViewportSize({
+              width: largura,
+              height: await tela.evaluate(() => document.documentElement.scrollHeight),
+            })
+          await tela.screenshot({
+            path: join(artifacts, `familia-${nome}-${largura}.png`),
+            fullPage: true,
+          })
+        }
+        assert.deepEqual(erros, [])
+      } finally {
+        await tela.close()
       }
     }
     // As pranchas abertas no mesmo navegador (com a folha da proposta), para olhar lado a lado.

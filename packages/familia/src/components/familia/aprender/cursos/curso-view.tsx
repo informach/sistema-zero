@@ -59,7 +59,8 @@ export function CursoView({
   const { progress } = course
   const concluido = isCourseDone(course)
   const foto = entrada?.cover ?? course.presenterPhotoUrl ?? course.coverImageUrl ?? null
-  const fotoAlt = course.presenterPhotoUrl && course.presenterName ? course.presenterName : ''
+  const fotoAlt =
+    !entrada && course.presenterPhotoUrl && course.presenterName ? course.presenterName : ''
   const nota = data.nota.state === 'ok' ? data.nota.value : null
   // A anotação aparece na aula em que foi feita; sem aula, na de continuar.
   const notaEm = nota ? (nota.lessonId ?? aqui) : null
@@ -90,7 +91,9 @@ export function CursoView({
         <div className="flex flex-col justify-between gap-4 bg-(--escuro) p-8 text-(--texto-claro) max-md:p-5">
           <div className="flex flex-wrap gap-2">
             <span className="sz-tag bg-(--pen-cartao) text-(--escuro)">
-              {courseKicker({ ...course, forParents: data.parents })}
+              {entrada
+                ? `Curso com a ${entrada.name}`
+                : courseKicker({ ...course, forParents: data.parents })}
             </span>
             <span className="sz-tag bg-(--topo-vidro) text-(--texto-claro)">
               {lessonCountLabel(progress.totalLessons)}
@@ -100,8 +103,10 @@ export function CursoView({
             <h1 className="sz-h1 text-[2.33rem] text-(--texto-claro) [overflow-wrap:anywhere] max-md:text-[1.75rem]">
               {course.title}
             </h1>
-            {entrada && <p>{entrada.intro}</p>}
-            {linhaDeQuem ? <p className="text-(--texto-claro-2)">{linhaDeQuem}</p> : null}
+            {entrada && <p>{entrada.chamada}</p>}
+            {!entrada && linhaDeQuem ? (
+              <p className="text-(--texto-claro-2)">{linhaDeQuem}</p>
+            ) : null}
             <CourseAccessNote
               reason={course.accessReason}
               className="text-(--texto-claro-2) text-[0.85rem]"
@@ -139,7 +144,7 @@ export function CursoView({
                 <Play className="fill-current" aria-hidden />
                 {concluido
                   ? 'Rever o curso'
-                  : progress.completedLessons > 0
+                  : progress.completedLessons > 0 || course.continueLessonId
                     ? 'Continuar de onde parei'
                     : entrada
                       ? 'Começar a primeira aula'
@@ -159,7 +164,14 @@ export function CursoView({
         </div>
         {foto ? (
           <div className="relative min-h-80 bg-(--parte-aprender-suave) max-lg:min-h-56">
-            <img src={foto} alt={fotoAlt} className="absolute inset-0 size-full object-cover" />
+            <img
+              src={foto}
+              alt={fotoAlt}
+              className={cn(
+                'absolute inset-0 size-full',
+                entrada ? 'object-contain p-4' : 'object-cover',
+              )}
+            />
           </div>
         ) : null}
       </header>
@@ -206,7 +218,7 @@ export function CursoView({
             </div>
           ))}
           {course.hasCertificate ? (
-            <div className="sz-flat mt-2 flex items-center gap-3.5 p-4">
+            <div className="sz-flat mt-2 flex flex-wrap items-center gap-3.5 p-4 max-sm:flex-col max-sm:items-start">
               <span className="sz-ico bg-(--estrela-suave) text-(--aviso-texto)">
                 <Award aria-hidden />
               </span>
@@ -214,8 +226,8 @@ export function CursoView({
                 <b>Certificado do curso</b>
                 <span className="text-[0.85rem] text-muted-foreground">
                   {concluido
-                    ? 'Pronto, com o seu nome completo.'
-                    : `Fica pronto quando você concluir ${progress.totalLessons === 1 ? 'a aula' : `as ${progress.totalLessons} aulas`}, com o seu nome completo.`}
+                    ? 'Você concluiu as aulas. Confira a emissão em Certificados.'
+                    : `Para receber o certificado com seu nome completo, conclua ${progress.totalLessons === 1 ? 'a aula' : `as ${progress.totalLessons} aulas`}.`}
                 </span>
               </div>
               {concluido ? (

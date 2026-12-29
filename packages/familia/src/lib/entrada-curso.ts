@@ -3,6 +3,10 @@ import { standaloneFamilyCourse } from '@sistemazero/core/course/family-standalo
 const cursos = {
   'transformando-o-vilao-em-aliado': {
     name: 'Helena',
+    temas:
+      'jogos videogame telas tecnologia limites combinados criação programação blocos criatividade raciocínio',
+    chamada:
+      'Seu filho pede “só mais uma fase”? Veja como aproveitar o interesse pelos jogos para explorar estratégias e inventar um jogo juntos.',
     question: 'Quando seu filho pede “só mais uma fase”, o que ele ainda está tentando fazer?',
     cover: '/entrada/40a17f65ba556395.svg',
     picture: '/entrada/71001c507c76fc2c.svg',
@@ -44,6 +48,9 @@ const cursos = {
   },
   'como-ajudar-seu-filho-autista-nas-frustracoes': {
     name: 'Vivi',
+    temas: 'autismo TEA frustração crise choro transições rotina',
+    chamada:
+      'A brincadeira acabou e veio o choro. Aprenda a reconhecer sinais de frustração, preparar mudanças de rotina e acolher a criança durante uma crise.',
     question:
       'Na hora de guardar o carrinho, Dedé chora. Volte um instante. O que aconteceu logo antes?',
     cover: '/entrada/eb50eae10652a681.svg',
