@@ -14,6 +14,7 @@ const THEO = '44444444-aaaa-4444-8444-444444444444'
 /** As fontes que falham neste caso. */
 const falhar = new Set<string>()
 let criancas: { temCrianca: boolean; criancas: { id: string; band: string | null }[] } | null
+let semExperimentos = false
 let regular = true
 let fechadas: Record<string, string | null> = {}
 let estado: 'ready' | 'unavailable' = 'ready'
@@ -87,6 +88,8 @@ mock.module('@/server/pending-decisions', () => ({
       detalhe: { viewer: request.headers.get('x-sz-viewer'), caminho },
     })
     if (falha('experimentos')) return null
+    if (caminho.startsWith('bibliotecas/demonstracoes') && semExperimentos)
+      return { items: [], nextCursor: null, hasMore: false }
     if (caminho.startsWith('bibliotecas/demonstracoes'))
       return {
         items: [
@@ -292,6 +295,7 @@ mock.module('@/server/shell-context', () => ({
 const { readCriar, readTemaDoMes } = await import('@/server/criar')
 
 beforeEach(() => {
+  semExperimentos = false
   falhar.clear()
   pedidos.length = 0
   criancas = { temCrianca: true, criancas: [{ id: THEO, band: 'explorador' }] }
@@ -402,6 +406,17 @@ describe('readCriar', () => {
     const sem = await readCriar()
     expect(sem.dados.acesso.pinta).toEqual({ kind: 'consultando' })
     expect(sem.dados.acessoFalhou).toBe(true)
+  })
+
+  test('sem experimentos ou com falha nas demonstrações não busca o catálogo', async () => {
+    semExperimentos = true
+    expect((await readCriar()).dados.experimentos).toEqual({ state: 'ok', value: [] })
+    falhar.add('experimentos')
+    expect((await readCriar()).dados.experimentos?.state).toBe('falhou')
+    expect(pedidos.filter((p) => p.fonte === 'rota').map((p) => p.detalhe)).toEqual([
+      { viewer: MARIANA, caminho: 'bibliotecas/demonstracoes?limit=3' },
+      { viewer: MARIANA, caminho: 'bibliotecas/demonstracoes?limit=3' },
+    ])
   })
 
   test('"Meus experimentos" lê a rota de cada criança com a conta da página; sem criança, some', async () => {
