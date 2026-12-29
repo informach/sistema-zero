@@ -1,6 +1,6 @@
 # Produção das aulas do Inventor
 
-[Mapa das 60 aulas](../REVISAO-2026-12-28.md) · [Demonstrações por aula](producao.md) · [Manifestos para importar](cursos/) · [Falas e cenas por aula](producao/)
+[Mapa e demonstrações das 60 aulas](producao.md) · [Manifestos para importar](cursos/) · [Falas e cenas por aula](producao/)
 
 Abra a disciplina em `producao` e escolha o JSON da aula. Em cada parte, use `voz` com as marcações originais e `cena` com os planos e as ações. O campo `manifesto` indica o arquivo correspondente a partir desta pasta. A gravação da parte 2 já inclui o exemplo no computador antes do convite à prática. Não acrescente a fala do guia novamente.
 
@@ -25,7 +25,7 @@ Abra a disciplina em `producao` e escolha o JSON da aula. Em cada parte, use `vo
 | Finanças 5 a 8 | Variar a unidade da taxa, separar juros e amortização, comparar uma notícia com registros e testar a primeira data de saque. |
 | Finanças 9 a 13 | Variar o indexador, a data da retirada e o emissor. Distinguir remuneração e preço, conferir a oferta no acervo e o total no carrinho. |
 
-Nos [simulados de Matemática](../matematica-olimpica/simulados/), a aula de retomada direciona para o conceito da questão e a prática complementar é indicada separadamente. A questão 19 do [simulado de Finanças](../educacao-financeira/avaliacao/simulado.md) usa dados diferentes dos do vídeo. A [auditoria](../AUDITORIA-PEDAGOGICA-INVENTOR.html) registra o diagnóstico anterior às mudanças.
+Nos [simulados de Matemática](../matematica-olimpica/simulados/), a aula de retomada direciona para o conceito da questão e a prática complementar é indicada separadamente. A questão 19 do [simulado de Finanças](../educacao-financeira/avaliacao/simulado.md) usa dados diferentes dos do vídeo.
 
 ## Antes de gravar
 
@@ -47,16 +47,21 @@ No computador da atividade, abra **Programas → Fluxograma** a partir do Invent
 
 Edite os fontes em [missoes](missoes/). Os arquivos `aulas.ts`, `aulas-financas.ts` e `aulas-matematica.ts` contêm as demonstrações, programas, perguntas e critérios. As chaves combinam o número da aula e a posição da prática. Preserve os identificadores e a ordem das atividades já usadas. As novas posições são 3 e 4. A autoria de bibliotecas permanece separada.
 
-Na raiz do repositório, após atualizar a base editorial, execute
+Na raiz do repositório, confira as aulas e os cadernos de gravação sem reescrever os arquivos. A conferência cruza os manifestos, as demonstrações e a sequência dos clipes. Também verifica se a fala de cada parte contém os trechos usados para marcar os planos e eventos.
 
 ```powershell
-bun docs/aulas-interativas-tecnico/computador/gerar.ts inventor
-python -B docs/aulas-interativas/inventor/simuladores/compor.py
-python -B docs/aulas-interativas/inventor/conferir-producao.py --mapa
 bun docs/aulas-interativas-tecnico/computador/gerar.ts inventor --conferir
 bun docs/aulas-interativas-tecnico/computador/validar.ts inventor
 bun docs/aulas-interativas/inventor/matematica-olimpica/simulados/gerar-simulados-inventor.ts --check
 python -B docs/aulas-interativas/inventor/conferir-producao.py
+```
+
+Os cadernos em `producao` têm ajustes editoriais de fala e de marcação que a montagem automática ainda não reproduz. O comando `compor.py --check` compara a montagem integral e aponta essas diferenças. Rodar `compor.py` sem argumentos sobrescreve os cadernos. Para revisar uma mudança, gere a proposta em uma pasta à parte e compare as partes afetadas antes de incorporar os ajustes.
+
+```powershell
+$rascunho = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
+python -B docs/aulas-interativas/inventor/simuladores/compor.py --destino $rascunho
+git diff --no-index --stat docs/aulas-interativas/inventor/simuladores/producao $rascunho
 ```
 
 Para entrega, use os 60 arquivos em `cursos`. O gerador também aceita `--destino` apontando para uma pasta nova fora de docs. Confira as revisões no Admin antes de publicar e só ative a trava de vídeo com a mídia definitiva. Uma simulação individual de colaboração é treino de tomada de decisão. A participação real em grupo e a aprendizagem com crianças ainda precisam de observação própria.
