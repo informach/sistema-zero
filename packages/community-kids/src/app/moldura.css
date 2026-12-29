@@ -1029,7 +1029,7 @@
   display: none;
 }
 @media (width >= 57rem) and (height >= 42rem) {
-  .kz-ajuda--aula:not(:has([data-sz-voice-input])) textarea {
+  .kz-ajuda--aula:not(:has([data-sz-voice-input])) textarea[rows] {
     --kz-altura-voz: calc(var(--fx-toque) + var(--fx-texto) * 0.6);
     min-height: calc(4.6em + var(--kz-altura-voz));
   }
