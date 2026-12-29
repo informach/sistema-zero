@@ -274,4 +274,37 @@ staging, com a equipe:
 
 ## CI
 
-(preenchido no fim da frente)
+Refs `qa/multiplayer-mp38-44-20261229-a` a `-e` (as anteriores apagadas). Cada push teve o CI focado
+cancelado e o completo disparado.
+
+- `-a` (`b64547feed`, run `52479040299`): cancelado na fila pela versão com as correções.
+- `-b` (`0699303d5d`, run `52479625119`): `typecheck-2`, `typecheck-3` e `ci-demais` verdes; o e2e
+  novo do Mundo 3D do Pro chegou às quatro telas no WebKit e no Firefox e reprovou só na conferência
+  do próprio ensaio (procurava `three.module.js`; o `three` passou a ir pelo mapa de importação),
+  corrigida; o `ci-pacotes` reprovou em dois testes do `community-kids` ("a biblioteca sem mapa",
+  uma corrida de tempo que passou no run seguinte). Cancelado.
+- `-c` (`47df4a369b`, run `52483484439`): `typecheck-0/2/3`, `ci-demais`, `ci-banco`, `ci-sandbox`,
+  o kernel e os e2e do WebKit e do Firefox verdes (o Mundo 3D do Pro: WebKit 17,2 s, Firefox 9,5 s).
+  Reprovaram: o `ci-estudio`, no teto do pacote do modo Ponte (4.753.066 bytes; corrigido, decisão
+  9) e no `adapter-support.json` regravado antes das últimas mudanças do mapa (regravado de novo); o
+  `ci-pacotes` e o `typecheck-1`, iguais aos da staging `1f8724cbf5` (run `52465067240`, jobs
+  `162302952141`, o teste do Core "orientação cresce por faixa ... Realizador", e `162302952271`, o
+  Admin sem memória). Cancelado para juntar a staging.
+- `-d` (`ce0b0c05ec`): empurrada e trocada pela `-e` antes do CI (a staging andou de novo).
+- `-e` (**`fa52b65dd2`**, com a origin/staging `c5b2601ef3` juntada por merge, run **`52496401162`**):
+  48 jobs; **todos verdes menos o `ci-pacotes`** (e o agregador `ci`, que reprova só por ele: os
+  outros resultados da parte são `success`). Verdes, entre outros: os quatro `typecheck`,
+  `multiplayer-kernel`, `ci-estudio` (a paridade do cenário no Mundo 3D, 0,42 mm nas três cenas no
+  Linux; os testes novos; o teto do pacote inicial; o `adapter-support.json`), `ci-multiplayer`,
+  `ci-banco`, `ci-sandbox`, `ci-demais`, os três `multiplayer-pacote-local-*`,
+  `multiplayer-online-modos`, `multiplayer-python-browser`, `multiplayer-dispositivos` e os e2e do
+  Estúdio: **o Mundo 3D do Pro nos três navegadores** (Chromium 18,7 s, Firefox 9,5 s, WebKit
+  20,7 s), e o `multiplayer-online-browser` (a sala online com o Mundo 3D, a foto pelo driver real do
+  studio-runtime).
+- **O `ci-pacotes` é da staging, igual:** a staging juntada (`c5b2601ef3`, sem nenhum commit desta
+  branch) foi posta numa ref de QA (`qa/multiplayer-mp38-44-20261229-staging`, run `52501134205`) e o
+  `ci-pacotes` reprovou do mesmo jeito (job `162423085737`): os dois testes do `familia` "a família
+  pausa o mensal com o lembrete escolhido e vê a data do lembrete" e "assinaturas adultas na UI real
+  em DOM isolado". No run `52496401162` são os mesmos testes (job `162407130169`). Esta branch não
+  mexe no `familia`. O run da staging foi cancelado depois do job; a ref foi apagada.
+- O commit seguinte ao `fa52b65dd2` só acrescenta este trecho do recibo (sem código).
