@@ -1,6 +1,7 @@
 import type { CreatorCapability, LearnerToolsView } from '@sistemazero/core/creator-tools'
 import { isPrivilegedRole } from '@sistemazero/member-shell/lib/studio-tier'
 
+import { canShowPythonCreation } from '@sistemazero/member-shell/server/studio-unlocks'
 import { cache } from 'react'
 
 // Menu e página no mesmo render compartilham a leitura, nunca entre sessões.
@@ -44,4 +45,20 @@ export async function studioToolsForSession(
   const capabilities = new Set<CreatorCapability>(learner.capabilities)
   for (const key of ['studio', 'bridge', 'pro'] as const) capabilities.add(key)
   return { ...learner, capabilities: [...capabilities], catalog: 'all' }
+}
+
+/** O papel sozinho não basta. A paleta verificada alimenta as três portas da galeria. */
+export function studioGalleryOptions(
+  tools: LearnerToolsView,
+  role: string | undefined,
+  blocks: readonly string[],
+) {
+  const team = tools.catalog === 'all' && isPrivilegedRole(role)
+  return {
+    showExamples: team,
+    multiplayerLab: team,
+    showPythonCreation:
+      (team && process.env.RAILWAY_ENVIRONMENT_NAME === 'staging') ||
+      canShowPythonCreation(undefined, blocks),
+  }
 }
