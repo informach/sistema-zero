@@ -361,21 +361,31 @@ export function RodadaDeDigitacao({
       onTecla={daTela}
     />
   )
-  const aFrase = <Frase faixa={faixa} frase={frase} pos={fim ? frase.length : r.pos} />
+  const modelo = (
+    <div className={inicio ? 'kz-dig-modelo' : 'kz-dig-folha__alto'}>
+      <MaoDoPc soAtivo={inicio} duasMaos={duasMaos} active={dedoAceso(alvo, acesa, 'esquerda')} />
+      <Frase faixa={faixa} frase={frase} pos={fim ? frase.length : r.pos} />
+      <MaoDoPc
+        right
+        soAtivo={inicio}
+        duasMaos={duasMaos}
+        active={dedoAceso(alvo, acesa, 'direita')}
+      />
+    </div>
+  )
   const miolo = inicio ? (
     <div className="kz-dig-inicio">
-      {aFrase}
+      {modelo}
+      <span className="kz-so-leitor" aria-live="polite">
+        {alvo ? `${alvo.tecla.toUpperCase()} · ${nomeDoDedo(alvo.dedo)}` : ''}
+      </span>
       {teclado}
       {botaoDosSons}
     </div>
   ) : (
     <>
       <div className="kz-dig-folha">
-        <div className="kz-dig-folha__alto">
-          <MaoDoPc duasMaos={duasMaos} active={dedoAceso(alvo, acesa, 'esquerda')} />
-          {aFrase}
-          <MaoDoPc right duasMaos={duasMaos} active={dedoAceso(alvo, acesa, 'direita')} />
-        </div>
+        {modelo}
         <div className="kz-dig-guia">
           <div className="kz-dig-guia__lado">
             {comNumeros && (!feita || (digitou && palavras !== null)) ? (
