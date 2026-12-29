@@ -8,6 +8,33 @@ import { botao, depois, esperar, percorrerTelas, tocar } from './fixtures/percor
  * diário, os certificados, o ranking, o personagem e o quarto. Confere o de sempre (`fixtures/percorrer-telas.mjs`) e, com
  * `--fotos`, guarda tudo em `.cache/fase1-familias/espaco/`.
  */
+async function conferirCartaoDaFaisca(page) {
+  const cartao = page.locator('.kz-eu-faisca')
+  await cartao.getByRole('button', { name: 'Ouvir meu nome' }).waitFor()
+  await page.evaluate(() => document.fonts.ready)
+  const largura = page.viewportSize().width
+  if (largura >= 1280) return
+  const rosto = await cartao.locator('.kz-eu-faisca__rosto').boundingBox()
+  assert.equal(rosto.width, 140)
+  assert.equal(rosto.height, 140)
+  const botoes = await cartao
+    .locator('.kz-eu-faisca__botoes > .kz-botao')
+    .evaluateAll((lista) => lista.map((el) => el.getBoundingClientRect().toJSON()))
+  assert.equal(botoes.length, 3)
+  if (largura < 736) {
+    const faixaDeBotoes = await cartao.locator('.kz-eu-faisca__botoes').boundingBox()
+    for (const botao of botoes) assert.equal(botao.width, faixaDeBotoes.width)
+    if (largura >= 640) return
+    const mais = page.getByRole('button', { name: 'Ver mais', exact: true }).first()
+    if (await mais.isVisible()) {
+      const medalhas = await page.locator('.kz-medalhas').boundingBox()
+      assert.ok((await mais.boundingBox()).y >= medalhas.y + medalhas.height)
+    }
+  } else {
+    assert.ok(botoes.every(({ y }) => y === botoes[0].y))
+  }
+}
+
 async function conferirApelido(page) {
   await page.evaluate(() => document.fonts.ready)
   const dados = await page.locator('.kz-eu__apelido').evaluate((linha) => {
@@ -405,8 +432,8 @@ const COM_DIARIO = [
 ]
 const ROTEIROS = {
   faisca: [
-    ['espaco', 'cheia', 'Espaco'],
-    ['espaco', 'vazia', 'EspacoNovo'],
+    ['espaco', 'cheia', 'Espaco', conferirCartaoDaFaisca],
+    ['espaco', 'vazia', 'EspacoNovo', conferirCartaoDaFaisca],
     ['espaco', 'ferias', 'Ferias'],
     ['espaco', 'cheia', 'MeuNome', mudarNome],
     ['espaco', 'cheia', 'MeuNomeErro', nomeInvalido],
