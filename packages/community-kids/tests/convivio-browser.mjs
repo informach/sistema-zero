@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+import { conferirBotaoGrande } from './fixtures/medir-atalho.mjs'
 import { depois, esperar, percorrerTelas, tocar } from './fixtures/percorrer-telas.mjs'
 
 /**
@@ -56,8 +57,9 @@ const MURAL = ({ convite, vazio, falha, motivo, avisar, obrigado }) => [
     depois(esperar('O sapo feliz'), async (p) => {
       if (convite !== 'Mostrar o meu' || p.viewportSize()?.width !== 1440) return
       const alvo = p.getByRole('button', { name: convite, exact: true })
-      assert.equal((await alvo.locator('svg').boundingBox())?.width, 30)
-      assert.equal(Math.round((await alvo.boundingBox()).width), 324)
+      await p.evaluate(() => document.fonts.ready)
+      assert.equal((await alvo.boundingBox()).height, 84)
+      await conferirBotaoGrande(alvo, convite, '28px', 30, 12, 42)
     }),
   ],
   ['mural', 'vazia', 'MuralVazio', muralVazio(vazio)],

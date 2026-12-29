@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+import { conferirAtalho } from './fixtures/medir-atalho.mjs'
 
 /**
  * O Início, o Aprender, a trilha, o curso e a aula das sete faixas no Chromium: cada tela aparece, as
@@ -20,29 +21,6 @@ const valor = (nome) => process.argv.find((a) => a.startsWith(`--${nome}=`))?.sp
 const so = valor('so')?.split(',')
 const nomes = valor('nome')?.split(',')
 const soFaixa = valor('faixa')?.split(',')
-// A largura das letras varia entre os sistemas. Conferir o ícone, a letra, o
-// espaço e o ajuste ao texto renderizado em vez de fixar a soma em pixels.
-async function conferirAtalho(link, nome, fonte, icone, intervalo, borda) {
-  const medidas = await link.evaluate((a) => {
-    const palavra = a.querySelector('span')
-    const texto = palavra.getBoundingClientRect()
-    const svg = a.querySelector('svg').getBoundingClientRect()
-    return {
-      palavra: palavra.textContent.trim(),
-      fonte: getComputedStyle(palavra).fontSize,
-      icone: svg.width,
-      intervalo: Math.max(texto.left - svg.right, svg.left - texto.right),
-      livre: a.getBoundingClientRect().width - texto.width - svg.width,
-      cortado: palavra.scrollWidth > palavra.clientWidth,
-    }
-  })
-  assert.equal(medidas.palavra, nome)
-  assert.equal(medidas.fonte, fonte)
-  assert.equal(medidas.icone, icone)
-  assert.ok(Math.abs(medidas.intervalo - intervalo) < 0.1, JSON.stringify(medidas))
-  assert.ok(Math.abs(medidas.livre - intervalo - 2 * borda) < 0.1, JSON.stringify(medidas))
-  assert.equal(medidas.cortado, false)
-}
 
 /** [nome, largura, altura]: a altura, sem dizer, é a do celular ou a do computador. */
 const TELAS = (valor('larguras') ?? '1440,768,390').split(',').map((nome) => {
