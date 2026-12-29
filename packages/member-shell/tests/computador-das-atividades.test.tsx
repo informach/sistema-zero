@@ -18,6 +18,7 @@ import { faltaNoExplorador } from '../src/components/activity-library/games/expl
 import { ehFaiscaFinArt } from '../src/components/activity-library/games/faisca-fin-art'
 import MesaVirtual from '../src/components/simulador'
 import { desenhoDoComputador } from '../src/components/simulador/desenhos'
+import { ultimoAvisoDaFeira } from '../src/components/simulador/editores'
 import { chaveLivre, exemploLivre, naMesa, restaurar } from '../src/components/simulador/livre'
 import { ambienteLivre } from '../src/components/simulador/meu-computador'
 import { MissaoNaAula } from '../src/components/simulador/na-aula'
@@ -447,4 +448,20 @@ test('na aula, as práticas ficam no cartão, sem mesa nem diálogo de tela chei
       expect(tela).not.toContain('aria-label="Fechar"')
     }
   }
+})
+
+test('a feira retoma a última versão local do texto sem mudar a ordem dos arquivos', () => {
+  const base = { name: 'Aviso', kind: 'texto' as const, folder: 'pc', origin: 'feira' }
+  const arquivos: Machine['files'] = [
+    { ...base, id: 'primeiro', body: 'Rascunho' },
+    { ...base, id: 'segundo', body: 'Feira das 9 às 16 horas' },
+    { ...base, id: 'antigo', body: 'Exemplo anterior' },
+    { ...base, id: 'outro', folder: 'lixo', body: 'Descartado' },
+    { ...base, id: 'foto', kind: 'imagem', body: 'Mapa' },
+  ]
+  const antes = structuredClone(arquivos)
+  expect(ultimoAvisoDaFeira(arquivos)).toBe('Feira das 9 às 16 horas')
+  expect(arquivos).toEqual(antes)
+  expect(ultimoAvisoDaFeira(arquivos.slice(2))).toBeUndefined()
+  expect(ultimoAvisoDaFeira([])).toBeUndefined()
 })
