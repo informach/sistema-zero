@@ -176,6 +176,7 @@
   gap: calc(var(--fx-texto) * 0.6);
 }
 .kz-escolha-projeto .kz-selo {
+  color: var(--sz-ink);
   font-family: var(--font-body, "Nunito", sans-serif);
   letter-spacing: normal;
   line-height: 1.35;
@@ -241,4 +242,19 @@
 
 [data-band="faisca"] .kz-galeria .kz-comeco--claro .kz-comeco__texto > .kz-apoio {
   color: var(--sz-ink);
+}
+
+.kz-arte-ferramenta {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+@media (width >= 40rem) {
+  .kz-arte-ferramenta {
+    width: 4rem;
+    height: 4rem;
+  }
+  .kz-escolha-projeto .kz-arte-ferramenta {
+    width: 4.25rem;
+    height: 4.25rem;
+  }
 }

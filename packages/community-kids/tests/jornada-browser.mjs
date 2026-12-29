@@ -445,6 +445,20 @@ await runKidsComponentBrowser(
                 'none',
               )
             }
+            if (nome === 'Trilha') {
+              const icones = page.locator('.kz-trilha-troca .kz-abas button > svg')
+              const medidas = await icones.evaluateAll((itens) =>
+                itens.map((icone) => {
+                  const { width, height } = icone.getBoundingClientRect()
+                  return [width, height, Number.parseFloat(getComputedStyle(icone).fontSize)]
+                }),
+              )
+              assert.equal(medidas.length, 2)
+              for (const [w, h, fonte] of medidas) {
+                assert.equal(w, h)
+                assert.ok(Math.abs(w - 1.2 * fonte) < 0.02)
+              }
+            }
             if (nome === 'Trilha' && faixa === 'faisca' && largura === 390) {
               const apoios = await page.locator('.kz-cabecalho .kz-ouvir--apoios').boundingBox()
               assert.equal(Math.round(apoios.width), 142)
