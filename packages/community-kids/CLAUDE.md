@@ -5140,3 +5140,11 @@ trilha. Isso evita baixar uma página de mapa só para redirecionar e permite ad
 a ficha e o histórico no clique. A rota antiga continua válida para links salvos e
 para listas incompletas. A ficha ainda resolve a biblioteca pela revisão no Members
 e confere a licença antes de oferecer o início. Abrir o link não cria tentativa.
+
+### Orientação da trilha no Construtor e no Inventor (29/12/2026)
+
+Em **Como fazer**, procure por **Como aprender nesta trilha**. A dica
+`aprender-na-trilha` em `src/lib/dicas-de-uso.ts` reutiliza o título e os três passos de
+`kidsLearningGuidance` da faixa. A busca considera as dicas mesmo sem tutoriais publicados.
+O texto fica na ajuda. O caminho da trilha e a liberdade de escolher etapas permanecem iguais.
+A cobertura fica em `tests/como-fazer.test.tsx` e `tests/trilha.test.tsx`.
