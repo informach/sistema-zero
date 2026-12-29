@@ -1895,12 +1895,22 @@
       .kz-dias-parte .kz-ladrilho {
         --kz-lado: 4.5rem;
       }
+      #vou-viajar {
+        flex: 1;
+      }
+      #vou-viajar-pergunta {
+        font-size: 1.4375rem;
+      }
       .kz-quantos {
         gap: 0.75rem;
       }
       .kz-quantos .kz-escolha {
         min-height: 4.5rem;
         font-size: 1.875rem;
+        line-height: 1.08;
+        font-family: var(--font-display, "Baloo 2", sans-serif);
+        font-weight: 800;
+        border-radius: 1.375rem;
       }
       .kz-dias-parte .kz-botao {
         min-height: var(--fx-toque-g);

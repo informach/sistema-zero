@@ -49,7 +49,17 @@ const muralVazio = (titulo) =>
 
 /** Cada roteiro: [tela, cena, nome da foto, toques]. O Mural das duas faixas menores. */
 const MURAL = ({ convite, vazio, falha, motivo, avisar, obrigado }) => [
-  ['mural', 'cheia', 'Mural', esperar('O sapo feliz')],
+  [
+    'mural',
+    'cheia',
+    'Mural',
+    depois(esperar('O sapo feliz'), async (p) => {
+      if (convite !== 'Mostrar o meu' || p.viewportSize()?.width !== 1440) return
+      const alvo = p.getByRole('button', { name: convite, exact: true })
+      assert.equal((await alvo.locator('svg').boundingBox())?.width, 30)
+      assert.equal(Math.round((await alvo.boundingBox()).width), 324)
+    }),
+  ],
   ['mural', 'vazia', 'MuralVazio', muralVazio(vazio)],
   ['mural', 'falha', 'MuralNao', esperar(falha)],
   ['mural-fechado', 'cheia', 'MuralFechado'],

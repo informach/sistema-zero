@@ -443,6 +443,9 @@ await runKidsComponentBrowser(
               )
             }
             if (nome === 'Trilha' && faixa === 'faisca' && largura === 390) {
+              const apoios = await page.locator('.kz-cabecalho .kz-ouvir--apoios').boundingBox()
+              assert.equal(Math.round(apoios.width), 142)
+              assert.equal(apoios.y, 94)
               const abas = page.getByRole('tablist', { name: 'Visualização da trilha' })
               const caminho = abas.getByRole('tab', { name: 'Caminho' })
               assert.equal(Math.round((await caminho.boundingBox()).width), 160)

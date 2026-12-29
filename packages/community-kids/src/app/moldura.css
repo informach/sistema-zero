@@ -2431,6 +2431,26 @@
   }
 }
 
+/* O título da trilha fica na capa. No alto há espaço para o nome do botão. */
+@media (width < 40rem) {
+  [data-band="faisca"] .kz-cabecalho:has(+ .kz-trilha) {
+    & .kz-cabecalho__apoios {
+      align-self: center;
+    }
+    & .kz-ouvir--apoios {
+      width: auto;
+      padding-inline: 1em;
+    }
+    & .kz-ouvir--apoios > span {
+      position: static;
+      width: auto;
+      height: auto;
+      clip-path: none;
+      overflow: visible;
+    }
+  }
+}
+
 /* No desktop, o primeiro acervo e o ranking desligado usam o mesmo recado da Faísca. */
 @media (width >= 80rem) {
   .kids-pagina:has(> .kz-ranking-desligado) {
@@ -2467,5 +2487,11 @@
       text-wrap: balance;
       font-weight: 800;
     }
+  }
+}
+
+@media (width >= 64rem) {
+  [data-band="faisca"] .kz-mural-mostrar {
+    --fx-icone: 1.875rem;
   }
 }

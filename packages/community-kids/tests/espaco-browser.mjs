@@ -17,6 +17,13 @@ async function conferirCartaoDaFaisca(page) {
   await cartao.getByRole('button', { name: 'Ouvir meu nome' }).waitFor()
   await page.evaluate(() => document.fonts.ready)
   const largura = page.viewportSize().width
+  if (largura === 390 && (await page.locator('#vou-viajar').count())) {
+    const pergunta = page.locator('#vou-viajar-pergunta')
+    assert.equal(await pergunta.evaluate((el) => getComputedStyle(el).fontSize), '23px')
+    const dias = page.locator('.kz-quantos button')
+    assert.equal(await dias.count(), 6)
+    assert.equal((await dias.first().boundingBox()).height, 72)
+  }
   if (largura >= 1280) {
     const portas = cartao.locator('.kz-eu-faisca__botoes > .kz-botao')
     assert.equal((await portas.first().boundingBox()).height, 84)
