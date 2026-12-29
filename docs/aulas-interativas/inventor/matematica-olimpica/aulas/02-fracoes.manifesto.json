@@ -43,7 +43,7 @@
                   "plano": ["Usar a metade", "Terço do resto", "Contar o que sobra"],
                   "tema": "#7036a7",
                   "previsao": {
-                    "pergunta": "Vão sobrar mais ou menos que 9 peças?",
+                    "pergunta": "De 18, tire metade e depois um terço do resto. Sobram mais ou menos que 9?",
                     "opcoes": ["Mais que 9", "Menos que 9"]
                   },
                   "porque": {

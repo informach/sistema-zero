@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue cada número ao que ele mede.",
+                "prompt": "Ligue cada indicador à taxa ou à mudança que ele mede. Uma peça sobra.",
                 "hints": [
                   "Para a variação, compare a meta de antes com a de depois. A inflação tem um índice próprio.",
                   "O Copom decide a meta da Selic. Procure o que o boletim não informa."
@@ -83,7 +83,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte o total do que a cidade produziu de novo.",
+                "prompt": "Marque apenas o que entra no total da produção nova, sem contar nada duas vezes.",
                 "hints": [
                   "Pergunte de cada linha: foi produzido agora? Já está dentro de outro produto?",
                   "Volte à pergunta: o que você precisaria saber sobre cada pessoa?"

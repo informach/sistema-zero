@@ -2,7 +2,7 @@
   "version": 5,
   "courseSlug": "matematica-olimpica-inventor",
   "lessonSlug": "matematica-olimpica-inventor-08-equacoes",
-  "title": "Transformar relações em equações",
+  "title": "Dois números escondidos nas barras",
   "blocks": [
     {
       "key": "video-8-ideia",
@@ -145,25 +145,25 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora somam 8 e a diferença é 0. Comece tirando a diferença.",
+                "prompt": "Agora somam 8 e a diferença é 0. Toque em “Comparar barras” e descubra quanto vale cada uma.",
                 "hints": ["Sem diferença, as duas barras são iguais: reparta a soma."],
                 "config": {
                   "mechanic": "aula_inv_barras",
                   "momento": 2,
                   "soma": 8,
                   "diferenca": 0,
-                  "plano": ["Tirar a diferença", "Achar o maior"],
+                  "plano": ["Comparar barras", "Repartir a soma"],
                   "tema": "#1b5cf3",
                   "previsao": {
                     "pergunta": "Diferença 0: os dois números são iguais?",
                     "opcoes": ["Iguais", "Diferentes"]
                   },
                   "porque": {
-                    "pergunta": "Por que o maior é 4?",
+                    "pergunta": "Por que cada barra vale 4?",
                     "itens": [
                       "O maior é sempre a metade da soma.",
                       "Diferença 0 quer dizer números iguais: 8 ÷ 2 = 4.",
-                      "Porque 8 − 0 = 8 é o maior."
+                      "Porque cada barra vale a soma inteira."
                     ]
                   }
                 },
@@ -192,13 +192,13 @@
                       "marca": "iguais"
                     }
                   ],
-                  "explanation": "O maior é 4: com diferença 0, os dois são iguais.",
+                  "explanation": "Cada barra vale 4. Juntas somam 8 e a diferença é 0.",
                   "previsao": 0,
                   "porque": {
                     "certo": 1,
                     "falas": [
                       "Só com diferença 0. Com soma 7 e diferença 3, deu 5.",
-                      "O maior é 4: com diferença 0, os dois são iguais.",
+                      "Cada barra vale 4. Juntas somam 8 e a diferença é 0.",
                       "8 é a soma dos dois juntos."
                     ]
                   }

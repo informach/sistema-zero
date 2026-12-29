@@ -2,7 +2,7 @@
   "version": 5,
   "courseSlug": "matematica-olimpica-inventor",
   "lessonSlug": "matematica-olimpica-inventor-09-padroes",
-  "title": "Do desenho à generalização",
+  "title": "O que se repete na sequência?",
   "blocks": [
     {
       "key": "video-9-ideia",
@@ -45,7 +45,7 @@
                   "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
                   "tema": "#0b7a54",
                   "previsao": {
-                    "pergunta": "A posição 52 cai no começo, no meio ou no fim de um bloco?",
+                    "pergunta": "Em blocos de 3 figuras, a posição 52 fica no começo, no meio ou no fim?",
                     "opcoes": ["Começo", "Meio", "Fim"]
                   },
                   "porque": {

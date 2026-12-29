@@ -46,7 +46,7 @@
                   "plano": ["Ler a regra", "Olhar o cartão", "Concluir"],
                   "tema": "#a51957",
                   "previsao": {
-                    "pergunta": "A regra fala de todo quadrado. Ela diz algo dos círculos?",
+                    "pergunta": "A regra diz que todo quadrado é liso. Ela diz algo dos círculos?",
                     "opcoes": ["Diz", "Não diz"]
                   },
                   "porque": {
@@ -124,7 +124,7 @@
                   "plano": ["Montar cartões", "Conferir a regra", "Por quê?"],
                   "tema": "#a51957",
                   "previsao": {
-                    "pergunta": "Um cartão listrado precisa ser círculo?",
+                    "pergunta": "Todo círculo é listrado. Isso obriga todo cartão listrado a ser círculo?",
                     "opcoes": ["Precisa", "Não precisa"]
                   },
                   "porque": {

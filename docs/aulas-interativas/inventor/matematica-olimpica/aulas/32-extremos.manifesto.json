@@ -116,7 +116,7 @@
                   "plano": ["Listar todos", "Medir o contorno", "Escolher o menor"],
                   "tema": "#3f3fb5",
                   "previsao": {
-                    "pergunta": "Com 20, o menor contorno vai ser o mais parecido com um quadrado?",
+                    "pergunta": "Com 20 quadradinhos, o retângulo mais parecido com um quadrado tem o menor contorno?",
                     "opcoes": ["Sim", "Não"]
                   },
                   "porque": {
