@@ -1,5 +1,5 @@
 import type { PacoteCompilado } from '@sistemazero/molda-cenarios-core/compilar'
-import type { AguaDeCenario } from '@sistemazero/molda-cenarios-core/v2'
+import { type AguaDeCenario, prepararConsultaDaAgua } from '@sistemazero/molda-cenarios-core/v2'
 import { Box3, Matrix4, Vector3 } from 'three'
 import { lerGlb, type ModeloCarregado } from '../modelos'
 import { type CampoDeColisao, limitesDoCampo } from '../teste/campo'
@@ -36,6 +36,15 @@ export interface ColisaoDaCena {
    * quem lê filtra as escondidas, as sem nado e as cachoeiras, como ele). MP-38, 29/12/2026.
    */
   readonly aguas: readonly AguaDeCenario[]
+  /**
+   * A lâmina de cada rio, os MESMOS triângulos em que o jogo consulta o nível dele
+   * (`prepararConsultaDaAgua(...).superficie`): posições (x, nível, z) e índices.
+   */
+  readonly laminas: readonly {
+    readonly id: string
+    readonly posicoes: readonly number[]
+    readonly indices: readonly number[]
+  }[]
 }
 
 /** O teto da consulta de triângulos do `MundoDoTeste` (a mesma régua dele). */
@@ -122,6 +131,19 @@ export async function lerColisaoDaCena(
       volume,
       limiteInferior,
       aguas: structuredClone(dados.aguas),
+      laminas: dados.aguas.flatMap((agua) => {
+        if (agua.tipo !== 'rio') return []
+        const superficie = prepararConsultaDaAgua(agua).superficie
+        return superficie
+          ? [
+              {
+                id: agua.id,
+                posicoes: Array.from(superficie.posicoes),
+                indices: Array.from(superficie.indices),
+              },
+            ]
+          : []
+      }),
     }
   } finally {
     mundo?.descartar()

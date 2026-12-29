@@ -51,6 +51,7 @@ export async function readMoldaSceneCollision(
         // O Mundo 3D (MP-38) resgata quem afunda na água da cena ou cai abaixo do chão dela.
         limiteInferior: read.limiteInferior,
         aguas: read.aguas,
+        laminas: read.laminas,
       },
       name: asset.name,
     }

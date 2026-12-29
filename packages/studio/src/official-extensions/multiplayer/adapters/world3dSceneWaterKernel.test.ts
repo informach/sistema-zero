@@ -15,6 +15,7 @@
  */
 import { describe, expect, test } from 'bun:test'
 import { type KernelSeed, validateRules } from '@sistemazero/core/multiplayer'
+import { type AguaDeCenario, prepararConsultaDaAgua } from '@sistemazero/molda-cenarios-core/v2'
 import { createSimulation } from '@sistemazero/multiplayer-sim/session'
 import {
   type World3dMapPhoto,
@@ -85,8 +86,21 @@ function lago(
   }
 }
 
-/** A laje do cenário e as águas dele, como o leitor as entrega. */
+/** A laje do cenário e as águas dele, como o leitor as entrega (com a lâmina de cada rio). */
 function scene(aguas: unknown[]): World3dMapScene {
+  const laminas = (aguas as AguaDeCenario[]).flatMap((agua) => {
+    if (agua.tipo !== 'rio') return []
+    const superficie = prepararConsultaDaAgua(agua).superficie
+    return superficie
+      ? [
+          {
+            id: agua.id,
+            posicoes: Array.from(superficie.posicoes),
+            indices: Array.from(superficie.indices),
+          },
+        ]
+      : []
+  })
   const s = 60
   return {
     id: 'cena-do-lago',
@@ -96,6 +110,7 @@ function scene(aguas: unknown[]): World3dMapScene {
       campo: null,
       limiteInferior: 0,
       aguas,
+      laminas,
     },
   }
 }

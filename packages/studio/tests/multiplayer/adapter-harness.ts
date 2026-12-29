@@ -177,7 +177,13 @@ export function bunEnvironment(
         ...ADAPTER_MODULES[engine].map(
           (module) => `src/official-extensions/multiplayer/adapters/${module}.ts`,
         ),
-        ...(engine === 'world-3d' ? ['src/official-extensions/world-3d/multiplayerMap.ts'] : []),
+        // O mapa com o cenário do Molda (MP-38) mora à parte do mapa, carregado sob demanda.
+        ...(engine === 'world-3d'
+          ? [
+              'src/official-extensions/world-3d/multiplayerMap.ts',
+              'src/official-extensions/world-3d/multiplayerSceneMap.ts',
+            ]
+          : []),
       ].map((path) => readFile(resolve(studio, path), 'utf8')),
     )
     // Fim de linha normalizado: o mesmo hash no Windows (CRLF na cópia de trabalho) e no CI.

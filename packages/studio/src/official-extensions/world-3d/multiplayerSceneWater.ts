@@ -44,8 +44,9 @@ import type {
   RuleExpression,
   SharedFieldDefinition,
 } from '@sistemazero/core/multiplayer'
+// Só o TIPO da água do Molda: a lâmina do rio chega pronta do leitor da cena (o motor dos cenários
+// roda no Worker do editor e no serviço de salas, fora do pacote do editor).
 import type { AguaDeCenario } from '@sistemazero/molda-cenarios-core/v2'
-import { prepararConsultaDaAgua } from '@sistemazero/molda-cenarios-core/v2'
 import {
   WORLD_3D_CAMPFIRE_REACH_SQUARED,
   WORLD_3D_WATER_ACTION,
@@ -108,6 +109,12 @@ const finite = (value: unknown): value is number =>
  */
 export function world3dSceneWaterPlan(input: {
   readonly aguas: readonly unknown[]
+  /** As lâminas dos rios do leitor (`prepararConsultaDaAgua(...).superficie`). */
+  readonly laminas: readonly {
+    readonly id: string
+    readonly posicoes: readonly number[]
+    readonly indices: readonly number[]
+  }[]
   readonly limiteInferior: number | null
   readonly campfires: readonly { readonly x: number; readonly z: number; readonly ground: number }[]
   readonly originGround: number
@@ -150,7 +157,7 @@ export function world3dSceneWaterPlan(input: {
       continue
     }
     if (agua.tipo === 'rio') {
-      const superficie = prepararConsultaDaAgua(agua).superficie
+      const superficie = input.laminas.find((lamina) => lamina.id === agua.id)
       if (!superficie) continue
       const v = superficie.posicoes,
         indices = superficie.indices

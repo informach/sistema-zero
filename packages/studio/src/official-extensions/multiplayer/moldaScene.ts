@@ -58,6 +58,12 @@ export interface MoldaSceneCollision {
    */
   readonly limiteInferior?: number | null
   readonly aguas?: readonly unknown[]
+  /** As lâminas dos rios (os triângulos da consulta do nível), lidas junto com a cena. */
+  readonly laminas?: readonly {
+    readonly id: string
+    readonly posicoes: readonly number[]
+    readonly indices: readonly number[]
+  }[]
 }
 
 /** Uma placa de heightfield: as alturas coluna por coluna (x), cada coluna ao longo de z. */
