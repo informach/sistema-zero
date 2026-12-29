@@ -669,10 +669,8 @@ async function compileSceneMap(
         'Para jogar junto, use um cenário só, com o nome fixo no bloco de cenário. O original foi preservado.',
       ),
     )
-  if (
-    exported.originGround === undefined ||
-    (exported.campfires ?? []).some((f) => f.ground === undefined)
-  )
+  const originGround = exported.originGround
+  if (originGround === undefined || (exported.campfires ?? []).some((f) => f.ground === undefined))
     return refuse(
       issue(
         'MAP_INVALID',
@@ -840,7 +838,7 @@ async function compileSceneMap(
       z: fire.z,
       ground: fire.ground!,
     })),
-    originGround: exported.originGround,
+    originGround,
   })
   return Object.freeze({
     ok: true,
