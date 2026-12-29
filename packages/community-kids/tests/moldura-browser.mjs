@@ -213,8 +213,8 @@ await runKidsComponentBrowser(
           faixa === 'construtor' ? 6 : faixa === 'realizador' ? 4 : 5,
           faixa,
         )
-        assert.deepEqual(grupo.alturas, Array(5).fill(altura), faixa)
-        assert.deepEqual(grupo.passos, Array(4).fill(altura + 2), faixa)
+        assert.deepEqual(grupo.alturas, Array(7).fill(altura), faixa)
+        assert.deepEqual(grupo.passos, Array(6).fill(altura + 2), faixa)
         await foto('grupo')
       }
       await abrir('/quarto', 1440, 900)

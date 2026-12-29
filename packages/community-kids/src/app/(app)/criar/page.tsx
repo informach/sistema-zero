@@ -1,5 +1,4 @@
 import { ageBandIndex } from '@sistemazero/core/age-bands'
-import type { CreativeToolId } from '@sistemazero/core/journey'
 import { kidsPageCopy } from '@sistemazero/core/kids-platform'
 import { StudioWarmup } from '@sistemazero/member-shell/components/creator/studio-warmup'
 import { EsqueletoDeCriacoes } from '@sistemazero/member-shell/components/estados/esqueletos-de-lista'
@@ -12,6 +11,7 @@ import { SecaoPorFerramenta } from '@/components/kids/criar/secao-por-ferramenta
 import { KidsBand } from '@/components/kids/kids-band'
 import { NumerosDaPagina } from '@/components/kids/moldura/numeros-da-pagina'
 import { bandName } from '@/lib/band-tracks'
+import type { FerramentaDoCriar } from '@/lib/ferramentas-do-criar'
 import { readCreationsGrid } from '@/lib/home-data-read'
 import { comunidadeContinuarUrl } from '@/lib/links'
 import { nextBandToolsNotice } from '@/lib/next-band-tools'
@@ -42,7 +42,7 @@ async function CriacoesPorFerramenta({
   abertas,
   comPlanos,
 }: {
-  abertas: readonly CreativeToolId[]
+  abertas: readonly FerramentaDoCriar[]
   comPlanos: boolean
 }) {
   return <PorFerramenta {...(await getCriacoesPorFerramenta(abertas, comPlanos))} />
