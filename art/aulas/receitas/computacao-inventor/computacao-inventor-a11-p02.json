@@ -1,0 +1,272 @@
+{
+  "versao": 1,
+  "cenario": "aurora-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-inventor",
+      "x": 1682,
+      "y": 391,
+      "escala": 0.86
+    },
+    {
+      "id": "zappy",
+      "x": 1614,
+      "y": 40,
+      "escala": 0.57
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aurora-11-2-00",
+      "id": "aurora-11-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "Quem vê pode ajudar,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-11-2-01",
+      "id": "aurora-11-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "duas pessoas discordam sobre a regra de um jogo,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quem vê pode ajudar,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-11-2-02",
+      "id": "aurora-11-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "um colega é zoado no grupo da turma todo dia,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quem vê pode ajudar,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-11-2-03",
+      "id": "aurora-11-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "já pediu para pararem, mas continuam.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quem vê pode ajudar,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-11-2-04",
+      "id": "aurora-11-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Isso, o segundo.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quem vê pode ajudar,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-11-2-05",
+      "id": "aurora-11-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quem vê pode ajudar,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Eu apoiaria a pessoa em particular e pediria ajuda a um adulto de confiança.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-11-2-06",
+      "id": "aurora-11-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Eu apoiaria a pessoa em particular e pediria ajuda a um adulto de confiança.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Uma piada machucou alguém no grupo",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-11-2-07",
+      "id": "aurora-11-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Uma piada machucou alguém no grupo",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-11-2-08",
+      "id": "aurora-11-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "debinha-inventor",
+      "em": {
+        "fala": "já pediu para pararem, mas continuam.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "cara-preocupada",
+      "segundos": 4
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "A diferença está em três coisas:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "cara-preocupada",
+      "segundos": 4
+    },
+    {
+      "ator": "debinha-inventor",
+      "em": {
+        "fala": "Se a turma toda ri, não é brincadeira?",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "cara-preocupada",
+      "segundos": 4
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Aponte o caso que pode ser cyberbullying.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "o que faria para ajudar sem espalhar as mensagens?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Quando não é discordância",
+      "ilustracao": "aurora-11-2-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Se a turma toda ri, não é brincadeira?",
+      "tomada": "fala-172c3a79cfb50f46ba0af3e4"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

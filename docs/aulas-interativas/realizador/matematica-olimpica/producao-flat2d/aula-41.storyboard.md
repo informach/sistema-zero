@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/41-recorrencias.roteiro.md).
 
 ## Clipe video-41-ideia · A regra do próximo termo
 
-Duração estimada: 115 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`
+Duração estimada: 113 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ Duração estimada: 115 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 7 | “Três caminhos: noventa mais dez vezes cinco; somar cinco por mês, do mês um ao dez, nove passos; ou comparar com outra academia.” | detalhe | Na área Caminhos, três cartões: “90 + 10 × 5”, “+ 5 por mês: 9 passos”, “Outra academia”. | só a voz da Helena | situação | mostrar os caminhos |
 | 8 | “Qual caminho dá o valor do mês dez?” | detalhe | Os três cartões parados; a área Razão vazia, tracejada. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | decidir |
 | 9 | “O segundo.” | detalhe | Na área Razão: “do mês 1 ao 10: 9 passos”; embaixo, 90 + 9 × 5 = 135; o cartão “90 + 10 × 5” ganha o rótulo “um passo a mais”. | Helena `apresentar` (satisfeita); André `repouso` | caminhos | justificar a escolha |
-| 10 | “Diga em voz alta quantos passos há do terceiro ao oitavo termo de uma sequência.” | medio | Volta ao quadro de decisão completo, parado, com a tabela de termos ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 10 | “Identifique quantos passos há do terceiro ao oitavo termo de uma sequência.” | medio | Volta ao quadro de decisão completo, parado, com a tabela de termos ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão da mensalidade da academia, com os três caminhos e a razão, parado, enquanto quem assiste conta os passos do terceiro ao oitavo termo.
 
@@ -50,7 +50,7 @@ Duração estimada: 124 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-41-conferir · Conferir a solução: os minutos de estudo
 
-Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 4 | “Do dia um ao dia dois há um aumento; do dia um ao dia três, dois.” | detalhe | Ao lado da linha 3, a tabela dos dias 1, 2 e 3 com setas “+5” entre eles: 2 setas para 3 dias; a linha 3 ganha contorno e o rótulo “n − 1 passos”. | Helena `apresentar` (atencao); André `pensar`; Débora `repouso` | linhas 1, 2 e 4 | explicar sem julgar e nomear a condição |
 | 5 | “O André reescreveu a linha três: do dia um ao dez são nove aumentos, nove vezes cinco, quarenta e cinco.” | conjunto | André risca as linhas 3 e 4 e escreve “9 aumentos: 9 × 5 = 45. Dia 10: 85 min.”; Débora confere. | Helena `apresentar` (satisfeita); André `apontar-d`; Débora `repouso` | caderno | reescrever com a condição |
 | 6 | “O limite: a conta de cinco por dia vale enquanto o plano for de soma fixa.” | detalhe | Embaixo, “+ 5 por dia: soma fixa”. | só a voz da Helena | linhas | nomear o limite |
-| 7 | “Diga em voz alta quantos minutos ele estuda no dia sete, contando os passos.” | medio | A solução reescrita parada, com a tabela dos dias ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 7 | “Identifique quantos minutos ele estuda no dia sete, contando os passos.” | medio | A solução reescrita parada, com a tabela dos dias ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução do André com a linha três reescrita e a contagem dos passos, parada, enquanto quem assiste diz os minutos do dia sete.
 

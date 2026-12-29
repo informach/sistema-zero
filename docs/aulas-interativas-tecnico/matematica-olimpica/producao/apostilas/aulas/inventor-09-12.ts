@@ -136,7 +136,7 @@ const octogono = (x: number, y: number) => regular(x, y, 98, 8, 22.5)
 
 export const aulas: AulaDoAluno[] = [
   {
-    titulo: 'Do desenho à generalização',
+    titulo: 'O que se repete na sequência?',
     assunto: 'Padrões',
     ideia:
       'Quando um padrão se repete, ache o **bloco**. Depois divida a posição pelo tamanho do bloco e olhe a **sobra**: ela diz o lugar dentro dele.',
@@ -297,7 +297,7 @@ export const aulas: AulaDoAluno[] = [
     jogo: ['basico', 'As contas verdes do colar'],
   },
   {
-    titulo: 'Pontos e movimentos no plano',
+    titulo: 'Caminhos e distâncias na malha',
     assunto: 'Coordenadas',
     ideia:
       'No ponto **(3, 4)**, o primeiro número diz quanto andar para a direita, e o segundo, quanto subir. Ir reto é mais curto que andar pelas linhas.',
@@ -477,7 +477,7 @@ export const aulas: AulaDoAluno[] = [
     jogo: ['basico', 'Falta um canto do retângulo'],
   },
   {
-    titulo: 'Relações geométricas que explicam a figura',
+    titulo: 'A soma dos ângulos de um polígono',
     assunto: 'Ângulos',
     ideia:
       'Os três ângulos de um triângulo somam sempre **180°**. Corte uma figura em triângulos, a partir de um canto só, e você descobre a soma dos ângulos dela.',

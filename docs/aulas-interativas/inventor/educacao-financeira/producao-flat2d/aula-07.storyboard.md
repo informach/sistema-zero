@@ -29,7 +29,7 @@ Duração estimada: 90 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 **Acervo usado:** elenco `helena`, `dede-inventor`, `zappy`; cenário `manchete-copom`; objetos `celular-manchete`, `mostrador-ponteiro`, `mesa-copom`, `predio-colunas`, `cartao-unidade`, `escala-taxa`, `cartao-di`, `cartao-ipca`, `boletim-exemplo`, `figurantes-copom`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-inventor-fundamentos-a07-p02 · Produção não conta toda a história
-Duração estimada: 84 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cenário: rua da cidade de exemplo com a costureira, o cabeleireiro e a bicicleta usada
+Duração estimada: 90 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cenário: rua da cidade de exemplo com a costureira, o cabeleireiro e a bicicleta usada
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -42,9 +42,10 @@ Duração estimada: 84 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cen
 | 7 | “dá o PIB” | comparação | Uma caixa com o rótulo PIB recebe as duas barras. | Helena `apresentar` | quadro | nomear |
 | 8 | “Agora outra cidade” | comparação | Quatro barras soltas da outra cidade: farinha 60, pães 150, consertos 90 e celular usado 80; uma caixa do PIB vazia ao lado. | Helena sai do quadro | cidade anterior pequena no canto | nova situação |
 | 9 | “conta como vive cada pessoa de lá?” | comparação | As quatro barras soltas, a caixa vazia e casinhas com pontos de interrogação. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+| 10 | “Volte ao boletim e identifique cada indicador.” | médio | Na bancada, mostrar as três linhas do boletim e as taxas disponíveis. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução. | Helena `apresentar` | quadro | passar a vez |
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** As quatro barras da outra cidade soltas, a caixa do PIB vazia e as casinhas com pontos de interrogação.
+**Último quadro:** O primeiro pedido da atividade com as três linhas do boletim e as taxas disponíveis, sem resposta marcada.
 
-**Acervo usado:** elenco `helena`; cenário `cidade-exemplo`; objetos `barra-tecido`, `barra-camisetas`, `barra-cortes`, `bicicleta-usada`, `caixa-pib`, `cidade-dois`, `casas-interrogacao`, `figurante-costureira`, `figurante-cabeleireiro`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`; cenário `cidade-exemplo`; objetos `primeiro-desafio-07`, `barra-tecido`, `barra-camisetas`, `barra-cortes`, `bicicleta-usada`, `caixa-pib`, `cidade-dois`, `casas-interrogacao`, `figurante-costureira`, `figurante-cabeleireiro`. O que ainda falta desenhar está no [README](README.md).

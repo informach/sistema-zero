@@ -1,12 +1,12 @@
 # Aula 19 · Relacionar ângulos e medidas
 
-Definir o seno de um ângulo agudo do triângulo retângulo como cateto oposto sobre hipotenusa, justificar por semelhança que ele depende só do ângulo, calcular e simplificar o seno a partir dos lados, justificar que o seno de trinta graus é um meio e achar a área de um triângulo sem ângulo reto pela altura b · sen θ. · Faça você: Catetos 32 e 24. Qual é o seno de θ, o ângulo oposto ao 32? Primeiro, a hipotenusa. Previsão antes de começar: O seno de θ, o ângulo oposto ao 32, fica mais perto de 1/2 ou de 1? Depois do acerto, o teste da fronteira. Depois, outro caso: Lados 14 e 14 com 30° entre eles. Qual é a área? Comece pela altura. · Plano do jogo: A hipotenusa · Oposto e hipotenusa · Simplificar · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (prova ou contraexemplo, que fecha a aula).
+Definir o seno de um ângulo agudo do triângulo retângulo como cateto oposto sobre hipotenusa, justificar por semelhança que ele depende só do ângulo, calcular e simplificar o seno a partir dos lados, justificar que o seno de trinta graus é um meio e achar a área de um triângulo sem ângulo reto pela altura b · sen θ. · Faça você: Catetos 32 e 24. Qual é o seno de θ, o ângulo oposto ao 32? Primeiro, a hipotenusa. Previsão antes de começar: Num triângulo retângulo de catetos 32 e 24, o seno do ângulo oposto ao lado de 32 fica mais perto de 1/2 ou de 1? Depois do acerto, o teste da fronteira. Depois, outro caso: Lados 14 e 14 com 30° entre eles. Qual é a área? Comece pela altura. · Plano do jogo: A hipotenusa · Oposto e hipotenusa · Simplificar · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (prova ou contraexemplo, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/19-trigonometria.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-19-ideia · A inclinação das rampas
 
-Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `pista-de-skate-do-bairro` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 116 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `pista-de-skate-do-bairro` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, Debinha 
 
 ## Clipe video-19-conferir · Prova ou contraexemplo: o seno pelo maior lado
 
-Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, Debinha Visionário, Dedé Visionário · Cenário: `estande-do-painel-solar` · Figurino: Helena `helena-aula`, Debinha Visionário `debinha-visionario-escola`, Dedé Visionário `dede-visionario-escola`
+Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, Debinha Visionário, Dedé Visionário · Cenário: `estande-do-painel-solar` · Figurino: Helena `helena-aula`, Debinha Visionário `debinha-visionario-escola`, Dedé Visionário `dede-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

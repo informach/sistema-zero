@@ -1,0 +1,476 @@
+{
+  "aula": 24,
+  "titulo": "Fatores, primos, representações e relações",
+  "manifesto": "cursos/matematica-olimpica/24-estruturas-numericas.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Na loja, o fornecedor de cimento entrega a cada vinte e um dias, e o de areia a cada trinta e cinco. Hoje os dois caminhões chegaram juntos, e o André quer reservar o pátio para a próxima vez. [confident, clear, unhurried voice] Se faz tempo que você não fatora: primo é o número que só se divide por um e por ele mesmo, como dois, três, cinco e sete. Todo inteiro maior que um é, de um jeito só, um produto de primos: vinte e um é três vezes sete; trinta e cinco, cinco vezes sete. Um dia de encontro é múltiplo dos dois períodos, então tem na decomposição os fatores de cada um: o três, o cinco e o sete. O sete comum entra uma vez só. [pleased, lively voice] Três vezes cinco vezes sete, cento e cinco, é o mínimo múltiplo comum, o MMC: o menor múltiplo dos dois. Todo encontro é múltiplo do mínimo múltiplo comum, para períodos inteiros positivos que começam juntos. [thoughtful] No quadro de decisão: a Débora fecha o caixa do escritório a cada quatro dias e faz o backup a cada catorze. Hoje fez os dois. Quando faz os dois no mesmo dia de novo? [curious] Três caminhos: decompor e pegar cada primo com o maior expoente; multiplicar quatro por catorze; ou achar o maior divisor comum, dois. Qual responde? [short pause] [pleased, lively voice] Decompor: dois ao quadrado vezes sete, vinte e oito dias. O produto, cinquenta e seis, também é encontro, mas conta o dois comum duas vezes. E o divisor comum responde outra pergunta. [upbeat, encouraging voice] Registre, se quiser, pela decomposição, quando entregas de dez e de vinte e cinco dias coincidem. [short pause] Procure o primeiro encontro dos ciclos.",
+      "cena": {
+        "clipe": "video-24-ideia",
+        "aula": 24,
+        "titulo": "Dois fornecedores, um pátio",
+        "duracaoEstimadaS": 120,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "caminhoes-de-entrega",
+          "decomposicao-em-primos",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "Na loja, o fornecedor de cimento entrega a cada vinte e um dias, e o de areia a cada trinta e cinco.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Se faz tempo que você não fatora: primo é o número que só se divide por um e por ele mesmo, como dois, três, cinco e sete.",
+            "plano": "detalhe",
+            "alvo": "decomposicao-em-primos"
+          },
+          {
+            "ancora": "Registre, se quiser, pela decomposição, quando entregas de dez e de vinte e cinco dias coincidem.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na loja, o fornecedor de cimento entrega a cada vinte e um dias, e o de areia a cada trinta e cinco.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; André de uniforme no pátio com a prancheta; dois caminhões desenhados: “cimento: 21 dias” e “areia: 35 dias”. Helena à esquerda."
+          },
+          {
+            "ancora": "Na loja, o fornecedor de cimento entrega a cada vinte e um dias, e o de areia a cada trinta e cinco.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na loja, o fornecedor de cimento entrega a cada vinte e um dias, e o de areia a cada trinta e cinco.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Se faz tempo que você não fatora: primo é o número que só se divide por um e por ele mesmo, como dois, três, cinco e sete.",
+            "alvo": "decomposicao-em-primos",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: “primos: 2, 3, 5, 7, 11…”; 21 = 3 · 7 e 35 = 5 · 7, cada fator num quadradinho."
+          },
+          {
+            "ancora": "Um dia de encontro é múltiplo dos dois períodos, então tem na decomposição os fatores de cada um: o três, o cinco e o sete.",
+            "alvo": "decomposicao-em-primos",
+            "mecanismo": "contorno",
+            "detalhe": "Um dia de encontro t com os quadradinhos 3, 5 e 7 dentro; o 7 compartilhado contornado uma vez."
+          },
+          {
+            "ancora": "Três vezes cinco vezes sete, cento e cinco, é o mínimo múltiplo comum, o MMC: o menor múltiplo dos dois.",
+            "alvo": "decomposicao-em-primos",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado: MMC(21, 35) = 3 · 5 · 7 = 105; “todo encontro é múltiplo do MMC”, com contorno verde; “começam juntos” sublinhado."
+          },
+          {
+            "ancora": "No quadro de decisão: a Débora fecha o caixa do escritório a cada quatro dias e faz o backup a cada catorze.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão com as três áreas fixas; na área Situação: “Caixa a cada 4 dias; backup a cada 14. Hoje, os dois.”"
+          },
+          {
+            "ancora": "No quadro de decisão: a Débora fecha o caixa do escritório a cada quatro dias e faz o backup a cada catorze.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro de decisão: a Débora fecha o caixa do escritório a cada quatro dias e faz o backup a cada catorze.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: decompor e pegar cada primo com o maior expoente; multiplicar quatro por catorze; ou achar o maior divisor comum, dois.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Na área Caminhos: “4 = 2², 14 = 2 · 7: 2² · 7”, “4 · 14 = 56”, “o maior divisor comum: 2”."
+          },
+          {
+            "ancora": "Três caminhos: decompor e pegar cada primo com o maior expoente; multiplicar quatro por catorze; ou achar o maior divisor comum, dois. Qual responde?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Três caminhos: decompor e pegar cada primo com o maior expoente; multiplicar quatro por catorze; ou achar o maior divisor comum, dois.",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Decompor: dois ao quadrado vezes sete, vinte e oito dias.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Razão: “O encontro leva cada primo com o maior expoente: 2² · 7 = 28.”; o primeiro cartão com contorno."
+          },
+          {
+            "ancora": "Decompor: dois ao quadrado vezes sete, vinte e oito dias.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Decompor: dois ao quadrado vezes sete, vinte e oito dias.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Registre, se quiser, pela decomposição, quando entregas de dez e de vinte e cinco dias coincidem.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Registre, se quiser, pela decomposição, quando entregas de dez e de vinte e cinco dias coincidem.",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de decisão com o caixa e o backup, os três caminhos e a razão, parados, com a decomposição ao lado, enquanto quem assiste acha um encontro pela decomposição"
+      },
+      "bloco": "video-24-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No cursinho, o André montou o cronograma de revisões: matemática a cada dezoito dias e química a cada vinte e sete. Hoje revisou as duas. [engaging, energetic, conversational voice] A Débora lista: dezoito, trinta e seis, cinquenta e quatro; vinte e sete, cinquenta e quatro. As duas listas coincidem no cinquenta e quatro. O André decompõe: dezoito é dois vezes três ao quadrado, e vinte e sete é três ao cubo. Cada primo entra com o maior expoente: dois vezes três ao cubo, cinquenta e quatro. [curious] E com revisões a cada oitenta e oito e a cada cento e vinte dias? Qual método você usaria? [short pause] [pleased, lively voice] A lista mostra cada encontro e não erra, mas cresce até o MMC. A decomposição chega direto, para quaisquer inteiros positivos, desde que se saiba fatorar: é a representação de cada número como produto de primos que mostra a relação entre os dois. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: toques de A, toques de B e o primeiro encontro. [engaging, energetic, conversational voice] O sino A toca a cada quinze segundos e o apito B, a cada vinte e cinco. [curious] Antes de marcar, aposte: com quinze e vinte e cinco segundos, os sinais voltam a tocar juntos antes de um minuto? [short pause] [upbeat, encouraging voice] Experimente e revise sua previsão.",
+      "cena": {
+        "clipe": "video-24-ideia-1",
+        "aula": 24,
+        "titulo": "Listar ou decompor",
+        "duracaoEstimadaS": 92,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "sala-do-cursinho",
+        "objetos": [
+          "cronograma-de-revisoes",
+          "lista-de-multiplos",
+          "decomposicao-em-primos",
+          "cartao-do-plano",
+          "trilhas-dos-sinais"
+        ],
+        "planos": [
+          {
+            "ancora": "No cursinho, o André montou o cronograma de revisões: matemática a cada dezoito dias e química a cada vinte e sete.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Débora lista: dezoito, trinta e seis, cinquenta e quatro; vinte e sete, cinquenta e quatro.",
+            "plano": "comparacao",
+            "alvo": "lista-da-debora"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O sino A toca a cada quinze segundos e o apito B, a cada vinte e cinco.",
+            "plano": "conjunto",
+            "alvo": "trilhas-dos-sinais"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No cursinho, o André montou o cronograma de revisões: matemática a cada dezoito dias e química a cada vinte e sete.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do cursinho; André e Débora numa carteira com o cronograma no caderno: “Mat: 18 dias · Quím: 27 dias”. Helena à esquerda."
+          },
+          {
+            "ancora": "No cursinho, o André montou o cronograma de revisões: matemática a cada dezoito dias e química a cada vinte e sete.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No cursinho, o André montou o cronograma de revisões: matemática a cada dezoito dias e química a cada vinte e sete.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No cursinho, o André montou o cronograma de revisões: matemática a cada dezoito dias e química a cada vinte e sete.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Débora lista: dezoito, trinta e seis, cinquenta e quatro; vinte e sete, cinquenta e quatro.",
+            "alvo": "lista-da-debora",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, as listas da Débora: 18, 36, 54 e 27, 54; o 54 aceso nas duas."
+          },
+          {
+            "ancora": "O André decompõe: dezoito é dois vezes três ao quadrado, e vinte e sete é três ao cubo.",
+            "alvo": "decomposicao-do-andre",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: 18 = 2 · 3², 27 = 3³ e MMC = 2 · 3³ = 54, com o maior expoente de cada primo contornado."
+          },
+          {
+            "ancora": "E com revisões a cada oitenta e oito e a cada cento e vinte dias?",
+            "alvo": "dois-metodos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; embaixo, “88 e 120?”."
+          },
+          {
+            "ancora": "E com revisões a cada oitenta e oito e a cada cento e vinte dias? Qual método você usaria?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E com revisões a cada oitenta e oito e a cada cento e vinte dias?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E com revisões a cada oitenta e oito e a cada cento e vinte dias?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A lista mostra cada encontro e não erra, mas cresce até o MMC.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da esquerda, o rótulo “Mostra cada encontro”; embaixo da direita, “Chega direto, se fatorar”."
+          },
+          {
+            "ancora": "A lista mostra cada encontro e não erra, mas cresce até o MMC.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A lista mostra cada encontro e não erra, mas cresce até o MMC.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A lista mostra cada encontro e não erra, mas cresce até o MMC.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 24; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Toques de A”, “Toques de B”, “O primeiro encontro”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O sino A toca a cada quinze segundos e o apito B, a cada vinte e cinco.",
+            "alvo": "trilhas-dos-sinais",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: as duas trilhas vazias, A e B, com os botões +15 s e +25 s."
+          },
+          {
+            "ancora": "O sino A toca a cada quinze segundos e o apito B, a cada vinte e cinco.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de marcar, aposte: com quinze e vinte e cinco segundos, os sinais voltam a tocar juntos antes de um minuto?",
+            "alvo": "trilhas-dos-sinais",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum toque é marcado."
+          },
+          {
+            "ancora": "Antes de marcar, aposte: com quinze e vinte e cinco segundos, os sinais voltam a tocar juntos antes de um minuto?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "as duas trilhas do jogo vazias, com os botões +15 s e +25 s, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-24-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Débora vai de ônibus para a faculdade e combinou de encontrar uma colega no ponto. Ali passam duas linhas: a A, a cada dez minutos, e a B, a cada quinze. Ela quer o primeiro horário depois das oito em que as duas passam juntas. [confident, clear, unhurried voice] Vou marcar às oito e meia: o MMC de dez e quinze é trinta. [engaging, energetic, conversational voice] Ela escreveu em linhas. Um: a linha A passa a cada dez minutos; a B, a cada quinze. Dois: dez é dois vezes cinco, quinze é três vezes cinco, e o MMC é dois vezes três vezes cinco, trinta. Três: então as duas passam juntas às oito e meia. Quatro: marcar com a colega às oito e meia. [curious] No aplicativo, a linha A passou às oito em ponto, e a B às oito e cinco. Procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] É a linha três. Ela usou, sem dizer, que as duas linhas passaram juntas às oito. Pelos horários, a A passa às oito, oito e dez, oito e vinte; a B, às oito e cinco, oito e vinte. O primeiro encontro é às oito e vinte. [thoughtful] O MMC continua certo, mas diz outra coisa: o intervalo entre um encontro e o seguinte. O primeiro encontro depende de onde cada linha começa; o MMC só o dá direto quando as duas partem juntas. [pleased, lively voice] A Débora reescreveu. Três: as duas passam juntas às oito e vinte, e depois a cada trinta minutos. Quatro: marcar às oito e vinte. [upbeat, encouraging voice] Identifique o encontro seguinte depois das oito e vinte, e por que ele vem do MMC. [short pause] Confira o argumento, linha por linha.",
+      "cena": {
+        "clipe": "video-24-conferir",
+        "aula": 24,
+        "titulo": "Conferir a solução: os dois ônibus",
+        "duracaoEstimadaS": 118,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debora": "debora"
+        },
+        "cenario": "apartamento-da-debora",
+        "objetos": [
+          "app-do-onibus",
+          "trilhas-de-horarios",
+          "solucao-em-linhas"
+        ],
+        "planos": [
+          {
+            "ancora": "A Débora vai de ônibus para a faculdade e combinou de encontrar uma colega no ponto.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "A Débora reescreveu.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Identifique o encontro seguinte depois das oito e vinte, e por que ele vem do MMC.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Débora vai de ônibus para a faculdade e combinou de encontrar uma colega no ponto.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Apartamento da Débora; ela com o celular, o app do ônibus aberto: “Linha A: a cada 10 min · Linha B: a cada 15 min”. A mochila da faculdade na cadeira. Helena à esquerda."
+          },
+          {
+            "ancora": "A Débora vai de ônibus para a faculdade e combinou de encontrar uma colega no ponto.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Débora vai de ônibus para a faculdade e combinou de encontrar uma colega no ponto.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Vou marcar às oito e meia: o MMC de dez e quinze é trinta.",
+            "alvo": "debora",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Vou marcar às oito e meia: o MMC de dez e quinze é trinta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Ela escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “A: a cada 10 min; B: a cada 15 min.” 2. “10 = 2 · 5, 15 = 3 · 5: MMC = 30.” 3. “Logo, juntas às 20h30.” 4. “Marcar às 20h30.”"
+          },
+          {
+            "ancora": "No aplicativo, a linha A passou às oito em ponto, e a B às oito e cinco.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "No celular, os horários de hoje: “A: 20h00 · B: 20h05”; as quatro linhas paradas."
+          },
+          {
+            "ancora": "No aplicativo, a linha A passou às oito em ponto, e a B às oito e cinco. Procure a linha que não se sustenta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "No aplicativo, a linha A passou às oito em ponto, e a B às oito e cinco.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "É a linha três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 3 ganha contorno; embaixo, duas trilhas de horários: A 20h00, 20h10, 20h20 e B 20h05, 20h20, com 20h20 aceso nas duas."
+          },
+          {
+            "ancora": "É a linha três.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "É a linha três.",
+            "alvo": "debora",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "O MMC continua certo, mas diz outra coisa: o intervalo entre um encontro e o seguinte.",
+            "alvo": "trilhas-de-horarios",
+            "mecanismo": "comparar",
+            "detalhe": "Ao lado: “MMC = 30: de um encontro ao seguinte”; “20h20, 20h50, 21h20…”."
+          },
+          {
+            "ancora": "A Débora reescreveu.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Débora risca as linhas 3 e 4 e escreve “3. Juntas às 20h20, depois a cada 30 min.” e “4. Marcar às 20h20.”"
+          },
+          {
+            "ancora": "A Débora reescreveu.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Débora reescreveu.",
+            "alvo": "debora",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Identifique o encontro seguinte depois das oito e vinte, e por que ele vem do MMC.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Identifique o encontro seguinte depois das oito e vinte, e por que ele vem do MMC.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução da Débora com as linhas três e quatro reescritas e as trilhas de horários embaixo, parada, enquanto quem assiste diz o encontro seguinte"
+      },
+      "bloco": "video-24-conferir"
+    }
+  ]
+}

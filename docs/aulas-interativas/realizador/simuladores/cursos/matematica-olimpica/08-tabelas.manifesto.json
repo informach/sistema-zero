@@ -1,0 +1,502 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-08-tabelas",
+  "title": "Ler dados antes de calcular",
+  "blocks": [
+    {
+      "key": "video-8-ideia",
+      "plannedVideo": "Título: A escala antes da conta\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-8-ideia-1",
+      "plannedVideo": "Título: A média da planilha e a medida do centro\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Planilha no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNa planilha, vou comparar dois gráficos de colunas com os mesmos tempos de espera. Antes de concluir que o atendimento piorou, confira comigo onde começa o eixo.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nO gráfico pode ter o eixo correto e ainda esconder pessoas. Se observo só o começo do dia, quem deixa de aparecer? Vou planejar uma coleta nos dois turnos e registrar o limite da conclusão."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Depois dos dois casos, faça “A escala de um relatório” e depois “Relatório dos turnos” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: primeiro leia quanto vale cada linha da escala.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Três medidas no gráfico. Primeiro leia a escala: quanto mede a barra A? Use o teclado.",
+                "hints": [
+                  "Cada linha da escala vale 2. Depois toque nas barras da menor para a maior."
+                ],
+                "config": {
+                  "mechanic": "aula_rea_mediana",
+                  "momento": 1,
+                  "medidas": [9, 2, 4],
+                  "ler": 0,
+                  "plano": ["Ler a escala", "Pôr em ordem", "Achar o centro"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Nas barras A, B e C, a mediana é a barra do meio, a B?",
+                    "opcoes": ["É a B", "Não é a B"]
+                  },
+                  "situacao": {
+                    "contexto": "Três orçamentos para consertar o celular: R$ 180, R$ 90 e R$ 120. Qual é o orçamento mediano?",
+                    "metodos": [
+                      "Pegar o do meio da lista: R$ 90",
+                      "Pôr em ordem e pegar o do centro",
+                      "Escolher a loja mais conhecida"
+                    ],
+                    "pergunta": "O que garante que R$ 120 é a mediana?",
+                    "razoes": [
+                      "Porque 120 é a média dos três.",
+                      "Porque estava na última posição da lista.",
+                      "Em ordem, um valor fica abaixo e um acima dele: é o centro."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_rea_mediana",
+                  "mediana": 4,
+                  "registro": [
+                    {
+                      "certo": 9,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "O topo da barra A não para numa linha da escala: fica entre duas. Leia o valor de cada uma."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "O topo da barra A não para numa linha da escala: fica entre duas. Leia o valor de cada uma."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 é contar linhas. Cada linha vale 2: leia os números da escala."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "5 é contar linhas. Cada linha vale 2: leia os números da escala."
+                        }
+                      ],
+                      "outro": "Leia na escala, à esquerda: onde fica o topo da barra A?"
+                    },
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 5,
+                          "fala": "5 é a média: 15 ÷ 3. A mediana é a medida do centro da fila."
+                        },
+                        {
+                          "valor": 15,
+                          "fala": "15 é a soma das medidas. A mediana é uma delas: a do centro."
+                        },
+                        {
+                          "valor": 2,
+                          "fala": "2 é a menor, a 1ª da fila. A mediana fica no centro."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "9 é a maior, a última da fila. A mediana fica no centro."
+                        }
+                      ],
+                      "outro": "Olhe a barra do centro da fila e leia o valor dela na escala."
+                    }
+                  ],
+                  "explanation": "Isso! Em ordem, 2, 4 e 9: a mediana é 4, a medida do centro.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "R$ 90 está no meio da lista, mas a lista não está em ordem. Em ordem: 90, 120, 180.",
+                      "É a mesma matemática da aula: em ordem, 90, 120 e 180. A mediana é R$ 120.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o valor mediano."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "A média é 390 ÷ 3 = 130, não 120. A mediana é o valor do centro.",
+                      "A posição na lista não decide: o centro só aparece depois de ordenar.",
+                      "Isso! Em ordem, 2, 4 e 9: a mediana é 4, a medida do centro."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Duas barras têm a mesma altura em gráficos diferentes. Que informação falta para dizer se os valores são iguais?",
+              "percursoRealizador": "3-8"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: em ordem, a mediana é a medida do centro.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora sem rótulos. Toque nas barras da mais baixa para a mais alta.",
+                "hints": [
+                  "Ponha em ordem, da barra mais baixa para a mais alta. A mediana fica no centro."
+                ],
+                "config": {
+                  "mechanic": "aula_rea_mediana",
+                  "momento": 2,
+                  "medidas": [6, 11, 4],
+                  "plano": ["Pôr em ordem", "Achar o centro"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Agora cada medida tem 2 cm a mais. A mediana também aumenta 2?",
+                    "opcoes": ["Aumenta 2", "Não muda", "Aumenta mais de 2"]
+                  },
+                  "situacao": {
+                    "contexto": "O ônibus levou 30, 25 e 95 minutos em três dias; no de 95 houve um acidente. Qual é o tempo mediano?",
+                    "metodos": [
+                      "Contar com o pior dia, por segurança",
+                      "Somar e dividir por 3: 150 ÷ 3 = 50",
+                      "Ordenar 25, 30, 95 e pegar o centro"
+                    ],
+                    "pergunta": "Por que a mediana é 30, e não 50?",
+                    "razoes": [
+                      "Um valor extremo não move o centro: com 95 ou 200, a mediana segue 30.",
+                      "Porque 30 é o tempo que mais se repete.",
+                      "Porque sempre se descarta o maior valor."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_mediana",
+                  "mediana": 6,
+                  "registro": [
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 7,
+                          "fala": "7 é a média: 21 ÷ 3. A mediana é a medida do centro da fila."
+                        },
+                        {
+                          "valor": 21,
+                          "fala": "21 é a soma das medidas. A mediana é uma delas: a do centro."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 é a menor, a 1ª da fila. A mediana fica no centro."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "11 é a maior, a última da fila. A mediana fica no centro."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "Esse é o número de linhas, não a medida. Leia o valor da escala no topo da barra."
+                        }
+                      ],
+                      "outro": "Olhe a barra do centro da fila e leia o valor dela na escala."
+                    }
+                  ],
+                  "explanation": "Isso! Em ordem, 4, 6 e 11: a mediana é 6.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: planejar folga é outra decisão. A pergunta é a mediana.",
+                      "50 é a média, puxada pelo dia de 95. A mediana é o valor do centro, em ordem.",
+                      "É a mesma matemática da aula: em ordem, 25, 30 e 95. O tempo mediano é 30 minutos."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! Em ordem, 4, 6 e 11: a mediana é 6.",
+                      "Nenhum tempo se repete aqui. O que mais se repete é a moda, não a mediana.",
+                      "Nada é descartado: o 95 fica no fim da fila. A mediana é a do centro."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "A escala de um relatório",
+              "rever": "Confira a altura das colunas e a média dos tempos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Use Censo e Colunas com os tempos originais. Em Início do eixo, coloque 2. Volte o início do eixo a zero e mantenha os mesmos registros.",
+                "hints": ["Confira a altura das colunas e a média dos tempos."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-2-8-3",
+                  "band": "realizador",
+                  "title": "A escala de um relatório",
+                  "goal": "Use Censo e Colunas com os tempos originais. Em Início do eixo, coloque 2. Volte o início do eixo a zero e mantenha os mesmos registros.",
+                  "help": "Confira a altura das colunas e a média dos tempos.",
+                  "apps": ["Planilha"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que se manteve ao reposicionar o eixo?",
+                      "choices": ["A média do tempo de espera", "A altura da coluna mais baixa"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Primeira medida",
+                      "app": "Planilha",
+                      "say": "Use Censo e Colunas com os tempos originais. Em Início do eixo, coloque 2. Use Registrar versão.",
+                      "tip": "Confira a altura das colunas e a média dos tempos.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste de comparação",
+                      "app": "Planilha",
+                      "say": "Volte o início do eixo a zero e mantenha os mesmos registros. Registre a nova versão.",
+                      "tip": "Confira a altura das colunas e a média dos tempos.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar a diferença",
+                      "app": "Planilha",
+                      "say": "Abra Minhas versões. Compare os resultados, escolha ou escreva uma explicação e use Salvar explicação.",
+                      "tip": "Confira a altura das colunas e a média dos tempos.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Responda à pergunta com base nas duas versões.",
+                      "tip": "Confira a altura das colunas e a média dos tempos.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "gráfico",
+                  "comparacaoOrientada": true
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-2-8-3",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "Confira a altura das colunas e a média dos tempos."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Compare as versões e salve sua explicação."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["A média do tempo de espera"],
+                      "hint": "Confira a altura das colunas e a média dos tempos."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[[2,5,4,7,6,8,9,10,13,15,18,17],0,3,0,2]"],
+                    ["investigar", "[[2,5,4,7,6,8,9,10,13,15,18,17],0,3,0,0]"],
+                    ["revisarLab", "V1 → V2 · A média do tempo de espera"],
+                    ["campo:fim", "A média do tempo de espera"]
+                  ],
+                  "explanation": "A média do tempo de espera. Confira a altura das colunas e a média dos tempos."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Relatório dos turnos",
+              "rever": "Compare os pontos e as médias. Associação sozinha não comprova uma causa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha dois registros de cada turno, intervalo de três minutos e dia inteiro. Registre uma conclusão e uma limitação.",
+                "hints": [
+                  "Compare os pontos e as médias. Associação sozinha não comprova uma causa."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-2-8-4",
+                  "band": "realizador",
+                  "title": "Relatório dos turnos",
+                  "goal": "Escolha dois registros de cada turno, intervalo de três minutos e dia inteiro. Registre uma conclusão e uma limitação.",
+                  "help": "Compare os pontos e as médias. Associação sozinha não comprova uma causa.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Que cuidado cabe no relatório?",
+                      "choices": [
+                        "Dizer quem participou da amostra",
+                        "Generalizar a partir só da manhã"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Compare os pontos e as médias. Associação sozinha não comprova uma causa.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Escolha dois registros de cada turno, intervalo de três minutos e dia inteiro. Registre uma conclusão e uma limitação. Salve a revisão.",
+                      "tip": "Compare os pontos e as médias. Associação sozinha não comprova uma causa.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Que cuidado cabe no relatório?",
+                      "tip": "Compare os pontos e as médias. Associação sozinha não comprova uma causa.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "amostra"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-2-8-4",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Compare os pontos e as médias. Associação sozinha não comprova uma causa."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Dizer quem participou da amostra"],
+                      "hint": "Compare os pontos e as médias. Associação sozinha não comprova uma causa."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[0,3,0],\"texto\":\"\"}"],
+                    [
+                      "documentar",
+                      "{\"dados\":[1,3,0],\"texto\":\"Incluí os dois turnos. O movimento e a espera variam juntos, mas há outros fatores.\"}"
+                    ],
+                    ["campo:fim", "Dizer quem participou da amostra"]
+                  ],
+                  "explanation": "Dizer quem participou da amostra. Compare os pontos e as médias. Associação sozinha não comprova uma causa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-8-conferir",
+      "plannedVideo": "Título: Conferir a solução: as vendas que dobraram\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A escala antes da conta",
+      "objective": "Ler a escala de um gráfico de barras antes de usar os números, pôr as medidas em ordem e achar a mediana como a do centro, e explicar por que um valor extremo puxa a média e não move a mediana.",
+      "intent": "explanation",
+      "blockKeys": ["video-8-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-8-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "A média da planilha e a medida do centro",
+      "objective": "Ler a escala de um gráfico de barras antes de usar os números, pôr as medidas em ordem e achar a mediana como a do centro, e explicar por que um valor extremo puxa a média e não move a mediana.",
+      "intent": "explanation",
+      "blockKeys": ["video-8-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-8-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ler a escala de um gráfico de barras antes de usar os números, pôr as medidas em ordem e achar a mediana como a do centro, e explicar por que um valor extremo puxa a média e não move a mediana.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Conferir a solução: as vendas que dobraram",
+      "objective": "Ler a escala de um gráfico de barras antes de usar os números, pôr as medidas em ordem e achar a mediana como a do centro, e explicar por que um valor extremo puxa a média e não move a mediana.",
+      "intent": "explanation",
+      "blockKeys": ["video-8-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-8-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-8-ideia-2",
+    "video-8-ideia-3",
+    "video-8-ideia-4",
+    "video-8-ideia-5"
+  ]
+}

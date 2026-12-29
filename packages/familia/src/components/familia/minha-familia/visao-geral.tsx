@@ -20,9 +20,11 @@ import { PrecisaDeVoce } from '@/components/familia/home/precisa-de-voce'
 import { ConvidadosParaJogar } from '@/components/familia/multiplayer/convidados'
 import { KidsHandoffButton } from '@/components/familia/parents/kids-handoff-button'
 import { cn } from '@/lib/cn'
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { juntarNomes } from '@/lib/home-summary'
 import {
   type AdultoDaCasa,
+  cabeOutroAdulto,
   ehPrincipal,
   etiquetasDaCrianca,
   fraseDoAdulto,
@@ -33,6 +35,8 @@ import {
   type VisaoCrianca,
   type VisaoGeral,
 } from '@/lib/minha-familia'
+import { childAccessSummary } from '@/lib/study-access-view'
+import { IdeiaEmFamilia, PrimeirosPassos } from './primeiros-passos'
 import { TempoLivreDoArquipelago } from './tempo-livre'
 
 /**
@@ -43,67 +47,62 @@ import { TempoLivreDoArquipelago } from './tempo-livre'
  */
 export function VisaoGeralFamilia({ visao }: { visao: VisaoGeral }) {
   const { criancas } = visao
-  const temCrianca = criancas.length > 0
+  if (!criancas.length) return <PrimeirosPassos vaga={visao.vaga} />
+  const organizaveis = criancas.filter((c) => c.permissoes.organiza && !c.pendente).length
+  const vaga = linhaDaVaga(visao.vaga)
+  const adicionar = vaga.temVaga && !vaga.falhou
   return (
     <div className="sz-page flex flex-col gap-7 pt-6 pb-16 md:pt-8 max-md:gap-5">
-      <Cabecalho criancas={criancas} />
-      {temCrianca ? <ChipsDasCriancas criancas={criancas} /> : null}
-      {temCrianca ? <Decisoes visao={visao} /> : null}
+      <Cabecalho criancas={criancas} adicionar={adicionar} />
+      <ChipsDasCriancas criancas={criancas} adicionar={adicionar} aluno={visao.aluno} />
+      <Decisoes visao={visao} />
       <section aria-labelledby="criancas-da-casa" className="flex flex-col gap-3.5">
         <h2 id="criancas-da-casa" className="sz-h2">
           Crianças
         </h2>
-        {temCrianca ? (
-          <ul className="grid list-none gap-5 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(27rem,100%),1fr))]">
-            {criancas.map((crianca) => (
-              <CartaoDaCrianca key={crianca.id} crianca={crianca} visao={visao} />
-            ))}
-          </ul>
-        ) : (
-          <p className="text-muted-foreground">
-            Nenhuma criança por aqui ainda. Quando você cadastrar uma, ela ganha a própria página.
-          </p>
-        )}
+        <ul className="grid list-none gap-5 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(27rem,100%),1fr))]">
+          {criancas.map((crianca) => (
+            <CartaoDaCrianca key={crianca.id} crianca={crianca} visao={visao} />
+          ))}
+        </ul>
         <LinhaDaVaga visao={visao} />
       </section>
+      <IdeiaEmFamilia />
       {visao.multiplayer ? (
         <ConvidadosParaJogar criancas={criancas.map((crianca) => crianca.name)} />
       ) : null}
-      {temCrianca ? (
-        <div className="grid items-start gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(27rem,100%),1fr))]">
-          <AdultosResumo visao={visao} />
-          <div className="flex min-w-0 flex-col gap-5">
-            <FazerJuntoResumo />
-            {visao.arquipelago ? (
-              <TempoLivreDoArquipelago nomes={juntarNomes(criancas.map((item) => item.name))} />
-            ) : null}
-            <PendingRemovals
-              vazio={
-                <p className="px-1 text-[0.85rem] text-muted-foreground">
-                  Exclusões marcadas: nenhuma. Quando você pedir para excluir um perfil, ele aparece
-                  aqui por 7 dias, com o botão para desistir.
-                </p>
-              }
-            />
-            <p className="px-1 text-[0.85rem] text-muted-foreground">
-              As conversas das crianças com a equipe estão em{' '}
-              <Link
-                href={RECADOS_DAS_CRIANCAS_HREF}
-                prefetch={false}
-                className="font-bold text-(--link) underline-offset-4 hover:underline"
-              >
-                Recados das crianças
-              </Link>
-              .
-            </p>
-          </div>
+      <div className="grid items-start gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(27rem,100%),1fr))]">
+        <AdultosResumo visao={visao} />
+        <div className="flex min-w-0 flex-col gap-5">
+          <FazerJuntoResumo dupla={organizaveis >= 2} podeOrganizar={organizaveis > 0} />
+          {visao.arquipelago ? (
+            <TempoLivreDoArquipelago nomes={juntarNomes(criancas.map((item) => item.name))} />
+          ) : null}
+          <PendingRemovals />
+          <p className="px-1 text-[0.85rem] text-muted-foreground">
+            As conversas das crianças com a equipe estão em{' '}
+            <Link
+              href={RECADOS_DAS_CRIANCAS_HREF}
+              prefetch={false}
+              className="font-bold text-(--link) underline-offset-4 hover:underline"
+            >
+              Recados das crianças
+            </Link>
+            .
+          </p>
         </div>
-      ) : null}
+      </div>
     </div>
   )
 }
 
-function Cabecalho({ criancas }: { criancas: readonly VisaoCrianca[] }) {
+function Cabecalho({
+  criancas,
+  adicionar,
+}: {
+  criancas: readonly VisaoCrianca[]
+  adicionar: boolean
+}) {
   const titulo = tituloDaFamilia(criancas)
   return (
     <section className="sz-band-tone sz-parte-familia flex flex-wrap items-end justify-between gap-5 max-md:bg-transparent max-md:p-0">
@@ -114,64 +113,69 @@ function Cabecalho({ criancas }: { criancas: readonly VisaoCrianca[] }) {
           </span>
           <span className="sz-kicker">Minha família</span>
         </div>
-        <h1 className="sz-h1 [overflow-wrap:anywhere] max-md:text-[1.45rem]">
-          {criancas.length ? (
-            <>
-              <span className="max-md:hidden">{titulo}</span>
-              <span className="md:hidden">{juntarNomes(criancas.map((item) => item.name))}</span>
-            </>
-          ) : (
-            titulo
-          )}
-        </h1>
-        <p className="sz-lead max-md:hidden">
-          {criancas.length
-            ? 'Cada criança tem a sua página: a semana, os limites e aparelhos, as autorizações e o perfil.'
-            : 'Aqui ficam as crianças da casa e os adultos que cuidam delas.'}
+        <h1 className="sz-h1 [overflow-wrap:anywhere] max-md:text-[1.45rem]">{titulo}</h1>
+        <p className="sz-lead text-[0.95rem]">
+          {criancas.every((c) => c.pendente)
+            ? 'O cadastro já foi recebido. Quando o perfil estiver pronto, você poderá abrir o Kids por aqui.'
+            : criancas.every((c) => c.permissoes.semana)
+              ? 'Confira as descobertas da semana e veja as criações. Escolha uma delas para conversar sobre como a ideia nasceu.'
+              : 'Abra um perfil para conferir o que você pode acompanhar e as permissões que recebeu.'}
         </p>
       </div>
-      <Link
-        href={NEW_CHILD_HREF}
-        prefetch={false}
-        className={cn('sz-btn-outline gap-2', criancas.length && 'max-md:hidden')}
-      >
-        <Plus className="size-4" aria-hidden />
-        Adicionar uma criança
-      </Link>
+      {adicionar ? (
+        <Link
+          href={NEW_CHILD_HREF}
+          prefetch={false}
+          className={cn('sz-btn-outline gap-2', criancas.length && 'max-md:hidden')}
+        >
+          <Plus className="size-4" aria-hidden />
+          Adicionar uma criança
+        </Link>
+      ) : null}
     </section>
   )
 }
 
 /** No celular, cada criança vira um botão na cor da faixa (prancha FamiliaCelular). */
-function ChipsDasCriancas({ criancas }: { criancas: readonly VisaoCrianca[] }) {
+function ChipsDasCriancas({
+  criancas,
+  adicionar,
+  aluno,
+}: {
+  criancas: readonly VisaoCrianca[]
+  adicionar: boolean
+  aluno?: string
+}) {
   return (
     <nav aria-label="Abrir a página de uma criança" className="md:hidden">
       <ul className="flex list-none flex-wrap gap-2 p-0">
         {criancas.map((crianca) => (
           <li key={crianca.id}>
-            <ChipDaCrianca crianca={crianca} />
+            <ChipDaCrianca crianca={crianca} aluno={aluno} />
           </li>
         ))}
-        <li>
-          <Link
-            href={NEW_CHILD_HREF}
-            prefetch={false}
-            aria-label="Adicionar uma criança"
-            className="sz-filtro min-w-11 justify-center"
-          >
-            <Plus className="size-4" aria-hidden />
-          </Link>
-        </li>
+        {adicionar ? (
+          <li>
+            <Link
+              href={NEW_CHILD_HREF}
+              prefetch={false}
+              aria-label="Adicionar uma criança"
+              className="sz-filtro min-w-11 justify-center"
+            >
+              <Plus className="size-4" aria-hidden />
+            </Link>
+          </li>
+        ) : null}
       </ul>
     </nav>
   )
 }
 
-function ChipDaCrianca({ crianca }: { crianca: VisaoCrianca }) {
+function ChipDaCrianca({ crianca, aluno }: { crianca: VisaoCrianca; aluno?: string }) {
   const tone = useChildTone(crianca.band)
   return (
     <Link
-      href={childHref(crianca.id)}
+      href={childHref(crianca.id, undefined, aluno)}
       prefetch={false}
       style={tone}
       className="sz-filtro sz-crianca gap-2 border-(--parte) bg-(--parte-suave) pl-1.5 text-foreground"
@@ -241,8 +245,8 @@ function FraseDaSemana({ crianca }: { crianca: VisaoCrianca }) {
   return (
     <p>
       {frase
-        ? `Nesta semana: ${frase.charAt(0).toLowerCase()}${frase.slice(1)}`
-        : 'Nesta semana ainda não há registro.'}
+        ? `Nesta semana, ${frase.charAt(0).toLowerCase()}${frase.slice(1)}`
+        : 'Ainda não há atividades registradas nesta semana.'}
     </p>
   )
 }
@@ -250,6 +254,10 @@ function FraseDaSemana({ crianca }: { crianca: VisaoCrianca }) {
 function CartaoDaCrianca({ crianca, visao }: { crianca: VisaoCrianca; visao: VisaoGeral }) {
   const etiquetas = etiquetasDaCrianca(crianca, visao.decisoes)
   const ladrilhos = ladrilhosDaCrianca(crianca, visao.decisoes)
+  const aparelho =
+    crianca.aparelhos?.state === 'ok'
+      ? childAccessSummary(crianca.aparelhos.value, Date.now()).kind
+      : null
   const titulo = `crianca-${crianca.id}`
   return (
     <li className="flex min-w-0">
@@ -297,7 +305,12 @@ function CartaoDaCrianca({ crianca, visao }: { crianca: VisaoCrianca; visao: Vis
           )}
         </div>
         <div className="flex flex-1 flex-col gap-3.5 p-5 max-md:p-4">
-          <FraseDaSemana crianca={crianca} />
+          {crianca.pendente ? null : <FraseDaSemana crianca={crianca} />}
+          {crianca.pendente ? (
+            <p className="text-[0.9rem]">
+              O perfil de {crianca.name} está em preparação. Não é preciso repetir o cadastro.
+            </p>
+          ) : null}
           {crianca.identidadePendente ? (
             <Link
               href={childEditHref(crianca.id)}
@@ -319,7 +332,32 @@ function CartaoDaCrianca({ crianca, visao }: { crianca: VisaoCrianca; visao: Vis
               ))}
             </ul>
           ) : null}
-          <ul className="mt-auto grid list-none grid-cols-2 gap-2.5 p-0">
+          {!crianca.pendente &&
+          crianca.permissoes.organiza &&
+          aparelho &&
+          ['none', 'expired', 'expiring'].includes(aparelho) ? (
+            <Link
+              href={
+                childHref(crianca.id, 'limites', visao.aluno) +
+                (crianca.permissoes.decide ? '#tempo-e-aparelhos' : '')
+              }
+              prefetch={false}
+              className="sz-btn-outline self-start min-h-11 text-[0.85rem]"
+            >
+              {aparelho === 'none' ? 'Autorizar outro aparelho' : 'Conferir aparelhos'}
+            </Link>
+          ) : null}
+          <ul
+            className={cn(
+              'mt-auto grid list-none grid-cols-2 gap-2.5 p-0',
+              visao.criancas.length === 1 &&
+                (ladrilhos.length === 3
+                  ? 'md:grid-cols-3'
+                  : ladrilhos.length === 4
+                    ? 'lg:grid-cols-4'
+                    : ''),
+            )}
+          >
             {ladrilhos.map((ladrilho) => (
               <li key={ladrilho.aba} className="flex min-w-0">
                 <Link
@@ -341,6 +379,11 @@ function CartaoDaCrianca({ crianca, visao }: { crianca: VisaoCrianca; visao: Vis
 
 function LinhaDaVaga({ visao }: { visao: VisaoGeral }) {
   const linha = linhaDaVaga(visao.vaga)
+  const lotado = visao.vaga.kind === 'pacote' && !linha.temVaga
+  const semPlano = visao.vaga.kind === 'plano' && visao.vaga.allowance.kind === 'none'
+  const consultar = visao.vaga.kind === 'cadastro'
+  const porConvite = visao.adultos === null && consultar
+  if (porConvite) return null
   return (
     <div className="sz-card-sm flex flex-wrap items-center justify-between gap-4 border-dashed bg-transparent p-5">
       <div className="sz-parte-familia flex min-w-0 flex-1 basis-72 items-center gap-3.5">
@@ -348,15 +391,25 @@ function LinhaDaVaga({ visao }: { visao: VisaoGeral }) {
           <Plus aria-hidden />
         </span>
         <div className="flex min-w-0 flex-col gap-0.5">
-          <b>Adicionar uma criança</b>
+          <b>Vagas no Kids</b>
           <span className="text-[0.85rem] text-muted-foreground">{linha.texto}</span>
         </div>
       </div>
-      {linha.falhou ? (
+      {linha.temVaga ? null : linha.falhou ? (
         <Tentar>{null}</Tentar>
       ) : (
-        <Link href={NEW_CHILD_HREF} prefetch={false} className="sz-btn-outline">
-          Ver como adicionar
+        <Link
+          href={lotado ? FAMILIA_ROUTES.compras : semPlano ? FAMILIA_ROUTES.pacote : NEW_CHILD_HREF}
+          prefetch={false}
+          className="sz-btn-outline"
+        >
+          {lotado
+            ? 'Ver vagas e compras'
+            : semPlano
+              ? 'Conhecer a assinatura'
+              : consultar
+                ? 'Conferir vagas no cadastro'
+                : 'Ver como adicionar'}
         </Link>
       )}
     </div>
@@ -376,13 +429,13 @@ function AdultosResumo({ visao }: { visao: VisaoGeral }) {
           prefetch={false}
           className="inline-flex min-h-11 items-center font-bold text-(--link) hover:underline"
         >
-          Gerenciar
+          {adultos === null ? 'Ver minhas permissões' : 'Gerenciar acessos'}
         </Link>
       </div>
       {adultos === null ? (
         <p className="text-muted-foreground">
           Você acompanha {juntarNomes(criancas.map((item) => item.name))} a convite de outro adulto.
-          O que você pode fazer com cada criança fica em Adultos da casa.
+          Em Adultos da casa, confira as permissões que recebeu para cada perfil.
         </p>
       ) : adultos.state !== 'ok' ? (
         <Tentar>Não deu para ler os adultos agora.</Tentar>
@@ -397,15 +450,24 @@ function AdultosResumo({ visao }: { visao: VisaoGeral }) {
           </ul>
           <div className="flex flex-wrap items-center justify-between gap-2.5 border-border border-t pt-3">
             <span className="text-[0.85rem] text-muted-foreground">
-              {lugaresDosAdultos(adultos.value)}
+              {criancas.some(
+                (c) => c.formato === 'guarda' && c.permissoes.principal && c.permissoes.decide,
+              )
+                ? lugaresDosAdultos(adultos.value)
+                : 'Cada adulto usa a própria conta. Confira os acessos disponíveis em Adultos da casa.'}
             </span>
-            <Link
-              href={`${RESPONSAVEIS_HREF}#convidar`}
-              prefetch={false}
-              className="sz-btn-quiet min-h-11 px-4 text-[0.85rem]"
-            >
-              Convidar outro adulto
-            </Link>
+            {cabeOutroAdulto(adultos.value) &&
+            criancas.some(
+              (c) => c.formato === 'guarda' && c.permissoes.principal && c.permissoes.decide,
+            ) ? (
+              <Link
+                href={`${RESPONSAVEIS_HREF}#convidar`}
+                prefetch={false}
+                className="sz-btn-quiet min-h-11 px-4 text-[0.85rem]"
+              >
+                Convidar outro adulto
+              </Link>
+            ) : null}
           </div>
         </>
       )}
@@ -450,10 +512,15 @@ const PARTES_DO_FAZER_JUNTO = [
   {
     parte: 'sz-parte-aprender',
     titulo: 'Oficinas ao vivo',
-    apoio: 'Os encontros e a gravação',
+    apoio: 'Consulte turmas e encontros',
     ancora: 'oficinas',
   },
-  { parte: 'sz-parte-criar', titulo: 'Duplas', apoio: 'Uma atividade para duas', ancora: 'duplas' },
+  {
+    parte: 'sz-parte-criar',
+    titulo: 'Duplas',
+    apoio: 'Uma atividade para duas crianças',
+    ancora: 'duplas',
+  },
   {
     parte: 'sz-parte-comunidade',
     titulo: 'Sugestões',
@@ -462,7 +529,7 @@ const PARTES_DO_FAZER_JUNTO = [
   },
 ] as const
 
-function FazerJuntoResumo() {
+function FazerJuntoResumo({ podeOrganizar, dupla }: { podeOrganizar: boolean; dupla: boolean }) {
   return (
     <section aria-labelledby="fazer-junto" className="sz-card flex flex-col gap-3 p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -477,20 +544,27 @@ function FazerJuntoResumo() {
           Ver tudo
         </Link>
       </div>
-      <ul className="grid list-none grid-cols-3 gap-2.5 p-0 max-sm:grid-cols-1">
-        {PARTES_DO_FAZER_JUNTO.map((item) => (
-          <li key={item.ancora} className={cn('flex min-w-0', item.parte)}>
-            <Link
-              href={`${FAZER_JUNTO_HREF}#${item.ancora}`}
-              prefetch={false}
-              className="flex min-h-[6.5rem] w-full min-w-0 flex-col gap-1 rounded-[14px] bg-(--parte-suave) p-3.5 text-foreground max-sm:min-h-0"
-            >
-              <b>{item.titulo}</b>
-              <span className="text-[0.85rem] text-muted-foreground">{item.apoio}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {podeOrganizar ? (
+        <ul className="grid list-none gap-2.5 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr))]">
+          {PARTES_DO_FAZER_JUNTO.filter((item) => dupla || item.ancora !== 'duplas').map((item) => (
+            <li key={item.ancora} className={cn('flex min-w-0', item.parte)}>
+              <Link
+                href={`${FAZER_JUNTO_HREF}#${item.ancora}`}
+                prefetch={false}
+                className="flex min-h-[6.5rem] w-full min-w-0 flex-col gap-1 rounded-[14px] bg-(--parte-suave) p-3.5 text-foreground max-sm:min-h-0"
+              >
+                <b>{item.titulo}</b>
+                <span className="text-[0.85rem] text-muted-foreground">{item.apoio}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="text-[0.9rem]">
+          Experimente uma atividade com a criança. Quem tem permissão para organizar atividades
+          também pode enviar sugestões pelo Kids.
+        </p>
+      )}
     </section>
   )
 }

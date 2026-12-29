@@ -1,0 +1,294 @@
+{
+  "aula": 6,
+  "titulo": "Compromissos e preços",
+  "manifesto": "cursos/educacao-financeira/aula-6.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[curious] Débora precisa de um notebook mais forte para os trabalhos de design. À vista, custa três mil reais. Parcelado, a loja pede quinhentos de entrada, mais dez parcelas de duzentos e noventa e nove e uma tarifa de cadastro de quarenta. Duzentos e noventa e nove cabe no faturamento, posso fechar hoje. A parcela que cabe no mês diz quanto custa a compra? [short pause]\n\n[confident, clear, unhurried voice] Não diz. A parcela é um pedaço do compromisso, e o compromisso inteiro é a soma de tudo o que sai, cada valor na sua data: a entrada e a tarifa hoje, e as dez parcelas nos meses seguintes. Somando, são três mil quinhentos e trinta reais, quinhentos e trinta a mais que à vista. Essa diferença ainda não é a taxa de juros, porque o dinheiro sai em datas diferentes: a mesma diferença paga em dois meses custaria muito mais caro que em dez. Por isso o contrato precisa informar o custo efetivo total, o CET, uma taxa que junta juros, tarifas e datas e serve para comparar propostas. Dentro de cada parcela há duas partes. Os juros pagam o uso do dinheiro no mês, calculados sobre o que ainda se deve. A amortização é o resto, e só ela diminui a dívida. Se a loja cobra três por cento ao mês sobre os dois mil e quinhentos financiados, a primeira parcela tem setenta e cinco de juros e só duzentos e vinte e quatro de amortização.\n\n[curious] Agora o orçamento de um conserto: novecentos reais à vista, ou cento e oitenta de entrada, uma tarifa inicial de trinta e seis parcelas mensais de cento e trinta, a primeira daqui a um mês. Use o preço à vista como referência: o acréscimo passa de oito por cento do preço à vista? [short pause]",
+      "cena": {
+        "clipe": "olitef-realizador-fundamentos-a06-p01",
+        "aula": 6,
+        "duracaoEstimadaS": 135,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "cenario": "loja-notebook",
+        "objetos": [
+          "etiqueta-notebook",
+          "calendario-parcelas",
+          "barra-saidas",
+          "etiqueta-cet",
+          "parcela-dividida",
+          "calendario-caso"
+        ],
+        "planos": [
+          {
+            "ancora": "Débora precisa de um notebook mais forte",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Duzentos e noventa e nove cabe no faturamento, posso fechar hoje.",
+            "plano": "médio"
+          },
+          {
+            "ancora": "cada valor na sua data",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "o custo efetivo total, o CET",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora o orçamento de um conserto",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Débora precisa de um notebook mais forte",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de eletrônicos: Débora diante do notebook; a etiqueta mostra 3.000 à vista e, embaixo, a proposta parcelada. Helena entra pela direita."
+          },
+          {
+            "ancora": "Débora precisa de um notebook mais forte",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Duzentos e noventa e nove cabe no faturamento, posso fechar hoje.",
+            "alvo": "debora",
+            "mecanismo": "troca de estado",
+            "detalhe": "Débora fala, já com o cartão na mão."
+          },
+          {
+            "ancora": "Duzentos e noventa e nove cabe no faturamento, posso fechar hoje.",
+            "alvo": "debora",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "A parcela que cabe no mês diz quanto custa a compra?",
+            "alvo": "etiqueta-notebook",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A etiqueta parada, a parcela de 299 em destaque. Pausa de 3 s."
+          },
+          {
+            "ancora": "A parcela que cabe no mês diz quanto custa a compra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "cada valor na sua data",
+            "alvo": "barra-saidas",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Calendário: a entrada, 500, e a tarifa, 40, no dia de hoje; dez parcelas de 299 nos meses seguintes; uma barra soma as saídas até 3.530, ao lado da barra de 3.000."
+          },
+          {
+            "ancora": "cada valor na sua data",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "o custo efetivo total, o CET",
+            "alvo": "etiqueta-cet",
+            "mecanismo": "aparecer",
+            "detalhe": "A etiqueta CET aparece presa ao contrato, juntando três ícones: juros, tarifa e calendário."
+          },
+          {
+            "ancora": "o custo efetivo total, o CET",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Dentro de cada parcela há duas partes",
+            "alvo": "parcela-dividida",
+            "mecanismo": "separar e juntar",
+            "detalhe": "A primeira parcela, 299, se divide em duas faixas: 75 de juros, dourada com brilho, e 224 de amortização, azul, que é a única que tira um pedaço da dívida."
+          },
+          {
+            "ancora": "Dentro de cada parcela há duas partes",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Agora o orçamento de um conserto",
+            "alvo": "calendario-caso",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para o calendário do conserto: 900 à vista de um lado; do outro, entrada 180 e tarifa 30 hoje e seis parcelas de 130 nos meses seguintes, sem soma."
+          },
+          {
+            "ancora": "o acréscimo passa de oito por cento do preço à vista?",
+            "alvo": "calendario-caso",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O calendário parado, sem soma, e uma marca tracejada de 8% sobre a barra de 900. Pausa de 4 s."
+          },
+          {
+            "ancora": "o acréscimo passa de oito por cento do preço à vista?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "O calendário do conserto com as saídas nas suas datas, sem soma, e a marca de 8% sobre a barra de 900.",
+        "titulo": "Uma parcela faz parte de um compromisso"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[curious] Débora mora sozinha e gasta dois mil reais por mês entre aluguel, mil e duzentos, e mercado, oitocentos. Neste ano, o aluguel foi reajustado em seis por cento, e o mercado ficou três por cento mais barato. Um amigo fez a conta rápida: seis menos três, dividido por dois, um e meio por cento. O custo de vida dela subiu um e meio por cento? [short pause]\n\n[confident, clear, unhurried voice] Não subiu isso, porque a média simples trata os dois gastos como se pesassem igual, e o aluguel pesa mais no orçamento dela. Calcule cada parte em reais. Seis por cento de mil e duzentos são setenta e dois reais a mais. Três por cento de oitocentos são vinte e quatro a menos. A conta do mês sobe quarenta e oito reais sobre dois mil: dois vírgula quatro por cento. Cada variação pesa conforme a parte que o gasto ocupa no total; isso é uma média ponderada. A inflação oficial funciona do mesmo jeito. O IPCA, calculado pelo IBGE, acompanha uma cesta de produtos e serviços com pesos de uma população de referência. A sua inflação pode ser diferente da oficial, porque a sua cesta tem outros pesos. E quando os preços sobem mais que a renda, o mesmo dinheiro compra menos: é o poder de compra que cai.\n\n[engaging, energetic, conversational voice] No banco simulado vou examinar o fim dos dois contratos. Uma opção pode aliviar o caixa no começo e deixar menos dinheiro disponível no fim.\n\n[engaging, energetic, conversational voice] Depois de cumprir os mínimos, restam dois saldos. Vou manter o mesmo pagamento extra e comparar apenas os juros do próximo mês, sem tarifas ou multas neste exemplo. Depois dos dois casos, registre sua primeira tentativa e compare com a revisão.\n\n[curious] Agora uma cesta mensal de seiscentos reais: quatrocentos e cinquenta em transporte e cento e cinquenta em comunicação. O transporte sobe oito por cento, e a comunicação cai quatro, com as mesmas quantidades. Considere o peso de cada despesa: a alta total passa de quatro por cento? [short pause]",
+      "cena": {
+        "clipe": "olitef-realizador-fundamentos-a06-p02",
+        "aula": 6,
+        "duracaoEstimadaS": 148,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "cenario": "quitinete-cesta",
+        "objetos": [
+          "barra-aluguel",
+          "barra-mercado",
+          "balanca-pesos",
+          "mapa-ipca",
+          "cesta-caso",
+          "computador-rl-1-6-3",
+          "computador-rl-1-6-4"
+        ],
+        "planos": [
+          {
+            "ancora": "Débora mora sozinha e gasta dois mil reais por mês",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Um amigo fez a conta rápida",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Calcule cada parte em reais",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "isso é uma média ponderada",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-rl-1-6-3",
+            "ancora": "No banco simulado vou examinar o fim dos dois contratos",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-rl-1-6-4",
+            "ancora": "Depois de cumprir os mínimos, restam dois saldos",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora uma cesta mensal de seiscentos reais",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Débora mora sozinha e gasta dois mil reais por mês",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Cozinha da quitinete: o boleto do aluguel, 1.200, e as sacolas do mercado, 800, lado a lado na bancada. Helena entra pela esquerda."
+          },
+          {
+            "ancora": "Débora mora sozinha e gasta dois mil reais por mês",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Um amigo fez a conta rápida",
+            "alvo": "balanca-pesos",
+            "mecanismo": "aparecer",
+            "detalhe": "Na tela do celular, a mensagem do amigo, figurante, com 6 − 3 ÷ 2 = 1,5%."
+          },
+          {
+            "ancora": "O custo de vida dela subiu um e meio por cento?",
+            "alvo": "balanca-pesos",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A mensagem parada. Pausa de 3 s."
+          },
+          {
+            "ancora": "O custo de vida dela subiu um e meio por cento?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Calcule cada parte em reais",
+            "alvo": "barra-aluguel",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Duas barras na mesma escala: o aluguel, 1.200, ganha 72; o mercado, 800, perde 24; o total vai a 2.048."
+          },
+          {
+            "ancora": "Calcule cada parte em reais",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "isso é uma média ponderada",
+            "alvo": "balanca-pesos",
+            "mecanismo": "troca de estado",
+            "detalhe": "Uma balança com o bloco do aluguel maior que o do mercado; o ponteiro para em 2,4%."
+          },
+          {
+            "ancora": "isso é uma média ponderada",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O IPCA, calculado pelo IBGE",
+            "alvo": "mapa-ipca",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Um mapa com uma cesta de produtos e serviços e blocos de pesos diferentes; a cesta de Débora ao lado, com outros pesos."
+          },
+          {
+            "ancora": "O IPCA, calculado pelo IBGE",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "alvo": "computador-rl-1-6-3",
+            "ancora": "No banco simulado vou examinar o fim dos dois contratos",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Banco no computador do Realizador. Indicar os controles e usar Testar. Conferir os resultados em Comparar testes. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "alvo": "computador-rl-1-6-4",
+            "ancora": "Depois de cumprir os mínimos, restam dois saldos",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar Onde aplicar o extra?. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora uma cesta mensal de seiscentos reais",
+            "alvo": "cesta-caso",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para a cesta do caso: transporte 450 com +8% e comunicação 150 com −4%, sem os reais calculados."
+          },
+          {
+            "ancora": "a alta total passa de quatro por cento?",
+            "alvo": "cesta-caso",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A cesta parada, sem reais calculados, e uma marca tracejada em 4%. Pausa de 4 s."
+          },
+          {
+            "ancora": "a alta total passa de quatro por cento?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "A cesta de 600 com transporte e comunicação e as variações de cada um, sem reais calculados, e a marca tracejada em 4%.",
+        "titulo": "O mesmo dinheiro compra a mesma coisa?"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

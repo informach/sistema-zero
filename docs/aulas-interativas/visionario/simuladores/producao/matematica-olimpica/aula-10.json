@@ -1,0 +1,543 @@
+{
+  "aula": 10,
+  "titulo": "Passar de exemplos para uma prova",
+  "manifesto": "cursos/matematica-olimpica/10-inducao.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Para a feira de ciências, a Debinha monta um painel quadrado de azulejos, camada por camada: um azulejo, depois uma camada em L com três, depois uma com cinco. [engaging, energetic, conversational voice] Um é um ao quadrado; um mais três é dois ao quadrado; um mais três mais cinco é três ao quadrado. Ela conferiu até cinco camadas: vinte e cinco, cinco ao quadrado. [curious] Que padrão a lista mostra? [short pause] Vale até cinco camadas, então vale para cem também? [thoughtful] Boa pergunta, Zappy! Casos que dão certo sugerem, mas não provam, e uma regra parecida pode enganar. No quadro de fronteira, a Debinha escreveu: toda soma de ímpares seguidos é um quadrado. [confident, clear, unhurried voice] Um mais três mais cinco dá nove, três ao quadrado: confirma. Mas três mais cinco dá oito, que não é o quadrado de nenhum inteiro. [pleased, lively voice] A afirmação cai. Ela vale quando a soma começa no um. E, para garantir isso para todo n, os casos não bastam: é preciso uma prova. [confident, clear, unhurried voice] O painel dá o passo. A camada nova abraça o quadrado com dois braços iguais e um canto: o quadrado de lado k ganha k mais k mais um, isto é, dois k mais um, e vira o de lado k mais um. [upbeat, encouraging voice] Diga ou escreva qual ímpar é a camada que leva o quadrado de lado sete ao de lado oito, e por quê. [short pause]",
+      "cena": {
+        "clipe": "video-10-ideia",
+        "aula": 10,
+        "titulo": "O painel de azulejos",
+        "duracaoEstimadaS": 99,
+        "elenco": [
+          "helena",
+          "debinha-visionario",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "painel-de-azulejos",
+          "lista-de-casos",
+          "quadro-de-fronteira",
+          "camada-em-l",
+          "notacao-inducao"
+        ],
+        "planos": [
+          {
+            "ancora": "Para a feira de ciências, a Debinha monta um painel quadrado de azulejos, camada por camada: um azulejo, depois uma camada em L com três, depois uma com cinco.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Um é um ao quadrado; um mais três é dois ao quadrado; um mais três mais cinco é três ao quadrado.",
+            "plano": "detalhe",
+            "alvo": "lista-de-casos"
+          },
+          {
+            "ancora": "Vale até cinco camadas, então vale para cem também?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "plano": "detalhe",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "Diga ou escreva qual ímpar é a camada que leva o quadrado de lado sete ao de lado oito, e por quê.",
+            "plano": "conjunto",
+            "alvo": "camada-em-l"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Para a feira de ciências, a Debinha monta um painel quadrado de azulejos, camada por camada: um azulejo, depois uma camada em L com três, depois uma com cinco.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada de projeto; Debinha encaixando azulejos coloridos num painel; o quadrado 3 × 3 com as camadas 1, 3 e 5 em cores diferentes. Helena à esquerda."
+          },
+          {
+            "ancora": "Para a feira de ciências, a Debinha monta um painel quadrado de azulejos, camada por camada: um azulejo, depois uma camada em L com três, depois uma com cinco.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Para a feira de ciências, a Debinha monta um painel quadrado de azulejos, camada por camada: um azulejo, depois uma camada em L com três, depois uma com cinco.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Um é um ao quadrado; um mais três é dois ao quadrado; um mais três mais cinco é três ao quadrado.",
+            "alvo": "lista-de-casos",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado do painel, a lista: 1 = 1², 1 + 3 = 2², 1 + 3 + 5 = 3², …, 1 + 3 + 5 + 7 + 9 = 25 = 5²."
+          },
+          {
+            "ancora": "Que padrão a lista mostra?",
+            "alvo": "lista-de-casos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A lista parada, com os quadrados à direita contornados."
+          },
+          {
+            "ancora": "Que padrão a lista mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que padrão a lista mostra?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Vale até cinco camadas, então vale para cem também?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Vale até cinco camadas, então vale para cem também?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Vale até cinco camadas, então vale para cem também?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira com as três áreas fixas; na área Afirmação: “Toda soma de ímpares seguidos é um quadrado.”"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-e"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "Um mais três mais cinco dá nove, três ao quadrado: confirma.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Casos: “1 + 3 + 5 = 9 = 3²” com um visto verde; “3 + 5 = 8” com um x vermelho."
+          },
+          {
+            "ancora": "A afirmação cai.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Condição: “a soma começa no 1”; embaixo, “para todo n: uma prova”."
+          },
+          {
+            "ancora": "O painel dá o passo.",
+            "alvo": "camada-em-l",
+            "mecanismo": "contorno",
+            "detalhe": "O painel k × k com a camada nova em L: os dois braços com “k” e o canto com “1”; embaixo, k² + (2k + 1) = (k + 1)²."
+          },
+          {
+            "ancora": "O painel dá o passo.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "O painel dá o passo.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga ou escreva qual ímpar é a camada que leva o quadrado de lado sete ao de lado oito, e por quê.",
+            "alvo": "camada-em-l",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao painel com a camada em L e ao quadro de fronteira, parados."
+          },
+          {
+            "ancora": "Diga ou escreva qual ímpar é a camada que leva o quadrado de lado sete ao de lado oito, e por quê.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga ou escreva qual ímpar é a camada que leva o quadrado de lado sete ao de lado oito, e por quê.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o painel k × k com a camada nova em L e a identidade k² + 2k + 1 = (k + 1)², ao lado do quadro de fronteira, parados, enquanto quem assiste responde falando ou por escrito"
+      },
+      "bloco": "video-10-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na gincana do grêmio, a dupla empilha latas em pirâmide: uma no topo, duas embaixo, três na fileira seguinte, até n na base. [curious] Quantas latas tem uma pirâmide com n fileiras? [short pause] [engaging, energetic, conversational voice] O Dedé escreveu a soma duas vezes, uma de trás para a frente. Cada coluna soma n mais um, e são n colunas: duas vezes a soma é n vezes n mais um. A Debinha provou por indução. A base: com uma fileira, uma lata, e um vezes dois sobre dois é um. O passo: se k fileiras têm k vezes k mais um sobre dois latas, a fileira k mais um soma k mais um, e a conta dá k mais um vezes k mais dois sobre dois. [curious] O que cada prova mostra que a outra não mostra? [short pause] [pleased, lively voice] O emparelhamento do Dedé explica de onde sai a fórmula, mas depende de a soma formar pares iguais. A indução da Debinha precisa da fórmula pronta e prova muitos tipos de afirmação, também desigualdades. A base começa a corrente e o passo garante cada elo seguinte. [upbeat, encouraging voice] Agora é a sua vez, com camadas de verdade. O plano tem três passos: camada nova em L, até o lado seis e somar tudo. [engaging, energetic, conversational voice] Os cartões são os seis primeiros ímpares, embaralhados, cada um com a sua camada. [curious] Antes de montar, aposte: somando os seis primeiros ímpares, o total passa de quarenta? [short pause] [upbeat, encouraging voice] Monte as camadas do quadrado.",
+      "cena": {
+        "clipe": "video-10-ideia-1",
+        "aula": 10,
+        "titulo": "Duas provas para a pirâmide de latas",
+        "duracaoEstimadaS": 106,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-ensino-medio",
+        "objetos": [
+          "piramide-de-latas",
+          "soma-emparelhada",
+          "prova-por-inducao",
+          "cartao-do-plano",
+          "bandeja-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "Na gincana do grêmio, a dupla empilha latas em pirâmide: uma no topo, duas embaixo, três na fileira seguinte, até n na base.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Quantas latas tem uma pirâmide com n fileiras?",
+            "plano": "detalhe",
+            "alvo": "piramide-de-latas"
+          },
+          {
+            "ancora": "O Dedé escreveu a soma duas vezes, uma de trás para a frente.",
+            "plano": "comparacao",
+            "alvo": "soma-emparelhada"
+          },
+          {
+            "ancora": "Agora é a sua vez, com camadas de verdade.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Os cartões são os seis primeiros ímpares, embaralhados, cada um com a sua camada.",
+            "plano": "conjunto",
+            "alvo": "bandeja-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na gincana do grêmio, a dupla empilha latas em pirâmide: uma no topo, duas embaixo, três na fileira seguinte, até n na base.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do Ensino Médio; uma pirâmide de latas sobre a mesa do professor; Dedé e Debinha de uniforme ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "Na gincana do grêmio, a dupla empilha latas em pirâmide: uma no topo, duas embaixo, três na fileira seguinte, até n na base.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na gincana do grêmio, a dupla empilha latas em pirâmide: uma no topo, duas embaixo, três na fileira seguinte, até n na base.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na gincana do grêmio, a dupla empilha latas em pirâmide: uma no topo, duas embaixo, três na fileira seguinte, até n na base.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quantas latas tem uma pirâmide com n fileiras?",
+            "alvo": "piramide-de-latas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A pirâmide com a fileira de baixo marcada “n” e um ponto de interrogação no topo."
+          },
+          {
+            "ancora": "Quantas latas tem uma pirâmide com n fileiras?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantas latas tem uma pirâmide com n fileiras?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Quantas latas tem uma pirâmide com n fileiras?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O Dedé escreveu a soma duas vezes, uma de trás para a frente.",
+            "alvo": "soma-emparelhada",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Na metade esquerda: S = 1 + 2 + … + n e, embaixo, S = n + … + 2 + 1; cada coluna com (n + 1); 2S = n(n + 1)."
+          },
+          {
+            "ancora": "A Debinha provou por indução.",
+            "alvo": "prova-por-inducao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: Base: n = 1: 1 = 1 · 2/2. Passo: k(k + 1)/2 + (k + 1) = (k + 1)(k + 2)/2."
+          },
+          {
+            "ancora": "O que cada prova mostra que a outra não mostra?",
+            "alvo": "duas-estrategias",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas, lado a lado."
+          },
+          {
+            "ancora": "O que cada prova mostra que a outra não mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que cada prova mostra que a outra não mostra?",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O que cada prova mostra que a outra não mostra?",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O emparelhamento do Dedé explica de onde sai a fórmula, mas depende de a soma formar pares iguais.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da metade esquerda, “Explica a fórmula”; embaixo da direita, “Prova muitos tipos”; embaixo das duas, uma corrente com o primeiro elo “base” e as setas “passo”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com camadas de verdade.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 10; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Camada nova em L”, “Até o lado 6”, “Somar tudo”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com camadas de verdade.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Os cartões são os seis primeiros ímpares, embaralhados, cada um com a sua camada.",
+            "alvo": "bandeja-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o quadrado vazio e a bandeja com os cartões 9, 3, 11, 1, 7 e 5, cada um com o seu L."
+          },
+          {
+            "ancora": "Os cartões são os seis primeiros ímpares, embaralhados, cada um com a sua camada.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de montar, aposte: somando os seis primeiros ímpares, o total passa de quarenta?",
+            "alvo": "bandeja-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma camada no quadrado."
+          },
+          {
+            "ancora": "Antes de montar, aposte: somando os seis primeiros ímpares, o total passa de quarenta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o quadrado vazio do jogo e a bandeja com os seis cartões de ímpares, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-10-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na gincana, cada rodada vale o dobro do número dela: dois, quatro, seis pontos. [confident, clear, unhurried voice] Meu chute para essa soma: n ao quadrado mais n mais um. [engaging, energetic, conversational voice] Ele escreveu a prova em linhas. Linha um: suponha que até a rodada k a soma é k ao quadrado mais k mais um. Linha dois: somando a rodada k mais um, que vale dois k mais dois, dá k ao quadrado mais três k mais três. Linha três: e k mais um ao quadrado, mais k mais um, mais um, também dá k ao quadrado mais três k mais três. Linha quatro: logo, a fórmula vale para todo n. [curious] Que caso derruba a linha quatro? [short pause] [reassuring, encouraging voice] O primeiro. Com uma rodada, a soma é dois, e a fórmula dá um mais um mais um, três. [thoughtful] As linhas um a três estão certas: o passo funciona. Mas a linha quatro não conferiu a base. Sem o primeiro elo, a corrente não começa, e o passo certo só empurra uma fórmula errada. [pleased, lively voice] O Dedé trocou a fórmula por n ao quadrado mais n, conferiu a base, dois igual a um mais um, refez o passo e escreveu a linha quatro: logo, vale para todo n inteiro positivo. [upbeat, encouraging voice] Diga ou escreva as duas partes de uma prova por indução e o que cada uma garante. [short pause]",
+      "cena": {
+        "clipe": "video-10-conferir",
+        "aula": 10,
+        "titulo": "Prova ou contraexemplo: o passo sem a base",
+        "duracaoEstimadaS": 97,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "quarto-do-dede-visionario",
+        "objetos": [
+          "planilha-da-gincana",
+          "prova-em-linhas"
+        ],
+        "planos": [
+          {
+            "ancora": "Na gincana, cada rodada vale o dobro do número dela: dois, quatro, seis pontos.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu a prova em linhas.",
+            "plano": "detalhe",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "O Dedé trocou a fórmula por n ao quadrado mais n, conferiu a base, dois igual a um mais um, refez o passo e escreveu a linha quatro: logo, vale para todo n inteiro positivo.",
+            "plano": "conjunto",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "Diga ou escreva as duas partes de uma prova por indução e o que cada uma garante.",
+            "plano": "medio",
+            "alvo": "prova-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na gincana, cada rodada vale o dobro do número dela: dois, quatro, seis pontos.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; ele ao notebook com a planilha da gincana: rodadas 1, 2, 3 com 2, 4, 6 pontos e a fórmula n² + n + 1; Debinha ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "Na gincana, cada rodada vale o dobro do número dela: dois, quatro, seis pontos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na gincana, cada rodada vale o dobro do número dela: dois, quatro, seis pontos.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na gincana, cada rodada vale o dobro do número dela: dois, quatro, seis pontos.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Meu chute para essa soma: n ao quadrado mais n mais um.",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Meu chute para essa soma: n ao quadrado mais n mais um.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Meu chute para essa soma: n ao quadrado mais n mais um.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele escreveu a prova em linhas.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Prova em linhas numeradas, uma de cada vez: 1. Suponha 2 + 4 + … + 2k = k² + k + 1. 2. Somando 2k + 2: k² + 3k + 3. 3. (k + 1)² + (k + 1) + 1 = k² + 3k + 3. 4. Logo, vale para todo n."
+          },
+          {
+            "ancora": "Que caso derruba a linha quatro?",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As quatro linhas paradas."
+          },
+          {
+            "ancora": "Que caso derruba a linha quatro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que caso derruba a linha quatro?",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Que caso derruba a linha quatro?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O primeiro.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado das linhas: n = 1: soma 2; fórmula 1 + 1 + 1 = 3; o 3 ganha contorno vermelho."
+          },
+          {
+            "ancora": "As linhas um a três estão certas: o passo funciona.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 4 ganha contorno; ao lado, “falta a base: n = 1”."
+          },
+          {
+            "ancora": "O Dedé trocou a fórmula por n ao quadrado mais n, conferiu a base, dois igual a um mais um, refez o passo e escreveu a linha quatro: logo, vale para todo n inteiro positivo.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Dedé risca a fórmula e escreve n² + n; embaixo, “Base: 2 = 1² + 1” e a linha 4 nova: “Logo, vale para todo n inteiro positivo.”; Debinha confere."
+          },
+          {
+            "ancora": "O Dedé trocou a fórmula por n ao quadrado mais n, conferiu a base, dois igual a um mais um, refez o passo e escreveu a linha quatro: logo, vale para todo n inteiro positivo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé trocou a fórmula por n ao quadrado mais n, conferiu a base, dois igual a um mais um, refez o passo e escreveu a linha quatro: logo, vale para todo n inteiro positivo.",
+            "alvo": "dede-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O Dedé trocou a fórmula por n ao quadrado mais n, conferiu a base, dois igual a um mais um, refez o passo e escreveu a linha quatro: logo, vale para todo n inteiro positivo.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga ou escreva as duas partes de uma prova por indução e o que cada uma garante.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga ou escreva as duas partes de uma prova por indução e o que cada uma garante.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga ou escreva as duas partes de uma prova por indução e o que cada uma garante.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a prova do Dedé com a fórmula corrigida, a base conferida e a linha quatro reescrita, enquanto quem assiste diz as duas partes da indução"
+      },
+      "bloco": "video-10-conferir"
+    }
+  ]
+}

@@ -21,6 +21,7 @@ const TELAS = [
   ['EdAjudaEstudio', 'ferramenta=estudio', ['faisca', 'explorador', 'realizador'], abrir],
   ['EdAjudaMolda', 'ferramenta=molda', ['faisca', 'explorador', 'inventor'], abrir],
   ['EdAjudaPensa', 'ferramenta=pensa', ['explorador', 'arquiteto'], abrir],
+  ['EdAjudaSonora', 'ferramenta=sonora', ['faisca', 'explorador', 'inventor'], abrir],
   ['EdAjudaAssunto', 'ferramenta=pinta', ['explorador', 'inventor'], assunto],
   ['EdAjudaPresa', 'ferramenta=pinta&lugar=nao', ['explorador'], abrir],
   ['EdMissao', 'ferramenta=pinta&missao=aberta', COLUNA],

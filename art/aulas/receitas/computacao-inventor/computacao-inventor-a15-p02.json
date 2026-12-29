@@ -1,0 +1,310 @@
+{
+  "versao": 1,
+  "cenario": "aurora-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1576,
+      "y": 394,
+      "escala": 0.65
+    },
+    {
+      "id": "debinha-inventor",
+      "x": 1801,
+      "y": 438,
+      "escala": 0.62
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aurora-15-2-00",
+      "id": "aurora-15-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "uma foto de um colega rindo no intervalo,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-15-2-01",
+      "id": "aurora-15-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "uma foto de um colega rindo no intervalo,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "por que vale pôr nos créditos também a ajuda de fora, como a base pronta e a ideia da ferramenta?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-15-2-02",
+      "id": "aurora-15-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Nos créditos estava só feito pelo Dedé,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "mas a Debinha programou o placar,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-15-2-03",
+      "id": "aurora-15-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "mas a Debinha programou o placar,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "por que vale pôr nos créditos também a ajuda de fora, como a base pronta e a ideia da ferramenta?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-15-2-04",
+      "id": "aurora-15-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a página ia ficar aberta para qualquer pessoa da internet.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "por que vale pôr nos créditos também a ajuda de fora, como a base pronta e a ideia da ferramenta?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-15-2-05",
+      "id": "aurora-15-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A foto do colega:",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "por que vale pôr nos créditos também a ajuda de fora, como a base pronta e a ideia da ferramenta?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-15-2-06",
+      "id": "aurora-15-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "por que vale pôr nos créditos também a ajuda de fora, como a base pronta e a ideia da ferramenta?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Minha página mostra a meta da corrida",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-15-2-07",
+      "id": "aurora-15-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Minha página mostra a meta da corrida",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-15-2-08",
+      "id": "aurora-15-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Se eu mudar a meta",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-15-2-09",
+      "id": "aurora-15-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aurora-15-2-07",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Minha página mostra a meta da corrida",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-inventor",
+            "debinha-inventor"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "uma foto de um colega rindo no intervalo,",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "cara-preocupada",
+      "segundos": 2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "debinha-inventor",
+      "em": {
+        "fala": "Antes de publicar, vou ler tudo como se fosse de fora.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Aponte o que não pode entrar na página sem pedir antes.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "por que vale pôr nos créditos também a ajuda de fora, como a base pronta e a ideia da ferramenta?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Antes de mostrar para a escola",
+      "ilustracao": "aurora-15-2-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-inventor",
+      "fala": "Antes de publicar, vou ler tudo como se fosse de fora.",
+      "tomada": "fala-035c7a7cb3baca12a92cf575"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

@@ -32,7 +32,7 @@ Duração estimada: 94 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 **Acervo usado:** elenco `helena`, `dede-inventor`, `zappy`; cenário `sorveteria`; objetos `meme-pizza`, `fachada-quebra-cabeca`, `sol`, `linha-tempo`, `etiqueta-cotacao`, `barra-saiu`, `barra-voltou`, `linha-tempo-nova`, `figurantes-fila`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-inventor-fundamentos-a12-p02 · A bolsa, o placar e os fundos
-Duração estimada: 77 s (pela fala, com 4 s de pausas) · Elenco: Helena · Cenário: feira dos pedaços de empresa que vira painel fictício
+Duração estimada: 84 s (pela fala, com 4 s de pausas) · Elenco: Helena · Cenário: feira dos pedaços de empresa que vira painel fictício
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,9 +48,10 @@ Duração estimada: 77 s (pela fala, com 4 s de pausas) · Elenco: Helena · Cen
 | 10 | “Nenhum desses nomes é promessa de ganho” | médio | Os cartões dos fundos ficam lado a lado, sem seta para cima. | Helena `pensar` | cartões | sem promessa |
 | 11 | “a manchete do dia diz que o Ibovespa subiu” | comparação | O cartão Ibovespa ganha uma seta para cima. | Helena sai do quadro | cartões | nova situação |
 | 12 | “dá para dizer que todas as ações do grupo subiram?” | comparação | As ações do grupo cobertas por cartões virados. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+| 13 | “Marque o que entrou e saiu na negociação.” | médio | Na bancada, mostrar a linha da compra, do dividendo e da venda sem seleção. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução. | Helena `apresentar` | quadro | passar a vez |
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** O cartão Ibovespa com a seta para cima e as ações do grupo cobertas por cartões virados.
+**Último quadro:** O primeiro pedido da atividade com a linha da compra, do dividendo e da venda sem seleção, sem resposta marcada.
 
-**Acervo usado:** elenco `helena`; cenário `feira-bolsa`; objetos `pedacos-lojas`, `feira-pedacos`, `painel-ficticio`, `cartao-b3`, `contorno-tracejado`, `cartao-ibovespa`, `meme-placar`, `jogadores`, `cesta-fundo`, `cartao-etf`, `cartao-fii`, `manchete-indice`, `cartoes-virados`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`; cenário `feira-bolsa`; objetos `primeiro-desafio-12`, `pedacos-lojas`, `feira-pedacos`, `painel-ficticio`, `cartao-b3`, `contorno-tracejado`, `cartao-ibovespa`, `meme-placar`, `jogadores`, `cesta-fundo`, `cartao-etf`, `cartao-fii`, `manchete-indice`, `cartoes-virados`. O que ainda falta desenhar está no [README](README.md).

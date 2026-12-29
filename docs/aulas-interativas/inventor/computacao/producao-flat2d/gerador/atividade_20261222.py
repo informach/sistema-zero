@@ -120,7 +120,7 @@ ATIVIDADE = {
         exemplo=[1, 0, 0],
     ),
     (11, 0): dict(
-        tente='O começo acolhe a ideia de Nina. Agora a continuação: ela propõe um jeito de comparar?',
+        tente='O começo acolhe a ideia da Debinha. Agora a continuação: ela propõe um jeito de comparar?',
         exemplo=[0, 1],
     ),
     (11, 1): dict(

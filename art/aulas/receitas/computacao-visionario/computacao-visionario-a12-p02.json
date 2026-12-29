@@ -1,0 +1,349 @@
+{
+  "versao": 1,
+  "cenario": "pulso-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-visionario",
+      "x": 1678,
+      "y": 263,
+      "escala": 1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "pulso-12-2-00",
+      "id": "pulso-12-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "Teve risada, figurinha, e o colega saiu do grupo.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-12-2-01",
+      "id": "pulso-12-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Teve risada, figurinha, e o colega saiu do grupo.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ela tem nome: cyberbullying.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-12-2-02",
+      "id": "pulso-12-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "ela tem nome: cyberbullying.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Repostar a montagem em outro grupo, para criticar quem fez, ajuda ou espalha?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-12-2-03",
+      "id": "pulso-12-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Repostar a montagem em outro grupo, para criticar quem fez, ajuda ou espalha?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Espalha.",
+        "offset": 0.24,
+        "vez": 2
+      }
+    },
+    {
+      "arte": "pulso-12-2-04",
+      "id": "pulso-12-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Espalha.",
+        "offset": 0.24,
+        "vez": 2
+      },
+      "ate": {
+        "fala": "falar com o colega em particular",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-12-2-05",
+      "id": "pulso-12-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "falar com o colega em particular",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "levar o caso a quem pode agir,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-12-2-06",
+      "id": "pulso-12-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "levar o caso a quem pode agir,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por que perguntar ao colega o que ele quer,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-12-2-07",
+      "id": "pulso-12-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Por que perguntar ao colega o que ele quer,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A revisora pediu acesso ao mural",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-12-2-08",
+      "id": "pulso-12-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A revisora pediu acesso ao mural",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-12-2-09",
+      "id": "pulso-12-2-09",
+      "x": 592,
+      "y": 576,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A revisora pediu acesso ao mural",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "A revisora pediu acesso ao mural",
+            "offset": 0.24,
+            "vez": 1
+          },
+          "x": 1105,
+          "y": 424,
+          "duracao": 1.3,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "pulso-12-2-10",
+      "id": "pulso-12-2-10",
+      "x": 981,
+      "y": 361,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Posso dar à equipe",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-12-2-11",
+      "id": "pulso-12-2-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "pulso-12-2-08",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "A revisora pediu acesso ao mural",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "ela tem nome: cyberbullying.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Espalha.",
+        "offset": 0.24,
+        "vez": 2
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "levar o caso a quem pode agir,",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Repostar a montagem em outro grupo, para criticar quem fez, ajuda ou espalha?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que perguntar ao colega o que ele quer, antes de qualquer resposta pública?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Uma resposta que protege",
+      "ilustracao": "pulso-12-2-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

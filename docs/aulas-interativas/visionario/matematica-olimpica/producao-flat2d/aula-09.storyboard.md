@@ -1,12 +1,12 @@
 # Aula 9 · Sequências definidas pelo próximo passo
 
-Gerar os termos de uma recorrência de dois termos, como aₙ₊₂ = aₙ₊₁ + aₙ, justificar a regra pelo último passo, explicar por que dois valores iniciais decidem a sequência inteira e prever, escrevendo os termos em função de a₁ e a₂, quanto um termo muda quando um valor inicial muda. · Faça você: a₁ = 2 e a₂ = 5. Leve à máquina os dois termos que geram o próximo. Previsão antes de começar: Com a₁ = 2 e a₂ = 5, o a₅ vai passar de 20? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora a₁ = 3 e a₂ = 5, sem as entradas da máquina. Digite a₃, a₄ e a₅. · Plano do jogo: Gerar o a₃ · Gerar o a₄ · Gerar o a₅ · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (prova ou contraexemplo, que fecha a aula).
+Gerar os termos de uma recorrência de dois termos, como aₙ₊₂ = aₙ₊₁ + aₙ, justificar a regra pelo último passo, explicar por que dois valores iniciais decidem a sequência inteira e prever, escrevendo os termos em função de a₁ e a₂, quanto um termo muda quando um valor inicial muda. · Faça você: a₁ = 2 e a₂ = 5. Leve à máquina os dois termos que geram o próximo. Previsão antes de começar: Cada termo é a soma dos dois anteriores. Começando com 2 e 5, o quinto termo passa de 20? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora a₁ = 3 e a₂ = 5, sem as entradas da máquina. Digite a₃, a₄ e a₅. · Plano do jogo: Gerar o a₃ · Gerar o a₄ · Gerar o a₅ · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (prova ou contraexemplo, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/09-recorrencias.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-9-ideia · Os jeitos de subir a escada
 
-Duração estimada: 99 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário · Cenário: `escada-da-escola-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`
+Duração estimada: 97 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário · Cenário: `escada-da-escola-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Duração estimada: 99 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vis
 
 ## Clipe video-9-ideia-1 · O peso de cada começo
 
-Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 
 ## Clipe video-9-conferir · Prova ou contraexemplo: um par a cada três
 
-Duração estimada: 103 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -1,0 +1,375 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-47-argumentacao-em",
+  "title": "Escrever para que outra pessoa possa conferir",
+  "blocks": [
+    {
+      "key": "video-47-ideia",
+      "plannedVideo": "Título: Uma prova que outra pessoa confere\n\nFala integral e direção visual no roteiro 47-argumentacao-em.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-47-ideia-1",
+      "plannedVideo": "Título: Testar ou provar\n\nFala integral e direção visual no roteiro 47-argumentacao-em.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nAo transferir uma unidade, um monte ganha exatamente o que o outro perde. Se o alvo exige um total diferente do início, essa única ideia descarta qualquer sequência de tentativas."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Depois dos dois casos, faça “Uma prova por conservação” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: quem confere precisa ver o que a jogada não muda e o alvo comparado com isso.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Passe 1 de b para a, 3 vezes, e tente chegar ao alvo.",
+                "hints": [
+                  "Para outra pessoa conferir: a soma do começo, a do alvo e o que a jogada faz com a soma."
+                ],
+                "config": {
+                  "mechanic": "aula_inv_invariante",
+                  "momento": 1,
+                  "montes": [3, 14],
+                  "alvo": [6, 12],
+                  "jogadas": 3,
+                  "lacunas": [2, 2],
+                  "plano": ["Jogar", "Olhar o histórico", "Concluir"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "De (3, 14), passando 1 de b para a, dá para chegar a (6, 12)?",
+                    "opcoes": ["Dá", "Não dá"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma cozinha de restaurante tem 12 pessoas em 2 turnos: 5 de manhã e 7 à tarde. Remanejar só muda gente de turno. Dá para ficar 6 e 8?",
+                    "metodos": [
+                      "Comparar o total antes e depois",
+                      "Testar 3 remanejamentos e ver se dá",
+                      "Perguntar à gerência se cabe"
+                    ],
+                    "pergunta": "O que garante que não dá?",
+                    "razoes": [
+                      "Porque 6 e 8 são números pares.",
+                      "Mudar de turno não muda o total: sempre 12. E 6 + 8 = 14.",
+                      "Porque a tarde não pode passar de 7 pessoas."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_invariante",
+                  "registro": [
+                    {
+                      "certo": 17,
+                      "erros": [
+                        {
+                          "valor": 42,
+                          "fala": "Aqui é somar, não multiplicar."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "Aqui é somar, não subtrair."
+                        }
+                      ],
+                      "outro": "Some as duas quantidades da 1ª dupla do histórico."
+                    },
+                    {
+                      "certo": 18,
+                      "erros": [
+                        {
+                          "valor": 17,
+                          "fala": "Essa é a soma do começo. Agora some os dois números do alvo."
+                        },
+                        {
+                          "valor": 72,
+                          "fala": "Aqui é somar, não multiplicar."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "Aqui é somar, não subtrair."
+                        }
+                      ],
+                      "outro": "Confira: some os dois números do alvo."
+                    }
+                  ],
+                  "explanation": "Isso! A soma fica sempre 17, e (6, 12) soma 18. Não dá para chegar.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: remanejar mantém 12 pessoas, e 6 + 8 = 14. Não dá.",
+                      "3 testes sem achar 6 e 8 não provam nada: falta dizer o que nunca muda.",
+                      "Faz sentido na vida, mas não responde: a pergunta é se a conta fecha."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "4 e 8 também são pares, e (4, 8) sai de (5, 7) com 1 troca. O que decide é o total.",
+                      "Isso! A soma fica sempre 17, e (6, 12) soma 18. Não dá para chegar.",
+                      "Pode: passando 1 da manhã, fica (4, 8). O que barra o (6, 8) é o total 12."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Alguém testou três jogadas e disse que a regra sempre funciona. O que falta demonstrar para justificar essa conclusão?",
+              "percursoRealizador": "3-47"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: tentar e não chegar não convence ninguém. Convence o que nunca muda.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora um monte só. Cada jogada põe 2 ou tira 2: jogue 4 vezes e tente chegar ao alvo.",
+                "hints": [
+                  "Para a prova valer para qualquer jogada, escreva o que +2 e −2 fazem com a sobra."
+                ],
+                "config": {
+                  "mechanic": "aula_inv_invariante",
+                  "momento": 2,
+                  "montes": [7],
+                  "alvo": [18],
+                  "jogadas": 4,
+                  "lacunas": [1],
+                  "plano": ["Jogar", "Olhar o histórico", "Concluir"],
+                  "tema": "#6b4fa0",
+                  "sobraNoDesenho": true,
+                  "previsao": {
+                    "pergunta": "Agora um monte de 7 e jogadas de +2 ou −2. Dá para chegar a 18?",
+                    "opcoes": ["Dá", "Não dá"]
+                  },
+                  "situacao": {
+                    "contexto": "Numa loja, tudo custa R$ 4, R$ 6 ou R$ 10. Somando só esses preços, uma compra pode dar exatamente R$ 51?",
+                    "metodos": [
+                      "Ver se 51 divide por 4, por 6 ou por 10",
+                      "Pedir para o caixa somar de novo",
+                      "Ver se cada preço é par ou ímpar"
+                    ],
+                    "pergunta": "Por que dá para confiar no \"não dá\"?",
+                    "razoes": [
+                      "Cada preço par mantém a soma par, e 51 é ímpar.",
+                      "Porque R$ 51 é caro demais para essa loja.",
+                      "Porque nenhum preço termina em 1."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_inv_invariante",
+                  "registro": [
+                    {
+                      "certo": 1,
+                      "erros": [
+                        {
+                          "valor": 0,
+                          "fala": "+2 ou −2 entra ou sai em par: a peça sem par do desenho não sai."
+                        },
+                        {
+                          "valor": 2,
+                          "fala": "2 é o que a jogada põe ou tira. A sobra é o que fica sem par."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "3 são os pares do desenho. A sobra é a peça que fica sem par."
+                        }
+                      ],
+                      "outro": "Confira no desenho a peça sem par: alguma jogada mexe nela?"
+                    }
+                  ],
+                  "explanation": "Isso! Todo número do jogo é ímpar, e 18 é par: não dá.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "46 também não divide por nenhum e sai: 6 + 10 + 10 + 10 + 10. Dividir não decide.",
+                      "Faz sentido na vida, mas não responde: a pergunta é se 51 pode sair dessas somas.",
+                      "É a mesma matemática da aula: somar pares sempre dá par, e 51 é ímpar. Não dá."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! Todo número do jogo é ímpar, e 18 é par: não dá.",
+                      "Não é o valor: R$ 50 sai com 5 itens de R$ 10. O que barra é 51 ser ímpar.",
+                      "Nenhum termina em 2, e 12 = 6 + 6 sai. O final não decide; ser par, sim."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Uma prova por conservação",
+              "rever": "Compare o total dos montes com o exigido pelo alvo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Transfira de B para A sem mudar os montes iniciais. Escreva a hipótese, a regra e a conclusão.",
+                "hints": ["Compare o total dos montes com o exigido pelo alvo."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-2-47-3",
+                  "band": "realizador",
+                  "title": "Uma prova por conservação",
+                  "goal": "Transfira de B para A sem mudar os montes iniciais. Escreva a hipótese, a regra e a conclusão.",
+                  "help": "Compare o total dos montes com o exigido pelo alvo.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que exclui todas as tentativas?",
+                      "choices": [
+                        "A primeira transferência falhou",
+                        "A soma constante é diferente da exigida"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Compare o total dos montes com o exigido pelo alvo.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Transfira de B para A sem mudar os montes iniciais. Escreva a hipótese, a regra e a conclusão. Salve a revisão.",
+                      "tip": "Compare o total dos montes com o exigido pelo alvo.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "O que exclui todas as tentativas?",
+                      "tip": "Compare o total dos montes com o exigido pelo alvo.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "prova"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-2-47-3",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Compare o total dos montes com o exigido pelo alvo."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["A soma constante é diferente da exigida"],
+                      "hint": "Compare o total dos montes com o exigido pelo alvo."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[7,12,0],\"texto\":\"\"}"],
+                    [
+                      "documentar",
+                      "{\"dados\":[7,12,1],\"texto\":\"A soma inicial é dezenove. Transferir preserva a soma e o alvo exige vinte.\"}"
+                    ],
+                    ["campo:fim", "A soma constante é diferente da exigida"]
+                  ],
+                  "explanation": "A soma constante é diferente da exigida. Compare o total dos montes com o exigido pelo alvo."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-47-conferir",
+      "plannedVideo": "Título: Conferir a solução: três testes não provam nunca\n\nFala integral e direção visual no roteiro 47-argumentacao-em.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Uma prova que outra pessoa confere",
+      "objective": "Escrever, para outra pessoa conferir, a prova de que um alvo não pode ser alcançado: dizer o que se quer provar, o que a jogada nunca muda (a soma, a paridade), por que não muda em qualquer jogada, com letras, e comparar com o alvo.",
+      "intent": "explanation",
+      "blockKeys": ["video-47-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-47-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Testar ou provar",
+      "objective": "Escrever, para outra pessoa conferir, a prova de que um alvo não pode ser alcançado: dizer o que se quer provar, o que a jogada nunca muda (a soma, a paridade), por que não muda em qualquer jogada, com letras, e comparar com o alvo.",
+      "intent": "explanation",
+      "blockKeys": ["video-47-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-47-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Escrever, para outra pessoa conferir, a prova de que um alvo não pode ser alcançado: dizer o que se quer provar, o que a jogada nunca muda (a soma, a paridade), por que não muda em qualquer jogada, com letras, e comparar com o alvo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Conferir a solução: três testes não provam nunca",
+      "objective": "Escrever, para outra pessoa conferir, a prova de que um alvo não pode ser alcançado: dizer o que se quer provar, o que a jogada nunca muda (a soma, a paridade), por que não muda em qualquer jogada, com letras, e comparar com o alvo.",
+      "intent": "explanation",
+      "blockKeys": ["video-47-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-47-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-47-ideia-2",
+    "video-47-ideia-3",
+    "video-47-ideia-4",
+    "video-47-ideia-5"
+  ]
+}

@@ -181,7 +181,7 @@ def ler_manifesto(n):
 
 
 def momentos_de(m):
-    return m['blocks'][-1]['content']['activity']['momentos']
+    return next(b for b in m['blocks'] if b['key'] == 'faca-voce')['content']['activity']['momentos']
 
 
 # ---------------------------------------------------------------- manifestos
@@ -191,14 +191,16 @@ for n, clipes in por_aula.items():
     arq = CURSO / 'nativo' / f'aula-{n}.manifesto.json'
     m = ler_manifesto(n)
     for j, (mo, c) in enumerate(zip(momentos_de(m), clipes)):
+        secao = next(s for s in m['sections'] if s['key'] == f'parte-{j + 1}')
+        video, = [b for b in m['blocks'] if b['key'] in secao['blockKeys'] and 'plannedVideo' in b]
         cfg = mo['interaction']['config']
         cfg['historia'] = historia(c)
         cfg['titulo'] = c['titulo']
         mo['rever'] = c['rever']
-        m['sections'][j]['title'] = c['titulo']
-        pv = m['blocks'][j]['plannedVideo']
+        secao['title'] = c['titulo']
+        pv = video['plannedVideo']
         pv = re.sub(r'^Título: [^\n]*\n', f"Título: {c['titulo']}\n", pv, count=1)
-        m['blocks'][j]['plannedVideo'] = pv
+        video['plannedVideo'] = pv
     arq.write_text(json.dumps(m, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
 
 # ---------------------------------------------------------------- roteiros

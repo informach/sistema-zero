@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: 2571153fe7443a4f3f8d77b580aa3c6b9c07940c2f2a77cf244a5598d7fd1796
+ * Fontes SHA-256: cf443bfdd1a0f4ef73487612db56d4b35be46f16ad6a1a8824a1e11fece8b459
  */
 @import "tailwindcss";
 @import "./lesson-navigation.css";
@@ -19,10 +19,12 @@
    receitas são os do Molda, importados logo acima. O arquivo registra as próprias fontes. */
 @import "../../../molda-cenarios/src/oficina/oficina-regras.css";
 @import "@sistemazero/ui/tool-chrome.css";
-/* As peças do design system e a régua: as galerias e as janelas das quatro ferramentas. */
+/* As peças do design system e a régua: as galerias e as janelas das ferramentas. */
 @import "@sistemazero/ui/kids/regua.css";
 @import "@sistemazero/ui/kids/pecas.css";
 @import "@sistemazero/ui/kids/computador.css";
+/* Por dentro da moldura do Família: título simples, botão principal azul e o computador na página toda. */
+@import "@sistemazero/ui/ferramentas-no-familia.css";
 @import "../../../member-shell/src/styles/help.css";
 @import "../../../member-shell/src/styles/conheca.css";
 @import "../../../pensa/src/styles/pensa.css";

@@ -1,0 +1,359 @@
+{
+  "aula": 50,
+  "titulo": "Comprimento, massa e capacidade: a unidade importa",
+  "manifesto": "cursos/matematica-olimpica/50-medidas-unidades.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] A caixa térmica da bicicleta do André aguenta cinco quilos, e ele já pôs três pedidos que somam três quilos e setecentos e cinquenta gramas. [confident, clear, unhurried voice] Se faz tempo que você não converte medidas: quilo quer dizer mil. Um quilograma são mil gramas, como um quilômetro são mil metros. [curious] Cinco menos três mil setecentos e cinquenta: em que unidade você faria essa conta? [short pause] [confident, clear, unhurried voice] Antes de subtrair, as duas medidas vão para a mesma unidade. Cinco quilos são cinco mil gramas, e cinco mil menos três mil setecentos e cinquenta dá mil duzentos e cinquenta gramas. [thoughtful] Isso vale porque as duas medidas são da mesma grandeza, a massa. Litro e grama não se convertem um no outro sem saber o que vai dentro. No quadro de decisão, uma obra da loja: a tela de proteção precisa de dois metros e meio de altura, e o rolo que sobrou tem cento e oitenta centímetros. [engaging, energetic, conversational voice] Três caminhos: passar os metros para centímetros e subtrair; subtrair direto, cento e oitenta menos dois e meio; ou procurar a tela mais barata. [curious] Qual caminho diz quanto falta, e por quê? [short pause] [reassuring, encouraging voice] O primeiro: um metro tem cem centímetros, então faltam setenta centímetros. Subtrair direto mistura metro com centímetro, e o preço da tela responde outra pergunta. [upbeat, encouraging voice] Explique do seu jeito por que quilo e grama precisam virar uma unidade só antes da conta. [short pause] Compare medidas da mesma grandeza.",
+      "cena": {
+        "clipe": "video-50-ideia",
+        "aula": 50,
+        "titulo": "A caixa térmica da bicicleta",
+        "duracaoEstimadaS": 105,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre"
+        },
+        "cenario": "apartamento-do-andre",
+        "objetos": [
+          "caixa-termica",
+          "balanca-de-cozinha",
+          "notacao-de-unidades",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "A caixa térmica da bicicleta do André aguenta cinco quilos, e ele já pôs três pedidos que somam três quilos e setecentos e cinquenta gramas.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Se faz tempo que você não converte medidas: quilo quer dizer mil.",
+            "plano": "detalhe",
+            "alvo": "notacao-de-unidades"
+          },
+          {
+            "ancora": "No quadro de decisão, uma obra da loja: a tela de proteção precisa de dois metros e meio de altura, e o rolo que sobrou tem cento e oitenta centímetros.",
+            "plano": "medio",
+            "alvo": "quadro-de-decisao"
+          },
+          {
+            "ancora": "Explique do seu jeito por que quilo e grama precisam virar uma unidade só antes da conta.",
+            "plano": "conjunto",
+            "alvo": "notacao-de-unidades"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A caixa térmica da bicicleta do André aguenta cinco quilos, e ele já pôs três pedidos que somam três quilos e setecentos e cinquenta gramas.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto e sala do André; a bicicleta encostada, a caixa térmica aberta sobre a balança de cozinha, que marca “3,750 kg”; na tampa, “máx. 5 kg”. André ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "A caixa térmica da bicicleta do André aguenta cinco quilos, e ele já pôs três pedidos que somam três quilos e setecentos e cinquenta gramas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A caixa térmica da bicicleta do André aguenta cinco quilos, e ele já pôs três pedidos que somam três quilos e setecentos e cinquenta gramas.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Se faz tempo que você não converte medidas: quilo quer dizer mil.",
+            "alvo": "notacao-de-unidades",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da caixa: 1 kg = 1000 g, com “kg: quilograma” e “g: grama” embaixo de cada símbolo; ao lado, 1 km = 1000 m."
+          },
+          {
+            "ancora": "Cinco menos três mil setecentos e cinquenta: em que unidade você faria essa conta?",
+            "alvo": "notacao-de-unidades",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Ao lado da caixa, “5 − 3750 = ?” com um ponto de interrogação; nada mais se mexe."
+          },
+          {
+            "ancora": "Cinco menos três mil setecentos e cinquenta: em que unidade você faria essa conta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Cinco menos três mil setecentos e cinquenta: em que unidade você faria essa conta?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Antes de subtrair, as duas medidas vão para a mesma unidade.",
+            "alvo": "notacao-de-unidades",
+            "mecanismo": "troca-estado",
+            "detalhe": "O “5 − 3750” fica riscado; embaixo: 5 kg = 5000 g e 5000 − 3750 = 1250 g."
+          },
+          {
+            "ancora": "Isso vale porque as duas medidas são da mesma grandeza, a massa.",
+            "alvo": "notacao-de-unidades",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado da conta: “mesma grandeza: massa”; um litro de água e um saco de farinha, com um sinal de diferente entre “L” e “g”."
+          },
+          {
+            "ancora": "No quadro de decisão, uma obra da loja: a tela de proteção precisa de dois metros e meio de altura, e o rolo que sobrou tem cento e oitenta centímetros.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de decisão com as três áreas fixas; na área Situação: “Precisa 2,5 m; o rolo tem 180 cm. Quanto falta?”"
+          },
+          {
+            "ancora": "No quadro de decisão, uma obra da loja: a tela de proteção precisa de dois metros e meio de altura, e o rolo que sobrou tem cento e oitenta centímetros.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro de decisão, uma obra da loja: a tela de proteção precisa de dois metros e meio de altura, e o rolo que sobrou tem cento e oitenta centímetros.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Três caminhos: passar os metros para centímetros e subtrair; subtrair direto, cento e oitenta menos dois e meio; ou procurar a tela mais barata.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Caminhos, três cartões: “2,5 m = 250 cm, e subtrair”; “180 − 2,5”; “Procurar a tela mais barata”."
+          },
+          {
+            "ancora": "Qual caminho diz quanto falta, e por quê?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Razão, vazia, pulsa."
+          },
+          {
+            "ancora": "Qual caminho diz quanto falta, e por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho diz quanto falta, e por quê?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O primeiro: um metro tem cem centímetros, então faltam setenta centímetros.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Razão: “250 − 180 = 70 cm”; no segundo cartão, “unidades misturadas”; no terceiro, “outra pergunta”."
+          },
+          {
+            "ancora": "O primeiro: um metro tem cem centímetros, então faltam setenta centímetros.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Explique do seu jeito por que quilo e grama precisam virar uma unidade só antes da conta.",
+            "alvo": "notacao-de-unidades",
+            "mecanismo": "contorno",
+            "detalhe": "Volta à conta em gramas e ao quadro de decisão, parados."
+          },
+          {
+            "ancora": "Explique do seu jeito por que quilo e grama precisam virar uma unidade só antes da conta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique do seu jeito por que quilo e grama precisam virar uma unidade só antes da conta.",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a conta em gramas da caixa térmica e o quadro de decisão com a tela de proteção, parados, enquanto quem assiste explica por que quilo e grama viram uma unidade só"
+      },
+      "bloco": "video-50-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Débora vai completar o galão de água do escritório: ele leva vinte litros e ainda tem treze litros e quatrocentos mililitros. [confident, clear, unhurried voice] Um litro são mil mililitros. Então o galão leva vinte mil mililitros e tem treze mil e quatrocentos. [engaging, energetic, conversational voice] O André contou para cima, como no troco do caixa da loja: de treze mil e quatrocentos até catorze mil faltam seiscentos; de catorze mil até vinte mil, seis mil. Juntos, seis mil e seiscentos mililitros. A Débora pôs tudo em mililitros e subtraiu: vinte mil menos treze mil e quatrocentos dá seis mil e seiscentos. Depois conferiu somando. [curious] E se o galão tivesse treze litros e quatrocentos e oitenta e sete mililitros, qual caminho ficaria mais trabalhoso? [short pause] [thoughtful] Completar até o limite e subtrair dão o mesmo resultado. Contar para cima é ótimo quando o caminho passa por números redondos; com números quebrados, a subtração vai direto. Nos dois, a condição é a mesma: tudo na mesma unidade.\n\n[engaging, energetic, conversational voice] Vou comparar a mesma medição em duas balanças. Além da massa indicada, veja como a resolução do instrumento afeta a margem de arredondamento por litro. Depois dos dois casos, registre sua primeira tentativa e compare com a revisão.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: tudo em gramas, completar até o limite e ver quanto falta. [engaging, energetic, conversational voice] A caixa aguenta sete quilos e já tem seis mil cento e quarenta gramas. [curious] Antes de pôr os pesos, aposte: ainda cabe mais de meio quilo, ou menos? [short pause] [upbeat, encouraging voice] Confira sua hipótese na prática.",
+      "cena": {
+        "clipe": "video-50-aplicar",
+        "aula": 50,
+        "titulo": "O galão do escritório",
+        "duracaoEstimadaS": 110,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora"
+        },
+        "cenario": "mesa-de-estudo",
+        "objetos": [
+          "galao-de-agua",
+          "notacao-de-unidades",
+          "cartao-do-plano",
+          "balanca-do-jogo",
+          "computador-rl-2-50-3"
+        ],
+        "planos": [
+          {
+            "ancora": "A Débora vai completar o galão de água do escritório: ele leva vinte litros e ainda tem treze litros e quatrocentos mililitros.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Um litro são mil mililitros.",
+            "plano": "detalhe",
+            "alvo": "notacao-de-unidades"
+          },
+          {
+            "ancora": "O André contou para cima, como no troco do caixa da loja: de treze mil e quatrocentos até catorze mil faltam seiscentos; de catorze mil até vinte mil, seis mil.",
+            "plano": "comparacao",
+            "alvo": "saltos-do-andre"
+          },
+          {
+            "alvo": "computador-rl-2-50-3",
+            "ancora": "Vou comparar a mesma medição em duas balanças",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "A caixa aguenta sete quilos e já tem seis mil cento e quarenta gramas.",
+            "plano": "conjunto",
+            "alvo": "balanca-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Débora vai completar o galão de água do escritório: ele leva vinte litros e ainda tem treze litros e quatrocentos mililitros.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Mesa de estudo; no notebook, a foto do galão com a marca “20 L” e o nível em “13,4 L”. Débora e André à mesa. Helena à esquerda."
+          },
+          {
+            "ancora": "A Débora vai completar o galão de água do escritório: ele leva vinte litros e ainda tem treze litros e quatrocentos mililitros.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Débora vai completar o galão de água do escritório: ele leva vinte litros e ainda tem treze litros e quatrocentos mililitros.",
+            "alvo": "andre",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Débora vai completar o galão de água do escritório: ele leva vinte litros e ainda tem treze litros e quatrocentos mililitros.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Um litro são mil mililitros.",
+            "alvo": "notacao-de-unidades",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da foto: 1 L = 1000 mL, com “L: litro” e “mL: mililitro”; depois 20 L = 20 000 mL e 13,4 L = 13 400 mL."
+          },
+          {
+            "ancora": "O André contou para cima, como no troco do caixa da loja: de treze mil e quatrocentos até catorze mil faltam seiscentos; de catorze mil até vinte mil, seis mil.",
+            "alvo": "saltos-do-andre",
+            "mecanismo": "trajeto",
+            "detalhe": "Na metade esquerda, uma reta com saltos: 13 400 → 14 000 (+600) → 20 000 (+6000); embaixo, “600 + 6000 = 6600 mL”."
+          },
+          {
+            "ancora": "A Débora pôs tudo em mililitros e subtraiu: vinte mil menos treze mil e quatrocentos dá seis mil e seiscentos.",
+            "alvo": "conta-da-debora",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: 20 000 − 13 400 = 6600; embaixo, 13 400 + 6600 = 20 000 com um visto."
+          },
+          {
+            "ancora": "E se o galão tivesse treze litros e quatrocentos e oitenta e sete mililitros, qual caminho ficaria mais trabalhoso?",
+            "alvo": "duas-estrategias",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; o nível do galão muda para “13 487 mL”, piscando."
+          },
+          {
+            "ancora": "E se o galão tivesse treze litros e quatrocentos e oitenta e sete mililitros, qual caminho ficaria mais trabalhoso?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se o galão tivesse treze litros e quatrocentos e oitenta e sete mililitros, qual caminho ficaria mais trabalhoso?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se o galão tivesse treze litros e quatrocentos e oitenta e sete mililitros, qual caminho ficaria mais trabalhoso?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Completar até o limite e subtrair dão o mesmo resultado.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Na metade esquerda, os saltos ganham mais degraus; na direita, a conta continua uma linha só; embaixo das duas, “mesma unidade”."
+          },
+          {
+            "alvo": "computador-rl-2-50-3",
+            "ancora": "Vou comparar a mesma medição em duas balanças",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar O limite da balança. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 50; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tudo em gramas”, “Completar até o limite”, “Quanto falta”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A caixa aguenta sete quilos e já tem seis mil cento e quarenta gramas.",
+            "alvo": "balanca-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a balança com a caixa, o saco de 6140 g dentro e a escala de 6000 a 7000 g; os pesos de 200 g e de 20 g ao lado."
+          },
+          {
+            "ancora": "A caixa aguenta sete quilos e já tem seis mil cento e quarenta gramas.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de pôr os pesos, aposte: ainda cabe mais de meio quilo, ou menos?",
+            "alvo": "balanca-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O ponteiro parado; nenhum peso sai do lugar."
+          },
+          {
+            "ancora": "Antes de pôr os pesos, aposte: ainda cabe mais de meio quilo, ou menos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a balança do jogo com a caixa de sete quilos e os seis mil cento e quarenta gramas, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-50-aplicar"
+    }
+  ]
+}

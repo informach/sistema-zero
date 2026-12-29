@@ -16,7 +16,7 @@ Duração estimada: 122 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debi
 | 3 | “Ela consegue comprar mais coisas?” | médio | O fone na vitrine e o saldo líquido parados, lado a lado. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | participação: prever |
 | 4 | “Rendeu doze, a inflação foi cinco, então ganhei sete, pronto.” | médio | O Zappy escreve 12 − 5 = 7 num papelzinho ao lado da vitrine. | Zappy fala, seguro; Helena `pensar`, de boca parada | vitrine | engano comum do Zappy |
 | 5 | “Conte em fones” | comparação | Uma fila de fones: há um ano, dez fones de 100; hoje, fones de 105, dez inteiros e dois terços de outro. | Helena `contar-dedos` | papelzinho | modelar |
-| 6 | “Esse é o retorno real” | comparação | Régua dos fatores: 1,12 dividido por 1,05, e 6,6% ao lado; o 7 do papelzinho fica com a etiqueta aproximação. | Helena `apresentar` | fila | nomear a ideia |
+| 6 | “Esse é o retorno real” | comparação | Régua dos fatores: 1,12 dividido por 1,05, menos 1, com ≈ 6,67% ao lado; o 7 do papelzinho fica com a etiqueta aproximação. | Helena `apresentar` | fila | nomear a ideia |
 | 7 | “Agora oitocentos reais que viram novecentos e quatro brutos em um ano” | comparação | Fusão para o extrato do caso: 800, bruto 904, custos e impostos 24, índice de preços +5,6%; a escada e a régua ficam vazias. | Helena sai do quadro; câmera parada | extrato | nova situação |
 | 8 | “o retorno real líquido passa de quatro por cento?” | comparação | O extrato parado, a escada e a régua vazias e uma marca tracejada em 4%. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
 

@@ -1,0 +1,376 @@
+{
+  "aula": 58,
+  "titulo": "Média, mediana e conclusões sustentadas pelos dados",
+  "manifesto": "cursos/matematica-olimpica/58-estatistica.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No escritório, a Débora vê quantos dias cinco clientes levaram para pagar: quatro, trinta e um, nove, doze e seis. O chefe pediu o prazo típico. [engaging, energetic, conversational voice] Se faz tempo que você não calcula uma média: some tudo e divida pela quantidade. Aqui, sessenta e dois dividido por cinco, doze vírgula quatro dias. Mas quatro dos cinco clientes pagaram antes disso. [confident, clear, unhurried voice] A mediana olha a ordem. Em ordem: quatro, seis, nove, doze e trinta e um. A mediana é o valor do meio, com os dados em ordem: dois clientes pagaram antes dele, dois depois. Escreva x barra para a média e M d para a mediana. [curious] E se fossem seis clientes, sem um valor no meio? [short pause] [pleased, lively voice] Com quantidade par, a mediana é a média dos dois do meio. Com um sexto cliente de dez dias, fica nove mais dez, dividido por dois: nove e meio. A mediana deixa metade dos dados de cada lado; a média usa o valor de todos. [engaging, energetic, conversational voice] No quadro de decisão, o relatório do mês: a planilha tem os prazos de todos os clientes, em ordem alfabética. Os caminhos: pôr os prazos em ordem e pegar o do meio; pegar o prazo da linha do meio da planilha; ou pegar o prazo do maior cliente. [curious] Qual caminho dá a mediana dos prazos? [short pause] [pleased, lively voice] Ordenar e pegar o do meio. A ordem alfabética não é a ordem dos prazos, e o maior cliente responde a outra pergunta. [upbeat, encouraging voice] Explique do seu jeito por que a média dos prazos ficou acima de quase todos os clientes. [short pause] Confira a ordem e o valor central.",
+      "cena": {
+        "clipe": "video-58-ideia",
+        "aula": 58,
+        "titulo": "O prazo típico dos clientes",
+        "duracaoEstimadaS": 119,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debora": "debora-trabalho"
+        },
+        "cenario": "escritorio-da-debora",
+        "objetos": [
+          "planilha-de-prazos",
+          "barras-em-ordem",
+          "notacao-media-mediana",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "No escritório, a Débora vê quantos dias cinco clientes levaram para pagar: quatro, trinta e um, nove, doze e seis.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Se faz tempo que você não calcula uma média: some tudo e divida pela quantidade.",
+            "plano": "detalhe",
+            "alvo": "barras-em-ordem"
+          },
+          {
+            "ancora": "Explique do seu jeito por que a média dos prazos ficou acima de quase todos os clientes.",
+            "plano": "conjunto",
+            "alvo": "barras-em-ordem"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No escritório, a Débora vê quantos dias cinco clientes levaram para pagar: quatro, trinta e um, nove, doze e seis.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Escritório de contabilidade; Débora diante da planilha de prazos: 4, 31, 9, 12 e 6 dias. Helena à esquerda."
+          },
+          {
+            "ancora": "No escritório, a Débora vê quantos dias cinco clientes levaram para pagar: quatro, trinta e um, nove, doze e seis.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No escritório, a Débora vê quantos dias cinco clientes levaram para pagar: quatro, trinta e um, nove, doze e seis.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Se faz tempo que você não calcula uma média: some tudo e divida pela quantidade.",
+            "alvo": "barras-em-ordem",
+            "mecanismo": "barra",
+            "detalhe": "Embaixo da planilha: (4 + 31 + 9 + 12 + 6) ÷ 5 = 12,4; quatro barras ficam abaixo da linha da média."
+          },
+          {
+            "ancora": "Se faz tempo que você não calcula uma média: some tudo e divida pela quantidade.",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A mediana olha a ordem.",
+            "alvo": "notacao-media-mediana",
+            "mecanismo": "mover",
+            "detalhe": "As cinco barras em ordem: 4, 6, 9, 12, 31; a do meio, 9, com contorno; embaixo, “x̄ = 12,4” e “Md = 9”, com a legenda: x̄ = média, Md = mediana."
+          },
+          {
+            "ancora": "A mediana olha a ordem.",
+            "alvo": "debora",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "E se fossem seis clientes, sem um valor no meio?",
+            "alvo": "barras-em-ordem",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Uma sexta barra vazia entra na fila."
+          },
+          {
+            "ancora": "E se fossem seis clientes, sem um valor no meio?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se fossem seis clientes, sem um valor no meio?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Com quantidade par, a mediana é a média dos dois do meio.",
+            "alvo": "barras-em-ordem",
+            "mecanismo": "aparecer",
+            "detalhe": "A sexta barra, 10, entra entre 9 e 12; as duas do meio acendem e (9 + 10) ÷ 2 = 9,5 aparece embaixo."
+          },
+          {
+            "ancora": "No quadro de decisão, o relatório do mês: a planilha tem os prazos de todos os clientes, em ordem alfabética.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de decisão. Situação: “Prazo típico do mês, planilha em ordem alfabética”. Caminhos: “Ordenar e pegar o do meio”, “A linha do meio da planilha”, “O prazo do maior cliente”."
+          },
+          {
+            "ancora": "No quadro de decisão, o relatório do mês: a planilha tem os prazos de todos os clientes, em ordem alfabética.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro de decisão, o relatório do mês: a planilha tem os prazos de todos os clientes, em ordem alfabética.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Qual caminho dá a mediana dos prazos?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três caminhos parados, sem marca."
+          },
+          {
+            "ancora": "Qual caminho dá a mediana dos prazos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho dá a mediana dos prazos?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Ordenar e pegar o do meio.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Em Razão: “o meio só vale com os prazos em ordem”; a linha do meio da planilha, com um prazo qualquer, riscada."
+          },
+          {
+            "ancora": "Explique do seu jeito por que a média dos prazos ficou acima de quase todos os clientes.",
+            "alvo": "barras-em-ordem",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Volta à planilha com as barras em ordem, a notação e o quadro, parados."
+          },
+          {
+            "ancora": "Explique do seu jeito por que a média dos prazos ficou acima de quase todos os clientes.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique do seu jeito por que a média dos prazos ficou acima de quase todos os clientes.",
+            "alvo": "debora",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "as cinco barras em ordem com a do meio marcada, a notação da média e da mediana e o quadro de decisão com a razão, parados, enquanto quem assiste explica por que a média ficou acima de quase todos"
+      },
+      "bloco": "video-58-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na loja, o André cronometrou cinco atendimentos no caixa: três, quatro, cinco, seis e trinta e dois minutos, o último com problema no cartão. A Débora ajuda com o relatório para o gerente. [confident, clear, unhurried voice] Vou mandar a média para o gerente: ela usa todos os atendimentos. A média: três mais quatro mais cinco mais seis mais trinta e dois, cinquenta minutos, divididos por cinco: dez minutos. [engaging, energetic, conversational voice] O André pôs os tempos em ordem e pegou o do meio: cinco minutos. [curious] E se o atendimento do cartão tivesse levado sessenta e dois minutos: qual das duas medidas mudaria mais? [short pause] [pleased, lively voice] A média iria a dezesseis; a mediana continuaria cinco. Um valor extremo puxa a média, e a mediana quase não se mexe. Cada medida responde a uma pergunta: a média carrega o total de minutos e serve para escalar o caixa; a mediana mostra quanto um cliente costuma esperar.\n\n[engaging, energetic, conversational voice] Um atendimento durou muito mais que os outros. Vou corrigir só esse registro e observar o efeito na média e no centro da lista ordenada.\n\n[engaging, energetic, conversational voice] A amplitude é a distância entre os extremos. O desvio padrão mede o espalhamento em torno da média. Primeiro altero só um valor. Depois afasto dois valores igualmente do centro. A média pode ficar parada. Depois dos dois casos, registre sua primeira tentativa e compare com a revisão.\n\n[upbeat, encouraging voice] Agora é a sua vez, com as barras. O plano tem dois passos: pôr em ordem e achar a do meio. [engaging, energetic, conversational voice] As medidas são doze, três e sete. [curious] Aposte: a mediana é o três, o número do meio da lista como está? [short pause] [upbeat, encouraging voice] Faça o teste e confira.",
+      "cena": {
+        "clipe": "video-58-aplicar",
+        "aula": 58,
+        "titulo": "A média, a mediana e o cliente do cartão",
+        "duracaoEstimadaS": 116,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho",
+          "debora": "debora"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "tempos-do-caixa",
+          "conta-da-media",
+          "barras-do-andre",
+          "cartao-do-plano",
+          "barras-do-jogo",
+          "computador-rl-2-58-3",
+          "computador-rl-2-58-4"
+        ],
+        "planos": [
+          {
+            "ancora": "Na loja, o André cronometrou cinco atendimentos no caixa: três, quatro, cinco, seis e trinta e dois minutos, o último com problema no cartão.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Vou mandar a média para o gerente: ela usa todos os atendimentos.",
+            "plano": "detalhe",
+            "alvo": "debora"
+          },
+          {
+            "ancora": "A média: três mais quatro mais cinco mais seis mais trinta e dois, cinquenta minutos, divididos por cinco: dez minutos.",
+            "plano": "comparacao",
+            "alvo": "conta-da-media"
+          },
+          {
+            "alvo": "computador-rl-2-58-3",
+            "ancora": "Um atendimento durou muito mais que os outros",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-rl-2-58-4",
+            "ancora": "A amplitude é a distância entre os extremos",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez, com as barras.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "As medidas são doze, três e sete.",
+            "plano": "conjunto",
+            "alvo": "barras-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na loja, o André cronometrou cinco atendimentos no caixa: três, quatro, cinco, seis e trinta e dois minutos, o último com problema no cartão.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; André de uniforme no caixa com o cronômetro; Débora com o caderno: 3, 4, 5, 6 e 32 minutos. Helena à esquerda."
+          },
+          {
+            "ancora": "Na loja, o André cronometrou cinco atendimentos no caixa: três, quatro, cinco, seis e trinta e dois minutos, o último com problema no cartão.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na loja, o André cronometrou cinco atendimentos no caixa: três, quatro, cinco, seis e trinta e dois minutos, o último com problema no cartão.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na loja, o André cronometrou cinco atendimentos no caixa: três, quatro, cinco, seis e trinta e dois minutos, o último com problema no cartão.",
+            "alvo": "debora",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Vou mandar a média para o gerente: ela usa todos os atendimentos.",
+            "alvo": "debora",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Vou mandar a média para o gerente: ela usa todos os atendimentos.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Vou mandar a média para o gerente: ela usa todos os atendimentos.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A média: três mais quatro mais cinco mais seis mais trinta e dois, cinquenta minutos, divididos por cinco: dez minutos.",
+            "alvo": "conta-da-media",
+            "mecanismo": "aparecer",
+            "detalhe": "Metade esquerda: (3 + 4 + 5 + 6 + 32) ÷ 5 = 10, com a linha da média sobre as barras."
+          },
+          {
+            "ancora": "O André pôs os tempos em ordem e pegou o do meio: cinco minutos.",
+            "alvo": "barras-do-andre",
+            "mecanismo": "mover",
+            "detalhe": "Metade direita, os mesmos cinco tempos de partida: as barras em ordem, 3, 4, 5, 6, 32, com a do meio, 5, marcada."
+          },
+          {
+            "ancora": "E se o atendimento do cartão tivesse levado sessenta e dois minutos: qual das duas medidas mudaria mais?",
+            "alvo": "dois-metodos",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nas duas metades, a barra 32 ganha um contorno tracejado até 62; os números de baixo ficam vazios."
+          },
+          {
+            "ancora": "E se o atendimento do cartão tivesse levado sessenta e dois minutos: qual das duas medidas mudaria mais?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se o atendimento do cartão tivesse levado sessenta e dois minutos: qual das duas medidas mudaria mais?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se o atendimento do cartão tivesse levado sessenta e dois minutos: qual das duas medidas mudaria mais?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A média iria a dezesseis; a mediana continuaria cinco.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "A barra cresce até 62: na metade esquerda, 80 ÷ 5 = 16; na direita, o do meio continua 5. Embaixo, os rótulos “Carrega o total” e “O atendimento típico”."
+          },
+          {
+            "alvo": "computador-rl-2-58-3",
+            "ancora": "Um atendimento durou muito mais que os outros",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Planilha no computador do Realizador. Usar Registrar versão. Variar o controle do exemplo. Mostrar a segunda medida e a comparação em Minhas versões. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "alvo": "computador-rl-2-58-4",
+            "ancora": "A amplitude é a distância entre os extremos",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar Médias iguais, esperas diferentes. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez, com as barras.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 58; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Pôr em ordem”, “Achar a do meio”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com as barras.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "As medidas são doze, três e sete.",
+            "alvo": "barras-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: as três barras 12, 3 e 7, fora de ordem, e os três lugares vazios."
+          },
+          {
+            "ancora": "As medidas são doze, três e sete.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Aposte: a mediana é o três, o número do meio da lista como está?",
+            "alvo": "barras-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma barra sai do lugar."
+          },
+          {
+            "ancora": "Aposte: a mediana é o três, o número do meio da lista como está?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "as três barras do jogo, doze, três e sete, fora de ordem, e o cartão do plano ao lado, parados: a aposta fica com quem assiste"
+      },
+      "bloco": "video-58-aplicar"
+    }
+  ]
+}

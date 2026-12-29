@@ -1,6 +1,5 @@
 'use client'
 
-import type { CreativeToolId } from '@sistemazero/core/journey'
 import {
   Botao,
   CartaoDeCriacao,
@@ -11,6 +10,7 @@ import {
 import { FolderOpen } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
+import type { FerramentaComCriacoes } from '@/lib/ferramentas-do-criar'
 import type { HomeCreation } from '@/lib/home-model'
 import { OuvirTexto } from '../convivio/quem-fez'
 import { useFaixa } from '../moldura/faixa'
@@ -18,7 +18,7 @@ import { ToolArt } from '../tool-art'
 import { abreAqui, FERRAMENTA } from './ferramentas'
 import { nomeDaCriacao } from './nome'
 
-export const ferramentaDe = ({ tool }: Pick<HomeCreation, 'tool'>): CreativeToolId =>
+export const ferramentaDe = ({ tool }: Pick<HomeCreation, 'tool'>): FerramentaComCriacoes =>
   tool ?? 'estudio-completo'
 
 /** A miniatura que a ferramenta guardou; sem ela, a imagem da ferramenta. */

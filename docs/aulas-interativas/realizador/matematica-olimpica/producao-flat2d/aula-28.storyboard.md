@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/28-geometria-plana.roteiro.m
 
 ## Clipe video-28-ideia · A bancada de cinco cantos
 
-Duração estimada: 116 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
+Duração estimada: 115 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -21,7 +21,7 @@ Duração estimada: 116 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 9 | “Três caminhos: comparar com dois triângulos; aceitar, porque cada canto é quase reto; ou medir as ripas.” | detalhe | Na área Caminhos, três cartões: “Dois triângulos”, “Quase reto, aceita”, “Medir as ripas”. | só a voz da Helena | situação | mostrar os caminhos |
 | 10 | “Qual caminho decide, e por quê?” | detalhe | A área Razão vazia, tracejada. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher |
 | 11 | “Quatro cantos de cem somam quatrocentos, e uma diagonal divide o quadrilátero em dois triângulos: trezentos e sessenta.” | detalhe | Na área Razão: “4 · 100° = 400°, mas 2 · 180° = 360°: não fecha”; o cartão “Quase reto” ganha “passa da soma”. | Helena `apresentar` (satisfeita); André `repouso` | caminhos | justificar a escolha |
-| 12 | “Diga em voz alta a soma dos ângulos de um polígono de oito lados.” | medio | Volta ao quadro de decisão completo, parado, com a bancada dividida ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 12 | “Identifique a soma dos ângulos de um polígono de oito lados.” | medio | Volta ao quadro de decisão completo, parado, com a bancada dividida ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão com a moldura de quatro cantos, os três caminhos e a razão “400 ≠ 360: não fecha”, parado, com a bancada dividida ao lado, enquanto quem assiste soma os ângulos de um polígono de oito lados.
 
@@ -29,7 +29,7 @@ Duração estimada: 116 s (pela fala, com as pausas) · Elenco: Helena, André �
 
 ## Clipe video-28-ideia-1 · Um ponto no meio ou um canto só
 
-Duração estimada: 106 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `mesa-de-estudo` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 105 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `mesa-de-estudo` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ Duração estimada: 106 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-28-conferir · Conferir a solução: o corte da peça de cinco lados
 
-Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
+Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 5 | “A linha três supôs que os cinco cantos são iguais, e não são: dois são retos e um tem cem graus.” | detalhe | A linha 3 ganha contorno e o rótulo “supôs cantos iguais”; no desenho, os cantos de 90°, 90° e 100° acendem. | Helena `apresentar` (atencao); André `pensar`; Débora `repouso` | linhas 1, 2 e 4 | explicar sem julgar e nomear a condição |
 | 6 | “Os três cantos conhecidos somam duzentos e oitenta.” | detalhe | Embaixo: 90° + 90° + 100° = 280°; 540° − 280° = 260°; 260° ÷ 2 = 130°. | só a voz da Helena | linhas | mostrar a conta certa |
 | 7 | “O André reescreveu a linha três: a soma é quinhentos e quarenta; tiro os cantos conhecidos e reparto o resto entre os dois iguais.” | conjunto | André risca a linha 3 e escreve “540° − cantos conhecidos; o resto, entre os 2 iguais.”; Débora confere. | Helena `apresentar` (satisfeita); André `apontar-d`; Débora `repouso` | serra | reescrever com a condição |
-| 8 | “Diga em voz alta quando dá para dividir a soma dos ângulos igualmente entre os cantos.” | medio | A solução reescrita parada, com a conta embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 8 | “Identifique quando dá para dividir a soma dos ângulos igualmente entre os cantos.” | medio | A solução reescrita parada, com a conta embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Voz do André:** “Cinco cantos, soma conhecida: divido igual e corto todos no mesmo ângulo.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

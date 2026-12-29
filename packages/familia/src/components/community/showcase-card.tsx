@@ -79,7 +79,7 @@ export function ShowcaseCard({
           <Gamepad2 className="size-[2.6rem]" />
         </div>
       )}
-      <div className="flex flex-1 flex-col gap-2.5 p-5 md:p-6">
+      <div className="flex flex-1 flex-col gap-2.5 p-5 max-[360px]:px-2 md:p-6">
         {thread.challengeKey || updated ? (
           <div className="flex flex-wrap gap-2">
             {thread.challengeKey ? (

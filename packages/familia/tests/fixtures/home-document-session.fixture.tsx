@@ -9,7 +9,7 @@ import {
 } from '@sistemazero/member-shell/lib/session-fetch'
 import type { SessionUser } from '@sistemazero/member-shell/lib/types'
 import { render, screen, waitFor } from '@testing-library/react'
-import { type ReactNode, useEffect, useState } from 'react'
+import { type ReactNode, Suspense, useEffect, useState } from 'react'
 
 // Processo isolado: somente as leituras remotas e os invólucros visuais do layout são substituídos.
 // O layout, a régua parental, o cartão e o transporte documental são os de produção.
@@ -56,6 +56,16 @@ const session: SessionUser = {
 let currentSession = session
 mock.module('@/server/session', () => ({ getSession: async () => currentSession }))
 const AppLayout = (await import('../../src/app/(app)/layout')).default
+// O DOM de teste não executa Server Components assíncronos como o Next.
+// Resolva a moldura real antes de montar os componentes de navegador.
+async function renderLayout(children: ReactNode) {
+  const layout = await AppLayout({ children })
+  const frame = layout.props.children
+  if (layout.type !== Suspense || typeof frame.type !== 'function')
+    throw new Error('Moldura do layout inesperada')
+  render(await frame.type(frame.props))
+}
+
 const profile = { id: '44444444-4444-4444-8444-444444444444', name: 'Lua', photoUrl: null }
 
 /**
@@ -115,7 +125,7 @@ test('a sessão do layout chega às leituras da página inicial e não acompanha
     },
     { preconnect: originalFetch.preconnect },
   )
-  render(await AppLayout({ children: <ChildTimeReader id={profile.id} /> }))
+  await renderLayout(<ChildTimeReader id={profile.id} />)
   await waitFor(() => expect(screen.queryByText('25 min de 30 min') !== null).toBe(true))
   expect(statuses).toEqual([200, 200])
   expect(document.querySelectorAll('meta[name="sz-session"]').length).toBe(1)
@@ -130,7 +140,8 @@ test('a sessão do layout chega às leituras da página inicial e não acompanha
 
 test('uma sessão sem sid verificado não recebe a prova parental', async () => {
   currentSession = { ...session, regularSessionId: undefined }
-  render(await AppLayout({ children: <p>Início</p> }))
+  await renderLayout(<p>Início</p>)
+  expect(screen.getByText('Início')).toBeTruthy()
   expect(document.querySelectorAll('meta[name="sz-session"]').length).toBe(0)
 })
 
@@ -139,6 +150,7 @@ test('o suporte não recebe a prova da sessão própria do responsável', async 
     ...session,
     act: { sub: session.id, email: 'equipe@example.invalid', name: 'Equipe', mode: 'readonly' },
   }
-  render(await AppLayout({ children: <p>Início</p> }))
+  await renderLayout(<p>Início</p>)
+  expect(screen.getByText('Início')).toBeTruthy()
   expect(document.querySelectorAll('meta[name="sz-session"]').length).toBe(0)
 })

@@ -1,0 +1,269 @@
+{
+  "versao": 1,
+  "cenario": "aurora-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1576,
+      "y": 394,
+      "escala": 0.65
+    },
+    {
+      "id": "debinha-inventor",
+      "x": 1801,
+      "y": 438,
+      "escala": 0.62
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aurora-03-1-00",
+      "id": "aurora-03-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "8, 15 e 12.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-03-1-01",
+      "id": "aurora-03-1-01",
+      "x": 561,
+      "y": 524,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "8, 15 e 12.",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "Na quadra,",
+            "offset": 0.3,
+            "vez": 1
+          },
+          "x": 818,
+          "y": 295,
+          "duracao": 0.85,
+          "arco": 90
+        },
+        {
+          "em": {
+            "fala": "Na quadra,",
+            "offset": 1.17,
+            "vez": 1
+          },
+          "x": 1087,
+          "y": 524,
+          "duracao": 0.86,
+          "arco": 40
+        }
+      ]
+    },
+    {
+      "arte": "aurora-03-1-02",
+      "id": "aurora-03-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "8, 15 e 12.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Dois: o do 15 e o do 12.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-03-1-03",
+      "id": "aurora-03-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Ela usa um contador,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Repare que o contador sobe um por colega,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-03-1-04",
+      "id": "aurora-03-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "se chegou a 10, o contador sobe um;",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Repare que o contador sobe um por colega,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-03-1-05",
+      "id": "aurora-03-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Repare que o contador sobe um por colega,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Dois: o do 15 e o do 12.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-03-1-06",
+      "id": "aurora-03-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Dois: o do 15 e o do 12.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Aposto que dá 27: é só somar 15 com 12.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-03-1-07",
+      "id": "aurora-03-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Aposto que dá 27: é só somar 15 com 12.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "É o total de embaixadinhas dos dois.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-03-1-08",
+      "id": "aurora-03-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "É o total de embaixadinhas dos dois.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Mostre com os dedos.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Aposto que dá 27: é só somar 15 com 12.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Esse número responde à pergunta da Debinha? E o que ele mede?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Contar não é somar",
+      "ilustracao": "aurora-03-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-inventor",
+      "fala": "Aposto que dá 27: é só somar 15 com 12.",
+      "tomada": "fala-d33c1dbe7ca277eada5438d1"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "5d38c1fda797daf2770eac3e7c3848e9d2ddcc02323a9c590d29d9d1c7862ed4",
+    "silenciar": [
+      [
+        45.18,
+        45.61
+      ]
+    ]
+  }
+}

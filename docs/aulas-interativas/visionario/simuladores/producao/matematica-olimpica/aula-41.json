@@ -1,0 +1,380 @@
+{
+  "aula": 41,
+  "titulo": "Dividir em etapas e interpretar o resto",
+  "manifesto": "cursos/matematica-olimpica/41-divisao-euclidiana.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] A gráfica entregou três mil duzentos e cinquenta convites da formatura, e o Dedé vai empacotar em pacotes de oito. [engaging, energetic, conversational voice] Ele tirou em etapas: quatrocentos pacotes de uma vez usam três mil e duzentos e deixam cinquenta; dez pacotes já não cabem; seis pacotes usam quarenta e oito e deixam dois. [confident, clear, unhurried voice] O registro é a igualdade: três mil duzentos e cinquenta é oito vezes quatrocentos e seis, mais dois. Em geral, a é igual a b vezes q, mais r, com r maior ou igual a zero e menor que b. O a é o total, o b o tamanho do pacote, o q conta os pacotes cheios e o r é o que sobra. [curious] A Debinha escreveu outra igualdade verdadeira: oito vezes quatrocentos e cinco, mais dez. Ela também serve de divisão? [short pause] [thoughtful] Não serve: dez é maior que oito, e nessa sobra ainda cabe um pacote. É a condição do resto que torna q e r únicos. Se houvesse duas divisões, a diferença dos restos seria um múltiplo de b, e menor que b. Então seria zero. [curious] E se o total fosse negativo, o resto também ficaria negativo? [thoughtful] Boa pergunta, Zappy! Com a mesma condição, não. Menos dezessete é cinco vezes menos quatro, mais três: o resto continua entre zero e quatro. [upbeat, encouraging voice] Explique com suas palavras por que o resto da divisão por oito nunca pode ser oito. [short pause]",
+      "cena": {
+        "clipe": "video-41-ideia",
+        "aula": 41,
+        "titulo": "Um resto só",
+        "duracaoEstimadaS": 101,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "caixa-de-convites",
+          "pacotes",
+          "formula-com-legenda",
+          "prova-da-unicidade"
+        ],
+        "planos": [
+          {
+            "ancora": "A gráfica entregou três mil duzentos e cinquenta convites da formatura, e o Dedé vai empacotar em pacotes de oito.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele tirou em etapas: quatrocentos pacotes de uma vez usam três mil e duzentos e deixam cinquenta; dez pacotes já não cabem; seis pacotes usam quarenta e oito e deixam dois.",
+            "plano": "detalhe",
+            "alvo": "pacotes"
+          },
+          {
+            "ancora": "E se o total fosse negativo, o resto também ficaria negativo?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Com a mesma condição, não.",
+            "plano": "detalhe",
+            "alvo": "notacao"
+          },
+          {
+            "ancora": "Explique com suas palavras por que o resto da divisão por oito nunca pode ser oito.",
+            "plano": "conjunto",
+            "alvo": "prova-da-unicidade"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A gráfica entregou três mil duzentos e cinquenta convites da formatura, e o Dedé vai empacotar em pacotes de oito.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada de projeto; caixas com 3 250 convites e uma pilha de pacotes vazios com “8” na etiqueta. Dedé com a primeira caixa, Debinha com a lista. Helena à esquerda."
+          },
+          {
+            "ancora": "A gráfica entregou três mil duzentos e cinquenta convites da formatura, e o Dedé vai empacotar em pacotes de oito.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A gráfica entregou três mil duzentos e cinquenta convites da formatura, e o Dedé vai empacotar em pacotes de oito.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A gráfica entregou três mil duzentos e cinquenta convites da formatura, e o Dedé vai empacotar em pacotes de oito.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele tirou em etapas: quatrocentos pacotes de uma vez usam três mil e duzentos e deixam cinquenta; dez pacotes já não cabem; seis pacotes usam quarenta e oito e deixam dois.",
+            "alvo": "pacotes",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Três etapas em fila: 400 × 8 = 3 200, restam 50; 10 × 8 = 80 não cabe; 6 × 8 = 48, restam 2."
+          },
+          {
+            "ancora": "Ele tirou em etapas: quatrocentos pacotes de uma vez usam três mil e duzentos e deixam cinquenta; dez pacotes já não cabem; seis pacotes usam quarenta e oito e deixam dois.",
+            "alvo": "dede-visionario",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "O registro é a igualdade: três mil duzentos e cinquenta é oito vezes quatrocentos e seis, mais dois.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: 3 250 = 8 × 406 + 2 e, abaixo, a = bq + r, 0 ≤ r < b; a legenda: a = total; b = tamanho do pacote, inteiro positivo; q = pacotes cheios; r = o que sobra."
+          },
+          {
+            "ancora": "O registro é a igualdade: três mil duzentos e cinquenta é oito vezes quatrocentos e seis, mais dois.",
+            "alvo": "dede-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "A Debinha escreveu outra igualdade verdadeira: oito vezes quatrocentos e cinco, mais dez.",
+            "alvo": "notacao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "3 250 = 8 × 405 + 10 aparece ao lado, com um ponto de interrogação."
+          },
+          {
+            "ancora": "A Debinha escreveu outra igualdade verdadeira: oito vezes quatrocentos e cinco, mais dez. Ela também serve de divisão?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A Debinha escreveu outra igualdade verdadeira: oito vezes quatrocentos e cinco, mais dez.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A Debinha escreveu outra igualdade verdadeira: oito vezes quatrocentos e cinco, mais dez.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Não serve: dez é maior que oito, e nessa sobra ainda cabe um pacote.",
+            "alvo": "prova-da-unicidade",
+            "mecanismo": "aparecer",
+            "detalhe": "Prova em três linhas: bq + r = bq′ + r′; b(q − q′) = r′ − r; −b < r′ − r < b ⇒ r′ − r = 0, q = q′."
+          },
+          {
+            "ancora": "Não serve: dez é maior que oito, e nessa sobra ainda cabe um pacote.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "E se o total fosse negativo, o resto também ficaria negativo?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "E se o total fosse negativo, o resto também ficaria negativo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "E se o total fosse negativo, o resto também ficaria negativo?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Com a mesma condição, não.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "−17 = 5 × (−4) + 3, com 0 ≤ 3 < 5 aceso; riscado ao lado: −17 = 5 × (−3) − 2."
+          },
+          {
+            "ancora": "Com a mesma condição, não.",
+            "alvo": "dede-visionario",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "Explique com suas palavras por que o resto da divisão por oito nunca pode ser oito.",
+            "alvo": "prova-da-unicidade",
+            "mecanismo": "contorno",
+            "detalhe": "Volta à bancada com a igualdade e a prova, paradas."
+          },
+          {
+            "ancora": "Explique com suas palavras por que o resto da divisão por oito nunca pode ser oito.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique com suas palavras por que o resto da divisão por oito nunca pode ser oito.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique com suas palavras por que o resto da divisão por oito nunca pode ser oito.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a igualdade com a condição do resto e a prova da unicidade, paradas, enquanto quem assiste explica por que o resto por oito nunca é oito"
+      },
+      "bloco": "video-41-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Hoje é quarta-feira, e o curso técnico do Dedé termina daqui a mil dias. [curious] Dedé, sua formatura do técnico vai cair em que dia da semana? [engaging, energetic, conversational voice] A Debinha tirou grupos de sete em etapas: cem grupos de uma vez, depois quatro grupos de dez e dois de um, e sobraram seis dias. [confident, clear, unhurried voice] O Dedé não contou os grupos. Ele partiu mil em setecentos, mais duzentos e oitenta, mais vinte: os dois primeiros já são múltiplos de sete, e vinte deixa seis. Tire o que já é múltiplo de sete e olhe só o que sobra. [curious] Os dois acharam seis, e daqui a mil dias é terça-feira. O que cada método mostra que o outro não mostra? [short pause] [pleased, lively voice] As etapas da Debinha dão o quociente e o resto juntos. O atalho do Dedé dá só o resto, mas é rápido e prova uma regra: somar um múltiplo de sete não muda o resto, porque b vezes q mais r, mais b vezes k, ainda deixa r. [thoughtful] No quadro de fronteira, o Dedé testou: o resto da divisão por oito é igual ao resto da divisão por quatro. Três mil duzentos e cinquenta confirma, com dois e dois. Três mil duzentos e cinquenta e quatro derruba: seis e dois. A condição que salva é o resto por oito ser menor que quatro. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: primeiro, grupos grandes; depois, grupos menores; e, por fim, o que sobra. [engaging, energetic, conversational voice] No estoque, seis mil e cinquenta e três, em grupos de nove. [curious] Faça a sua aposta: o número de grupos passa de seiscentos? [short pause] [upbeat, encouraging voice] Retire os grupos e confira a sobra.",
+      "cena": {
+        "clipe": "video-41-aplicar",
+        "aula": 41,
+        "titulo": "Os grupos ou só o que sobra",
+        "duracaoEstimadaS": 119,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-ensino-medio",
+        "objetos": [
+          "calendario-de-simulados",
+          "estoque-de-grupos",
+          "quadro-de-fronteira",
+          "cartao-do-plano",
+          "cartao-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "Hoje é quarta-feira, e o curso técnico do Dedé termina daqui a mil dias.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha tirou grupos de sete em etapas: cem grupos de uma vez, depois quatro grupos de dez e dois de um, e sobraram seis dias.",
+            "plano": "comparacao",
+            "alvo": "metodo-da-debinha"
+          },
+          {
+            "ancora": "No quadro de fronteira, o Dedé testou: o resto da divisão por oito é igual ao resto da divisão por quatro.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "No estoque, seis mil e cinquenta e três, em grupos de nove.",
+            "plano": "conjunto",
+            "alvo": "estoque-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Hoje é quarta-feira, e o curso técnico do Dedé termina daqui a mil dias.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do Ensino Médio; no mural, o calendário com a quarta-feira de hoje marcada e um cartão “daqui a 1 000 dias”. Helena à esquerda."
+          },
+          {
+            "ancora": "Hoje é quarta-feira, e o curso técnico do Dedé termina daqui a mil dias.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Hoje é quarta-feira, e o curso técnico do Dedé termina daqui a mil dias.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Hoje é quarta-feira, e o curso técnico do Dedé termina daqui a mil dias.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Dedé, sua formatura do técnico vai cair em que dia da semana?",
+            "alvo": "debinha-visionario",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Dedé, sua formatura do técnico vai cair em que dia da semana?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Dedé, sua formatura do técnico vai cair em que dia da semana?",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha tirou grupos de sete em etapas: cem grupos de uma vez, depois quatro grupos de dez e dois de um, e sobraram seis dias.",
+            "alvo": "metodo-da-debinha",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Metade esquerda: o estoque de 1 000 com as tiradas 700, 280, 14 marcadas e “restam 6”."
+          },
+          {
+            "ancora": "O Dedé não contou os grupos.",
+            "alvo": "metodo-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Metade direita, o mesmo 1 000 de partida: 1 000 = 700 + 280 + 20; 700 e 280 riscados em verde (múltiplos de 7); 20 = 7 × 2 + 6."
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O que cada método mostra que o outro não mostra?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "As etapas da Debinha dão o quociente e o resto juntos.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da Debinha, o rótulo “Dá q e r”; embaixo do Dedé, “Só o resto, mais rápido”, e: (bq + r) + bk = b(q + k) + r."
+          },
+          {
+            "ancora": "No quadro de fronteira, o Dedé testou: o resto da divisão por oito é igual ao resto da divisão por quatro.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de fronteira. Afirmação: “Resto por 8 = resto por 4.” Casos: 3 250 → 2 e 2 (confirma); 3 254 → 6 e 2 (derruba, com contorno laranja); dividir por 3 (nem testa). Condição: “o resto por 8 é menor que 4”."
+          },
+          {
+            "ancora": "No quadro de fronteira, o Dedé testou: o resto da divisão por oito é igual ao resto da divisão por quatro.",
+            "alvo": "dede-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "No quadro de fronteira, o Dedé testou: o resto da divisão por oito é igual ao resto da divisão por quatro.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 41; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Grupos grandes”, “Grupos menores”, “O que sobra”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No estoque, seis mil e cinquenta e três, em grupos de nove.",
+            "alvo": "estoque-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o estoque com 6 053 e os botões de 100, de 10 e de 1 grupo de 9."
+          },
+          {
+            "ancora": "No estoque, seis mil e cinquenta e três, em grupos de nove.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Faça a sua aposta: o número de grupos passa de seiscentos?",
+            "alvo": "estoque-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum grupo sai do estoque."
+          },
+          {
+            "ancora": "Faça a sua aposta: o número de grupos passa de seiscentos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o estoque do jogo com os botões de grupos e o cartão do plano ao lado, parados: a aposta fica com quem assiste"
+      },
+      "bloco": "video-41-aplicar"
+    }
+  ]
+}

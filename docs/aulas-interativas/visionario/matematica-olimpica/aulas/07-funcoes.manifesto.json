@@ -40,7 +40,7 @@
                   "plano": ["Avançar x", "Achar o empate", "Pela regra"],
                   "tema": "#1b5cf3",
                   "previsao": {
-                    "pergunta": "f começa em 1 e g em 7. Quando as saídas empatarem, vão passar de 10?",
+                    "pergunta": "Com f(x) = 2x + 1 e g(x) = x + 7, o valor comum das duas funções no ponto de encontro passa de 10?",
                     "opcoes": ["Passam de 10", "Não passam"]
                   },
                   "fronteira": {

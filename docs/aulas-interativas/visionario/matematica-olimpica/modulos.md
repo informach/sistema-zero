@@ -75,11 +75,11 @@
 - [Códigos e números escondidos](aulas/27-codigos.roteiro.md)
 - [Média, mediana e conclusões sustentadas pelos dados](aulas/28-estatistica.roteiro.md)
 
-## Módulo 8 · Sinais, frações e operações com significado
+## Módulo 8 · Dois números pela soma e pela diferença
 
 **Resumo:** Aplicar e justificar a relação apresentada no complemento. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.
 
-- [Sinais, frações e operações com significado](aulas/29-inteiros-racionais.roteiro.md)
+- [Dois números pela soma e pela diferença](aulas/29-inteiros-racionais.roteiro.md)
 - [Conjuntos que se sobrepõem](aulas/30-conjuntos.roteiro.md)
 - [Duas condições precisam valer ao mesmo tempo](aulas/31-sistemas.roteiro.md)
 - [Seguir, desfazer e explicar um procedimento](aulas/32-algoritmos.roteiro.md)

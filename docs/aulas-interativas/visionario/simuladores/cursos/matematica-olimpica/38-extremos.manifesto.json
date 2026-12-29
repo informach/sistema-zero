@@ -1,0 +1,327 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-38-extremos",
+  "title": "Como saber que não existe uma escolha melhor",
+  "blocks": [
+    {
+      "key": "video-38-ideia",
+      "plannedVideo": "Título: Um canteiro bom não prova nada\n\nFala integral e direção visual no roteiro 38-extremos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-38-aplicar",
+      "plannedVideo": "Título: Testar tudo ou parar na raiz\n\nFala integral e direção visual no roteiro 38-extremos.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNesta experiência, o cinema vende trezentos e quarenta ingressos a vinte reais. Cada aumento de cinquenta centavos retira cinco vendas. Cada pessoa também gasta cinco reais em pipoca. Multiplico a receita por pessoa pelo público. A curva tem um máximo, mas preciso conferir se aquele preço é permitido."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Resolva os dois casos e faça as experiências no computador. Compare o resultado antes de concluir.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: o contorno nunca fica abaixo de quatro vezes a raiz de n, e só chega lá quando a é igual a b.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Que retângulos dá para fazer com 9 quadradinhos? Mude as linhas e guarde.",
+                "hints": ["Mude as linhas uma de cada vez.", "Guarde cada retângulo novo."],
+                "config": {
+                  "mechanic": "aula_con_retangulos",
+                  "momento": 1,
+                  "quadradinhos": 9,
+                  "linhasMax": 4,
+                  "prontos": [[1, 9]],
+                  "plano": ["Listar todos", "Medir o contorno", "Escolher o menor"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "Queremos listar todos os retângulos com 9 quadradinhos, sem sobras. O quadrado de 3 × 3 entra na lista?",
+                    "opcoes": ["Entra", "Não entra"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Com n quadradinhos, o menor contorno é sempre 4 × √n.",
+                    "casos": ["9 quadradinhos", "14 quadradinhos", "Um círculo de área 9"],
+                    "pergunta": "Para o menor contorno ser 4 × √n, como precisa ser o n?",
+                    "condicoes": [
+                      "Um número par.",
+                      "Um número de dois algarismos.",
+                      "Um quadrado perfeito, como 9 = 3 × 3."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_retangulos",
+                  "registro": [
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 9,
+                          "fala": "9 são os quadradinhos de dentro. O contorno soma os 4 lados."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "Isso é só a metade. O contorno soma os 4 lados."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "3 é só um lado. O contorno soma os 4 lados."
+                        }
+                      ],
+                      "outro": "O contorno soma os 4 lados."
+                    }
+                  ],
+                  "explanation": "Isso! O quadrado 3 × 3 tem o menor contorno: 12 = 4 × √9. Conferimos todas as escolhas.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "O 3 × 3 tem contorno 12 = 4 × 3 = 4 × √9. Este caso só confirma.",
+                      "4 × √14 ≈ 15, mas com lados inteiros só há 1 × 14 e 2 × 7: o menor é 18. A afirmação cai!",
+                      "Um círculo não é um retângulo de quadradinhos: nem testa a afirmação."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "14 é par, e o menor contorno é 18, não 4 × √14.",
+                      "14 tem dois algarismos, e o menor contorno é 18.",
+                      "Isso! O quadrado 3 × 3 tem o menor contorno: 12 = 4 × √9. Conferimos todas as escolhas."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Se o preço só puder variar em reais inteiros, como procurar o máximo quando o vértice fica entre dois preços?"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: teste as linhas só até a raiz e guarde cada par uma vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 22 quadradinhos. Teste as linhas e guarde cada retângulo.",
+                "hints": [
+                  "Teste as linhas uma a uma, de 1 até 5.",
+                  "Só guarde os que fecham retângulo."
+                ],
+                "config": {
+                  "mechanic": "aula_con_retangulos",
+                  "momento": 2,
+                  "quadradinhos": 22,
+                  "linhasMax": 5,
+                  "prontos": [],
+                  "plano": ["Listar todos", "Medir o contorno", "Escolher o menor"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "Com 22 quadradinhos, existe retângulo de 3, 4 ou 5 linhas?",
+                    "opcoes": ["Existe", "Não existe"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "O retângulo de menor contorno nunca é o de 1 linha só.",
+                    "casos": ["22 quadradinhos", "Uma figura em L com 22", "17 quadradinhos"],
+                    "pergunta": "Para a afirmação valer, como precisa ser o número de quadradinhos?",
+                    "condicoes": ["Não ser primo, e passar de 1.", "Ser ímpar.", "Passar de 10."]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_retangulos",
+                  "registro": [
+                    {
+                      "certo": 46,
+                      "erros": [
+                        {
+                          "valor": 22,
+                          "fala": "22 são os quadradinhos de dentro. O contorno soma os 4 lados."
+                        },
+                        {
+                          "valor": 23,
+                          "fala": "Isso é só a metade. O contorno soma os 4 lados."
+                        }
+                      ],
+                      "outro": "O contorno soma os 4 lados."
+                    },
+                    {
+                      "certo": 26,
+                      "erros": [
+                        {
+                          "valor": 22,
+                          "fala": "22 são os quadradinhos de dentro. O contorno soma os 4 lados."
+                        },
+                        {
+                          "valor": 13,
+                          "fala": "Isso é só a metade. O contorno soma os 4 lados."
+                        }
+                      ],
+                      "outro": "O contorno soma os 4 lados."
+                    }
+                  ],
+                  "explanation": "Isso! Com 22 só há 1 × 22 e 2 × 11: o menor contorno é 26. A lista completa prova.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 2,
+                    "falasCasos": [
+                      "O menor é o 2 × 11, com 26, e não o 1 × 22. Este caso só confirma.",
+                      "Uma figura em L não é um retângulo: nem testa a afirmação.",
+                      "17 só forma 1 × 17: o de 1 linha é o único, e é o menor. A afirmação cai!"
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! Com 22 só há 1 × 22 e 2 × 11: o menor contorno é 26. A lista completa prova.",
+                      "17 é ímpar, e o único retângulo é o de 1 linha.",
+                      "17 passa de 10, e só forma 1 × 17."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "O preço da sessão",
+              "rever": "A R$ 20, são 340 ingressos. A cada R$ 0,50 a mais, cinco pessoas desistem. Compare os preços vizinhos do máximo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Inclua a pipoca e permita passos de meio real. Busque o preço de maior receita entre R$ 20 e R$ 30.",
+                "hints": [
+                  "A R$ 20, são 340 ingressos. A cada R$ 0,50 a mais, cinco pessoas desistem. Compare os preços vizinhos do máximo."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "vi-2-38-3",
+                  "band": "visionario",
+                  "title": "O preço da sessão",
+                  "goal": "Inclua a pipoca e permita passos de meio real. Busque o preço de maior receita entre R$ 20 e R$ 30.",
+                  "help": "A R$ 20, são 340 ingressos. A cada R$ 0,50 a mais, cinco pessoas desistem. Compare os preços vizinhos do máximo.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Se só fossem permitidos preços inteiros, o que seria necessário?",
+                      "choices": [
+                        "Arredondar sempre para baixo",
+                        "Comparar os preços permitidos vizinhos"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "A R$ 20, são 340 ingressos. A cada R$ 0,50 a mais, cinco pessoas desistem. Compare os preços vizinhos do máximo.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Inclua a pipoca e permita passos de meio real. Busque o preço de maior receita entre R$ 20 e R$ 30. Salve a revisão.",
+                      "tip": "A R$ 20, são 340 ingressos. A cada R$ 0,50 a mais, cinco pessoas desistem. Compare os preços vizinhos do máximo.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Se só fossem permitidos preços inteiros, o que seria necessário?",
+                      "tip": "A R$ 20, são 340 ingressos. A cada R$ 0,50 a mais, cinco pessoas desistem. Compare os preços vizinhos do máximo.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "receita"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "vi-2-38-3",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "A R$ 20, são 340 ingressos. A cada R$ 0,50 a mais, cinco pessoas desistem. Compare os preços vizinhos do máximo."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Comparar os preços permitidos vizinhos"],
+                      "hint": "A R$ 20, são 340 ingressos. A cada R$ 0,50 a mais, cinco pessoas desistem. Compare os preços vizinhos do máximo."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[20,1,1],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[24.5,1,1],\"texto\":\"\"}"],
+                    ["campo:fim", "Comparar os preços permitidos vizinhos"]
+                  ],
+                  "explanation": "Comparar os preços permitidos vizinhos. A R$ 20, são 340 ingressos. A cada R$ 0,50 a mais, cinco pessoas desistem. Compare os preços vizinhos do máximo."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Um canteiro bom não prova nada",
+      "objective": "Listar todos os retângulos de lados inteiros com uma área dada, testando as larguras só até a raiz quadrada, medir os contornos e justificar que nenhum é menor, sabendo que o contorno nunca fica abaixo de quatro vezes a raiz da área.",
+      "intent": "explanation",
+      "blockKeys": ["video-38-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-38-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Testar tudo ou parar na raiz",
+      "objective": "Listar todos os retângulos de lados inteiros com uma área dada, testando as larguras só até a raiz quadrada, medir os contornos e justificar que nenhum é menor, sabendo que o contorno nunca fica abaixo de quatro vezes a raiz da área.",
+      "intent": "explanation",
+      "blockKeys": ["video-38-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-38-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Listar todos os retângulos de lados inteiros com uma área dada, testando as larguras só até a raiz quadrada, medir os contornos e justificar que nenhum é menor, sabendo que o contorno nunca fica abaixo de quatro vezes a raiz da área.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

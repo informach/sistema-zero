@@ -1,0 +1,440 @@
+{
+  "versao": 1,
+  "cenario": "pulso-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-visionario",
+      "x": 1682,
+      "y": 391,
+      "escala": 0.86
+    },
+    {
+      "id": "zappy",
+      "x": 1614,
+      "y": 40,
+      "escala": 0.57
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "pulso-09-1-00",
+      "id": "pulso-09-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "O primeiro é uma regra escrita por ele:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-09-1-01",
+      "id": "pulso-09-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O primeiro é uma regra escrita por ele:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O segundo é um modelo de inteligência artificial,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-09-1-02",
+      "id": "pulso-09-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O segundo é um modelo de inteligência artificial,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "aprendeu padrões com os exemplos.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-09-1-03",
+      "id": "pulso-09-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "aprendeu padrões com os exemplos.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "esse vídeo ficou monstro.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-09-1-04",
+      "id": "pulso-09-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "esse vídeo ficou monstro.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O modelo bloqueou.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-09-1-05",
+      "id": "pulso-09-1-05",
+      "x": 1220,
+      "y": 555,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "esse vídeo ficou monstro.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O modelo bloqueou.",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "esse vídeo ficou monstro.",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 973,
+          "y": 464,
+          "duracao": 1.12,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "pulso-09-1-06",
+      "id": "pulso-09-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O modelo bloqueou.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por que esse comentário passa pelo filtro?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-09-1-07",
+      "id": "pulso-09-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Por que esse comentário passa pelo filtro?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Porque ele não tem link.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-09-1-08",
+      "id": "pulso-09-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Porque ele não tem link.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O que você acha, Zappy?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-09-1-09",
+      "id": "pulso-09-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "monstro quase sempre vinha num xingamento.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quando os dois discordam,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-09-1-10",
+      "id": "pulso-09-1-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quando os dois discordam,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-09-1-11",
+      "id": "pulso-09-1-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "pulso-09-1-06",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "O modelo bloqueou.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por que esse comentário passa pelo filtro?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-09-1-08",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Porque ele não tem link.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O que você acha, Zappy?",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "zappy",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Esse modelo é inteligente ou só viu muito comentário?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "monstro quase sempre vinha num xingamento.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "zappy"
+          ],
+          "dx": -654,
+          "dy": 148,
+          "escala": 1
+        },
+        {
+          "ids": [
+            "helena",
+            "dede-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "O segundo é um modelo de inteligência artificial,",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "esse vídeo ficou monstro.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "monstro quase sempre vinha num xingamento.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que esse comentário passa pelo filtro?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quando os dois discordam, o que fazer antes de decidir?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Dois modos de decidir",
+      "ilustracao": "pulso-09-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Esse modelo é inteligente ou só viu muito comentário?",
+      "tomada": "fala-c3afa9621af90314470ebf81"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

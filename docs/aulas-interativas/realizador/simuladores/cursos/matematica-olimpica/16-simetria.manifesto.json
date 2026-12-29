@@ -1,0 +1,359 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-16-simetria",
+  "title": "O que muda e o que se conserva",
+  "blocks": [
+    {
+      "key": "video-16-ideia",
+      "plannedVideo": "Título: A volta inteira não muda nada\n\nFala integral e direção visual no roteiro 16-simetria.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-16-ideia-1",
+      "plannedVideo": "Título: De quatro em quatro ou pela divisão\n\nFala integral e direção visual no roteiro 16-simetria.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nVou acompanhar uma roda. O raio define o alcance do movimento. Para prever quando a cabine volta ao início, preciso observar também o tempo de uma volta."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Depois dos dois casos, faça “Uma volta com outro ritmo” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: uma volta inteira leva a marca de volta ao começo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A roda gira um quarto de volta a cada passo. Dê 12 passos com o botão +1 quarto.",
+                "hints": ["Gire de quarto em quarto. A cada 4 passos, a seta volta para cima."],
+                "config": {
+                  "mechanic": "aula_rea_giros",
+                  "momento": 1,
+                  "passos": 12,
+                  "plano": ["Uma volta tem 4", "Tirar voltas", "O que sobra"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "12 quartos de volta. A seta termina na posição do início?",
+                    "opcoes": ["Na mesma posição", "Em outra posição"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma escala de 4 dias se repete: manhã, tarde, noite, folga. Hoje é manhã. Daqui a 12 dias, qual será o turno?",
+                    "metodos": [
+                      "Perguntar à chefia qual é o turno",
+                      "Dividir 12 por 4 e olhar o resto: 0",
+                      "Fazer 12 ÷ 4 = 3 e ir ao 3º turno: noite"
+                    ],
+                    "pergunta": "Por que o resto decide o turno?",
+                    "razoes": [
+                      "Porque 12 é um número par.",
+                      "Porque a escala sempre começa de manhã.",
+                      "A cada 4 dias a escala volta à manhã: as voltas inteiras não mudam o turno."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_giros",
+                  "resto": 0,
+                  "registro": [
+                    {
+                      "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "12 são os passos. Cada 4 passos fazem uma volta."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 são os quartos de uma volta. Conte as voltas."
+                        }
+                      ],
+                      "outro": "Conte os grupos de 4 passos: cada grupo é uma volta."
+                    },
+                    {
+                      "certo": 0,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "Cada 4 quartos é uma volta e a roda volta ao início."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 quartos fecham mais uma volta. Sobra algum passo?"
+                        }
+                      ],
+                      "outro": "Olhe os grupos: depois de 3 voltas, sobra algum passo?"
+                    }
+                  ],
+                  "explanation": "Isso! 12 passos = 3 voltas + 0 quartos. A seta volta para cima.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: a escala que se repete já dá o turno pela conta.",
+                      "É a mesma matemática da aula: 12 = 3 × 4 + 0. Resto 0: volta ao início, manhã.",
+                      "3 são as voltas inteiras da escala. Quem diz o turno é o que sobra delas."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "14 também é par, e daqui a 14 dias é noite, não manhã: resto 2.",
+                      "Começar de manhã é só o ponto de partida: daqui a 13 dias é tarde, não manhã.",
+                      "Isso! 12 passos = 3 voltas + 0 quartos. A seta volta para cima."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Duas rodas terminam na mesma posição. É possível que tenham dado números diferentes de quartos de volta? Dê um exemplo.",
+              "percursoRealizador": "3-16"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: as voltas inteiras não mudam a posição; quem decide é o que sobra.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora são 14 passos. Gire a roda; o +1 volta já está liberado.",
+                "hints": ["Tire as voltas de 4. Quantos passos ficam fora delas?"],
+                "config": {
+                  "mechanic": "aula_rea_giros",
+                  "momento": 2,
+                  "passos": 14,
+                  "plano": ["Uma volta tem 4", "Tirar voltas", "O que sobra"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "Agora são 14 passos. A seta para no mesmo lugar que com 12?",
+                    "opcoes": ["No mesmo lugar", "Em outro lugar"]
+                  },
+                  "situacao": {
+                    "contexto": "Hoje é segunda-feira e uma parcela vence daqui a 30 dias. Em que dia da semana ela vence?",
+                    "metodos": [
+                      "Fazer 30 ÷ 7 e usar o 4: sexta-feira",
+                      "Ver a data no aplicativo do banco",
+                      "Tirar as semanas inteiras e contar o resto"
+                    ],
+                    "pergunta": "Por que tirar as semanas inteiras funciona?",
+                    "razoes": [
+                      "Porque todo mês tem 30 dias.",
+                      "A cada 7 dias o dia da semana se repete: só os 2 dias que sobram mudam o dia.",
+                      "Porque 30 é um número par."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_giros",
+                  "resto": 2,
+                  "registro": [
+                    {
+                      "certo": 2,
+                      "erros": [
+                        {
+                          "valor": 14,
+                          "fala": "Cada 4 quartos é uma volta e a roda volta ao início."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "3 são as voltas inteiras. A pergunta é o que sobra."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 quartos já fecham uma volta. Conte o que sobra."
+                        }
+                      ],
+                      "outro": "Tire as voltas de 4. Conte os passos que ficam fora delas."
+                    }
+                  ],
+                  "explanation": "Isso! 14 passos = 3 voltas + 2 quartos. Sobram 2 quartos.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "4 são as semanas inteiras. O dia da semana vem do que sobra delas.",
+                      "Faz sentido na vida, mas não responde: a conta dos dias já dá o dia da semana.",
+                      "É a mesma matemática da aula: 30 = 4 × 7 + 2. Segunda mais 2 dias: quarta-feira."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Nem todo mês tem 30 dias, e a conta nem usa o mês: usa 30 dias a partir de hoje.",
+                      "Isso! 14 passos = 3 voltas + 2 quartos. Sobram 2 quartos.",
+                      "Ser par não decide: daqui a 28 dias, que é par, cai numa segunda, não numa quarta."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Uma volta com outro ritmo",
+              "rever": "Divida o novo período em quatro intervalos iguais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Mantenha o raio de 2 m. Ajuste o período para 8 minutos e escolha o instante em que se completa um quarto da primeira volta.",
+                "hints": ["Divida o novo período em quatro intervalos iguais."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-2-16-3",
+                  "band": "realizador",
+                  "title": "Uma volta com outro ritmo",
+                  "goal": "Mantenha o raio de 2 m. Ajuste o período para 8 minutos e escolha o instante em que se completa um quarto da primeira volta.",
+                  "help": "Divida o novo período em quatro intervalos iguais.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que mudou quando o período diminuiu?",
+                      "choices": [
+                        "A cabine percorre uma circunferência menor",
+                        "A roda completa a volta em menos tempo"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Divida o novo período em quatro intervalos iguais.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Mantenha o raio de 2 m. Ajuste o período para 8 minutos e escolha o instante em que se completa um quarto da primeira volta. Salve a revisão.",
+                      "tip": "Divida o novo período em quatro intervalos iguais.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "O que mudou quando o período diminuiu?",
+                      "tip": "Divida o novo período em quatro intervalos iguais.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "ciclos"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-2-16-3",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Divida o novo período em quatro intervalos iguais."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["A roda completa a volta em menos tempo"],
+                      "hint": "Divida o novo período em quatro intervalos iguais."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[2,12,0],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[2,8,2],\"texto\":\"\"}"],
+                    ["campo:fim", "A roda completa a volta em menos tempo"]
+                  ],
+                  "explanation": "A roda completa a volta em menos tempo. Divida o novo período em quatro intervalos iguais."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-16-conferir",
+      "plannedVideo": "Título: Conferir a solução: o resto zero\n\nFala integral e direção visual no roteiro 16-simetria.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A volta inteira não muda nada",
+      "objective": "Prever a posição depois de muitos giros de um quarto de volta tirando as voltas inteiras, escrever o número de passos como quatro vezes as voltas mais o resto, e justificar que as voltas inteiras conservam a posição e só o resto a muda.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "De quatro em quatro ou pela divisão",
+      "objective": "Prever a posição depois de muitos giros de um quarto de volta tirando as voltas inteiras, escrever o número de passos como quatro vezes as voltas mais o resto, e justificar que as voltas inteiras conservam a posição e só o resto a muda.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Prever a posição depois de muitos giros de um quarto de volta tirando as voltas inteiras, escrever o número de passos como quatro vezes as voltas mais o resto, e justificar que as voltas inteiras conservam a posição e só o resto a muda.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Conferir a solução: o resto zero",
+      "objective": "Prever a posição depois de muitos giros de um quarto de volta tirando as voltas inteiras, escrever o número de passos como quatro vezes as voltas mais o resto, e justificar que as voltas inteiras conservam a posição e só o resto a muda.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-16-ideia-2",
+    "video-16-ideia-3",
+    "video-16-ideia-4",
+    "video-16-ideia-5"
+  ]
+}

@@ -407,7 +407,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-21",
+                  "skillKey": "inventor-aula-08",
                   "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-03:3pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -626,7 +626,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-07",
+                  "skillKey": "inventor-aula-09",
                   "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-10:3pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -987,7 +987,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-08",
+                  "skillKey": "inventor-aula-19",
                   "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-12:3pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1132,7 +1132,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-08",
+                  "skillKey": "inventor-aula-19",
                   "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-12:4pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1203,7 +1203,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-31",
+                  "skillKey": "inventor-aula-09",
                   "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-10:4pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1348,7 +1348,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-12",
+                  "skillKey": "inventor-aula-30",
                   "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-17:4pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1787,7 +1787,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-31",
+                  "skillKey": "inventor-aula-07",
                   "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-10:4pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -2525,7 +2525,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-25",
+                  "skillKey": "inventor-aula-09",
                   "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-07:5pts",
                   "purpose": "assessment",
                   "domain": "common",
@@ -2591,12 +2591,9 @@
             "inventor-aula-17",
             "inventor-aula-19",
             "inventor-aula-20",
-            "inventor-aula-21",
             "inventor-aula-22",
-            "inventor-aula-25",
             "inventor-aula-26",
             "inventor-aula-30",
-            "inventor-aula-31",
             "inventor-aula-32"
           ],
           "prerequisiteKeys": [],

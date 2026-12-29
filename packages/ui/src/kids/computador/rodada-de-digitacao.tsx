@@ -45,7 +45,8 @@ const ESCREVE =
   'input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="application"], [role="menu"], [role="listbox"], canvas, .blocklyDiv'
 
 function quantoAparece(el: HTMLElement): number {
-  const r = el.getBoundingClientRect()
+  // Na janela pequena, a instrução pode ocupar todo o espaço antes da primeira tecla.
+  const r = (el.closest('.kz-programa__dentro') ?? el).getBoundingClientRect()
   return (
     Math.max(0, Math.min(r.right, window.innerWidth) - Math.max(r.left, 0)) *
     Math.max(0, Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0))
@@ -53,12 +54,48 @@ function quantoAparece(el: HTMLElement): number {
 }
 /** O treino em que a pessoa está; sem nenhum em foco, o último usado ou o que mais aparece. */
 function quemOuve(alvo: Element | null): HTMLElement | null {
-  const vivas = [...rodadas].filter((el) => !el.closest('[inert], [hidden], [aria-hidden="true"]'))
+  const vivas = [...rodadas].filter(
+    (el) => !el.closest('[inert], [hidden], [aria-hidden="true"]') && quantoAparece(el) > 0,
+  )
   const daCasa = alvo && vivas.find((el) => casaDe(el).contains(alvo))
   if (daCasa) return daCasa
   if (vivas.length < 2) return vivas[0] ?? null
-  if (ultimaUsada && vivas.includes(ultimaUsada) && quantoAparece(ultimaUsada)) return ultimaUsada
+  if (ultimaUsada && vivas.includes(ultimaUsada)) return ultimaUsada
   return vivas.reduce((a, b) => (quantoAparece(b) > quantoAparece(a) ? b : a))
+}
+
+// Só a área interna da janela rola. O balão pode mudar de altura depois da resposta.
+function enquadrarTreino(el: HTMLElement, mostrar: boolean) {
+  const area = el.closest<HTMLElement>('.kz-programa__dentro')
+  const folha = el.querySelector<HTMLElement>('.kz-dig-folha, .kz-dig-modelo')
+  if (!area || !folha) return
+  const pe = area.querySelector('.kz-pe-no-programa')
+  const caixa = area.getBoundingClientRect()
+  if (!caixa.height) return
+  const alto = caixa.top + 6
+  const limite = Math.min(caixa.bottom, pe?.getBoundingClientRect().top ?? caixa.bottom)
+  const base = limite - 10
+  // Precisa sobrar ao menos uma tecla inteira, com relevo e espaço para o toque.
+  const alturaTecla =
+    el.querySelector<HTMLElement>('button[data-tecla]:not([data-extra])')?.offsetHeight ?? 0
+  const fixa =
+    folha.offsetHeight + alturaTecla + 24 <= base - alto && folha.classList.contains('kz-dig-folha')
+  folha.toggleAttribute('data-fixa', fixa)
+  const foco = el.querySelector('.kz-dig-tecla:focus-visible')
+  if (!mostrar && !foco) return
+  const guia = folha.getBoundingClientRect()
+  const tecla = (
+    foco ?? el.querySelector('.kz-dig-tecla[data-da-vez]:not([data-tecla="Shift"])')
+  )?.getBoundingClientRect()
+  const rodada = el.getBoundingClientRect()
+  const fim = rodada.height <= base - alto ? rodada.bottom : (tecla?.bottom ?? guia.bottom)
+  if (fixa && tecla && tecla.top < guia.bottom + 8) area.scrollTop += tecla.top - guia.bottom - 10
+  else if (guia.top < caixa.top || (!fixa && fim - guia.top > base - alto)) {
+    // Se só as margens não couberem, encolha a de cima antes de cortar a tecla.
+    // O balão pode medir frações de pixel e o navegador arredonda a rolagem.
+    const topo = Math.max(caixa.top + 1, Math.min(alto, limite - (fim - guia.top) - 1))
+    area.scrollTop = Math.ceil(area.scrollTop + guia.top - topo)
+  } else if (fim > base) area.scrollTop += fim - base
 }
 
 /* ── Os sons das teclas: uma escolha só para a página inteira ── */
@@ -151,6 +188,25 @@ export function RodadaDeDigitacao({
       ((nivel === 2 || nivel === 3) && r.troca !== ''))
   const pistaAtiva = acesa ? alvo : null
   const digitou = r.hits + r.errors > 0
+  const naJanela = noPrograma && ativo && !fim
+  const mostrar = digitou || ajuda || !!r.acento || pausa === passo
+  useLayoutEffect(() => {
+    const el = raiz.current
+    if (!naJanela || !el || typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(() => enquadrarTreino(el, mostrar))
+    const area = el.closest('.kz-programa__dentro')
+    for (const item of [
+      area,
+      el.previousElementSibling,
+      el,
+      area?.querySelector('.kz-pe-no-programa'),
+    ])
+      if (item) observer.observe(item)
+    return () => observer.disconnect()
+  }, [naJanela, mostrar])
+  useLayoutEffect(() => {
+    if (naJanela && raiz.current) enquadrarTreino(raiz.current, mostrar)
+  })
   // Sobre a frase inteira: um engano na primeira letra não vira 0%.
   const palavras = ritmo(r.pos, r.elapsed)
 
@@ -167,9 +223,33 @@ export function RodadaDeDigitacao({
 
   useEffect(() => {
     marcarPausa(null)
-    if (nivel !== 2 || fim || !ativo) return
-    const relogio = setTimeout(() => marcarPausa(passo), ESPERA_DA_LUZ_MS)
-    return () => clearTimeout(relogio)
+    const el = raiz.current
+    if (nivel !== 2 || fim || !ativo || !el) return
+    // A leitura do restante da aula não conta como espera por uma pista.
+    let visivel = quantoAparece(el) > 0
+    let relogio: ReturnType<typeof setTimeout> | undefined
+    const contarEspera = () => {
+      clearTimeout(relogio)
+      marcarPausa(null)
+      if (visivel && !document.hidden)
+        relogio = setTimeout(() => marcarPausa(passo), ESPERA_DA_LUZ_MS)
+    }
+    const observador =
+      typeof IntersectionObserver === 'undefined'
+        ? null
+        : new IntersectionObserver(([entrada]) => {
+            if (!entrada || entrada.isIntersecting === visivel) return
+            visivel = entrada.isIntersecting
+            contarEspera()
+          })
+    observador?.observe(el)
+    document.addEventListener('visibilitychange', contarEspera)
+    contarEspera()
+    return () => {
+      clearTimeout(relogio)
+      document.removeEventListener('visibilitychange', contarEspera)
+      observador?.disconnect()
+    }
   }, [nivel, fim, ativo, passo])
   useEffect(() => {
     if (!tocada) return
@@ -274,10 +354,6 @@ export function RodadaDeDigitacao({
     const espacoDoBotao =
       e.key === ' ' && pelasTeclas.current && lugar?.closest('button, a, summary')
     if (espacoDoBotao) return
-    if (fim) {
-      if (e.key === ' ') e.preventDefault()
-      return
-    }
     if (e.key === 'Shift') {
       if (!pequeno) mudar({ shift: true })
       return
@@ -296,7 +372,8 @@ export function RodadaDeDigitacao({
     e.preventDefault()
     if (e.repeat) return
     // Numa tela baixa, o teclado sobe para ficar inteiro à vista. Já à vista, nada se mexe.
-    raiz.current.querySelector('.kz-dig-teclado')?.scrollIntoView?.({ block: 'nearest' })
+    if (!noPrograma)
+      raiz.current.querySelector('.kz-dig-teclado')?.scrollIntoView?.({ block: 'nearest' })
     if (!pequeno) mudar({ caps: e.getModifierState('CapsLock') })
     if (lugar?.closest('button')) raiz.current.focus({ preventScroll: true })
     if (!morta) {
@@ -318,7 +395,7 @@ export function RodadaDeDigitacao({
   // biome-ignore lint/correctness/useExhaustiveDependencies: o ouvinte entra uma vez e lê das refs
   useEffect(() => {
     const el = raiz.current
-    if (!ativo || !el) return
+    if (!ativo || fim || !el) return
     rodadas.add(el)
     const desce = (e: KeyboardEvent) => ouvirTecla.current(e)
     const sobe = (e: KeyboardEvent) => {
@@ -337,6 +414,7 @@ export function RodadaDeDigitacao({
     window.addEventListener('pointerdown', peloDedo, true)
     window.addEventListener('blur', saiu)
     return () => {
+      ultimoToque.current = 0
       rodadas.delete(el)
       if (ultimaUsada === el) ultimaUsada = null
       window.removeEventListener('keydown', desce)
@@ -344,7 +422,7 @@ export function RodadaDeDigitacao({
       window.removeEventListener('pointerdown', peloDedo, true)
       window.removeEventListener('blur', saiu)
     }
-  }, [ativo])
+  }, [ativo, fim])
 
   const botaoDosSons = (
     <BotaoDeDesenho
@@ -433,6 +511,14 @@ export function RodadaDeDigitacao({
   return (
     <div
       ref={raiz}
+      onFocus={
+        naJanela
+          ? (e) => {
+              if (e.target.matches('.kz-dig-tecla:focus-visible'))
+                enquadrarTreino(e.currentTarget, true)
+            }
+          : undefined
+      }
       className="kz-dig"
       tabIndex={-1}
       data-faixa={faixa}

@@ -198,10 +198,10 @@ export function AdultosDaCasa({
     return (
       <Moldura>
         <section className="sz-card flex flex-col gap-3 p-5">
-          <h2 className="sz-h2">Nenhuma criança com outros adultos por aqui</h2>
+          <h2 className="sz-h2">Como acompanhar uma criança por convite</h2>
           <p className="text-muted-foreground">
-            Se recebeu um convite, abra o link enviado pelo responsável e entre com o email
-            convidado. O aceite não exige uma assinatura própria.
+            Abra o link que o responsável enviou e entre com o e-mail que recebeu o convite. Você
+            pode acompanhar a criança sem contratar outra assinatura.
           </p>
         </section>
       </Moldura>
@@ -252,8 +252,8 @@ export function AdultosDaCasa({
               <div className="flex min-w-0 flex-1 basis-56 flex-col gap-0.5">
                 <h2 className="sz-h3">{voce ? `${voce} · você` : 'Você'}</h2>
                 <span className="text-[0.85rem] text-muted-foreground">
-                  Responsável principal de {juntarNomes(geridas.map((item) => item.label))}. Decide
-                  tudo, inclusive excluir um perfil.
+                  Responsável principal de {juntarNomes(geridas.map((item) => item.label))}.
+                  Gerencia o perfil e escolhe as permissões dos outros adultos.
                 </span>
               </div>
               <span className="sz-tag sz-tag-marinho">Principal</span>
@@ -286,8 +286,8 @@ export function AdultosDaCasa({
             <section key={profile.profileId} className="sz-card flex flex-col gap-3 p-5">
               <h2 className="sz-h3">Seu acesso a {profile.label}</h2>
               <p className="text-[0.85rem] text-muted-foreground">
-                Você acompanha a convite de outro adulto. Convidar ou retirar adultos é com a
-                responsável principal.
+                Você acompanha este perfil por convite. Só o responsável principal pode convidar ou
+                retirar outros adultos.
               </p>
               <ul className="flex list-none flex-wrap gap-2 p-0">
                 {PERMISSOES_DA_GRADE.filter((item) =>
@@ -321,6 +321,9 @@ export function AdultosDaCasa({
         </div>
         {geridas.length ? (
           <Convite
+            ocupado={adultos.some((a) =>
+              a.linhas.some(({ guardian }) => guardian.state !== 'revoked'),
+            )}
             geridas={geridas}
             views={views}
             initialProfileId={initialProfileId}
@@ -380,7 +383,7 @@ function Moldura({ children }: { children: React.ReactNode }) {
       <CabecalhoDaFamilia
         atual="Adultos da casa"
         titulo="Adultos da casa"
-        lead="Até dois adultos cuidam das crianças por aqui. Cada um tem a própria conta e decide só o que você combinar."
+        lead="Cada adulto entra com a própria conta. O responsável principal escolhe quem acompanha cada criança e o que essa pessoa pode fazer."
       />
       {children}
     </div>
@@ -682,6 +685,7 @@ function CartaoDoAdulto({
 }
 
 function Convite({
+  ocupado,
   geridas,
   views,
   initialProfileId,
@@ -691,6 +695,7 @@ function Convite({
   executar,
   depois,
 }: {
+  ocupado: boolean
   geridas: readonly GuardedProfileSummary[]
   views: Views
   initialProfileId: string | null
@@ -829,12 +834,14 @@ function Convite({
     >
       <div className="flex flex-col gap-1">
         <h2 id={ids.titulo} className="sz-h2">
-          {troca ? 'Gerar um novo link' : 'Convidar outro adulto'}
+          {troca ? 'Gerar um novo link' : ocupado ? 'Convites e acessos' : 'Convidar outro adulto'}
         </h2>
         <p className="text-[0.9rem] text-muted-foreground">
           {troca
             ? `O novo convite substitui o link anterior de ${troca.invitation.recipientEmail}. As permissões serão as escolhidas abaixo.`
-            : 'Para o pai, a mãe ou quem cuida da criança de verdade, como uma avó ou um tio. Não é um convite para amigo, cliente ou aluno.'}
+            : ocupado
+              ? 'Já há outro adulto com acesso. Confira os perfis que essa pessoa acompanha e os convites pendentes antes de enviar outro link.'
+              : 'Convide quem também cuida da criança. Escolha o perfil, confira as permissões e compartilhe o link em particular com essa pessoa.'}
         </p>
       </div>
       {erro ? (

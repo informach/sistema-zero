@@ -1,0 +1,424 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-27-coordenadas",
+  "title": "Pontos e movimentos no plano",
+  "blocks": [
+    {
+      "key": "video-27-ideia",
+      "plannedVideo": "Título: O caminho pelas ruas e a linha reta\n\nFala integral e direção visual no roteiro 27-coordenadas.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-27-ideia-1",
+      "plannedVideo": "Título: A planta na malha: quanto vale cada quadrado\n\nFala integral e direção visual no roteiro 27-coordenadas.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Geometria no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nVou mover uma peça na malha sem girá-la. Para verificar se a forma foi preservada, acompanhe o deslocamento de cada vértice e compare as medidas."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Depois dos dois casos, faça “Reposicionar uma peça” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: primeiro a coordenada horizontal, depois a vertical. Some os quadrados dos lados. Procure o número que, vezes ele mesmo, dá a soma.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A está em (0, 0). Leve o ponto até B = (18, 24). Cada quadrado vale 6.",
+                "hints": ["Primeiro x: para a direita até 18. Depois y: para cima até 24."],
+                "config": {
+                  "mechanic": "aula_inv_malha",
+                  "momento": 1,
+                  "unidade": 6,
+                  "alvo": [3, 4],
+                  "lacunas": [
+                    {
+                      "caixas": 3,
+                      "max": 3
+                    },
+                    {
+                      "caixas": 2,
+                      "max": 3
+                    }
+                  ],
+                  "plano": ["Andar até B", "Os dois lados", "A reta AB"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "A reta AB é menor que 18 + 24?",
+                    "opcoes": ["Menor", "Igual", "Maior"]
+                  },
+                  "situacao": {
+                    "contexto": "Na obra, uma escada vai do chão, a 1,8 m do muro, até o alto do muro, a 2,4 m. Qual é o comprimento da escada?",
+                    "metodos": [
+                      "Somar: 1,8 + 2,4 = 4,2 m",
+                      "Triângulo retângulo: somar os quadrados",
+                      "Pegar a escada que já está na obra"
+                    ],
+                    "pergunta": "O que garante que 3 m alcançam o alto do muro?",
+                    "razoes": [
+                      "Chão e muro fazem ângulo reto: 3,24 + 5,76 = 9 = 3 × 3.",
+                      "Porque 3 m fica entre 1,8 e 4,2.",
+                      "Medi o desenho da planta com a régua."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_malha",
+                  "registro": [
+                    {
+                      "certo": 900,
+                      "erros": [
+                        {
+                          "valor": 42,
+                          "fala": "Somar os lados não dá AB. Some os números dos dois quadrados."
+                        },
+                        {
+                          "valor": 324,
+                          "fala": "Esse é um quadrado só. Some os dois."
+                        },
+                        {
+                          "valor": 576,
+                          "fala": "Esse é um quadrado só. Some os dois."
+                        }
+                      ],
+                      "outro": "Some os números dos quadrados dos dois lados."
+                    },
+                    {
+                      "certo": 30,
+                      "erros": [
+                        {
+                          "valor": 42,
+                          "fala": "Pela malha são 42. AB é a reta, mais curta."
+                        },
+                        {
+                          "valor": 900,
+                          "fala": "900 é AB vezes AB."
+                        }
+                      ]
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 42,
+                      "marca": "malha"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "quad"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 42,
+                      "marca": "malha"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "quad"
+                    }
+                  ],
+                  "explanation": "Isso! AB = 30. A reta é mais curta que os 42 pela malha.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "4,2 m é o caminho pelo chão e pelo muro. A escada vai em linha reta: é mais curta.",
+                      "É a mesma matemática da aula: 1,8 × 1,8 + 2,4 × 2,4 = 9 = 3 × 3. Escada de 3 m.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o comprimento que alcança o alto."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! AB = 30. A reta é mais curta que os 42 pela malha.",
+                      "Ficar entre não basta: 3,5 m também fica, e 3,5 × 3,5 = 12,25, não 9.",
+                      "A planta pode ter escalas diferentes nos eixos. A conta dos quadrados garante."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Ao dobrar a escala de uma malha, o que acontece com a distância e com o número de quadrados percorridos?",
+              "percursoRealizador": "3-27"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: com a mesma unidade nos dois eixos, a reta cresce na mesma razão da unidade.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora cada quadrado vale 13. Leve o ponto até B = (52, 39).",
+                "hints": [
+                  "Cada quadrado vale 13. Chegue a B; depois, que número vezes ele mesmo dá a soma dos quadrados dos lados?"
+                ],
+                "config": {
+                  "mechanic": "aula_inv_malha",
+                  "momento": 2,
+                  "unidade": 13,
+                  "alvo": [4, 3],
+                  "lacunas": [
+                    {
+                      "caixas": 2,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Andar até B", "A reta AB"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "Cada quadrado agora vale 13, mais que o dobro de 6. AB passa de 60, o dobro de 30?",
+                    "opcoes": ["Passa de 60", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "Um drone de entregas sai do depósito e voa em linha reta até um ponto 600 m a leste e 800 m ao norte. Quantos metros voa?",
+                    "metodos": [
+                      "Ver no aplicativo de mapa do celular",
+                      "Somar: 600 + 800 = 1.400 m",
+                      "Somar os quadrados e achar a raiz"
+                    ],
+                    "pergunta": "Por que dá para confiar em 1.000 m?",
+                    "razoes": [
+                      "Porque 1.000 é um número redondo.",
+                      "Leste e norte fazem ângulo reto: 360.000 + 640.000 = 1.000 × 1.000.",
+                      "Porque a reta é sempre a metade do caminho."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_malha",
+                  "registro": [
+                    {
+                      "certo": 65,
+                      "erros": [
+                        {
+                          "valor": 91,
+                          "fala": "Pela malha são 91: os dois lados somados. AB é a reta, mais curta."
+                        },
+                        {
+                          "valor": 4225,
+                          "fala": "4225 é AB vezes AB. Falta o número que, vezes ele mesmo, dá isso."
+                        }
+                      ]
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 91,
+                      "marca": "malha"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "quad"
+                    }
+                  ],
+                  "explanation": "AB = 65: 52 × 52 + 39 × 39 = 4225 = 65 × 65.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: o mapa mede ruas, e a pergunta é a linha reta.",
+                      "1.400 m é o caminho em L, pelas ruas. Em linha reta o drone voa menos.",
+                      "É a mesma matemática da aula: 600 × 600 + 800 × 800 = 1.000 × 1.000. Voa 1.000 m."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Redondo não prova: 1.200 também é, e 1.200 × 1.200 = 1.440.000, não 1.000.000.",
+                      "AB = 65: 52 × 52 + 39 × 39 = 4225 = 65 × 65.",
+                      "A metade de 1.400 é 700, e 700 × 700 = 490.000, não 1.000.000."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Reposicionar uma peça",
+              "rever": "Some uma unidade a cada coordenada horizontal e confira a área.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Registre o triângulo na posição inicial. Desloque cada um dos três vértices uma unidade para a direita, sem mudar a altura.",
+                "hints": ["Some uma unidade a cada coordenada horizontal e confira a área."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-2-27-3",
+                  "band": "realizador",
+                  "title": "Reposicionar uma peça",
+                  "goal": "Registre o triângulo na posição inicial. Desloque cada um dos três vértices uma unidade para a direita, sem mudar a altura.",
+                  "help": "Some uma unidade a cada coordenada horizontal e confira a área.",
+                  "apps": ["Geometria"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Qual efeito teve a translação?",
+                      "choices": [
+                        "A base ficou mais comprida",
+                        "As distâncias entre os vértices foram preservadas"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Primeira medida",
+                      "app": "Geometria",
+                      "say": "Registre o triângulo na posição inicial. Use Registrar versão.",
+                      "tip": "Some uma unidade a cada coordenada horizontal e confira a área.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste de comparação",
+                      "app": "Geometria",
+                      "say": "Desloque cada um dos três vértices uma unidade para a direita, sem mudar a altura. Registre a nova versão.",
+                      "tip": "Some uma unidade a cada coordenada horizontal e confira a área.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar a diferença",
+                      "app": "Geometria",
+                      "say": "Abra Minhas versões. Compare os resultados, escolha ou escreva uma explicação e use Salvar explicação.",
+                      "tip": "Some uma unidade a cada coordenada horizontal e confira a área.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Responda à pergunta com base nas duas versões.",
+                      "tip": "Some uma unidade a cada coordenada horizontal e confira a área.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "triangulo",
+                  "comparacaoOrientada": true
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-2-27-3",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "Some uma unidade a cada coordenada horizontal e confira a área."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Compare as versões e salve sua explicação."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["As distâncias entre os vértices foram preservadas"],
+                      "hint": "Some uma unidade a cada coordenada horizontal e confira a área."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[[[5,4],[11,4],[7,9]],5,\"triangulo\"]"],
+                    ["investigar", "[[[6,4],[12,4],[8,9]],5,\"triangulo\"]"],
+                    ["revisarLab", "V1 → V2 · As distâncias entre os vértices foram preservadas"],
+                    ["campo:fim", "As distâncias entre os vértices foram preservadas"]
+                  ],
+                  "explanation": "As distâncias entre os vértices foram preservadas. Some uma unidade a cada coordenada horizontal e confira a área."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-27-conferir",
+      "plannedVideo": "Título: Conferir a solução: quando a rua não cruza em ângulo reto\n\nFala integral e direção visual no roteiro 27-coordenadas.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O caminho pelas ruas e a linha reta",
+      "objective": "Localizar um ponto pelo par ordenado (horizontal, vertical), achar a distância em linha reta pela soma dos quadrados dos lados, usar a unidade da malha para escalar essa distância e reconhecer que a conta vale com ângulo reto e a mesma unidade nos dois eixos.",
+      "intent": "explanation",
+      "blockKeys": ["video-27-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-27-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "A planta na malha: quanto vale cada quadrado",
+      "objective": "Localizar um ponto pelo par ordenado (horizontal, vertical), achar a distância em linha reta pela soma dos quadrados dos lados, usar a unidade da malha para escalar essa distância e reconhecer que a conta vale com ângulo reto e a mesma unidade nos dois eixos.",
+      "intent": "explanation",
+      "blockKeys": ["video-27-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-27-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Localizar um ponto pelo par ordenado (horizontal, vertical), achar a distância em linha reta pela soma dos quadrados dos lados, usar a unidade da malha para escalar essa distância e reconhecer que a conta vale com ângulo reto e a mesma unidade nos dois eixos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Conferir a solução: quando a rua não cruza em ângulo reto",
+      "objective": "Localizar um ponto pelo par ordenado (horizontal, vertical), achar a distância em linha reta pela soma dos quadrados dos lados, usar a unidade da malha para escalar essa distância e reconhecer que a conta vale com ângulo reto e a mesma unidade nos dois eixos.",
+      "intent": "explanation",
+      "blockKeys": ["video-27-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-27-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-27-ideia-2",
+    "video-27-ideia-3",
+    "video-27-ideia-4",
+    "video-27-ideia-5"
+  ]
+}

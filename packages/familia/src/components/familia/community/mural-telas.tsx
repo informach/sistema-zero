@@ -18,7 +18,7 @@ import { SpaceViewClient } from './space-view-client'
  */
 
 const LEAD =
-  'Jogos da comunidade, da equipe e da sua família. Jogue, comente e faça a sua versão no Estúdio.'
+  'Jogue uma criação, conte o que descobriu ou faça a sua versão no Estúdio quando o jogo permitir. Para publicar um jogo seu, use Compartilhar no Estúdio.'
 
 /** O cabeçalho com "Publicar um jogo meu" (pelo Compartilhar do Estúdio; sem ele, o Criar explica). */
 export function CabecalhoDoMural({
@@ -38,17 +38,15 @@ export function CabecalhoDoMural({
         locked
           ? 'Confira o acesso ao Mural de adultos.'
           : visitor
-            ? 'Jogos prontos da comunidade e da sua família. Jogue no navegador.'
-            : LEAD
+            ? 'Descubra os jogos publicados por adultos e pela equipe. Jogue no navegador.'
+            : studioReady
+              ? LEAD
+              : 'Jogue no navegador e conte ao autor o que mais chamou sua atenção.'
       }
       actions={
         // O visitante não publica: o recado da lista (`ReadOnlyNote`) já leva à continuidade.
-        locked || visitor ? undefined : (
-          <Link
-            href={studioReady ? FAMILIA_ROUTES.estudio : FAMILIA_ROUTES.criar}
-            prefetch={false}
-            className={BOTAO_DA_PARTE}
-          >
+        locked || visitor || !studioReady ? undefined : (
+          <Link href={FAMILIA_ROUTES.estudio} prefetch={false} className={BOTAO_DA_PARTE}>
             <Plus aria-hidden />
             Publicar um jogo meu
           </Link>

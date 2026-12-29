@@ -1,0 +1,267 @@
+{
+  "aula": 10,
+  "titulo": "Poupança e títulos públicos",
+  "manifesto": "cursos/educacao-financeira/aula-10.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[curious] Poupar é uma ação: separar parte do dinheiro hoje para usar depois, em qualquer lugar. Poupança é um produto: a caderneta de poupança, com regras próprias. André recebeu a primeira parcela do décimo terceiro e quer saber como a poupança paga antes de depositar. Se ele depositar hoje, quando aparece o primeiro rendimento? [short pause]\n\n[confident, clear, unhurried voice] Não aparece todo dia. Na poupança, cada depósito tem o seu aniversário: o rendimento entra uma vez por mês, em geral no dia correspondente ao depósito. Nos depósitos dos dias vinte e nove, trinta e trinta e um, o prazo começa no primeiro dia do mês seguinte. A regra dos depósitos novos soma a taxa referencial, a TR, a uma parte que depende da Selic: quando a meta da Selic está acima de oito e meio por cento ao ano, essa parte é de meio por cento ao mês; até esse limite, corresponde a setenta por cento da meta anual da Selic, convertidos para o período mensal. Neste exemplo, a TR vale zero. A parcela de rendimento é de meio por cento ao mês. Assim, mil e duzentos reais depositados em dez de março rendem seis reais em dez de abril. Quem tira o dinheiro antes do aniversário perde o rendimento daquele ciclo. E, se André fizer outro depósito no meio do mês, esse dinheiro novo começa o próprio ciclo.\n\n[engaging, energetic, conversational voice] Vou comparar dois saques do mesmo valor em datas diferentes. Na linha do tempo, procuro qual saldo participou do cálculo do primeiro crédito.\n\n[curious] Agora uma pessoa que depositou quinhentos reais em quatro de abril e trezentos em dezoito de abril, sem retiradas. Considere a TR igual a zero e uma parcela de rendimento de meio por cento ao mês. Ela consulta o extrato em doze de maio. Confira a data de cada depósito: nessa data, já foram creditados quatro reais? [short pause]",
+      "cena": {
+        "clipe": "olitef-realizador-fundamentos-a10-p01",
+        "aula": 10,
+        "duracaoEstimadaS": 138,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "cenario": "agencia-poupanca",
+        "objetos": [
+          "envelope-decimo",
+          "caderneta",
+          "calendario-aniversario",
+          "cartao-regra",
+          "calendario-caso",
+          "computador-rl-1-10-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Poupar é uma ação",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Se ele depositar hoje, quando aparece o primeiro rendimento?",
+            "plano": "médio"
+          },
+          {
+            "ancora": "cada depósito tem o seu aniversário",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "A regra dos depósitos novos soma a taxa referencial",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-rl-1-10-3",
+            "ancora": "Vou comparar dois saques do mesmo valor em datas diferentes",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora uma pessoa que depositou quinhentos reais em quatro de abril",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Poupar é uma ação",
+            "alvo": "caderneta",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Dois cartões lado a lado: um cofrinho (poupar, uma ação) e uma caderneta (poupança, um produto). Helena em plano médio."
+          },
+          {
+            "ancora": "Poupar é uma ação",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "André recebeu a primeira parcela do décimo terceiro",
+            "alvo": "envelope-decimo",
+            "mecanismo": "aparecer",
+            "detalhe": "Agência genérica: André com o envelope do décimo terceiro, diante da caderneta."
+          },
+          {
+            "ancora": "Se ele depositar hoje, quando aparece o primeiro rendimento?",
+            "alvo": "caderneta",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O envelope e a caderneta parados. Pausa de 3 s."
+          },
+          {
+            "ancora": "Se ele depositar hoje, quando aparece o primeiro rendimento?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "cada depósito tem o seu aniversário",
+            "alvo": "calendario-aniversario",
+            "mecanismo": "trajeto",
+            "detalhe": "Calendário de março e abril: um depósito em 10 de março e uma seta até 10 de abril, onde aparece o rendimento."
+          },
+          {
+            "ancora": "cada depósito tem o seu aniversário",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "A regra dos depósitos novos soma a taxa referencial",
+            "alvo": "cartao-regra",
+            "mecanismo": "aparecer",
+            "detalhe": "O cartão da regra: TR mais uma parte, com um ponteiro da Selic e o corte em 8,5% ao ano."
+          },
+          {
+            "ancora": "A regra dos depósitos novos soma a taxa referencial",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "alvo": "computador-rl-1-10-3",
+            "ancora": "Vou comparar dois saques do mesmo valor em datas diferentes",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar O saque antes do crédito. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora uma pessoa que depositou quinhentos reais em quatro de abril",
+            "alvo": "calendario-caso",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para o calendário de abril e maio: depósitos de 500 em 4 de abril e de 300 em 18 de abril; o dia 12 de maio marcado; nenhuma seta de aniversário."
+          },
+          {
+            "ancora": "nessa data, já foram creditados quatro reais?",
+            "alvo": "calendario-caso",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O calendário parado, sem setas. Pausa de 4 s."
+          },
+          {
+            "ancora": "nessa data, já foram creditados quatro reais?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "O calendário com os depósitos de 4 e 18 de abril e o dia 12 de maio marcado, sem nenhuma seta de aniversário.",
+        "titulo": "Poupar é uma ação; poupança é um produto"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[curious] Quem paga um título público? O governo federal, por meio do Tesouro Nacional, que é o emissor. Quando o governo precisa de dinheiro para escolas, hospitais e estradas, ele pega emprestado vendendo títulos, e o Tesouro Direto é o caminho para uma pessoa comprar, por um banco ou uma corretora. Há títulos prefixados, títulos que acompanham a Selic e títulos que acompanham a inflação pelo IPCA. Débora quer começar uma reserva para a aposentadoria e outra para uma pós-graduação. Faz sentido usar o mesmo título para os dois objetivos? [short pause]\n\n[confident, clear, unhurried voice] Pode não fazer, porque alguns títulos têm um calendário pensado para um objetivo. O Educa mais junta dinheiro por anos e depois paga uma renda mensal por cinco anos, como mensalidades de um curso. O Renda mais junta para a aposentadoria e depois paga por vinte anos. Quem vende antes do vencimento recebe o preço do dia, que pode ser maior ou menor que o esperado. E um cuidado com as contas: somar parcelas mostra o total em reais, mas não diz quanto o fluxo vale hoje. Quinhentos reais por mês durante dois anos somam doze mil, só que doze mil espalhados em vinte e quatro meses valem menos do que doze mil na mão agora. Para comparar valores no tempo, falta uma taxa e as datas, que ficam para a aula treze.\n\n[engaging, energetic, conversational voice] Para a pessoa física que deposita em dez de março, o primeiro ciclo termina em dez de abril. Nos dias vinte e nove, trinta e trinta e um, a contagem começa no primeiro dia do mês seguinte. A partir daí, ainda falta um mês para o primeiro crédito. Depois dos dois casos, registre sua primeira tentativa e compare com a revisão.\n\n[curious] Agora uma simulação depois da fase de acumulação, em reais de hoje: o Educa mais paga oitocentos reais por mês durante cinco anos, e o Renda mais paga cento e noventa por mês durante vinte anos. Nesta primeira soma, ignore o valor do dinheiro no tempo. Acompanhe os pagamentos até o fim: qual dos dois fluxos tem a maior soma? [short pause]",
+      "cena": {
+        "clipe": "olitef-realizador-fundamentos-a10-p02",
+        "aula": 10,
+        "duracaoEstimadaS": 155,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "cenario": "rua-governo",
+        "objetos": [
+          "predio-governo",
+          "seta-emprestimo",
+          "preco-do-dia",
+          "linha-educa",
+          "linha-renda",
+          "linhas-parcelas",
+          "linhas-caso",
+          "computador-rl-1-10-4"
+        ],
+        "planos": [
+          {
+            "ancora": "Quem paga um título público?",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Débora quer começar uma reserva para a aposentadoria",
+            "plano": "médio"
+          },
+          {
+            "ancora": "alguns títulos têm um calendário pensado para um objetivo",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "somar parcelas mostra o total em reais",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-rl-1-10-4",
+            "ancora": "Para a pessoa física que deposita em dez de março, o primeiro ciclo termina em dez de abril",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora uma simulação depois da fase de acumulação",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Quem paga um título público?",
+            "alvo": "seta-emprestimo",
+            "mecanismo": "trajeto",
+            "detalhe": "Rua desenhada com escola, hospital, estrada e um prédio de governo sem bandeira nem brasão; uma seta leva dinheiro de uma pessoa ao prédio."
+          },
+          {
+            "ancora": "Quem paga um título público?",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Débora quer começar uma reserva para a aposentadoria",
+            "alvo": "linhas-parcelas",
+            "mecanismo": "aparecer",
+            "detalhe": "Débora com dois cartões de objetivo: uma pós-graduação e uma aposentadoria."
+          },
+          {
+            "ancora": "Faz sentido usar o mesmo título para os dois objetivos?",
+            "alvo": "linhas-parcelas",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os dois cartões de objetivo parados. Pausa de 3 s."
+          },
+          {
+            "ancora": "Faz sentido usar o mesmo título para os dois objetivos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "alguns títulos têm um calendário pensado para um objetivo",
+            "alvo": "linha-educa",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Duas linhas do tempo: a do Educa mais com uma faixa de cinco anos de pagamentos; a do Renda mais com uma faixa de vinte anos."
+          },
+          {
+            "ancora": "alguns títulos têm um calendário pensado para um objetivo",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "somar parcelas mostra o total em reais",
+            "alvo": "linhas-parcelas",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Vinte e quatro moedas de 500 se empilham em 12.000; ao lado, uma pilha de 12.000 inteira hoje fica um pouco mais alta, com um selo de tempo."
+          },
+          {
+            "ancora": "somar parcelas mostra o total em reais",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "alvo": "computador-rl-1-10-4",
+            "ancora": "Para a pessoa física que deposita em dez de março, o primeiro ciclo termina em dez de abril",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Mostrar Dois calendários da poupança. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora uma simulação depois da fase de acumulação",
+            "alvo": "linhas-caso",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para as duas linhas do caso: Educa mais com 800 por mês por cinco anos e Renda mais com 190 por mês por vinte anos, sem marcas de meses nem somas."
+          },
+          {
+            "ancora": "qual dos dois fluxos tem a maior soma?",
+            "alvo": "linhas-caso",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As duas linhas paradas, sem marcas. Pausa de 4 s."
+          },
+          {
+            "ancora": "qual dos dois fluxos tem a maior soma?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "As linhas do Educa mais e do Renda mais com os valores mensais e os prazos, sem marcas de meses nem somas.",
+        "titulo": "Os títulos do Tesouro e seus objetivos"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

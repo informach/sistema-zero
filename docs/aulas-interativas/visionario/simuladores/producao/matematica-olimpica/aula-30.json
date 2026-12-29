@@ -1,0 +1,413 @@
+{
+  "aula": 30,
+  "titulo": "Conjuntos que se sobrepõem",
+  "manifesto": "cursos/matematica-olimpica/30-conjuntos.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O grêmio fez uma pesquisa: vinte e oito estudantes vão à oficina de robótica, vinte e dois ao clube de leitura, e nove vão aos dois. [confident, clear, unhurried voice] Vinte e oito mais vinte e dois: cinquenta estudantes no total. [engaging, energetic, conversational voice] A Debinha contou a lista de nomes sem repetir e achou quarenta e um. [curious] De onde vem a diferença de nove? [short pause] [confident, clear, unhurried voice] Escreva n de A para quantos estão em A, n de B para quantos estão em B, e A interseção B para quem está nos dois. [pleased, lively voice] Quem está nos dois grupos aparece no total de A e no total de B, por isso sai uma vez. Quem está só em A aparece uma vez, e quem está só em B também. [confident, clear, unhurried voice] Então n de A união B é igual a n de A mais n de B menos n de A interseção B, para quaisquer dois grupos finitos. [thoughtful] Agora a afirmação no quadro: a fórmula vale com qualquer dado da pesquisa. Num caso com os totais, ela confirma. Mas se a planilha já disser só robótica dezenove, só leitura treze e os dois nove, a fórmula dá vinte e três, e a lista tem quarenta e um. [pleased, lively voice] A condição que a salva: n de A e n de B são os totais de cada grupo, com o meio dentro. Com grupos exclusivos, só se soma. [upbeat, encouraging voice] Explique com suas palavras, como se fosse para o Dedé, por que o menos nove aparece na conta. [short pause]",
+      "cena": {
+        "clipe": "video-30-ideia",
+        "aula": 30,
+        "titulo": "A lista que não fechava com a soma",
+        "duracaoEstimadaS": 106,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-ensino-medio",
+        "objetos": [
+          "planilha-do-gremio",
+          "dois-aros",
+          "notacao-uniao",
+          "quadro-de-fronteira"
+        ],
+        "planos": [
+          {
+            "ancora": "O grêmio fez uma pesquisa: vinte e oito estudantes vão à oficina de robótica, vinte e dois ao clube de leitura, e nove vão aos dois.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Vinte e oito mais vinte e dois: cinquenta estudantes no total.",
+            "plano": "detalhe",
+            "alvo": "dede-visionario"
+          },
+          {
+            "ancora": "Explique com suas palavras, como se fosse para o Dedé, por que o menos nove aparece na conta.",
+            "plano": "conjunto",
+            "alvo": "dois-aros"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O grêmio fez uma pesquisa: vinte e oito estudantes vão à oficina de robótica, vinte e dois ao clube de leitura, e nove vão aos dois.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala da 2ª série; Dedé e Debinha de uniforme diante do notebook com a planilha do grêmio: robótica 28, leitura 22, os dois 9. Helena à esquerda."
+          },
+          {
+            "ancora": "O grêmio fez uma pesquisa: vinte e oito estudantes vão à oficina de robótica, vinte e dois ao clube de leitura, e nove vão aos dois.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O grêmio fez uma pesquisa: vinte e oito estudantes vão à oficina de robótica, vinte e dois ao clube de leitura, e nove vão aos dois.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O grêmio fez uma pesquisa: vinte e oito estudantes vão à oficina de robótica, vinte e dois ao clube de leitura, e nove vão aos dois.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Vinte e oito mais vinte e dois: cinquenta estudantes no total.",
+            "alvo": "dede-visionario",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé fala, apontando na planilha a soma 28 + 22 = 50; nada mais se mexe."
+          },
+          {
+            "ancora": "Vinte e oito mais vinte e dois: cinquenta estudantes no total.",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Vinte e oito mais vinte e dois: cinquenta estudantes no total.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Vinte e oito mais vinte e dois: cinquenta estudantes no total.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha contou a lista de nomes sem repetir e achou quarenta e um.",
+            "alvo": "planilha-do-gremio",
+            "mecanismo": "contar",
+            "detalhe": "Ao lado da soma, a lista de nomes; a contagem da lista para em 41."
+          },
+          {
+            "ancora": "A Debinha contou a lista de nomes sem repetir e achou quarenta e um.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A Debinha contou a lista de nomes sem repetir e achou quarenta e um.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "De onde vem a diferença de nove?",
+            "alvo": "planilha-do-gremio",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O 50 e o 41 lado a lado; a diferença 9 pulsa."
+          },
+          {
+            "ancora": "De onde vem a diferença de nove?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "De onde vem a diferença de nove?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "De onde vem a diferença de nove?",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Escreva n de A para quantos estão em A, n de B para quantos estão em B, e A interseção B para quem está nos dois.",
+            "alvo": "dois-aros",
+            "mecanismo": "aparecer",
+            "detalhe": "Dois aros que se cruzam, A robótica e B leitura; embaixo, n(A), n(B) e A ∩ B, cada símbolo com o nome escrito: “quantos em A”, “quantos em B”, “nos dois”."
+          },
+          {
+            "ancora": "Quem está nos dois grupos aparece no total de A e no total de B, por isso sai uma vez.",
+            "alvo": "dois-aros",
+            "mecanismo": "contar",
+            "detalhe": "O 9 do meio acende duas vezes, uma em cada aro; as regiões só A, 19, e só B, 13, acendem uma vez."
+          },
+          {
+            "ancora": "Então n de A união B é igual a n de A mais n de B menos n de A interseção B, para quaisquer dois grupos finitos.",
+            "alvo": "notacao-uniao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo dos aros: n(A ∪ B) = n(A) + n(B) − n(A ∩ B); 28 + 22 − 9 = 41 com um visto."
+          },
+          {
+            "ancora": "Agora a afirmação no quadro: a fórmula vale com qualquer dado da pesquisa.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "troca-estado",
+            "detalhe": "Quadro de fronteira: em Afirmação, “A fórmula vale com qualquer dado”; em Casos, o caso dos totais com um visto e o caso 19, 13 e 9 com 19 + 13 − 9 = 23 riscado ao lado de 41."
+          },
+          {
+            "ancora": "Agora a afirmação no quadro: a fórmula vale com qualquer dado da pesquisa.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Agora a afirmação no quadro: a fórmula vale com qualquer dado da pesquisa.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora a afirmação no quadro: a fórmula vale com qualquer dado da pesquisa.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A condição que a salva: n de A e n de B são os totais de cada grupo, com o meio dentro.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Em Condição: “n(A) e n(B) são os totais, com o meio dentro”; ao lado, 19 + 9 + 13 = 41."
+          },
+          {
+            "ancora": "Explique com suas palavras, como se fosse para o Dedé, por que o menos nove aparece na conta.",
+            "alvo": "dois-aros",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Volta à cena com os aros, a notação e o quadro, parados."
+          },
+          {
+            "ancora": "Explique com suas palavras, como se fosse para o Dedé, por que o menos nove aparece na conta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique com suas palavras, como se fosse para o Dedé, por que o menos nove aparece na conta.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique com suas palavras, como se fosse para o Dedé, por que o menos nove aparece na conta.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "os dois aros com dezenove, nove e treze, a notação n de A união B e o quadro de fronteira com a condição, parados, enquanto quem assiste explica de onde sai o menos nove"
+      },
+      "bloco": "video-30-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No simulado do Enem, sessenta e um estudantes acertaram a questão de geometria, cinquenta e quatro a de estatística, e quarenta e seis acertaram as duas. [engaging, energetic, conversational voice] O Dedé desenhou os dois aros: pôs os quarenta e seis no meio, quinze só em geometria e oito só em estatística, e somou as três regiões. A Debinha usou a fórmula: sessenta e um mais cinquenta e quatro menos quarenta e seis. [curious] As duas dão sessenta e nove. O que cada uma mostra que a outra não mostra? [short pause] [pleased, lively voice] Os aros mostram cada região e quem acertou só uma. A fórmula é curta, serve para qualquer número e mostra de que o total depende: dos dois grupos e do meio. Mas a fórmula pede os totais de cada grupo, com o meio dentro. [curious] E se todo mundo que acertou estatística também acertou geometria? [thoughtful] Boa pergunta, Zappy! Aí o meio é o grupo inteiro de estatística, e o total fica do tamanho do grupo de geometria. A fórmula continua valendo, com o meio igual a n de B. [upbeat, encouraging voice] Agora é a sua vez, com os aros. O plano tem três passos: os dois juntos, só A e só B, e todos. [engaging, energetic, conversational voice] Quarenta e sete usam A, trinta e nove usam B e catorze usam os dois. [curious] Antes de contar, aposte: quem usa pelo menos um, o total é quarenta e sete mais trinta e nove? [short pause] [upbeat, encouraging voice] Comece pela região que os grupos compartilham.",
+      "cena": {
+        "clipe": "video-30-aplicar",
+        "aula": 30,
+        "titulo": "Dois jeitos de contar o simulado",
+        "duracaoEstimadaS": 105,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "resultado-do-simulado",
+          "dois-aros",
+          "notacao-uniao",
+          "cartao-do-plano",
+          "aros-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "No simulado do Enem, sessenta e um estudantes acertaram a questão de geometria, cinquenta e quatro a de estatística, e quarenta e seis acertaram as duas.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé desenhou os dois aros: pôs os quarenta e seis no meio, quinze só em geometria e oito só em estatística, e somou as três regiões.",
+            "plano": "comparacao",
+            "alvo": "aros-do-dede"
+          },
+          {
+            "ancora": "E se todo mundo que acertou estatística também acertou geometria?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "plano": "detalhe",
+            "alvo": "aros-do-dede"
+          },
+          {
+            "ancora": "Agora é a sua vez, com os aros.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Quarenta e sete usam A, trinta e nove usam B e catorze usam os dois.",
+            "plano": "conjunto",
+            "alvo": "aros-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No simulado do Enem, sessenta e um estudantes acertaram a questão de geometria, cinquenta e quatro a de estatística, e quarenta e seis acertaram as duas.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada de projeto; Dedé e Debinha com o resultado do simulado na tela do notebook: geometria 61, estatística 54, as duas 46. Helena à esquerda."
+          },
+          {
+            "ancora": "No simulado do Enem, sessenta e um estudantes acertaram a questão de geometria, cinquenta e quatro a de estatística, e quarenta e seis acertaram as duas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No simulado do Enem, sessenta e um estudantes acertaram a questão de geometria, cinquenta e quatro a de estatística, e quarenta e seis acertaram as duas.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No simulado do Enem, sessenta e um estudantes acertaram a questão de geometria, cinquenta e quatro a de estatística, e quarenta e seis acertaram as duas.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé desenhou os dois aros: pôs os quarenta e seis no meio, quinze só em geometria e oito só em estatística, e somou as três regiões.",
+            "alvo": "aros-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, os aros do Dedé se preenchem: 46 no meio, 15 só G, 8 só E; embaixo, a soma das três regiões."
+          },
+          {
+            "ancora": "A Debinha usou a fórmula: sessenta e um mais cinquenta e quatro menos quarenta e seis.",
+            "alvo": "formula-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura, n(G) + n(E) − n(G ∩ E) com 61 + 54 − 46."
+          },
+          {
+            "ancora": "As duas dão sessenta e nove.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "O 69 aparece embaixo das duas metades; elas ficam paradas, lado a lado."
+          },
+          {
+            "ancora": "As duas dão sessenta e nove. O que cada uma mostra que a outra não mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "As duas dão sessenta e nove.",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "As duas dão sessenta e nove.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Os aros mostram cada região e quem acertou só uma.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo dos aros, o rótulo “Cada região”; embaixo da fórmula, “Qualquer número”; as três letras da fórmula acendem: n(G), n(E) e o meio."
+          },
+          {
+            "ancora": "E se todo mundo que acertou estatística também acertou geometria?",
+            "alvo": "zappy",
+            "mecanismo": "mover",
+            "detalhe": "O Zappy aparece ao lado dos aros do Dedé, com o aro de estatística deslizando para dentro do de geometria."
+          },
+          {
+            "ancora": "E se todo mundo que acertou estatística também acertou geometria?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "E se todo mundo que acertou estatística também acertou geometria?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "E se todo mundo que acertou estatística também acertou geometria?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se todo mundo que acertou estatística também acertou geometria?",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "aros-do-dede",
+            "mecanismo": "troca-estado",
+            "detalhe": "O aro E dentro do aro G; a fórmula com n(G ∩ E) = n(E) e o total igual a n(G)."
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Agora é a sua vez, com os aros.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 30; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Os dois juntos”, “Só A e só B”, “Todos”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com os aros.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Quarenta e sete usam A, trinta e nove usam B e catorze usam os dois.",
+            "alvo": "aros-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: os dois aros vazios e o cartão “14 usam A e B” fora deles; 47 e 39 escritos sobre os aros."
+          },
+          {
+            "ancora": "Quarenta e sete usam A, trinta e nove usam B e catorze usam os dois.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de contar, aposte: quem usa pelo menos um, o total é quarenta e sete mais trinta e nove?",
+            "alvo": "aros-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum número entra nos aros."
+          },
+          {
+            "ancora": "Antes de contar, aposte: quem usa pelo menos um, o total é quarenta e sete mais trinta e nove?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "os dois aros do jogo vazios, com o cartão “14 usam A e B” fora deles e o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-30-aplicar"
+    }
+  ]
+}

@@ -1,0 +1,411 @@
+{
+  "versao": 1,
+  "cenario": "aberta-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-arquiteto",
+      "x": 1576,
+      "y": 394,
+      "escala": 0.65
+    },
+    {
+      "id": "debinha-arquiteto",
+      "x": 1801,
+      "y": 438,
+      "escala": 0.62
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aberta-05-2-00",
+      "id": "aberta-05-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O celular do Dedé tem dois estados:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A digital desbloqueia,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-05-2-01",
+      "id": "aberta-05-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A digital desbloqueia,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quem colocou a careta da Debinha no meu papel de parede?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-05-2-02",
+      "id": "aberta-05-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o evento tempo sem uso, saindo de desbloqueado.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-05-2-03",
+      "id": "aberta-05-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "primeiro reproduza a sequência",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o celular do Dedé continua desbloqueado?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-05-2-04",
+      "id": "aberta-05-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o celular do Dedé continua desbloqueado?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Continua, e qualquer pessoa mexe.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-05-2-05",
+      "id": "aberta-05-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Continua, e qualquer pessoa mexe.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por que acrescentar só a seta do tempo,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-05-2-06",
+      "id": "aberta-05-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Por que acrescentar só a seta do tempo,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A digital já funcionava.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-05-2-07",
+      "id": "aberta-05-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A digital já funcionava.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Teste o desbloqueio",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-05-2-08",
+      "id": "aberta-05-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Teste o desbloqueio",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "espere o tempo",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-05-2-09",
+      "id": "aberta-05-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "espere o tempo",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "tente desbloquear",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-05-2-10",
+      "id": "aberta-05-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "tente desbloquear",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "A mesma tentativa de passar pode ter dois resultados",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-05-2-11",
+      "id": "aberta-05-2-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A mesma tentativa de passar pode ter dois resultados",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "logo depois",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-05-2-12",
+      "id": "aberta-05-2-12",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "logo depois",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-05-2-13",
+      "id": "aberta-05-2-13",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "dede-arquiteto",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Quem colocou a careta da Debinha no meu papel de parede?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o evento tempo sem uso, saindo de desbloqueado.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "dede-arquiteto"
+          ],
+          "dx": -1464.6153846153843,
+          "dy": -470.1538461538461,
+          "escala": 1.5384615384615383
+        },
+        {
+          "ids": [
+            "helena",
+            "debinha-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "aberta-05-2-02",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "o evento tempo sem uso, saindo de desbloqueado.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto",
+            "debinha-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "dede-arquiteto",
+      "em": {
+        "fala": "Quem colocou a careta da Debinha no meu papel de parede?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "o celular do Dedé continua desbloqueado? Responda com o polegar.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que acrescentar só a seta do tempo, sem mexer na digital? E que teste mostra que a digital ainda funciona?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A seta que faltava",
+      "ilustracao": "aberta-05-2-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-arquiteto",
+      "fala": "Quem colocou a careta da Debinha no meu papel de parede?",
+      "tomada": "fala-0faadaee6c2107e112cd29c5"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

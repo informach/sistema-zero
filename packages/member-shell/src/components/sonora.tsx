@@ -1,40 +1,8 @@
 'use client'
 
 import type { Arranjo } from '@sistemazero/core/activity-games/sonora'
-import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
-import { useEffect, useState } from 'react'
 import type { ExploradorGameProps } from './activity-library/games/explorador/tipos'
-import type { Conta } from './sonora/conta'
-import { Editor } from './sonora/editor'
-
-/** Não ler a galeria local antes da hidratação. */
-export function SonoraLivre({
-  faixa,
-  perfil,
-  conta,
-}: {
-  faixa: AgeBand
-  perfil: string
-  conta?: Conta
-}) {
-  const [pronto, mostrar] = useState(false)
-  useEffect(() => mostrar(true), [])
-  return pronto ? (
-    <div className="sonora-limites h-full min-h-0 overflow-auto">
-      <Editor
-        key={`${perfil}:${faixa}`}
-        band={faixa}
-        perfil={perfil}
-        conta={conta}
-        missao={null}
-        bloqueado={false}
-        onArranjo={null}
-      />
-    </div>
-  ) : (
-    <p role="status">Carregando o Sonora…</p>
-  )
-}
+import { EditorDaAtividade } from './sonora/atividade'
 
 /** A jogada pertence ao momento da aula ou da biblioteca, nunca à galeria livre. */
 export default function SonoraNaAtividade({
@@ -46,11 +14,9 @@ export default function SonoraNaAtividade({
 }: ExploradorGameProps<'sonora'>) {
   if (mode === 'still') return <span>Sonora</span>
   return (
-    <div inert={disabled} className="sonora-limites w-full min-w-0">
-      <Editor
+    <div inert={disabled} className="w-full min-w-0">
+      <EditorDaAtividade
         band={config.band}
-        perfil={null}
-        conta={undefined}
         missao={play}
         bloqueado={disabled}
         onArranjo={(arranjo: Arranjo) => onPlay({ ...play, arranjo })}

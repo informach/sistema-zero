@@ -1,0 +1,349 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-25-equacoes",
+  "title": "Transformar relações em equações",
+  "blocks": [
+    {
+      "key": "video-25-ideia",
+      "plannedVideo": "Título: Dois pedidos, uma diferença\n\nFala integral e direção visual no roteiro 25-equacoes.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-25-ideia-1",
+      "plannedVideo": "Título: Testar valores ou somar as equações\n\nFala integral e direção visual no roteiro 25-equacoes.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: sem o pedaço da diferença, sobram duas partes iguais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Tire o pedaço da diferença: arraste, toque nele ou use o botão.",
+                "hints": [
+                  "Sem o pedaço da diferença, sobram duas barras iguais. Comece tirando o pedaço."
+                ],
+                "config": {
+                  "mechanic": "aula_inv_barras",
+                  "momento": 1,
+                  "soma": 31,
+                  "diferenca": 17,
+                  "plano": ["Tirar a diferença", "Repartir", "Achar o maior"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "Soma 31 e diferença 17. O maior passa da metade de 31?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "Num turno de 10 horas, você ficou 2 horas a mais no caixa do que no estoque. Quantas horas ficou no caixa?",
+                    "metodos": [
+                      "Dividir o turno ao meio: 10 ÷ 2 = 5",
+                      "Tirar as 2 h a mais e repartir o resto",
+                      "Estimar pelo cansaço do dia"
+                    ],
+                    "pergunta": "O que garante que são 6 horas no caixa?",
+                    "razoes": [
+                      "6 é mais que a metade de 10.",
+                      "Porque o caixa sempre toma mais tempo.",
+                      "6 + 4 = 10 e 6 − 4 = 2: as duas condições batem."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_barras",
+                  "maior": 24,
+                  "registro": [
+                    {
+                      "certo": 14,
+                      "erros": [
+                        {
+                          "valor": 48,
+                          "fala": "O pedaço sai da soma: tire, não some."
+                        }
+                      ],
+                      "outro": "Tire a diferença da soma: o que sobra são as duas barras iguais."
+                    },
+                    {
+                      "certo": 7,
+                      "outro": "As duas barras iguais dividem o que sobrou: quanto fica em cada uma?"
+                    },
+                    {
+                      "certo": 24,
+                      "erros": [
+                        {
+                          "valor": 7,
+                          "fala": "7 é o menor. Falta devolver o pedaço ao maior."
+                        },
+                        {
+                          "valor": 17,
+                          "fala": "17 é só o pedaço. Junte o menor e o pedaço."
+                        },
+                        {
+                          "valor": 31,
+                          "fala": "31 é a soma dos dois."
+                        }
+                      ],
+                      "outro": "Junte o menor e o pedaço que voltou."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 48,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "chave"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "iguais"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 7,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 17,
+                      "marca": "iguais"
+                    }
+                  ],
+                  "explanation": "Isso! O maior é 24: 24 + 7 = 31 e 24 − 7 = 17.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "5 e 5 dá diferença 0, não 2. O caixa tem as 2 horas a mais.",
+                      "É a mesma matemática da aula: 10 − 2 = 8; 8 ÷ 2 = 4 no estoque; 4 + 2 = 6 h no caixa.",
+                      "Faz sentido na vida, mas não responde: cansaço não mede horas. A conta usa 10 e 2."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "7 também passa da metade, mas 7 e 3 têm diferença 4, não 2.",
+                      "Isso não vem dos dados. Quem decide são as condições: soma 10 e diferença 2.",
+                      "Isso! O maior é 24: 24 + 7 = 31 e 24 − 7 = 17."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Duas despesas somam 54 e diferem em 8. Como conferir os dois valores sem repetir o método usado para encontrá-los?",
+              "percursoRealizador": "3-25"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: somando as duas equações, o menor desaparece.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora soma 38 e diferença 12. Comece tirando o pedaço.",
+                "hints": [
+                  "Tire o pedaço, reparta o que sobra entre as duas barras e devolva o pedaço ao maior."
+                ],
+                "config": {
+                  "mechanic": "aula_inv_barras",
+                  "momento": 2,
+                  "soma": 38,
+                  "diferenca": 12,
+                  "plano": ["Tirar a diferença", "Achar o maior"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "Soma 38 e diferença 12. O menor dos dois passa da diferença?",
+                    "opcoes": ["Passa de 12", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "Duas pessoas dividem um aluguel de R$ 1.600. Quem fica com a suíte paga R$ 200 a mais. Quanto paga cada uma?",
+                    "metodos": [
+                      "Metade para cada: 1.600 ÷ 2",
+                      "Tirar os R$ 200, repartir e devolver",
+                      "Quem ganha mais paga mais"
+                    ],
+                    "pergunta": "Por que dá para confiar em R$ 900 e R$ 700?",
+                    "razoes": [
+                      "Porque 900 fica perto da metade.",
+                      "900 + 700 = 1.600 e 900 − 700 = 200: as duas condições valem.",
+                      "Porque a suíte é o quarto maior."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_barras",
+                  "maior": 25,
+                  "registro": [
+                    {
+                      "certo": 25,
+                      "erros": [
+                        {
+                          "valor": 19,
+                          "fala": "19 é a metade da soma: assim os dois seriam iguais, e a diferença é 12."
+                        },
+                        {
+                          "valor": 26,
+                          "fala": "26 são as duas barras iguais juntas. Reparta e devolva o pedaço."
+                        },
+                        {
+                          "valor": 13,
+                          "fala": "13 é o menor. O maior tem o pedaço a mais."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "12 é só o pedaço da diferença."
+                        },
+                        {
+                          "valor": 50,
+                          "fala": "38 + 12 junta o pedaço à soma. O pedaço sai antes de repartir."
+                        },
+                        {
+                          "valor": 31,
+                          "fala": "19 + 12 conta o pedaço demais: a metade da soma já tem metade do pedaço."
+                        }
+                      ],
+                      "outro": "Tire o pedaço, reparta o que sobra e devolva o pedaço ao maior."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 19,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 26,
+                      "marca": "iguais"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 13,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 12,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 50,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 31,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "iguais"
+                    }
+                  ],
+                  "explanation": "O maior é 25: 25 + 13 = 38 e 25 − 13 = 12.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Metade para cada dá diferença 0, e a suíte paga R$ 200 a mais.",
+                      "É a mesma matemática da aula: tira os R$ 200, reparte o resto e devolve à suíte: R$ 900 e R$ 700.",
+                      "Faz sentido na vida, mas não responde: o combinado aqui é a diferença de R$ 200."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Perto da metade não basta: 850 e 750 somam 1.600, mas a diferença é só 100.",
+                      "O maior é 25: 25 + 13 = 38 e 25 − 13 = 12.",
+                      "O tamanho do quarto não entra na conta: quem decide são a soma e a diferença combinadas."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-25-conferir",
+      "plannedVideo": "Título: Conferir a solução: as duas turmas do cursinho\n\nFala integral e direção visual no roteiro 25-equacoes.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Dois pedidos, uma diferença",
+      "objective": "Achar dois números pela soma e pela diferença tirando o pedaço da diferença, repartindo e devolvendo o pedaço ao maior, escrever a situação como x + y = S e x − y = D, resolver somando as equações e reconhecer quando não existe resposta inteira (S e D de paridades diferentes) ou positiva (D maior que S).",
+      "intent": "explanation",
+      "blockKeys": ["video-25-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-25-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Testar valores ou somar as equações",
+      "objective": "Achar dois números pela soma e pela diferença tirando o pedaço da diferença, repartindo e devolvendo o pedaço ao maior, escrever a situação como x + y = S e x − y = D, resolver somando as equações e reconhecer quando não existe resposta inteira (S e D de paridades diferentes) ou positiva (D maior que S).",
+      "intent": "explanation",
+      "blockKeys": ["video-25-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-25-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Achar dois números pela soma e pela diferença tirando o pedaço da diferença, repartindo e devolvendo o pedaço ao maior, escrever a situação como x + y = S e x − y = D, resolver somando as equações e reconhecer quando não existe resposta inteira (S e D de paridades diferentes) ou positiva (D maior que S).",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Conferir a solução: as duas turmas do cursinho",
+      "objective": "Achar dois números pela soma e pela diferença tirando o pedaço da diferença, repartindo e devolvendo o pedaço ao maior, escrever a situação como x + y = S e x − y = D, resolver somando as equações e reconhecer quando não existe resposta inteira (S e D de paridades diferentes) ou positiva (D maior que S).",
+      "intent": "explanation",
+      "blockKeys": ["video-25-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-25-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-25-ideia-2",
+    "video-25-ideia-3",
+    "video-25-ideia-4",
+    "video-25-ideia-5"
+  ]
+}

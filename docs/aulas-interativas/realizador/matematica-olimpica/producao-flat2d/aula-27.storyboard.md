@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/27-coordenadas.roteiro.md). 
 
 ## Clipe video-27-ideia · O caminho pelas ruas e a linha reta
 
-Duração estimada: 123 s (pela fala, com as pausas) · Elenco: Helena, André, Zappy · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`
+Duração estimada: 122 s (pela fala, com as pausas) · Elenco: Helena, André, Zappy · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Duração estimada: 123 s (pela fala, com as pausas) · Elenco: Helena, André, 
 | 8 | “Três caminhos: somar os quadrados dos lados e achar a raiz; somar os dois lados; ou medir o perímetro da sala.” | detalhe | Na área Caminhos, três cartões: “Quadrados e raiz”, “Somar os lados”, “Perímetro da sala”. | só a voz da Helena | situação | mostrar os caminhos |
 | 9 | “Qual caminho dá o comprimento do cabo, e por quê?” | detalhe | A área Razão vazia, tracejada. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher |
 | 10 | “Os quadrados somam dezesseis, e quatro vezes quatro é dezesseis: quatro metros de cabo.” | detalhe | Na área Razão: “5,76 + 10,24 = 16 = 4 · 4: quatro metros”; o cartão “Somar os lados” ganha “caminho pelas paredes”. | Helena `apresentar` (satisfeita); André `repouso` | caminhos | justificar a escolha |
-| 11 | “Diga em voz alta a distância em linha reta de uma entrega em oito, quinze, pela soma dos quadrados.” | medio | Volta ao quadro de decisão completo, parado, com o triângulo do mapa ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 11 | “Identifique a distância em linha reta de uma entrega em oito, quinze, pela soma dos quadrados.” | medio | Volta ao quadro de decisão completo, parado, com o triângulo do mapa ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Voz do Zappy:** “Se pedalo cinco quadras e depois doze, a distância não é dezessete?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -50,7 +50,7 @@ Duração estimada: 99 s (pela fala, com as pausas) · Elenco: Helena, André, D
 
 ## Clipe video-27-conferir · Conferir a solução: quando a rua não cruza em ângulo reto
 
-Duração estimada: 98 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ Duração estimada: 98 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 4 | “A linha dois usou Pitágoras, que vale só no triângulo retângulo.” | detalhe | A linha 2 ganha contorno; no mapa, o canto entre a avenida e a rua ganha o arco “maior que 90°”, e a reta, a etiqueta “mais de 17”. | Helena `apresentar` (atencao); André `repouso`; Débora `pensar` | linhas 1, 3 e 4 | explicar sem julgar e nomear a condição |
 | 5 | “Com o canto reto, dá dezessete; com um canto mais aberto, a reta cresce; com um mais fechado, ela diminui.” | detalhe | Três triângulos lado a lado, com os mesmos lados 8 e 15: canto fechado, reto e aberto; a reta cresce da esquerda para a direita. | só a voz da Helena | linhas | mostrar o limite da conta |
 | 6 | “A Débora reescreveu a linha dois: a rua não cruza a avenida em ângulo reto; medir a reta no mapa, pela escala, ou usar outra relação dos triângulos.” | conjunto | Débora risca a linha 2 e escreve “Sem ângulo reto: medir a reta no mapa, pela escala.”; André confere da carteira. | Helena `apresentar` (satisfeita); André `sentado`; Débora `apontar-d` | quadro | reescrever com a condição |
-| 7 | “Diga em voz alta a condição para somar os quadrados dos lados e achar a distância.” | medio | A solução reescrita parada, com os três triângulos embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 7 | “Identifique a condição para somar os quadrados dos lados e achar a distância.” | medio | A solução reescrita parada, com os três triângulos embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução da Débora com a linha dois reescrita e o mapa com o canto aberto ao lado, parada, enquanto quem assiste diz a condição para somar os quadrados.
 

@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/03-porcentagem.roteiro.md). 
 
 ## Clipe video-3-ideia · Dez por cento de quê?
 
-Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor · Cenário: `quarto-do-dede-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`
+Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor · Cenário: `quarto-do-dede-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-3-ideia-1 · Passo a passo ou pela barra
 
-Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `clube-de-programacao` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-escola`, Debinha Inventor `debinha-inventor-escola`
+Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `clube-de-programacao` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-escola`, Debinha Inventor `debinha-inventor-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 2 | “O Dedé foi passo a passo: dez por cento de cinquenta são cinco, e a força foi para cinquenta e cinco; vinte por cento de cinquenta e cinco são onze, e ela caiu para quarenta e quatro.” | comparacao | Na metade esquerda, a folha de contas do Dedé, uma linha de cada vez: 50 + 5 = 55 e 55 − 11 = 44. | só a voz da Helena | notebook | mostrar a estratégia 1 |
 | 3 | “A Debinha usou a barra: uma coluna a mais no aumento e, depois, duas colunas da barra nova a menos.” | comparacao | Na metade direita, na mesma altura, a barra de força da Debinha: ganha uma coluna de 5, vira 55, é redividida em 10 colunas de 5,5 e perde duas. | só a voz da Helena | folha do Dedé | mostrar a estratégia 2 |
 | 4 | “Os dois chegaram a quarenta e quatro, porque cada passo pega uma porcentagem do que existe naquele momento.” | comparacao | O 44 acende ao mesmo tempo na folha e na barra. | só a voz da Helena | as duas estratégias | nomear a ideia |
-| 5 | “Dá para saber o fim sem refazer nada?” | comparacao | Nada se mexe. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
+| 5 | “E se a força começasse em cem, o dobro? Dá para saber o fim sem refazer nada?” | comparacao | Nada se mexe. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
 | 6 | “Dá.” | comparacao | A barra da Debinha se estica até o dobro, com as colunas dobrando junto; 88 aparece; na folha do Dedé, 100 + 10 = 110 e 110 − 22 = 88. | só a voz da Helena | barra de 50 | conferir |
 | 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 3; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Aumentar 20%”, “Nova base”, “Tirar 25%”. | Helena `apresentar` (curiosa) | palco | ponte |
 | 8 | “A barra toda é cem por cento, igual a oitocentos.” | conjunto | Visual do jogo: a barra inteira, 100% = 800, com as colunas de 10%, sem nenhuma coluna nova. | Helena `apontar-d` (atencao) | barra | apresentar o caso |
@@ -46,7 +46,7 @@ Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-3-conferir · Olho no raciocínio: desconto em cima de desconto
 
-Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `loja-de-esportes` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 67 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `loja-de-esportes` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 4 | “Não vai.” | detalhe | Uma barra de 100 perde uma coluna de 10 e vira 90; a barra de 90 se redivide em 10 colunas de 9 e perde uma. | só a voz da Helena | balão | explicar o engano |
 | 5 | “Então o tênis sai por oitenta e um.” | detalhe | O 81 aparece no fim da barra; as duas colunas tiradas, 10 e 9, ficam lado a lado, a de 9 um pouco mais curta. | só a voz da Helena | barra | mostrar o resultado |
 | 6 | “Porcentagens seguidas não se somam, porque cada uma tem a sua base.” | medio | O balão da Debinha some; ela faz cara de descoberta; Dedé confere a etiqueta. | Helena `apresentar` (satisfeita); Debinha `surpresa`; Dedé `repouso` | barra | nomear a ideia |
-| 7 | “Explique em voz alta, como se fosse para a Debinha, por que o segundo desconto foi de nove reais, e não de dez.” | medio | A cena parada na barra com as duas colunas tiradas. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 7 | “Como você explicaria à Debinha por que o segundo desconto foi de nove reais, e não de dez?” | medio | A cena parada na barra com as duas colunas tiradas. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
 
 **Voz da Debinha:** “Dez mais dez: vinte por cento de desconto, vinte reais a menos!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 

@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/42-inducao.roteiro.md). As �
 
 ## Clipe video-42-ideia · Camadas que fecham quadrados
 
-Duração estimada: 128 s (pela fala, com as pausas) · Elenco: Helena, André, Zappy · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
+Duração estimada: 127 s (pela fala, com as pausas) · Elenco: Helena, André, Zappy · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Duração estimada: 128 s (pela fala, com as pausas) · Elenco: Helena, André, 
 | 8 | “Três caminhos: base e passo, o primeiro cai e cada um derruba o próximo; olhar os cinco primeiros caindo e concluir; ou ver quanto tempo leva para todos caírem.” | detalhe | Na área Caminhos, três cartões: “Base e passo”, “Os 5 primeiros caíram”, “Quanto tempo leva”. | só a voz da Helena | situação | mostrar os caminhos |
 | 9 | “Qual caminho garante que o último cai?” | detalhe | Os três cartões parados; a área Razão vazia, tracejada. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | decidir |
 | 10 | “Base e passo.” | detalhe | Na área Razão: “base: o 1º cai; passo: cada um derruba o próximo”; um buraco largo aparece pontilhado no meio da fila, com o rótulo “aí o passo falharia”. | Helena `apresentar` (satisfeita); André `repouso` | caminhos | justificar a escolha |
-| 11 | “Diga em voz alta a base e o passo da soma dos ímpares, com as suas palavras.” | medio | Volta ao quadro de decisão completo, parado, com as camadas em L ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 11 | “Identifique a base e o passo da soma dos ímpares, com as suas palavras.” | medio | Volta ao quadro de decisão completo, parado, com as camadas em L ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Voz do Zappy:** “Testei até o lado mil e deu certo, então já está provado?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -50,7 +50,7 @@ Duração estimada: 105 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-42-conferir · Conferir a solução: a fórmula dos primos
 
-Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 4 | “Em n igual a quarenta e um, a conta dá quarenta e um ao quadrado: quarenta e um vezes quarenta e um, que não é primo.” | detalhe | Ao lado da linha 4: 41² − 41 + 41 = 41² = 41 · 41, com um X no “primo”; a linha 4 ganha contorno e o rótulo “exemplos, sem passo”. | Helena `apresentar` (atencao); André `repouso`; Débora `pensar` | linhas 1 a 3 | explicar sem julgar e nomear a condição |
 | 5 | “A Débora reescreveu a linha quatro: dá primo de n igual a um até quarenta; em quarenta e um, falha.” | conjunto | Débora risca a linha 4 e escreve “Primo de 1 a 40; em 41, falha.”; André confere. | Helena `apresentar` (satisfeita); André `repouso`; Débora `apontar-d` | planilha | reescrever com a condição |
 | 6 | “O limite: muitos casos servem para levantar uma suspeita, nunca para encerrar a questão.” | detalhe | Embaixo, “casos: suspeita; base e passo: prova”. | só a voz da Helena | linhas | nomear o limite |
-| 7 | “Diga em voz alta o que falta à linha quatro para virar prova, e por que aqui não dá para conseguir.” | medio | A solução reescrita parada, com a conta de n = 41 embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 7 | “Identifique o que falta à linha quatro para virar prova, e por que aqui não dá para conseguir.” | medio | A solução reescrita parada, com a conta de n = 41 embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução da Débora com a linha quatro reescrita e a conta de n igual a quarenta e um, parada, enquanto quem assiste diz o que falta para virar prova.
 

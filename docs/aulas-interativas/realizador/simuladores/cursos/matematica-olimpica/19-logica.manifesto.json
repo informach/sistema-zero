@@ -1,0 +1,259 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-19-logica",
+  "title": "Pistas, certezas e contraexemplos",
+  "blocks": [
+    {
+      "key": "video-19-ideia",
+      "plannedVideo": "Título: A etiqueta do lote\n\nFala integral e direção visual no roteiro 19-logica.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-19-ideia-1",
+      "plannedVideo": "Título: A volta da regra\n\nFala integral e direção visual no roteiro 19-logica.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: uma regra com todo vale para cada caso do grupo, sem exceção.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Comece pelo plano: toque na placa e leia a regra.",
+                "hints": [
+                  "Leia a regra: ela fala de todo círculo.",
+                  "O cartão é um círculo. O que a regra garante para ele?"
+                ],
+                "config": {
+                  "mechanic": "aula_con_pistas",
+                  "momento": 1,
+                  "regra": {
+                    "forma": "circulo",
+                    "pintura": "listrado"
+                  },
+                  "cartao": "circulo",
+                  "plano": ["Ler a regra", "Olhar o cartão", "Concluir"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "A regra fala de todo círculo, e o cartão é um círculo. A pintura dele é:",
+                    "opcoes": ["Certa pela regra", "Só um palpite"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma loja garante: toda compra acima de R$ 200 tem frete grátis. Sua compra deu R$ 250. O frete vai ser cobrado?",
+                    "metodos": [
+                      "Ligar para a loja e perguntar",
+                      "Dizer que não dá para saber",
+                      "Aplicar a regra: 250 passa de 200"
+                    ],
+                    "pergunta": "O que garante o frete grátis?",
+                    "razoes": [
+                      "A maioria das lojas dá frete grátis.",
+                      "A regra vale para toda compra acima de 200, e R$ 250 está nesse grupo.",
+                      "Quem tem frete grátis sempre gastou mais de 200."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_pistas",
+                  "falas": [
+                    "Comece pelo plano: toque na placa e leia a regra.",
+                    "A regra: todo círculo é listrado. Agora toque no cartão.",
+                    "O cartão é um círculo. Como ele é por dentro?",
+                    "Isso! Agora complete o registro: leve o desenho certo para a lacuna."
+                  ],
+                  "conclusao": {
+                    "certa": "listrado",
+                    "erros": [
+                      {
+                        "valor": "liso",
+                        "fala": "Liso contradiz a regra: ela vale para todo círculo, sem exceção."
+                      },
+                      {
+                        "valor": "nao",
+                        "fala": "Dá para saber, sim: o cartão é círculo, e a regra não deixa nenhum círculo de fora."
+                      }
+                    ]
+                  },
+                  "desenho": {
+                    "certa": "listrado",
+                    "erros": [
+                      {
+                        "valor": "liso",
+                        "fala": "Liso contradiz a regra: o cartão é círculo, e ela vale para todo círculo."
+                      }
+                    ]
+                  },
+                  "explanation": "Isso! A regra vale para todo círculo: esse cartão é listrado.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: a regra escrita já garante a resposta.",
+                      "Dá para saber: a regra fala de toda compra acima de 200, e 250 está nesse grupo.",
+                      "É a mesma matemática da aula: a regra vale para toda compra acima de 200. O frete é grátis."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Isso é costume, não garantia: sem a regra, a loja poderia cobrar o frete.",
+                      "Isso! A regra vale para todo círculo: esse cartão é listrado.",
+                      "Isso inverte a regra: uma promoção pode dar frete grátis numa compra de R$ 80."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Todo serviço urgente recebe etiqueta. Uma etiqueta prova urgência? Crie um caso que teste a volta da afirmação.",
+              "percursoRealizador": "3-19"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a volta de uma regra não vem junto com ela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Um cartão é liso. Precisa ser triângulo? Monte cartões e teste a regra.",
+                "hints": [
+                  "Monte cartões lisos de várias formas e veja a tabela.",
+                  "Leia o porquê de cada linha da tabela: o que a regra proíbe de verdade?"
+                ],
+                "config": {
+                  "mechanic": "aula_con_pistas",
+                  "momento": 2,
+                  "regra": {
+                    "forma": "triangulo",
+                    "pintura": "liso"
+                  },
+                  "respostaPorRazao": true,
+                  "plano": ["Montar cartões", "Conferir a regra", "Concluir"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "Agora a regra é: todo triângulo é liso. Um cartão liso precisa ser triângulo?",
+                    "opcoes": ["Precisa", "Não precisa"]
+                  },
+                  "situacao": {
+                    "contexto": "No condomínio, todo apartamento do bloco B tem vaga coberta. Um carro está numa vaga coberta. O dono precisa morar no bloco B?",
+                    "metodos": [
+                      "Ver se a regra proíbe vaga coberta em outro bloco",
+                      "Inverter: vaga coberta é do bloco B",
+                      "Perguntar ao porteiro de quem é o carro"
+                    ],
+                    "pergunta": "Por que dá para responder “não precisa”?",
+                    "razoes": [
+                      "A maioria das vagas cobertas é do bloco B.",
+                      "Se todo B tem vaga coberta, toda vaga coberta é do B.",
+                      "A regra não proíbe vaga coberta fora do bloco B."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_pistas",
+                  "falas": [
+                    "Um cartão é liso. Precisa ser triângulo? Monte cartões e teste a regra."
+                  ],
+                  "dica": "Teste outras formas lisas.",
+                  "explanation": "Não precisa! Um liso pode ser de outra forma e respeitar a regra.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: a regra só fala do bloco B e não proíbe vaga coberta nos outros. Não precisa.",
+                      "Isso troca a regra de lado: ela fala de quem mora no bloco B, não de toda vaga coberta.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o que a regra obriga."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "“A maioria” não é “todas”: uma vaga coberta do bloco A já basta para dizer não.",
+                      "Essa é a volta da regra, e ela não vem junto: a regra só fala de quem mora no B.",
+                      "Não precisa! Um liso pode ser de outra forma e respeitar a regra."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-19-conferir",
+      "plannedVideo": "Título: Conferir a solução: o domingo que paga mais\n\nFala integral e direção visual no roteiro 19-logica.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A etiqueta do lote",
+      "objective": "Tirar de uma regra com “todo” a conclusão que vale com certeza para um caso do grupo, escrever a regra como ∀x ∈ G, P(x) dizendo o significado de cada símbolo e decidir, com um contraexemplo que respeita a regra, que a volta dela não vale.",
+      "intent": "explanation",
+      "blockKeys": ["video-19-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-19-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "A volta da regra",
+      "objective": "Tirar de uma regra com “todo” a conclusão que vale com certeza para um caso do grupo, escrever a regra como ∀x ∈ G, P(x) dizendo o significado de cada símbolo e decidir, com um contraexemplo que respeita a regra, que a volta dela não vale.",
+      "intent": "explanation",
+      "blockKeys": ["video-19-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-19-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Tirar de uma regra com “todo” a conclusão que vale com certeza para um caso do grupo, escrever a regra como ∀x ∈ G, P(x) dizendo o significado de cada símbolo e decidir, com um contraexemplo que respeita a regra, que a volta dela não vale.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Conferir a solução: o domingo que paga mais",
+      "objective": "Tirar de uma regra com “todo” a conclusão que vale com certeza para um caso do grupo, escrever a regra como ∀x ∈ G, P(x) dizendo o significado de cada símbolo e decidir, com um contraexemplo que respeita a regra, que a volta dela não vale.",
+      "intent": "explanation",
+      "blockKeys": ["video-19-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-19-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-19-ideia-2",
+    "video-19-ideia-3",
+    "video-19-ideia-4",
+    "video-19-ideia-5"
+  ]
+}

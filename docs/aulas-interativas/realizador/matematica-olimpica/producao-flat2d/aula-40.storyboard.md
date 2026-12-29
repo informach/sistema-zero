@@ -19,7 +19,7 @@ Duração estimada: 111 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 7 | “Três caminhos: trocar x por menos um; trocar x por um, o número que aparece no divisor; ou calcular P de zero.” | detalhe | Na área Caminhos, três cartões: “x = −1”, “x = 1”, “P(0)”. | só a voz da Helena | situação | mostrar os caminhos |
 | 8 | “Qual caminho dá o resto, e por quê?” | detalhe | Os três cartões parados; a área Razão vazia, tracejada. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | decidir |
 | 9 | “Trocar x por menos um: ali x mais um vale zero, e a parcela com o quociente some.” | detalhe | Na área Razão: “x + 1 = 0 em x = −1”; embaixo, P(−1) = −1 + 1 + 5 = 5; o cartão “x = 1” ganha o rótulo “o divisor vale 2”. | Helena `apresentar` (satisfeita); André `repouso` | caminhos | justificar a escolha |
-| 10 | “Explique em voz alta por que o resto da divisão de qualquer polinômio por x menos dois é o valor dele em dois.” | medio | Volta ao quadro de decisão completo, parado, com a igualdade P(x) = (x − 2) · Q(x) + r ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 10 | “Explique do seu jeito por que o resto da divisão de qualquer polinômio por x menos dois é o valor dele em dois.” | medio | Volta ao quadro de decisão completo, parado, com a igualdade P(x) = (x − 2) · Q(x) + r ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão do divisor x mais um, com os três caminhos e a razão, parado, enquanto quem assiste explica o resto da divisão por x menos dois.
 
@@ -27,7 +27,7 @@ Duração estimada: 111 s (pela fala, com as pausas) · Elenco: Helena, André �
 
 ## Clipe video-40-ideia-1 · Trocar x ou dividir
 
-Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `mesa-de-estudo` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 100 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `mesa-de-estudo` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-40-conferir · Conferir a solução: duas fórmulas na planilha
 
-Duração estimada: 102 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
+Duração estimada: 100 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ Duração estimada: 102 s (pela fala, com as pausas) · Elenco: Helena, André, 
 | 5 | “Em n igual a zero, a antiga dá quatro e a nova dá seis.” | detalhe | Ao lado da linha 4, a tabela com n = 0: 4 e 6, com um X; embaixo, (n² + 4n + 6) − (7n + 4) = (n − 1)(n − 2); a linha 4 ganha contorno. | Helena `apresentar` (atencao); André `repouso`; Débora `pensar` | linhas 1 a 3 | explicar sem julgar e nomear a condição |
 | 6 | “O limite: duas fórmulas são a mesma quando dão o mesmo para todo n que interessa.” | detalhe | Embaixo, “iguais = o mesmo valor para todo n”. | só a voz da Helena | linhas | nomear o limite |
 | 7 | “A Débora reescreveu a linha quatro: as fórmulas coincidem em n igual a um e a dois, mas não em zero; não troco a antiga pela nova.” | conjunto | Débora risca a linha 4 e escreve “Coincidem em 1 e 2, não em 0: não troco.”; André confere de passagem. | Helena `apresentar` (satisfeita); André `repouso`; Débora `apontar-d` | planilha | reescrever com a condição |
-| 8 | “Diga em voz alta outro valor de n, sem ser o zero, que mostra a diferença entre as duas fórmulas.” | medio | A solução reescrita parada, com a tabela de n = 0, 1 e 2 embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 8 | “Identifique outro valor de n, sem ser o zero, que mostra a diferença entre as duas fórmulas.” | medio | A solução reescrita parada, com a tabela de n = 0, 1 e 2 embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Voz da Débora:** “Deu igual nos dois testes, então posso trocar a fórmula da planilha toda.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 

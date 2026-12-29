@@ -8,7 +8,7 @@
       "clipe": "video-1-ideia",
       "aula": 1,
       "titulo": "Uma regra para quaisquer cartas",
-      "duracaoEstimadaS": 148,
+      "duracaoEstimadaS": 146,
       "elenco": ["helena", "dede-visionario", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -252,7 +252,7 @@
       "clipe": "video-1-ideia-1",
       "aula": 1,
       "titulo": "A carta que aumenta um",
-      "duracaoEstimadaS": 94,
+      "duracaoEstimadaS": 95,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -431,7 +431,7 @@
       "clipe": "video-1-conferir",
       "aula": 1,
       "titulo": "Prova ou contraexemplo: o maior número par",
-      "duracaoEstimadaS": 92,
+      "duracaoEstimadaS": 89,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -605,7 +605,7 @@
       "clipe": "video-2-ideia",
       "aula": 2,
       "titulo": "O inteiro muda a cada passo",
-      "duracaoEstimadaS": 111,
+      "duracaoEstimadaS": 109,
       "elenco": ["helena", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -772,7 +772,7 @@
       "clipe": "video-2-ideia-1",
       "aula": 2,
       "titulo": "Duas rifas, uma proporção",
-      "duracaoEstimadaS": 96,
+      "duracaoEstimadaS": 99,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -940,7 +940,7 @@
       "clipe": "video-2-conferir",
       "aula": 2,
       "titulo": "Prova ou contraexemplo: o desconto que volta",
-      "duracaoEstimadaS": 96,
+      "duracaoEstimadaS": 94,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -1114,7 +1114,7 @@
       "clipe": "video-3-ideia",
       "aula": 3,
       "titulo": "O cronograma que se repete",
-      "duracaoEstimadaS": 111,
+      "duracaoEstimadaS": 109,
       "elenco": ["helena", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -1491,7 +1491,7 @@
       "clipe": "video-3-conferir",
       "aula": 3,
       "titulo": "Prova ou contraexemplo: o aniversário que anda um dia",
-      "duracaoEstimadaS": 97,
+      "duracaoEstimadaS": 94,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -1665,7 +1665,7 @@
       "clipe": "video-4-ideia",
       "aula": 4,
       "titulo": "A escala como razão",
-      "duracaoEstimadaS": 104,
+      "duracaoEstimadaS": 102,
       "elenco": ["helena", "debinha-visionario", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -1848,7 +1848,7 @@
       "clipe": "video-4-ideia-1",
       "aula": 4,
       "titulo": "Dois mapas, o mesmo segmento",
-      "duracaoEstimadaS": 96,
+      "duracaoEstimadaS": 100,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -1989,7 +1989,7 @@
           "ancora": "A escala é um para sete mil e quinhentos.",
           "alvo": "mapa-e-regua",
           "mecanismo": "aparecer",
-          "detalhe": "Visual do jogo: o mapa com o segmento e a escala 1 : 7500; a régua guardada ao lado."
+          "detalhe": "Visual do jogo: o mapa com a escala 1 : 7500 e uma referência de 6 cm acima do segmento, alinhada à esquerda, sem revelar a medida pedida."
         },
         {
           "ancora": "A escala é um para sete mil e quinhentos.",
@@ -2017,7 +2017,7 @@
       "clipe": "video-4-conferir",
       "aula": 4,
       "titulo": "Prova ou contraexemplo: a corrida que dobra",
-      "duracaoEstimadaS": 81,
+      "duracaoEstimadaS": 78,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -2191,7 +2191,7 @@
       "clipe": "video-5-ideia",
       "aula": 5,
       "titulo": "Os LEDs que piscam juntos",
-      "duracaoEstimadaS": 106,
+      "duracaoEstimadaS": 104,
       "elenco": ["helena", "dede-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -2526,7 +2526,7 @@
       "clipe": "video-5-conferir",
       "aula": 5,
       "titulo": "Prova ou contraexemplo: produto, MDC e MMC com três números",
-      "duracaoEstimadaS": 96,
+      "duracaoEstimadaS": 94,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -2700,7 +2700,7 @@
       "clipe": "video-6-ideia",
       "aula": 6,
       "titulo": "Os cristais dos dois baús",
-      "duracaoEstimadaS": 95,
+      "duracaoEstimadaS": 93,
       "elenco": ["helena", "dede-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -2838,7 +2838,7 @@
       "clipe": "video-6-ideia-1",
       "aula": 6,
       "titulo": "A raiz que não volta",
-      "duracaoEstimadaS": 116,
+      "duracaoEstimadaS": 117,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -3012,7 +3012,7 @@
       "clipe": "video-6-conferir",
       "aula": 6,
       "titulo": "Prova ou contraexemplo: o placar que não existe",
-      "duracaoEstimadaS": 101,
+      "duracaoEstimadaS": 99,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -3153,7 +3153,7 @@
       "clipe": "video-7-ideia",
       "aula": 7,
       "titulo": "Dois aplicativos, um empate",
-      "duracaoEstimadaS": 117,
+      "duracaoEstimadaS": 115,
       "elenco": ["helena", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -3292,7 +3292,7 @@
       "clipe": "video-7-ideia-1",
       "aula": 7,
       "titulo": "Onde a tabela termina",
-      "duracaoEstimadaS": 114,
+      "duracaoEstimadaS": 116,
       "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -3501,7 +3501,7 @@
       "clipe": "video-7-conferir",
       "aula": 7,
       "titulo": "Prova ou contraexemplo: a poupança que sempre ganha",
-      "duracaoEstimadaS": 102,
+      "duracaoEstimadaS": 99,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -3659,7 +3659,7 @@
       "clipe": "video-8-ideia",
       "aula": 8,
       "titulo": "A divisão que vira substituição",
-      "duracaoEstimadaS": 100,
+      "duracaoEstimadaS": 98,
       "elenco": ["helena", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -3971,7 +3971,7 @@
       "clipe": "video-8-conferir",
       "aula": 8,
       "titulo": "Prova ou contraexemplo: a curva que zera em dois pontos",
-      "duracaoEstimadaS": 113,
+      "duracaoEstimadaS": 110,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -4129,7 +4129,7 @@
       "clipe": "video-9-ideia",
       "aula": 9,
       "titulo": "Os jeitos de subir a escada",
-      "duracaoEstimadaS": 99,
+      "duracaoEstimadaS": 97,
       "elenco": ["helena", "dede-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -4266,7 +4266,7 @@
       "clipe": "video-9-ideia-1",
       "aula": 9,
       "titulo": "O peso de cada começo",
-      "duracaoEstimadaS": 118,
+      "duracaoEstimadaS": 119,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -4441,7 +4441,7 @@
       "clipe": "video-9-conferir",
       "aula": 9,
       "titulo": "Prova ou contraexemplo: um par a cada três",
-      "duracaoEstimadaS": 103,
+      "duracaoEstimadaS": 101,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -4582,7 +4582,7 @@
       "clipe": "video-10-ideia",
       "aula": 10,
       "titulo": "O painel de azulejos",
-      "duracaoEstimadaS": 101,
+      "duracaoEstimadaS": 99,
       "elenco": ["helena", "debinha-visionario", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -4757,7 +4757,7 @@
       "clipe": "video-10-ideia-1",
       "aula": 10,
       "titulo": "Duas provas para a pirâmide de latas",
-      "duracaoEstimadaS": 107,
+      "duracaoEstimadaS": 106,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -4931,7 +4931,7 @@
       "clipe": "video-10-conferir",
       "aula": 10,
       "titulo": "Prova ou contraexemplo: o passo sem a base",
-      "duracaoEstimadaS": 100,
+      "duracaoEstimadaS": 97,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -5089,7 +5089,7 @@
       "clipe": "video-11-ideia",
       "aula": 11,
       "titulo": "Dois avisos iguais em seis ganchos",
-      "duracaoEstimadaS": 98,
+      "duracaoEstimadaS": 96,
       "elenco": ["helena", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -5244,7 +5244,7 @@
       "clipe": "video-11-ideia-1",
       "aula": 11,
       "titulo": "Sessões iguais, matérias com nome",
-      "duracaoEstimadaS": 104,
+      "duracaoEstimadaS": 103,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -5391,7 +5391,7 @@
       "clipe": "video-11-conferir",
       "aula": 11,
       "titulo": "Prova ou contraexemplo: cada amigo com pelo menos uma",
-      "duracaoEstimadaS": 104,
+      "duracaoEstimadaS": 101,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -5543,7 +5543,7 @@
       "clipe": "video-12-ideia",
       "aula": 12,
       "titulo": "O moletom da formatura, linha por linha",
-      "duracaoEstimadaS": 94,
+      "duracaoEstimadaS": 92,
       "elenco": ["helena", "dede-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -5691,7 +5691,7 @@
       "clipe": "video-12-ideia-1",
       "aula": 12,
       "titulo": "Monitorias: somar linhas ou tirar o que falta",
-      "duracaoEstimadaS": 85,
+      "duracaoEstimadaS": 84,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -5837,7 +5837,7 @@
       "clipe": "video-12-conferir",
       "aula": 12,
       "titulo": "Prova ou contraexemplo: a primeira casa nunca muda",
-      "duracaoEstimadaS": 83,
+      "duracaoEstimadaS": 81,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -5989,7 +5989,7 @@
       "clipe": "video-13-ideia",
       "aula": 13,
       "titulo": "Camisetas de quatro tamanhos",
-      "duracaoEstimadaS": 111,
+      "duracaoEstimadaS": 109,
       "elenco": ["helena", "debinha-visionario", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -6314,7 +6314,7 @@
       "clipe": "video-13-conferir",
       "aula": 13,
       "titulo": "Prova ou contraexemplo: duplas que somam doze",
-      "duracaoEstimadaS": 84,
+      "duracaoEstimadaS": 81,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -6466,7 +6466,7 @@
       "clipe": "video-14-ideia",
       "aula": 14,
       "titulo": "O tablado de oito lados",
-      "duracaoEstimadaS": 108,
+      "duracaoEstimadaS": 106,
       "elenco": ["helena", "dede-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -6620,7 +6620,7 @@
       "clipe": "video-14-ideia-1",
       "aula": 14,
       "titulo": "Um lado a mais",
-      "duracaoEstimadaS": 85,
+      "duracaoEstimadaS": 86,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -6766,7 +6766,7 @@
       "clipe": "video-14-conferir",
       "aula": 14,
       "titulo": "Prova ou contraexemplo: todo polígono regular ladrilha?",
-      "duracaoEstimadaS": 91,
+      "duracaoEstimadaS": 88,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -6918,7 +6918,7 @@
       "clipe": "video-15-ideia",
       "aula": 15,
       "titulo": "A imagem do projetor na parede",
-      "duracaoEstimadaS": 111,
+      "duracaoEstimadaS": 109,
       "elenco": ["helena", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -7073,7 +7073,7 @@
       "clipe": "video-15-ideia-1",
       "aula": 15,
       "titulo": "A vela da maquete: medir de novo ou usar a razão",
-      "duracaoEstimadaS": 100,
+      "duracaoEstimadaS": 99,
       "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -7267,7 +7267,7 @@
       "clipe": "video-15-conferir",
       "aula": 15,
       "titulo": "Prova ou contraexemplo: perímetro dobrado, área vezes quatro",
-      "duracaoEstimadaS": 81,
+      "duracaoEstimadaS": 78,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -7419,7 +7419,7 @@
       "clipe": "video-16-ideia",
       "aula": 16,
       "titulo": "O mastro da rádio",
-      "duracaoEstimadaS": 118,
+      "duracaoEstimadaS": 116,
       "elenco": ["helena", "debinha-visionario", "dede-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -7772,7 +7772,7 @@
       "clipe": "video-16-conferir",
       "aula": 16,
       "titulo": "Prova ou contraexemplo: o terceiro lado do suporte",
-      "duracaoEstimadaS": 92,
+      "duracaoEstimadaS": 90,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -7932,7 +7932,7 @@
       "clipe": "video-17-ideia",
       "aula": 17,
       "titulo": "A corrida em linha reta",
-      "duracaoEstimadaS": 95,
+      "duracaoEstimadaS": 93,
       "elenco": ["helena", "debinha-visionario", "dede-visionario", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -8265,7 +8265,7 @@
       "clipe": "video-17-conferir",
       "aula": 17,
       "titulo": "Prova ou contraexemplo: a caixa de som no meio",
-      "duracaoEstimadaS": 111,
+      "duracaoEstimadaS": 109,
       "elenco": ["helena", "debinha-visionario", "dede-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -8453,7 +8453,7 @@
       "clipe": "video-18-ideia",
       "aula": 18,
       "titulo": "Três pirâmides num prisma",
-      "duracaoEstimadaS": 116,
+      "duracaoEstimadaS": 114,
       "elenco": ["helena", "debinha-visionario", "dede-visionario", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -8669,7 +8669,7 @@
       "clipe": "video-18-ideia-1",
       "aula": 18,
       "titulo": "Recalcular ou usar a proporção",
-      "duracaoEstimadaS": 92,
+      "duracaoEstimadaS": 93,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -8809,7 +8809,7 @@
       "clipe": "video-18-conferir",
       "aula": 18,
       "titulo": "Prova ou contraexemplo: o pote com o dobro da largura",
-      "duracaoEstimadaS": 97,
+      "duracaoEstimadaS": 94,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -8986,7 +8986,7 @@
       "clipe": "video-19-ideia",
       "aula": 19,
       "titulo": "A inclinação das rampas",
-      "duracaoEstimadaS": 118,
+      "duracaoEstimadaS": 116,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -9327,7 +9327,7 @@
       "clipe": "video-19-conferir",
       "aula": 19,
       "titulo": "Prova ou contraexemplo: o seno pelo maior lado",
-      "duracaoEstimadaS": 95,
+      "duracaoEstimadaS": 92,
       "elenco": ["helena", "debinha-visionario", "dede-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -9487,7 +9487,7 @@
       "clipe": "video-20-ideia",
       "aula": 20,
       "titulo": "Dois chutes no simulado",
-      "duracaoEstimadaS": 103,
+      "duracaoEstimadaS": 101,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -9823,7 +9823,7 @@
       "clipe": "video-20-conferir",
       "aula": 20,
       "titulo": "Prova ou contraexemplo: o quarto da viagem",
-      "duracaoEstimadaS": 90,
+      "duracaoEstimadaS": 88,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -9959,7 +9959,7 @@
       "clipe": "video-21-ideia",
       "aula": 21,
       "titulo": "O regulamento da feira de ciências",
-      "duracaoEstimadaS": 91,
+      "duracaoEstimadaS": 88,
       "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -10281,7 +10281,7 @@
       "clipe": "video-21-conferir",
       "aula": 21,
       "titulo": "Prova ou contraexemplo: o livro da biblioteca",
-      "duracaoEstimadaS": 84,
+      "duracaoEstimadaS": 81,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -10434,7 +10434,7 @@
       "clipe": "video-22-ideia",
       "aula": 22,
       "titulo": "O saldo que nunca zera",
-      "duracaoEstimadaS": 108,
+      "duracaoEstimadaS": 106,
       "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -10767,7 +10767,7 @@
       "clipe": "video-22-conferir",
       "aula": 22,
       "titulo": "Prova ou contraexemplo: a arte que muda de formato",
-      "duracaoEstimadaS": 91,
+      "duracaoEstimadaS": 88,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -10920,7 +10920,7 @@
       "clipe": "video-23-ideia",
       "aula": 23,
       "titulo": "A planilha que a banca confere",
-      "duracaoEstimadaS": 107,
+      "duracaoEstimadaS": 105,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -11237,7 +11237,7 @@
       "clipe": "video-23-conferir",
       "aula": 23,
       "titulo": "Prova ou contraexemplo: dois ímpares quaisquer",
-      "duracaoEstimadaS": 82,
+      "duracaoEstimadaS": 79,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -11390,7 +11390,7 @@
       "clipe": "video-24-ideia",
       "aula": 24,
       "titulo": "A regra dos pontos do jogo",
-      "duracaoEstimadaS": 119,
+      "duracaoEstimadaS": 116,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -11594,7 +11594,7 @@
       "clipe": "video-24-aplicar",
       "aula": 24,
       "titulo": "Um passo de cada vez ou dobrando",
-      "duracaoEstimadaS": 105,
+      "duracaoEstimadaS": 109,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -11621,7 +11621,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Aqui f de um é treze, e o alvo é f de cinco.",
+          "ancora": "A função transforma uma soma na soma das saídas.",
           "plano": "conjunto",
           "alvo": "tabela-do-jogo"
         }
@@ -11709,13 +11709,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Aqui f de um é treze, e o alvo é f de cinco.",
+          "ancora": "A função transforma uma soma na soma das saídas.",
           "alvo": "tabela-do-jogo",
           "mecanismo": "aparecer",
           "detalhe": "Visual do jogo: a tabela de n = 0 a 5 só com f(1) = 13 e f(5) = ? marcado como alvo; os cartões de entrada 0 a 4 embaixo."
         },
         {
-          "ancora": "Aqui f de um é treze, e o alvo é f de cinco.",
+          "ancora": "A função transforma uma soma na soma das saídas.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
@@ -11740,7 +11740,7 @@
       "clipe": "video-25-ideia",
       "aula": 25,
       "titulo": "O drone e o teto de segurança",
-      "duracaoEstimadaS": 110,
+      "duracaoEstimadaS": 108,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -12067,7 +12067,7 @@
       "clipe": "video-26-ideia",
       "aula": 26,
       "titulo": "Quantas pirâmides enchem o prisma",
-      "duracaoEstimadaS": 118,
+      "duracaoEstimadaS": 116,
       "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -12383,7 +12383,7 @@
       "clipe": "video-27-ideia",
       "aula": 27,
       "titulo": "Duas baterias e um controle",
-      "duracaoEstimadaS": 83,
+      "duracaoEstimadaS": 81,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -12553,7 +12553,7 @@
       "clipe": "video-27-aplicar",
       "aula": 27,
       "titulo": "A pista que tem um símbolo só",
-      "duracaoEstimadaS": 98,
+      "duracaoEstimadaS": 99,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -12705,7 +12705,7 @@
       "clipe": "video-28-ideia",
       "aula": 28,
       "titulo": "O tempo típico do aplicativo",
-      "duracaoEstimadaS": 108,
+      "duracaoEstimadaS": 106,
       "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -12874,7 +12874,7 @@
       "clipe": "video-28-aplicar",
       "aula": 28,
       "titulo": "O vídeo que viralizou",
-      "duracaoEstimadaS": 85,
+      "duracaoEstimadaS": 86,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -13020,7 +13020,7 @@
       "clipe": "video-29-ideia",
       "aula": 29,
       "titulo": "As rifas da formatura",
-      "duracaoEstimadaS": 101,
+      "duracaoEstimadaS": 99,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -13330,7 +13330,7 @@
       "clipe": "video-30-ideia",
       "aula": 30,
       "titulo": "A lista que não fechava com a soma",
-      "duracaoEstimadaS": 108,
+      "duracaoEstimadaS": 106,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -13517,7 +13517,7 @@
       "clipe": "video-30-aplicar",
       "aula": 30,
       "titulo": "Dois jeitos de contar o simulado",
-      "duracaoEstimadaS": 104,
+      "duracaoEstimadaS": 105,
       "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -13712,7 +13712,7 @@
       "clipe": "video-31-ideia",
       "aula": 31,
       "titulo": "O lanche da festa do grêmio",
-      "duracaoEstimadaS": 106,
+      "duracaoEstimadaS": 104,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -14023,7 +14023,7 @@
       "clipe": "video-32-ideia",
       "aula": 32,
       "titulo": "A pontuação do jogo do Dedé",
-      "duracaoEstimadaS": 95,
+      "duracaoEstimadaS": 93,
       "elenco": ["helena", "dede-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -14300,7 +14300,7 @@
       "clipe": "video-33-ideia",
       "aula": 33,
       "titulo": "Bolas iguais em caixas da robótica",
-      "duracaoEstimadaS": 112,
+      "duracaoEstimadaS": 110,
       "elenco": ["helena", "dede-visionario", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -14617,7 +14617,7 @@
       "clipe": "video-34-ideia",
       "aula": 34,
       "titulo": "O painel de azulejos da Debinha",
-      "duracaoEstimadaS": 102,
+      "duracaoEstimadaS": 100,
       "elenco": ["helena", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -14749,7 +14749,7 @@
       "clipe": "video-34-aplicar",
       "aula": 34,
       "titulo": "A calculadora ou os quadrados vizinhos",
-      "duracaoEstimadaS": 74,
+      "duracaoEstimadaS": 75,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -14912,7 +14912,7 @@
       "clipe": "video-35-ideia",
       "aula": 35,
       "titulo": "As vans da viagem de formatura",
-      "duracaoEstimadaS": 88,
+      "duracaoEstimadaS": 86,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -15216,7 +15216,7 @@
       "clipe": "video-36-ideia",
       "aula": 36,
       "titulo": "Número vezes unidade",
-      "duracaoEstimadaS": 117,
+      "duracaoEstimadaS": 115,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -15536,7 +15536,7 @@
       "clipe": "video-37-ideia",
       "aula": 37,
       "titulo": "Semanas inteiras não mudam o dia",
-      "duracaoEstimadaS": 120,
+      "duracaoEstimadaS": 118,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -15698,7 +15698,7 @@
       "clipe": "video-37-aplicar",
       "aula": 37,
       "titulo": "A linha do tempo ou os minutos do dia",
-      "duracaoEstimadaS": 111,
+      "duracaoEstimadaS": 112,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -15838,7 +15838,7 @@
       "clipe": "video-38-ideia",
       "aula": 38,
       "titulo": "Um canteiro bom não prova nada",
-      "duracaoEstimadaS": 115,
+      "duracaoEstimadaS": 113,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -16007,7 +16007,7 @@
       "clipe": "video-38-aplicar",
       "aula": 38,
       "titulo": "Testar tudo ou parar na raiz",
-      "duracaoEstimadaS": 95,
+      "duracaoEstimadaS": 94,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -16147,7 +16147,7 @@
       "clipe": "video-39-ideia",
       "aula": 39,
       "titulo": "A troca muda a escrita, não o número",
-      "duracaoEstimadaS": 118,
+      "duracaoEstimadaS": 116,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -16304,7 +16304,7 @@
       "clipe": "video-39-aplicar",
       "aula": 39,
       "titulo": "Trocar em cadeia ou andar os dois juntos",
-      "duracaoEstimadaS": 103,
+      "duracaoEstimadaS": 102,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -16444,7 +16444,7 @@
       "clipe": "video-40-ideia",
       "aula": 40,
       "titulo": "As áreas que faltaram",
-      "duracaoEstimadaS": 120,
+      "duracaoEstimadaS": 118,
       "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -16773,7 +16773,7 @@
       "clipe": "video-41-ideia",
       "aula": 41,
       "titulo": "Um resto só",
-      "duracaoEstimadaS": 104,
+      "duracaoEstimadaS": 101,
       "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -16945,7 +16945,7 @@
       "clipe": "video-41-aplicar",
       "aula": 41,
       "titulo": "Os grupos ou só o que sobra",
-      "duracaoEstimadaS": 118,
+      "duracaoEstimadaS": 119,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",
@@ -17122,7 +17122,7 @@
       "clipe": "video-42-ideia",
       "aula": 42,
       "titulo": "A soma antes do primeiro número",
-      "duracaoEstimadaS": 122,
+      "duracaoEstimadaS": 120,
       "elenco": ["helena", "dede-visionario", "debinha-visionario"],
       "figurino": {
         "helena": "helena-aula",

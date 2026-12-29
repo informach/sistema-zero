@@ -27,7 +27,7 @@ Duração estimada: 80 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-inventor`, `dede-inventor`, `zappy`; cenário `bancada-lojas`; objetos `notebook`, `pagina-loja-a`, `pagina-loja-b`, `pacote-adesivos`, `etiqueta-unidade`, `grade-sessenta`, `linha-frete`, `selo-entrega`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-inventor-fundamentos-a03-p02 · Quanto falta e em quanto tempo?
-Duração estimada: 94 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Inventor · Cenário: bancada com a barra da meta e a linha do tempo das semanas
+Duração estimada: 100 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Inventor · Cenário: bancada com a barra da meta e a linha do tempo das semanas
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -42,11 +42,12 @@ Duração estimada: 94 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 | 9 | “esperar uma sexta semana ou reforçar dois aportes” | comparação | Duas linhas de hipótese embaixo da barra: uma ganha a sexta semana, a outra ganha dois blocos de 5 nas semanas quatro e cinco. | Helena `contar-dedos` até dois | barra | comparar hipóteses |
 | 10 | “Agora a meta do clube” | comparação | Uma barra nova de 210 com o trecho de 60 preenchido e a linha de cinco semanas; a terceira semana marcada com 10, as outras com 30, sem saldos. | Helena sai do quadro | linhas de Dedé, pequenas no canto | nova situação |
 | 11 | “No fim da quinta semana, a meta fecha?” | comparação | A linha das semanas sem saldos e o fim da barra pontilhado. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+| 12 | “Compare os pedidos de adesivos com a entrega.” | médio | Na bancada, mostrar os dois pacotes e os espaços dos três totais. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução. | Helena `apresentar` | quadro | passar a vez |
 
 **Voz do Dedé:** “Valeu a pena, o presente do meu amigo vinha primeiro.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** A barra de 210 com os 60 iniciais e a linha de cinco semanas sem saldos; o fim da barra pontilhado.
+**Último quadro:** O primeiro pedido da atividade com os dois pacotes e os espaços dos três totais, sem resposta marcada.
 
-**Acervo usado:** elenco `helena`, `dede-inventor`; cenário `linha-meta`; objetos `fone`, `barra-meta`, `bloco-quinze`, `linha-semanas`, `bloco-cinco`, `presente-amigo`, `dois-ajustes`, `barra-meta-clube`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `dede-inventor`; cenário `linha-meta`; objetos `primeiro-desafio-03`, `fone`, `barra-meta`, `bloco-quinze`, `linha-semanas`, `bloco-cinco`, `presente-amigo`, `dois-ajustes`, `barra-meta-clube`. O que ainda falta desenhar está no [README](README.md).

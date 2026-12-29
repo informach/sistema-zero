@@ -1,0 +1,310 @@
+{
+  "versao": 1,
+  "cenario": "aberta-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-arquiteto",
+      "x": 1576,
+      "y": 394,
+      "escala": 0.65
+    },
+    {
+      "id": "debinha-arquiteto",
+      "x": 1801,
+      "y": 438,
+      "escala": 0.62
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aberta-13-1-00",
+      "id": "aberta-13-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A escola conseguiu alguns notebooks para emprestar",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "No oitavo A, 10 de 40 estudantes não têm computador em casa;",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-13-1-01",
+      "id": "aberta-13-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "No oitavo A, 10 de 40 estudantes não têm computador em casa;",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na feira, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-13-1-02",
+      "id": "aberta-13-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "no oitavo B, 9 de 20.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Pelo número de pessoas, o A parece precisar mais: 10 contra 9.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-13-1-03",
+      "id": "aberta-13-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Pelo número de pessoas, o A parece precisar mais: 10 contra 9.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Dentro do A, 10 em 40 é um em cada quatro, 25%.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-13-1-04",
+      "id": "aberta-13-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Dentro do A, 10 em 40 é um em cada quatro, 25%.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Dentro do B, 9 em 20 é quase metade, 45%.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-13-1-05",
+      "id": "aberta-13-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Dentro do B, 9 em 20 é quase metade, 45%.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Em número de pessoas, qual turma tem mais estudantes sem computador?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-13-1-06",
+      "id": "aberta-13-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Em número de pessoas, qual turma tem mais estudantes sem computador?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O oitavo A, com 10.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-13-1-07",
+      "id": "aberta-13-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O oitavo A, com 10.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Se a pergunta é onde a falta pesa mais,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-13-1-08",
+      "id": "aberta-13-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Se a pergunta é onde a falta pesa mais,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "No B, falta computador para uma parcela maior.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-13-1-09",
+      "id": "aberta-13-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "No B, falta computador para uma parcela maior.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na feira, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-13-1-10",
+      "id": "aberta-13-1-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na feira, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aberta-13-1-01",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "No oitavo A, 10 de 40 estudantes não têm computador em casa;",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na feira, você vai",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto",
+            "debinha-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Na feira, você vai",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Em número de pessoas, qual turma tem mais estudantes sem computador? Aponte.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Se a pergunta é onde a falta pesa mais, que número você usaria? E quem ficaria para depois olhando só o total?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Número ou proporção?",
+      "ilustracao": "aberta-13-1-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

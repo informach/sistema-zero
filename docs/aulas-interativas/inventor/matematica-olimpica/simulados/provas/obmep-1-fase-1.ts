@@ -70,7 +70,7 @@ export const OBMEP_1_FASE_1: ProvaDoInventor = {
     },
     {
       tema: 'Números negativos no termômetro',
-      aula: 21,
+      aula: 8,
       treino: { nivel: 'basico', jogo: 3, caso: 'mo.inventor.medidas-unidades.basic.1' },
       enunciado:
         'De manhã o termômetro marcava −3 °C. À tarde a temperatura subiu 8 graus e, à noite, caiu 6 graus. Que temperatura marcava à noite?',
@@ -166,7 +166,7 @@ export const OBMEP_1_FASE_1: ProvaDoInventor = {
     },
     {
       tema: 'Ciclos do calendário',
-      aula: 31,
+      aula: 9,
       treino: { nivel: 'basico', jogo: 10, caso: 'mo.inventor.calendario.basic.1' },
       enunciado: 'Hoje é segunda-feira. Que dia da semana será daqui a 100 dias?',
       figura: {
@@ -266,7 +266,7 @@ export const OBMEP_1_FASE_1: ProvaDoInventor = {
     },
     {
       tema: 'Trocar para comparar',
-      aula: 8,
+      aula: 19,
       treino: { nivel: 'basico', jogo: 12, caso: 'mo.inventor.equacao.basic.4' },
       enunciado:
         'Duas maçãs pesam o mesmo que três laranjas. Uma maçã e uma laranja juntas pesam 250 g. Quanto pesa uma maçã?',
@@ -458,7 +458,7 @@ export const OBMEP_1_FASE_1: ProvaDoInventor = {
     },
     {
       tema: 'Contar organizando',
-      aula: 7,
+      aula: 14,
       treino: { nivel: 'basico', jogo: 5, caso: 'mo.inventor.contagem.basic.4' },
       enunciado: 'Quantos números de três algarismos têm a soma dos algarismos igual a 5?',
       figura: {

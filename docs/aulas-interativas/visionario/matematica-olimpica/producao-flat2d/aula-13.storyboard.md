@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/13-gavetas.roteiro.md). As �
 
 ## Clipe video-13-ideia · Camisetas de quatro tamanhos
 
-Duração estimada: 111 s (pela fala, com as pausas) · Elenco: Helena, Debinha Visionário, Zappy · Cenário: `mural-do-gremio-visionario` · Figurino: Helena `helena-aula`, Debinha Visionário `debinha-visionario`
+Duração estimada: 109 s (pela fala, com as pausas) · Elenco: Helena, Debinha Visionário, Zappy · Cenário: `mural-do-gremio-visionario` · Figurino: Helena `helena-aula`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Duração estimada: 80 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vis
 
 ## Clipe video-13-conferir · Prova ou contraexemplo: duplas que somam doze
 
-Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

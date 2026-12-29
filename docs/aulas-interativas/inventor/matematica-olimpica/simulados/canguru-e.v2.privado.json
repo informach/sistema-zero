@@ -9,8 +9,8 @@
     {
       "numero": 1,
       "tema": "Frações na reta numérica",
-      "aula": 21,
-      "jogo": 3,
+      "aula": 2,
+      "jogo": 1,
       "treino": {
         "nivel": "basico",
         "jogo": 3,
@@ -114,8 +114,8 @@
     {
       "numero": 8,
       "tema": "Ler um gráfico de colunas com escala",
-      "aula": 1,
-      "jogo": 5,
+      "aula": 20,
+      "jogo": 23,
       "treino": {
         "nivel": "basico",
         "jogo": 23,
@@ -129,8 +129,8 @@
     {
       "numero": 9,
       "tema": "Área por decomposição",
-      "aula": 26,
-      "jogo": 18,
+      "aula": 12,
+      "jogo": 17,
       "treino": {
         "nivel": "basico",
         "jogo": 17,
@@ -294,7 +294,7 @@
     {
       "numero": 20,
       "tema": "Descobrir a regra da máquina e voltar",
-      "aula": 27,
+      "aula": 28,
       "jogo": 13,
       "treino": {
         "nivel": "intermediario",
@@ -339,8 +339,8 @@
     {
       "numero": 23,
       "tema": "A menor diferença com cartões",
-      "aula": 7,
-      "jogo": 6,
+      "aula": 1,
+      "jogo": 5,
       "treino": {
         "nivel": "basico",
         "jogo": 6,

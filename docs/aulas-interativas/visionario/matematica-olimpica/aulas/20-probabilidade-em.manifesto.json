@@ -39,7 +39,7 @@
                   "plano": ["Todos os casos", "Tirar sem cara", "A chance"],
                   "tema": "#b5470a",
                   "previsao": {
-                    "pergunta": "Ao menos uma cara em 2 moedas: a chance passa de 1/2?",
+                    "pergunta": "Lançando duas moedas justas de forma independente, a chance de sair pelo menos uma cara passa de 1/2?",
                     "opcoes": ["Passa", "Não passa"]
                   },
                   "fronteira": {

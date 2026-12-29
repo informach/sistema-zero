@@ -6,7 +6,7 @@
   "praticarDepoisDaParte": 2,
   "partes": [
     {
-      "voz": "[engaging, energetic, conversational voice] A rádio do intervalo trocou a escolha do grêmio por uma playlist automática, num computador sempre ligado, e isso mudou duas coisas. Uma é a energia: o computador gasta 50 watts. Energia é potência vezes tempo, então em 24 horas são 1.200 watts-hora, e o intervalo dura só duas. [curious] A outra é quem escolhe: a playlist toca as mais tocadas do país, e as bandas da escola, que o grêmio punha no ar, sumiram sem ninguém decidir. Uma mudança técnica mexe no ambiente e na cultura ao mesmo tempo. [interested, animated voice] Ligado só nas duas horas do intervalo, quantos watts-hora ele gasta? Diga em voz alta. [short pause] [pleased, lively voice] 100 watts-hora. [thoughtful] Por que uma playlist automática pode calar as bandas da escola sem ninguém querer? E quem deveria opinar? [short pause] [pleased, lively voice] O ranking nacional deixa artistas locais de fora. A turma e as bandas podem propor e testar um horário para produções da escola. [upbeat, encouraging voice] Com essa ideia, você vai programar o painel de avisos da feira.",
+      "voz": "[engaging, energetic, conversational voice] A rádio do intervalo trocou a escolha do grêmio por uma playlist automática, num computador sempre ligado, e isso mudou duas coisas. Uma é a energia: o computador gasta 50 watts. Energia é potência vezes tempo, então em 24 horas são mil e duzentos watts-hora, e o intervalo dura só duas. [curious] A outra é quem escolhe: a playlist toca as mais tocadas do país, e as bandas da escola, que o grêmio punha no ar, sumiram sem ninguém decidir. Uma mudança técnica mexe no ambiente e na cultura ao mesmo tempo. [interested, animated voice] Ligado só nas duas horas do intervalo, quantos watts-hora ele gasta? Diga em voz alta. [short pause] [pleased, lively voice] 100 watts-hora. [thoughtful] Por que uma playlist automática pode calar as bandas da escola sem ninguém querer? E quem deveria opinar? [short pause] [pleased, lively voice] O ranking nacional deixa artistas locais de fora. A turma e as bandas podem propor e testar um horário para produções da escola. [upbeat, encouraging voice] Com essa ideia, você vai programar o painel de avisos da feira.",
       "cena": {
         "clipe": "computacao-arquiteto-a14-p01",
         "aula": 14,
@@ -35,7 +35,7 @@
             "alvo": "potencia-cinquenta"
           },
           {
-            "ancora": "em 24 horas são 1.200 watts-hora,",
+            "ancora": "em 24 horas são mil e duzentos watts-hora,",
             "plano": "detalhe",
             "alvo": "barra-de-24-horas"
           },
@@ -108,13 +108,13 @@
             "expressao": "atencao"
           },
           {
-            "ancora": "em 24 horas são 1.200 watts-hora,",
+            "ancora": "em 24 horas são mil e duzentos watts-hora,",
             "alvo": "barra-de-24-horas",
             "mecanismo": "barra-em-escala-fixa",
             "detalhe": "No painel de estado, uma barra em escala fixa de um dia inteiro se enche de hora em hora até 1.200 Wh; um pequeno trecho do intervalo fica marcado nela"
           },
           {
-            "ancora": "em 24 horas são 1.200 watts-hora,",
+            "ancora": "em 24 horas são mil e duzentos watts-hora,",
             "alvo": "helena",
             "pose": "apresentar",
             "expressao": "atencao"

@@ -81,13 +81,27 @@ encolhiam até o texto. A prova `ferramenta-original-browser.mjs` reprova contro
 ## A moldura dos editores (17/12/2026, Pensa do Família, lote D)
 
 `lib/criar.ts` é a fonte única do nome, da cor, da coleção (`colecao`: Meus planos, Meus desenhos,
-Meus modelos, Meus jogos) e da ação principal (`acao`: "Montar plano de jogo", "Ver desenho", "Ver
+Meus modelos, Meus jogos, Minhas músicas, Meus arquivos) e da ação principal (`acao`: "Montar plano de jogo", "Ver desenho", "Ver
 modelo", "Testar jogo") de cada ferramenta. Os cartões do Criar e a moldura leem daqui:
 `molduraDoEditor(ferramenta)` monta os dados do `EditorFrameInfo` (`@sistemazero/ui/editor-frame`)
-com as quatro ferramentas e a descrição curta de cada uma. As páginas `(app)/{pensa,pinta,molda,
+com as seis ferramentas e a descrição curta de cada uma. As páginas `(app)/{pensa,pinta,molda,
 estudio}/page.tsx` passam `frame={molduraDoEditor('<ferramenta>')}` ao client do member-shell. A cor
 da moldura vem dos papéis `--sz-familia-*` (marinho, linha, ação) que o `system-familia.css` já
 declara: o `globals.css` não precisou de token novo. Detalhes no CLAUDE.md do ui.
+
+## O Sonora e o Meu Computador em Criar (29/12/2026)
+
+- São seis ferramentas em `FERRAMENTAS`. `COM_CRIACOES` são as cinco com criações na conta (contagem, Recentes e filtro); os arquivos do
+  Meu Computador ficam só no aparelho, e o cartão diz isso.
+- `DA_ASSINATURA` são Pensa, Pinta, Molda e Estúdio. O Sonora e o Meu Computador abrem para **qualquer** conta adulta, sem cadeado
+  (`FerramentaDireta`), e por isso `novaCriacao` cai no Sonora para quem não assina.
+- ⚠️ Quem não tem o Estúdio usa o Sonora, mas a conta não guarda as músicas (régua do members, `sonora → studio`). O cartão diz
+  "Músicas neste aparelho" (`soNoAparelho`) e o editor, o mesmo. O que a conta já guardou antes continua contado.
+- **Por dentro** (`[data-sz-ferramenta]` em `ui/src/styles/ferramentas-no-familia.css`): as galerias mostram só o título, porque o nome da ferramenta
+  já está na faixa marinha; o botão principal é azul (o amarelo de seguir é do Kids); o computador ocupa a página. Vale para as seis.
+- Tirar pergunta antes e apaga de vez, como no Pinta e no Molda do adulto.
+- As fotos de exemplo dos cartões (`public/criar/<hash>.webp`) são do app: saem da prova `tests/ferramenta-original-browser.mjs`. Mudou a
+  tela, troque a foto e o nome do arquivo. A página é a `tests/mesa-criar-browser.mjs`.
 
 ## Mesa da família, lote 7: estados e faixa da equipe (17/12/2026)
 

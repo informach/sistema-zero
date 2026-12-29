@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/05-estruturas-numericas.rote
 
 ## Clipe video-5-ideia · Os LEDs que piscam juntos
 
-Duração estimada: 106 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`
+Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vis
 
 ## Clipe video-5-conferir · Prova ou contraexemplo: produto, MDC e MMC com três números
 
-Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

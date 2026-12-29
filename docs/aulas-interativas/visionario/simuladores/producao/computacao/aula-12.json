@@ -1,0 +1,471 @@
+{
+  "aula": 12,
+  "titulo": "Uma equipe com voz",
+  "manifesto": "cursos/computacao/aula-12.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] O Dedé e a Debinha escrevem num documento compartilhado o roteiro do vídeo do cursinho popular. O Dedé mandou o link no grupo dos voluntários, com a opção qualquer pessoa com o link pode editar. O Zappy aprova na hora. [playful] Quanto mais gente editando, melhor, não? [curious] De manhã, a introdução tinha sumido, e ninguém sabia quem apagou. [confident, clear, unhurried voice] Um espaço de colaboração se configura com papéis, quem edita, quem só comenta e quem só lê, e com o histórico de versões, para voltar atrás e ver quem mudou. [interested, animated voice] Quem precisa poder editar o roteiro? [short pause] [pleased, lively voice] Só os dois roteiristas. Os voluntários leem e comentam. [thoughtful] A Debinha só consegue revisar à noite, e o Dedé, de manhã. Como os dois revisam um ao outro sem marcar reunião? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai configurar o mural da equipe da horta.",
+      "cena": {
+        "clipe": "computacao-visionario-a12-p01",
+        "aula": 12,
+        "titulo": "Revisão em dupla",
+        "duracaoEstimadaS": 67,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario",
+          "zappy"
+        ],
+        "cenario": "sala-de-projetos",
+        "objetos": [
+          "documento-compartilhado",
+          "link-aberto",
+          "introducao-sumida",
+          "papeis-de-acesso",
+          "historico-de-versoes",
+          "horarios-diferentes",
+          "mural-da-horta"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé e a Debinha escrevem",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "O Dedé mandou o link no grupo dos voluntários,",
+            "plano": "detalhe",
+            "alvo": "link-aberto"
+          },
+          {
+            "ancora": "O Zappy aprova na hora.",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Quanto mais gente editando, melhor, não?",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "De manhã, a introdução tinha sumido,",
+            "plano": "detalhe",
+            "alvo": "introducao-sumida"
+          },
+          {
+            "ancora": "Um espaço de colaboração se configura com papéis,",
+            "plano": "detalhe",
+            "alvo": "papeis-de-acesso"
+          },
+          {
+            "ancora": "e com o histórico de versões,",
+            "plano": "detalhe",
+            "alvo": "historico-de-versoes"
+          },
+          {
+            "ancora": "Quem precisa poder editar o roteiro?",
+            "plano": "detalhe",
+            "alvo": "papeis-de-acesso"
+          },
+          {
+            "ancora": "Só os dois roteiristas.",
+            "plano": "detalhe",
+            "alvo": "papeis-de-acesso"
+          },
+          {
+            "ancora": "Como os dois revisam um ao outro sem marcar reunião?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé e a Debinha escrevem",
+            "alvo": "documento-compartilhado",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de projetos: os dois na bancada, cada um com o notebook aberto no mesmo documento, com linhas cinza e só o título legível"
+          },
+          {
+            "ancora": "O Dedé e a Debinha escrevem",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé e a Debinha escrevem",
+            "alvo": "dede-visionario",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé e a Debinha escrevem",
+            "alvo": "debinha-visionario",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "O Dedé mandou o link no grupo dos voluntários,",
+            "alvo": "link-aberto",
+            "mecanismo": "aparecer",
+            "detalhe": "Um link com um cadeado aberto sai do notebook do Dedé e se espalha por um grupo de muitas silhuetas"
+          },
+          {
+            "ancora": "O Dedé mandou o link no grupo dos voluntários,",
+            "alvo": "dede-visionario",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Zappy aprova na hora.",
+            "alvo": "zappy",
+            "mecanismo": "aparecer",
+            "detalhe": "O Zappy aparece no canto de cima, longe do documento, com um joinha"
+          },
+          {
+            "ancora": "O Zappy aprova na hora.",
+            "alvo": "zappy",
+            "pose": "celebrando",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Zappy aprova na hora.",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "Quanto mais gente editando, melhor, não?",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Quanto mais gente editando, melhor, não?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "De manhã, a introdução tinha sumido,",
+            "alvo": "introducao-sumida",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "No documento, o primeiro bloco de linhas some e deixa um buraco tracejado; o Zappy, parado no canto, abaixa as asas"
+          },
+          {
+            "ancora": "De manhã, a introdução tinha sumido,",
+            "alvo": "debinha-visionario",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "De manhã, a introdução tinha sumido,",
+            "alvo": "zappy",
+            "pose": "pensando",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Um espaço de colaboração se configura com papéis,",
+            "alvo": "papeis-de-acesso",
+            "mecanismo": "aparecer",
+            "detalhe": "No quadro da direita, três crachás de papel com ícones: lápis para editar, balão para comentar, olho para ler; o Zappy sai pelo canto"
+          },
+          {
+            "ancora": "Um espaço de colaboração se configura com papéis,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "e com o histórico de versões,",
+            "alvo": "historico-de-versoes",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma linha do tempo de versões ao lado do documento; um marcador volta até a versão da noite anterior, e a introdução reaparece"
+          },
+          {
+            "ancora": "e com o histórico de versões,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "e com o histórico de versões,",
+            "alvo": "debinha-visionario",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Quem precisa poder editar o roteiro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quem precisa poder editar o roteiro?",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Só os dois roteiristas.",
+            "alvo": "papeis-de-acesso",
+            "mecanismo": "mover",
+            "detalhe": "O crachá de lápis vai para os dois roteiristas; o de balão e o de olho, para o grupo de voluntários"
+          },
+          {
+            "ancora": "Só os dois roteiristas.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Só os dois roteiristas.",
+            "alvo": "dede-visionario",
+            "pose": "comemorar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Como os dois revisam um ao outro sem marcar reunião?",
+            "alvo": "horarios-diferentes",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "Dois relógios lado a lado, um de noite com a Debinha e outro de manhã com o Dedé, e o documento entre eles com um espaço vazio pulsando na margem"
+          },
+          {
+            "ancora": "Como os dois revisam um ao outro sem marcar reunião?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "mural-da-horta",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; na tela grande, o mural virtual da equipe da horta com os controles de acesso cobertos"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "os dois relógios com a margem vazia do documento e, ao fundo, o mural da horta com os controles cobertos; Helena em escuta"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[curious] No grupo da sala, alguém postou a foto de um colega editada para zoar o jeito dele de andar. Teve risada, figurinha, e o colega saiu do grupo. Quando a zoeira tem alvo, se repete e expõe alguém, ela tem nome: cyberbullying. [interested, animated voice] Repostar a montagem em outro grupo, para criticar quem fez, ajuda ou espalha? [short pause] [pleased, lively voice] Espalha. A intenção é boa, mas a foto circula. [engaging, energetic, conversational voice] O que protege é outro caminho: falar com o colega em particular e perguntar o que ele quer, não repassar e levar o caso a quem pode agir, a moderação da escola ou um adulto de confiança, que pede a remoção. [thoughtful] Por que perguntar ao colega o que ele quer, antes de qualquer resposta pública? [short pause]\n\n[engaging, energetic, conversational voice] A revisora pediu acesso ao mural. Se eu deixar só leitura, ela não consegue alterar o texto. Posso dar à equipe o direito de editar sem expor o documento para todo mundo.\n\n[upbeat, encouraging voice] Agora é a sua vez: configure o mural da equipe e, depois, acolha quem foi atacado no fórum sem ampliar a exposição.",
+      "cena": {
+        "clipe": "computacao-visionario-a12-p02",
+        "aula": 12,
+        "titulo": "Uma resposta que protege",
+        "duracaoEstimadaS": 78,
+        "elenco": [
+          "helena",
+          "debinha-visionario"
+        ],
+        "cenario": "sala-de-aula",
+        "objetos": [
+          "grupo-da-sala",
+          "meme-sem-rosto",
+          "colega-saiu",
+          "repostar-espalha",
+          "conversa-reservada",
+          "quem-pode-agir",
+          "forum-da-horta",
+          "computador-vi-0-12-3"
+        ],
+        "planos": [
+          {
+            "ancora": "No grupo da sala, alguém postou a foto",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Teve risada, figurinha, e o colega saiu do grupo.",
+            "plano": "detalhe",
+            "alvo": "colega-saiu"
+          },
+          {
+            "ancora": "ela tem nome: cyberbullying.",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Repostar a montagem em outro grupo, para criticar quem fez, ajuda ou espalha?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Espalha.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "falar com o colega em particular",
+            "plano": "detalhe",
+            "alvo": "conversa-reservada"
+          },
+          {
+            "ancora": "levar o caso a quem pode agir,",
+            "plano": "detalhe",
+            "alvo": "quem-pode-agir"
+          },
+          {
+            "ancora": "Por que perguntar ao colega o que ele quer,",
+            "plano": "detalhe",
+            "alvo": "conversa-reservada"
+          },
+          {
+            "alvo": "computador-vi-0-12-3",
+            "ancora": "A revisora pediu acesso ao mural",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No grupo da sala, alguém postou a foto",
+            "alvo": "grupo-da-sala",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de aula no intervalo: a Debinha na carteira olhando o celular; na tela, um grupo com balões cinza e um quadro de imagem em silhueta, sem rosto e sem nada legível"
+          },
+          {
+            "ancora": "No grupo da sala, alguém postou a foto",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No grupo da sala, alguém postou a foto",
+            "alvo": "debinha-visionario",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Teve risada, figurinha, e o colega saiu do grupo.",
+            "alvo": "colega-saiu",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Ícones de risada e figurinhas se empilham sob a imagem; uma silhueta da lista de participantes se apaga"
+          },
+          {
+            "ancora": "Teve risada, figurinha, e o colega saiu do grupo.",
+            "alvo": "debinha-visionario",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "ela tem nome: cyberbullying.",
+            "alvo": "helena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado do grupo, com a etiqueta \"cyberbullying\" e três ícones pequenos: alvo, repetição e exposição"
+          },
+          {
+            "ancora": "ela tem nome: cyberbullying.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Repostar a montagem em outro grupo, para criticar quem fez, ajuda ou espalha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Repostar a montagem em outro grupo, para criticar quem fez, ajuda ou espalha?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Espalha.",
+            "alvo": "repostar-espalha",
+            "mecanismo": "copiar",
+            "detalhe": "O quadro em silhueta se copia para o outro grupo e dali para mais um; o original fica onde estava"
+          },
+          {
+            "ancora": "Espalha.",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Espalha.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Espalha.",
+            "alvo": "debinha-visionario",
+            "pose": "surpresa",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "falar com o colega em particular",
+            "alvo": "conversa-reservada",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma conversa particular, com dois balões cinza e um coração pequeno, entre a Debinha e a silhueta do colega"
+          },
+          {
+            "ancora": "falar com o colega em particular",
+            "alvo": "debinha-visionario",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "levar o caso a quem pode agir,",
+            "alvo": "quem-pode-agir",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma seta leva a conversa até a moderação da escola, uma porta com um escudo, e a um adulto em silhueta; nada é enviado ao grupo"
+          },
+          {
+            "ancora": "levar o caso a quem pode agir,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Por que perguntar ao colega o que ele quer,",
+            "alvo": "conversa-reservada",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "A conversa particular com um balão vazio pulsando, do lado do colega; câmera parada"
+          },
+          {
+            "ancora": "Por que perguntar ao colega o que ele quer, antes de qualquer resposta pública?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "alvo": "computador-vi-0-12-3",
+            "ancora": "A revisora pediu acesso ao mural",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Visionário. Mostrar Revisão na sala privada. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "forum-da-horta",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, o mural da horta e um fórum da turma com cartões neutros, sem texto legível"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a conversa particular com o balão vazio do colega e, ao fundo, o mural e o fórum da horta com cartões neutros; Helena em escuta"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

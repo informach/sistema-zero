@@ -1,6 +1,6 @@
 # Aula 17 · Pistas, certezas e contraexemplos
 
-Tirar de uma regra com todo só o que ela garante, sem usá-la ao contrário, e derrubar uma conclusão com um contraexemplo, sabendo que vários testes favoráveis não bastam. · Faça você: Comece pelo plano: toque na placa e leia a regra. Aposta antes de começar: A regra fala de todo quadrado. Ela diz algo dos círculos? Depois, outro caso: Um cartão é listrado. Precisa ser círculo? Monte cartões e teste a regra. · Plano do jogo: Ler a regra · Olhar o cartão · Concluir · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Tirar de uma regra com todo só o que ela garante, sem usá-la ao contrário, e derrubar uma conclusão com um contraexemplo, sabendo que vários testes favoráveis não bastam. · Faça você: Comece pelo plano: toque na placa e leia a regra. Aposta antes de começar: A regra diz que todo quadrado é liso. Ela diz algo dos círculos? Depois, outro caso: Um cartão é listrado. Precisa ser círculo? Monte cartões e teste a regra. · Plano do jogo: Ler a regra · Olhar o cartão · Concluir · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/17-logica.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -11,15 +11,15 @@ Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, Debinha I
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Na feira cultural, a turma da Debinha montou uma sala de fuga, e na parede tem uma placa: toda porta com cadeado vermelho abre com a chave dourada.” | conjunto | Sala de fuga da feira; Debinha de uniforme diante de três portas de papelão, uma com cadeado vermelho e duas com cadeado azul; na parede, a placa da regra. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso` | portas | situar |
-| 2 | “Essa chave vai abrir a porta, com certeza?” | detalhe | A porta do cadeado vermelho de perto e a chave dourada na mão da Debinha; na área Problema do quadro de investigação, o cadeado vermelho com um ponto de interrogação. **pausa de 3 s** | só a voz da Helena (`escuta`) | portas azuis | levantar uma hipótese |
+| 2 | “A Debinha está diante da porta de cadeado vermelho, com a chave dourada na mão. Essa chave vai abrir a porta, com certeza?” | detalhe | A porta do cadeado vermelho de perto e a chave dourada na mão da Debinha; na área Problema do quadro de investigação, o cadeado vermelho com um ponto de interrogação. **pausa de 3 s** | só a voz da Helena (`escuta`) | portas azuis | levantar uma hipótese |
 | 3 | “Vai.” | detalhe | A chave gira e o cadeado vermelho se abre; na área Teste, um sinal de certo. | só a voz da Helena | portas azuis | usar a regra |
 | 4 | “Dá para escrever a regra com uma seta: cadeado vermelho, seta, chave dourada.” | detalhe | Embaixo da placa aparece o cadeado vermelho → a chave dourada; a seta pisca uma vez, da esquerda para a direita. | só a voz da Helena | porta | notação com significado |
 | 5 | “E as portas de cadeado azul?” | conjunto | As duas portas de cadeado azul ganham contorno. | Helena `apontar-d` (curiosa); Debinha `repouso` | porta vermelha | levantar uma hipótese |
 | 6 | “Então a chave dourada não abre nenhuma porta azul, né?” | medio | O Zappy aparece no alto, perto da placa e longe das portas azuis, e fala; nada mais se mexe. | Zappy `falando`; Helena `escuta` (curiosa); Debinha `pensar` | portas | tentar o engano comum |
-| 7 | “o que a regra diz delas?” | conjunto | As portas azuis com contorno; a área Hipótese pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | levantar uma hipótese |
+| 7 | “Vamos conferir, Zappy: o que a regra diz delas?” | conjunto | As portas azuis com contorno; a área Hipótese pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | levantar uma hipótese |
 | 8 | “Nada.” | detalhe | Sobre as portas azuis aparecem pontos de interrogação; a seta continua apontando só do cadeado vermelho para a chave. | só a voz da Helena | seta | nomear a ideia |
 | 9 | “É como o aviso da piscina: todo mundo que entra na água usa touca.” | proximo (corte) | Desenho de 2 a 3 s no mesmo traço: uma piscina com o aviso da touca; quem está na água usa touca, e quem está sentado na beira aparece com e sem touca. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 10 | “Invente uma regra com todo e diga em voz alta uma coisa que ela garante e uma que ela não diz.” | conjunto (corte) | Volta à sala de fuga: a placa, a seta e as três portas, paradas. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+| 10 | “Invente uma regra com todo e pense uma coisa que ela garante e uma que ela não diz.” | conjunto (corte) | Volta à sala de fuga: a placa, a seta e as três portas, paradas. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
 
 **Voz do Zappy:** “Então a chave dourada não abre nenhuma porta azul, né?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -38,7 +38,7 @@ Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 3 | “A Debinha procurou outro caso: um baú sem fita, com uma pista dentro.” | comparacao | Na metade direita, na mesma altura, a Debinha segura um baú sem fita, aberto, com uma pista dentro; a placa ao lado. | só a voz da Helena | tabela do Dedé | mostrar a estratégia 2 |
 | 4 | “A placa proíbe esse baú?” | comparacao | Nada se mexe; o baú da Debinha pulsa. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
 | 5 | “Não proíbe, porque a placa só fala dos baús de fita verde.” | comparacao | O baú da Debinha ganha contorno verde e o rótulo “Contraexemplo”; a conclusão do Dedé, na tabela, fica riscada. | só a voz da Helena | placa | nomear a ideia |
-| 6 | “Por que eles não bastaram?” | comparacao | As duas metades paradas, lado a lado. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | comparar estratégias |
+| 6 | “Os três testes do Dedé deram certo. Por que eles não bastaram?” | comparacao | As duas metades paradas, lado a lado. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | comparar estratégias |
 | 7 | “Porque testes que dão certo só falam daqueles casos.” | comparacao | Embaixo da tabela, o rótulo “Só esses casos”; embaixo do baú, “Derruba a conclusão”. | só a voz da Helena | as duas estratégias | comparar estratégias |
 | 8 | “Agora é a sua vez, com cartões.” | medio (fusao) | Fusão para o palco do jogo da aula 17; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Ler a regra”, “Olhar o cartão”, “Concluir”. | Helena `apresentar` (curiosa) | palco | ponte |
 | 9 | “A placa diz: todo quadrado é liso.” | conjunto | Visual do jogo: a placa “todo quadrado é liso” e o cartão quadrado, sem nada desenhado por dentro. | Helena `apontar-d` (atencao) | cartão | apresentar o caso |
@@ -50,7 +50,7 @@ Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-17-conferir · Olho no raciocínio: a seta ao contrário
 
-Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `praca-com-pista-de-skate` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-skate`, Debinha Inventor `debinha-inventor`
+Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `praca-com-pista-de-skate` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-skate`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | 5 | “A regra vai num sentido só: de quem vai ao passeio para o capacete.” | detalhe | No cartaz, a seta passeio → capacete; ao lado, a seta do balão, capacete → passeio, fica riscada. | só a voz da Helena | cartaz | explicar o engano |
 | 6 | “E o próprio Dedé é o contraexemplo: ele usa capacete porque anda de skate, e nem tem bicicleta.” | conjunto | Dedé mostra o skate e dá de ombros, sorrindo; a Debinha ri. | Helena `apresentar` (satisfeita); Dedé `apresentar`; Debinha `surpresa` | cartaz | mostrar o contraexemplo |
 | 7 | “Uma regra com todo funciona no sentido da seta.” | medio | Helena de frente; atrás dela, o cartaz com a seta certa. | Helena `apresentar` (satisfeita) | cartaz | nomear a ideia |
-| 8 | “Explique em voz alta, como se fosse para a Debinha, por que o capacete do Dedé não prova que ele vai ao passeio.” | medio | A cena parada no cartaz, com as duas setas. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 8 | “Como você explicaria à Debinha por que o capacete do Dedé não prova que ele vai ao passeio?” | medio | A cena parada no cartaz, com as duas setas. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
 
 **Voz da Debinha:** “Olha o Dedé de capacete: então ele vai no passeio de domingo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 

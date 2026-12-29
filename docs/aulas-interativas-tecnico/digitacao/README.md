@@ -2,9 +2,18 @@
 
 Cada faixa do Kids tem um curso de três módulos com nove aulas, três bibliotecas com três atividades cada e um desafio final em três partes. O curso ensina o gesto, a biblioteca varia o modelo e a última atividade combina as habilidades. Os três momentos de cada aula e as três rodadas de cada atividade usam o mesmo programa de Digitação. A conclusão exige digitar o modelo completo. A pessoa pode pausar, corrigir e tentar de novo. Ritmo e precisão são informações para quem pratica.
 
-Cada rodada mostra uma pista acima do modelo. Em **Pausar**, a orientação da atividade fica disponível sem apagar o que já foi digitado. **Dicas** controla o destaque da próxima tecla. No Visionário, o destaque começa ligado no primeiro módulo do curso e na biblioteca básica e pode ser ativado nos níveis seguintes.
+As duas mãos ficam visíveis nas sete faixas, no treino do Meu Computador, no bloco **Faça você** da aula e na atividade direta da biblioteca. O destaque da tecla e do dedo segue o nível da rodada.
 
-O progresso da atividade fica com a aula ou com a biblioteca. Os modelos das trilhas não concedem estrelas nas missões do treino livre. O acesso segue o catálogo de trilhas de Aprender. Os cartões usam o ícone de teclado, a cor teal e a lista de atividades do Kids. A última biblioteca abre direto na única atividade.
+| Nível | Quando o destaque aparece |
+| --- | --- |
+| Básico | A cada tecla |
+| Intermediário | Após quatro segundos de pausa com a rodada visível, ao errar ou ao tocar em **Dica** |
+| Avançado | Ao errar ou ao tocar em **Dica** |
+| Desafio final | Ao tocar em **Dica** |
+
+A pista vale para o toque atual. Quando uma tecla exige Shift, a indicação inclui o mindinho da mão oposta. No teclado da tela, toque primeiro em Shift e depois na tecla. No teclado físico, mantenha Shift pressionado enquanto digita. No Meu Computador, consultar **Missões** ou **Evolução** e voltar a **Treino** mantém a frase.
+
+O progresso da atividade fica com a aula ou com a biblioteca. Os modelos das trilhas não concedem estrelas nas missões do treino livre. O acesso segue o catálogo de trilhas de Aprender. As três bibliotecas usam o mapa de atividades do Kids.
 
 | Faixa | Habilidade em foco | Desafio |
 | --- | --- | --- |

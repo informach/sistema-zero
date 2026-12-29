@@ -1,12 +1,12 @@
 # Aula 4 · Razões, proporcionalidade e situações que não são proporcionais
 
-Converter um comprimento do mapa em metros pela escala, tratar a escala como razão entre comprimentos, prever como a distância real muda quando só a escala muda e reconhecer que a área não segue o mesmo fator. · Faça você: Leve a régua até o começo do segmento, ou toque nela. Previsão antes de começar: Na escala 1 : 7500, o segmento do mapa dá mais ou menos que meio quilômetro na rua? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora a escala é 1 : 4500. Meça o segmento com a régua. · Plano do jogo: Medir no mapa · Cada cm vale 7500 · Passar a metros · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (prova ou contraexemplo, que fecha a aula).
+Converter um comprimento do mapa em metros pela escala, tratar a escala como razão entre comprimentos, prever como a distância real muda quando só a escala muda e reconhecer que a área não segue o mesmo fator. · Faça você: Leve a régua até o começo do segmento, ou toque nela. Previsão antes de começar: O segmento mede menos de 6 cm no mapa. Na escala 1 : 7500, representa mais ou menos que meio quilômetro na rua? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora a escala é 1 : 4500. Meça o segmento com a régua. · Plano do jogo: Medir no mapa · Cada cm vale 7500 · Passar a metros · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (prova ou contraexemplo, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/04-proporcao.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-4-ideia · A escala como razão
 
-Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, Debinha Visionário, Zappy · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Debinha Visionário `debinha-visionario`
+Duração estimada: 102 s (pela fala, com as pausas) · Elenco: Helena, Debinha Visionário, Zappy · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, Debinha 
 
 ## Clipe video-4-ideia-1 · Dois mapas, o mesmo segmento
 
-Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 100 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `bancada-de-projeto` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -41,7 +41,7 @@ Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vis
 | 5 | “Sozinha, não: a distância depende das duas coisas, o comprimento no mapa e a escala.” | comparacao | Na direita, a razão ganha a etiqueta “só com o mesmo segmento”; na esquerda, a conversão segue valendo com o segmento novo. | só a voz da Helena | metades | mostrar o limite do método 2 |
 | 6 | “A conversão funciona em qualquer caso e mostra as unidades.” | comparacao | Embaixo da esquerda, o rótulo “Sempre funciona, mostra as unidades”; embaixo da direita, “Prevê sem recalcular, com o mesmo segmento”. | Helena `apresentar` (atencao); Dedé `repouso`; Debinha `repouso` | os dois métodos | comparar os métodos |
 | 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 4; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Medir no mapa”, “Cada cm vale 7500”, “Passar a metros”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “A escala é um para sete mil e quinhentos.” | conjunto | Visual do jogo: o mapa com o segmento e a escala 1 : 7500; a régua guardada ao lado. | Helena `apontar-d` (atencao) | mapa | apresentar o caso |
+| 8 | “A escala é um para sete mil e quinhentos.” | conjunto | Visual do jogo: o mapa com a escala 1 : 7500 e uma referência de 6 cm acima do segmento, alinhada à esquerda, sem revelar a medida pedida. | Helena `apontar-d` (atencao) | mapa | apresentar o caso |
 | 9 | “Antes de medir, aposte: na escala um para sete mil e quinhentos, o segmento do mapa dá mais ou menos que meio quilômetro na rua?” | conjunto | A régua continua guardada; nada é medido. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** o mapa do jogo com a escala 1 : 7500, o segmento e a régua guardada, com o cartão do plano ao lado: a aposta fica com quem assiste.
@@ -50,7 +50,7 @@ Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vis
 
 ## Clipe video-4-conferir · Prova ou contraexemplo: a corrida que dobra
 
-Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

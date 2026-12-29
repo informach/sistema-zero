@@ -1,0 +1,391 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-realizador",
+  "lessonSlug": "educacao-financeira-realizador-aula-1",
+  "title": "Dinheiro, reserva e conta",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Para que existe dinheiro?\n\nReconhecer o dinheiro como meio de troca, unidade de conta e reserva de valor e separar a reserva antes de testar se uma proposta cabe no orçamento.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a01-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O que já está na conta hoje?\n\nCalcular o saldo do dia só com o que já aconteceu, separar dele o limite, que é crédito, e a fatura, que ainda vai sair, e reconhecer o Pix como meio que move o dinheiro.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a01-p02\n\nAntes do Faça você, mostre Banco no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNo extrato simulado, vou separar uma reserva e passar para o dia seguinte. Quando o débito aparece, comparo o saldo com o valor que ficou livre.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUma ordem pendente ainda pode mudar de estado. No aplicativo de treino, confiro o lançamento antes de repetir a transferência e separo o que já está comprometido."
+    },
+    {
+      "key": "consulta",
+      "content": {
+        "kind": "materials",
+        "title": "Apostila do curso",
+        "items": [],
+        "bookPreview": true
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Teste uma previsão, confira o quadro e calcule o efeito de uma mudança. Consulte o exemplo e a calculadora quando quiser. Use apenas os dados do caso. Depois dos dois casos, faça “Quanto posso comprometer?” e depois “Saldo e ordem pendente” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Caixa de R$ 820, com R$ 100 de reserva. Entram o espaço e uma impressão, sem o café. Toque para incluir ou retirar cada valor.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte um orçamento com espaço e uma impressão, sem café.",
+                "hints": [
+                  "Confira se restam pelo menos R$ 100 depois das duas despesas.",
+                  "Separe primeiro o dinheiro que deve sobrar.",
+                  "Compare cada proposta com o novo teto."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 1,
+                  "depois": "Qual decisão preserva a reserva após o reajuste?",
+                  "apoio": "Com R$ 200 em caixa e R$ 40 de reserva, o limite de gastos é R$ 160. Uma despesa de R$ 100 deixa espaço para mais R$ 60.",
+                  "titulo": "Uma mostra de fotografia",
+                  "consulta": "A associação tem R$ 820 e reserva R$ 100. O espaço custa R$ 420. A impressão fosca custa R$ 260 e a brilhante, R$ 295. O café é opcional.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 82000,
+                    "itens": ["Espaço", "Fosca", "Brilhante", "Café"],
+                    "valores": [-42000, -26000, -29500, -6000]
+                  },
+                  "respostas": [
+                    "Manter a brilhante, porque o caixa é o mesmo.",
+                    "Usar a reserva no café.",
+                    "Escolher a fosca, que cabe no novo teto."
+                  ],
+                  "leituras": [
+                    "A associação tem R$ 820 e reserva R$ 100. O espaço custa R$ 420. A impressão fosca custa R$ 260 e a brilhante, R$ 295. O café é opcional. Valor inicial, 820 reais. Espaço, menos 420 reais. Fosca, menos 260 reais. Brilhante, menos 295 reais. Café, menos 60 reais.",
+                    "Opção 1. Manter a brilhante, porque o caixa é o mesmo. Opção 2. Usar a reserva no café. Opção 3. Escolher a fosca, que cabe no novo teto."
+                  ],
+                  "previsao": {
+                    "pergunta": "Quais impressões cabem, uma de cada vez?",
+                    "opcoes": ["Só a fosca", "As duas", "Nenhuma"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se o espaço passar a R$ 455, quanto poderá custar a impressão no máximo?",
+                    "unidade": "R$",
+                    "modelo": "Teto = caixa − reserva − novo aluguel."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 1,
+                  "inicio": [[0, 1], [0, 2]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "revisao": 26500,
+                  "variacao": "Confira o seu teto: somado ao novo aluguel e à reserva, ele precisa dar exatamente o caixa.",
+                  "ajuste": "Olhe o que ficou marcado. O café entrou? Há mais de uma impressão?",
+                  "tente": "Compare cada proposta com o novo teto.",
+                  "explanation": "Antes sobravam R$ 140 ou R$ 105. Com o aluguel de R$ 455, o teto é R$ 265. A impressão fosca cabe e a brilhante ultrapassa o teto em R$ 30."
+                }
+              },
+              "desafio": "O saldo exibe um limite e uma despesa agendada. Como separar o dinheiro próprio de hoje do valor que estará livre após o débito?",
+              "percursoRealizador": "2-1"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Abertura de R$ 540. Houve Pix recebido e débito; há limite e uma fatura para sexta. Toque para incluir ou retirar cada valor.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Marque apenas os lançamentos já realizados.",
+                "hints": [
+                  "De cada linha, pergunte: isso já aconteceu hoje? O dinheiro é do titular?",
+                  "Parta do saldo próprio de hoje. O que sai na sexta?",
+                  "Releia o que acontece quando o limite é usado."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 2,
+                  "depois": "Por que o limite ficou fora das duas contas?",
+                  "apoio": "Uma conta com R$ 80 de saldo e R$ 50 de limite contém R$ 80 próprios. Se sair um débito de R$ 25, restarão R$ 55 próprios.",
+                  "titulo": "O que entrou na conta?",
+                  "consulta": "Saldo de abertura de R$ 540. Entrou um Pix de R$ 185 e houve débito de R$ 90. O aplicativo exibe limite de R$ 250 e uma fatura de R$ 310 para sexta.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 54000,
+                    "itens": ["Limite", "Pix recebido", "Fatura futura", "Débito"],
+                    "valores": [25000, 18500, -31000, -9000]
+                  },
+                  "respostas": [
+                    "É crédito disponível e seu uso pode gerar dívida.",
+                    "É um Pix em processamento.",
+                    "Será somado ao salário na sexta."
+                  ],
+                  "leituras": [
+                    "Saldo de abertura de R$ 540. Entrou um Pix de R$ 185 e houve débito de R$ 90. O aplicativo exibe limite de R$ 250 e uma fatura de R$ 310 para sexta. Valor inicial, 540 reais. Limite, mais 250 reais. Pix recebido, mais 185 reais. Fatura futura, menos 310 reais. Débito, menos 90 reais.",
+                    "Opção 1. É crédito disponível e seu uso pode gerar dívida. Opção 2. É um Pix em processamento. Opção 3. Será somado ao salário na sexta."
+                  ],
+                  "previsao": {
+                    "pergunta": "O saldo próprio de hoje cobre duas faturas iguais?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "Na sexta serão pagos uma fatura e um boleto de R$ 208,50. Sem outras mudanças, qual será o saldo próprio?",
+                    "unidade": "R$",
+                    "modelo": "Saldo futuro = saldo atual − fatura − boleto."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 2,
+                  "inicio": [[1, 3]],
+                  "fim": 0,
+                  "previsao": 0,
+                  "revisao": 11650,
+                  "variacao": "Teste o seu valor: some a ele a fatura e o boleto. O resultado volta ao saldo de hoje?",
+                  "ajuste": "O quadro deve mostrar o saldo próprio de hoje. Releia a data e a origem de cada linha marcada.",
+                  "tente": "Releia o que acontece quando o limite é usado.",
+                  "explanation": "R$ 635 cobririam até R$ 620. Na sexta saem R$ 310 e R$ 208,50. Restam R$ 116,50. Pix é um meio de transferir recursos, e o limite não é renda."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Quanto posso comprometer?",
+              "rever": "Observe o débito nas duas datas sem alterar a reserva.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha Hoje e reserve R$ 30. Compare os testes antes de concluir.",
+                "hints": ["Observe o débito nas duas datas sem alterar a reserva."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-1-1-3",
+                  "band": "realizador",
+                  "title": "Quanto posso comprometer?",
+                  "goal": "Escolha Hoje e reserve R$ 30. Compare os testes antes de concluir.",
+                  "help": "Observe o débito nas duas datas sem alterar a reserva.",
+                  "apps": ["Banco"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que o valor livre diminuiu?",
+                      "choices": ["O banco duplicou a reserva", "O débito entrou no saldo"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Banco",
+                      "say": "Escolha Hoje e reserve R$ 30. Use Testar.",
+                      "tip": "Observe o débito nas duas datas sem alterar a reserva.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,3"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Banco",
+                      "say": "Passe para Amanhã sem alterar a reserva. Use Testar.",
+                      "tip": "Observe o débito nas duas datas sem alterar a reserva.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,3"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Observe o débito nas duas datas sem alterar a reserva.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "extrato"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-1-1-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:0,3",
+                      "accept": ["sim"],
+                      "hint": "Escolha Hoje e reserve R$ 30."
+                    },
+                    {
+                      "key": "ensaio:1,3",
+                      "accept": ["sim"],
+                      "hint": "Passe para Amanhã sem alterar a reserva."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["O débito entrou no saldo"],
+                      "hint": "Observe o débito nas duas datas sem alterar a reserva."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "0,3"],
+                    ["ensaiar", "1,3"],
+                    ["campo:fim", "O débito entrou no saldo"]
+                  ],
+                  "explanation": "A reserva permanece. O débito de amanhã diminui o saldo disponível."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Saldo e ordem pendente",
+              "rever": "Compare o extrato antes e depois da confirmação.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Consulte no aplicativo oficial o saldo depois de o Pix ficar concluído.",
+                "hints": ["Compare o extrato antes e depois da confirmação."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-1-1-4",
+                  "band": "realizador",
+                  "title": "Saldo e ordem pendente",
+                  "goal": "Consulte no aplicativo oficial o saldo depois de o Pix ficar concluído.",
+                  "help": "Compare o extrato antes e depois da confirmação.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Repetir a ordem pendente pode causar o quê?",
+                      "choices": ["Um segundo pagamento", "Um cancelamento automático"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Compare o extrato antes e depois da confirmação.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Consulte no aplicativo oficial o saldo depois de o Pix ficar concluído. Salve a revisão.",
+                      "tip": "Compare o extrato antes e depois da confirmação.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "Repetir a ordem pendente pode causar o quê?",
+                      "tip": "Compare o extrato antes e depois da confirmação.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "pixAntes"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-1-1-4",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Compare o extrato antes e depois da confirmação."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Um segundo pagamento"],
+                      "hint": "Compare o extrato antes e depois da confirmação."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[0,0,0],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[1,1,0],\"texto\":\"\"}"],
+                    ["campo:fim", "Um segundo pagamento"]
+                  ],
+                  "explanation": "Um segundo pagamento. Compare o extrato antes e depois da confirmação."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Para que existe dinheiro?",
+      "objective": "Reconhecer o dinheiro como meio de troca, unidade de conta e reserva de valor e separar a reserva antes de testar se uma proposta cabe no orçamento.",
+      "intent": "explanation",
+      "blockKeys": ["video-1", "consulta"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O que já está na conta hoje?",
+      "objective": "Calcular o saldo do dia só com o que já aconteceu, separar dele o limite, que é crédito, e a fatura, que ainda vai sair, e reconhecer o Pix como meio que move o dinheiro.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Distinguir valor disponível, limite de crédito e dinheiro reservado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2", "faca-voce-explorar", "faca-voce-aplicar"]
+}

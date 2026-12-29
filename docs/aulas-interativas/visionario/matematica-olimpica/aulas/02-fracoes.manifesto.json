@@ -44,7 +44,7 @@
                   "plano": ["Usar a metade", "Terço do resto", "Contar o que sobra"],
                   "tema": "#a3271f",
                   "previsao": {
-                    "pergunta": "Que fração da barra vai sobrar no fim?",
+                    "pergunta": "Da barra inteira, use metade e depois um terço do que restou. Que fração do inteiro sobra?",
                     "opcoes": ["Um sexto", "Um terço", "Metade"]
                   },
                   "fronteira": {

@@ -1,6 +1,5 @@
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
-import type { ProfileView } from '@sistemazero/member-shell/lib/types'
 import type { ReactNode } from 'react'
 import { ownContinuationNoticeDue } from '@/lib/continuation-notice'
 import { areaAdultaContinuarUrl } from '@/lib/links'
@@ -17,9 +16,8 @@ export async function OwnContinuationNotice() {
     const session = await getSession()
     if (!session?.activeProfile) return null
     const viewerId = session.id
-    const result = await shell.gateway.gatewayFetchReadonly<{ profile?: ProfileView }>('/auth/me', {
-      timeoutMs: 1500,
-    })
+    // Reutiliza o /auth/me do menu e do Meu espaço apenas neste render.
+    const result = await shell.auth.getMyProfileReadonly()
     const profile = result.status === 200 ? result.body?.profile : null
     return ownContinuationNoticeDue(profile, viewerId, saoPauloDayKey(new Date())) ? (
       <AgeContinuationNotice adultHref={areaAdultaContinuarUrl('kids-perfil-25')} />

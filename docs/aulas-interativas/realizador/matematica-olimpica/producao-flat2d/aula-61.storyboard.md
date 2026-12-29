@@ -18,7 +18,7 @@ Duração estimada: 114 s (pela fala, com as pausas) · Elenco: Helena, Débora 
 | 6 | “No quadro de decisão, o termômetro de cozinha da Débora marca Fahrenheit.” | detalhe | Quadro de decisão. Situação: “°F → °C: − 32, × 5/9. E de °C para °F?”. Caminhos: “× 9/5, depois + 32”, “+ 32, depois × 9/5”, “Procurar uma tabela”. | Helena `apresentar` (atencao); Débora `repouso` | máquina | pôr a decisão à prova |
 | 7 | “Qual caminho desfaz a conta de verdade?” | detalhe | Os três caminhos parados, sem marca. **pausa de 3 s** | Helena `escuta` (curiosa); Débora `pensar` | tudo | escolher o caminho |
 | 8 | “O primeiro: o último passo da ida é o primeiro da volta.” | detalhe | Em Razão: “o último passo da ida é o primeiro da volta”; o segundo caminho riscado. | só a voz da Helena | caminhos | justificar a decisão |
-| 9 | “Explique em voz alta por que a Débora tira a taxa antes de dividir pelo preço da hora.” | conjunto | Volta à planilha com a máquina, a função e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
+| 9 | “Explique do seu jeito por que a Débora tira a taxa antes de dividir pelo preço da hora.” | conjunto | Volta à planilha com a máquina, a função e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a máquina com as setas de ida e de volta, a função e a inversa e o quadro de decisão com a razão, parados, enquanto quem assiste explica por que a volta começa pela taxa.
 
@@ -26,7 +26,7 @@ Duração estimada: 114 s (pela fala, com as pausas) · Elenco: Helena, Débora 
 
 ## Clipe video-61-aplicar · Testar notas ou desfazer
 
-Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

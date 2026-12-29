@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/19-logica.roteiro.md). As â
 
 ## Clipe video-19-ideia · A etiqueta do lote
 
-Duração estimada: 117 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
+Duração estimada: 116 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ Duração estimada: 117 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 6 | “No quadro de decisão, outra regra.” | detalhe | O quadro de decisão com as três áreas fixas; na área Situação: “Edital: todo candidato com mais de 60 pontos tem a redação corrigida. Débora: 72 pontos.” | Helena `apontar-d` (atencao); André `repouso` | notação | apresentar a decisão |
 | 7 | “Três caminhos: aplicar a regra, porque setenta e dois está no grupo; esperar a lista dos corrigidos, porque pode haver exceção; ou concluir que todo corrigido passou de sessenta.” | detalhe | Na área Caminhos, três cartões: “Aplicar a regra: 72 está no grupo”, “Esperar a lista dos corrigidos”, “Todo corrigido passou de 60”. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 8 | “Aplicar a regra.” | detalhe | Na área Razão: “A regra vale para todo o grupo, e 72 está nele.”; o primeiro cartão ganha contorno; o segundo, “não precisa”; o terceiro, “inverte a regra”. | Helena `apresentar` (satisfeita); André `repouso` | caminhos | justificar a decisão |
-| 9 | “Diga em voz alta uma regra do seu trabalho ou do seu estudo que começa com todo, e o que ela garante para um caso do grupo.” | medio | Volta ao quadro de decisão completo, parado, com a notação ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 9 | “Identifique uma regra do seu trabalho ou do seu estudo que começa com todo, e o que ela garante para um caso do grupo.” | medio | Volta ao quadro de decisão completo, parado, com a notação ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão com o edital, os três caminhos e a razão, parados, com a notação ∀x ∈ G, P(x) ao lado, enquanto quem assiste diz uma regra com “todo” do próprio dia a dia.
 
@@ -46,7 +46,7 @@ Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, André, D
 
 ## Clipe video-19-conferir · Conferir a solução: o domingo que paga mais
 
-Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`
+Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, André ·
 | 5 | “É a linha três.” | detalhe | A linha 3 ganha contorno; ao lado, o desenho de uma corrida “R$ 12 · domingo · centro” com um X sobre “toda”. | Helena `apresentar` (atencao); André `pensar` | linhas 1, 2 e 4 | explicar sem julgar e nomear a condição |
 | 6 | “O argumento usou, sem dizer, que poucos casos bastam para um para todo.” | detalhe | Embaixo: “3 casos que confirmam: pista” e “1 caso que derruba: basta”. | só a voz da Helena | linhas | nomear o limite |
 | 7 | “O André reescreveu.” | conjunto | André risca as linhas 3 e 4 e escreve “3. Nos domingos anotados, toda corrida do centro pagou mais de R$ 15.” e “4. Testar o domingo por mais um mês.” | Helena `apresentar` (satisfeita); André `apontar-d` | caderno | reescrever com o limite |
-| 8 | “Diga em voz alta o que um único contraexemplo derruba e o que três casos que confirmam ainda não provam.” | medio | A solução reescrita parada, com a corrida de R$ 12 ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 8 | “Identifique o que um único contraexemplo derruba e o que três casos que confirmam ainda não provam.” | medio | A solução reescrita parada, com a corrida de R$ 12 ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Voz do André:** “Vou largar o turno de sábado: domingo no centro sempre paga mais.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

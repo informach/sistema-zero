@@ -1,0 +1,500 @@
+{
+  "aula": 5,
+  "titulo": "Robô de inspeção",
+  "manifesto": "cursos/computacao/aula-5.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] O Dedé entrou na equipe de robótica da escola. No simulador, o robô anda numa grade de 4 por 4, e cada comando move uma casa: norte, sul, leste ou oeste. A largada fica no canto de baixo, à esquerda, a chegada no canto de cima, à direita, e duas casas do meio têm caixas. [curious] O Dedé escreveu o programa de cabeça. [playful] Pode rodar, esse vai direto na chegada. [engaging, energetic, conversational voice] No terceiro comando, o robô bateu numa caixa. [interested, animated voice] Quantos movimentos, no mínimo, separam a largada da chegada? Planeje o trajeto. [short pause] [pleased, lively voice] Seis: três para cima e três para a direita, em alguma ordem. [engaging, energetic, conversational voice] Só que a ordem dos comandos muda as casas visitadas, e é aí que mora a caixa. [thoughtful] Por que simular casa por casa antes de mandar o programa para o robô de verdade? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai levar o robô da horta até o sensor.",
+      "cena": {
+        "clipe": "computacao-visionario-a05-p01",
+        "aula": 5,
+        "titulo": "Mais de um caminho",
+        "duracaoEstimadaS": 68,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "cenario": "sala-de-robotica",
+        "objetos": [
+          "simulador-de-robotica",
+          "grade-quatro-por-quatro",
+          "largada-e-chegada",
+          "caixas-do-meio",
+          "programa-de-cabeca",
+          "seis-movimentos",
+          "simulacao-casa-a-casa",
+          "grade-da-horta"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé entrou na equipe de robótica da escola.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "No simulador, o robô anda numa grade de 4 por 4,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "A largada fica no canto de baixo, à esquerda,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "e duas casas do meio têm caixas.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "O Dedé escreveu o programa de cabeça.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Pode rodar, esse vai direto na chegada.",
+            "plano": "proximo",
+            "alvo": "dede-visionario"
+          },
+          {
+            "ancora": "No terceiro comando, o robô bateu numa caixa.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Quantos movimentos, no mínimo, separam a largada da chegada?",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Seis: três para cima e três para a direita,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Só que a ordem dos comandos muda as casas visitadas,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Por que simular casa por casa antes de mandar o programa para o robô de verdade?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé entrou na equipe de robótica da escola.",
+            "alvo": "simulador-de-robotica",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de robótica: uma arena de treino no chão e um notebook com o simulador; o Dedé com o crachá da equipe, a Debinha ao lado com o robô nas mãos"
+          },
+          {
+            "ancora": "O Dedé entrou na equipe de robótica da escola.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé entrou na equipe de robótica da escola.",
+            "alvo": "dede-visionario",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé entrou na equipe de robótica da escola.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "No simulador, o robô anda numa grade de 4 por 4,",
+            "alvo": "grade-quatro-por-quatro",
+            "mecanismo": "aparecer",
+            "detalhe": "Vista de cima da grade de 4 por 4 no simulador, com uma rosa dos ventos no canto: norte, sul, leste e oeste"
+          },
+          {
+            "ancora": "No simulador, o robô anda numa grade de 4 por 4,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A largada fica no canto de baixo, à esquerda,",
+            "alvo": "largada-e-chegada",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma bandeira de largada acende no canto de baixo à esquerda, e uma de chegada no canto de cima à direita"
+          },
+          {
+            "ancora": "A largada fica no canto de baixo, à esquerda,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "e duas casas do meio têm caixas.",
+            "alvo": "caixas-do-meio",
+            "mecanismo": "aparecer",
+            "detalhe": "Duas caixas aparecem em casas do meio da grade, com textura listrada de obstáculo"
+          },
+          {
+            "ancora": "e duas casas do meio têm caixas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "O Dedé escreveu o programa de cabeça.",
+            "alvo": "programa-de-cabeca",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma fila de setas surge de uma vez ao lado da grade; o robô espera na largada"
+          },
+          {
+            "ancora": "O Dedé escreveu o programa de cabeça.",
+            "alvo": "dede-visionario",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé escreveu o programa de cabeça.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Pode rodar, esse vai direto na chegada.",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "expressao": "satisfeita",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "No terceiro comando, o robô bateu numa caixa.",
+            "alvo": "programa-de-cabeca",
+            "mecanismo": "trajeto",
+            "detalhe": "O robô sai da largada seguindo uma fila de setas; no terceiro passo, encosta numa caixa e para com um pequeno solavanco"
+          },
+          {
+            "ancora": "No terceiro comando, o robô bateu numa caixa.",
+            "alvo": "dede-visionario",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Quantos movimentos, no mínimo, separam a largada da chegada? Planeje o trajeto.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Quantos movimentos, no mínimo, separam a largada da chegada?",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Seis: três para cima e três para a direita,",
+            "alvo": "seis-movimentos",
+            "mecanismo": "contar",
+            "detalhe": "Ao lado da grade, três setas para cima e três para a direita acendem uma a uma, soltas, sem formar caminho"
+          },
+          {
+            "ancora": "Seis: três para cima e três para a direita,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Seis: três para cima e três para a direita,",
+            "alvo": "dede-visionario",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Só que a ordem dos comandos muda as casas visitadas,",
+            "alvo": "simulacao-casa-a-casa",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Duas grades iguais lado a lado, cada uma com as mesmas seis setas soltas embaixo, em ordens diferentes; nenhum caminho é traçado"
+          },
+          {
+            "ancora": "Só que a ordem dos comandos muda as casas visitadas,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Por que simular casa por casa antes de mandar o programa para o robô de verdade?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "grade-da-horta",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, uma grade pequena da horta com o centro interditado e o sensor num canto, sem caminho"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "as duas grades com as setas soltas e, ao fundo, a grade da horta sem caminho; Helena em escuta"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[curious] Na prova de robótica, a pista muda de lugar a cada rodada, e um programa fixo não basta. A equipe pôs um sensor de cor no robô e escreveu uma regra que vale antes de cada movimento: no chão branco, avança; na faixa amarela, avança devagar; na faixa vermelha, para, mesmo que o plano mande seguir. [engaging, energetic, conversational voice] Sensor, regra, ação: a leitura entra, a regra decide e o motor obedece. [interested, animated voice] As leituras foram branco, amarelo e vermelho. Em qual delas o robô para? [short pause] [pleased, lively voice] Na terceira, a vermelha, mesmo com o plano mandando seguir. [engaging, energetic, conversational voice] Que foi, Zappy? [playful] E se o sensor estiver sujo e ler vermelho sem motivo? [thoughtful] Que teste mostraria se o robô parou por causa da pista ou por causa do sensor? [short pause]\n\n[engaging, energetic, conversational voice] No fluxograma, acompanhe o valor com Um passo. No meu exemplo, a margem é de dez centímetros. Se o sensor lê onze, o robô pode avançar um. E se lê três? Ele já está perto demais e fica parado. Na sua missão, a margem muda.\n\n[upbeat, encouraging voice] Agora é a sua vez: leve o robô até o sensor sem passar pelo centro e, depois, programe a parada diante da caixa.",
+      "cena": {
+        "clipe": "computacao-visionario-a05-p02",
+        "aula": 5,
+        "titulo": "O sensor decide",
+        "duracaoEstimadaS": 86,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario",
+          "zappy"
+        ],
+        "cenario": "sala-de-robotica",
+        "objetos": [
+          "pista-que-muda",
+          "sensor-de-cor",
+          "regra-das-cores",
+          "sensor-regra-acao",
+          "tres-leituras",
+          "teste-do-sensor",
+          "pista-da-horta",
+          "computador-vi-0-5-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Na prova de robótica, a pista muda de lugar a cada rodada,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "A equipe pôs um sensor de cor no robô",
+            "plano": "detalhe",
+            "alvo": "sensor-de-cor"
+          },
+          {
+            "ancora": "no chão branco, avança; na faixa amarela, avança devagar;",
+            "plano": "detalhe",
+            "alvo": "regra-das-cores"
+          },
+          {
+            "ancora": "Sensor, regra, ação:",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "As leituras foram branco, amarelo e vermelho.",
+            "plano": "detalhe",
+            "alvo": "tres-leituras"
+          },
+          {
+            "ancora": "Em qual delas o robô para?",
+            "plano": "detalhe",
+            "alvo": "tres-leituras"
+          },
+          {
+            "ancora": "Na terceira, a vermelha,",
+            "plano": "detalhe",
+            "alvo": "tres-leituras"
+          },
+          {
+            "ancora": "Que foi, Zappy?",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "E se o sensor estiver sujo e ler vermelho sem motivo?",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Que teste mostraria se o robô parou por causa da pista ou por causa do sensor?",
+            "plano": "comparacao"
+          },
+          {
+            "alvo": "computador-vi-0-5-3",
+            "ancora": "No fluxograma, acompanhe o valor com Um passo",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na prova de robótica, a pista muda de lugar a cada rodada,",
+            "alvo": "pista-que-muda",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A arena de treino: as faixas coloridas da pista trocam de lugar de uma rodada para outra; a Debinha e o Dedé ajoelhados na borda"
+          },
+          {
+            "ancora": "Na prova de robótica, a pista muda de lugar a cada rodada,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na prova de robótica, a pista muda de lugar a cada rodada,",
+            "alvo": "debinha-visionario",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "Na prova de robótica, a pista muda de lugar a cada rodada,",
+            "alvo": "dede-visionario",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "A equipe pôs um sensor de cor no robô",
+            "alvo": "sensor-de-cor",
+            "mecanismo": "aparecer",
+            "detalhe": "Close no robô: um sensor de cor embaixo, apontado para o chão, com uma luz acesa"
+          },
+          {
+            "ancora": "A equipe pôs um sensor de cor no robô",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "no chão branco, avança; na faixa amarela, avança devagar;",
+            "alvo": "regra-das-cores",
+            "mecanismo": "aparecer",
+            "detalhe": "No quadro da direita da bancada, a tabela da regra: branco com seta cheia, amarelo com seta tracejada, vermelho com sinal de parar; cada linha tem forma própria, além da cor"
+          },
+          {
+            "ancora": "no chão branco, avança; na faixa amarela, avança devagar;",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Sensor, regra, ação:",
+            "alvo": "sensor-regra-acao",
+            "mecanismo": "trajeto",
+            "detalhe": "Esquema em três áreas: o sensor à esquerda, a tabela da regra no meio e o motor à direita; uma bolinha de leitura viaja da esquerda para a direita"
+          },
+          {
+            "ancora": "Sensor, regra, ação:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "As leituras foram branco, amarelo e vermelho.",
+            "alvo": "tres-leituras",
+            "mecanismo": "contar",
+            "detalhe": "Uma fileira de três leituras, branco, amarelo e vermelho, cada uma com a sua forma, acende ao lado da tabela; a coluna de ações fica vazia"
+          },
+          {
+            "ancora": "As leituras foram branco, amarelo e vermelho.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Em qual delas o robô para?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Em qual delas o robô para?",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na terceira, a vermelha,",
+            "alvo": "tres-leituras",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A coluna de ações se preenche: avança, avança devagar, para; o robô na arena para diante da faixa vermelha"
+          },
+          {
+            "ancora": "Na terceira, a vermelha,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Na terceira, a vermelha,",
+            "alvo": "dede-visionario",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Que foi, Zappy?",
+            "alvo": "zappy",
+            "mecanismo": "aparecer",
+            "detalhe": "O Zappy aparece no canto oposto à tabela, longe da arena"
+          },
+          {
+            "ancora": "Que foi, Zappy?",
+            "alvo": "zappy",
+            "pose": "pensando",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Que foi, Zappy?",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "E se o sensor estiver sujo e ler vermelho sem motivo?",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "E se o sensor estiver sujo e ler vermelho sem motivo?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Que teste mostraria se o robô parou por causa da pista ou por causa do sensor?",
+            "alvo": "teste-do-sensor",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "Duas arenas lado a lado, uma com a faixa vermelha e outra sem nenhuma faixa, e uma ficha de teste vazia pulsando entre elas; o Zappy já saiu pelo canto"
+          },
+          {
+            "ancora": "Que teste mostraria se o robô parou por causa da pista ou por causa do sensor?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "alvo": "computador-vi-0-5-3",
+            "ancora": "No fluxograma, acompanhe o valor com Um passo",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Fluxograma no computador do Visionário. Mostrar Adicionar bloco, a entrada e o caminho com Um passo. Rodar e conferir a saída. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "pista-da-horta",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; na tela grande, a grade da horta com o centro interditado e uma pista reta com uma caixa no fim, sem leituras"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "as duas arenas com a ficha de teste vazia e, ao fundo, a grade e a pista da horta sem leituras; Helena em escuta"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

@@ -49,7 +49,7 @@ Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, André, D
 
 ## Clipe video-47-conferir · Conferir a solução: três testes não provam nunca
 
-Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
+Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ Duração estimada: 96 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 5 | “É a linha quatro.” | detalhe | A linha 4 ganha contorno; ao lado, “8 e 14 pares → soma par”; o 44 com a etiqueta “par: a prova não barra”. | Helena `apresentar` (atencao); André `pensar`; Débora `repouso` | linhas 1 a 3 | explicar sem julgar e nomear a condição |
 | 6 | “E dá: duas caixas de oito, dezesseis, mais duas de catorze, vinte e oito.” | detalhe | Duas caixas de 8 e duas de 14 se juntam no balcão: 16 + 28 = 44. | só a voz da Helena | linhas | mostrar o caso que faltou |
 | 7 | “O André reescreveu a linha quatro: duas caixas de oito e duas de catorze.” | conjunto | O André risca a linha 4 e escreve “2 × 8 + 2 × 14 = 44”; embaixo, “Pedido ímpar: nunca, porque toda soma é par”. A Débora confere. | Helena `apresentar` (satisfeita); André `apontar-d`; Débora `repouso` | balcão | reescrever com a condição |
-| 8 | “Diga em voz alta, para alguém conferir: com caixas de oito e de catorze, que pedidos dá para recusar com uma prova, e por quê?” | medio | A solução reescrita parada, com a prova da paridade ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 8 | “Registre, se quiser, para alguém conferir: com caixas de oito e de catorze, que pedidos dá para recusar com uma prova, e por quê?” | medio | A solução reescrita parada, com a prova da paridade ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Voz do André:** “Testei três jeitos e nenhum deu. Vou recusar o pedido.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

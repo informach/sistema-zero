@@ -1,0 +1,347 @@
+{
+  "aula": 55,
+  "titulo": "Multiplicação pela decomposição dos fatores",
+  "manifesto": "cursos/matematica-olimpica/55-multiplicar-decompor.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Um cliente chega ao balcão do André com a planta de um salão: trinta e sete fileiras de vinte e quatro lajotas. Quantas lajotas ele precisa comprar? [curious] Dezena com dezena, unidade com unidade: a conta não fecha assim? [reassuring, encouraging voice] Boa tentativa, Zappy. O desenho responde. Se faz tempo que você não pensa em casas decimais: o três do trinta e sete vale três dezenas, e o sete vale sete unidades. Cortando cada lado em dezenas e unidades, o salão vira quatro retângulos. [curious] Quais dois retângulos a conta do atalho deixou de fora? [short pause] [pleased, lively voice] Os dois do meio: sete por vinte e trinta por quatro. Com eles, seiscentos, mais cento e quarenta, mais cento e vinte, mais vinte e oito: oitocentos e oitenta e oito lajotas. [confident, clear, unhurried voice] Em símbolos: trinta mais sete, vezes vinte mais quatro, é a soma de quatro produtos, um para cada pedaço: dezena com dezena, dezena com unidade, unidade com dezena e unidade com unidade. [thoughtful] Por que vale: multiplicar uma soma é multiplicar cada parte e somar os resultados. Assim, cada pedaço do salão entra uma vez, nenhum fica de fora. A conta vale para quaisquer números; o desenho só serve com medidas positivas. [engaging, energetic, conversational voice] No quadro de decisão, outro pedido do balcão: um depósito de vinte e nove por trinta e três lajotas. Os caminhos: cortar e somar as quatro áreas; fazer vinte por trinta mais nove por três; ou medir o contorno do depósito. [curious] Qual caminho responde quantas lajotas o depósito pede? [short pause] [pleased, lively voice] Cortar e somar: as quatro áreas cobrem o chão, cada parte uma vez. O atalho deixa duas faixas sem lajota, e o contorno mede a borda, não o chão. [upbeat, encouraging voice] Explique do seu jeito de onde vem cada uma das quatro parcelas do salão. [short pause] Reconstrua o retângulo inteiro.",
+      "cena": {
+        "clipe": "video-55-ideia",
+        "aula": 55,
+        "titulo": "O salão que o atalho não cobria",
+        "duracaoEstimadaS": 130,
+        "elenco": [
+          "helena",
+          "andre",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre-trabalho"
+        },
+        "cenario": "loja-de-materiais",
+        "objetos": [
+          "planta-do-salao",
+          "retangulo-de-areas",
+          "notacao-distributiva",
+          "quadro-de-decisao"
+        ],
+        "planos": [
+          {
+            "ancora": "Um cliente chega ao balcão do André com a planta de um salão: trinta e sete fileiras de vinte e quatro lajotas.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Dezena com dezena, unidade com unidade: a conta não fecha assim?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "O desenho responde.",
+            "plano": "detalhe",
+            "alvo": "retangulo-de-areas"
+          },
+          {
+            "ancora": "Explique do seu jeito de onde vem cada uma das quatro parcelas do salão.",
+            "plano": "conjunto",
+            "alvo": "retangulo-de-areas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Um cliente chega ao balcão do André com a planta de um salão: trinta e sete fileiras de vinte e quatro lajotas.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Loja de materiais; André de uniforme no balcão, com a planta do salão aberta: 37 fileiras de 24 lajotas. Helena à esquerda."
+          },
+          {
+            "ancora": "Um cliente chega ao balcão do André com a planta de um salão: trinta e sete fileiras de vinte e quatro lajotas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Um cliente chega ao balcão do André com a planta de um salão: trinta e sete fileiras de vinte e quatro lajotas.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Dezena com dezena, unidade com unidade: a conta não fecha assim?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Dezena com dezena, unidade com unidade: a conta não fecha assim?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Dezena com dezena, unidade com unidade: a conta não fecha assim?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O desenho responde.",
+            "alvo": "retangulo-de-areas",
+            "mecanismo": "separar-juntar",
+            "detalhe": "A planta cortada em 30 | 7 e 20 | 4: quatro retângulos com contorno; embaixo do 37, “3 dezenas + 7 unidades”."
+          },
+          {
+            "ancora": "O desenho responde.",
+            "alvo": "andre",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Quais dois retângulos a conta do atalho deixou de fora?",
+            "alvo": "retangulo-de-areas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os retângulos dos cantos (30 × 20 e 7 × 4) acendem; os dois do meio ficam vazios, com um ponto de interrogação."
+          },
+          {
+            "ancora": "Quais dois retângulos a conta do atalho deixou de fora?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quais dois retângulos a conta do atalho deixou de fora?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Os dois do meio: sete por vinte e trinta por quatro.",
+            "alvo": "retangulo-de-areas",
+            "mecanismo": "aparecer",
+            "detalhe": "Os quatro retângulos ganham 600, 140, 120 e 28; embaixo, 600 + 140 + 120 + 28 = 888."
+          },
+          {
+            "ancora": "Em símbolos: trinta mais sete, vezes vinte mais quatro, é a soma de quatro produtos, um para cada pedaço: dezena com dezena, dezena com unidade, unidade com dezena e unidade com unidade.",
+            "alvo": "notacao-distributiva",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo do salão: (30 + 7) × (20 + 4) = 30 × 20 + 30 × 4 + 7 × 20 + 7 × 4; sob cada produto, o nome do pedaço."
+          },
+          {
+            "ancora": "Por que vale: multiplicar uma soma é multiplicar cada parte e somar os resultados.",
+            "alvo": "notacao-distributiva",
+            "mecanismo": "contorno",
+            "detalhe": "A propriedade distributiva numa linha, a × (b + c) = a × b + a × c, e o selo “cada pedaço uma vez”."
+          },
+          {
+            "ancora": "No quadro de decisão, outro pedido do balcão: um depósito de vinte e nove por trinta e três lajotas.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de decisão. Situação: “Depósito: 29 por 33 lajotas”. Caminhos: “Cortar e somar 4 áreas”, “20 × 30 + 9 × 3”, “Medir o contorno”."
+          },
+          {
+            "ancora": "No quadro de decisão, outro pedido do balcão: um depósito de vinte e nove por trinta e três lajotas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No quadro de decisão, outro pedido do balcão: um depósito de vinte e nove por trinta e três lajotas.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Qual caminho responde quantas lajotas o depósito pede?",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três caminhos parados, sem marca."
+          },
+          {
+            "ancora": "Qual caminho responde quantas lajotas o depósito pede?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual caminho responde quantas lajotas o depósito pede?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Cortar e somar: as quatro áreas cobrem o chão, cada parte uma vez.",
+            "alvo": "quadro-de-decisao",
+            "mecanismo": "contorno",
+            "detalhe": "Em Razão: “4 áreas cobrem o chão, uma vez cada”; o atalho com duas faixas vazias riscadas; o contorno em tracejado."
+          },
+          {
+            "ancora": "Explique do seu jeito de onde vem cada uma das quatro parcelas do salão.",
+            "alvo": "retangulo-de-areas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Volta ao balcão com o salão cortado, a notação e o quadro, parados."
+          },
+          {
+            "ancora": "Explique do seu jeito de onde vem cada uma das quatro parcelas do salão.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique do seu jeito de onde vem cada uma das quatro parcelas do salão.",
+            "alvo": "andre",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o salão cortado em quatro retângulos com as áreas, a distributiva com a legenda e o quadro de decisão com a razão, parados, enquanto quem assiste explica de onde vem cada parcela"
+      },
+      "bloco": "video-55-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No escritório, a Débora fecha o vale-transporte de uma funcionária: vinte e seis dias a trinta e cinco reais. O André passou por lá e faz a conta junto. [confident, clear, unhurried voice] O André armou a conta, como aprendeu na escola: trinta e cinco vezes seis, duzentos e dez; trinta e cinco vezes dois, deslocado uma casa, porque esse dois vale vinte: setecentos. Somou: novecentos e dez reais. [engaging, energetic, conversational voice] A Débora cortou os dois fatores em dezenas e unidades e fez as quatro áreas: vinte por trinta, seiscentos; seis por trinta, cento e oitenta; vinte por cinco, cem; e seis por cinco, trinta. Também deu novecentos e dez. [curious] Os dois chegaram ao mesmo total. O que cada método mostra que o outro esconde? [short pause] [pleased, lively voice] A conta armada é curta e boa no papel: cada linha junta duas áreas. Mas o zero escondido da segunda linha é onde mais se erra. As quatro áreas mostram cada produto, e a ideia vale até com letras ou com números quebrados. Para conferir qualquer uma, estime: trinta vezes trinta, novecentos, está perto. [upbeat, encouraging voice] Agora é a sua vez. Corte os dois lados em dezenas e unidades e some as quatro áreas. O plano tem três passos: cortar os lados, quatro áreas e somar. [engaging, energetic, conversational voice] O retângulo mede quarenta e seis por dezoito. [curious] Faça a sua aposta: quarenta e seis vezes dezoito passa de oitocentos? [short pause] [upbeat, encouraging voice] Confira sua hipótese na prática.",
+      "cena": {
+        "clipe": "video-55-aplicar",
+        "aula": 55,
+        "titulo": "A conta armada e as quatro áreas",
+        "duracaoEstimadaS": 101,
+        "elenco": [
+          "helena",
+          "andre",
+          "debora"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "andre": "andre",
+          "debora": "debora-trabalho"
+        },
+        "cenario": "escritorio-da-debora",
+        "objetos": [
+          "planilha-do-vale",
+          "conta-armada",
+          "retangulo-de-areas",
+          "cartao-do-plano",
+          "retangulo-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "No escritório, a Débora fecha o vale-transporte de uma funcionária: vinte e seis dias a trinta e cinco reais.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O André armou a conta, como aprendeu na escola: trinta e cinco vezes seis, duzentos e dez; trinta e cinco vezes dois, deslocado uma casa, porque esse dois vale vinte: setecentos.",
+            "plano": "comparacao",
+            "alvo": "conta-armada"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O retângulo mede quarenta e seis por dezoito.",
+            "plano": "conjunto",
+            "alvo": "retangulo-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No escritório, a Débora fecha o vale-transporte de uma funcionária: vinte e seis dias a trinta e cinco reais.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Escritório de contabilidade; Débora sentada diante da planilha do vale: 26 dias × R$ 35. André de pé, ao lado da mesa. Helena à esquerda."
+          },
+          {
+            "ancora": "No escritório, a Débora fecha o vale-transporte de uma funcionária: vinte e seis dias a trinta e cinco reais.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No escritório, a Débora fecha o vale-transporte de uma funcionária: vinte e seis dias a trinta e cinco reais.",
+            "alvo": "andre",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No escritório, a Débora fecha o vale-transporte de uma funcionária: vinte e seis dias a trinta e cinco reais.",
+            "alvo": "debora",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O André armou a conta, como aprendeu na escola: trinta e cinco vezes seis, duzentos e dez; trinta e cinco vezes dois, deslocado uma casa, porque esse dois vale vinte: setecentos.",
+            "alvo": "conta-armada",
+            "mecanismo": "aparecer",
+            "detalhe": "Metade esquerda: a conta armada 35 × 26, com as linhas 210 e 700 (o 0 da segunda linha destacado) e a soma 910."
+          },
+          {
+            "ancora": "A Débora cortou os dois fatores em dezenas e unidades e fez as quatro áreas: vinte por trinta, seiscentos; seis por trinta, cento e oitenta; vinte por cinco, cem; e seis por cinco, trinta.",
+            "alvo": "retangulo-de-areas",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Metade direita, o mesmo 26 × 35 de partida: o retângulo cortado em 20 | 6 e 30 | 5, com 600, 180, 100 e 30, que somam 910."
+          },
+          {
+            "ancora": "O que cada método mostra que o outro esconde?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que cada método mostra que o outro esconde?",
+            "alvo": "andre",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O que cada método mostra que o outro esconde?",
+            "alvo": "debora",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A conta armada é curta e boa no papel: cada linha junta duas áreas.",
+            "alvo": "dois-metodos",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da conta armada, o rótulo “Curta”, e o 0 da 2ª linha com contorno; embaixo do retângulo, “Mostra cada produto”; ao lado, a estimativa 30 × 30 = 900."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 55; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Cortar os lados”, “Quatro áreas”, “Somar”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O retângulo mede quarenta e seis por dezoito.",
+            "alvo": "retangulo-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o retângulo 46 por 18 com a malha fraca e os botões de corte de cada lado."
+          },
+          {
+            "ancora": "O retângulo mede quarenta e seis por dezoito.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Faça a sua aposta: quarenta e seis vezes dezoito passa de oitocentos?",
+            "alvo": "retangulo-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum corte acontece."
+          },
+          {
+            "ancora": "Faça a sua aposta: quarenta e seis vezes dezoito passa de oitocentos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o retângulo do jogo, quarenta e seis por dezoito, ainda sem cortes, com o cartão do plano ao lado, parados: a aposta fica com quem assiste"
+      },
+      "bloco": "video-55-aplicar"
+    }
+  ]
+}

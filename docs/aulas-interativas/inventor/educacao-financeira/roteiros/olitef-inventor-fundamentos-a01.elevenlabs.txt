@@ -1,4 +1,4 @@
-[warmly] Oi, eu sou a Helena. Neste curso, a gente vai pensar com números em coisas que já são suas: a mesada, o lanche da cantina, uma compra pela internet e o caixa do clube. Comigo está o Zappy. Eu dou o palpite, e você confere a conta! Combinado, Zappy! Você vai prever antes de calcular, comparar opções pelo total e explicar por que a conta fecha. Primeiro você assiste, e depois é você quem testa no Faça você. Vamos começar?
+[warmly] Oi, eu sou a Helena. Neste curso, a gente vai pensar com números em situações que vamos simular juntos. Tem lanche, compra pela internet e até o caixa de um clube. Comigo está o Zappy. Eu dou o palpite, e você confere a conta! Combinado, Zappy! Você vai prever antes de calcular, comparar opções pelo total e explicar por que a conta fecha. Primeiro você assiste, e depois é você quem testa no Faça você. Vamos começar?
 
 [upbeat, welcoming voice] O clube de criação da escola resolveu lançar um fanzine, uma revista feita à mão. Na papelaria, Dedé teve uma ideia ousada: pagar o papel com uma ilustração dele. Será que o dono aceitou? Ele achou o desenho bonito, mas explicou que precisava de dinheiro para pagar quem fornece o papel. É para isso que o dinheiro existe: em vez de procurar alguém que queira exatamente o que você tem, todo mundo aceita a mesma medida, o real, e aí dá para comparar e somar qualquer preço.
 
@@ -13,3 +13,5 @@
 [thoughtful] Só que o aplicativo mostra mais um número: limite, cem reais. Aposto que dá para gastar cento e cinquenta e dois! Dá para somar esse limite ao saldo? Não dá, porque esse dinheiro não é de Debinha. É um valor que o banco aceita emprestar, e o que for usado vira uma conta para pagar depois. Isso é crédito. E um pagamento agendado para amanhã também não sai do saldo de hoje: ele está no plano, mas o dinheiro ainda não se mexeu.
 
 [upbeat, encouraging voice] Agora o extrato do clube: começou o dia com cinquenta, entrou um Pix de noventa, saiu um débito de sessenta e cinco, aparece um limite de cem e tem uma cobrança de vinte marcada para amanhã. Antes de calcular, dá um palpite: o saldo de hoje passa de cem reais?
+
+[upbeat, encouraging voice] Monte uma tiragem do fanzine sem tocar na reserva. Depois, confira o saldo do clube.

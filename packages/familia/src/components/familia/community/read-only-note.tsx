@@ -8,20 +8,22 @@ import { packageLockHref } from '@/lib/package-lock'
  * controles (como o Kids) e diz o que segue aberto, com a oferta de continuidade.
  */
 export const MURAL_VISITOR_NOTE =
-  'Você pode ver e jogar o Mural. Para publicar, comentar e reagir, o pacote da família abre tudo de novo.'
+  'Você pode jogar os jogos do Mural. A assinatura também permite publicar, comentar e reagir.'
 
 export function ReadOnlyNote({ origem }: { origem: 'mural' | 'community' }) {
   return (
     <p role="note" className="sz-soft flex flex-wrap items-center gap-x-3 gap-y-1 p-4">
       <span className="min-w-0 flex-1 basis-[16rem] text-muted-foreground">
-        {MURAL_VISITOR_NOTE}
+        {origem === 'mural'
+          ? MURAL_VISITOR_NOTE
+          : 'Você pode ler as conversas e denunciar conteúdo inadequado. Com a assinatura, também pode fazer perguntas, responder e reagir.'}
       </span>
       <Link
         href={packageLockHref({ kind: origem })}
         prefetch={false}
         className="sz-link inline-flex min-h-11 items-center"
       >
-        Ver o pacote da família
+        Conhecer a assinatura
       </Link>
     </p>
   )

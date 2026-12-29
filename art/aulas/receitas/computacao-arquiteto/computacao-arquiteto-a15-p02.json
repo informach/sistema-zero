@@ -1,0 +1,461 @@
+{
+  "versao": 1,
+  "cenario": "aberta-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-arquiteto",
+      "x": 1576,
+      "y": 394,
+      "escala": 0.65
+    },
+    {
+      "id": "debinha-arquiteto",
+      "x": 1801,
+      "y": 438,
+      "escala": 0.62
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aberta-15-2-00",
+      "id": "aberta-15-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "No jogo de entrega de patinete, o Dedé mudou a regra de energia:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o patinete sai com 3 de carga, e a tomada devolve só 1.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-15-2-01",
+      "id": "aberta-15-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o patinete sai com 3 de carga, e a tomada devolve só 1.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Calma, Dedé: muda uma coisa só e testa de novo.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-15-2-02",
+      "id": "aberta-15-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "e o patinete não chegou ao pódio. Pela rota direta, faltou carga até para chegar à secretaria. Pela tomada, chegou à secretaria com zero.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Pela tomada, chegou",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-15-2-03",
+      "id": "aberta-15-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Pela tomada, chegou",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "não é difícil, é impossível.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-15-2-04",
+      "id": "aberta-15-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "não é difícil, é impossível.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Calma, Dedé: muda uma coisa só e testa de novo.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-15-2-05",
+      "id": "aberta-15-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A carga ficou",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "a previsão, a tentativa que falhou e a mudança que resolveu,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-15-2-06",
+      "id": "aberta-15-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a previsão, a tentativa que falhou e a mudança que resolveu,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-15-2-07",
+      "id": "aberta-15-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Com 3 de carga, gasta",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Quanto a tomada precisa devolver para chegar lá com 2?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-15-2-08",
+      "id": "aberta-15-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quanto a tomada precisa devolver para chegar lá com 2?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "3.",
+        "offset": 0.24,
+        "vez": 4
+      }
+    },
+    {
+      "arte": "aberta-15-2-09",
+      "id": "aberta-15-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "3.",
+        "offset": 0.24,
+        "vez": 4
+      },
+      "ate": {
+        "fala": "Por que mudar uma coisa de cada vez ajuda a saber o que resolveu?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-15-2-10",
+      "id": "aberta-15-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Por que mudar uma coisa de cada vez ajuda a saber o que resolveu?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Se eu mudar a rota e a carga juntas, não sei o que fez a diferença.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-15-2-11",
+      "id": "aberta-15-2-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Se eu mudar a rota e a carga juntas, não sei o que fez a diferença.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Vou partir do caminho do totem",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-15-2-12",
+      "id": "aberta-15-2-12",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Vou partir do caminho do totem",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "recuperar meu primeiro",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-15-2-13",
+      "id": "aberta-15-2-13",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "recuperar meu primeiro",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-15-2-14",
+      "id": "aberta-15-2-14",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aberta-15-2-01",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "o patinete sai com 3 de carga, e a tomada devolve só 1.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Calma, Dedé: muda uma coisa só e testa de novo.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto",
+            "debinha-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "debinha-arquiteto",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Calma, Dedé: muda uma coisa só e testa de novo.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A carga ficou",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": [
+            "debinha-arquiteto"
+          ],
+          "dx": -1944.8387096774195,
+          "dy": -570.4516129032259,
+          "escala": 1.6129032258064517
+        },
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "aberta-15-2-06",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "a previsão, a tentativa que falhou e a mudança que resolveu,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto",
+            "debinha-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "debinha-arquiteto",
+      "em": {
+        "fala": "Calma, Dedé: muda uma coisa só e testa de novo.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quanto a tomada precisa devolver para chegar lá com 2? Diga em voz alta.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que mudar uma coisa de cada vez ajuda a saber o que resolveu?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Uma fase possível",
+      "ilustracao": "aberta-15-2-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-arquiteto",
+      "fala": "Calma, Dedé: muda uma coisa só e testa de novo.",
+      "tomada": "fala-eead7693abf3e64ed37ace3d"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

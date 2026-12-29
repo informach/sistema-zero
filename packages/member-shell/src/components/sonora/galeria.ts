@@ -1,5 +1,10 @@
-import { type Arranjo, arranjoSchema, cabeNaFaixa } from '@sistemazero/core/activity-games/sonora'
-import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
+import {
+  type Arranjo,
+  arranjoSchema,
+  cabeNaFaixa,
+  SONORA,
+} from '@sistemazero/core/activity-games/sonora'
+import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import type { StudioSonoraItem } from '@sistemazero/studio'
 import { efeitos, wav } from './motor'
 
@@ -12,6 +17,46 @@ export interface Galeria {
   lista: Musica[]
   versoes: Record<string, { p: Musica; data: number }[]>
 }
+
+/** A faixa da criança e as de antes: as músicas crescem com ela. */
+export const faixasAte = (b: AgeBand): readonly AgeBand[] =>
+  AGE_BANDS.slice(0, AGE_BANDS.indexOf(b) + 1)
+
+/**
+ * A faixa em que uma música guardada passa a ser editada. A sequência da Faísca ganha os doze sons do
+ * Explorador, e a grade ganha as partes e pistas de quem cresceu. Uma sequência nunca vira grade: ela
+ * tocaria mais rápido, e a música tem de soar como a criança a fez.
+ */
+export const faixaDaMusica = (band: AgeBand, b: AgeBand): AgeBand =>
+  Boolean(SONORA[band].sequencia) === Boolean(SONORA[b].sequencia)
+    ? b
+    : SONORA[band].sequencia
+      ? 'explorador'
+      : band
+
+/** Dá para ouvir alguma coisa? */
+export const temSom = (p: Arranjo) =>
+  p.seq.length > 0 ||
+  p.partes.some((a) => a.mel.length || a.bat.length || a.bass.length || a.fx.length)
+
+/**
+ * A galeria com a música mudada no começo, que é a que o editor guarda. Quando ela passa para a faixa
+ * de agora, as versões vão junto: a música e as versões são da mesma faixa.
+ */
+export function trocarMusica<G extends Galeria>(db: G, musica: Musica): G {
+  const versoes = db.versoes[musica.id]
+  return {
+    ...db,
+    lista: [musica, ...db.lista.filter(({ id }) => id !== musica.id)],
+    versoes: versoes?.some(({ p }) => p.band !== musica.band)
+      ? {
+          ...db.versoes,
+          [musica.id]: versoes.map(({ data, p }) => ({ data, p: { ...p, band: musica.band } })),
+        }
+      : db.versoes,
+  }
+}
+
 export function lerGaleria(chave: string, b: AgeBand): Galeria | null {
   const raw = localStorage.getItem(chave)
   if (!raw) return null
@@ -19,10 +64,11 @@ export function lerGaleria(chave: string, b: AgeBand): Galeria | null {
 }
 
 export function validarGaleria(db: Galeria, b: AgeBand): Galeria {
+  const faixas = faixasAte(b)
   function valido(item: Musica) {
     if (
       !item ||
-      item.band !== b ||
+      !faixas.includes(item.band) ||
       typeof item.id !== 'string' ||
       !/^[a-z0-9-]{1,64}$/.test(item.id) ||
       typeof item.nome !== 'string'
@@ -30,14 +76,16 @@ export function validarGaleria(db: Galeria, b: AgeBand): Galeria {
       return false
     const { id, nome, band, ...a } = item
     const lido = arranjoSchema.safeParse(a)
-    return lido.success && cabeNaFaixa(b, lido.data)
+    return lido.success && cabeNaFaixa(band, lido.data)
   }
   if (
     !Array.isArray(db.lista) ||
     !db.lista.every(valido) ||
     new Set(db.lista.map((p) => p.id)).size !== db.lista.length ||
     !db.versoes ||
-    !db.lista.every(({ id }) => (db.versoes[id] ?? []).every((v) => v.p?.id === id && valido(v.p)))
+    !db.lista.every(({ id, band }) =>
+      (db.versoes[id] ?? []).every((v) => v.p?.id === id && v.p.band === band && valido(v.p)),
+    )
   )
     throw Error('Não foi possível abrir as músicas guardadas.')
   return db
@@ -68,11 +116,10 @@ export function sonsDoPerfil(
       }
     }
     const items = efeitos.map((nome, i) => item(nome, i))
-    if (
-      p.seq.length ||
-      p.partes.some((a) => a.mel.length || a.bat.length || a.bass.length || a.fx.length)
-    )
-      items.unshift(item(p.nome))
+    if (temSom(p)) items.unshift(item(p.nome))
     return items
   })
 }
+
+/** A música está só neste computador, por qualquer motivo. */
+export const estaSoAqui = (estado: string) => estado === 'aqui' || estado === 'soAqui'

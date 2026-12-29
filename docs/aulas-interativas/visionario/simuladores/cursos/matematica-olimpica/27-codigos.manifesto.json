@@ -1,0 +1,272 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-27-codigos",
+  "title": "Códigos e números escondidos",
+  "blocks": [
+    {
+      "key": "video-27-ideia",
+      "plannedVideo": "Título: Duas baterias e um controle\n\nFala integral e direção visual no roteiro 27-codigos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-27-aplicar",
+      "plannedVideo": "Título: A pista que tem um símbolo só\n\nFala integral e direção visual no roteiro 27-codigos.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: Tirar o mesmo dos dois lados mantém a balança reta. Dividir só vale por um número que não é zero.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Tire os 8 cubinhos soltos dos dois lados, um de cada vez.",
+                "hints": ["Um cubinho de cada lado por vez: assim a balança continua reta."],
+                "config": {
+                  "mechanic": "aula_con_codigo",
+                  "momento": 1,
+                  "soltas": 8,
+                  "total": 14,
+                  "lacunas": [1, 1, 2],
+                  "plano": ["Tirar o 8", "Repartir", "Conferir"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "Duas peças e mais 8 somam 14. Cada peça vale mais ou menos que a metade de 14?",
+                    "opcoes": ["Mais que a metade", "Menos que a metade"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Elevar os dois lados ao quadrado não muda as soluções.",
+                    "casos": [
+                      "2p + 8 = 14: tirar 8",
+                      "p = 3 vira p² = 9, com p contando cubinhos",
+                      "p = 3 vira p² = 9, com p inteiro"
+                    ],
+                    "pergunta": "Quando elevar ao quadrado não muda as soluções?",
+                    "condicoes": [
+                      "Quando os dois lados não podem ser negativos.",
+                      "Quando a equação tem uma incógnita só.",
+                      "Quando o lado direito é positivo."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_codigo",
+                  "registro": [
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 22,
+                          "fala": "22 é 14 mais 8. Tirar é menos: conte o que ficou do lado do 14."
+                        },
+                        {
+                          "valor": 14,
+                          "fala": "Os 8 já saíram. Conte os cubinhos que ficaram do lado do 14."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "Os 8 já saíram. Conte os cubinhos que ficaram do lado do 14."
+                        }
+                      ],
+                      "outro": "Confira: conte os cubinhos que ficaram do lado do 14."
+                    },
+                    {
+                      "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 6,
+                          "fala": "6 é para as duas peças. Reparta o 6 nas duas."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "12 é 6 vezes 2. Repartir é dividir: 6 em 2 partes iguais."
+                        },
+                        {
+                          "valor": 7,
+                          "fala": "14 ÷ 2 reparte também os 8 cubinhos soltos. Reparta só o que ficou com as peças."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "Duas peças de 4 dão 8, não 6."
+                        },
+                        {
+                          "valor": 2,
+                          "fala": "Duas peças de 2 dão 4, não 6."
+                        }
+                      ],
+                      "outro": "Confira: duas peças iguais que juntas dão 6."
+                    },
+                    {
+                      "certo": 14,
+                      "erros": [
+                        {
+                          "valor": 6,
+                          "fala": "6 são só as duas peças. Some também o 8."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "São duas peças iguais, e mais 8."
+                        }
+                      ],
+                      "outro": "Confira: as duas peças e mais os 8 cubinhos."
+                    }
+                  ],
+                  "explanation": "Isso! Cada peça vale 3: 3 + 3 + 8 = 14.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 2,
+                    "falasCasos": [
+                      "Aqui se tira 8, não se eleva ao quadrado: nem testa a afirmação.",
+                      "Cubinhos não são negativos: p² = 9 só aceita p = 3. Este caso só confirma.",
+                      "Nos inteiros, p² = 9 aceita p = 3 e p = −3: apareceu uma solução nova. A afirmação cai!"
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! Cada peça vale 3: 3 + 3 + 8 = 14.",
+                      "p = 3 tem uma incógnita só, e p² = 9 ganhou o −3.",
+                      "Em p = 3 o lado direito é positivo, e mesmo assim aparece o −3."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Substitua os valores encontrados nos dois códigos. Que erro passaria se você conferisse só um deles?"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: Comece pela pista que tem um símbolo só, e confira os valores em todas as pistas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Cada símbolo esconde um número. Quanto vale a estrela? Olhe a pista 1.",
+                "hints": ["Na pista 1 só há estrelas: comece por ela."],
+                "config": {
+                  "mechanic": "aula_con_codigo",
+                  "momento": 2,
+                  "pistas": [34, 26],
+                  "lacunas": [2, 2, 2],
+                  "plano": ["Achar a estrela", "Achar a lua", "Conferir a pista 3"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "Estrela + estrela = 34 e estrela + lua = 26. A pista 3, lua + lua + estrela, passa de 34?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Duas pistas sempre bastam para achar a estrela e a lua.",
+                    "casos": [
+                      "estrela + estrela = 34 e estrela + lua = 26",
+                      "só estrela + lua = 26",
+                      "estrela + lua = 26 e 2 estrelas + 2 luas = 52"
+                    ],
+                    "pergunta": "Quando duas pistas bastam para achar os dois símbolos?",
+                    "condicoes": [
+                      "Quando a parte dos símbolos de uma pista não é múltipla da outra.",
+                      "Quando as duas pistas têm a lua.",
+                      "Quando os totais das pistas são diferentes."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_codigo",
+                  "registro": [
+                    {
+                      "certo": 17
+                    },
+                    {
+                      "certo": 9
+                    },
+                    {
+                      "certo": 35,
+                      "erros": [
+                        {
+                          "valor": 26,
+                          "fala": "São três símbolos: duas luas e uma estrela."
+                        },
+                        {
+                          "valor": 43,
+                          "fala": "A pista 3 tem duas luas e uma estrela, não duas estrelas."
+                        }
+                      ],
+                      "outro": "Use os mesmos valores das outras pistas."
+                    }
+                  ],
+                  "explanation": "Estrela 17 e lua 9 em todas as pistas. A pista 3 dá 35.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 2,
+                    "falasCasos": [
+                      "Dá estrela 17 e lua 9, um par só. Este caso só confirma.",
+                      "É uma pista só, não duas: nem testa a afirmação.",
+                      "A segunda pista é a primeira dobrada: 13 e 13, 17 e 9, 20 e 6… todos servem. A afirmação cai!"
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Estrela 17 e lua 9 em todas as pistas. A pista 3 dá 35.",
+                      "As duas pistas têm a lua, e 13 e 13 servem tanto quanto 17 e 9.",
+                      "26 e 52 são diferentes, e mesmo assim muitos pares servem."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Duas baterias e um controle",
+      "objective": "Achar o valor escondido tirando o mesmo dos dois lados da balança e repartindo o resto, escrever a equação com o significado de cada letra, dizer em que operações a solução não muda e descobrir dois símbolos a partir da pista com um símbolo só, conferindo os valores em todas as pistas.",
+      "intent": "explanation",
+      "blockKeys": ["video-27-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-27-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "A pista que tem um símbolo só",
+      "objective": "Achar o valor escondido tirando o mesmo dos dois lados da balança e repartindo o resto, escrever a equação com o significado de cada letra, dizer em que operações a solução não muda e descobrir dois símbolos a partir da pista com um símbolo só, conferindo os valores em todas as pistas.",
+      "intent": "explanation",
+      "blockKeys": ["video-27-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-27-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Achar o valor escondido tirando o mesmo dos dois lados da balança e repartindo o resto, escrever a equação com o significado de cada letra, dizer em que operações a solução não muda e descobrir dois símbolos a partir da pista com um símbolo só, conferindo os valores em todas as pistas.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

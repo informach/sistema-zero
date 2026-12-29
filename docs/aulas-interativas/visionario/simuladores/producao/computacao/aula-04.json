@@ -1,0 +1,472 @@
+{
+  "aula": 4,
+  "titulo": "Previsão não é promessa",
+  "manifesto": "cursos/computacao/aula-4.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] A Debinha é voluntária numa geladeira solidária do bairro. Na segunda, ela começa com 40 marmitas. A cada dia, primeiro chegam 15 doações, depois saem 20 marmitas. A coordenação quer saber se a reserva aguenta até sexta sem ficar abaixo de 10. [playful] Dá para saber antes, sem esperar a semana passar. [curious] Ela montou um modelo: uma planilha que repete a mesma regra, dia após dia, e mostra o saldo num gráfico. Simular é isso, usar um modelo para prever o que pode acontecer. [interested, animated voice] No fim do segundo dia, quantas marmitas sobram? Pode responder falando ou escrever no caderno da atividade. [short pause] [pleased, lively voice] 30: cada dia perde 5, então 35 e depois 30. [thoughtful] O modelo diz que a sexta termina acima de 10. Isso é uma promessa? Que hipótese do modelo, se mudar, tira a realidade da previsão? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai montar o modelo do tanque da horta.",
+      "cena": {
+        "clipe": "computacao-visionario-a04-p01",
+        "aula": 4,
+        "titulo": "Quanto dura a reserva?",
+        "duracaoEstimadaS": 69,
+        "elenco": [
+          "helena",
+          "debinha-visionario"
+        ],
+        "cenario": "geladeira-solidaria",
+        "objetos": [
+          "geladeira-do-bairro",
+          "marmitas",
+          "entrada-e-saida",
+          "planilha-do-modelo",
+          "grafico-do-saldo",
+          "linha-dos-dez",
+          "hipoteses-do-modelo",
+          "tanque-da-horta"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha é voluntária numa geladeira solidária do bairro.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "ela começa com 40 marmitas.",
+            "plano": "detalhe",
+            "alvo": "marmitas"
+          },
+          {
+            "ancora": "primeiro chegam 15 doações, depois saem 20 marmitas.",
+            "plano": "detalhe",
+            "alvo": "entrada-e-saida"
+          },
+          {
+            "ancora": "Dá para saber antes, sem esperar a semana passar.",
+            "plano": "proximo",
+            "alvo": "debinha-visionario"
+          },
+          {
+            "ancora": "Ela montou um modelo:",
+            "plano": "detalhe",
+            "alvo": "planilha-do-modelo"
+          },
+          {
+            "ancora": "Simular é isso, usar um modelo para prever o que pode acontecer.",
+            "plano": "detalhe",
+            "alvo": "grafico-do-saldo"
+          },
+          {
+            "ancora": "No fim do segundo dia, quantas marmitas sobram?",
+            "plano": "detalhe",
+            "alvo": "grafico-do-saldo"
+          },
+          {
+            "ancora": "30: cada dia perde 5,",
+            "plano": "detalhe",
+            "alvo": "grafico-do-saldo"
+          },
+          {
+            "ancora": "Isso é uma promessa?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha é voluntária numa geladeira solidária do bairro.",
+            "alvo": "geladeira-do-bairro",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma geladeira solidária na calçada de um centro comunitário, com uma placa de \"pegue e doe\"; a Debinha com avental de voluntária, uma prancheta na mão"
+          },
+          {
+            "ancora": "A Debinha é voluntária numa geladeira solidária do bairro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha é voluntária numa geladeira solidária do bairro.",
+            "alvo": "debinha-visionario",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "ela começa com 40 marmitas.",
+            "alvo": "marmitas",
+            "mecanismo": "contar",
+            "detalhe": "As prateleiras da geladeira com marmitas empilhadas e o número 40 na porta"
+          },
+          {
+            "ancora": "ela começa com 40 marmitas.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "primeiro chegam 15 doações, depois saem 20 marmitas.",
+            "alvo": "entrada-e-saida",
+            "mecanismo": "mover",
+            "detalhe": "Uma seta de entrada com 15 marmitas entra pela esquerda; depois, uma seta de saída com 20 sai pela direita, na ordem dita"
+          },
+          {
+            "ancora": "primeiro chegam 15 doações, depois saem 20 marmitas.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "primeiro chegam 15 doações, depois saem 20 marmitas.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Dá para saber antes, sem esperar a semana passar.",
+            "alvo": "debinha-visionario",
+            "pose": "falando",
+            "expressao": "curiosa",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Ela montou um modelo:",
+            "alvo": "planilha-do-modelo",
+            "mecanismo": "aparecer",
+            "detalhe": "A cena vira esquema na bancada: à esquerda, a geladeira em miniatura; no meio, uma planilha com os dias da semana e as colunas entra, sai e saldo, só a segunda preenchida"
+          },
+          {
+            "ancora": "Ela montou um modelo:",
+            "alvo": "debinha-visionario",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Simular é isso, usar um modelo para prever o que pode acontecer.",
+            "alvo": "grafico-do-saldo",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Ao lado da planilha, um gráfico de barras em escala fixa com a linha tracejada dos 10; só a barra de segunda aparece, com 35"
+          },
+          {
+            "ancora": "Simular é isso, usar um modelo para prever o que pode acontecer.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "No fim do segundo dia, quantas marmitas sobram? Pode responder falando ou escrever no caderno da atividade.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "No fim do segundo dia, quantas marmitas sobram?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "30: cada dia perde 5,",
+            "alvo": "grafico-do-saldo",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "A barra de terça sobe até 30 e as barras dos dias seguintes aparecem até sexta, sempre acima da linha dos 10"
+          },
+          {
+            "ancora": "30: cada dia perde 5,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "30: cada dia perde 5,",
+            "alvo": "debinha-visionario",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Isso é uma promessa?",
+            "alvo": "hipoteses-do-modelo",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "O gráfico parado e, no quadro da direita, as duas hipóteses do modelo em cartões: \"15 doações por dia\" e \"20 retiradas por dia\"; nenhum cartão muda"
+          },
+          {
+            "ancora": "Isso é uma promessa? Que hipótese do modelo, se mudar, tira a realidade da previsão?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "tanque-da-horta",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, o tanque da horta com o nível escondido"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "o gráfico da geladeira parado com os dois cartões de hipótese e, ao fundo, o tanque da horta com o nível escondido; Helena em escuta"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[curious] Na aula de programação do Dedé, um corretor automático roda cada programa por até 5 segundos. Se o programa não termina, o corretor marca loop infinito. O programa da Debinha precisava de 7 segundos e foi marcado assim. [interested, animated voice] O programa dela ficava repetindo para sempre? [short pause] [pleased, lively voice] Não. Só precisava de mais tempo. [engaging, energetic, conversational voice] O Zappy entra na conversa. [playful] E se eu esperar para sempre? Uma hora eu descubro, não? [confident, clear, unhurried voice] Esperar só responde quando o programa termina. E existe um limite mais fundo: está provado que nenhum algoritmo decide, para todo programa e toda entrada, se ele vai parar. É o problema da parada. [thoughtful] Por que aumentar o limite do corretor para 10 segundos não resolve o problema de vez? [short pause] [upbeat, encouraging voice] Agora é a sua vez: modele o tanque da horta e, depois, classifique o que um teste interrompido prova.",
+      "cena": {
+        "clipe": "computacao-visionario-a04-p02",
+        "aula": 4,
+        "titulo": "O que o teste prova",
+        "duracaoEstimadaS": 66,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario",
+          "zappy"
+        ],
+        "cenario": "sala-de-projetos",
+        "objetos": [
+          "corretor-automatico",
+          "relogio-de-cinco",
+          "programa-de-sete",
+          "marca-de-loop",
+          "limite-de-dez",
+          "problema-da-parada",
+          "contador-de-passos"
+        ],
+        "planos": [
+          {
+            "ancora": "Na aula de programação do Dedé,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "roda cada programa por até 5 segundos.",
+            "plano": "detalhe",
+            "alvo": "relogio-de-cinco"
+          },
+          {
+            "ancora": "O programa da Debinha precisava de 7 segundos",
+            "plano": "detalhe",
+            "alvo": "programa-de-sete"
+          },
+          {
+            "ancora": "O programa dela ficava repetindo para sempre?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Só precisava de mais tempo.",
+            "plano": "detalhe",
+            "alvo": "programa-de-sete"
+          },
+          {
+            "ancora": "O Zappy entra na conversa.",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "E se eu esperar para sempre? Uma hora eu descubro, não?",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Esperar só responde quando o programa termina.",
+            "plano": "detalhe",
+            "alvo": "problema-da-parada"
+          },
+          {
+            "ancora": "É o problema da parada.",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Por que aumentar o limite do corretor para 10 segundos",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na aula de programação do Dedé,",
+            "alvo": "corretor-automatico",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de projetos com os notebooks em fila: o Dedé e a Debinha lado a lado; na tela grande, a página do corretor automático da turma"
+          },
+          {
+            "ancora": "Na aula de programação do Dedé,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na aula de programação do Dedé,",
+            "alvo": "dede-visionario",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "Na aula de programação do Dedé,",
+            "alvo": "debinha-visionario",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "roda cada programa por até 5 segundos.",
+            "alvo": "relogio-de-cinco",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Uma barra de tempo em escala fixa com um corte em 5 segundos, marcado por uma tesoura"
+          },
+          {
+            "ancora": "roda cada programa por até 5 segundos.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "O programa da Debinha precisava de 7 segundos",
+            "alvo": "programa-de-sete",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Uma segunda barra, na mesma escala, vai até 7 segundos; a tesoura corta em 5 e a marca \"loop infinito\" cai sobre ela"
+          },
+          {
+            "ancora": "O programa da Debinha precisava de 7 segundos",
+            "alvo": "debinha-visionario",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "O programa dela ficava repetindo para sempre?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O programa dela ficava repetindo para sempre?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Só precisava de mais tempo.",
+            "alvo": "programa-de-sete",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A marca \"loop infinito\" descola e é trocada por uma etiqueta de relógio, \"tempo esgotado\"; a barra pontilhada continua até 7 e termina"
+          },
+          {
+            "ancora": "Só precisava de mais tempo.",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Só precisava de mais tempo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Só precisava de mais tempo.",
+            "alvo": "debinha-visionario",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Zappy entra na conversa.",
+            "alvo": "zappy",
+            "mecanismo": "aparecer",
+            "detalhe": "O Zappy entra voando pelo canto de cima, longe das barras, e pousa na borda da tela grande"
+          },
+          {
+            "ancora": "O Zappy entra na conversa.",
+            "alvo": "zappy",
+            "pose": "saudacao",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Zappy entra na conversa.",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "E se eu esperar para sempre? Uma hora eu descubro, não?",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "E se eu esperar para sempre? Uma hora eu descubro, não?",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Esperar só responde quando o programa termina.",
+            "alvo": "problema-da-parada",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma barra sem fim corre para fora da tela, sem marca nenhuma; o Zappy fica parado, olhando, e o relógio de areia escorre"
+          },
+          {
+            "ancora": "Esperar só responde quando o programa termina.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Esperar só responde quando o programa termina.",
+            "alvo": "zappy",
+            "pose": "pensando",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "É o problema da parada.",
+            "alvo": "helena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado do esquema, com a etiqueta \"problema da parada\" sobre a barra sem fim; o Zappy sai pelo canto"
+          },
+          {
+            "ancora": "É o problema da parada.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Por que aumentar o limite do corretor para 10 segundos",
+            "alvo": "limite-de-dez",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Lado a lado: a barra com o corte em 5 e outra com o corte em 10, e a barra sem fim ao fundo; nenhuma é marcada"
+          },
+          {
+            "ancora": "Por que aumentar o limite do corretor para 10 segundos não resolve o problema de vez?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "contador-de-passos",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; na tela grande, o tanque da horta e um contador de passos interrompido, sem rótulo"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "as barras com os cortes em 5 e em 10 sem veredito e, ao fundo, o tanque e o contador interrompido da horta; Helena em escuta"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

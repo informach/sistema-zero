@@ -10,6 +10,28 @@ import { request, speech } from './mcp'
 import { reconcile } from './reconciliar'
 
 const all = refresh()
+test('Missão Aurora usa o caderno integrado com os 16 laboratórios e duas partes por aula', () => {
+  const clipes = all.filter((e) => e.curso === 'computacao-inventor')
+  expect(clipes.length).toBe(30)
+  for (let n = 1; n <= 15; n++) {
+    const aula = clipes.filter((e) => e.c.aula === n)
+    expect(aula.map((e) => e.c.clipe.slice(-3))).toEqual(['p01', 'p02'])
+    for (const e of aula) {
+      expect(e.faixa).toBe('inventor')
+      expect(margemDeEdicao(e)).toBe(1.5)
+      expect(existsSync(e.file)).toBe(true)
+      const receita = JSON.parse(read(e.file))
+      for (const peca of receita.pecas) {
+        expect(existsSync(join(art, '../estudio', peca.arte + '.svg'))).toBe(true)
+      }
+      const laboratorios = e.c.planos.filter((p: { alvo?: string }) =>
+        p.alvo?.startsWith('computador-iv-'),
+      )
+      expect(laboratorios.length).toBe(e === aula[0] ? 0 : n === 13 ? 2 : 1)
+      for (const p of laboratorios) expect(e.texto).toContain(p.ancora)
+    }
+  }
+})
 test('Computação do Construtor mantém as duas partes e a folga para a edição', () => {
   const clipes = all.filter((e) => e.curso === 'computacao-construtor')
   expect(clipes.length).toBe(28)

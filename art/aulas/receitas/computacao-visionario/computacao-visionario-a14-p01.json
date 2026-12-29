@@ -1,0 +1,420 @@
+{
+  "versao": 1,
+  "cenario": "pulso-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-visionario",
+      "x": 1576,
+      "y": 369,
+      "escala": 0.73
+    },
+    {
+      "id": "debinha-visionario",
+      "x": 1801,
+      "y": 416,
+      "escala": 0.69
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "pulso-14-1-00",
+      "id": "pulso-14-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "a dupla tem 8 horas no fim de semana",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-14-1-01",
+      "id": "pulso-14-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a dupla tem 8 horas no fim de semana",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Sem capa animada, ninguém vai se inscrever.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-14-1-02",
+      "id": "pulso-14-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A capa animada leva 5 horas;",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Os textos e o formulário levam 3 horas,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-14-1-03",
+      "id": "pulso-14-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Os textos e o formulário levam 3 horas,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quantas horas com a capa animada?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-14-1-04",
+      "id": "pulso-14-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quantas horas com a capa animada?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Dez horas. São duas a mais",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-14-1-05",
+      "id": "pulso-14-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Dez horas. São duas a mais",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Planejar um projeto é recortar a ideia numa entrega que cabe no tempo,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-14-1-06",
+      "id": "pulso-14-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Planejar um projeto é recortar a ideia numa entrega que cabe no tempo,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quem confere a entrega é alguém que não a fez.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-14-1-07",
+      "id": "pulso-14-1-07",
+      "x": 1193,
+      "y": 379,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Planejar um projeto é recortar a ideia numa entrega que cabe no tempo,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quem confere a entrega é alguém que não a fez.",
+        "offset": 0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "Planejar um projeto é recortar a ideia numa entrega que cabe no tempo,",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 832,
+          "y": 477,
+          "duracao": 1.12,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "pulso-14-1-08",
+      "id": "pulso-14-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "quem confere a entrega é alguém que não a fez.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por que cortar o teste para caber a animação é a pior troca?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-14-1-09",
+      "id": "pulso-14-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Por que cortar o teste para caber a animação é a pior troca?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "pulso-14-1-10",
+      "id": "pulso-14-1-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "dede-visionario",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Sem capa animada, ninguém vai se inscrever.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A capa animada leva 5 horas;",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "dede-visionario"
+          ],
+          "dx": -1198.9041095890411,
+          "dy": -369.4794520547945,
+          "escala": 1.36986301369863
+        },
+        {
+          "ids": [
+            "helena",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-14-1-05",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Dez horas. São duas a mais",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Planejar um projeto é recortar a ideia numa entrega que cabe no tempo,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pulso-14-1-06",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Planejar um projeto é recortar a ideia numa entrega que cabe no tempo,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quem confere a entrega é alguém que não a fez.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-visionario",
+            "debinha-visionario"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Os textos e o formulário levam 3 horas,",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "quem confere a entrega é alguém que não a fez.",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Guarde essa ideia,",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "dede-visionario",
+      "em": {
+        "fala": "Sem capa animada, ninguém vai se inscrever.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quantas horas com a capa animada?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que cortar o teste para caber a animação é a pior troca? E o que fazer com a capa animada?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Um plano que cabe no prazo",
+      "ilustracao": "pulso-14-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-visionario",
+      "fala": "Sem capa animada, ninguém vai se inscrever.",
+      "tomada": "fala-d074a082ac17ff506f5bfef5"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

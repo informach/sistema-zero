@@ -108,7 +108,7 @@ export type Simulado = Readonly<{
   questoes: readonly Questao[]
   trechos: readonly Trecho[]
   /** O simulado final de Computação; sem ela, o de Matemática (ou o de Educação financeira). */
-  materia?: 'computacao'
+  materia?: 'computacao' | 'educacao-financeira'
 }>
 
 /**
@@ -201,7 +201,13 @@ export function lerSimulado(content: LearnerActivityContent): Simulado | null {
   if (computacao && !FAIXAS_DE_COMPUTACAO.has(faixa)) return null
   if (!content.steps.length) return null
   // As provas antigas de Matemática trazem uma ilustração que só repete o enunciado: ali ela não entra.
-  const comIlustracao = computacao || content.title === TITULO_DE_FINANCAS
+  const financeiro =
+    !computacao &&
+    (content.title === TITULO_DE_FINANCAS ||
+      content.pedagogicalClassifications?.some(
+        (item) => item.ageBand === faixa && item.topic === 'Educação financeira',
+      ))
+  const comIlustracao = computacao || financeiro
   // No Explorador, as questões curtas de Computação são uma prova só, sem pausa no meio.
   const trechos =
     computacao && faixa === 'explorador'
@@ -295,7 +301,11 @@ export function lerSimulado(content: LearnerActivityContent): Simulado | null {
     minutos: content.estimatedMinutes,
     questoes: lidas,
     trechos,
-    ...(computacao ? { materia: 'computacao' as const } : {}),
+    ...(computacao
+      ? { materia: 'computacao' as const }
+      : financeiro
+        ? { materia: 'educacao-financeira' as const }
+        : {}),
   }
 }
 

@@ -1,0 +1,375 @@
+{
+  "versao": 1,
+  "cenario": "aberta-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-arquiteto",
+      "x": 1576,
+      "y": 394,
+      "escala": 0.65
+    },
+    {
+      "id": "debinha-arquiteto",
+      "x": 1801,
+      "y": 438,
+      "escala": 0.62
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aberta-09-1-00",
+      "id": "aberta-09-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na mesma semana,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "No pen drive, as fotos da turma estavam numa pasta com nome de disfarce:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-09-1-01",
+      "id": "aberta-09-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "No pen drive, as fotos da turma estavam numa pasta com nome de disfarce:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Relaxa, ninguém abre pasta de geografia.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-09-1-02",
+      "id": "aberta-09-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quem achar abre",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "com criptografia:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-09-1-03",
+      "id": "aberta-09-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "com criptografia:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na Estação Aberta, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-09-1-04",
+      "id": "aberta-09-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o sistema usa a chave e mostra tudo a quem está usando.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quem achar o pen drive consegue ver as fotos?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-09-1-05",
+      "id": "aberta-09-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quem achar o pen drive consegue ver as fotos?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Consegue: o disfarce não protege nada.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-09-1-06",
+      "id": "aberta-09-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Consegue: o disfarce não protege nada.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E se o celular criptografado ficar desbloqueado na mesa,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-09-1-07",
+      "id": "aberta-09-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "E se o celular criptografado ficar desbloqueado na mesa,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Ela protege os dados guardados.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-09-1-08",
+      "id": "aberta-09-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Ela protege os dados guardados.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Com a tela já aberta",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-09-1-09",
+      "id": "aberta-09-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Com a tela já aberta",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Falta bloquear",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-09-1-10",
+      "id": "aberta-09-1-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Falta bloquear",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Na Estação Aberta, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-09-1-11",
+      "id": "aberta-09-1-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na Estação Aberta, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "dede-arquiteto",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Relaxa, ninguém abre pasta de geografia.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quem achar abre",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": [
+            "dede-arquiteto"
+          ],
+          "dx": -1464.6153846153843,
+          "dy": -470.1538461538461,
+          "escala": 1.5384615384615383
+        },
+        {
+          "ids": [
+            "helena",
+            "debinha-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "aberta-09-1-03",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "com criptografia:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na Estação Aberta, você vai",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto",
+            "debinha-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Na Estação Aberta, você vai",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "dede-arquiteto",
+      "em": {
+        "fala": "Relaxa, ninguém abre pasta de geografia.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quem achar o pen drive consegue ver as fotos? Responda com o polegar.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "E se o celular criptografado ficar desbloqueado na mesa, o que a criptografia ainda protege? O que falta?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Guardado no aparelho",
+      "ilustracao": "aberta-09-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-arquiteto",
+      "fala": "Relaxa, ninguém abre pasta de geografia.",
+      "tomada": "fala-7571c421ee2454f4cb3c7a69"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

@@ -18,7 +18,7 @@ export function Portas({
   conquistas: { ganhas: number; total: number } | null
   certificados: ReactNode
   /** `null` quando a conta não tem o ranking: a porta não existe. */
-  ranking: string | null
+  ranking: ReactNode
   /** O recorde de dias; `null` com os dias seguidos escondidos pela família. */
   recorde: number | null
 }) {

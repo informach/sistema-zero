@@ -184,12 +184,12 @@ O Copom baixou a meta da Selic. Júlio tem um empréstimo com parcela fixa de R$
 
 ## Questão 19
 
-Júlio comprou uma ação por R$ 40, recebeu R$ 3 de dividendo e vendeu a ação por R$ 38. Sem custos, qual foi o resultado?
+Júlio comprou uma ação por R$ 60, recebeu R$ 4 de dividendo e vendeu a ação por R$ 58. Sem custos, qual foi o resultado?
 
-- A. Ganhou R$ 3.
-- B. Ganhou R$ 1.
-- C. Ganhou R$ 41.
-- D. Perdeu R$ 5.
+- A. Ganhou R$ 4.
+- B. Ganhou R$ 2.
+- C. Ganhou R$ 62.
+- D. Perdeu R$ 6.
 - E. Perdeu R$ 2.
 
 ## Questão 20

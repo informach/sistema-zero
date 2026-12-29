@@ -232,8 +232,8 @@ describe('useHostChrome — o selo da nuvem', () => {
 })
 
 describe('useHostChrome — a seta das galerias', () => {
-  it('as quatro ferramentas voltam para Criar', () => {
-    for (const route of ['/pinta', '/estudio', '/pensa', '/molda']) {
+  it('as cinco ferramentas voltam para Criar', () => {
+    for (const route of ['/pinta', '/estudio', '/pensa', '/molda', '/sonora']) {
       pathname = route
       const view = mount(null)
       expect(screen.getByTestId('back').textContent).toBe('Voltar para Criar|/criar')

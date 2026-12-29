@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/33-equacoes-em.roteiro.md). 
 
 ## Clipe video-33-ideia · Somar as duas condições
 
-Duração estimada: 116 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, Débora `debora-trabalho`
+Duração estimada: 115 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, Débora `debora-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ Duração estimada: 116 s (pela fala, com as pausas) · Elenco: Helena, Débora 
 | 7 | “Três caminhos: dividir noventa por dois; somar e subtrair as duas condições e conferir no enunciado; ou perguntar quem vendeu mais.” | detalhe | Na área Caminhos, três cartões: “Dividir 90 por 2”, “Somar e subtrair as condições”, “Perguntar quem vendeu mais”. | só a voz da Helena | situação | mostrar os caminhos |
 | 8 | “Qual caminho decide, e o que ele revela?” | detalhe | Os três cartões parados; a área Razão vazia, tracejada. **pausa de 3 s** | Helena `escuta` (curiosa); Débora `pensar` | tudo | escolher o caminho |
 | 9 | “Somar as condições: o dobro dos bilhetes da Débora dá cento e quinze, e meio bilhete não existe.” | detalhe | O cartão “Somar e subtrair as condições” ganha contorno; na área Razão: “2D = 115, D = 57,5: não existe meio bilhete; confira os dados”. | Helena `apresentar` (satisfeita); Débora `repouso` | cartões | dar a razão |
-| 10 | “Diga em voz alta como você confere a resposta dos dois boletos da Débora, voltando ao enunciado.” | medio | Volta ao quadro completo, parado, com as equações ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
+| 10 | “Identifique como você confere a resposta dos dois boletos da Débora, voltando ao enunciado.” | medio | Volta ao quadro completo, parado, com as equações ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão com a rifa, os três caminhos e a razão do meio bilhete, parado, enquanto quem assiste diz como conferir os dois boletos no enunciado.
 
@@ -50,7 +50,7 @@ Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-33-conferir · Conferir a solução: a lata que não existe
 
-Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
+Duração estimada: 99 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, André, 
 | 4 | “A linha quatro.” | detalhe | Ao lado da linha 4: b = 15 − 17 = −2, com um X e a etiqueta “lata negativa?”. | Helena `apresentar` (atencao); André `pensar`; Débora `repouso` | linhas 1 a 3 | explicar sem julgar e nomear a condição |
 | 5 | “Quando a diferença passa da soma, a conta dá um número negativo: o problema está nos dados, não na álgebra.” | detalhe | Embaixo: “diferença 19 > soma 15 → um dos números é negativo”. | só a voz da Helena | linhas | dizer o limite da resposta |
 | 6 | “O André reescreveu a linha quatro: b dá menos dois, que não serve para latas; a nota tem um erro, e é preciso conferir o total ou a diferença.” | conjunto | André risca a linha 4 e escreve “b = −2: não serve. Conferir o total ou a diferença na nota.”; Débora confere. | Helena `apresentar` (satisfeita); André `apontar-d`; Débora `repouso` | nota | reescrever com a condição |
-| 7 | “Diga em voz alta a condição que a soma e a diferença precisam cumprir para as duas quantidades fazerem sentido.” | medio | A solução reescrita parada, com a nota ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 7 | “Identifique a condição que a soma e a diferença precisam cumprir para as duas quantidades fazerem sentido.” | medio | A solução reescrita parada, com a nota ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução do André com a linha quatro reescrita e a conta 15 − 17 = −2, parada, enquanto quem assiste diz a condição que soma e diferença precisam cumprir.
 

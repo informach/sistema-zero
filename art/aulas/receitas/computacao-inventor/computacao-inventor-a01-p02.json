@@ -1,0 +1,380 @@
+{
+  "versao": 1,
+  "cenario": "aurora-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1678,
+      "y": 263,
+      "escala": 1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aurora-01-2-00",
+      "id": "aurora-01-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "ate": {
+        "fala": "O dado que entra se chama entrada,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-01-2-01",
+      "id": "aurora-01-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O dado que entra se chama entrada,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O lanche custa 6 reais, e o Dedé tem 3 no cartão.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-01-2-02",
+      "id": "aurora-01-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "e a resposta que sai é a saída.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O lanche custa 6 reais, e o Dedé tem 3 no cartão.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-01-2-03",
+      "id": "aurora-01-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "dizer o que entra, o que sai e a regra que liga os dois.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O lanche custa 6 reais, e o Dedé tem 3 no cartão.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-01-2-04",
+      "id": "aurora-01-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O lanche custa 6 reais, e o Dedé tem 3 no cartão.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E se o aplicativo recebesse o nome do Dedé no lugar do saldo, ele conseguiria responder? Por quê?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-01-2-05",
+      "id": "aurora-01-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Não dá: 3 não cobre 6.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E se o aplicativo recebesse o nome do Dedé no lugar do saldo, ele conseguiria responder? Por quê?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-01-2-06",
+      "id": "aurora-01-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "E se o aplicativo recebesse o nome do Dedé no lugar do saldo, ele conseguiria responder? Por quê?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na ficha de Lua cinco, o cinco do nome identifica",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-01-2-07",
+      "id": "aurora-01-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Não. O nome identifica o Dedé, mas só o saldo diz quanto ele tem.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na ficha de Lua cinco, o cinco do nome identifica",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-01-2-08",
+      "id": "aurora-01-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na ficha de Lua cinco, o cinco do nome identifica",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-01-2-09",
+      "id": "aurora-01-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Se a carga mudar",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aurora-01-2-10",
+      "id": "aurora-01-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aurora-01-2-00",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "dá para comprar o lanche?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O dado que entra se chama entrada,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-inventor"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "aurora-01-2-01",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "O dado que entra se chama entrada,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O lanche custa 6 reais, e o Dedé tem 3 no cartão.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-inventor"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "aurora-01-2-08",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Na ficha de Lua cinco, o cinco do nome identifica",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-inventor"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Não dá: 3 não cobre 6.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "pose": "cara-preocupada",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Tomara que o aplicativo esteja de bom humor hoje.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Responda com o polegar.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "E se o aplicativo recebesse o nome do Dedé no lugar do saldo, ele conseguiria responder? Por quê?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A pergunta do aplicativo",
+      "ilustracao": "aurora-01-2-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-inventor",
+      "fala": "Tomara que o aplicativo esteja de bom humor hoje.",
+      "tomada": "fala-d2e6ec9472cf9c4bb262bbb9"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

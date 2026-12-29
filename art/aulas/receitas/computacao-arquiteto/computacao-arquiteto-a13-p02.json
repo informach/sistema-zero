@@ -1,0 +1,339 @@
+{
+  "versao": 1,
+  "cenario": "aberta-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-arquiteto",
+      "x": 1678,
+      "y": 263,
+      "escala": 1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aberta-13-2-00",
+      "id": "aberta-13-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O campeonato de jogos da escola abriu inscrição só por vídeo:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Com wi-fi em casa, é fácil.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-13-2-01",
+      "id": "aberta-13-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Com wi-fi em casa, é fácil.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-13-2-02",
+      "id": "aberta-13-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a prima da Debinha divide um celular com a família",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O vídeo pesa mais que o plano inteiro dela.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-13-2-03",
+      "id": "aberta-13-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O vídeo pesa mais que o plano inteiro dela.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "uma decisão técnica, o formato da inscrição, escolheu quem participa",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-13-2-04",
+      "id": "aberta-13-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "uma decisão técnica, o formato da inscrição, escolheu quem participa",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Isso também acontece entre bairros, cidades e países",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-13-2-05",
+      "id": "aberta-13-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Isso também acontece entre bairros, cidades e países",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quem fica de fora dessa inscrição?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-13-2-06",
+      "id": "aberta-13-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quem fica de fora dessa inscrição?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quem não tem conexão nem dados suficientes.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-13-2-07",
+      "id": "aberta-13-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quem não tem conexão nem dados suficientes.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Por que só gravar um vídeo parece fácil para quem decide as regras?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-13-2-08",
+      "id": "aberta-13-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Por que só gravar um vídeo parece fácil para quem decide as regras?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quem tem internet rápida pode nem perceber a barreira.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-13-2-09",
+      "id": "aberta-13-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quem tem internet rápida pode nem perceber a barreira.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Vou retomar a correção da feira",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-13-2-10",
+      "id": "aberta-13-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Vou retomar a correção da feira",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "O crescimento",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-13-2-11",
+      "id": "aberta-13-2-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O crescimento",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-13-2-12",
+      "id": "aberta-13-2-12",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aberta-13-2-01",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Com wi-fi em casa, é fácil.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quem fica de fora dessa inscrição? Aponte.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que só gravar um vídeo parece fácil para quem decide as regras? Que pergunta faltou fazer antes?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Quem consegue se inscrever?",
+      "ilustracao": "aberta-13-2-00"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

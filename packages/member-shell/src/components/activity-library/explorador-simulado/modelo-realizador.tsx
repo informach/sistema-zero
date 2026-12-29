@@ -242,8 +242,8 @@ export function leituraDasPartes(questao: Questao): string[] {
 /** As metas do Realizador: sem meta (o padrão), 30 ou 45 minutos por trecho. */
 export const METAS_DO_REALIZADOR: readonly Meta[] = [0, 30, 45]
 /** A prova de Educação financeira (a mesma do Arquiteto ao Realizador). */
-export const ehDeFinancas = (simulado: Readonly<{ titulo: string }>) =>
-  simulado.titulo === TITULO_DE_FINANCAS
+export const ehDeFinancas = (simulado: Pick<Simulado, 'titulo' | 'materia'>) =>
+  simulado.materia === 'educacao-financeira' || simulado.titulo === TITULO_DE_FINANCAS
 /** As metas que a prova oferece e a de quem ainda não escolheu. */
 export function metasDaProva(
   prova: Readonly<{ realizador: boolean; financas: boolean }>,
@@ -317,31 +317,44 @@ export function textosDaAberturaDoRealizador(simulado: Simulado, comPlanoDoDia: 
   // Na olímpica, a calculadora é uma escolha (logo abaixo).
   // A prova de Computação não tem conta: nem calculadora, nem estimativa.
   const computacao = ehDeComputacao(simulado)
-  const subtituloCurto = `${curto}. ${SEM_PRESSA}${olimpica || computacao ? '' : ' Calculadora permitida.'}`
+  const subtituloCurto = `${curto}. ${SEM_PRESSA}${olimpica || computacao || ehDeFinancas(simulado) ? '' : ' Calculadora permitida.'}`
   const cartoes: readonly (readonly [string, string])[] = computacao
     ? CARTOES_COM_CONSULTA
-    : [
-        [
-          'Calculadora e consulta',
-          'A calculadora e as fórmulas à mão, sem decorar. Usar não tira ponto.',
-        ],
-        comItens
-          ? [
-              'O item c em três partes',
-              'Monte a resposta em partes e revise com os critérios antes de guardar.',
-            ]
-          : [
-              'Antes da calculadora',
-              'Quanto deve dar, mais ou menos? Estimar ajuda a conferir a conta.',
-            ],
-        simulado.questoes.some((q) => q.leitura)
-          ? ['Ler em partes', 'O enunciado separado em “o que eu sei” e “o que pede”, e o Ouvir.']
-          : ['Sem pressa', 'O tempo não entra no resultado. Dá para parar e continuar outro dia.'],
-        [
-          'Correção com o porquê',
-          'Dois caminhos, por que as outras não, onde a conta aparece e, em algumas, um valor para mexer.',
-        ],
-      ]
+    : ehDeFinancas(simulado)
+      ? [
+          [
+            'Condições da prova',
+            'Sem consulta ou calculadora neste simulado. As ferramentas continuam disponíveis nas aulas.',
+          ],
+          ['Estimativa', 'Compare a ordem de grandeza antes de marcar.'],
+          ['Leitura', 'Use a leitura em partes para organizar os dados.'],
+          ['Correção', 'Confira o raciocínio e treine novamente depois de entregar.'],
+        ]
+      : [
+          [
+            'Calculadora e consulta',
+            'A calculadora e as fórmulas à mão, sem decorar. Usar não tira ponto.',
+          ],
+          comItens
+            ? [
+                'O item c em três partes',
+                'Monte a resposta em partes e revise com os critérios antes de guardar.',
+              ]
+            : [
+                'Antes da calculadora',
+                'Quanto deve dar, mais ou menos? Estimar ajuda a conferir a conta.',
+              ],
+          simulado.questoes.some((q) => q.leitura)
+            ? ['Ler em partes', 'O enunciado separado em “o que eu sei” e “o que pede”, e o Ouvir.']
+            : [
+                'Sem pressa',
+                'O tempo não entra no resultado. Dá para parar e continuar outro dia.',
+              ],
+          [
+            'Correção com o porquê',
+            'Dois caminhos, por que as outras não, onde a conta aparece e, em algumas, um valor para mexer.',
+          ],
+        ]
   const guardado = 'Dá para sair e continuar outro dia.'
   const ouvir = [
     tituloDaAberturaDoRealizador(simulado, false),

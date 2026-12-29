@@ -5,41 +5,43 @@ import { useState } from 'react'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
 import { FalhaParcial, Vazio } from '@/components/familia/estados'
 import {
+  COM_CRIACOES,
   FERRAMENTA,
-  FERRAMENTAS,
-  type FerramentaDeCriar,
+  type FerramentaComCriacoes,
   type ItemCriado,
   mudouEm,
   recentesDoFiltro,
 } from '@/lib/criar'
 
-type Filtro = FerramentaDeCriar | 'todas'
+type Filtro = FerramentaComCriacoes | 'todas'
 
 /**
  * "Recentes" (prancha Criar): Nome, Ferramenta, Mudou em e "Abrir" (decisão da dona: sem a coluna
- * Situação nem o menu de ações), com os filtros Todas / Pensa / Pinta / Molda / Estúdio. As
+ * Situação nem o menu de ações), com os filtros Todas / Pensa / Pinta / Molda / Estúdio / Sonora. As
  * criações chegam juntas do servidor; o filtro só escolhe as linhas. No celular a ferramenta e a
  * data descem para baixo do nome.
  */
 export function Recentes({
   itens,
+  acesso,
   falharam,
   agora,
 }: {
+  acesso: import('@/lib/criar').CriarDados['acesso']
   itens: readonly ItemCriado[]
   /** As ferramentas cuja leitura falhou (nunca contam como "nada criado"). */
-  falharam: readonly FerramentaDeCriar[]
+  falharam: readonly FerramentaComCriacoes[]
   /** O relógio do servidor (ISO), para o "Hoje"/"Ontem" ser o mesmo nos dois lados. */
   agora: string
 }) {
   const [filtro, setFiltro] = useState<Filtro>('todas')
   const now = new Date(agora)
-  const todasFalharam = falharam.length === FERRAMENTAS.length
+  const todasFalharam = falharam.length === COM_CRIACOES.length
   const linhas = recentesDoFiltro(itens, filtro)
   const filtroFalhou = filtro !== 'todas' && falharam.includes(filtro)
   const opcoes: { key: Filtro; label: string }[] = [
     { key: 'todas', label: 'Todas' },
-    ...FERRAMENTAS.map((ferramenta) => ({ key: ferramenta.key, label: ferramenta.nome })),
+    ...COM_CRIACOES.map((ferramenta) => ({ key: ferramenta.key, label: ferramenta.nome })),
   ]
   return (
     <section
@@ -70,7 +72,7 @@ export function Recentes({
         <NaoDeuParaLer className="py-2">As suas criações continuam guardadas.</NaoDeuParaLer>
       ) : filtroFalhou ? (
         <NaoDeuParaLer className="py-2">
-          O que você criou no {FERRAMENTA[filtro as FerramentaDeCriar].nome} continua guardado.
+          O que você criou no {FERRAMENTA[filtro as FerramentaComCriacoes].nome} continua guardado.
         </NaoDeuParaLer>
       ) : linhas.length === 0 ? (
         <Vazio
@@ -79,7 +81,7 @@ export function Recentes({
           titulo={
             filtro === 'todas' ? 'Nada criado ainda.' : `Nada no ${FERRAMENTA[filtro].nome} ainda.`
           }
-          texto="Comece por uma das ferramentas acima. O que você criar aparece aqui."
+          texto="As criações que você salvar na conta aparecem aqui."
         />
       ) : (
         <table className="sz-tabela">
@@ -123,14 +125,20 @@ export function Recentes({
                     {quando}
                   </td>
                   <td className="w-px text-right">
-                    <Link
-                      href={item.href}
-                      prefetch={false}
-                      aria-label={`Abrir ${item.nome}`}
-                      className="sz-btn-quiet min-h-11 px-3 text-[0.9rem]"
-                    >
-                      Abrir
-                    </Link>
+                    {acesso[item.ferramenta].kind === 'aberta' ? (
+                      <Link
+                        href={item.href}
+                        prefetch={false}
+                        aria-label={`Abrir ${item.nome}`}
+                        className="sz-btn-quiet min-h-11 px-3 text-[0.9rem]"
+                      >
+                        Abrir
+                      </Link>
+                    ) : (
+                      <span className="text-[0.85rem] text-muted-foreground">
+                        {acesso[item.ferramenta].kind === 'fechada' ? 'Sem acesso' : 'Em consulta'}
+                      </span>
+                    )}
                   </td>
                 </tr>
               )

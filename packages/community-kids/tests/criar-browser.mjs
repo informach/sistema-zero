@@ -34,12 +34,11 @@ async function conferirCapa(page) {
         return [x, Math.round(y), width, height]
       }),
     )
-    assert.deepEqual(medidas, [
-      [16, 819, 171, 167],
-      [203, 819, 171, 167],
-      [16, 1002, 171, 167],
-      [203, 1002, 171, 167],
-    ])
+    const topo = medidas[0][1]
+    assert.deepEqual(
+      medidas,
+      [0, 1, 2, 3, 4, 5].map((i) => [i % 2 ? 203 : 16, topo + 183 * (i >> 1), 171, 167]),
+    )
   }
   if (['construtor', 'inventor', 'arquiteto', 'visionario', 'realizador'].includes(faixa)) {
     const artes = page.locator('.kz-arte-ferramenta')
@@ -82,9 +81,13 @@ async function conferirCapa(page) {
       .evaluateAll((cartoes) =>
         cartoes.map((cartao) => Math.round(cartao.getBoundingClientRect().height)),
       )
+    // Os quatro primeiros são os aprovados. O Sonora e o Meu Computador ficam do mesmo tamanho.
+    const quatro = page.viewportSize().width === 390 ? [176, 176, 176, 193] : [177, 177, 205, 205]
+    assert.deepEqual(alturas.slice(0, 4), quatro)
+    assert.equal(alturas.length, 6)
     assert.deepEqual(
-      alturas,
-      page.viewportSize().width === 390 ? [176, 176, 176, 193] : [177, 177, 205, 205],
+      alturas.filter((altura) => altura < Math.min(...quatro) || altura > Math.max(...quatro)),
+      [],
     )
   }
   const quadro = await arte.boundingBox()

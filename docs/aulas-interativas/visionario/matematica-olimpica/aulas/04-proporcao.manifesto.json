@@ -45,7 +45,7 @@
                   "plano": ["Medir no mapa", "Cada cm vale 7500", "Passar a metros"],
                   "tema": "#a3271f",
                   "previsao": {
-                    "pergunta": "Na escala 1 : 7500, o segmento do mapa dá mais ou menos que meio quilômetro na rua?",
+                    "pergunta": "O segmento mede menos de 6 cm no mapa. Na escala 1 : 7500, representa mais ou menos que meio quilômetro na rua?",
                     "opcoes": ["Mais de meio km", "Menos de meio km"]
                   },
                   "fronteira": {

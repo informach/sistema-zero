@@ -153,7 +153,13 @@ def historia(cid: str, fala: str) -> str:
 zappy_esperado = []
 for n in range(1, 16):
     m = json.loads((CURSO / 'nativo' / f'aula-{n}.manifesto.json').read_text(encoding='utf-8'))
-    momentos = m['blocks'][-1]['content']['activity']['momentos']
+    por_chave = {b['key']: b for b in m['blocks']}
+    ordem = [por_chave[k] for sec in m['sections'] for k in sec['blockKeys']]
+    videos = [b for b in ordem if 'plannedVideo' in b]
+    if len(videos) != 2 or ordem.index(videos[1]) >= ordem.index(por_chave['faca-voce']):
+        falha(f'Aula {n}: esperados dois vídeos antes do Faça você')
+        continue
+    momentos = por_chave['faca-voce']['content']['activity']['momentos']
     for j, mo in enumerate(momentos):
         cid = f'{PREFIXO}-a{n:02d}-p{j + 1:02d}'
         c = por_id.get(cid)
@@ -168,7 +174,7 @@ for n in range(1, 16):
                 falha(f'{cid}: a história do manifesto difere da fala do vídeo')
             if cfg['titulo'] != c['titulo'] or m['sections'][j]['title'] != c['titulo']:
                 falha(f'{cid}: título do manifesto difere do roteiro')
-            if f"Título: {c['titulo']}\n" not in m['blocks'][j]['plannedVideo']:
+            if f"Título: {c['titulo']}\n" not in videos[j]['plannedVideo']:
                 falha(f'{cid}: plannedVideo com outro título')
             if c['faca'] != i['prompt'] or c['pistas'] != ' '.join(i['hints']) or c['rever'] != mo['rever']:
                 falha(f'{cid}: Faça você, Rever ou Pistas do roteiro diferentes do pedido, da retomada e das pistas da atividade')

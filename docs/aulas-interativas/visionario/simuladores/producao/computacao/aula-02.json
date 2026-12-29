@@ -1,0 +1,473 @@
+{
+  "aula": 2,
+  "titulo": "Uma versão que funciona para todos",
+  "manifesto": "cursos/computacao/aula-2.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] Saiu a lista de aprovados do vestibular, com mil nomes em ordem alfabética, e o Dedé procura o nome da prima, Yara. Ele foi descendo do primeiro nome, um por um. Isso é busca sequencial: no pior caso, mil consultas. [curious] A Debinha fez diferente. Abriu a lista no meio, viu um nome com M, e como Y vem depois, descartou a primeira metade de uma vez. Depois abriu o meio do que sobrou, e assim por diante. Isso é busca binária, e ela só funciona porque a lista está em ordem. [interested, animated voice] Com mil nomes, quantas consultas, no máximo, até sobrar um só? Diga um número. [short pause] [pleased, lively voice] Dez. A cada consulta, sobra no máximo metade da lista. [thoughtful] Só que a lista precisou estar em ordem. Quando ordenar antes compensa, e quando não compensa? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai procurar um sensor e contar o custo.",
+      "cena": {
+        "clipe": "computacao-visionario-a02-p01",
+        "aula": 2,
+        "titulo": "Metade de cada vez",
+        "duracaoEstimadaS": 69,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "cenario": "sala-do-dede",
+        "objetos": [
+          "lista-de-aprovados",
+          "busca-sequencial",
+          "meio-da-lista",
+          "metade-descartada",
+          "dez-consultas",
+          "custo-de-ordenar",
+          "sensores-em-ordem"
+        ],
+        "planos": [
+          {
+            "ancora": "Saiu a lista de aprovados do vestibular,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Ele foi descendo do primeiro nome, um por um.",
+            "plano": "detalhe",
+            "alvo": "busca-sequencial"
+          },
+          {
+            "ancora": "Isso é busca sequencial:",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Abriu a lista no meio, viu um nome com M,",
+            "plano": "detalhe",
+            "alvo": "meio-da-lista"
+          },
+          {
+            "ancora": "descartou a primeira metade de uma vez.",
+            "plano": "detalhe",
+            "alvo": "metade-descartada"
+          },
+          {
+            "ancora": "Isso é busca binária,",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Com mil nomes, quantas consultas, no máximo, até sobrar um só?",
+            "plano": "detalhe",
+            "alvo": "dez-consultas"
+          },
+          {
+            "ancora": "Dez. A cada consulta, sobra no máximo metade da lista.",
+            "plano": "detalhe",
+            "alvo": "dez-consultas"
+          },
+          {
+            "ancora": "Quando ordenar antes compensa, e quando não compensa?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Saiu a lista de aprovados do vestibular,",
+            "alvo": "lista-de-aprovados",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala da casa do Dedé: ele no sofá com o celular, a Debinha ao lado com o notebook; na tela, uma lista longa de nomes em ordem alfabética, sem nenhum nome legível"
+          },
+          {
+            "ancora": "Saiu a lista de aprovados do vestibular,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Saiu a lista de aprovados do vestibular,",
+            "alvo": "dede-visionario",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Saiu a lista de aprovados do vestibular,",
+            "alvo": "debinha-visionario",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "Ele foi descendo do primeiro nome, um por um.",
+            "alvo": "busca-sequencial",
+            "mecanismo": "contar",
+            "detalhe": "Uma seta desce linha a linha desde o topo da lista; um contador ao lado sobe 1, 2, 3 e depois acelera; o Dedé afunda no sofá"
+          },
+          {
+            "ancora": "Ele foi descendo do primeiro nome, um por um.",
+            "alvo": "dede-visionario",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Isso é busca sequencial:",
+            "alvo": "helena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado da lista, com a etiqueta \"sequencial\" sobre a seta e o contador parado em \"até 1000\""
+          },
+          {
+            "ancora": "Isso é busca sequencial:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Abriu a lista no meio, viu um nome com M,",
+            "alvo": "meio-da-lista",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A lista vira uma faixa vertical em escala fixa; uma seta cai no meio, numa letra M grande, sem nome"
+          },
+          {
+            "ancora": "Abriu a lista no meio, viu um nome com M,",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "descartou a primeira metade de uma vez.",
+            "alvo": "metade-descartada",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "A metade de A a M se desprende e fica esmaecida, com textura de rascunho; a metade de baixo continua acesa"
+          },
+          {
+            "ancora": "descartou a primeira metade de uma vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Isso é busca binária,",
+            "alvo": "helena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado da faixa, com a etiqueta \"binária\" sobre a seta; um cadeado de \"em ordem\" aparece no alto da faixa"
+          },
+          {
+            "ancora": "Isso é busca binária,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Com mil nomes, quantas consultas, no máximo, até sobrar um só? Diga um número.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Com mil nomes, quantas consultas, no máximo, até sobrar um só?",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Dez. A cada consulta, sobra no máximo metade da lista.",
+            "alvo": "dez-consultas",
+            "mecanismo": "contar",
+            "detalhe": "O 1000 vira 500, 250, 125 e segue caindo até 1, enquanto dez casinhas de consulta acendem uma a uma"
+          },
+          {
+            "ancora": "Dez. A cada consulta, sobra no máximo metade da lista.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Dez. A cada consulta, sobra no máximo metade da lista.",
+            "alvo": "dede-visionario",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Quando ordenar antes compensa, e quando não compensa?",
+            "alvo": "custo-de-ordenar",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Lado a lado: uma pilha de nomes embaralhados com uma ampulheta de \"ordenar\" e, ao lado, a faixa em ordem com as dez consultas; nenhum lado é marcado"
+          },
+          {
+            "ancora": "Quando ordenar antes compensa, e quando não compensa?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "sensores-em-ordem",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, uma fileira de sensores numerados, virados para baixo"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a pilha embaralhada e a faixa em ordem lado a lado e, ao fundo, os sensores da horta virados para baixo; Helena em escuta"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[curious] O cursinho popular em que a Debinha é voluntária tem duas versões do site de inscrição. A primeira abre em 2 segundos; a segunda, em 3. A Debinha testou a primeira no notebook, no wi-fi da escola, e a segunda num celular antigo, no 4G do ponto de ônibus. [interested, animated voice] Além da versão, o que mudou entre os testes? [short pause] [pleased, lively voice] O aparelho e a rede também mudaram. [engaging, energetic, conversational voice] Para avaliar software, você fixa os critérios antes e muda uma coisa só. E o critério não é só abrir. Na versão rápida, a data de nascimento se escolhe voltando o calendário mês a mês. [playful] Duzentos toques e eu ainda nem cheguei em 2009! [engaging, energetic, conversational voice] O Dedé desistiu. [thoughtful] Por que o tempo de abertura não basta para dizer qual versão serve melhor a quem se inscreve? [short pause]\n\n[engaging, energetic, conversational voice] O tempo de abertura não conta a história toda. Vou percorrer o calendário com a tecla Tab até chegar em Salvar. Se o foco ficar preso, nem existe tempo de conclusão.\n\n[upbeat, encouraging voice] Agora é a sua vez: ache o sensor com a busca mais barata e, depois, escolha a versão do painel com um teste justo.",
+      "cena": {
+        "clipe": "computacao-visionario-a02-p02",
+        "aula": 2,
+        "titulo": "Rápido para quem?",
+        "duracaoEstimadaS": 81,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "cenario": "sala-de-projetos",
+        "objetos": [
+          "site-do-cursinho",
+          "versao-rapida",
+          "versao-lenta",
+          "teste-desigual",
+          "criterios-antes",
+          "calendario-mes-a-mes",
+          "painel-em-dois-aparelhos",
+          "computador-vi-0-2-3"
+        ],
+        "planos": [
+          {
+            "ancora": "O cursinho popular em que a Debinha é voluntária",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "A primeira abre em 2 segundos; a segunda, em 3.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "a segunda num celular antigo, no 4G do ponto de ônibus.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Além da versão, o que mudou entre os testes?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "O aparelho e a rede também mudaram.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Para avaliar software, você fixa os critérios antes e muda uma coisa só.",
+            "plano": "detalhe",
+            "alvo": "criterios-antes"
+          },
+          {
+            "ancora": "Na versão rápida, a data de nascimento se escolhe voltando o calendário mês a mês.",
+            "plano": "detalhe",
+            "alvo": "calendario-mes-a-mes"
+          },
+          {
+            "ancora": "Duzentos toques e eu ainda nem cheguei em 2009!",
+            "plano": "proximo",
+            "alvo": "dede-visionario"
+          },
+          {
+            "ancora": "O Dedé desistiu.",
+            "plano": "detalhe",
+            "alvo": "calendario-mes-a-mes"
+          },
+          {
+            "ancora": "Por que o tempo de abertura não basta",
+            "plano": "comparacao"
+          },
+          {
+            "alvo": "computador-vi-0-2-3",
+            "ancora": "O tempo de abertura não conta a história toda",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O cursinho popular em que a Debinha é voluntária",
+            "alvo": "site-do-cursinho",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de projetos: a Debinha com um crachá de voluntária do cursinho popular, na bancada; à esquerda, um notebook; no meio, um celular antigo, os dois com o mesmo site de inscrição"
+          },
+          {
+            "ancora": "O cursinho popular em que a Debinha é voluntária",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O cursinho popular em que a Debinha é voluntária",
+            "alvo": "debinha-visionario",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "O cursinho popular em que a Debinha é voluntária",
+            "alvo": "dede-visionario",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "A primeira abre em 2 segundos; a segunda, em 3.",
+            "alvo": "versao-rapida",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Duas barras de tempo na mesma escala, uma com 2 segundos e outra com 3, sob os dois aparelhos"
+          },
+          {
+            "ancora": "A primeira abre em 2 segundos; a segunda, em 3.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "a segunda num celular antigo, no 4G do ponto de ônibus.",
+            "alvo": "teste-desigual",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Sob o notebook aparece um ícone de wi-fi da escola; sob o celular, um ícone de 4G e um ponto de ônibus em miniatura"
+          },
+          {
+            "ancora": "a segunda num celular antigo, no 4G do ponto de ônibus.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-d",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "Além da versão, o que mudou entre os testes?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Além da versão, o que mudou entre os testes?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O aparelho e a rede também mudaram.",
+            "alvo": "teste-desigual",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Um contorno passa pela versão, pelo aparelho e pela rede de cada lado: três diferenças marcadas"
+          },
+          {
+            "ancora": "O aparelho e a rede também mudaram.",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O aparelho e a rede também mudaram.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O aparelho e a rede também mudaram.",
+            "alvo": "debinha-visionario",
+            "pose": "surpresa",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Para avaliar software, você fixa os critérios antes e muda uma coisa só.",
+            "alvo": "criterios-antes",
+            "mecanismo": "aparecer",
+            "detalhe": "No quadro da direita da bancada, uma ficha de critérios com dois espaços em branco, presa antes dos aparelhos; os dois aparelhos ficam iguais e só o site muda"
+          },
+          {
+            "ancora": "Para avaliar software, você fixa os critérios antes e muda uma coisa só.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Na versão rápida, a data de nascimento se escolhe voltando o calendário mês a mês.",
+            "alvo": "calendario-mes-a-mes",
+            "mecanismo": "contar",
+            "detalhe": "Na tela da versão rápida, um calendário pequeno; uma seta de voltar o mês é tocada sem parar, e os anos descem um por um"
+          },
+          {
+            "ancora": "Na versão rápida, a data de nascimento se escolhe voltando o calendário mês a mês.",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Duzentos toques e eu ainda nem cheguei em 2009!",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "expressao": "duvida",
+            "tom": "[thoughtful]"
+          },
+          {
+            "ancora": "Duzentos toques e eu ainda nem cheguei em 2009!",
+            "alvo": "debinha-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé desistiu.",
+            "alvo": "calendario-mes-a-mes",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O calendário para antes de 2009; o Dedé larga o celular na bancada e cruza os braços"
+          },
+          {
+            "ancora": "O Dedé desistiu.",
+            "alvo": "dede-visionario",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Por que o tempo de abertura não basta",
+            "alvo": "versao-lenta",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "As duas versões lado a lado, com as barras de tempo e o calendário parado em 2009; nenhuma é marcada"
+          },
+          {
+            "ancora": "Por que o tempo de abertura não basta para dizer qual versão serve melhor a quem se inscreve?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "alvo": "computador-vi-0-2-3",
+            "ancora": "O tempo de abertura não conta a história toda",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Visionário. Mostrar O calendário sem mouse. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "painel-em-dois-aparelhos",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; na tela grande, a fileira de sensores virados para baixo e duas versões do painel da horta, sem resultado"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "as duas versões lado a lado sem veredito e, ao fundo, os sensores virados e as duas versões do painel da horta; Helena em escuta"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

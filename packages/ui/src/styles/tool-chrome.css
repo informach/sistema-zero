@@ -1033,6 +1033,17 @@
     --sz-ed-tile-ink: #ffffff;
   }
 
+  [data-sz-ed-tool="sonora"] {
+    --sz-ed-tool: #c8246f;
+    --sz-ed-tile: #c8246f;
+    --sz-ed-tile-ink: #ffffff;
+  }
+  [data-sz-ed-tool="meu-computador"] {
+    --sz-ed-tool: #0b7a54;
+    --sz-ed-tile: #0b7a54;
+    --sz-ed-tile-ink: #ffffff;
+  }
+
   .sz-ed-sr {
     position: absolute;
     width: 1px;
@@ -1228,7 +1239,7 @@
     gap: 0.5rem;
   }
 
-  /* "Ferramentas do Família": o seletor das quatro. */
+  /* "Ferramentas do Família": o seletor. */
   .sz-ed-menu {
     position: absolute;
     left: 0;

@@ -1,0 +1,396 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-14-tempo-e-medidas",
+  "title": "Tempo, unidades e escalas",
+  "blocks": [
+    {
+      "key": "video-14-ideia",
+      "plannedVideo": "Título: A hora tem sessenta minutos\n\nFala integral e direção visual no roteiro 14-tempo-e-medidas.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-14-ideia-1",
+      "plannedVideo": "Título: Pela hora cheia ou desde a meia-noite\n\nFala integral e direção visual no roteiro 14-tempo-e-medidas.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nSe um turno começa à noite, o horário de saída pode parecer menor que o de entrada. Vou acompanhar a virada do relógio e conferir também o dia."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Depois dos dois casos, faça “Uma viagem entre dois dias” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: na hora cheia, os minutos zeram, e dali em diante cada hora vale sessenta minutos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A sessão começa às 8h20 e termina às 10h10. Ande pela linha do tempo até a bandeira.",
+                "hints": ["Ande de 10 em 10 até as 9h. Depois use o +1 hora."],
+                "config": {
+                  "mechanic": "aula_rea_duracao",
+                  "momento": 1,
+                  "hora": 8,
+                  "inicio": 20,
+                  "fim": 130,
+                  "ate": 150,
+                  "trechos": true,
+                  "plano": ["Até a hora cheia", "Horas inteiras", "Minutos que faltam"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "De 8h20 até 10h10: dura mais ou menos que 2 horas?",
+                    "opcoes": ["Mais de 2 h", "Menos de 2 h"]
+                  },
+                  "situacao": {
+                    "contexto": "Um ônibus sai às 7h45 e chega às 9h20. Quanto tempo dura a viagem, em minutos?",
+                    "metodos": [
+                      "Fazer 9,20 − 7,45 = 1,75 hora",
+                      "Ir até as 8h, somar a hora inteira e o resto",
+                      "Olhar o tempo que o aplicativo mostra"
+                    ],
+                    "pergunta": "Por que parar na hora cheia ajuda?",
+                    "razoes": [
+                      "Na hora cheia os minutos zeram: dali em diante, cada hora vale 60 minutos.",
+                      "Porque o ônibus faz uma parada às 8h.",
+                      "Porque toda viagem dura menos de 2 horas."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_duracao",
+                  "minutos": 110,
+                  "registro": [
+                    {
+                      "certo": 110,
+                      "erros": [
+                        {
+                          "valor": 190,
+                          "fala": "Isso conta a hora como 100 minutos. Uma hora tem 60."
+                        },
+                        {
+                          "valor": 150,
+                          "fala": "Esse número junta as horas e os minutos como se fossem um número só. Uma hora tem 60 minutos."
+                        },
+                        {
+                          "valor": 50,
+                          "fala": "Faltou um trecho: a linha do tempo tem três. Confira o do meio."
+                        }
+                      ],
+                      "outro": "Some os três trechos da linha."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "valor": 190,
+                      "marca": "hora"
+                    },
+                    {
+                      "valor": 150,
+                      "marca": "hora"
+                    },
+                    {
+                      "valor": 50,
+                      "marca": "hora"
+                    },
+                    {
+                      "marca": "trechos"
+                    }
+                  ],
+                  "explanation": "Isso! 40 + 60 + 10 = 110 minutos, de 8h20 até 10h10.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Hora não é base 100: 1 hora tem 60 minutos. 9,20 − 7,45 mistura as unidades.",
+                      "É a mesma matemática da aula: 15 até as 8h, mais a hora inteira até as 9h, mais 20. São 95 minutos.",
+                      "Faz sentido na vida, mas não responde: os horários de saída e chegada já dão a duração."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 40 + 60 + 10 = 110 minutos, de 8h20 até 10h10.",
+                      "A hora cheia é um marco da conta, não da viagem: serve para qualquer horário.",
+                      "Não há essa regra: de 7h45 até 10h20 são 155 minutos, mais de 2 horas."
+                    ]
+                  }
+                }
+              },
+              "desafio": "Um turno começa às 23h40 e acaba à 1h15 do dia seguinte. Como dividir o intervalo para conferir a duração?",
+              "percursoRealizador": "3-14"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: uma hora tem sessenta minutos, e a calculadora conta em base dez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora começa às 8h30 e termina às 10h10. Ande e depois digite o total.",
+                "hints": [
+                  "Primeiro chegue à hora cheia. Depois conte cada hora inteira como 60 minutos."
+                ],
+                "config": {
+                  "mechanic": "aula_rea_duracao",
+                  "momento": 2,
+                  "hora": 8,
+                  "inicio": 30,
+                  "fim": 130,
+                  "ate": 150,
+                  "trechos": false,
+                  "plano": ["Até a hora cheia", "Horas inteiras", "Minutos que faltam"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "Agora começa às 8h30, 10 minutos depois. A duração…",
+                    "opcoes": ["Aumenta 10 min", "Diminui 10 min", "Fica igual"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma pessoa entra no trabalho às 13h50 e sai às 18h05. Quantos minutos ela trabalhou?",
+                    "metodos": [
+                      "Até as 14h, mais as horas inteiras, mais o resto",
+                      "Fazer 18,05 − 13,50 = 4,55 horas",
+                      "Confiar no registro do ponto"
+                    ],
+                    "pergunta": "Como conferir os 255 minutos?",
+                    "razoes": [
+                      "Porque 4 horas são 400 minutos.",
+                      "Porque o expediente da tarde sempre tem 4 horas.",
+                      "Voltando ao início: 13h50 + 255 min = 13h50 + 4h15 = 18h05."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_duracao",
+                  "minutos": 100,
+                  "registro": [
+                    {
+                      "certo": 100,
+                      "erros": [
+                        {
+                          "valor": 180,
+                          "fala": "Isso subtrai os horários como números comuns. Uma hora tem 60 minutos: some os trechos."
+                        },
+                        {
+                          "valor": 140,
+                          "fala": "Esse número junta as horas e os minutos como se fossem um número só. Uma hora tem 60 minutos."
+                        },
+                        {
+                          "valor": 110,
+                          "fala": "110 era o caso anterior. Agora a sessão começa às 8h30."
+                        }
+                      ],
+                      "outro": "Some os três trechos da linha."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "valor": 180,
+                      "marca": "hora"
+                    },
+                    {
+                      "valor": 140,
+                      "marca": "hora"
+                    },
+                    {
+                      "valor": 110,
+                      "marca": "inicio"
+                    },
+                    {
+                      "marca": "trechos"
+                    }
+                  ],
+                  "explanation": "100 minutos! 30 até as 9h, mais 60, mais 10.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 10 até as 14h, mais 240, mais 5. São 255 minutos.",
+                      "Isso trata a hora como 100 minutos. De 13h50 até 18h05 não são 4h55.",
+                      "Faz sentido na vida, mas não responde: a pergunta é conferir a conta dos minutos."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "1 hora tem 60 minutos: 4 horas são 240, não 400.",
+                      "Não há essa regra: de 13h50 até 17h05 são 195 minutos.",
+                      "100 minutos! 30 até as 9h, mais 60, mais 10."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Uma viagem entre dois dias",
+              "rever": "Separe o tempo antes e depois da meia-noite.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Teste uma viagem de 75 minutos a partir das 22h45. Escolha 22 no controle de hora. Os minutos de saída ficam em 45. Compare os testes antes de concluir.",
+                "hints": ["Separe o tempo antes e depois da meia-noite."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-2-14-3",
+                  "band": "realizador",
+                  "title": "Uma viagem entre dois dias",
+                  "goal": "Teste uma viagem de 75 minutos a partir das 22h45. Escolha 22 no controle de hora. Os minutos de saída ficam em 45. Compare os testes antes de concluir.",
+                  "help": "Separe o tempo antes e depois da meia-noite.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Em qual viagem a chegada é exatamente à meia-noite?",
+                      "choices": ["Na segunda", "Na primeira"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Laboratório",
+                      "say": "Teste uma viagem de 75 minutos a partir das 22h45. Escolha 22 no controle de hora. Os minutos de saída ficam em 45. Use Testar.",
+                      "tip": "Separe o tempo antes e depois da meia-noite.",
+                      "done": [
+                        {
+                          "key": "ensaio:22,75"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Laboratório",
+                      "say": "Mude só a hora para 23. A saída passa a ser às 23h45. Use Testar.",
+                      "tip": "Separe o tempo antes e depois da meia-noite.",
+                      "done": [
+                        {
+                          "key": "ensaio:23,75"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Separe o tempo antes e depois da meia-noite.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "relogio"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-2-14-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:22,75",
+                      "accept": ["sim"],
+                      "hint": "Teste uma viagem de 75 minutos a partir das 22h45. Escolha 22 no controle de hora. Os minutos de saída ficam em 45."
+                    },
+                    {
+                      "key": "ensaio:23,75",
+                      "accept": ["sim"],
+                      "hint": "Mude só a hora para 23. A saída passa a ser às 23h45."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Na primeira"],
+                      "hint": "Separe o tempo antes e depois da meia-noite."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "22,75"],
+                    ["ensaiar", "23,75"],
+                    ["campo:fim", "Na primeira"]
+                  ],
+                  "explanation": "Na primeira viagem, os 75 minutos completam o dia. Na segunda, uma das horas já pertence ao dia seguinte."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-14-conferir",
+      "plannedVideo": "Título: Conferir a solução: a vírgula da planilha\n\nFala integral e direção visual no roteiro 14-tempo-e-medidas.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A hora tem sessenta minutos",
+      "objective": "Calcular uma duração em minutos indo até a hora cheia, somando as horas inteiras e os minutos que faltam (ou pelos minutos desde a meia-noite), justificar por que a hora não se subtrai como número decimal e converter uma fração de hora em minutos.",
+      "intent": "explanation",
+      "blockKeys": ["video-14-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-14-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Pela hora cheia ou desde a meia-noite",
+      "objective": "Calcular uma duração em minutos indo até a hora cheia, somando as horas inteiras e os minutos que faltam (ou pelos minutos desde a meia-noite), justificar por que a hora não se subtrai como número decimal e converter uma fração de hora em minutos.",
+      "intent": "explanation",
+      "blockKeys": ["video-14-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-14-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Calcular uma duração em minutos indo até a hora cheia, somando as horas inteiras e os minutos que faltam (ou pelos minutos desde a meia-noite), justificar por que a hora não se subtrai como número decimal e converter uma fração de hora em minutos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Conferir a solução: a vírgula da planilha",
+      "objective": "Calcular uma duração em minutos indo até a hora cheia, somando as horas inteiras e os minutos que faltam (ou pelos minutos desde a meia-noite), justificar por que a hora não se subtrai como número decimal e converter uma fração de hora em minutos.",
+      "intent": "explanation",
+      "blockKeys": ["video-14-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-14-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-14-ideia-2",
+    "video-14-ideia-3",
+    "video-14-ideia-4",
+    "video-14-ideia-5"
+  ]
+}

@@ -1,0 +1,453 @@
+{
+  "versao": 1,
+  "cenario": "aberta-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-arquiteto",
+      "x": 1678,
+      "y": 263,
+      "escala": 1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aberta-14-2-00",
+      "id": "aberta-14-2-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "O primo do Dedé faz entregas de bicicleta.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "um sistema que monta a rota e a escala",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-14-2-01",
+      "id": "aberta-14-2-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "um sistema que monta a rota e a escala",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o tempo médio caiu de 40 para 30 minutos.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-14-2-02",
+      "id": "aberta-14-2-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o tempo médio caiu de 40 para 30 minutos.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Meu primo chega em casa moído, e o aplicativo comemora.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-14-2-03",
+      "id": "aberta-14-2-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o sistema cortou as pausas,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e não existe botão para contestar a escala.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-14-2-04",
+      "id": "aberta-14-2-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "e não existe botão para contestar a escala.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Meu primo chega em casa moído, e o aplicativo comemora.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-14-2-05",
+      "id": "aberta-14-2-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Um teste responsável",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "o aplicativo vê que o primo do Dedé não parou para almoçar?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-14-2-06",
+      "id": "aberta-14-2-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "o aplicativo vê que o primo do Dedé não parou para almoçar?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-14-2-07",
+      "id": "aberta-14-2-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Não vê.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Que outra medida você poria ao lado do tempo de entrega?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-14-2-08",
+      "id": "aberta-14-2-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Que outra medida você poria ao lado do tempo de entrega?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Uma opção é comparar o tempo de entrega com o número de pausas.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-14-2-09",
+      "id": "aberta-14-2-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Uma opção é comparar o tempo de entrega com o número de pausas.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Uma regra para a fila precisa de um teste de fronteira",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-14-2-10",
+      "id": "aberta-14-2-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Uma regra para a fila precisa de um teste de fronteira",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Vou seguir as setas",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-14-2-11",
+      "id": "aberta-14-2-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Vou seguir as setas",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "No painel da feira, uma fila menor pode custar mais energia",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-14-2-12",
+      "id": "aberta-14-2-12",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "No painel da feira, uma fila menor pode custar mais energia",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quem paga",
+        "offset": 0
+      }
+    },
+    {
+      "arte": "aberta-14-2-13",
+      "id": "aberta-14-2-13",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "quem paga",
+        "offset": 0
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-14-2-14",
+      "id": "aberta-14-2-14",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aberta-14-2-02",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "o tempo médio caiu de 40 para 30 minutos.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Meu primo chega em casa moído, e o aplicativo comemora.",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "dede-arquiteto",
+      "plano": "proximo",
+      "zoom": 1.92,
+      "centroX": 960,
+      "centroY": 350,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Meu primo chega em casa moído, e o aplicativo comemora.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Um teste responsável",
+        "offset": 0
+      },
+      "compor": [
+        {
+          "ids": [
+            "dede-arquiteto"
+          ],
+          "dx": -718.0,
+          "dy": -127.0,
+          "escala": 1.0
+        },
+        {
+          "ids": [
+            "helena"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "aberta-14-2-06",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "o aplicativo vê que o primo do Dedé não parou para almoçar?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "dede-arquiteto",
+      "em": {
+        "fala": "Meu primo chega em casa moído, e o aplicativo comemora.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "o aplicativo vê que o primo do Dedé não parou para almoçar? Responda com o polegar.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Que outra medida você poria ao lado do tempo de entrega? E quem participa da revisão?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Mais de uma medida",
+      "ilustracao": "aberta-14-2-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-arquiteto",
+      "fala": "Meu primo chega em casa moído, e o aplicativo comemora.",
+      "tomada": "fala-9fc4785daad7b2c17ac5158a"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

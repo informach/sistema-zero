@@ -22,6 +22,8 @@ const gestures: Record<string, string> = {
   sentado: 'repouso',
   agachado: 'repouso',
 }
+export const gestosDoRoteiro = Object.values(gestures)
+
 // Cada dupla segue a ordem dos dois clipes da aula. São peças de ensaio, ainda sem coreografia final.
 const scenes: Record<string, string[][]> = {
   'computacao-faisca': [
@@ -72,6 +74,10 @@ export function margemDeEdicao(e: Entry) {
   return isSpark(e) ||
     e.faixa === 'explorador' ||
     e.faixa === 'construtor' ||
+    e.faixa === 'inventor' ||
+    (e.faixa === 'realizador' && e.papel === 'aluno') ||
+    e.curso === 'computacao-visionario' ||
+    e.curso === 'computacao-arquiteto' ||
     CURSOS_DA_CENA_VIVA.includes(e.curso)
     ? 1.5
     : 0

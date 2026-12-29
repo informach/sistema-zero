@@ -103,7 +103,7 @@ function nascimentoPorExtenso(dia: string) {
  * pedido anterior usa a mesma.
  */
 export function MolduraDaNovaCrianca({
-  lead = 'Três passos. A criança entra pelo Kids, num aparelho que você autoriza.',
+  lead = 'Preencha os dados, escolha a vaga e confirme sua responsabilidade. A criança terá um perfil próprio no Kids.',
   children,
 }: {
   lead?: string
@@ -235,14 +235,14 @@ function DepoisDisso({ apelido }: { apelido: string }) {
   const itens = [
     {
       icone: TabletSmartphone,
-      titulo: 'Autorizar um aparelho',
-      texto: `Você gera um código e digita no tablet ou no computador ${de}.`,
+      titulo: 'Em outro aparelho',
+      texto: `Na página da criança, abra Permissões e escolha Tempo e aparelhos. Gere um código e digite no tablet ou computador ${de}.`,
     },
     {
       icone: ArrowRight,
-      titulo: `Abrir o Kids ${de}`,
+      titulo: 'Neste aparelho',
       texto:
-        'Neste aparelho, a sua área fecha e a da criança abre. Para voltar, você entra de novo.',
+        'Escolha “Abrir o Kids” e confirme a troca. Sua sessão do Família será encerrada. Para voltar, entre novamente.',
     },
   ]
   return (
@@ -252,7 +252,7 @@ function DepoisDisso({ apelido }: { apelido: string }) {
         className="sz-card sz-parte-familia flex flex-col gap-3 p-5"
       >
         <h2 id="depois-disso" className="sz-h3">
-          Depois disso
+          Como entrar no Kids depois do cadastro
         </h2>
         <ol className="flex flex-col gap-3">
           {itens.map((item) => (
@@ -270,11 +270,11 @@ function DepoisDisso({ apelido }: { apelido: string }) {
       </section>
       <section aria-labelledby="tudo-desligado" className="sz-linha-ok flex flex-col gap-2 p-5">
         <h2 id="tudo-desligado" className="font-extrabold">
-          Começa tudo desligado
+          Privacidade desde o início
         </h2>
         <p className="text-[0.9rem] text-foreground">
-          O perfil público e a fala na comunidade começam desligados. Você liga, se quiser, na
-          página da criança.
+          O perfil público e a fala na comunidade começam desativados. Você pode rever essas
+          escolhas em Permissões.
         </p>
       </section>
       <section aria-labelledby="por-que-dados" className="sz-flat flex flex-col gap-2 p-5">
@@ -283,7 +283,7 @@ function DepoisDisso({ apelido }: { apelido: string }) {
         </h2>
         <p className="text-[0.9rem] text-muted-foreground">
           O nome completo vai no certificado. O apelido é o único nome que outras crianças veem. A
-          data de nascimento escolhe a faixa.
+          data de nascimento define a faixa de idade e adapta as atividades do Kids.
         </p>
       </section>
     </aside>
@@ -683,8 +683,8 @@ export function FamilyProfileWorkspace({
           <FamilySubscribeSetup viewerId={parentId} trial>
             <CartaoDaNovaCrianca titulo="Confira o acesso da sua família">
               <p>
-                Confira os acessos disponíveis em Minha família. Para cadastrar uma criança, você
-                precisa de uma vaga e da permissão de administrar a família.
+                Para adicionar uma criança, você precisa de uma vaga no Kids e da permissão de
+                administrar a família. Se recebeu um convite, use o link enviado pelo responsável.
               </p>
               <Link className="sz-btn self-start" href="/minha-familia" prefetch={false}>
                 Ver Minha família
@@ -699,7 +699,8 @@ export function FamilyProfileWorkspace({
         <div className="max-w-3xl">
           <CartaoDaNovaCrianca titulo="Ainda não disponível">
             <p className="text-muted-foreground">
-              A criação de perfil por fonte ainda não foi aberta pela equipe. Tente mais tarde.
+              Ainda não foi possível abrir o cadastro. Volte mais tarde ou procure a equipe em
+              Ajuda.
             </p>
           </CartaoDaNovaCrianca>
         </div>
@@ -960,8 +961,8 @@ export function FamilyProfileWorkspace({
                   !sourcesLoading &&
                   !sourcesError ? (
                   <p className="sz-flat px-4 py-3">
-                    Sua família ainda não tem uma fonte com vaga para perfis. Uma compra, bolsa ou
-                    ingresso aparece aqui assim que for confirmado.
+                    Não encontramos uma vaga disponível. Se você acabou de receber um acesso,
+                    atualize as opções abaixo antes de tentar de novo.
                   </p>
                 ) : null}
                 <button

@@ -1,0 +1,304 @@
+{
+  "aula": 9,
+  "titulo": "Conhecer a renda fixa",
+  "manifesto": "cursos/educacao-financeira/aula-9.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Com o primeiro dinheiro guardado do estágio, Debinha foi comparar onde deixá-lo por um ano, e a expressão que mais aparece é renda fixa. Renda fixa, então já sei quanto vou ter daqui a um ano. Fixo não é o valor que ela vai receber: em renda fixa, o que fica combinado na contratação é a regra do rendimento. E a regra não garante o pagamento, porque quem pegou o dinheiro, o emissor, pode ter dificuldade para pagar. Há três tipos de regra. Na prefixada, a taxa inteira já é conhecida no começo, como um cadeado. Na pós-fixada, o rendimento acompanha uma referência que só se conhece depois, como o CDI, feito um ponteiro. Na híbrida, um índice de preços, como o IPCA, se junta a uma taxa travada: cadeado e ponteiro juntos.\n\n[confident, clear, unhurried voice] No contrato híbrido, os dois pedaços não se somam: se multiplicam. Imagine que a inflação do ano foi de três por cento e a taxa travada é de sete. Somando, daria dez. Mas o dinheiro primeiro acompanha os preços, fator um vírgula zero três, e depois ganha os sete por cento sobre o valor já corrigido, fator um vírgula zero sete. Multiplicando, dá um vírgula um zero dois um, ou seja, dez vírgula vinte e um por cento no ano. Por que o resultado passa um pouco de dez? [short pause] Porque os sete por cento também incidem sobre a correção da inflação.\n\n[curious] Agora três contratos para um ano, até o vencimento, sem custos. A paga onze por cento combinados na contratação. B acompanha cem por cento do CDI. C junta a inflação do cenário, seis por cento, com uma taxa real de cinco. Antes de associar cada contrato à sua regra, um palpite: ao combinar os fatores, C passa A? [short pause]",
+      "cena": {
+        "clipe": "olitef-visionario-fundamentos-a09-p01",
+        "aula": 9,
+        "duracaoEstimadaS": 134,
+        "elenco": [
+          "helena",
+          "debinha-visionario"
+        ],
+        "cenario": "simulador-renda-fixa",
+        "objetos": [
+          "tela-simulador",
+          "cadeado",
+          "ponteiro",
+          "cadeado-ponteiro",
+          "regua-fatores",
+          "cartoes-contratos"
+        ],
+        "planos": [
+          {
+            "ancora": "Com o primeiro dinheiro guardado do estágio",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Renda fixa, então já sei quanto vou ter daqui a um ano.",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Há três tipos de regra",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Porque os sete por cento também incidem sobre a correção da inflação",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora três contratos para um ano",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Com o primeiro dinheiro guardado do estágio",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Debinha diante da tela desenhada do simulador, sem marca, com a expressão renda fixa no topo. Helena entra pela direita."
+          },
+          {
+            "ancora": "Com o primeiro dinheiro guardado do estágio",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Renda fixa, então já sei quanto vou ter daqui a um ano.",
+            "alvo": "debinha-visionario",
+            "mecanismo": "troca de estado",
+            "detalhe": "Debinha fala, apontando a expressão renda fixa no topo da tela."
+          },
+          {
+            "ancora": "Renda fixa, então já sei quanto vou ter daqui a um ano.",
+            "alvo": "debinha-visionario",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "o que fica combinado na contratação é a regra do rendimento",
+            "alvo": "tela-simulador",
+            "mecanismo": "mover",
+            "detalhe": "A palavra fixa se desloca do valor final para um cartão de regra."
+          },
+          {
+            "ancora": "o que fica combinado na contratação é a regra do rendimento",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Há três tipos de regra",
+            "alvo": "cadeado-ponteiro",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma legenda de exemplo aparece, item por item: cadeado (taxa travada), ponteiro (referência que muda) e cadeado com ponteiro (as duas coisas)."
+          },
+          {
+            "ancora": "Há três tipos de regra",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "os dois pedaços não se somam: se multiplicam",
+            "alvo": "regua-fatores",
+            "mecanismo": "separar e juntar",
+            "detalhe": "Régua dos fatores: 1,03 da inflação e 1,07 da taxa travada; a soma 10% aparece riscada e o produto 1,1021 aparece ao lado."
+          },
+          {
+            "ancora": "os dois pedaços não se somam: se multiplicam",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Por que o resultado passa um pouco de dez?",
+            "alvo": "regua-fatores",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A régua parada com o produto em destaque. Pausa de 3 s."
+          },
+          {
+            "ancora": "Por que o resultado passa um pouco de dez?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Porque os sete por cento também incidem sobre a correção da inflação",
+            "alvo": "regua-fatores",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Um pedacinho da barra de juros cresce sobre o trecho da correção."
+          },
+          {
+            "ancora": "Porque os sete por cento também incidem sobre a correção da inflação",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Agora três contratos para um ano",
+            "alvo": "cartoes-contratos",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para três cartões, A, B e C, com os dados do caso; a legenda fica ao lado e nenhum cartão recebe símbolo."
+          },
+          {
+            "ancora": "ao combinar os fatores, C passa A?",
+            "alvo": "cartoes-contratos",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os três cartões parados, sem símbolo, e a régua vazia. Pausa de 4 s."
+          },
+          {
+            "ancora": "ao combinar os fatores, C passa A?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "Os cartões A, B e C com os dados do caso, sem símbolo de regra, a legenda ao lado e a régua dos fatores vazia.",
+        "titulo": "O que fica combinado na renda fixa?"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[curious] Dedé recebeu no celular um anúncio piscando: CDB a cento e dez por cento do CDI. Cento e dez por cento do CDI, o dinheiro vai mais que dobrar! Calma, Zappy. Quanto esse anúncio paga de verdade? [short pause]\n\n[confident, clear, unhurried voice] O CDI é uma taxa de referência, que acompanha os empréstimos de um dia entre os bancos e muda com o tempo. A porcentagem do anúncio vale sobre essa taxa, e não sobre o dinheiro. Se o CDI do ano for de oito por cento, cento e dez por cento dele são oito mais um décimo de oito: oito vírgula oito por cento ao ano. Para comparar com um título prefixado de nove por cento, os dois precisam estar na mesma unidade e no mesmo período, taxa ao ano, para o mesmo ano. Nessa estimativa, o prefixado fica à frente. Só que um dos dois números depende do CDI e o outro não: se o CDI mudar, a comparação pode mudar. E essa conta proporcional é uma simplificação para comparar, porque o contrato real acumula a taxa dia a dia e ainda tem impostos e custos.\n\n[engaging, energetic, conversational voice] Para descobrir quanto um pagamento futuro representa hoje, divido pelo fator de cada ano. Por exemplo, cento e dez reais em um ano equivalem a cem hoje se a taxa for dez por cento. E se o mercado passar a exigir mais?\n\n[curious] Agora dois contratos para o mesmo período, num modelo simplificado: X paga cento e vinte por cento do CDI, e Y, uma taxa fixa de doze por cento, sem custos nem impostos. No cenário inicial, o CDI acumulado é de nove por cento. Antes de comparar, um palpite: quem fica na frente? [short pause]",
+      "cena": {
+        "clipe": "olitef-visionario-fundamentos-a09-p02",
+        "aula": 9,
+        "duracaoEstimadaS": 127,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "zappy"
+        ],
+        "cenario": "anuncio-cdi",
+        "objetos": [
+          "anuncio-celular",
+          "escala-taxas",
+          "barra-cdi",
+          "barra-prefixado",
+          "cartoes-xy",
+          "computador-vi-1-9-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Dedé recebeu no celular um anúncio piscando",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Cento e dez por cento do CDI, o dinheiro vai mais que dobrar!",
+            "plano": "médio"
+          },
+          {
+            "ancora": "A porcentagem do anúncio vale sobre essa taxa, e não sobre o dinheiro",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "se o CDI mudar, a comparação pode mudar",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-vi-1-9-3",
+            "ancora": "Para descobrir quanto um pagamento futuro representa hoje, divido pelo fator de cada ano",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora dois contratos para o mesmo período",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Dedé recebeu no celular um anúncio piscando",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé no ônibus; no celular desenhado, um anúncio sem marca pisca: 110% do CDI. Helena entra pela direita."
+          },
+          {
+            "ancora": "Dedé recebeu no celular um anúncio piscando",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Cento e dez por cento do CDI, o dinheiro vai mais que dobrar!",
+            "alvo": "anuncio-celular",
+            "mecanismo": "troca de estado",
+            "detalhe": "O Zappy desenha uma pilha de moedas que dobra de tamanho ao lado do anúncio."
+          },
+          {
+            "ancora": "Cento e dez por cento do CDI, o dinheiro vai mais que dobrar!",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Cento e dez por cento do CDI, o dinheiro vai mais que dobrar!",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Quanto esse anúncio paga de verdade?",
+            "alvo": "anuncio-celular",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A pilha dobrada some; o anúncio fica parado. O Zappy se afasta. Pausa de 3 s."
+          },
+          {
+            "ancora": "Quanto esse anúncio paga de verdade?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A porcentagem do anúncio vale sobre essa taxa, e não sobre o dinheiro",
+            "alvo": "barra-cdi",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Na escala de taxas, a barra do CDI, 8, ganha um pedaço de um décimo e vai a 8,8."
+          },
+          {
+            "ancora": "A porcentagem do anúncio vale sobre essa taxa, e não sobre o dinheiro",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "os dois precisam estar na mesma unidade e no mesmo período",
+            "alvo": "barra-prefixado",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Ao lado, a barra do prefixado, 9, na mesma escala; as duas com o rótulo ao ano."
+          },
+          {
+            "ancora": "os dois precisam estar na mesma unidade e no mesmo período",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "se o CDI mudar, a comparação pode mudar",
+            "alvo": "barra-cdi",
+            "mecanismo": "troca de estado",
+            "detalhe": "A barra do CDI balança devagar; a do prefixado fica parada."
+          },
+          {
+            "ancora": "se o CDI mudar, a comparação pode mudar",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "alvo": "computador-vi-1-9-3",
+            "ancora": "Para descobrir quanto um pagamento futuro representa hoje, divido pelo fator de cada ano",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Visionário. Mostrar Venda antes do vencimento. Registrar início, manipular os controles, observar a prévia e comparar as duas versões no portfólio. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora dois contratos para o mesmo período",
+            "alvo": "cartoes-xy",
+            "mecanismo": "aparecer",
+            "detalhe": "Fusão para os cartões X, 120% do CDI, e Y, 12% fixos, com o CDI de 9% numa etiqueta; as barras ficam vazias."
+          },
+          {
+            "ancora": "quem fica na frente?",
+            "alvo": "cartoes-xy",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os cartões X e Y parados, as barras vazias. Pausa de 4 s."
+          },
+          {
+            "ancora": "quem fica na frente?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "Os cartões X e Y com a etiqueta do CDI de 9% e as barras vazias, sem nenhuma taxa calculada.",
+        "titulo": "Por cento de uma taxa"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

@@ -3,7 +3,12 @@ import { documentoSonora, novoArranjo, SONORA } from '@sistemazero/core/activity
 import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import { capaEmDados } from '../src/components/sonora/capa'
 import { ContaSonora, type EstadoSonora } from '../src/components/sonora/conta'
-import { chaveSonora, type Musica, sonsDoPerfil } from '../src/components/sonora/galeria'
+import {
+  chaveSonora,
+  faixaDaMusica,
+  type Musica,
+  sonsDoPerfil,
+} from '../src/components/sonora/galeria'
 import { musicasProntas } from '../src/components/sonora/prontas'
 import { creationsCloudFor } from '../src/lib/canonical-creations-cloud'
 import type { FetchLike } from '../src/lib/creations-cloud'
@@ -20,6 +25,8 @@ function servidor() {
     thumb: string | null
     deletedAt?: string
   }
+  /** `recusa`: a conta lê, e não tem licença para guardar; ou nem a leitura ela aceita. */
+  const casa: { recusa: false | 'guardar' | 'tudo' } = { recusa: false }
   const itens = new Map<string, Item>(),
     objetos = new Map<string, Uint8Array<ArrayBuffer>>(),
     reservas = new Map<string, Item>()
@@ -35,6 +42,7 @@ function servidor() {
     const meio = url.pathname.startsWith('/api/criacoes/livres/sonora')
     const itemId = meio ? id : ferramenta
     const op = meio ? acao : id
+    if (casa.recusa === 'tudo') return resposta({ error: { code: 'FORBIDDEN' } }, 403)
     if (!itemId) return resposta({ items: [...itens.values()], nextCursor: null })
     const item = itens.get(itemId)
     if (init?.method === 'DELETE') {
@@ -51,6 +59,7 @@ function servidor() {
       return resposta({ downloadUrl: endereco, revision: item?.revision, item, parts: [] })
     }
     if (op === 'upload' || op === 'reservar') {
+      if (casa.recusa) return resposta({ error: { code: 'FORBIDDEN' } }, 403)
       const body = JSON.parse(String(init?.body))
       const r = body.request ?? body
       if ((item?.revision ?? 0) !== r.baseRevision)
@@ -86,7 +95,7 @@ function servidor() {
     }
     return resposta({}, 404)
   }
-  return { fetch, itens }
+  return { fetch, itens, casa }
 }
 type Fonte = 'canonical' | 'legacy'
 type Disco = Map<string, string>
@@ -100,8 +109,8 @@ interface Casa {
   b: Disco
   ligar(): void
   estado(): EstadoSonora
-  /** Abre o Sonora num aparelho e fecha o que estava aberto. */
-  abrir(disco: Disco): ContaSonora
+  /** Abre o Sonora num aparelho e fecha o que estava aberto. A faixa muda quando a criança cresce. */
+  abrir(disco: Disco, faixa?: AgeBand): ContaSonora
 }
 async function emCasa(
   band: AgeBand,
@@ -126,7 +135,7 @@ async function emCasa(
   let estado: EstadoSonora = 'aqui'
   let conectado = false
   let aberta: ContaSonora | undefined
-  const abrir = (disco: Disco) => {
+  const abrir = (disco: Disco, faixa = band) => {
     aberta?.fechar()
     Object.defineProperty(globalThis, 'localStorage', {
       configurable: true,
@@ -136,7 +145,7 @@ async function emCasa(
       },
     })
     aberta = new ContaSonora(
-      band,
+      faixa,
       { viewerId, audience },
       () => {},
       (e) => {
@@ -177,6 +186,25 @@ async function emCasa(
     else Reflect.deleteProperty(globalThis, 'localStorage')
   }
 }
+
+test('a conta sem licença para guardar diz que a música fica aqui, e ela não se perde', async () => {
+  for (const [fonte, recusa] of [
+    ['canonical', 'guardar'],
+    ['legacy', 'guardar'],
+    ['canonical', 'tudo'],
+    ['legacy', 'tudo'],
+  ] as const)
+    await emCasa('realizador', 'adult', fonte, async (casa) => {
+      casa.servidor.casa.recusa = recusa
+      casa.ligar()
+      const sync = casa.abrir(casa.a)
+      await sync.atualizar()
+      await sync.concluir()
+      expect(casa.estado()).toBe('soAqui')
+      expect(sync.ler()?.lista.map((m) => m.nome)).toEqual(['Minha criação'])
+      expect(casa.servidor.itens.size).toBe(0)
+    })
+})
 
 const cenario = (band: AgeBand, audience: 'adult' | 'kids', fonte: Fonte) =>
   emCasa(band, audience, fonte, async (casa) => {
@@ -297,6 +325,50 @@ test('o que mudou aqui depois de apagado em outro aparelho continua, como músic
     expect(servidor.itens.get(viva!.id)?.deletedAt).toBeUndefined()
     expect(servidor.itens.get('antiga')?.deletedAt).toBeDefined()
   }))
+
+test('as músicas crescem com a criança: continuam na faixa nova, e nada some', () =>
+  emCasa(
+    'faisca',
+    'kids',
+    'canonical',
+    async ({ a, b, perfil, abrir, ligar, servidor, musica }) => {
+      // Sem internet, a que nunca subiu passa sozinha para a galeria da faixa nova.
+      let sync = abrir(a, 'construtor')
+      await sync.atualizar()
+      expect(sync.ler()?.lista).toEqual([musica])
+      expect(sync.ler()?.versoes.antiga).toHaveLength(1)
+      expect(JSON.parse(a.get(chaveSonora(perfil, 'faisca'))!).lista).toEqual([])
+      // Na conta ela guarda a faixa em que foi feita: soa igual, e a faixa de antes ainda a acha.
+      ligar()
+      await sync.atualizar()
+      await sync.concluir()
+      expect(servidor.itens.get('antiga')).toMatchObject({ revision: 1, kind: 'sonora-faisca' })
+      sync = abrir(b, 'realizador')
+      await sync.atualizar()
+      expect(sync.ler()?.lista).toEqual([musica])
+      expect(sonsDoPerfil(perfil, 'realizador')[0]).toMatchObject({ name: 'Minha criação' })
+      // Quem está numa faixa de antes não recebe o que não cabe nela.
+      const grande: Musica = {
+        id: 'grande',
+        nome: 'Oito',
+        band: 'realizador',
+        ...novoArranjo('realizador'),
+      }
+      sync.guardar({ lista: [grande], versoes: {} }, null)
+      await sync.concluir()
+      sync = abrir(new Map(), 'faisca')
+      expect(await sync.atualizar()).toBe(true)
+      expect(sync.ler()?.lista.map((m) => m.id)).toEqual(['antiga'])
+    },
+  ))
+
+test('ao ser mudada, a música antiga ganha o tamanho da faixa e nunca vira grade', () => {
+  expect(faixaDaMusica('faisca', 'explorador')).toBe('explorador')
+  expect(faixaDaMusica('construtor', 'visionario')).toBe('visionario')
+  expect(faixaDaMusica('faisca', 'arquiteto')).toBe('explorador')
+  expect(faixaDaMusica('explorador', 'realizador')).toBe('explorador')
+  for (const band of AGE_BANDS) expect(faixaDaMusica(band, band)).toBe(band)
+})
 
 test('sem internet a música não sai: nada some só de um lado', () =>
   emCasa('explorador', 'adult', 'legacy', async ({ a, abrir }) => {

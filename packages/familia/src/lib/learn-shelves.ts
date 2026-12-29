@@ -10,6 +10,8 @@ import type { CatalogCourseView, CourseProgress } from '@/lib/types'
  */
 export type LearnCourse = CatalogCourseView & {
   progress: CourseProgress | null
+  compraAvulsa?: boolean
+  prazo?: string | null
   /** Última aula efetivamente acessada, vinda de Meus cursos; o catálogo não inventa início. */
   continueLessonId?: string | null
   /** Origem de leitura das aulas. A conta vê uma só lista de cursos. */
@@ -173,6 +175,15 @@ function continueState(course: ContinueCourseInput): 'continue' | 'start' | null
   const { completedLessons, totalLessons } = course.progress
   if (totalLessons === 0 || completedLessons >= totalLessons) return null
   return course.continueLessonId !== null || completedLessons > 0 ? 'continue' : 'start'
+}
+
+// Mesmo ponto de retomada no Início e em Aprender, mesmo com várias matrículas.
+export function proximoEstudo<T extends ContinueCourseInput>(
+  view: LearnerTracksView | null,
+  courses: readonly T[],
+) {
+  const started = courses.filter((c) => continueState(c) === 'continue')
+  return nextTrackCourse(view, started.length ? started : courses)
 }
 
 // Avulso já iniciado vem primeiro. Depois vale a ordem das trilhas, mas uma

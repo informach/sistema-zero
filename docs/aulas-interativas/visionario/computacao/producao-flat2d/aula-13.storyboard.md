@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-13.md). 
 
 ## Clipe computacao-visionario-a13-p01 · O que dá para remixar?
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Visionário, Zappy · Cenário: `quarto-do-dede`
+Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Visionário, Zappy · Cenário: `quarto-do-dede`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -14,7 +14,7 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Visionário, Zappy
 | 2 | “uma música famosa, com todos os direitos reservados;” | comparação | Três cartões de faixa lado a lado vão aparecendo; o primeiro, com uma nota musical e um cadeado fechado. | Helena `contar-dedos`, câmera parada nos cartões | editor | primeira faixa |
 | 3 | “numa licença Creative Commons que permite adaptar com crédito;” | comparação | O segundo cartão, com uma nota musical, uma tesoura e um selo de crédito, com as letras CC. | Helena `contar-dedos` | primeiro cartão | segunda faixa |
 | 4 | “e um áudio num site qualquer, sem licença informada.” | comparação | O terceiro cartão, com uma nota musical e um ponto de interrogação no lugar do selo. | Helena `contar-dedos` | dois cartões | terceira faixa |
-| 5 | “O Zappy dá de ombros.” | próximo | O Zappy aparece no canto de cima, longe dos cartões, dando de ombros. | Zappy `pensando`; Helena `repouso` | cartões | contraponto |
+| 5 | “E você, Zappy?” | próximo | O Zappy aparece no canto de cima, longe dos cartões, dando de ombros. | Zappy `pensando`; Helena `repouso` | cartões | contraponto |
 | 6 | “Achei na internet, então é de todo mundo, certo?” | próximo | O Zappy fala; os três cartões ficam parados. | Zappy `falando`; Dedé `pensar` | cartões | o engano comum |
 | 7 | “Estar disponível não quer dizer estar autorizado.” | médio da professora | Helena ao lado dos cartões, com dois ícones separados por um espaço: uma lupa de "encontrei" e uma chave de "autorizado"; o Zappy fica parado no canto. | Helena `apresentar`; Zappy `pensando` | cartões | nomear a ideia |
 | 8 | “Dar o crédito autoriza usar a música com todos os direitos reservados?” | comparação | O primeiro cartão com o cadeado fechado e um selo de crédito solto ao lado; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | crédito e permissão |
@@ -38,7 +38,7 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Debinha Visionário · C
 | 2 | “a arrecadação subiu de 600 para 1.020 quilos.” | detalhe | No vídeo, duas barras em escala fixa, 600 e 1.020, em verde e azul, com os números ditos aparecendo ao lado. | Helena `apontar-d`, câmera parada no gráfico | notebook | o dado |
 | 3 | “Uma colega assiste no ônibus, sem fone.” | comparação | Do lado esquerdo, uma silhueta no ônibus com o celular e um ícone de som cortado. | Helena `apresentar` | gráfico | quem não ouve |
 | 4 | “Outro usa leitor de tela,” | comparação | Do lado direito, uma silhueta com fone e um ícone de leitor de tela; o gráfico chega para ele como um retângulo vazio. | Helena `apresentar` | gráfico | quem não vê |
-| 5 | “Sem som e sem legenda, quem assiste fica sabendo do número?” | comparação | A silhueta do ônibus com o som cortado e o vídeo rodando sem texto; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `pensar`, boca em repouso | tudo | perceber a barreira |
+| 5 | “Se o gráfico só tem barras, sem som nem legenda, dá para saber o número exato?” | comparação | A silhueta do ônibus com o som cortado e o vídeo rodando sem texto; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `pensar`, boca em repouso | tudo | perceber a barreira |
 | 6 | “Por isso o vídeo leva legenda,” | detalhe | Uma faixa de legenda aparece embaixo do vídeo, e uma folha de transcrição se desdobra ao lado. | Helena `apresentar` e `joinha-baixo`; Debinha `comemorar` | gráfico | confirmar o aquecimento |
 | 7 | “Na descrição eu ponho gráfico colorido.” | próximo | A Debinha fala, digitando no notebook; a caixa de descrição ao lado do gráfico continua vazia. | Debinha `falando` | gráfico | o engano comum |
 | 8 | “Só que isso não diz nada a quem não vê.” | detalhe | Na caixa de descrição da imagem aparece "gráfico colorido"; o leitor de tela lê, e o retângulo vazio continua vazio. | Debinha `pensar` | legenda | o engano da descrição |

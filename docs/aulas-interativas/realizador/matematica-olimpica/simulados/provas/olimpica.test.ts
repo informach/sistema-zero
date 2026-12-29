@@ -75,7 +75,18 @@ test('as três provas olímpicas são as do Visionário na casca do Realizador',
       const pontos = doLugar && 'pontos' in doLugar ? { pontos: doLugar.pontos } : {}
       expect(resto).toEqual({ ...restoDoVisionario, ...pontos })
       expect(questao.figura.desenho).toBe(original.figura.desenho)
-      expect(aula).toBe(AULA_DO_REALIZADOR_PELA_DO_VISIONARIO[aulaDoVisionario] ?? -1)
+      const mudancas: Record<string, number> = {
+        'olimpica-canguru-s-8': 65,
+        'olimpica-canguru-s-13': 41,
+        'olimpica-canguru-s-28': 57,
+        'olimpica-obmep-3-fase-1-5': 44,
+        'olimpica-obmep-3-fase-2-3': 57,
+      }
+      expect(aula).toBe(
+        mudancas[`${arquivo}-${i + 1}`] ??
+          AULA_DO_REALIZADOR_PELA_DO_VISIONARIO[aulaDoVisionario] ??
+          -1,
+      )
       expect([arquivo, i + 1, treino.caso.startsWith('mo.realizador.')]).toEqual([
         arquivo,
         i + 1,

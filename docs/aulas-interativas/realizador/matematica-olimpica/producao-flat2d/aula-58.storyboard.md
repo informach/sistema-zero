@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/58-estatistica.roteiro.md). 
 
 ## Clipe video-58-ideia · O prazo típico dos clientes
 
-Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, Débora `debora-trabalho`
+Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, Débora `debora-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, Débora 
 | 6 | “No quadro de decisão, o relatório do mês: a planilha tem os prazos de todos os clientes, em ordem alfabética.” | detalhe | Quadro de decisão. Situação: “Prazo típico do mês, planilha em ordem alfabética”. Caminhos: “Ordenar e pegar o do meio”, “A linha do meio da planilha”, “O prazo do maior cliente”. | Helena `apresentar` (atencao); Débora `repouso` | barras | pôr a decisão à prova |
 | 7 | “Qual caminho dá a mediana dos prazos?” | detalhe | Os três caminhos parados, sem marca. **pausa de 3 s** | Helena `escuta` (curiosa); Débora `pensar` | tudo | escolher o caminho |
 | 8 | “Ordenar e pegar o do meio.” | detalhe | Em Razão: “o meio só vale com os prazos em ordem”; a linha do meio da planilha, com um prazo qualquer, riscada. | só a voz da Helena | caminhos | justificar a decisão |
-| 9 | “Explique em voz alta por que a média dos prazos ficou acima de quase todos os clientes.” | conjunto | Volta à planilha com as barras em ordem, a notação e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
+| 9 | “Explique do seu jeito por que a média dos prazos ficou acima de quase todos os clientes.” | conjunto | Volta à planilha com as barras em ordem, a notação e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** as cinco barras em ordem com a do meio marcada, a notação da média e da mediana e o quadro de decisão com a razão, parados, enquanto quem assiste explica por que a média ficou acima de quase todos.
 
@@ -26,7 +26,7 @@ Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, Débora 
 
 ## Clipe video-58-aplicar · A média, a mediana e o cliente do cartão
 
-Duração estimada: 87 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
+Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

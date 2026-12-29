@@ -1,0 +1,610 @@
+{
+  "aula": 1,
+  "titulo": "Três canteiros, uma regra",
+  "manifesto": "cursos/computacao/aula-1.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Oi! Eu sou a Helena, e este é o curso de computação. Sabe o aplicativo do banco que avisa quando o gasto passa do limite, ou o feed que escolhe o próximo vídeo? Por trás deles há regras, dados e decisões de alguém. Comigo está o Zappy. [playful] Eu entro como o colega que pergunta o que ninguém quis perguntar. [engaging, energetic, conversational voice] Então você está no lugar certo, Zappy. Neste curso, você vai programar regras e testá-las, ler dados sem enganar ninguém e decidir o que publicar com responsabilidade. Primeiro você assiste a uma situação, e depois é você quem programa e testa. [upbeat, encouraging voice] Vamos começar? [engaging, energetic, conversational voice] Eu acompanho a turma que cria o Pulso Verde, um painel da horta da escola para o conselho escolar. [engaging, energetic, conversational voice] Antes da horta, um caso de vestibular. Na planilha de estudos da Debinha, uma função manda Matemática para a revisão quando a nota do simulado fica abaixo da meta. Ela quer o mesmo alerta em Redação, Física e Química, cada uma com sua meta. O Dedé sugeriu copiar a fórmula, só que aí cada mudança vira quatro consertos, e um fica esquecido. Reaproveitar bem é manter uma função só e passar a meta como entrada. [curious] Em Química, a meta é 60 e ela tirou 60. O que acontece com Química nessa lista? [short pause] [pleased, lively voice] Fica fora da revisão. Abaixo de 60 não inclui o 60. [thoughtful] Por que esse caso, igual à meta, é o primeiro teste a fazer? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai adaptar o alerta da horta.",
+      "cena": {
+        "clipe": "computacao-visionario-a01-p01",
+        "aula": 1,
+        "titulo": "Uma função, quatro metas",
+        "duracaoEstimadaS": 109,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario",
+          "zappy"
+        ],
+        "cenario": "quarto-da-debinha",
+        "objetos": [
+          "aplicativos-do-dia-a-dia",
+          "quadros-do-curso",
+          "maquete-da-horta",
+          "planilha-de-estudos",
+          "funcao-de-alerta",
+          "quatro-materias",
+          "copias-da-formula",
+          "meta-como-entrada",
+          "nota-igual-a-meta",
+          "painel-da-horta"
+        ],
+        "planos": [
+          {
+            "ancora": "Oi! Eu sou a Helena,",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Sabe o aplicativo do banco que avisa quando o gasto passa do limite,",
+            "plano": "proximo",
+            "alvo": "aplicativos-do-dia-a-dia"
+          },
+          {
+            "ancora": "Comigo está o Zappy.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Eu entro como o colega que pergunta o que ninguém quis perguntar.",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "programar regras e testá-las,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Primeiro você assiste a uma situação,",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Vamos começar?",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Eu acompanho a turma que cria o Pulso Verde,",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Antes da horta, um caso de vestibular.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "uma função manda Matemática para a revisão",
+            "plano": "detalhe",
+            "alvo": "funcao-de-alerta"
+          },
+          {
+            "ancora": "Ela quer o mesmo alerta em Redação, Física e Química,",
+            "plano": "detalhe",
+            "alvo": "quatro-materias"
+          },
+          {
+            "ancora": "O Dedé sugeriu copiar a fórmula,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Reaproveitar bem é manter uma função só e passar a meta como entrada.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "O que acontece com Química nessa lista?",
+            "plano": "detalhe",
+            "alvo": "nota-igual-a-meta"
+          },
+          {
+            "ancora": "Fica fora da revisão. Abaixo de 60 não inclui o 60.",
+            "plano": "detalhe",
+            "alvo": "nota-igual-a-meta"
+          },
+          {
+            "ancora": "Por que esse caso, igual à meta, é o primeiro teste a fazer?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Oi! Eu sou a Helena,",
+            "alvo": "helena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena na sala de projetos da escola, ao lado da bancada de três áreas"
+          },
+          {
+            "ancora": "Oi! Eu sou a Helena,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Sabe o aplicativo do banco que avisa quando o gasto passa do limite,",
+            "alvo": "aplicativos-do-dia-a-dia",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado de Helena, um celular desenhado com um aviso de limite de gasto e, junto dele, um feed de vídeos com o próximo já escolhido; as duas telas acendem uma de cada vez, sem números"
+          },
+          {
+            "ancora": "Sabe o aplicativo do banco que avisa quando o gasto passa do limite,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Comigo está o Zappy.",
+            "alvo": "zappy",
+            "mecanismo": "aparecer",
+            "detalhe": "O Zappy entra voando, aceso, e pousa na ponta da bancada, longe dos celulares"
+          },
+          {
+            "ancora": "Comigo está o Zappy.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Comigo está o Zappy.",
+            "alvo": "zappy",
+            "pose": "saudacao",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Eu entro como o colega que pergunta o que ninguém quis perguntar.",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "programar regras e testá-las,",
+            "alvo": "quadros-do-curso",
+            "mecanismo": "contar",
+            "detalhe": "Três quadros do curso entram um por um, cada um na sua frase: uma caixa de função com uma entrada e uma saída, um gráfico de linha sem eixos nem números e um cadeado ao lado de um post; nenhum mostra número nem resposta"
+          },
+          {
+            "ancora": "programar regras e testá-las,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Primeiro você assiste a uma situação,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Vamos começar?",
+            "alvo": "zappy",
+            "mecanismo": "trajeto",
+            "detalhe": "Os quadros saem, e o Zappy acena e voa para fora do quadro"
+          },
+          {
+            "ancora": "Vamos começar?",
+            "alvo": "helena",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Vamos começar?",
+            "alvo": "zappy",
+            "pose": "saudacao",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Eu acompanho a turma que cria o Pulso Verde,",
+            "alvo": "maquete-da-horta",
+            "mecanismo": "aparecer",
+            "detalhe": "Numa prateleira atrás de Helena, a maquete da horta da escola, com três canteiros e um sensor espetado em cada um"
+          },
+          {
+            "ancora": "Eu acompanho a turma que cria o Pulso Verde,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Antes da horta, um caso de vestibular.",
+            "alvo": "planilha-de-estudos",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para o quarto da Debinha: ela na escrivaninha, com o notebook aberto numa planilha de estudos e um calendário de simulados na parede; o Dedé numa cadeira ao lado"
+          },
+          {
+            "ancora": "Antes da horta, um caso de vestibular.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Antes da horta, um caso de vestibular.",
+            "alvo": "debinha-visionario",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "Antes da horta, um caso de vestibular.",
+            "alvo": "dede-visionario",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "uma função manda Matemática para a revisão",
+            "alvo": "funcao-de-alerta",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Na planilha, uma linha \"Matemática\" com a nota e a meta lado a lado; um contorno passa da nota para a meta e chega a um ícone de seta circular de revisão, ainda apagado"
+          },
+          {
+            "ancora": "uma função manda Matemática para a revisão",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Ela quer o mesmo alerta em Redação, Física e Química,",
+            "alvo": "quatro-materias",
+            "mecanismo": "contar",
+            "detalhe": "Abaixo de Matemática, entram as linhas Redação, Física e Química, cada uma com a sua meta ao lado; cada linha acende quando é dita"
+          },
+          {
+            "ancora": "Ela quer o mesmo alerta em Redação, Física e Química,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Ela quer o mesmo alerta em Redação, Física e Química,",
+            "alvo": "debinha-visionario",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé sugeriu copiar a fórmula,",
+            "alvo": "copias-da-formula",
+            "mecanismo": "copiar",
+            "detalhe": "A fórmula de Matemática se copia três vezes, uma em cada linha; depois, uma mudança de regra pisca em quatro lugares e um deles fica sem trocar, com textura riscada"
+          },
+          {
+            "ancora": "O Dedé sugeriu copiar a fórmula,",
+            "alvo": "dede-visionario",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé sugeriu copiar a fórmula,",
+            "alvo": "debinha-visionario",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Reaproveitar bem é manter uma função só e passar a meta como entrada.",
+            "alvo": "meta-como-entrada",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "As quatro cópias se juntam numa caixa só, \"alerta de revisão\"; da caixa sai uma entrada vazia, e cada matéria encaixa a sua meta nela"
+          },
+          {
+            "ancora": "Reaproveitar bem é manter uma função só e passar a meta como entrada.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "O que acontece com Química nessa lista?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que acontece com Química nessa lista?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Fica fora da revisão. Abaixo de 60 não inclui o 60.",
+            "alvo": "nota-igual-a-meta",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O ícone de revisão de Química continua apagado; um contorno marca o 60 como fronteira, sem cor de alerta"
+          },
+          {
+            "ancora": "Fica fora da revisão. Abaixo de 60 não inclui o 60.",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Fica fora da revisão. Abaixo de 60 não inclui o 60.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Fica fora da revisão. Abaixo de 60 não inclui o 60.",
+            "alvo": "debinha-visionario",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Por que esse caso, igual à meta, é o primeiro teste a fazer?",
+            "alvo": "nota-igual-a-meta",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Lado a lado, duas leituras da regra, \"abaixo de\" e \"até\", cada uma com a linha de Química embaixo; nenhuma é marcada"
+          },
+          {
+            "ancora": "Por que esse caso, igual à meta, é o primeiro teste a fazer?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "painel-da-horta",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande ao fundo, o painel da horta com três canteiros e os números escondidos"
+          },
+          {
+            "ancora": "Guarde essa ideia,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "as duas leituras da regra lado a lado e, ao fundo, o painel da horta com os números escondidos; Helena em escuta"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[engaging, energetic, conversational voice] A planilha da Debinha ganhou um problema novo. O simulado vale de 0 a 100, e as notas de Física eram 60, 70 e 65. Só que o Dedé digitou 650 no lugar de 65. A média de Física foi a 260, e a planilha disse que estava tudo ótimo. [playful] Pronto, Física eu nem preciso mais revisar. [curious] Um objetivo vira programa aos poucos, em refinamentos: do que você quer, avisar quando uma matéria precisa de revisão, até as etapas que o computador segue. E uma dessas etapas é validar o dado que entrou: conferir se ele é possível. [interested, animated voice] Como barrar o 650? [short pause] [pleased, lively voice] Aceitando só notas de 0 a 100. [thoughtful] Em que momento a conferência precisa acontecer para o 650 nunca chegar à média? E o que fazer com ele? [short pause]\n\n[engaging, energetic, conversational voice] Tem um desafio opcional no Estúdio. A função já está montada. Teste um valor abaixo do limite, outro igual e outro acima. Se algum resultado surpreender, revise a comparação e execute de novo.\n\n[upbeat, encouraging voice] Agora é a sua vez: adapte o alerta para os três canteiros e, depois, monte a rotina que barra uma leitura impossível.",
+      "cena": {
+        "clipe": "computacao-visionario-a01-p02",
+        "aula": 1,
+        "titulo": "Do objetivo às etapas",
+        "duracaoEstimadaS": 80,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "cenario": "quarto-da-debinha",
+        "objetos": [
+          "planilha-de-estudos",
+          "notas-de-fisica",
+          "nota-digitada-errada",
+          "media-absurda",
+          "escada-de-refinamento",
+          "faixa-de-0-a-100",
+          "rotina-da-horta",
+          "estudio-alerta"
+        ],
+        "planos": [
+          {
+            "ancora": "A planilha da Debinha ganhou um problema novo.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "as notas de Física eram 60, 70 e 65.",
+            "plano": "detalhe",
+            "alvo": "notas-de-fisica"
+          },
+          {
+            "ancora": "o Dedé digitou 650 no lugar de 65.",
+            "plano": "detalhe",
+            "alvo": "nota-digitada-errada"
+          },
+          {
+            "ancora": "A média de Física foi a 260,",
+            "plano": "detalhe",
+            "alvo": "media-absurda"
+          },
+          {
+            "ancora": "Pronto, Física eu nem preciso mais revisar.",
+            "plano": "proximo",
+            "alvo": "dede-visionario"
+          },
+          {
+            "ancora": "Um objetivo vira programa aos poucos, em refinamentos:",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "E uma dessas etapas é validar o dado que entrou: conferir se ele é possível.",
+            "plano": "detalhe",
+            "alvo": "faixa-de-0-a-100"
+          },
+          {
+            "ancora": "Como barrar o 650?",
+            "plano": "detalhe",
+            "alvo": "faixa-de-0-a-100"
+          },
+          {
+            "ancora": "Aceitando só notas de 0 a 100.",
+            "plano": "detalhe",
+            "alvo": "nota-digitada-errada"
+          },
+          {
+            "ancora": "Em que momento a conferência precisa acontecer",
+            "plano": "comparacao"
+          },
+          {
+            "alvo": "estudio-alerta",
+            "ancora": "Tem um desafio opcional no Estúdio",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A planilha da Debinha ganhou um problema novo.",
+            "alvo": "planilha-de-estudos",
+            "mecanismo": "aparecer",
+            "detalhe": "O mesmo quarto: a Debinha de braços cruzados diante do notebook; o Dedé com a mão na nuca, ao lado"
+          },
+          {
+            "ancora": "A planilha da Debinha ganhou um problema novo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A planilha da Debinha ganhou um problema novo.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "A planilha da Debinha ganhou um problema novo.",
+            "alvo": "dede-visionario",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "as notas de Física eram 60, 70 e 65.",
+            "alvo": "notas-de-fisica",
+            "mecanismo": "contar",
+            "detalhe": "Três células de Física, e cada nota acende quando é dita: 60, 70 e 65; acima, a régua \"0 a 100\""
+          },
+          {
+            "ancora": "as notas de Física eram 60, 70 e 65.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "o Dedé digitou 650 no lugar de 65.",
+            "alvo": "nota-digitada-errada",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O 65 vira 650, com um zero a mais escorregando para dentro da célula"
+          },
+          {
+            "ancora": "o Dedé digitou 650 no lugar de 65.",
+            "alvo": "dede-visionario",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "A média de Física foi a 260,",
+            "alvo": "media-absurda",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A célula da média pula para 260 e ganha um selo verde de \"tudo ótimo\"; a régua de 0 a 100 fica parada ao lado"
+          },
+          {
+            "ancora": "A média de Física foi a 260,",
+            "alvo": "debinha-visionario",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Pronto, Física eu nem preciso mais revisar.",
+            "alvo": "dede-visionario",
+            "pose": "falando",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Pronto, Física eu nem preciso mais revisar.",
+            "alvo": "debinha-visionario",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Um objetivo vira programa aos poucos, em refinamentos:",
+            "alvo": "escada-de-refinamento",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "A cena vira esquema na bancada: à direita, o objetivo escrito em cima, \"avisar quando revisar\"; embaixo dele, degraus vazios que vão se desenhando um por um, sem nome"
+          },
+          {
+            "ancora": "Um objetivo vira programa aos poucos, em refinamentos:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "E uma dessas etapas é validar o dado que entrou: conferir se ele é possível.",
+            "alvo": "faixa-de-0-a-100",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado dos degraus, a régua de 0 a 100 vira um portão de conferência, ainda solto, sem lugar na escada"
+          },
+          {
+            "ancora": "E uma dessas etapas é validar o dado que entrou: conferir se ele é possível.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Como barrar o 650?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Como barrar o 650?",
+            "alvo": "dede-visionario",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Aceitando só notas de 0 a 100.",
+            "alvo": "nota-digitada-errada",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O 650 bate na régua e fica de fora, esmaecido e com textura de rascunho"
+          },
+          {
+            "ancora": "Aceitando só notas de 0 a 100.",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Aceitando só notas de 0 a 100.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Aceitando só notas de 0 a 100.",
+            "alvo": "dede-visionario",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Em que momento a conferência precisa acontecer",
+            "alvo": "escada-de-refinamento",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "Os degraus sem nome e o portão de conferência solto ao lado; um espaço entre os degraus pulsa, sem dizer qual"
+          },
+          {
+            "ancora": "Em que momento a conferência precisa acontecer para o 650 nunca chegar à média? E o que fazer com ele?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "alvo": "estudio-alerta",
+            "ancora": "Tem um desafio opcional no Estúdio",
+            "mecanismo": "aparecer",
+            "detalhe": "Mostrar o projeto O alerta da horta no Estúdio. Localizar a comparação, as três leituras e a saída antes da edição. Não antecipar a correção."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "rotina-da-horta",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, a maquete da horta e quatro cartões virados para baixo"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "os degraus sem nome com o portão de conferência solto ao lado e, ao fundo, os quatro cartões da horta virados; Helena em escuta"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

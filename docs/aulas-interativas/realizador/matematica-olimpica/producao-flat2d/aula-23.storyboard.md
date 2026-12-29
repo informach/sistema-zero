@@ -45,7 +45,7 @@ Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, André, D
 
 ## Clipe video-23-conferir · Conferir a solução: o combo de três itens
 
-Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
+Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, André ·
 | 4 | “É a linha três.” | detalhe | A linha 3 ganha contorno; ao lado, “7 + 9 + 12 = 28, par” com um X sobre “todo combo”; o 12 da tabela destacado. | Helena `apresentar` (atencao); André `pensar` | linhas 1, 2 e 4 | explicar sem julgar e nomear a condição |
 | 5 | “A regra que vale para qualquer combo olha quantos preços ímpares entram: o total é ímpar quando entra um número ímpar de preços ímpares.” | detalhe | Embaixo: “3 ímpares → ímpar; 2 ímpares e 1 par → par; 1 ímpar e 2 pares → ímpar”. | só a voz da Helena | linhas | nomear a condição |
 | 6 | “O André reescreveu a linha três: o combo custa um valor ímpar quando os três preços são ímpares; com o doze, dá par.” | conjunto | André risca as linhas 3 e 4 e escreve “3. Ímpar só se os três preços forem ímpares; com o 12, dá par.” e “4. Sem a frase na placa.” | Helena `apresentar` (satisfeita); André `apontar-d` | tabela | reescrever com a condição |
-| 7 | “Diga em voz alta, sem somar, se o combo de nove, doze e treze reais custa um valor par ou ímpar, e por quê.” | medio | A solução reescrita parada, com a tabela embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 7 | “Registre, se quiser, sem somar, se o combo de nove, doze e treze reais custa um valor par ou ímpar, e por quê.” | medio | A solução reescrita parada, com a tabela embaixo. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução do André com a linha três reescrita e a tabela de preços embaixo, parada, enquanto quem assiste diz a paridade de um combo sem somar.
 

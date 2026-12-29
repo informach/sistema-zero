@@ -1,12 +1,12 @@
 # Aula 3 · Do desenho à generalização
 
-Achar o símbolo de uma posição num padrão que se repete escrevendo a posição como n = 3q + r, provar que somar blocos inteiros não muda o símbolo e reconhecer que resto zero corresponde ao último símbolo do bloco. · Faça você: Qual símbolo fica na posição 47? Primeiro toque no bloco que se repete. Previsão antes de começar: A posição 47 cai no começo, no meio ou no fim de um bloco? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora a posição 51. O bloco já está marcado: pule blocos até lá. · Plano do jogo: Achar o bloco · Pular blocos · Ver a sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (prova ou contraexemplo, que fecha a aula).
+Achar o símbolo de uma posição num padrão que se repete escrevendo a posição como n = 3q + r, provar que somar blocos inteiros não muda o símbolo e reconhecer que resto zero corresponde ao último símbolo do bloco. · Faça você: Qual símbolo fica na posição 47? Primeiro toque no bloco que se repete. Previsão antes de começar: O padrão repete três símbolos, sempre na mesma ordem. A posição 47 cai no começo, no meio ou no fim de um bloco? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora a posição 51. O bloco já está marcado: pule blocos até lá. · Plano do jogo: Achar o bloco · Pular blocos · Ver a sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (prova ou contraexemplo, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/03-padroes.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-3-ideia · O cronograma que se repete
 
-Duração estimada: 111 s (pela fala, com as pausas) · Elenco: Helena, Debinha Visionário · Cenário: `quarto-da-debinha-visionario` · Figurino: Helena `helena-aula`, Debinha Visionário `debinha-visionario`
+Duração estimada: 109 s (pela fala, com as pausas) · Elenco: Helena, Debinha Visionário · Cenário: `quarto-da-debinha-visionario` · Figurino: Helena `helena-aula`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ Duração estimada: 99 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vis
 
 ## Clipe video-3-conferir · Prova ou contraexemplo: o aniversário que anda um dia
 
-Duração estimada: 97 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

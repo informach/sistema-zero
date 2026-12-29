@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/32-invariantes.roteiro.md). 
 
 ## Clipe video-32-ideia · A sobra que fica
 
-Duração estimada: 110 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`
+Duração estimada: 109 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `sala-do-cursinho` · Figurino: Helena `helena-aula`, André `andre`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ Duração estimada: 110 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 7 | “Três caminhos: olhar a paridade, como na sala; olhar o resto na divisão por três; ou contar quantos degraus a escada tem.” | detalhe | Na área Caminhos, três cartões: “Olhar a paridade”, “Olhar o resto por 3”, “Contar os degraus da escada”. | só a voz da Helena | situação | mostrar os caminhos |
 | 8 | “Qual caminho decide, e por quê?” | detalhe | Os três cartões parados; a área Razão vazia, tracejada. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 9 | “O resto por três: subir ou descer três não muda esse resto, e quatro e dez deixam resto um; quatro, sete, dez.” | detalhe | O cartão “Olhar o resto por 3” ganha contorno; na área Razão: “± 3 não muda o resto por 3”; embaixo, 4 → 7 → 10; o cartão da paridade fica riscado, com a etiqueta “± 3 troca a paridade”. | Helena `apresentar` (satisfeita); André `repouso` | cartões | dar a razão |
-| 10 | “Diga em voz alta o que a jogada não muda quando o pintor sobe ou desce quatro degraus de cada vez.” | medio | Volta ao quadro completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 10 | “Identifique o que a jogada não muda quando o pintor sobe ou desce quatro degraus de cada vez.” | medio | Volta ao quadro completo, parado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** o quadro de decisão com a escada, os três caminhos e a razão do resto por três, parado, enquanto quem assiste diz o que a jogada de quatro degraus não muda.
 
@@ -47,7 +47,7 @@ Duração estimada: 105 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-32-conferir · Conferir a solução: a soma igual que não basta
 
-Duração estimada: 89 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 87 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ Duração estimada: 89 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 4 | “A linha quatro.” | detalhe | Ao lado da linha 4, os saltos da viagem: 300 → 340 → 380 → …, de 40 em 40; o 410 fica fora dos saltos. | Helena `apresentar` (atencao); André `repouso`; Débora `pensar` | linhas 1 a 3 | explicar sem julgar |
 | 5 | “Para chegar a quatrocentos e dez, faltam cento e dez, e cento e dez não é múltiplo de quarenta.” | detalhe | Embaixo: 410 − 300 = 110; 110 ÷ 40 não é inteiro; a linha 2 ganha a etiqueta “só de 40 em 40”. | só a voz da Helena | linhas | nomear a condição |
 | 6 | “A Débora reescreveu a linha quatro: as somas batem e a diferença precisa ser múltiplo de quarenta; cento e dez não é, então não dá.” | conjunto | Débora risca a linha 4 e escreve “Soma igual e diferença múltipla de 40: 110 não é, não dá.”; André confere. | Helena `apresentar` (satisfeita); André `repouso`; Débora `apontar-d` | notebook | reescrever com a condição |
-| 7 | “Diga em voz alta um alvo com a mesma soma que dá para alcançar movendo quarenta reais por vez.” | medio | A solução reescrita parada, com o app ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 7 | “Identifique um alvo com a mesma soma que dá para alcançar movendo quarenta reais por vez.” | medio | A solução reescrita parada, com o app ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a solução da Débora com a linha quatro reescrita e a conta 410 − 300 = 110, parada, enquanto quem assiste diz um alvo alcançável com a mesma soma.
 

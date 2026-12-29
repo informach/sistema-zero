@@ -1,0 +1,398 @@
+{
+  "versao": 1,
+  "cenario": "aberta-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 151,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-arquiteto",
+      "x": 1682,
+      "y": 391,
+      "escala": 0.86
+    },
+    {
+      "id": "zappy",
+      "x": 1614,
+      "y": 40,
+      "escala": 0.57
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "aberta-01-1-00",
+      "id": "aberta-01-1-00",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Sabe a playlist que se monta sozinha,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Comigo está o Zappy.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-01-1-01",
+      "id": "aberta-01-1-01",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "programar regras que percorrem listas,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Vamos começar?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-01-1-02",
+      "id": "aberta-01-1-02",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Vamos começar?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quem cuida da rádio da escola é o Dedé.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-01-1-03",
+      "id": "aberta-01-1-03",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "quem cuida da rádio da escola é o Dedé.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a lista dele tem quatro músicas com 4, 3, 5 e 2 minutos.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-01-1-04",
+      "id": "aberta-01-1-04",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "a lista dele tem quatro músicas com 4, 3, 5 e 2 minutos.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na feira, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-01-1-05",
+      "id": "aberta-01-1-05",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "percorrendo a lista item por item:",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "compara cada duração com o limite e guarda o nome de quem passa.",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-01-1-06",
+      "id": "aberta-01-1-06",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "compara cada duração com o limite e guarda o nome de quem passa.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Quais músicas entram na playlist?",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-01-1-07",
+      "id": "aberta-01-1-07",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Quais músicas entram na playlist?",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "A de 3 e a de 2,",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-01-1-08",
+      "id": "aberta-01-1-08",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "A de 3 e a de 2,",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "E se a regra fosse menos de 3 minutos,",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-01-1-09",
+      "id": "aberta-01-1-09",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "E se a regra fosse menos de 3 minutos,",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Sai a de três minutos.",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-01-1-10",
+      "id": "aberta-01-1-10",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Sai a de três minutos.",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na feira, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "arte": "aberta-01-1-11",
+      "id": "aberta-01-1-11",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "entrada": "fixa",
+      "seca": true,
+      "de": {
+        "fala": "Na feira, você vai",
+        "offset": 0,
+        "vez": 1
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.08,
+      "centroX": 960,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": {
+        "fala": "Sabe a playlist que se monta sozinha,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "dx": 742,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "zappy",
+      "plano": "proximo",
+      "zoom": 1.6,
+      "centroX": 960,
+      "centroY": 456,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Comigo está o Zappy.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "programar regras que percorrem listas,",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "zappy"
+          ],
+          "dx": -654,
+          "dy": 228,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "aberta-01-1-04",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "a lista dele tem quatro músicas com 4, 3, 5 e 2 minutos.",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Na feira, você vai",
+        "offset": 0,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-arquiteto",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "aceno",
+      "segundos": 1.55
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Primeiro você assiste a uma situação,",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Na feira, você vai",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quais músicas entram na playlist? Aponte.",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "E se a regra fosse menos de 3 minutos, quem sairia? E por que guardar o nome da música, e não a duração?",
+        "offset": 0
+      },
+      "pose": "cara-curiosa",
+      "segundos": 0.84
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Uma regra para a lista inteira",
+      "ilustracao": "aberta-01-1-00"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Eu testo tudo até quebrar, e depois ajudo a consertar.",
+      "tomada": "fala-8ca19e4fe07831be09b2b464"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": []
+  }
+}

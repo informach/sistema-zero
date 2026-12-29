@@ -1,0 +1,380 @@
+{
+  "aula": 24,
+  "titulo": "Equações funcionais: escolhas que revelam a regra",
+  "manifesto": "cursos/matematica-olimpica/24-funcoes-funcionais.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No jogo de corrida que o Dedé faz no Estúdio, os pontos de um trecho são a soma dos pontos dos pedaços dele. [confident, clear, unhurried voice] Em símbolos, f de xis mais ípsilon é igual a f de xis mais f de ípsilon: xis e ípsilon são comprimentos inteiros positivos, e f de xis são os pontos do trecho. [engaging, energetic, conversational voice] O trecho de um vale nove pontos. Na tabela da Debinha, f de dois é nove mais nove, dezoito, e f de três é vinte e sete. [curious] Que conjectura a tabela sugere para f de ene? [short pause] [thoughtful] A conjectura: f de ene é ene vezes f de um, para ene inteiro positivo. [confident, clear, unhurried voice] A prova é curta. Com ípsilon igual a um, f de ene mais um é f de ene mais f de um. Cada passo soma f de um ao valor anterior. Começando em f de um, depois de ene menos um passos, chega a ene vezes f de um. [thoughtful] No quadro de fronteira, a Debinha pôs uma afirmação: toda função cujo gráfico é uma reta cumpre a regra da soma. [confident, clear, unhurried voice] Nove xis confirma. Mas nove xis mais um também é reta, e nela f de dois dá dezenove, enquanto f de um mais f de um dá vinte. [curious] Que condição a reta precisa cumprir para a afirmação valer? [short pause] [reassuring, encouraging voice] Passar pela origem: com xis e ípsilon iguais a zero, a regra obriga f de zero a ser zero. [upbeat, encouraging voice] Explique com suas palavras por que a regra da soma leva a ene vezes f de um, e para que ene a prova vale. [short pause]",
+      "cena": {
+        "clipe": "video-24-ideia",
+        "aula": 24,
+        "titulo": "A regra dos pontos do jogo",
+        "duracaoEstimadaS": 116,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "quarto-do-dede-visionario",
+        "objetos": [
+          "notebook",
+          "tabela-de-valores",
+          "notacao-algebrica",
+          "quadro-de-fronteira",
+          "prova-curta"
+        ],
+        "planos": [
+          {
+            "ancora": "No jogo de corrida que o Dedé faz no Estúdio, os pontos de um trecho são a soma dos pontos dos pedaços dele.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Em símbolos, f de xis mais ípsilon é igual a f de xis mais f de ípsilon: xis e ípsilon são comprimentos inteiros positivos, e f de xis são os pontos do trecho.",
+            "plano": "detalhe",
+            "alvo": "notacao"
+          },
+          {
+            "ancora": "No quadro de fronteira, a Debinha pôs uma afirmação: toda função cujo gráfico é uma reta cumpre a regra da soma.",
+            "plano": "medio",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "Nove xis confirma.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "Que condição a reta precisa cumprir para a afirmação valer?",
+            "plano": "medio",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "Explique com suas palavras por que a regra da soma leva a ene vezes f de um, e para que ene a prova vale.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-fronteira"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No jogo de corrida que o Dedé faz no Estúdio, os pontos de um trecho são a soma dos pontos dos pedaços dele.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; ele à escrivaninha com o editor do Estúdio aberto, uma pista dividida em trechos na tela. Debinha em pé ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "No jogo de corrida que o Dedé faz no Estúdio, os pontos de um trecho são a soma dos pontos dos pedaços dele.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No jogo de corrida que o Dedé faz no Estúdio, os pontos de um trecho são a soma dos pontos dos pedaços dele.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No jogo de corrida que o Dedé faz no Estúdio, os pontos de um trecho são a soma dos pontos dos pedaços dele.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Em símbolos, f de xis mais ípsilon é igual a f de xis mais f de ípsilon: xis e ípsilon são comprimentos inteiros positivos, e f de xis são os pontos do trecho.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da pista: f(x + y) = f(x) + f(y), com “x, y: comprimentos inteiros positivos” e “f(x): os pontos do trecho x” escritos embaixo de cada símbolo."
+          },
+          {
+            "ancora": "O trecho de um vale nove pontos.",
+            "alvo": "tabela-de-valores",
+            "mecanismo": "contar",
+            "detalhe": "Uma tabela de valores com n = 1, 2, 3, 4, 5; as saídas 9, 18 e 27 entram uma de cada vez, cada uma com a soma escrita embaixo."
+          },
+          {
+            "ancora": "O trecho de um vale nove pontos.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Que conjectura a tabela sugere para f de ene?",
+            "alvo": "tabela-de-valores",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a coluna de n = 4 e n = 5, vazia, pulsa."
+          },
+          {
+            "ancora": "Que conjectura a tabela sugere para f de ene?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que conjectura a tabela sugere para f de ene?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Que conjectura a tabela sugere para f de ene?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A conjectura: f de ene é ene vezes f de um, para ene inteiro positivo.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da tabela: f(n) = n · f(1), com “n: inteiro positivo”."
+          },
+          {
+            "ancora": "A prova é curta.",
+            "alvo": "prova-curta",
+            "mecanismo": "aparecer",
+            "detalhe": "Prova curta em três linhas: “f(n + 1) = f(n) + f(1)”, “cada passo soma f(1)”, “f(n) = f(1) + (n − 1) · f(1) = n · f(1)”."
+          },
+          {
+            "ancora": "No quadro de fronteira, a Debinha pôs uma afirmação: toda função cujo gráfico é uma reta cumpre a regra da soma.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira com as três áreas fixas; na área Afirmação: “Todo f com gráfico reto cumpre f(x + y) = f(x) + f(y).”"
+          },
+          {
+            "ancora": "No quadro de fronteira, a Debinha pôs uma afirmação: toda função cujo gráfico é uma reta cumpre a regra da soma.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-e"
+          },
+          {
+            "ancora": "Nove xis confirma.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "comparar",
+            "detalhe": "Na área Casos: f(x) = 9x com um visto verde; ao lado, f(x) = 9x + 1, com f(2) = 19 e f(1) + f(1) = 20 e um x vermelho."
+          },
+          {
+            "ancora": "Que condição a reta precisa cumprir para a afirmação valer?",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Condição, vazia, pulsa."
+          },
+          {
+            "ancora": "Que condição a reta precisa cumprir para a afirmação valer?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que condição a reta precisa cumprir para a afirmação valer?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Que condição a reta precisa cumprir para a afirmação valer?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Passar pela origem: com xis e ípsilon iguais a zero, a regra obriga f de zero a ser zero.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Condição: “a reta passa por (0, 0)”; ao lado, f(0) = f(0) + f(0), logo f(0) = 0."
+          },
+          {
+            "ancora": "Passar pela origem: com xis e ípsilon iguais a zero, a regra obriga f de zero a ser zero.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Explique com suas palavras por que a regra da soma leva a ene vezes f de um, e para que ene a prova vale.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao quadro de fronteira completo e à prova curta, parados."
+          },
+          {
+            "ancora": "Explique com suas palavras por que a regra da soma leva a ene vezes f de um, e para que ene a prova vale.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique com suas palavras por que a regra da soma leva a ene vezes f de um, e para que ene a prova vale.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique com suas palavras por que a regra da soma leva a ene vezes f de um, e para que ene a prova vale.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de fronteira com a reta que não passa pela origem e a condição escrita, parado, enquanto quem assiste explica a prova falando ou por escrito"
+      },
+      "bloco": "video-24-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No treino da olimpíada, a professora deu f de um igual a onze, com a mesma regra da soma, e pediu f de oito com o menor número de escolhas. [engaging, energetic, conversational voice] O Dedé foi um passo de cada vez: um mais um, dois mais um, três mais um, até sete mais um. São sete escolhas, e a tabela inteira aparece. A Debinha dobrou. Dobrar é somar um valor conhecido com ele mesmo. Um mais um dá f de dois, dois mais dois dá f de quatro, quatro mais quatro dá f de oito. [curious] Quantas escolhas a Debinha precisaria para chegar a f de sessenta e quatro? [short pause] [confident, clear, unhurried voice] Seis: cada escolha dobra a entrada, e dois elevado a seis é sessenta e quatro. Pelo caminho do Dedé seriam sessenta e três. [pleased, lively voice] O caminho do Dedé mostra todos os valores, e isso ajuda a ver o padrão. O da Debinha chega longe com poucas escolhas, mas pula valores, e vai direto só quando o alvo é uma potência de dois; para os outros, ela junta dobras. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: escolher xis e ípsilon, registrar o novo e chegar a f de cinco. [engaging, energetic, conversational voice] A função transforma uma soma na soma das saídas. Aqui f de um é treze, e o alvo é f de cinco. [curious] Antes de escolher, aposte: f de cinco vai ser f de um mais quatro, cinco vezes f de um, ou não dá para saber? [short pause] [upbeat, encouraging voice] Use as saídas conhecidas para avançar.",
+      "cena": {
+        "clipe": "video-24-aplicar",
+        "aula": 24,
+        "titulo": "Um passo de cada vez ou dobrando",
+        "duracaoEstimadaS": 109,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-ensino-medio",
+        "objetos": [
+          "quadro-branco",
+          "tabela-de-valores",
+          "cartao-do-plano",
+          "tabela-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "No treino da olimpíada, a professora deu f de um igual a onze, com a mesma regra da soma, e pediu f de oito com o menor número de escolhas.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé foi um passo de cada vez: um mais um, dois mais um, três mais um, até sete mais um.",
+            "plano": "comparacao",
+            "alvo": "escolhas-do-dede"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "A função transforma uma soma na soma das saídas.",
+            "plano": "conjunto",
+            "alvo": "tabela-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No treino da olimpíada, a professora deu f de um igual a onze, com a mesma regra da soma, e pediu f de oito com o menor número de escolhas.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do Ensino Médio; no quadro branco, f(x + y) = f(x) + f(y), f(1) = 11 e “f(8) = ?”. Dedé e Debinha de uniforme diante do quadro. Helena à esquerda."
+          },
+          {
+            "ancora": "No treino da olimpíada, a professora deu f de um igual a onze, com a mesma regra da soma, e pediu f de oito com o menor número de escolhas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No treino da olimpíada, a professora deu f de um igual a onze, com a mesma regra da soma, e pediu f de oito com o menor número de escolhas.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No treino da olimpíada, a professora deu f de um igual a onze, com a mesma regra da soma, e pediu f de oito com o menor número de escolhas.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé foi um passo de cada vez: um mais um, dois mais um, três mais um, até sete mais um.",
+            "alvo": "escolhas-do-dede",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, as escolhas do Dedé em fila: 1 + 1, 2 + 1, 3 + 1 … 7 + 1, e a tabela de f(1) a f(8) completa: 11, 22, 33 … 88."
+          },
+          {
+            "ancora": "A Debinha dobrou.",
+            "alvo": "escolhas-da-debinha",
+            "mecanismo": "copiar",
+            "detalhe": "Na metade direita, na mesma altura: 1 + 1 → f(2) = 22; 2 + 2 → f(4) = 44; 4 + 4 → f(8) = 88, com três setas que dobram."
+          },
+          {
+            "ancora": "Quantas escolhas a Debinha precisaria para chegar a f de sessenta e quatro?",
+            "alvo": "escolhas-da-debinha",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; ao lado da da Debinha, “f(64) = ?”."
+          },
+          {
+            "ancora": "Quantas escolhas a Debinha precisaria para chegar a f de sessenta e quatro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantas escolhas a Debinha precisaria para chegar a f de sessenta e quatro?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Quantas escolhas a Debinha precisaria para chegar a f de sessenta e quatro?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Seis: cada escolha dobra a entrada, e dois elevado a seis é sessenta e quatro.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da da Debinha: 2⁶ = 64, “6 escolhas”; embaixo da do Dedé, “63 escolhas”."
+          },
+          {
+            "ancora": "O caminho do Dedé mostra todos os valores, e isso ajuda a ver o padrão.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "As duas metades lado a lado; embaixo da do Dedé, “mostra a tabela toda”; embaixo da da Debinha, “potência de 2: direto; os outros: juntar dobras”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 24; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Escolher x e y”, “Registrar o novo”, “Chegar a f(5)”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A função transforma uma soma na soma das saídas.",
+            "alvo": "tabela-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a tabela de n = 0 a 5 só com f(1) = 13 e f(5) = ? marcado como alvo; os cartões de entrada 0 a 4 embaixo."
+          },
+          {
+            "ancora": "A função transforma uma soma na soma das saídas.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de escolher, aposte: f de cinco vai ser f de um mais quatro, cinco vezes f de um, ou não dá para saber?",
+            "alvo": "tabela-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum cartão sai do lugar."
+          },
+          {
+            "ancora": "Antes de escolher, aposte: f de cinco vai ser f de um mais quatro, cinco vezes f de um, ou não dá para saber?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a tabela do jogo com f de um igual a treze e o alvo f de cinco marcado, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-24-aplicar"
+    }
+  ]
+}

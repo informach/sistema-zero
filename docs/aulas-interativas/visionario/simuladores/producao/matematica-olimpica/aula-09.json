@@ -1,0 +1,489 @@
+{
+  "aula": 9,
+  "titulo": "Sequências definidas pelo próximo passo",
+  "manifesto": "cursos/matematica-olimpica/09-recorrencias.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Na escada da escola, o Dedé sobe um ou dois degraus por passada. Ele quer saber de quantos jeitos dá para chegar ao degrau n. [engaging, energetic, conversational voice] Contando à mão: um jeito para o primeiro degrau, dois para o segundo, três para o terceiro e cinco para o quarto. [curious] Quantos jeitos há para o quinto degrau, sem desenhar todos? [short pause] [thoughtful] O Dedé olhou para a última passada. Para chegar ao degrau n, ela foi de um degrau ou de dois. Se foi de um, antes ele estava no degrau n menos um; se foi de dois, no n menos dois. [confident, clear, unhurried voice] Então a índice n é a índice n menos um mais a índice n menos dois: cada termo novo usa os dois termos logo antes dele. O a índice n conta os jeitos de chegar ao degrau n. [pleased, lively voice] O quinto degrau tem cinco mais três, oito jeitos. A regra vale para n a partir de três; para começar, ela precisa de dois valores, a um e a dois. [thoughtful] Com só o a um, a regra não anda: para o terceiro termo faltaria o vizinho de trás. Com os dois, cada termo sai do anterior: os dois primeiros termos decidem a sequência inteira. [upbeat, encouraging voice] Diga ou escreva por que a regra da escada precisa de dois valores para começar, e quais são eles. [short pause]",
+      "cena": {
+        "clipe": "video-9-ideia",
+        "aula": 9,
+        "titulo": "Os jeitos de subir a escada",
+        "duracaoEstimadaS": 97,
+        "elenco": [
+          "helena",
+          "dede-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola"
+        },
+        "cenario": "escada-da-escola-visionario",
+        "objetos": [
+          "escada-numerada",
+          "caminhos-da-escada",
+          "tabela-de-estados",
+          "notacao-recorrencia"
+        ],
+        "planos": [
+          {
+            "ancora": "Na escada da escola, o Dedé sobe um ou dois degraus por passada.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Contando à mão: um jeito para o primeiro degrau, dois para o segundo, três para o terceiro e cinco para o quarto.",
+            "plano": "detalhe",
+            "alvo": "tabela-de-estados"
+          },
+          {
+            "ancora": "Com só o a um, a regra não anda: para o terceiro termo faltaria o vizinho de trás.",
+            "plano": "medio",
+            "alvo": "tabela-de-estados"
+          },
+          {
+            "ancora": "Diga ou escreva por que a regra da escada precisa de dois valores para começar, e quais são eles.",
+            "plano": "conjunto",
+            "alvo": "notacao-recorrencia"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na escada da escola, o Dedé sobe um ou dois degraus por passada.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "A escada da escola com os degraus numerados de 1 a 6; Dedé de uniforme no pé da escada. Helena à esquerda."
+          },
+          {
+            "ancora": "Na escada da escola, o Dedé sobe um ou dois degraus por passada.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na escada da escola, o Dedé sobe um ou dois degraus por passada.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Contando à mão: um jeito para o primeiro degrau, dois para o segundo, três para o terceiro e cinco para o quarto.",
+            "alvo": "tabela-de-estados",
+            "mecanismo": "contar",
+            "detalhe": "Ao lado da escada, os caminhos em setas curtas e longas; embaixo, a tabela com n = 1, 2, 3, 4 e os jeitos 1, 2, 3, 5."
+          },
+          {
+            "ancora": "Quantos jeitos há para o quinto degrau, sem desenhar todos?",
+            "alvo": "tabela-de-estados",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A coluna n = 5 com um ponto de interrogação."
+          },
+          {
+            "ancora": "Quantos jeitos há para o quinto degrau, sem desenhar todos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantos jeitos há para o quinto degrau, sem desenhar todos?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O Dedé olhou para a última passada.",
+            "alvo": "caminhos-da-escada",
+            "mecanismo": "trajeto",
+            "detalhe": "O degrau n aceso, com uma seta curta vinda de n − 1 e uma longa vinda de n − 2."
+          },
+          {
+            "ancora": "Então a índice n é a índice n menos um mais a índice n menos dois: cada termo novo usa os dois termos logo antes dele.",
+            "alvo": "notacao-recorrencia",
+            "mecanismo": "aparecer",
+            "detalhe": "aₙ = aₙ₋₁ + aₙ₋₂; embaixo do aₙ, “jeitos de chegar ao degrau n”; embaixo dos outros dois, “o de antes” e “o de dois antes”."
+          },
+          {
+            "ancora": "O quinto degrau tem cinco mais três, oito jeitos.",
+            "alvo": "tabela-de-estados",
+            "mecanismo": "aparecer",
+            "detalhe": "Na tabela, a coluna 5 recebe 8; o rótulo “n ≥ 3; começo: a₁ = 1 e a₂ = 2”."
+          },
+          {
+            "ancora": "Com só o a um, a regra não anda: para o terceiro termo faltaria o vizinho de trás.",
+            "alvo": "tabela-de-estados",
+            "mecanismo": "trajeto",
+            "detalhe": "Helena de frente; ao lado, a₁ e a₂ contornados e uma corrente de setas saindo deles até a₆."
+          },
+          {
+            "ancora": "Com só o a um, a regra não anda: para o terceiro termo faltaria o vizinho de trás.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Com só o a um, a regra não anda: para o terceiro termo faltaria o vizinho de trás.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga ou escreva por que a regra da escada precisa de dois valores para começar, e quais são eles.",
+            "alvo": "notacao-recorrencia",
+            "mecanismo": "contorno",
+            "detalhe": "Volta à tabela e à regra, paradas."
+          },
+          {
+            "ancora": "Diga ou escreva por que a regra da escada precisa de dois valores para começar, e quais são eles.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga ou escreva por que a regra da escada precisa de dois valores para começar, e quais são eles.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a tabela dos jeitos com a regra aₙ = aₙ₋₁ + aₙ₋₂ e os dois valores iniciais marcados, parada, enquanto quem assiste explica a regra falando ou por escrito"
+      },
+      "bloco": "video-9-ideia"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No jogo do Dedé, uma fábrica de robôs segue uma regra: a próxima rodada tem os robôs da última mais o dobro dos da penúltima. [curious] Se a primeira rodada tiver um robô a mais, quanto muda a quinta? [short pause] [engaging, energetic, conversational voice] A Debinha gerou os termos duas vezes: com a um e a dois iguais a um, o a cinco dá onze; com a um igual a dois, dá dezessete. Subiu seis. O Dedé gerou com letras. A três é a dois mais dois a um; a quatro é três a dois mais dois a um; a cinco é cinco a dois mais seis a um. [pleased, lively voice] A tabela da Debinha mostra os valores, mas é refeita a cada começo. As letras do Dedé mostram o peso de cada começo em qualquer termo: um robô a mais no a um vira seis no a cinco, seja qual for o a dois. [thoughtful] No quadro de fronteira, uma afirmação que parece natural: somar um aos dois começos soma um a todos os termos. [confident, clear, unhurried voice] No a um e no a dois, confirma. No a três, sobe um mais duas vezes um, três: a afirmação cai. [pleased, lively voice] Ela vale quando os pesos da regra somam um, como na média dos dois anteriores. [upbeat, encouraging voice] Agora é a sua vez, com a regra dos dois anteriores. O plano tem três passos: gerar o a três, gerar o a quatro e gerar o a cinco. [engaging, energetic, conversational voice] Agora cada termo é a soma dos dois anteriores, com a um igual a dois e a dois igual a cinco. [curious] Antes de gerar, aposte: o a cinco vai passar de vinte? [short pause] [upbeat, encouraging voice] Gere os termos e confira sua previsão.",
+      "cena": {
+        "clipe": "video-9-ideia-1",
+        "aula": 9,
+        "titulo": "O peso de cada começo",
+        "duracaoEstimadaS": 119,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario",
+          "debinha-visionario": "debinha-visionario"
+        },
+        "cenario": "bancada-de-projeto",
+        "objetos": [
+          "notebook",
+          "tabela-da-debinha",
+          "letras-do-dede",
+          "quadro-de-fronteira",
+          "cartao-do-plano",
+          "tabela-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "No jogo do Dedé, uma fábrica de robôs segue uma regra: a próxima rodada tem os robôs da última mais o dobro dos da penúltima.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Se a primeira rodada tiver um robô a mais, quanto muda a quinta?",
+            "plano": "detalhe",
+            "alvo": "tabela-da-debinha"
+          },
+          {
+            "ancora": "A Debinha gerou os termos duas vezes: com a um e a dois iguais a um, o a cinco dá onze; com a um igual a dois, dá dezessete.",
+            "plano": "comparacao",
+            "alvo": "tabela-da-debinha"
+          },
+          {
+            "ancora": "No quadro de fronteira, uma afirmação que parece natural: somar um aos dois começos soma um a todos os termos.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-fronteira"
+          },
+          {
+            "ancora": "Agora é a sua vez, com a regra dos dois anteriores.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Agora cada termo é a soma dos dois anteriores, com a um igual a dois e a dois igual a cinco.",
+            "plano": "conjunto",
+            "alvo": "tabela-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No jogo do Dedé, uma fábrica de robôs segue uma regra: a próxima rodada tem os robôs da última mais o dobro dos da penúltima.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada de projeto; Dedé e Debinha diante do notebook com o jogo; na tela, a fábrica e a regra aₙ₊₂ = aₙ₊₁ + 2aₙ. Helena à esquerda."
+          },
+          {
+            "ancora": "No jogo do Dedé, uma fábrica de robôs segue uma regra: a próxima rodada tem os robôs da última mais o dobro dos da penúltima.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No jogo do Dedé, uma fábrica de robôs segue uma regra: a próxima rodada tem os robôs da última mais o dobro dos da penúltima.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No jogo do Dedé, uma fábrica de robôs segue uma regra: a próxima rodada tem os robôs da última mais o dobro dos da penúltima.",
+            "alvo": "debinha-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Se a primeira rodada tiver um robô a mais, quanto muda a quinta?",
+            "alvo": "tabela-da-debinha",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A tabela de a₁ a a₅ vazia, com o a₁ contornado e “+1?”."
+          },
+          {
+            "ancora": "Se a primeira rodada tiver um robô a mais, quanto muda a quinta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Se a primeira rodada tiver um robô a mais, quanto muda a quinta?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Se a primeira rodada tiver um robô a mais, quanto muda a quinta?",
+            "alvo": "debinha-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A Debinha gerou os termos duas vezes: com a um e a dois iguais a um, o a cinco dá onze; com a um igual a dois, dá dezessete.",
+            "alvo": "tabela-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda: duas linhas da tabela, 1, 1, 3, 5, 11 e 2, 1, 5, 7, 17; o “+6” embaixo do a₅."
+          },
+          {
+            "ancora": "O Dedé gerou com letras.",
+            "alvo": "letras-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: a₃ = a₂ + 2a₁; a₄ = 3a₂ + 2a₁; a₅ = 5a₂ + 6a₁; o 6 de 6a₁ contornado."
+          },
+          {
+            "ancora": "A tabela da Debinha mostra os valores, mas é refeita a cada começo.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da tabela, “Valores, um começo por vez”; embaixo das letras, “O peso de cada começo”."
+          },
+          {
+            "ancora": "No quadro de fronteira, uma afirmação que parece natural: somar um aos dois começos soma um a todos os termos.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de fronteira com as três áreas fixas; na área Afirmação: “+1 nos dois começos ⇒ +1 em todos os termos”."
+          },
+          {
+            "ancora": "No a um e no a dois, confirma.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Casos: “a₁ e a₂: +1” com um visto verde; “a₃ = a₂ + 2a₁: +3” com um x vermelho."
+          },
+          {
+            "ancora": "Ela vale quando os pesos da regra somam um, como na média dos dois anteriores.",
+            "alvo": "quadro-de-fronteira",
+            "mecanismo": "contorno",
+            "detalhe": "Na área Condição: “pesos que somam 1, como aₙ₊₂ = (aₙ₊₁ + aₙ)/2”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com a regra dos dois anteriores.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 9; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Gerar o a₃”, “Gerar o a₄”, “Gerar o a₅”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com a regra dos dois anteriores.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Agora cada termo é a soma dos dois anteriores, com a um igual a dois e a dois igual a cinco.",
+            "alvo": "tabela-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a tabela de estados com a₁ = 2 e a₂ = 5 e o a₃, o a₄ e o a₅ vazios, com a máquina de duas entradas."
+          },
+          {
+            "ancora": "Agora cada termo é a soma dos dois anteriores, com a um igual a dois e a dois igual a cinco.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de gerar, aposte: o a cinco vai passar de vinte?",
+            "alvo": "tabela-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum termo gerado."
+          },
+          {
+            "ancora": "Antes de gerar, aposte: o a cinco vai passar de vinte?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a tabela de estados do jogo com a₁ = 2 e a₂ = 5 e a máquina vazia, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      },
+      "bloco": "video-9-ideia-1"
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No clube de olimpíada, a Debinha estuda a paridade das sequências em que cada termo é a soma dos dois anteriores. [engaging, energetic, conversational voice] Ela escreveu a prova em linhas. Linha um: a índice n mais dois é a índice n mais um mais a índice n. Linha dois: ímpar mais ímpar é par, e ímpar mais par é ímpar. Linha três: a paridade segue ímpar, ímpar, par, e o bloco se repete. Linha quatro: logo, em toda sequência dessa regra, um termo a cada três é par. [curious] Que começo derruba a linha quatro? [short pause] [reassuring, encouraging voice] Dois e quatro, por exemplo: dois, quatro, seis, dez, dezesseis. Todos os termos são pares, e não um a cada três: a linha quatro cai. [thoughtful] As linhas um e dois estão certas. O furo está na linha três: ela começou, sem dizer, por dois ímpares. Par mais par dá par, e aí a sequência fica par para sempre. A conclusão vale quando a um e a dois não são os dois pares. [pleased, lively voice] A Debinha reescreveu a linha três: se a um e a dois não são os dois pares, a paridade repete um bloco de três com um par só. Se forem os dois pares, todos os termos são pares. A linha quatro ganha a mesma condição. [upbeat, encouraging voice] Complete falando ou por escrito: com a um par e a dois ímpar, em que posições ficam os termos pares? [short pause]",
+      "cena": {
+        "clipe": "video-9-conferir",
+        "aula": 9,
+        "titulo": "Prova ou contraexemplo: um par a cada três",
+        "duracaoEstimadaS": 101,
+        "elenco": [
+          "helena",
+          "dede-visionario",
+          "debinha-visionario"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-visionario": "dede-visionario-escola",
+          "debinha-visionario": "debinha-visionario-escola"
+        },
+        "cenario": "sala-do-ensino-medio",
+        "objetos": [
+          "quadro-branco",
+          "prova-em-linhas",
+          "paridade-dos-termos"
+        ],
+        "planos": [
+          {
+            "ancora": "No clube de olimpíada, a Debinha estuda a paridade das sequências em que cada termo é a soma dos dois anteriores.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela escreveu a prova em linhas.",
+            "plano": "detalhe",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha três: se a um e a dois não são os dois pares, a paridade repete um bloco de três com um par só.",
+            "plano": "conjunto",
+            "alvo": "prova-em-linhas"
+          },
+          {
+            "ancora": "Complete falando ou por escrito: com a um par e a dois ímpar, em que posições ficam os termos pares?",
+            "plano": "medio",
+            "alvo": "prova-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No clube de olimpíada, a Debinha estuda a paridade das sequências em que cada termo é a soma dos dois anteriores.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do Ensino Médio; Debinha ao quadro branco com 1, 1, 2, 3, 5, 8 e as letras I, I, P, I, I, P embaixo; Dedé na carteira. Helena à esquerda."
+          },
+          {
+            "ancora": "No clube de olimpíada, a Debinha estuda a paridade das sequências em que cada termo é a soma dos dois anteriores.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No clube de olimpíada, a Debinha estuda a paridade das sequências em que cada termo é a soma dos dois anteriores.",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No clube de olimpíada, a Debinha estuda a paridade das sequências em que cada termo é a soma dos dois anteriores.",
+            "alvo": "dede-visionario",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ela escreveu a prova em linhas.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Prova em linhas numeradas, uma de cada vez: 1. aₙ₊₂ = aₙ₊₁ + aₙ. 2. I + I = P; I + P = I. 3. A paridade: I, I, P, I, I, P, … 4. Logo, em toda sequência da regra, um termo a cada três é par."
+          },
+          {
+            "ancora": "Que começo derruba a linha quatro?",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As quatro linhas paradas."
+          },
+          {
+            "ancora": "Que começo derruba a linha quatro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que começo derruba a linha quatro?",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Que começo derruba a linha quatro?",
+            "alvo": "dede-visionario",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Dois e quatro, por exemplo: dois, quatro, seis, dez, dezesseis.",
+            "alvo": "paridade-dos-termos",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado das linhas: 2, 4, 6, 10, 16 com P, P, P, P, P embaixo, em vermelho; a linha 4 ganha um X."
+          },
+          {
+            "ancora": "As linhas um e dois estão certas.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Uma seta volta da linha 4 para a linha 3, que ganha contorno; ao lado, “começa com I e I”; embaixo, “P + P = P”."
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha três: se a um e a dois não são os dois pares, a paridade repete um bloco de três com um par só.",
+            "alvo": "prova-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Debinha risca a linha 3 e escreve “3. Se a₁ e a₂ não são os dois pares, o bloco de três tem um par só; se são, todos são pares.”; na linha 4, acrescenta “se a₁ e a₂ não são os dois pares”; Dedé confere."
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha três: se a um e a dois não são os dois pares, a paridade repete um bloco de três com um par só.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha três: se a um e a dois não são os dois pares, a paridade repete um bloco de três com um par só.",
+            "alvo": "debinha-visionario",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "A Debinha reescreveu a linha três: se a um e a dois não são os dois pares, a paridade repete um bloco de três com um par só.",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Complete falando ou por escrito: com a um par e a dois ímpar, em que posições ficam os termos pares?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Complete falando ou por escrito: com a um par e a dois ímpar, em que posições ficam os termos pares?",
+            "alvo": "debinha-visionario",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Complete falando ou por escrito: com a um par e a dois ímpar, em que posições ficam os termos pares?",
+            "alvo": "dede-visionario",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a prova da Debinha com a linha três reescrita e as duas sequências de paridade ao lado, enquanto quem assiste completa falando ou por escrito"
+      },
+      "bloco": "video-9-conferir"
+    }
+  ]
+}

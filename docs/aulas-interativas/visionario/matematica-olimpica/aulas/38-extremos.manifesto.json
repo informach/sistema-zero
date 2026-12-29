@@ -41,7 +41,7 @@
                   "plano": ["Listar todos", "Medir o contorno", "Escolher o menor"],
                   "tema": "#6b4fa0",
                   "previsao": {
-                    "pergunta": "O 3 × 3 é um retângulo que entra na lista?",
+                    "pergunta": "Queremos listar todos os retângulos com 9 quadradinhos, sem sobras. O quadrado de 3 × 3 entra na lista?",
                     "opcoes": ["Entra", "Não entra"]
                   },
                   "fronteira": {

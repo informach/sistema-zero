@@ -1,12 +1,12 @@
 # Aula 24 · Equações funcionais: escolhas que revelam a regra
 
-Escolher entradas x e y que revelam valores novos de uma função com f(x + y) = f(x) + f(y), registrar cada valor como soma de saídas que a tabela já tem até chegar ao alvo, justificar que f(n) = n · f(1) para n inteiro positivo e testar uma função que não cumpre a regra. · Faça você: f(x + y) = f(x) + f(y) e f(1) = 13. Escolha x e y para revelar f(5). Previsão antes de começar: f(1) = 13. Quanto você acha que vale f(5)? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora f(1) = 17. Escolha x e y até revelar f(4). · Plano do jogo: Escolher x e y · Registrar o novo · Chegar a f(5) · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Escolher entradas x e y que revelam valores novos de uma função com f(x + y) = f(x) + f(y), registrar cada valor como soma de saídas que a tabela já tem até chegar ao alvo, justificar que f(n) = n · f(1) para n inteiro positivo e testar uma função que não cumpre a regra. · Faça você: f(x + y) = f(x) + f(y) e f(1) = 13. Escolha x e y para revelar f(5). Previsão antes de começar: Sabendo que f(x + y) = f(x) + f(y) e f(1) = 13, quanto vale f(5)? Depois do acerto, o teste da fronteira. Depois, outro caso: Agora f(1) = 17. Escolha x e y até revelar f(4). · Plano do jogo: Escolher x e y · Registrar o novo · Chegar a f(5) · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/24-funcoes-funcionais.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
 ## Clipe video-24-ideia · A regra dos pontos do jogo
 
-Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 116 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-do-dede-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 
 ## Clipe video-24-aplicar · Um passo de cada vez ou dobrando
 
-Duração estimada: 105 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 109 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ Duração estimada: 105 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 | 5 | “Seis: cada escolha dobra a entrada, e dois elevado a seis é sessenta e quatro.” | comparacao | Embaixo da da Debinha: 2⁶ = 64, “6 escolhas”; embaixo da do Dedé, “63 escolhas”. | só a voz da Helena | as duas metades | comparar o alcance |
 | 6 | “O caminho do Dedé mostra todos os valores, e isso ajuda a ver o padrão.” | comparacao | As duas metades lado a lado; embaixo da do Dedé, “mostra a tabela toda”; embaixo da da Debinha, “potência de 2: direto; os outros: juntar dobras”. | só a voz da Helena | as duas estratégias | comparar estratégias |
 | 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 24; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Escolher x e y”, “Registrar o novo”, “Chegar a f(5)”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “Aqui f de um é treze, e o alvo é f de cinco.” | conjunto | Visual do jogo: a tabela de n = 0 a 5 só com f(1) = 13 e f(5) = ? marcado como alvo; os cartões de entrada 0 a 4 embaixo. | Helena `apontar-d` (atencao) | tabela | apresentar o caso |
+| 8 | “A função transforma uma soma na soma das saídas.” | conjunto | Visual do jogo: a tabela de n = 0 a 5 só com f(1) = 13 e f(5) = ? marcado como alvo; os cartões de entrada 0 a 4 embaixo. | Helena `apontar-d` (atencao) | tabela | apresentar o caso |
 | 9 | “Antes de escolher, aposte: f de cinco vai ser f de um mais quatro, cinco vezes f de um, ou não dá para saber?” | conjunto | Nenhum cartão sai do lugar. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
 **Último quadro:** a tabela do jogo com f de um igual a treze e o alvo f de cinco marcado, e o cartão do plano ao lado: a aposta fica com quem assiste.

@@ -18,7 +18,7 @@ Duração estimada: 116 s (pela fala, com as pausas) · Elenco: Helena, Débora 
 | 6 | “No quadro de decisão, outra questão da mesma prova: a grade usa os números de dez a dezoito.” | detalhe | Quadro de decisão. Situação: “Grade com 10 a 18: soma de cada linha?”. Caminhos: “Somar todos e ÷ 3”, “Testar até uma linha fechar”, “Achar o maior número”. | Helena `apresentar` (atencao); Débora `repouso` | grade | pôr a decisão à prova |
 | 7 | “Qual caminho dá a soma com certeza?” | detalhe | Os três caminhos parados, sem marca. **pausa de 3 s** | Helena `escuta` (curiosa); Débora `pensar` | tudo | escolher o caminho |
 | 8 | “Somar todos e dividir por três: cento e vinte e seis, e quarenta e dois em cada linha.” | detalhe | Em Razão: 10 + … + 18 = 126 e 126 ÷ 3 = 42; “testar até fechar” riscado. | só a voz da Helena | caminhos | justificar a decisão |
-| 9 | “Explique em voz alta por que a Débora divide o total por três, e não por nove.” | conjunto | Volta à mesa com a grade, a notação e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
+| 9 | “Explique do seu jeito por que a Débora divide o total por três, e não por nove.” | conjunto | Volta à mesa com a grade, a notação e o quadro, parados. **pausa de 3 s** | Helena `escuta` (atencao); Débora `repouso` | tudo | passar a vez |
 
 **Último quadro:** a grade com a soma quinze, a notação três S igual a T e o quadro de decisão com a razão, parados, enquanto quem assiste explica por que se divide por três e não por nove.
 

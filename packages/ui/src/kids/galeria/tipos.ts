@@ -29,6 +29,8 @@ export interface ItemDaGaleria {
   sugestoes?: readonly string[]
   /** Uma criação antiga, que precisa de ajuda para abrir: a frase, a janela e o que dá para fazer. */
   antiga?: { frase: string; titulo: string; opcoes: readonly OpcaoDaCriacao[] }
+  /** O que dá para ouvir ali mesmo, sem abrir: as músicas do Sonora. */
+  tocar?: { tocando: boolean; aoTocar: () => void }
   /** O dedo encostou: hora de começar a baixar o editor. */
   aoPreparar?: () => void
 }

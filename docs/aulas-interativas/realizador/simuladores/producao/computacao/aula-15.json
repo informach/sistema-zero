@@ -1,0 +1,405 @@
+{
+  "aula": 15,
+  "titulo": "Sua agenda de atendimento",
+  "manifesto": "cursos/computacao/aula-15.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] O posto de saúde do bairro tem 12 consultas por dia, entre manhã e tarde. Pelos registros, a procura é de 9 pessoas de manhã e 3 à tarde. [confident, clear, unhurried voice] Seis e seis é o mais justo, ninguém pode reclamar. [curious] Dividindo seis e seis, quantas pessoas da manhã ficam sem consulta? Diga o número. [short pause] [pleased, lively voice] Três, e à tarde sobram três vagas vazias. [engaging, energetic, conversational voice] São 12 vagas para 12 pessoas, e mesmo assim gente fica sem atendimento, porque a vaga só serve no horário em que a pessoa pode ir. Uma boa divisão nasce dos dados da procura, e não da conta mais simples. E nem sempre é você quem decide: às vezes, é preciso negociar. [thoughtful] Se a direção só aceitar até 8 consultas de manhã, que proposta você levaria, e que dado usaria para defendê-la? [short pause] [upbeat, encouraging voice] Na agenda da oficina, o desafio é distribuir as vagas mesmo quando a procura muda.",
+      "cena": {
+        "clipe": "computacao-realizador-a15-p01",
+        "aula": 15,
+        "titulo": "Vagas onde a procura está",
+        "duracaoEstimadaS": 69,
+        "elenco": [
+          "helena",
+          "debora"
+        ],
+        "cenario": "posto-de-saude",
+        "objetos": [
+          "posto-de-saude",
+          "procura-por-turno",
+          "agenda-da-oficina"
+        ],
+        "planos": [
+          {
+            "ancora": "O posto de saúde do bairro tem 12 consultas por dia,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "a procura é de 9 pessoas de manhã e 3 à tarde.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Seis e seis é o mais justo, ninguém pode reclamar.",
+            "plano": "proximo",
+            "alvo": "debora"
+          },
+          {
+            "ancora": "quantas pessoas da manhã ficam sem consulta?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Três, e à tarde sobram três vagas vazias.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "a vaga só serve no horário em que a pessoa pode ir.",
+            "plano": "detalhe",
+            "alvo": "procura-por-turno"
+          },
+          {
+            "ancora": "é preciso negociar.",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Se a direção só aceitar até 8 consultas de manhã,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Na agenda da oficina, o desafio é distribuir as vagas mesmo quando a procura muda.",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O posto de saúde do bairro tem 12 consultas por dia,",
+            "alvo": "posto-de-saude",
+            "mecanismo": "aparecer",
+            "detalhe": "Recepção de um posto de saúde: um quadro de consultas com doze casinhas, divididas em manhã e tarde, ainda vazias; a Débora no balcão, com o crachá de recepcionista"
+          },
+          {
+            "ancora": "O posto de saúde do bairro tem 12 consultas por dia,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O posto de saúde do bairro tem 12 consultas por dia,",
+            "alvo": "debora",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "a procura é de 9 pessoas de manhã e 3 à tarde.",
+            "alvo": "procura-por-turno",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Duas barras de procura na mesma escala, manhã com 9 e tarde com 3, sob o quadro de consultas"
+          },
+          {
+            "ancora": "a procura é de 9 pessoas de manhã e 3 à tarde.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Seis e seis é o mais justo, ninguém pode reclamar.",
+            "alvo": "debora",
+            "pose": "falando",
+            "expressao": "satisfeita",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "quantas pessoas da manhã ficam sem consulta? Diga o número.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Três, e à tarde sobram três vagas vazias.",
+            "alvo": "procura-por-turno",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Três figuras da manhã ficam do lado de fora do quadro, e três casinhas da tarde ficam vazias, com textura de rascunho"
+          },
+          {
+            "ancora": "Três, e à tarde sobram três vagas vazias.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "a vaga só serve no horário em que a pessoa pode ir.",
+            "alvo": "procura-por-turno",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Um contorno liga cada figura de fora às casinhas vazias da tarde, e a ligação se parte, com um relógio entre elas"
+          },
+          {
+            "ancora": "a vaga só serve no horário em que a pessoa pode ir.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "é preciso negociar.",
+            "alvo": "helena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado do quadro, com uma mesa de conversa desenhada e duas cadeiras, sem ninguém"
+          },
+          {
+            "ancora": "é preciso negociar.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Se a direção só aceitar até 8 consultas de manhã,",
+            "alvo": "procura-por-turno",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "O quadro com uma linha de limite no 8 da manhã e as casinhas vazias pulsando, sem divisão escolhida"
+          },
+          {
+            "ancora": "Se a direção só aceitar até 8 consultas de manhã, que proposta você levaria, e que dado usaria para defendê-la?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 7
+          },
+          {
+            "ancora": "Na agenda da oficina, o desafio é distribuir as vagas mesmo quando a procura muda.",
+            "alvo": "agenda-da-oficina",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, oito vagas e duas filas de pedidos, manhã e tarde, viradas"
+          },
+          {
+            "ancora": "Na agenda da oficina, o desafio é distribuir as vagas mesmo quando a procura muda.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "as oito vagas e as duas filas de pedidos viradas na tela grande; Helena olha para quem assiste"
+      },
+      "bloco": "video-1"
+    },
+    {
+      "voz": "[engaging, energetic, conversational voice] O André vai contratar uma ajudante e precisa decidir quantas marmitas fazer para o almoço e quantas para o jantar. A procura muda: na segunda, os pedidos se concentram no almoço; na sexta, no jantar. Ele montou uma divisão olhando só a segunda. [curious] Uma divisão que funciona na segunda serve também para a sexta? Pense e responda. [short pause] [pleased, lively voice] Nem sempre. A procura mudou, e a mesma divisão pode sobrar num turno e faltar no outro. [engaging, energetic, conversational voice] Um plano bom é testado em mais de um cenário, e os resultados ficam guardados lado a lado. Ao apresentar, você diz a escolha, o que ela resolve e o que o teste não cobriu. [thoughtful] Ao apresentar a sua escolha à equipe, que limite do seu teste você contaria junto? [short pause]\n\n[engaging, energetic, conversational voice] Se há mais vagas que pedidos, ninguém espera. Vou testar também a situação em que as vagas acabam exatamente no último pedido.\n\n[engaging, energetic, conversational voice] Se chegam quatro pedidos para três vagas, a planilha mostra uma pessoa na fila. Vou defender minha distribuição com esse número. Se a demanda mudar, preciso conferir os dois turnos antes de responder. Na simulação, envie a primeira versão e confira a resposta antes de revisar.\n\n[upbeat, encouraging voice] Agora é a sua vez: divida as vagas da oficina entre os turnos e, depois, monte a agenda que aguenta os dois cenários.",
+      "cena": {
+        "clipe": "computacao-realizador-a15-p02",
+        "aula": 15,
+        "titulo": "Um plano que aguenta dois dias",
+        "duracaoEstimadaS": 97,
+        "elenco": [
+          "helena",
+          "andre"
+        ],
+        "cenario": "cozinha-das-marmitas",
+        "objetos": [
+          "cozinha-das-marmitas",
+          "dois-cenarios",
+          "divisao-do-andre",
+          "ficha-de-apresentacao",
+          "agenda-da-oficina",
+          "computador-rl-0-15-3",
+          "computador-rl-0-15-4"
+        ],
+        "planos": [
+          {
+            "ancora": "O André vai contratar uma ajudante",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "na segunda, os pedidos se concentram no almoço;",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "na sexta, no jantar.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Ele montou uma divisão olhando só a segunda.",
+            "plano": "detalhe",
+            "alvo": "divisao-do-andre"
+          },
+          {
+            "ancora": "serve também para a sexta?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Nem sempre.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "os resultados ficam guardados lado a lado.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "a escolha, o que ela resolve e o que o teste não cobriu.",
+            "plano": "detalhe",
+            "alvo": "ficha-de-apresentacao"
+          },
+          {
+            "ancora": "Ao apresentar a sua escolha à equipe,",
+            "plano": "detalhe",
+            "alvo": "ficha-de-apresentacao"
+          },
+          {
+            "alvo": "computador-rl-0-15-3",
+            "ancora": "Se há mais vagas que pedidos, ninguém espera",
+            "plano": "detalhe"
+          },
+          {
+            "alvo": "computador-rl-0-15-4",
+            "ancora": "Se chegam quatro pedidos para três vagas, a planilha mostra uma pessoa na fila",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O André vai contratar uma ajudante",
+            "alvo": "cozinha-das-marmitas",
+            "mecanismo": "aparecer",
+            "detalhe": "Cozinha do André: duas bancadas, uma com um sol e outra com uma lua, para o almoço e o jantar; o André com um caderno"
+          },
+          {
+            "ancora": "O André vai contratar uma ajudante",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O André vai contratar uma ajudante",
+            "alvo": "andre",
+            "pose": "pensar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "na segunda, os pedidos se concentram no almoço;",
+            "alvo": "dois-cenarios",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Duas barras de pedidos sob o rótulo segunda, almoço alto e jantar baixo, na mesma escala"
+          },
+          {
+            "ancora": "na segunda, os pedidos se concentram no almoço;",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "na sexta, no jantar.",
+            "alvo": "dois-cenarios",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Ao lado, duas barras sob o rótulo sexta, almoço baixo e jantar alto, na mesma escala"
+          },
+          {
+            "ancora": "na sexta, no jantar.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Ele montou uma divisão olhando só a segunda.",
+            "alvo": "divisao-do-andre",
+            "mecanismo": "aparecer",
+            "detalhe": "No caderno do André, uma divisão desenhada em dois blocos, sol maior e lua menor, encaixada só sobre a segunda"
+          },
+          {
+            "ancora": "Ele montou uma divisão olhando só a segunda.",
+            "alvo": "andre",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "serve também para a sexta? Pense e responda.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Nem sempre.",
+            "alvo": "dois-cenarios",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Na sexta, a divisão sobra no almoço, com marmitas paradas, e falta no jantar, com pedidos do lado de fora"
+          },
+          {
+            "ancora": "Nem sempre.",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Nem sempre.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Nem sempre.",
+            "alvo": "andre",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "os resultados ficam guardados lado a lado.",
+            "alvo": "dois-cenarios",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Os dois cenários lado a lado, cada um com o seu resultado guardado numa ficha, sem nenhum veredito"
+          },
+          {
+            "ancora": "os resultados ficam guardados lado a lado.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "a escolha, o que ela resolve e o que o teste não cobriu.",
+            "alvo": "ficha-de-apresentacao",
+            "mecanismo": "contar",
+            "detalhe": "Uma ficha de apresentação com três linhas que acendem uma por vez: escolha, o que resolve e limite"
+          },
+          {
+            "ancora": "a escolha, o que ela resolve e o que o teste não cobriu.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Ao apresentar a sua escolha à equipe,",
+            "alvo": "ficha-de-apresentacao",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "A ficha com a linha do limite vazia, pulsando"
+          },
+          {
+            "ancora": "Ao apresentar a sua escolha à equipe, que limite do seu teste você contaria junto?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 7
+          },
+          {
+            "alvo": "computador-rl-0-15-3",
+            "ancora": "Se há mais vagas que pedidos, ninguém espera",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Fluxograma no computador do Realizador. Mostrar Adicionar bloco, a entrada e o caminho com Um passo. Rodar e conferir a saída. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "alvo": "computador-rl-0-15-4",
+            "ancora": "Se chegam quatro pedidos para três vagas, a planilha mostra uma pessoa na fila",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório no computador do Realizador. Enquadrar pedido e dados. Montar mensagem editável e mostrar a prévia. Usar Enviar proposta simulada, esperar a resposta e apontar a nova condição. Não preencher a revisão do aluno. Manter a escala legível e a saída em quadro. Voltar ao caso da atividade sem revelar a solução."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "agenda-da-oficina",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, a agenda da oficina com dez vagas e dois cenários de procura, A e B, virados"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a agenda da oficina com dez vagas e os dois cenários virados; Helena olha para quem assiste"
+      },
+      "bloco": "video-2"
+    }
+  ]
+}

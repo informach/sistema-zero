@@ -1,5 +1,6 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
-import { Archive, Check, Copy, Ellipsis, Pencil } from 'lucide-react'
+import { clsx } from 'clsx'
+import { Archive, Check, Copy, Ellipsis, Headphones, Pencil, Square } from 'lucide-react'
 import { type ReactNode, useRef, useState } from 'react'
 import { Botao } from '../botao'
 import { Campo } from '../campo'
@@ -13,8 +14,8 @@ import { BotaoDeDesenho } from '../quadrado'
 import { Quando } from '../quando'
 import { Suspenso } from '../suspenso'
 import { Tabela } from '../tabela'
-import type { Icone } from '../tipos'
-import { ASSUNTO, type FerramentaDeCriar } from './assunto'
+import { type Icone, tinta } from '../tipos'
+import { ASSUNTO, type FerramentaDeCriar, frasesDaGaleria } from './assunto'
 import { Dizer } from './partes'
 import type { ItemDaGaleria, OpcaoDaCriacao } from './tipos'
 import type { Galeria } from './use-galeria'
@@ -25,6 +26,36 @@ export interface OpcoesDaFerramenta {
 }
 
 const FotoDoItem = ({ item }: { item: ItemDaGaleria }) => <Foto src={null} figura={item.figura} />
+
+/**
+ * Ouve a criação sem abrir e para no segundo toque. Redondo em cima da foto; com a palavra na tabela
+ * e ao lado do Continuar.
+ */
+export function TocarSemAbrir({
+  item: { nome, tocar },
+  ferramenta,
+  comPalavra = false,
+}: {
+  item: ItemDaGaleria
+  ferramenta: FerramentaDeCriar
+  comPalavra?: boolean
+}) {
+  if (!tocar) return null
+  const { ouvir, parar } = frasesDaGaleria(ferramenta)
+  return (
+    <button
+      type="button"
+      className={clsx('kz-tocar', !comPalavra && 'kz-tocar--na-foto')}
+      style={tinta(ASSUNTO[ferramenta].cor)}
+      data-tocando={tocar.tocando || undefined}
+      aria-label={tocar.tocando ? parar(nome) : ouvir(nome)}
+      onClick={tocar.aoTocar}
+    >
+      <Desenho icone={tocar.tocando ? Square : Headphones} />
+      {comPalavra ? (tocar.tocando ? 'Parar' : 'Ouvir') : null}
+    </button>
+  )
+}
 
 /** O "⋯" de uma criação: as da ferramenta em volta de mudar o nome, copiar e tirar. */
 export function opcoesDoItem(
@@ -170,9 +201,21 @@ const TRES: readonly [Icone, string, string, (g: Galeria, item: ItemDaGaleria) =
 ]
 
 /** No Pinta e no Molda, as três ações ficam à vista, com a palavra. */
-function TresAcoes({ g, item }: { g: Galeria; item: ItemDaGaleria }) {
+function TresAcoes({
+  g,
+  item,
+  ferramenta,
+  comOuvir,
+}: {
+  g: Galeria
+  item: ItemDaGaleria
+  ferramenta: FerramentaDeCriar
+  /** Na tabela a foto é pequena: o fone vem antes das três. */
+  comOuvir: boolean
+}) {
   return (
-    <span className="kz-tres-acoes">
+    <span className="kz-tres-acoes" data-com-ouvir={(comOuvir && !!item.tocar) || undefined}>
+      {comOuvir ? <TocarSemAbrir item={item} ferramenta={ferramenta} comPalavra /> : null}
       {TRES.map(([icone, palavra, frase, fazer]) => (
         <button
           key={palavra}
@@ -241,9 +284,14 @@ export interface PropsDasCriacoes {
 const editando = (g: Galeria, item: ItemDaGaleria) =>
   g.regras.nomeNoLugar && g.janela?.tipo === 'nome' && g.janela.id === item.id
 
-function acoesDoItem({ g, ferramenta, opcoes }: PropsDasCriacoes, item: ItemDaGaleria) {
+function acoesDoItem(
+  { g, ferramenta, opcoes }: PropsDasCriacoes,
+  item: ItemDaGaleria,
+  naTabela = false,
+) {
   if (item.antiga) return <MaisOpcoes g={g} item={item} opcoes={item.antiga.opcoes} />
-  if (g.regras.acoes === 'a-vista') return <TresAcoes g={g} item={item} />
+  if (g.regras.acoes === 'a-vista')
+    return <TresAcoes g={g} item={item} ferramenta={ferramenta} comOuvir={naTabela} />
   if (g.regras.acoes === 'dentro') return null
   return ferramenta === 'estudio' ? (
     <MaisOpcoes g={g} item={item} opcoes={opcoesDoItem(g, item, opcoes(item), true)} />
@@ -330,13 +378,13 @@ export function CriacoesEmTabela(props: PropsDasCriacoes) {
             ),
           }
         : {}),
-      acoes: g.marcadas ? null : acoesDoItem(props, item),
+      acoes: g.marcadas ? null : acoesDoItem(props, item, true),
     }
   }
   return (
     <Tabela
       rotulo={g.frases.titulo}
-      colunas={comTipo ? ['Tipo', 'Mudou'] : ['Mudou']}
+      colunas={comTipo ? [ASSUNTO[ferramenta].coluna ?? 'Tipo', 'Mudou'] : ['Mudou']}
       estreita="cartao"
       palavraDeAbrir={ASSUNTO[ferramenta].abrir}
       grupos={emGrupos(itens, g).map(({ grupo, itens: doGrupo }) => ({
@@ -396,6 +444,7 @@ export function CriacoesEmCartoes(props: PropsDasCriacoes) {
               {g.marcadas ? <Marca ligada={g.marcadas.has(item.id)} /> : null}
             </>
           }
+          sobreAFoto={g.marcadas ? null : <TocarSemAbrir item={item} ferramenta={ferramenta} />}
           tipo={ouveCada ? item.selo : undefined}
           corDoTipo={ASSUNTO[ferramenta].cor}
           abrir={(foto, classe) => (

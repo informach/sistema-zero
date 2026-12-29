@@ -43,6 +43,7 @@ import {
   JanelaDeOpcoes,
   type OpcoesDaFerramenta,
   opcoesDoItem,
+  TocarSemAbrir,
 } from './cartoes'
 import { EsperaCheia } from './espera-cheia'
 import { JanelaDoNome } from './janela-do-nome'
@@ -165,10 +166,10 @@ export function AltoDaGaleria({
   const { nome, cor, icone } = ASSUNTO[ferramenta]
   const dito = titulo ?? frasesDaGaleria(ferramenta).titulo
   const apoiosDoPerfil = useContext(ApoiosDaGaleriaContexto)
-  const original = creatorToolIsOriginalForBand(
-    ferramenta === 'estudio' ? 'studio' : ferramenta,
-    faixa,
-  )
+  // O Sonora é o mesmo nas sete faixas: os apoios são sempre os do perfil.
+  const original =
+    ferramenta === 'sonora' ||
+    creatorToolIsOriginalForBand(ferramenta === 'estudio' ? 'studio' : ferramenta, faixa)
   return (
     <header ref={ref} tabIndex={focar ? -1 : undefined} className="kz-galeria__alto">
       <div className="kz-linha">
@@ -195,7 +196,7 @@ export function AltoDaGaleria({
 }
 
 /**
- * A galeria de criações, uma só para o Estúdio, o Pinta, o Molda e o Pensa nas sete faixas. Até o
+ * A galeria de criações, uma só para o Estúdio, o Pinta, o Molda, o Pensa e o Sonora nas sete faixas. Até o
  * Explorador: continuar, os blocos de começar e as fotos. No Construtor e no Inventor: a abertura na
  * cor da ferramenta e a tabela. Do Arquiteto em diante: cartões. Tirar guarda por 30 dias em todas.
  * A ferramenta diz de onde vêm os dados e o que cada toque faz; o que aparece em cada faixa está em
@@ -629,6 +630,11 @@ export function Galeria(props: PropsDaGaleria) {
                     }
                     capa={null}
                     figura={ultimo.figura}
+                    sobreAFoto={
+                      faixa === 'faisca' ? (
+                        <TocarSemAbrir item={ultimo} ferramenta={ferramenta} />
+                      ) : null
+                    }
                     ouvir={
                       <Dizer frases={[ultimo.nome]} rotulo={`Ouvir ${ultimo.nome}`} daCrianca />
                     }

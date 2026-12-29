@@ -1,0 +1,383 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-realizador",
+  "lessonSlug": "educacao-financeira-realizador-aula-6",
+  "title": "Compromissos e preços",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Uma parcela faz parte de um compromisso\n\nSomar todas as saídas de uma compra parcelada, cada uma na sua data, distinguir a diferença em reais da taxa, reconhecer o CET e separar juros e amortização numa parcela.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a06-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O mesmo dinheiro compra a mesma coisa?\n\nCalcular a variação de uma cesta como média ponderada pelos gastos, relacionar o IPCA a uma cesta com pesos e explicar o poder de compra.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a06-p02\n\nAntes do Faça você, mostre Banco no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNo banco simulado vou examinar o fim dos dois contratos. Uma opção pode aliviar o caixa no começo e deixar menos dinheiro disponível no fim.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nDepois de cumprir os mínimos, restam dois saldos. Vou manter o mesmo pagamento extra e comparar apenas os juros do próximo mês, sem tarifas ou multas neste exemplo."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Teste uma previsão, confira o quadro e calcule o efeito de uma mudança. Consulte o exemplo e a calculadora quando quiser. Use apenas os dados do caso. Depois dos dois casos, faça “Caixa no último vencimento” e depois “Onde aplicar o extra?” no computador da aula. Se quiser, registre seu raciocínio no Caderno de decisões.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "R$ 900 à vista ou entrada, tarifa inicial e seis parcelas mensais. Toque numa peça e depois no espaço dela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o total pago em todas as datas.",
+                "hints": [
+                  "Inclua tanto a entrada quanto a tarifa inicial.",
+                  "Primeiro, os juros do mês sobre o valor financiado. O que sobra da parcela?",
+                  "Uma diferença em reais diz quando cada valor foi pago?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 11,
+                  "depois": "Por que o acréscimo de 10% não é a taxa mensal do crédito?",
+                  "apoio": "Uma prestação de R$ 80 que inclui R$ 12 de juros e nenhum outro encargo reduz a dívida em R$ 68.",
+                  "titulo": "Orçamento de um conserto",
+                  "consulta": "O conserto custa R$ 900 à vista ou R$ 180 de entrada, uma tarifa inicial de R$ 30 e seis parcelas mensais de R$ 130. A primeira vence em um mês.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 990", "R$ 60", "R$ 780", "R$ 90"],
+                    "alvos": ["Soma das parcelas", "Saídas totais", "Acréscimo em reais"]
+                  },
+                  "respostas": [
+                    "A diferença é toda amortização.",
+                    "O custo efetivo depende dos valores, encargos e datas do fluxo.",
+                    "Seis parcelas eliminam juros."
+                  ],
+                  "leituras": [
+                    "O conserto custa R$ 900 à vista ou R$ 180 de entrada, uma tarifa inicial de R$ 30 e seis parcelas mensais de R$ 130. A primeira vence em um mês. Destinos. Soma das parcelas, Saídas totais, Acréscimo em reais. Peças. R$ 990, R$ 60, R$ 780, R$ 90.",
+                    "Opção 1. A diferença é toda amortização. Opção 2. O custo efetivo depende dos valores, encargos e datas do fluxo. Opção 3. Seis parcelas eliminam juros."
+                  ],
+                  "previsao": {
+                    "pergunta": "O acréscimo nominal supera 8% do preço à vista?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "No primeiro mês, os juros são de 2% sobre os R$ 720 financiados. Quanto da prestação reduz a dívida, sem outros encargos?",
+                    "unidade": "R$",
+                    "modelo": "Amortização = prestação − juros do período."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 11,
+                  "inicio": [[2, 0, 3]],
+                  "fim": 1,
+                  "previsao": 0,
+                  "revisao": 11560,
+                  "variacao": "Teste o seu valor: some a ele os juros do mês. Deve dar a prestação inteira.",
+                  "ajuste": "Releia o nome de cada espaço. Ele pede só as parcelas, todas as saídas ou a diferença para o preço à vista?",
+                  "tente": "Uma diferença em reais diz quando cada valor foi pago?",
+                  "explanation": "O total de R$ 990 excede o preço à vista em R$ 90, ou 10%. A prestação contém R$ 14,40 de juros e R$ 115,60 de amortização. Compare o CET para propostas equivalentes."
+                }
+              },
+              "desafio": "Uma prestação de R$ 120 vence no dia 8. Há R$ 150 no dia 5 e uma despesa de R$ 40 no dia 7. Até quando é preciso rever o plano?",
+              "percursoRealizador": "2-6"
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Cesta de R$ 600: R$ 450 em transporte, que sobe 8%, e R$ 150 em comunicação, que cai 4%. Toque numa peça e depois no espaço dela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Recalcule as duas partes da cesta.",
+                "hints": [
+                  "Aplique cada variação ao gasto do próprio grupo.",
+                  "Com pesos iguais, quanto cada grupo vale na cesta? Refaça a conta.",
+                  "Que cesta e que pessoas o índice oficial acompanha?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 12,
+                  "depois": "Por que o resultado pode divergir do IPCA?",
+                  "apoio": "Se uma conta representa 20% das despesas e só ela sobe 10%, o gasto total aumenta 2%, mantidas as quantidades.",
+                  "titulo": "Uma cesta de serviços",
+                  "consulta": "Uma cesta mensal de R$ 600 tem R$ 450 em transporte e R$ 150 em comunicação. O transporte sobe 8% e a comunicação cai 4%. Mantenha as quantidades.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["R$ 144", "R$ 630", "R$ 486", "R$ 624"],
+                    "alvos": ["Novo transporte", "Nova comunicação", "Novo total"]
+                  },
+                  "respostas": [
+                    "A cesta e os pesos do exercício podem diferir dos usados pelo IBGE.",
+                    "Toda queda de preço zera a inflação.",
+                    "O IPCA só considera transporte."
+                  ],
+                  "leituras": [
+                    "Uma cesta mensal de R$ 600 tem R$ 450 em transporte e R$ 150 em comunicação. O transporte sobe 8% e a comunicação cai 4%. Mantenha as quantidades. Destinos. Novo transporte, Nova comunicação, Novo total. Peças. R$ 144, R$ 630, R$ 486, R$ 624.",
+                    "Opção 1. A cesta e os pesos do exercício podem diferir dos usados pelo IBGE. Opção 2. Toda queda de preço zera a inflação. Opção 3. O IPCA só considera transporte."
+                  ],
+                  "previsao": {
+                    "pergunta": "A alta total supera 4%?",
+                    "opcoes": ["Não", "Sim"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se metade do gasto inicial fosse para cada grupo, qual seria a alta total em % com as mesmas variações?",
+                    "unidade": "%",
+                    "modelo": "Variação em % = peso do transporte × 8 − peso da comunicação × 4."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 12,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 0,
+                  "previsao": 1,
+                  "revisao": 200,
+                  "variacao": "Confira o sinal: uma parte sobe e a outra cai. A sua alta ficou entre as duas variações?",
+                  "ajuste": "Some as duas partes novas. O resultado bate com o valor que você pôs no total?",
+                  "tente": "Que cesta e que pessoas o índice oficial acompanha?",
+                  "explanation": "Na primeira cesta, R$ 486 mais R$ 144 dão R$ 630, alta de 5%. Com pesos iguais, os R$ 24 extras de transporte e a economia de R$ 12 levam a R$ 612, alta de 2%."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Caixa no último vencimento",
+              "rever": "Compare a mesma data e confira os juros pagos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha À vista e mês 3. Compare os testes antes de concluir.",
+                "hints": ["Compare a mesma data e confira os juros pagos."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-1-6-3",
+                  "band": "realizador",
+                  "title": "Caixa no último vencimento",
+                  "goal": "Escolha À vista e mês 3. Compare os testes antes de concluir.",
+                  "help": "Compare a mesma data e confira os juros pagos.",
+                  "apps": ["Banco"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Uma dívida zerada garante caixa positivo?",
+                      "choices": [
+                        "Sim, se a última parcela foi paga",
+                        "Não, pode faltar dinheiro após as despesas"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Banco",
+                      "say": "Escolha À vista e mês 3. Use Testar.",
+                      "tip": "Compare a mesma data e confira os juros pagos.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,3"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Banco",
+                      "say": "Compare com Parcelado no mês 3. Use Testar.",
+                      "tip": "Compare a mesma data e confira os juros pagos.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,3"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Compare a mesma data e confira os juros pagos.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "credito"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-1-6-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:0,3",
+                      "accept": ["sim"],
+                      "hint": "Escolha À vista e mês 3."
+                    },
+                    {
+                      "key": "ensaio:1,3",
+                      "accept": ["sim"],
+                      "hint": "Compare com Parcelado no mês 3."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Não, pode faltar dinheiro após as despesas"],
+                      "hint": "Compare a mesma data e confira os juros pagos."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "0,3"],
+                    ["ensaiar", "1,3"],
+                    ["campo:fim", "Não, pode faltar dinheiro após as despesas"]
+                  ],
+                  "explanation": "O contrato terminou nos dois cenários. As despesas e os juros mudaram o caixa final."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Onde aplicar o extra?",
+              "rever": "Compare o efeito de cada real na dívida com taxa mensal maior.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Após os mínimos restam R$ 500 em cada dívida. Distribua R$ 200 para minimizar os juros seguintes sem mudar as taxas.",
+                "hints": ["Compare o efeito de cada real na dívida com taxa mensal maior."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "rl-1-6-4",
+                  "band": "realizador",
+                  "title": "Onde aplicar o extra?",
+                  "goal": "Após os mínimos restam R$ 500 em cada dívida. Distribua R$ 200 para minimizar os juros seguintes sem mudar as taxas.",
+                  "help": "Compare o efeito de cada real na dívida com taxa mensal maior.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que torna a comparação justa?",
+                      "choices": ["Aumentar o pagamento em uma opção", "Mesmo extra e mesmo prazo"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar o ponto de partida",
+                      "app": "Laboratório",
+                      "say": "Confira os valores iniciais e use Registrar início.",
+                      "tip": "Compare o efeito de cada real na dívida com taxa mensal maior.",
+                      "done": [
+                        {
+                          "key": "referencia"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisar o cenário",
+                      "app": "Laboratório",
+                      "say": "Após os mínimos restam R$ 500 em cada dívida. Distribua R$ 200 para minimizar os juros seguintes sem mudar as taxas. Salve a revisão.",
+                      "tip": "Compare o efeito de cada real na dívida com taxa mensal maior.",
+                      "done": [
+                        {
+                          "key": "revisou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar a decisão",
+                      "say": "O que torna a comparação justa?",
+                      "tip": "Compare o efeito de cada real na dívida com taxa mensal maior.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "estudo": "dividas"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "rl-1-6-4",
+                  "rules": [
+                    {
+                      "key": "revisou",
+                      "accept": ["sim"],
+                      "hint": "Compare o efeito de cada real na dívida com taxa mensal maior."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Mesmo extra e mesmo prazo"],
+                      "hint": "Compare o efeito de cada real na dívida com taxa mensal maior."
+                    }
+                  ],
+                  "example": [
+                    ["documentar", "{\"dados\":[0,8,3],\"texto\":\"\"}"],
+                    ["documentar", "{\"dados\":[200,8,3],\"texto\":\"\"}"],
+                    ["campo:fim", "Mesmo extra e mesmo prazo"]
+                  ],
+                  "explanation": "Mesmo extra e mesmo prazo. Compare o efeito de cada real na dívida com taxa mensal maior."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma parcela faz parte de um compromisso",
+      "objective": "Somar todas as saídas de uma compra parcelada, cada uma na sua data, distinguir a diferença em reais da taxa, reconhecer o CET e separar juros e amortização numa parcela.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O mesmo dinheiro compra a mesma coisa?",
+      "objective": "Calcular a variação de uma cesta como média ponderada pelos gastos, relacionar o IPCA a uma cesta com pesos e explicar o poder de compra.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Separar os componentes do crédito e interpretar a variação ponderada de preços.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2", "faca-voce-explorar", "faca-voce-aplicar"]
+}

@@ -165,7 +165,7 @@ for (const faixa of pedidas.length ? pedidas : FAIXAS) {
 }
 
 /* ── as aulas com missões ── */
-for (const faixa of ['construtor', 'inventor', 'arquiteto'] as const) {
+for (const faixa of ['construtor', 'inventor', 'arquiteto', 'visionario', 'realizador'] as const) {
   if (pedidas.length && !pedidas.includes(faixa)) continue
   const { missoes: lista, prefixo, totais } = FAIXAS_COM_AULAS[faixa]
   const pasta = resolve(AULAS_DA_FAIXA(faixa), 'simuladores/cursos')
@@ -192,7 +192,7 @@ for (const faixa of ['construtor', 'inventor', 'arquiteto'] as const) {
   }
   const total = Object.values(lista).reduce((s, a) => s + Object.keys(a).length, 0)
   const cobertas =
-    faixa === 'arquiteto'
+    faixa === 'arquiteto' || faixa === 'visionario' || faixa === 'realizador'
       ? Object.values(totais).reduce<number>((a, b) => a + b, 0)
       : Object.values(lista).reduce(
           (s, a) => s + new Set(Object.keys(a).map((k) => k.split('-')[0])).size,

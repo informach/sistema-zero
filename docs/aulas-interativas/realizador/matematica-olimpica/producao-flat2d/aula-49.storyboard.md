@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/49-operacoes.roteiro.md). As
 
 ## Clipe video-49-ideia · As telhas em pacotes fechados
 
-Duração estimada: 116 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
+Duração estimada: 115 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Duração estimada: 116 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 8 | “Três caminhos: dividir e arredondar para o mais perto; dividir e dar uma van para o resto; ou dividir o preço da van por pessoa.” | medio | Na área Caminhos, três cartões: “Dividir e arredondar”; “Dividir e uma van para o resto”; “Preço da van por pessoa”. | só a voz da Helena | situação | mostrar os caminhos |
 | 9 | “Qual caminho dá as vans, e por quê?” | medio | Nada se mexe; a área Razão, vazia, pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 10 | “O segundo: sete vans levam cento e cinco, e as cinco pessoas que sobram também viajam.” | medio | Na área Razão: “110 = 15 · 7 + 5: mais 1 van”; no primeiro cartão, “deixa 5 de fora”; no terceiro, “outra pergunta”. | Helena `apontar-d` (satisfeita) | caminhos | justificar o caminho |
-| 11 | “Diga em voz alta o que o resto significa nas telhas e nas vans.” | conjunto | Volta à escrita das telhas e ao quadro de decisão, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
+| 11 | “Identifique o que o resto significa nas telhas e nas vans.” | conjunto | Volta à escrita das telhas e ao quadro de decisão, parados. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso` | tudo | passar a vez |
 
 **Último quadro:** a escrita da divisão das telhas e o quadro de decisão com as vans, parados, enquanto quem assiste diz o que o resto significa em cada caso.
 

@@ -77,3 +77,7 @@ São 5 dos 28 clipes, em 5 das 14 aulas, no máximo uma fala por clipe: para 18 
 | 13.2 | André | "Somando as parcelas dá mais, então fico com o parcelado." | Decisão: somar valores de datas diferentes |
 
 Sete clipes em sete aulas, no máximo um por aula, nunca no clipe do Zappy, na abertura ou na pausa; a frase é de adulto, de até 14 palavras, e nunca responde à pergunta do vídeo nem à do Faça você. As outras sete aulas ficaram sem voz de personagem, porque a cena não precisava ("personagem só quando ajuda").
+
+## Evidências da versão integrada
+
+Na versão de [gravação e prática](../../simuladores/leitura/educacao-financeira.md), o aluno acompanha o extrato fictício e contesta uma transferência nas aulas 1 e 14. As aulas 5 e 6 comparam fatores, capital inicial e aplicações alternativas do mesmo pagamento extra. As aulas 9 e 13 separam ganho, imposto e preço antes do vencimento. A aula 10 distingue data-base e primeiro crédito mensal para pessoa física, com TR zero no exemplo e parcela mensal explícita. A aula 11 separa a fiscalização da Previc da garantia e da distribuição. A 12 compara o efeito da mudança de peso com o dinheiro recebido em data distinta. O exercício usa hipóteses fornecidas, sem operar contas reais.

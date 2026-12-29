@@ -33,6 +33,7 @@ const MOMENTOS = [
   'pinta',
   'molda',
   'pensa',
+  'sonora',
   'livro',
   'personagem',
   'quarto',

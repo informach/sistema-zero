@@ -176,7 +176,7 @@ export function Certificados({ dados }: { dados: CertificadosDados }) {
                 nivel="p"
                 icone={Star}
                 titulo="Nenhum certificado ainda."
-                texto="Os certificados dos cursos concluídos aparecem aqui."
+                texto="Na página de cada curso, confira se ele oferece certificado. Quando o seu for emitido, você poderá baixar o PDF aqui."
                 acao={{ rotulo: 'Ver os cursos', href: FAMILIA_ROUTES.aprender }}
               />
             ) : (

@@ -5,11 +5,17 @@ import {
   creationsCloudFor,
   type ServerCreationSource,
 } from '../../lib/canonical-creations-cloud'
-import type { CloudCreationSummary, CreationsCloud } from '../../lib/creations-cloud'
+import {
+  CLOUD_MESSAGES,
+  type CloudCreationSummary,
+  type CreationsCloud,
+  messageForError,
+} from '../../lib/creations-cloud'
 import { createStudioGameMarks, SONORA_SONG_MARKS_API } from '../../lib/studio-game-marks'
 import { capaEmDados } from './capa'
 import {
   chaveSonora,
+  faixasAte,
   type Galeria,
   lerGaleria,
   type Musica,
@@ -18,9 +24,14 @@ import {
   validarGaleria,
 } from './galeria'
 
-export type EstadoSonora = 'guardado' | 'guardando' | 'aqui'
+/** `aqui`: ainda não subiu, e tentar de novo adianta. `soAqui`: a conta não guarda músicas. */
+export type EstadoSonora = 'guardado' | 'guardando' | 'aqui' | 'soAqui'
 type Faixa = AgeBand
 export type Conta = { viewerId: string; audience: 'kids' | 'adult'; source?: ServerCreationSource }
+const perfilDaConta = ({ audience, viewerId }: Conta) =>
+  audience === 'adult' ? `adult:${viewerId}` : viewerId
+export const chaveDaConta = (conta: Conta, faixa: Faixa) => chaveSonora(perfilDaConta(conta), faixa)
+const tipoNaConta = (faixa: Faixa) => `sonora-${faixa}`
 type Alteracao = (db: Galeria, copia?: { original: string; nova: string }) => void
 
 function documento(db: Galeria, p: Musica) {
@@ -54,10 +65,14 @@ function copia(db: Galeria, p: Musica, nome?: string) {
  */
 export class ContaSonora {
   private readonly chave: string
-  private readonly tipo: string
+  /** As chaves das faixas por onde a criança já passou, neste aparelho. */
+  private readonly deAntes: readonly (readonly [chave: string, faixa: Faixa])[]
+  private readonly tipos: ReadonlySet<string>
   private fechada = false
   private lendo: Promise<boolean> | undefined
   private falha = false
+  /** A conta recusou já na leitura: ela não guarda músicas. */
+  private recusada = false
   private readonly enviando = new Set<string>()
   private readonly cancelar: () => void
   constructor(
@@ -77,32 +92,60 @@ export class ContaSonora {
       },
     ),
   ) {
-    this.chave = chaveSonora(
-      conta.audience === 'adult' ? `adult:${conta.viewerId}` : conta.viewerId,
-      faixa,
-    )
-    this.tipo = `sonora-${faixa}`
+    this.chave = chaveDaConta(conta, faixa)
+    const faixas = faixasAte(faixa)
+    this.tipos = new Set(faixas.map(tipoNaConta))
+    this.deAntes = faixas
+      .filter((antes) => antes !== faixa)
+      .map((antes) => [chaveDaConta(conta, antes), antes] as const)
     this.cancelar = cloud.subscribe(() => this.indicar())
   }
   ler() {
     return lerGaleria(this.chave, this.faixa)
   }
-  private escrever(db: Galeria) {
+  private escrever(db: Galeria, chave = this.chave) {
     localStorage.setItem(
-      this.chave,
+      chave,
       JSON.stringify({ lista: db.lista, versoes: db.versoes, nuvem: db.nuvem }),
     )
+  }
+  /**
+   * A criança mudou de faixa: o que ainda não subiu na faixa de antes vem para esta galeria. O que já
+   * está na conta chega por ela, na leitura.
+   */
+  private herdar() {
+    for (const [chave, faixa] of this.deAntes) {
+      try {
+        const antes = lerGaleria(chave, faixa)
+        const vem = antes?.lista.filter((m) => pendente(antes, m)) ?? []
+        if (!antes || !vem.length) continue
+        const db = this.ler() ?? { lista: [], versoes: {} }
+        for (const m of vem) {
+          if (!db.lista.some(({ id }) => id === m.id)) {
+            db.lista.push(m)
+            db.versoes[m.id] = antes.versoes[m.id] ?? []
+            marcar(db, m.id, antes.nuvem?.[m.id]?.revisao ?? 0, true, mudouEm(antes, m.id))
+          }
+          antes.lista = antes.lista.filter(({ id }) => id !== m.id)
+          delete antes.versoes[m.id]
+          delete antes.nuvem?.[m.id]
+        }
+        // Primeiro a galeria nova: se faltar espaço, a de antes continua inteira.
+        this.escrever(db)
+        this.escrever(antes, chave)
+        this.mudou(db)
+      } catch {
+        // Uma galeria antiga que não abre fica como está.
+      }
+    }
   }
   private indicar() {
     if (this.fechada) return
     try {
       const s = this.cloud.getState()
-      if (
-        this.falha ||
-        s.deviceOnly ||
-        s.migrating ||
-        ['offline', 'unsupported', 'error'].includes(s.status)
-      )
+      if (this.recusada || s.deviceOnly || s.lastError === CLOUD_MESSAGES.forbidden)
+        return this.estado('soAqui')
+      if (this.falha || s.migrating || ['offline', 'unsupported', 'error'].includes(s.status))
         return this.estado('aqui')
       if (s.pending || this.lendo) return this.estado('guardando')
       const db = this.ler()
@@ -158,7 +201,7 @@ export class ContaSonora {
           meta: {
             itemId: id,
             name: p.nome,
-            kind: this.tipo,
+            kind: tipoNaConta(p.band),
             formatVersion: 1,
             updatedAt: mudouEm(db, id) || Date.now(),
             thumb: capaEmDados(p),
@@ -254,13 +297,13 @@ export class ContaSonora {
     const item = await this.cloud.download(id)
     if (this.fechada) return
     if (!item && this.recomecar(id)) return
-    if (!item || item.summary.kind !== this.tipo || item.summary.itemId !== id)
+    if (!item || !this.tipos.has(item.summary.kind) || item.summary.itemId !== id)
       throw Error('Música indisponível.')
     const raw = JSON.parse(item.json)
     if (
       !documentoSonora.safeParse(raw).success ||
       raw.musica.id !== id ||
-      raw.musica.band !== this.faixa ||
+      tipoNaConta(raw.musica.band) !== item.summary.kind ||
       raw.musica.nome.trim() !== item.summary.name ||
       (item.summary.formatVersion ?? 1) !== 1
     )
@@ -295,11 +338,13 @@ export class ContaSonora {
   atualizar() {
     if (this.lendo) return this.lendo
     this.falha = false
+    this.recusada = false
     this.estado('guardando')
     this.lendo = this.conciliar()
       .then(() => !this.falha && !this.fechada)
-      .catch(() => {
+      .catch((erro) => {
         this.falha = true
+        this.recusada = messageForError(erro) === CLOUD_MESSAGES.forbidden
         return false
       })
       .finally(() => {
@@ -313,6 +358,7 @@ export class ContaSonora {
     return status === 'saving' || status === 'offline'
   }
   private async conciliar() {
+    this.herdar()
     const itens = await this.cloud.list({ pageTimeoutMs: 4000 })
     if (this.fechada) return
     const banco = this.ler()
@@ -328,7 +374,7 @@ export class ContaSonora {
         else if (this.ativo() !== id) this.esquecer(id)
         continue
       }
-      if (item.kind !== this.tipo) continue
+      if (!this.tipos.has(item.kind)) continue
       if ((banco?.nuvem?.[id]?.revisao ?? 0) >= item.revision) continue
       pendencias.delete(id)
       if (this.emFila(id)) continue
@@ -351,7 +397,7 @@ export class ContaSonora {
     let mudou = false
     for (const { itemId: id, kind, deletedAt, revision, itemUpdatedAt, thumb } of itens) {
       const marca = banco.nuvem?.[id]
-      if (kind !== this.tipo || deletedAt || marca?.revisao !== revision || pendencias.has(id))
+      if (!this.tipos.has(kind) || deletedAt || marca?.revisao !== revision || pendencias.has(id))
         continue
       if (marca.em && thumb) continue
       marcar(banco, id, revision, !thumb, marca.em ?? itemUpdatedAt)
@@ -416,8 +462,7 @@ export async function listarParaEstudio(faixa: Faixa, conta: Conta, signal?: Abo
     signal?.throwIfAborted()
     const [completa, tiradas] = await Promise.all([sync.atualizar(), musicasTiradas(conta)])
     signal?.throwIfAborted()
-    const perfil = conta.audience === 'adult' ? `adult:${conta.viewerId}` : conta.viewerId
-    const itens = sonsDoPerfil(perfil, faixa, tiradas)
+    const itens = sonsDoPerfil(perfilDaConta(conta), faixa, tiradas)
     if (!completa && !itens.length) throw Error('Galeria indisponível.')
     return { itens, completa }
   } finally {
