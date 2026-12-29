@@ -12,6 +12,7 @@ import { flatWorld3dMap } from '../../../studio/src/official-extensions/multipla
 import { familyProject, familyProjectFormat2 } from '../../../studio/tests/multiplayer/fixtures'
 import type { MultiplayerActor } from '../../src/domain/actor'
 import {
+  compiledRefusal,
   SAVED_PROJECT_RESOLVE_TIMEOUT_MS,
   SavedProjectResolver,
 } from '../../src/infrastructure/origin/saved-project.resolver'
@@ -516,5 +517,18 @@ describe('origem "projeto salvo": a cópia selada, conferida e compilada no serv
     expect(create?.timeoutMs).toBeNumber()
     // A conferência e a compilação, mais a leitura do corpo e a transação, dentro do prazo da borda.
     expect(SAVED_PROJECT_RESOLVE_TIMEOUT_MS + 2_000).toBeLessThanOrEqual(create?.timeoutMs ?? 0)
+  })
+})
+
+describe('MP-58: o jogo que manda demais às telas', () => {
+  test('a recusa do compilador pela saída vira ROOM_OUTPUT_EXCEEDED (projeto salvo e publicação)', () => {
+    expect(
+      compiledRefusal({
+        ok: false,
+        reason: 'output',
+        projection: {} as never,
+        detail: 'A sala mandaria 400 KiB/s às telas.',
+      }),
+    ).toEqual({ ok: false, reason: 'ROOM_OUTPUT_EXCEEDED' })
   })
 })

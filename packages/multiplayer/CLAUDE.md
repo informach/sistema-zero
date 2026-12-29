@@ -178,14 +178,29 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   painel em `GET /v1/admin/capacity`. Tudo em `docs/operacao/multiplayer/capacidade-e-custos.md`.
   Teste novo de `RoomService` usa `testCapacity()` (`tests/helpers/room-service.ts`); o de
   capacidade usa banco isolado (a contagem é global).
-- ⚠️ **A saída de um jogo pelas regras (MP-58, 29/12/2026).** `projectRoomOutput`
-  (`@sistemazero/core/multiplayer/output-projection`) calcula, das regras, a saída da sala no ritmo
-  normal (15 Hz, quatro pessoas, todas as instâncias vivas) no mesmo JSON que o `RoomOutputBudget`
-  conta; `multiplayer-sim/tests/output-projection.test.ts` prova com o kernel que ela nunca fica
-  abaixo do retrato real. Com o retrato INTEIRO a cada entrega, quase todos os jogos das fixtures
-  passam de 256 KiB/s (a corrida 2D real já manda 251 KiB/s; a 3D, 326): a recusa na publicação
-  ainda não existe e espera a decisão da dona (`docs/qa/multiplayer/MP-58-RECUSA-E-VOLTA-20261229.md`).
-  Não ligue a recusa sem essa decisão: ela recusaria a família, o Turtle, o Pygame Zero e os 3D.
+- ⚠️ **O estado em deltas (MP-58, 29/12/2026, protocolo 2).** A quem pediu o protocolo 2, a sala
+  manda o delta do estado sobre a ÚLTIMA entrega daquela conexão (`mp.delta`,
+  `@sistemazero/core/multiplayer/snapshot-delta`) no ritmo de 15 Hz e o retrato inteiro
+  (`mp.snapshot`) de referência a cada segundo (`REFERENCE_SNAPSHOT_TICKS`), na entrada e na volta;
+  ao protocolo 1 (a página de antes da atualização), o retrato inteiro em toda entrega, como antes.
+  Negociação: o `mp.room` diz `protocol` (a versão da sala; a sala antiga não diz) e o cliente pede
+  `mp.protocol { version }` só quando a sala disse ≥ 2; cada `Binding` guarda o seu
+  `SnapshotDeltaSender` (`deltas`, `null` = protocolo 1). A base só muda depois do envio de verdade
+  (`sent`): a entrega que o teto de saída segura (`skip`) não vira base. Kernel retomado zera as
+  bases (`reset`). Quem recebe descarta o delta que não casa e espera a referência. Provas:
+  `multiplayer-sim/tests/snapshot-delta.test.ts` (o estado aplicado igual ao do kernel, byte a byte,
+  com perda, atraso, repetição, ordem trocada, geração nova e volta) e
+  `tests/integration/snapshot-delta.test.ts` (o protocolo 2 e o 1 na mesma sala, o mesmo estado). O
+  `Player` dos testes fala o protocolo 1 por padrão (`{ deltas: true }` pede o 2).
+- ⚠️ **A recusa na publicação pela saída (MP-58, 29/12/2026).** `projectRoomOutput`
+  (`@sistemazero/core/multiplayer/output-projection`) calcula, das regras, a saída da sala com deltas
+  no pior segundo (quatro pessoas, todas as instâncias vivas, um retrato de referência e 14 deltas
+  com tudo o que as regras deixam mudar) no mesmo JSON que o `RoomOutputBudget` conta;
+  `multiplayer-sim/tests/output-projection.test.ts` prova com o kernel, segundo a segundo, que ela
+  nunca fica abaixo do que a sala manda. O jogo que passa de 256 KiB/s não abre sala:
+  `compileSavedMultiplayerProject` devolve `reason: 'output'` e o `compiledRefusal` responde
+  `ROOM_OUTPUT_EXCEEDED`. Não suba o teto nem afrouxe a conta para um jogo caber: o jogo que não
+  cabe é relatado (`docs/qa/multiplayer/MP-58-DELTAS-SOAK-20261229.md`).
 - ⚠️ **O certificado de carga tem escopo (MP-60).** `CapacityCertificate.scope` guarda o kernel
   (`COMMITTED_KERNEL_HASH`), os processos por nó (`KERNEL_PROCESSES_PER_NODE`, `process-pool.ts`),
   as réplicas e o `limitOverride` de `.railway/staging-services/multiplayer.json`. Mudou um deles

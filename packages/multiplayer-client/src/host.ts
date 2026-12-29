@@ -6,10 +6,13 @@ import {
   type RoomReaction,
   type RoomReactionEvent,
 } from '@sistemazero/core/multiplayer/reactions'
+import { SnapshotDeltaReceiver } from '@sistemazero/core/multiplayer/snapshot-delta'
 import type { BridgeIntent } from './bridge/protocol'
 import {
   ROOM_CLIENT_MESSAGES,
   ROOM_CLOSE_CODES,
+  ROOM_DELTA_PROTOCOL_VERSION,
+  ROOM_PROTOCOL_VERSION,
   ROOM_SERVER_MESSAGES,
   type RoomInfoMessage,
   type RoomRefusedMessage,
@@ -437,25 +440,60 @@ export async function createHostSession(config: HostSessionConfig): Promise<Host
      * que alguém encerrou. Recusa de um pedido (com operação) não conta.
      */
     let accessRefused = false
-    next.onMessage(ROOM_SERVER_MESSAGES.snapshot, (payload) => {
-      if (connection !== next || !isConfirmedSnapshot(payload)) return
-      latest = payload
+    /**
+     * MP-58: o estado em deltas, desta conexão. O retrato inteiro vira a base; o delta, aplicado
+     * sobre ela, vira o estado seguinte. O delta que não casa (de outra base) é descartado e a tela
+     * espera o retrato de referência, no máximo um segundo depois. Conexão nova, base nova.
+     */
+    const deltas = new SnapshotDeltaReceiver()
+    let protocolAsked = false
+    function receive(snapshot: ConfirmedSnapshot) {
+      latest = snapshot
       if (resendInputs) {
         resendInputs = false
-        for (const intent of lastInputs.values()) sendInputNow(next, payload, intent)
+        for (const intent of lastInputs.values()) sendInputNow(next, snapshot, intent)
       }
       for (const listener of [...stateListeners]) {
         try {
-          listener(payload)
+          listener(snapshot)
         } catch (error) {
           console.error('[multiplayer] um observador do estado falhou', error)
         }
       }
       notify()
+    }
+    next.onMessage(ROOM_SERVER_MESSAGES.snapshot, (payload) => {
+      if (connection !== next || !isConfirmedSnapshot(payload)) return
+      receive(deltas.full(payload))
+    })
+    next.onMessage(ROOM_SERVER_MESSAGES.delta, (payload) => {
+      if (connection !== next) return
+      const snapshot = deltas.delta(payload)
+      if (!snapshot) return
+      if (!isConfirmedSnapshot(snapshot)) {
+        // Nunca deveria acontecer (a sala aplicou o mesmo formato): a base some e o retrato de
+        // referência põe a tela em dia.
+        deltas.reset()
+        return
+      }
+      receive(snapshot)
     })
     next.onMessage(ROOM_SERVER_MESSAGES.room, (payload) => {
       if (connection !== next || !isRoomInfo(payload)) return
       info = payload
+      // A sala disse que sabe delta: pede uma vez por conexão (a sala antiga não diz nada).
+      const offered = (payload as { protocol?: unknown }).protocol
+      if (
+        !protocolAsked &&
+        typeof offered === 'number' &&
+        Number.isSafeInteger(offered) &&
+        offered >= ROOM_DELTA_PROTOCOL_VERSION
+      ) {
+        protocolAsked = true
+        next.send(ROOM_CLIENT_MESSAGES.protocol, {
+          version: Math.min(offered, ROOM_PROTOCOL_VERSION),
+        })
+      }
       notify()
     })
     next.onMessage(ROOM_SERVER_MESSAGES.refused, (payload) => {

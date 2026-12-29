@@ -15,6 +15,7 @@ import {
   type RoomReactionEvent,
   type RoomReactionRequest,
 } from '@sistemazero/core/multiplayer/reactions'
+import type { SnapshotDelta } from '@sistemazero/core/multiplayer/snapshot-delta'
 
 /**
  * Protocolo da sala online (MP-18), o mesmo dos dois lados: o serviço de salas confere cada
@@ -22,7 +23,20 @@ import {
  * Quem escreve aqui nunca escolhe regras, semente, motor, vaga ou época: a sala sabe quem é o
  * cliente pela reserva que ele consumiu ao entrar.
  */
-export const ROOM_PROTOCOL_VERSION = 1
+export const ROOM_PROTOCOL_VERSION = 2
+
+/**
+ * MP-58: a partir desta versão a sala manda o estado em deltas (`mp.delta`, o formato de
+ * `@sistemazero/core/multiplayer/snapshot-delta`) e o retrato inteiro (`mp.snapshot`) de
+ * referência uma vez por segundo, na entrada e na volta. A negociação não quebra quem não sabe
+ * delta: a sala diz a versão dela no `mp.room` (`protocol`; a sala antiga não diz nada) e só manda
+ * delta a quem pediu (`mp.protocol`); o cliente só pede à sala que disse que sabe. A página aberta
+ * antes da atualização (sem `mp.protocol`) recebe o retrato inteiro em toda entrega, como antes, e
+ * a página nova numa sala antiga também.
+ */
+export const ROOM_DELTA_PROTOCOL_VERSION = 2
+/** As versões que esta sala atende: a atual e a anterior (N/N-1 do `SdkReleaseManifest`). */
+export const ROOM_ACCEPTED_PROTOCOL_VERSIONS: readonly number[] = Object.freeze([2, 1])
 
 /** Nome da sala do Colyseus que roda a autoridade. Não existe matchmaking público para ela. */
 export const AUTHORITATIVE_ROOM_NAME = 'mp-authoritative'
@@ -151,6 +165,8 @@ export const ROOM_CLIENT_MESSAGES = Object.freeze({
   leave: 'mp.leave',
   /** MP-45: uma das seis reações prontas (`@sistemazero/core/multiplayer/reactions`). */
   react: 'mp.react',
+  /** MP-58: a versão do protocolo que o cliente quer (só depois de a sala dizer a dela). */
+  protocol: 'mp.protocol',
 } as const)
 
 export const ROOM_SERVER_MESSAGES = Object.freeze({
@@ -160,6 +176,8 @@ export const ROOM_SERVER_MESSAGES = Object.freeze({
   refused: 'mp.refused',
   /** MP-45: a reação de um jogador, repassada a todos com o número do lugar. */
   reaction: 'mp.reaction',
+  /** MP-58: o delta do estado sobre o último que a sala mandou a esta conexão (protocolo 2). */
+  delta: 'mp.delta',
 } as const)
 
 export type RoomClientMessageType = (typeof ROOM_CLIENT_MESSAGES)[keyof typeof ROOM_CLIENT_MESSAGES]
@@ -183,10 +201,16 @@ export interface RoomCommandMessage {
   viewTick: number
 }
 
+/** MP-58: a versão do protocolo que o cliente pede (uma das que a sala disse atender). */
+export interface RoomProtocolMessage {
+  version: number
+}
+
 export type RoomClientMessage =
   | { type: 'mp.input'; value: RoomInputMessage }
   | { type: 'mp.command'; value: RoomCommandMessage }
   | { type: 'mp.react'; value: RoomReactionRequest }
+  | { type: 'mp.protocol'; value: RoomProtocolMessage }
   | {
       type: 'mp.ready' | 'mp.start' | 'mp.pause' | 'mp.resume' | 'mp.restart' | 'mp.leave'
       value: Record<string, never>
@@ -204,6 +228,11 @@ export interface RoomInfoMessage {
   ready: PlayerSlot[]
   hostSlot: PlayerSlot | null
   you: { slot: PlayerSlot; seatEpoch: number }
+  /**
+   * MP-58: a versão mais nova do protocolo que esta sala atende (`ROOM_PROTOCOL_VERSION`). A sala
+   * antiga não manda; o cliente pede deltas (`mp.protocol`) só quando ela diz 2 ou mais.
+   */
+  protocol?: number
 }
 
 export interface RoomAckMessage {
@@ -216,6 +245,9 @@ export interface RoomRefusedMessage {
 }
 
 export type RoomSnapshotMessage = ConfirmedSnapshot
+
+/** MP-58: o delta do estado (`mp.delta`), só para quem pediu o protocolo 2. */
+export type RoomDeltaMessage = SnapshotDelta
 
 export type RoomReactionMessage = RoomReactionEvent
 
@@ -269,6 +301,15 @@ export function parseRoomClientMessage(
     return { ok: true, message: { type, value: {} } as RoomClientMessage }
   }
   if (!isRecord(payload)) return { ok: false }
+  if (type === ROOM_CLIENT_MESSAGES.protocol) {
+    if (
+      !exactKeys(payload, ['version']) ||
+      typeof payload.version !== 'number' ||
+      !ROOM_ACCEPTED_PROTOCOL_VERSIONS.includes(payload.version)
+    )
+      return { ok: false }
+    return { ok: true, message: { type, value: { version: payload.version } } }
+  }
   if (type === ROOM_CLIENT_MESSAGES.react) {
     const reaction = parseRoomReactionRequest(payload)
     return reaction ? { ok: true, message: { type, value: reaction } } : { ok: false }
