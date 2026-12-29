@@ -1761,59 +1761,57 @@
 }
 
 @layer components {
-  .kz-pratica-embutida,
-  .kz-pratica-na-aula {
+  /*
+   * A página do Meu Computador: o alto, e o computador no resto da tela. Quem hospeda diz a altura em
+   * `--kz-alto-da-pagina` (o Kids tem o alto e a barra do celular); sem ela, vale a da caixa em volta.
+   */
+  .kz-pagina-do-pc {
     display: flex;
-    flex: 1;
     flex-direction: column;
-    min-width: 0;
-  }
-  .kz-pratica-na-aula {
-    container: kz-janela / inline-size;
-    /* Uma altura definida mantém as medidas em cqh do teclado mesmo no painel dividido. */
-    flex: 1 0 auto;
-    height: clamp(30rem, 62dvh, 45rem);
-    font-size: var(--fx-texto);
-    border-radius: var(--fx-raio-carta);
-    overflow: hidden;
-    background: var(--sz-card);
-    color: var(--sz-ink);
-  }
-  .kz-missao-na-aula[data-cheia] .kz-pratica-na-aula {
-    height: 25rem;
-  }
-  .kz-pratica-direta {
-    container: kz-janela / inline-size;
-    inset: 0;
     width: 100%;
-    height: 100dvh;
-    max-width: none;
-    max-height: none;
-    padding: 0;
-    border: none;
-    margin: 0;
-    color: var(--sz-ink);
-    background: var(--sz-card);
-    font-size: var(--fx-texto);
-    overflow: hidden;
-    overscroll-behavior: contain;
-    &[open] {
-      display: flex;
-      flex-direction: column;
+    height: var(--kz-alto-da-pagina, 100%);
+    min-height: 34rem;
+    padding: 0.625rem calc(var(--fx-vao) * 0.8) 0.875rem;
+    background: var(--sz-ground);
+    > .kz-missao-do-pc {
+      min-height: 0;
     }
-    > header {
-      display: flex;
-      gap: 1rem;
-      align-items: center;
-      padding: 6px 10px 6px 18px;
-      background: var(--sz-card);
-      border-bottom: 2px solid var(--sz-line);
-      font: 800 1.5rem / 1.1 var(--font-display);
+    @media (width < 40rem) {
+      padding: 0.5rem 0.5rem 0.875rem;
     }
   }
-}
-
-@layer components {
+  /* No celular o alto do app já diz onde a pessoa está: fica só a frase, com o Ouvir. */
+  .kz-alto-do-pc {
+    flex: none;
+    @media (width < 40rem) {
+      .kz-linha > .kz-quadrado {
+        display: none;
+      }
+      h1 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      .kz-cabecalho__frase {
+        order: -1;
+        flex: 1;
+        width: auto;
+        min-width: 0;
+        margin: 0;
+      }
+    }
+  }
+  .kz-pc-livre:not([data-ampliado]) {
+    /* O que a página gasta fora da tela cheia: o alto dela e o que a plataforma põe em volta. */
+    --pc-extra: calc(100dvh - var(--kz-alto-da-pagina, 100dvh - 4rem) + 2.5rem);
+    --pc-alto: calc(100dvh - 17rem - var(--pc-extra));
+    min-height: 0;
+    > .kz-computador__pe {
+      display: none;
+    }
+  }
   .kz-pc-livre {
     .kz-computador__pedido span {
       font-size: 0.88em;

@@ -110,9 +110,9 @@ try {
         })
       }
       const dicas = [
-        'No bloco Faça você, ative Dicas para ver a próxima tecla.',
-        'Pause para rever a dica. Se errar, tente outra vez no seu ritmo.',
-        'Quando terminar, toque em Concluir rodada e depois em Conferir.',
+        'No bloco Faça você, toque em Dica para ver a próxima tecla.',
+        'Trocou a tecla? O Zappy mostra a certa. Continue no seu ritmo.',
+        'A última letra certa já confere. Depois, toque em Próxima rodada.',
       ]
       const corpo = aulas
         .map(

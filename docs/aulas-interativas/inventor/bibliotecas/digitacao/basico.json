@@ -65,7 +65,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo. A última letra já confere sozinha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -94,7 +94,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
               "Encontre os relevos de F e J com os indicadores. Volte a eles sem apertar as teclas."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -108,7 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Encontre os relevos de F e J com os indicadores. Volte a eles sem apertar as teclas."
                     ],
@@ -118,7 +118,7 @@
                       "id": "dg-iv-b-1-1-1",
                       "band": "inventor",
                       "title": "Ponto de partida",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Encontre os relevos de F e J com os indicadores. Volte a eles sem apertar as teclas.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -131,7 +131,7 @@
                         {
                           "title": "Volte a F e J",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Encontre os relevos de F e J com os indicadores. Volte a eles sem apertar as teclas.",
                           "done": [
                             {
@@ -153,7 +153,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "led"]],
@@ -180,7 +180,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Encontre os relevos de F e J com os indicadores. Volte a eles sem apertar as teclas."
                     ],
@@ -190,7 +190,7 @@
                       "id": "dg-iv-b-1-1-2",
                       "band": "inventor",
                       "title": "Ponto de partida",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Encontre os relevos de F e J com os indicadores. Volte a eles sem apertar as teclas.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -203,7 +203,7 @@
                         {
                           "title": "Volte a F e J",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Encontre os relevos de F e J com os indicadores. Volte a eles sem apertar as teclas.",
                           "done": [
                             {
@@ -225,7 +225,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "solo"]],
@@ -252,7 +252,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Encontre os relevos de F e J com os indicadores. Volte a eles sem apertar as teclas."
                     ],
@@ -262,7 +262,7 @@
                       "id": "dg-iv-b-1-1-3",
                       "band": "inventor",
                       "title": "Ponto de partida",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Encontre os relevos de F e J com os indicadores. Volte a eles sem apertar as teclas.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -275,7 +275,7 @@
                         {
                           "title": "Volte a F e J",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Encontre os relevos de F e J com os indicadores. Volte a eles sem apertar as teclas.",
                           "done": [
                             {
@@ -297,7 +297,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "haste"]],
@@ -343,7 +343,7 @@
               "objective": "Retomar a fileira central entre movimentos.",
               "prerequisites": ["Pode começar com as indicações do teclado."],
               "supports": [
-                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
                 "Encontre os relevos de F e J com os indicadores. Volte a eles sem apertar as teclas."
               ],
               "rubricVersion": 1
@@ -415,7 +415,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo. A última letra já confere sozinha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -444,7 +444,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
               "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -458,7 +458,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira."
                     ],
@@ -468,7 +468,7 @@
                       "id": "dg-iv-b-1-2-1",
                       "band": "inventor",
                       "title": "De mão em mão",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -481,7 +481,7 @@
                         {
                           "title": "Alterne as mãos",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira.",
                           "done": [
                             {
@@ -503,7 +503,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "placa"]],
@@ -530,7 +530,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira."
                     ],
@@ -540,7 +540,7 @@
                       "id": "dg-iv-b-1-2-2",
                       "band": "inventor",
                       "title": "De mão em mão",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -553,7 +553,7 @@
                         {
                           "title": "Alterne as mãos",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira.",
                           "done": [
                             {
@@ -575,7 +575,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "bomba"]],
@@ -602,7 +602,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira."
                     ],
@@ -612,7 +612,7 @@
                       "id": "dg-iv-b-1-2-3",
                       "band": "inventor",
                       "title": "De mão em mão",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -625,7 +625,7 @@
                         {
                           "title": "Alterne as mãos",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira.",
                           "done": [
                             {
@@ -647,7 +647,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "circuito"]],
@@ -693,7 +693,7 @@
               "objective": "Alternar os lados do teclado mantendo o ritmo.",
               "prerequisites": ["Pode começar com as indicações do teclado."],
               "supports": [
-                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
                 "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira."
               ],
               "rubricVersion": 1
@@ -765,7 +765,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo. A última letra já confere sozinha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -794,7 +794,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
               "Divida o nome em palavras. Toque o espaço com o polegar e retome a posição inicial."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -808,7 +808,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Divida o nome em palavras. Toque o espaço com o polegar e retome a posição inicial."
                     ],
@@ -818,7 +818,7 @@
                       "id": "dg-iv-b-1-3-1",
                       "band": "inventor",
                       "title": "Kit de montagem",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Divida o nome em palavras. Toque o espaço com o polegar e retome a posição inicial.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -831,7 +831,7 @@
                         {
                           "title": "Separe as palavras",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Divida o nome em palavras. Toque o espaço com o polegar e retome a posição inicial.",
                           "done": [
                             {
@@ -853,7 +853,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "cabo de rede"]],
@@ -880,7 +880,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Divida o nome em palavras. Toque o espaço com o polegar e retome a posição inicial."
                     ],
@@ -890,7 +890,7 @@
                       "id": "dg-iv-b-1-3-2",
                       "band": "inventor",
                       "title": "Kit de montagem",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Divida o nome em palavras. Toque o espaço com o polegar e retome a posição inicial.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -903,7 +903,7 @@
                         {
                           "title": "Separe as palavras",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Divida o nome em palavras. Toque o espaço com o polegar e retome a posição inicial.",
                           "done": [
                             {
@@ -925,7 +925,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "motor da bomba"]],
@@ -952,7 +952,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Divida o nome em palavras. Toque o espaço com o polegar e retome a posição inicial."
                     ],
@@ -962,7 +962,7 @@
                       "id": "dg-iv-b-1-3-3",
                       "band": "inventor",
                       "title": "Kit de montagem",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Divida o nome em palavras. Toque o espaço com o polegar e retome a posição inicial.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -975,7 +975,7 @@
                         {
                           "title": "Separe as palavras",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Divida o nome em palavras. Toque o espaço com o polegar e retome a posição inicial.",
                           "done": [
                             {
@@ -997,7 +997,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "sensor de umidade"]],
@@ -1043,7 +1043,7 @@
               "objective": "Separar nomes de componentes com espaços.",
               "prerequisites": ["Pode começar com as indicações do teclado."],
               "supports": [
-                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
                 "Divida o nome em palavras. Toque o espaço com o polegar e retome a posição inicial."
               ],
               "rubricVersion": 1

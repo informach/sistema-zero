@@ -21,10 +21,13 @@
   /* O alto do celular e a reserva para a barra de baixo, que é medida quando aparece. */
   --kids-topo: 4rem;
   --kids-barra: var(--sz-lesson-tabs-height, 6rem);
+  /* A página que cabe na tela (o Meu Computador). */
+  --kz-alto-da-pagina: calc(100dvh - var(--kids-topo) - var(--kids-barra));
 }
 @media (width >= 64rem) {
   :root {
     --kids-barra: 0px;
+    --kz-alto-da-pagina: 100dvh;
   }
 }
 /* Avisos acima da barra, só nas páginas que a exibem. */

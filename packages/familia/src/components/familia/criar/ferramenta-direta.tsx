@@ -27,9 +27,6 @@ export async function FerramentaDireta({
   if (!session || !learnerIdentity(session, 'adult')) redirect('/login')
   if (isReadonlyImpersonation(session))
     return <p role="status">Esta ferramenta não está disponível em modo de leitura.</p>
-  // A área de trabalho ocupa a tela inteira e já traz o próprio Voltar.
-  // Um cabeçalho atrás dela deixaria controles invisíveis no caminho do Tab.
-  if (tool === 'meu-computador') return render(`adult:${session.id}`, session.id)
   const { tools } = molduraDoEditor('estudio')
   return (
     <CabecalhoDaFerramenta

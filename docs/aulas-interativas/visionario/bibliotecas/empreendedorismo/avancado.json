@@ -65,7 +65,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -108,7 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "Compare reduzir o preço com divulgar o serviço para ampliar a procura."
                     ],
@@ -118,7 +118,7 @@
                       "id": "of-vs-s15-1",
                       "band": "visionario",
                       "title": "Novos públicos",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Compare reduzir o preço com divulgar o serviço para ampliar a procura.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -131,7 +131,7 @@
                         {
                           "title": "Novos públicos",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Compare reduzir o preço com divulgar o serviço para ampliar a procura.",
                           "done": [
                             {
@@ -152,7 +152,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "90,5,1"]],
@@ -179,7 +179,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "Compare reduzir o preço com divulgar o serviço para ampliar a procura."
                     ],
@@ -189,7 +189,7 @@
                       "id": "of-vs-s15-2",
                       "band": "visionario",
                       "title": "Novos públicos",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Compare reduzir o preço com divulgar o serviço para ampliar a procura.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -202,7 +202,7 @@
                         {
                           "title": "Novos públicos",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Compare reduzir o preço com divulgar o serviço para ampliar a procura.",
                           "done": [
                             {
@@ -223,7 +223,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "60,5,1"]],
@@ -250,7 +250,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "Compare reduzir o preço com divulgar o serviço para ampliar a procura."
                     ],
@@ -260,7 +260,7 @@
                       "id": "of-vs-s15-3",
                       "band": "visionario",
                       "title": "Novos públicos",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Compare reduzir o preço com divulgar o serviço para ampliar a procura.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -273,7 +273,7 @@
                         {
                           "title": "Novos públicos",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Compare reduzir o preço com divulgar o serviço para ampliar a procura.",
                           "done": [
                             {
@@ -294,7 +294,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "80,5,1"]],
@@ -412,7 +412,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -455,7 +455,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Confira se o gasto cabe no caixa antes de simular o evento."],
                     "config": {
                       "mechanic": "simulador",
@@ -463,7 +463,7 @@
                       "id": "of-vs-s16-1",
                       "band": "visionario",
                       "title": "Escolhas de investimento",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Confira se o gasto cabe no caixa antes de simular o evento.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -476,7 +476,7 @@
                         {
                           "title": "Escolhas de investimento",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Confira se o gasto cabe no caixa antes de simular o evento.",
                           "done": [
                             {
@@ -497,7 +497,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "60,5,1"]],
@@ -524,7 +524,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Confira se o gasto cabe no caixa antes de simular o evento."],
                     "config": {
                       "mechanic": "simulador",
@@ -532,7 +532,7 @@
                       "id": "of-vs-s16-2",
                       "band": "visionario",
                       "title": "Escolhas de investimento",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Confira se o gasto cabe no caixa antes de simular o evento.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -545,7 +545,7 @@
                         {
                           "title": "Escolhas de investimento",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Confira se o gasto cabe no caixa antes de simular o evento.",
                           "done": [
                             {
@@ -566,7 +566,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "90,5,1"]],
@@ -593,7 +593,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Confira se o gasto cabe no caixa antes de simular o evento."],
                     "config": {
                       "mechanic": "simulador",
@@ -601,7 +601,7 @@
                       "id": "of-vs-s16-3",
                       "band": "visionario",
                       "title": "Escolhas de investimento",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Confira se o gasto cabe no caixa antes de simular o evento.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -614,7 +614,7 @@
                         {
                           "title": "Escolhas de investimento",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Confira se o gasto cabe no caixa antes de simular o evento.",
                           "done": [
                             {
@@ -635,7 +635,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "110,5,1"]],
@@ -753,7 +753,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -796,7 +796,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "Use os aluguéis como medida de impacto e confira o lucro e as sobras."
                     ],
@@ -806,7 +806,7 @@
                       "id": "of-vs-s17-1",
                       "band": "visionario",
                       "title": "Balanço sustentável",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -819,7 +819,7 @@
                         {
                           "title": "Balanço sustentável",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
                           "done": [
                             {
@@ -840,7 +840,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "90,5,1"]],
@@ -867,7 +867,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "Use os aluguéis como medida de impacto e confira o lucro e as sobras."
                     ],
@@ -877,7 +877,7 @@
                       "id": "of-vs-s17-2",
                       "band": "visionario",
                       "title": "Balanço sustentável",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -890,7 +890,7 @@
                         {
                           "title": "Balanço sustentável",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
                           "done": [
                             {
@@ -911,7 +911,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "60,5,1"]],
@@ -938,7 +938,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "Use os aluguéis como medida de impacto e confira o lucro e as sobras."
                     ],
@@ -948,7 +948,7 @@
                       "id": "of-vs-s17-3",
                       "band": "visionario",
                       "title": "Balanço sustentável",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -961,7 +961,7 @@
                         {
                           "title": "Balanço sustentável",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
                           "done": [
                             {
@@ -982,7 +982,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "80,5,1"]],

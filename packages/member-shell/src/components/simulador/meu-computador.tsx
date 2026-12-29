@@ -1,6 +1,6 @@
 import { type SimConfig, simConfig } from '@sistemazero/core/activity-games/simulador'
 import ambientes from './ambientes.json'
-import { ComputadorPessoal } from './index'
+import { type AltoDoLivre, ComputadorPessoal } from './index'
 import { chaveLivre } from './livre'
 
 /** A página do Kids seleciona no servidor só o acervo da faixa ativa. O simulador das
@@ -10,8 +10,19 @@ export function ambienteLivre(faixa: SimConfig['band']) {
   return { config: simConfig.parse(base), paineis }
 }
 
-export function MeuComputador({ perfil, faixa }: { perfil: string; faixa: SimConfig['band'] }) {
+export function MeuComputador({
+  perfil,
+  faixa,
+  ...alto
+}: { perfil: string; faixa: SimConfig['band'] } & AltoDoLivre) {
   return (
-    <ComputadorPessoal key={chaveLivre(perfil, faixa)} perfil={perfil} {...ambienteLivre(faixa)} />
+    <div className="kz-pagina-do-pc" data-band={faixa}>
+      <ComputadorPessoal
+        key={chaveLivre(perfil, faixa)}
+        perfil={perfil}
+        {...alto}
+        {...ambienteLivre(faixa)}
+      />
+    </div>
   )
 }

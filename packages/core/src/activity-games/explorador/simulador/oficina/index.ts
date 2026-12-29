@@ -8,14 +8,36 @@ import { desafio } from './projetos'
 
 export * from './negocio'
 export * from './projetos'
+export * from './rodada'
 export const frutas = ['maçã', 'banana', 'uva']
 export const moedas = (t: string) => frutas.indexOf(t) + 1
 export const totalCesta = (c: string[]) => c.reduce((n, t) => n + moedas(t), 0)
 export const compras = [
-  { texto: 'Duas frutas diferentes por até 3 moedas.', limite: 3, quantidade: 2 },
-  { texto: 'Duas frutas iguais por 4 moedas.', limite: 4, quantidade: 2 },
-  { texto: 'Três frutas por 5 moedas, com uva.', limite: 5, quantidade: 3 },
-]
+  {
+    texto: 'Duas frutas diferentes por até 3 moedas.',
+    limite: 3,
+    quantidade: 2,
+    ate: true,
+    regra: 'variadas',
+    item: undefined,
+  },
+  {
+    texto: 'Duas frutas iguais por 4 moedas.',
+    limite: 4,
+    quantidade: 2,
+    ate: false,
+    regra: 'iguais',
+    item: undefined,
+  },
+  {
+    texto: 'Três frutas por 5 moedas, com uva.',
+    limite: 5,
+    quantidade: 3,
+    ate: false,
+    regra: 'com',
+    item: 'uva',
+  },
+] as const satisfies readonly Omit<ReturnType<typeof compraDoDia>, 'conferir'>[]
 export const cestaPedida = (dia: number) => (dia < 3 ? pedidos[dia]! : cestaDoDia(dia))
 export const compraPedida = (dia: number) => (dia < 3 ? compras[dia]! : compraDoDia(dia))
 export function conferirPedido(quitanda: boolean, dia: number, cesta: string[]) {
@@ -67,7 +89,7 @@ export function respostaOficina(
     const { quantidade, preco, divulgar } = dados.plano
     return [quantidade, preco, Number(divulgar)].join(',')
   }
-  return dados.escolhas.join(',')
+  return dados.escolhas.map((x) => (x < 0 ? '' : x)).join(',')
 }
 /** O registro contém decisões. A máquina refaz o teste, o custo e a meta. */
 export function resolveuOficina(faixa: AgeBand, rodada: number, valor: string, scenario?: number) {
@@ -78,7 +100,7 @@ export function resolveuOficina(faixa: AgeBand, rodada: number, valor: string, s
   )
     return false
   const dia = diaDaOficina({ round: rodada + 1, scenario })
-  const itens = valor.split(',')
+  const itens = valor === '' ? [] : valor.split(',')
   if (faixa === 'faisca' || faixa === 'explorador') {
     if (
       !itens.every((t) => frutas.includes(t)) ||
