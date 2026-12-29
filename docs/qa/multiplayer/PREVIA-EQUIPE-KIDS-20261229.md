@@ -21,15 +21,18 @@ vem depois do deploy.
 
 ## O que já estava na staging quando juntei
 
-Enquanto esta correção era feita, entrou na `staging` o commit `72a7e5923a` ("Staging: conferir a
-prévia da equipe no Estúdio..."), de outra frente, que corrige o editor **só na staging**: o
+Enquanto esta correção era feita, entraram na `staging` os commits `72a7e5923a` ("Staging: conferir a
+prévia da equipe no Estúdio...") e `9dc5a280a5` ("Kids: usar a mesma prévia verificada na janela
+Novo projeto..."), de outra frente, que corrigem o editor **só na staging**: o
 `FreeStudioAccessService` recebe as provas do Auth (`activeTeam`, `ownsProfile`, `standing`) e dá o
 catálogo inteiro ao perfil da própria conta da equipe; o `free-options` marca `teamPreview: true`
 (campo novo no Core, `StudioFreeOptionsSchema`); o Kids monta as ferramentas do Estúdio com
 `catalog: 'all'` (`studioToolsForSession`, `server/studio-preview.ts`) e o `/estudio` liga a
-galeria e o laboratório "Quatro jogadores" por elas. A minha primeira versão (`qa/previa-equipe-a`,
-`4ed309c8c0`) fazia o mesmo por outro caminho (`/gamification/me`) e em todos os ambientes; para não
-ter duas regras, ela foi descartada e esta versão só completa o que faltava, em cima da de lá.
+galeria, o laboratório "Quatro jogadores" e o Python do "Novo projeto" por elas
+(`studioGalleryOptions`). A minha primeira versão (`qa/previa-equipe-a`, `4ed309c8c0`) fazia o mesmo
+por outro caminho (`/gamification/me`) e em todos os ambientes, e a segunda tinha uma oferta de
+Python própria; para não ter duas regras, as duas partes foram descartadas e esta entrega só
+completa o que faltava, em cima da de lá.
 
 ## O que esta entrega acrescenta
 
@@ -39,15 +42,11 @@ ter duas regras, ela foi descartada e esta versão só completa o que faltava, e
    liberam. Só `blocks: null`, a prévia que o PRÓPRIO editor deu, abre o catálogo inteiro. É a
    mesma decisão nas duas pontas por construção: na staging, com as provas do Auth, os dois abrem;
    fora dela (sem a prévia no editor), os dois seguem a faixa e as conquistas do perfil.
-2. **Python no "Novo projeto" da prévia.** O `/estudio` passava `canShowPythonCreation`, que ignora o
-   papel desde 10/12: mesmo com o `free-options` liberando Python, o botão não aparecia.
-   `canShowPythonCreationForTools` (member-shell) oferece Python com `catalog: 'all'` e, para quem
-   aprende, pela conquista.
-3. **O Estúdio do jogo (Arquipélago)** (`api/arquipelago/ferramentas/estudio`) usava as ferramentas
+2. **O Estúdio do jogo (Arquipélago)** (`api/arquipelago/ferramentas/estudio`) usava as ferramentas
    do perfil no portão: o menu dizia "pronto" (pelas do Estúdio) e a rota respondia "indisponível"
    à equipe sem conquistas. Agora usa as mesmas ferramentas do Estúdio da sessão que o `/estudio`
-   (portão, exemplos, Python); Zappy e voz seguem as do perfil.
-4. **A gravação selada não leva a prévia no suporte.** O member-shell mandava `privileged` pelo papel
+   (portão) e o mesmo `studioGalleryOptions` (exemplos e Python); Zappy e voz seguem as do perfil.
+3. **A gravação selada não leva a prévia no suporte.** O member-shell mandava `privileged` pelo papel
    da sessão, também no suporte de escrita (que leva o papel do ALVO); na staging, com as provas do
    Auth, o suporte gravaria como a prévia da equipe. Agora o `privileged` sai do envelope em toda
    sessão de suporte (`authorizePintaActor` devolve `support`).
@@ -59,9 +58,9 @@ ter duas regras, ela foi descartada e esta versão só completa o que faltava, e
   depois de conferir que o perfil é dela). Na staging, o editor ainda confere no Auth, a cada
   pedido, o papel atual, a titularidade do perfil e a situação (`72a7e5923a`).
 - A mudança da sala só **fecha**: ela passa a recusar o que o editor recusa; nunca abre nada novo.
-- `canShowPythonCreationForTools` só abre com `catalog: 'all'`, que no Kids só existe depois da prova
-  do Members (`teamPreview` do `free-options`) e numa sessão de equipe ativa, sem `act`, de
-  estudante. O papel sozinho nunca abre.
+- O Estúdio do jogo só abre a prévia pelo mesmo `studioToolsForSession` do `/estudio`: staging,
+  sessão de equipe ativa, sem `act`, de estudante, e a prova do Members (`teamPreview` do
+  `free-options`). O papel sozinho nunca abre.
 - O suporte (leitura ou escrita), o tablet e o app da Escola e o computador nunca são a prévia
   (borda); a gravação selada agora também não a leva no suporte.
 - A criança comum não ganha nada: o editor segue produto, faixa e conquistas, a sala recusa a
@@ -74,31 +73,32 @@ ter duas regras, ela foi descartada e esta versão só completa o que faltava, e
 | --- | --- | --- |
 | `members/tests/unit/kids-team-preview-studio.test.ts` (novo: borda, editor e sala juntos) | base `6e7fd2fa9c`: 2 falhas (editor recusava a prévia; sala abria o que o editor recusava). `origin/staging`: 1 falha (a sala) | 6/6 |
 | `members/tests/unit/multiplayer-hosting.test.ts` | 1 falha (a sala abria extensão não conquistada ao perfil da equipe sem a prévia no editor) | 34/34 |
-| `community-kids/tests/fixtures/arquipelago-tool-access.ts` (por `arquipelago-tool-access.test.ts`) | 1 falha (sem exemplos nem Python para a equipe no Estúdio do jogo) | 4/4 |
+| `community-kids/tests/fixtures/arquipelago-tool-access.ts` (por `arquipelago-tool-access.test.ts`) | 1 falha, também com a rota de `origin/staging` (sem a prévia no Estúdio do jogo) | 4/4 |
 | `member-shell/tests/studio-sealed-writes.test.ts` | 1 falha (suporte de escrita levava `privileged`) | 8/8 |
-| `member-shell/tests/studio-unlocks.test.ts` | arquivo falha (função nova não existia) | 32/32 |
 
 No `multiplayer-hosting.test.ts`, o dublê do editor passou a devolver `blocks: null` quando o caso
 pede (antes `null` virava `[]`), e o caso "a prévia da equipe abre com o catálogo inteiro" usa a
 resposta real do editor para a conta da equipe (`blocks: null`). Vizinhos rodados sem mudança:
 `studio-free-runtime` (unidade e integração), `kids-staff-profile-preview`,
 `multiplayer-s2s-contract`, `hosting-rights`, `multiplayer-play-people`, `studio-hosted-play`,
-`learner-tools` e `studio-preview` (Kids).
+`learner-tools`, `studio-unlocks` e `studio-preview` (Kids).
 
 ## Deploy (não feito aqui)
 
 - **members**: a regra da sala.
-- **community-kids**: Python e o Estúdio do jogo.
+- **community-kids**: o Estúdio do jogo.
 - **familia** e **escola** (e o community-kids): a gravação selada do member-shell sem `privileged`
   no suporte.
-- O `72a7e5923a` da outra frente também pede members, community-kids e o Core (só tipo) no deploy.
+- O `72a7e5923a` e o `9dc5a280a5` da outra frente também pedem members, community-kids e o Core
+  (só tipo) no deploy.
 - Sem migration, sem variável nova, sem mudança no Core nesta entrega.
 
 ## Decisões tomadas pela recomendação
 
-1. **Ficar com a correção que já estava na staging (`72a7e5923a`)** e descartar a minha primeira
-   versão (`qa/previa-equipe-a`), que fazia o mesmo por outro caminho e também em produção: duas
-   regras para a mesma prévia seriam o defeito de novo. Consequência: a prévia no perfil da própria
+1. **Ficar com a correção que já estava na staging (`72a7e5923a` e `9dc5a280a5`)** e descartar a
+   minha primeira versão (`qa/previa-equipe-a`), que fazia o mesmo por outro caminho e também em
+   produção, e a minha oferta de Python (`canShowPythonCreationForTools`), que duplicava o
+   `studioGalleryOptions`: duas regras para a mesma prévia seriam o defeito de novo. Consequência: a prévia no perfil da própria
    conta vale **só na staging**; em produção a equipe no Kids segue a faixa do perfil (a decisão de
    10/12), agora com a sala decidindo igual ao editor.
 2. **A sala segue o editor também para a conta adulta da equipe no Família**: ela passa a recusar

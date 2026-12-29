@@ -3,14 +3,12 @@ import {
   moldaToolAccessFromTools,
   pintaAllowToolsFromTools,
 } from '@sistemazero/member-shell/lib/learner-tools'
-import { isPrivilegedRole } from '@sistemazero/member-shell/lib/studio-tier'
-import { canShowPythonCreationForTools } from '@sistemazero/member-shell/server/studio-unlocks'
 import { NextResponse } from 'next/server'
 import { getCreativeTools } from '@/server/creative-tools'
 import { getStudioUnlocksReadonly } from '@/server/members'
 import { getSession } from '@/server/session'
 import { studioGate } from '@/server/studio-gate'
-import { studioToolsForSession } from '@/server/studio-preview'
+import { studioGalleryOptions, studioToolsForSession } from '@/server/studio-preview'
 import { prepareStudioServices } from '@/server/studio-services'
 
 export async function GET(_request: Request, context: { params: Promise<{ ferramenta: string }> }) {
@@ -54,14 +52,17 @@ export async function GET(_request: Request, context: { params: Promise<{ ferram
       return NextResponse.json({ situacao: 'indisponivel' }, { status: 503 })
     // A chave dos pais e a regra da escola (E6) também valem para o Zappy do Estúdio do jogo.
     const services = await prepareStudioServices()(session, learner, gamification)
+    // As mesmas portas da galeria do `/estudio` (exemplos e Python); o jogo não tem o laboratório.
+    const gallery = studioGalleryOptions(
+      studioTools,
+      session.role,
+      unlocks?.status === 200 && unlocks.body ? unlocks.body.blocks : [],
+    )
     studioConfig = {
       viewerId: session.id,
       tier: gate.tier,
-      showExamples: studioTools.catalog === 'all' && isPrivilegedRole(session.role),
-      showPythonCreation: canShowPythonCreationForTools(
-        studioTools,
-        unlocks?.status === 200 && unlocks.body ? unlocks.body.blocks : [],
-      ),
+      showExamples: gallery.showExamples,
+      showPythonCreation: gallery.showPythonCreation,
       pintaOwned: tools.find((item) => item.id === 'pinta')?.owned === true,
       moldaOwned: tools.find((item) => item.id === 'molda')?.owned === true,
       ...services,

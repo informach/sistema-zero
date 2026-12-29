@@ -4,7 +4,7 @@
 
 O aceite da MP-22 achou a sala abrindo o que o editor recusava ao perfil da equipe: a sala pulava a
 conferência das extensões para todo `privileged`, e o editor só dava o catálogo inteiro à conta da
-equipe (a prévia no perfil da própria conta, só na staging, veio em `72a7e5923a`:
+equipe (a prévia no perfil da própria conta, só na staging, veio em `72a7e5923a` e `9dc5a280a5`:
 `FreeStudioAccessService` com as provas `activeTeam`/`ownsProfile`/`standing` do Auth). Agora o
 `MultiplayerHostingService` não deduz o catálogo do papel: recusa `extension_locked` sempre que o
 editor (`executeWithWindow`) respondeu com os blocos conquistados (`blocks` não nulo) e o projeto

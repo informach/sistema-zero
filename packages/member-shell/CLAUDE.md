@@ -1,15 +1,11 @@
 # CLAUDE.md — @sistemazero/member-shell
 
-## Prévia da equipe no Kids: Python e a gravação selada (29/12/2026)
+## A gravação selada do Estúdio não leva a prévia no suporte (29/12/2026)
 
-- `canShowPythonCreationForTools(tools, blocks)` (`server/studio-unlocks.ts`): o Estúdio com
-  `catalog: 'all'` (a prévia da equipe, que no Kids vem de `studioToolsForSession`, só staging)
-  oferece Python sem conquista, como o `free-options` dela já libera; quem aprende precisa da
-  conquista Python. O papel sozinho nunca abre (o `canShowPythonCreation` do Família segue igual).
-- A gravação selada do Estúdio (`routes/studio-sealed-writes.ts`) não manda `privileged` em sessão
-  de suporte, nem na de escrita (`authorizePintaActor` devolve `support`): o suporte leva o papel do
-  ALVO e não pode gravar como a prévia da equipe. Testes: `tests/studio-unlocks.test.ts` e
-  `tests/studio-sealed-writes.test.ts`.
+`routes/studio-sealed-writes.ts` não manda `privileged` em sessão de suporte, nem na de escrita
+(`authorizePintaActor` devolve `support`): o suporte leva o papel do ALVO e, na staging, o Members
+daria a ele a prévia da equipe (as provas do Auth olham a conta, não quem está no suporte). Teste:
+`tests/studio-sealed-writes.test.ts`.
 
 ## A sala de quem entra, comum ao Kids e ao Família (MP-45/MP-46, 28/12/2026)
 
