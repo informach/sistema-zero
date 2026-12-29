@@ -12,7 +12,7 @@ import { Comando } from '@sistemazero/ui/kids/computador'
 import { BookOpenCheck, Download, Pause, Play, RotateCcw, Save } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Janela, type Tela } from './comum'
-import { PainelRealizador } from './painel-realizador'
+import { PainelRealizador } from './painel-de-projetos'
 import { Visual } from './visual-estudo'
 
 function baixar(nome: string, conteudo: string) {

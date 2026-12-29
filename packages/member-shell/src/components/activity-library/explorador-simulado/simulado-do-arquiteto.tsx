@@ -27,7 +27,7 @@ import {
 } from 'lucide-react'
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import { percursoDoErro } from '../../pratica-realizador'
-import { RetomadaRealizador } from '../../retomada-realizador'
+import { RetomadaRealizador } from '../../retomada-profissional'
 import type { ResumoDoSimulado } from './api-do-realizador'
 import { type PropsDoSimulado, useSimulado } from './estado'
 import { falasDoArquiteto } from './falas-do-arquiteto'

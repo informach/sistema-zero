@@ -2117,6 +2117,10 @@
 [data-band="faisca"] .kz-jeito__bloco .kz-escolhas--figura > .kz-escolha {
   --fx-relevo: 0.375rem;
   gap: 1.125rem;
+  /* O relevo interno do ícone mantém os mesmos 4px das chaves. */
+  & > .kz-ladrilho {
+    --fx-relevo: 0.3125rem;
+  }
   & > .kz-ladrilho + span {
     flex: 1;
   }

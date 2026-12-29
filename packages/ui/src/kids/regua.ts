@@ -332,6 +332,7 @@ export const ACABAMENTOS = {
   branco: '#fff',
   preto: '#000',
   'entrada-degrau': '#0a1020',
+  'ajuda-degrau': '#d99a00',
   'menu-dias': '#ff9d5c',
   'menu-xp': '#8fb0ff',
   dias: '#a34700',

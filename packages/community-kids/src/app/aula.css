@@ -389,6 +389,9 @@ body:has(.kz-internet--aula) .kz-internet:not(.kz-internet--aula) {
     width: var(--kz-lado);
     height: var(--kz-lado);
   }
+  .kids-aula:has(.kz-aula-alto > .kz-estrelas) .sz-lesson-nav-help > .kz-ladrilho {
+    box-shadow: inset 0 -3px 0 var(--kz-ajuda-degrau);
+  }
 }
 @media (width >= 80rem) {
   /* Na Faísca, o ícone mantém as ações em uma linha. O texto do botão
@@ -830,6 +833,7 @@ aside#kids-lesson-outline:not([aria-hidden="true"]) {
 .kz-minhas-aulas__avaliar .kz-ladrilho {
   --kz-lado: 1.625rem;
   background: transparent;
+  box-shadow: none;
   color: inherit;
 }
 .kz-minhas-aulas__avaliar > .kz-botao .kz-ladrilho svg {
