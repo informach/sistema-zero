@@ -2,7 +2,7 @@
  * Fotografa a Oficina de Ideias em cada faixa, em `.cache/fotos-das-praticas/`.
  *
  *   bun playground/computador.mjs --pratica=empreendedorismo
- *   node playground/praticas-fotos.mjs <bib|aula|pc|pedidos|mesa|licao> <LxA,LxA...> [faixas]
+ *   node playground/praticas-fotos.mjs <bib|aula|pc|pedidos|mesa|programas|licao> <LxA,LxA...> [faixas]
  *
  * `bib`, `aula` e `pc` (o Meu Computador): o começo, o meio, o erro, o acerto e a dica. `pedidos`: cada
  * pedido diferente da faixa, já resolvido. `mesa`: o Meu Computador antes de abrir um programa.
@@ -64,6 +64,9 @@ const tarefas = medidas.split(',').flatMap((medida) =>
     if (lugar === 'pedidos')
       return daFaixa.map((m, i) => ({ medida, faixa, m, estado: `${i}`.padStart(2, '0') }))
     const m = daFaixa.find((x) => !x.cena && x.volta === 1) ?? daFaixa[0]
+    // Os outros programas da mesa, na ordem em que aparecem: a janela é a mesma para todos.
+    if (lugar === 'programas')
+      return [0, 1, 2, 3, 4].map((n) => ({ medida, faixa, m, estado: `${n}` }))
     return (lugar === 'mesa' ? ['mesa'] : ESTADOS).map((estado) => ({ medida, faixa, m, estado }))
   }),
 )
@@ -80,7 +83,7 @@ await emLotes(tarefas, 4, async ({ medida, faixa, m, estado, aula, feitos }) => 
   const nome = `${lugar}-${estado}-${width}-${faixa}`
   pg.on('pageerror', (e) => falhas.push(`${nome}: ${e.message.slice(0, 160)}`))
   try {
-    const noPc = lugar === 'pc' || lugar === 'mesa'
+    const noPc = ['pc', 'mesa', 'programas'].includes(lugar)
     if (aula) await pg.goto(`${base}?${new URLSearchParams({ aula, feitos })}`)
     else
       await pg.goto(
@@ -88,7 +91,14 @@ await emLotes(tarefas, 4, async ({ medida, faixa, m, estado, aula, feitos }) => 
       )
     if (aula) await pg.waitForSelector('.kz-ofi-mesa', { timeout: 30_000 })
     else if (lugar === 'mesa') await pg.waitForSelector('.kz-janelas', { timeout: 30_000 })
-    else {
+    else if (lugar === 'programas') {
+      const programa = pg.locator('.kz-programas button').nth(Number(estado))
+      await pg.waitForSelector('.kz-programas button', { timeout: 30_000 })
+      if (!(await programa.count()) || /Oficina de Ideias/.test(await programa.innerText())) return
+      await programa.click()
+      await pg.waitForSelector('.kz-programa', { timeout: 30_000 })
+      await pg.waitForTimeout(600)
+    } else {
       if (noPc) {
         const abrirOficina = pg.getByRole('button', { name: /Oficina de Ideias/ }).first()
         await pg.waitForSelector('.kz-janelas', { timeout: 30_000 })

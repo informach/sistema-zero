@@ -97,7 +97,7 @@ jobs:
       matrix:
         include:
           - { nome: atividades, lugares: bib aula, medidas: '1440x900,1366x768,1024x768,390x844' }
-          - { nome: computador, lugares: pc pedidos mesa, medidas: '1440x900,1366x650,1024x768,390x844' }
+          - { nome: computador, lugares: pc pedidos mesa programas, medidas: '1440x900,1366x650,1024x768,390x844' }
     steps:
       - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
@@ -117,6 +117,7 @@ jobs:
           for lugar in ${{ matrix.lugares }}; do
             medidas='${{ matrix.medidas }}'
             [ "$lugar" = pedidos ] && medidas=1280x800
+            [ "$lugar" = programas ] && medidas=1366x650,1024x768
             node playground/praticas-fotos.mjs "$lugar" "$medidas" || ruim=1
           done
           if [ '${{ matrix.nome }}' = atividades ]; then
