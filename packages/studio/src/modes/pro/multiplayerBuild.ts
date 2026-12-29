@@ -332,7 +332,7 @@ export async function buildProMultiplayerGame(
 export const PRO_WORLD_OFFICIAL_MODULES: ReadonlyMap<
   string,
   { readonly version: string; readonly url: string }
-> = new Map([['three', { version: THREE_VERSION, url: `${THREE_CDN}/build/three.module.js` }]])
+> = new Map([['three', { version: THREE_VERSION, url: THREE_CDN }]])
 /** Os addons da mesma versão (`three/addons/…`), como no mapa de importação do Clássico. */
 export const PRO_WORLD_OFFICIAL_PREFIXES: ReadonlyMap<string, string> = new Map([
   ['three/addons/', THREE_ADDONS_CDN],

@@ -97,14 +97,13 @@ function resolveModule(
   official?: ReadonlyMap<string, string>,
 ): string {
   if (/[?#]/.test(specifier)) hosted(`consulta do Vite em ${specifier}`)
-  // A biblioteca que a projeção liga ao módulo oficial (a MESMA versão do package.json). Uma chave
-  // que termina em `/` é um prefixo (`three/addons/`, como no mapa de importação do Clássico).
+  // A biblioteca que a projeção liga ao módulo oficial (a MESMA versão do package.json): o nome
+  // fica no código e o mapa de importação da página o resolve, como no Clássico. Uma chave que
+  // termina em `/` é um prefixo (`three/addons/`).
   if (official) {
-    const exact = official.get(specifier)
-    if (exact !== undefined) return `${OFFICIAL}${exact}`
-    for (const [prefix, url] of official)
-      if (prefix.endsWith('/') && specifier.startsWith(prefix))
-        return `${OFFICIAL}${url}${specifier.slice(prefix.length)}`
+    if (official.has(specifier)) return `${OFFICIAL}${specifier}`
+    for (const prefix of official.keys())
+      if (prefix.endsWith('/') && specifier.startsWith(prefix)) return `${OFFICIAL}${specifier}`
   }
   let base: string | null
   if (specifier.startsWith('/')) base = normalize(specifier)
@@ -331,11 +330,8 @@ function plan(
     let cursor = 0
     for (const source of sources) {
       const resolved = resolveModule(tree, path, source.value, official)
-      if (resolved.startsWith(OFFICIAL)) {
-        rewritten += `${code.slice(cursor, source.start)}${JSON.stringify(resolved.slice(OFFICIAL.length))}`
-        cursor = source.end
-        continue
-      }
+      // O nome oficial fica como está: o mapa de importação da página o liga ao módulo oficial.
+      if (resolved.startsWith(OFFICIAL)) continue
       if (resolved.endsWith('.css') && !source.sideEffectOnly)
         return hosted(`CSS importado com nome em ${path}`)
       const target = visit(resolved)
@@ -465,7 +461,13 @@ function plan(
   }
   const bootstrap = document.createElement('script')
   const encoded = JSON.stringify(modules).replace(/</g, '\\u003c')
-  bootstrap.textContent = `(()=>{const s=${encoded};const m={};for(let i=0;i<s.length;i++)m[${JSON.stringify(KEY)}+i]=URL.createObjectURL(new Blob([s[i]],{type:"text/javascript"}));const e=document.createElement("script");e.type="importmap";e.textContent=JSON.stringify({imports:m});document.currentScript.after(e)})()`
+  // MP-44: os nomes oficiais (o `three` do Mundo 3D do Pro) no mesmo mapa de importação, como no
+  // Clássico (os addons importam o `three` pelo nome).
+  const officialImports = JSON.stringify(Object.fromEntries(official ?? [])).replace(
+    /</g,
+    '\\u003c',
+  )
+  bootstrap.textContent = `(()=>{const s=${encoded};const m=${officialImports};for(let i=0;i<s.length;i++)m[${JSON.stringify(KEY)}+i]=URL.createObjectURL(new Blob([s[i]],{type:"text/javascript"}));const e=document.createElement("script");e.type="importmap";e.textContent=JSON.stringify({imports:m});document.currentScript.after(e)})()`
   const policy = document.createElement('meta')
   policy.setAttribute('http-equiv', 'Content-Security-Policy')
   // O módulo oficial (MP-44) é o único endereço de fora que a página carrega.

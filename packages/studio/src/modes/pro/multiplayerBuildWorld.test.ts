@@ -10,7 +10,7 @@ import { beforeEach, describe, expect, test } from 'bun:test'
 import type { Project } from '#core'
 import { proProject } from '../../../tests/multiplayer/proTarget'
 import { worldCaptureScript } from '../../official-extensions/multiplayer/world3dCapture'
-import { THREE_CDN } from '../../three/threeRuntimeContract'
+import { THREE_ADDONS_CDN, THREE_CDN } from '../../three/threeRuntimeContract'
 import {
   buildProMultiplayerGame,
   buildProWorldCapture,
@@ -55,8 +55,11 @@ describe('a foto do mundo do Mundo 3D do Pro (MP-44)', () => {
   test('a foto monta pela execução leve com o three oficial, sem o compilador do servidor', async () => {
     const game = await buildProWorldCapture(await world(), [worldCaptureScript(TOKEN)], null)
     if (game.kind !== 'document') throw new Error('A foto deveria ser um documento.')
-    // O three oficial da mesma versão do package.json, e a política da página deixa só ele entrar.
-    expect(game.html).toContain(`${THREE_CDN}/build/three.module.js`)
+    // O three oficial da mesma versão do package.json no mapa de importação (como no Clássico), e a
+    // política da página deixa só ele entrar.
+    expect(game.html).toContain(
+      `const m=${JSON.stringify({ three: THREE_CDN, 'three/addons/': THREE_ADDONS_CDN })};`,
+    )
     expect(game.html).toContain(`script-src 'unsafe-inline' blob: ${new URL(THREE_CDN).origin}`)
     // O script da foto (com o token, em texto: o studio-runtime confere o nonce no documento) e o
     // mp local sem partida estão no documento.
@@ -73,7 +76,9 @@ describe('a foto do mundo do Mundo 3D do Pro (MP-44)', () => {
     expect(build.engineId).toBe('world-3d')
     if (build.game.kind !== 'document') throw new Error('O jogo deveria ser um documento.')
     expect(build.game.html).toContain('__szInstallMultiplayer')
-    expect(build.game.html).toContain(`${THREE_CDN}/build/three.module.js`)
+    expect(build.game.html).toContain(
+      `const m=${JSON.stringify({ three: THREE_CDN, 'three/addons/': THREE_ADDONS_CDN })};`,
+    )
   })
 
   test('outra versão do three no package.json vai ao compilador (sem ele, pro-host)', async () => {
