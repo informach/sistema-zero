@@ -2507,3 +2507,16 @@
     line-height: 1.08;
   }
 }
+
+[aria-labelledby="inicio-lancamentos"] .kz-cartaz {
+  gap: calc(var(--fx-vao) * 0.4);
+}
+[aria-labelledby="inicio-lancamentos"] .kz-cartaz__pe {
+  padding-block-end: 0.3em;
+}
+[aria-labelledby="inicio-lancamentos"] .kz-cartaz__texto {
+  gap: 0.5em;
+}
+[aria-labelledby="inicio-lancamentos"] .kz-cartaz__texto > .kz-nome {
+  align-self: stretch;
+}
