@@ -53,7 +53,7 @@ const medir = async (pg, peca, faixa) => {
     const achados = new Set()
     for (const e of raiz.querySelectorAll('b,span,small,dt,dd,h3,p,output,li')) {
       const texto = e.innerText?.trim().slice(0, 30)
-      if (!texto || e.closest('.sr-only')) continue
+      if (!texto || e.closest('.sr-only, .kz-so-leitor')) continue
       const r = e.getBoundingClientRect()
       if (e.scrollWidth - e.clientWidth > 2 && getComputedStyle(e).display !== 'inline')
         achados.add(`corta "${texto}"`)
@@ -142,6 +142,7 @@ async function digitacao(pg, m, erro) {
 
 const jogar = pratica === 'oficina' ? oficina : digitacao
 const livres = []
+const usos = new WeakMap()
 let feitas = 0
 const comeco = Date.now()
 await emLotes(lista, 4, async (m) => {
@@ -156,7 +157,11 @@ await emLotes(lista, 4, async (m) => {
     erros.add(e.message.split('\n')[0].slice(0, 160))
   }
   if (erros.size) ruins.push(`${m.faixa} ${m.a}/${m.r} [${m.escolha}]: ${[...erros].join(' / ')}`)
-  livres.push(pg)
+  // Um processo de renderização avariado não deve contaminar o restante do lote.
+  const total = (usos.get(pg) ?? 0) + 1
+  usos.set(pg, total)
+  if (erros.size || pg.isClosed() || total >= 12) await pg.close().catch(() => {})
+  else livres.push(pg)
   if (++feitas % 25 === 0) console.log(`${feitas} de ${lista.length}`)
 })
 await fechar()

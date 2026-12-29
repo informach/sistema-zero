@@ -25,12 +25,22 @@ await mkdir(saida, { recursive: true })
 const pedidos = process.argv.slice(2).filter((a) => !a.startsWith('--'))
 const pasta = resolve(pacote, '../../docs/aulas-interativas/construtor/simuladores/bibliotecas')
 const pratica = process.argv.find((a) => a.startsWith('--pratica='))?.slice(10)
-const daPratica = new Glob(
-  `*/{bibliotecas/${pratica}/{basico,intermediario,avancado},${pratica}/nativo/aula-*.manifesto,${pratica}/avaliacoes/*}.json`,
-)
-const conteudo = resolve(pacote, '../../docs/aulas-interativas')
-if (pratica)
-  pedidos.push(...[...daPratica.scanSync(conteudo)].sort().map((a) => resolve(conteudo, a)))
+if (pratica !== undefined) {
+  if (!['digitacao', 'empreendedorismo'].includes(pratica)) throw Error('Prática desconhecida')
+  // O Glob do Bun não expande chaves aninhadas. Uma busca vazia não pode cair nas
+  // missões do Construtor e deixar as rodadas das outras faixas sem conferência.
+  const conteudo = resolve(pacote, '../../docs/aulas-interativas')
+  const arquivosDaPratica = [
+    `*/bibliotecas/${pratica}/{basico,intermediario,avancado}.json`,
+    `*/${pratica}/nativo/aula-*.manifesto.json`,
+    `*/${pratica}/avaliacoes/*-desafio-final.json`,
+  ].flatMap((padrao) => {
+    const parte = [...new Glob(padrao).scanSync(conteudo)]
+    if (!parte.length) throw Error(`Nenhum arquivo encontrado para ${padrao}`)
+    return parte
+  })
+  pedidos.push(...arquivosDaPratica.sort().map((a) => resolve(conteudo, a)))
+}
 const arquivos = pedidos.length
   ? pedidos.map((a) => resolve(a))
   : [...new Glob('*.json').scanSync(pasta)].map((a) => resolve(pasta, a))
@@ -111,7 +121,7 @@ if (inteiras)
       sections,
     })
   }
-for (const arquivo of deAulas.length
+for (const arquivo of deAulas.length || pratica
   ? []
   : [...new Glob('*/*.manifesto.json').scanSync(cursos)].sort()) {
   const { title, blocks, sections } = await Bun.file(resolve(cursos, arquivo)).json()

@@ -265,13 +265,7 @@ function Mesa({
           className="kz-alto-do-pc"
           titulo={c.title}
           frase={<span role="status">{orientacao}</span>}
-          ouvir={
-            <ZappyOuvirButton
-              key={orientacao}
-              compacto
-              textos={orientacao ? [c.title, orientacao] : [c.title]}
-            />
-          }
+          ouvir={orientacao ? [c.title, orientacao] : [c.title]}
           voltar={livre.voltar}
           apoios={livre.apoios}
         />
