@@ -25,20 +25,27 @@ export type ParteDaConta = {
   id: string
   rotulo: string
   href: string
-  quando?: 'creditos' | 'indicacoes' | 'contaPropria'
+  quando?: 'creditos' | 'indicacoes' | 'contaPropria' | 'assistentes'
 }
 
 export const PARTES_DA_CONTA: readonly ParteDaConta[] = [
+  { id: 'voce', rotulo: 'Meu Início', href: '#voce', quando: 'contaPropria' },
   { id: 'dados', rotulo: 'Dados pessoais', href: '#dados' },
+  { id: 'identidade', rotulo: 'Na Comunidade', href: '#identidade' },
+  { id: 'creditos', rotulo: 'Créditos e voz', href: '#creditos', quando: 'creditos' },
+  { id: 'senha', rotulo: 'Senha', href: '#senha' },
   { id: 'como-prefiro-usar', rotulo: 'Como prefiro usar', href: '#como-prefiro-usar' },
   { id: 'cor', rotulo: 'Cor da plataforma', href: '#cor' },
-  { id: 'voce', rotulo: 'Você no Sistema Zero', href: '#voce' },
-  { id: 'identidade', rotulo: 'Na comunidade', href: '#identidade' },
-  { id: 'creditos', rotulo: 'Créditos e voz', href: '#creditos', quando: 'creditos' },
+  {
+    id: 'assistentes',
+    rotulo: 'Assistentes no Estúdio',
+    href: '#assistentes',
+    quando: 'assistentes',
+  },
   { id: 'indicacoes', rotulo: 'Indicações', href: '#indicacoes', quando: 'indicacoes' },
-  { id: 'senha', rotulo: 'Senha', href: '#senha' },
   { id: 'compras', rotulo: 'Compras e assinatura', href: FAMILIA_ROUTES.compras },
-  { id: 'codigo', rotulo: 'Tenho um código', href: '/bilhete', quando: 'contaPropria' },
+  { id: 'codigo', rotulo: 'Código da escola', href: '/bilhete', quando: 'contaPropria' },
+  { id: 'ajuda', rotulo: 'Ajuda e chamados', href: '/ajuda#chamados' },
 ]
 
 /** As partes que a página monta para esta conta, na ordem da prancha. */
@@ -46,6 +53,7 @@ export function partesDaConta(mostra: {
   creditos: boolean
   indicacoes: boolean
   contaPropria: boolean
+  assistentes?: boolean
 }): ParteDaConta[] {
   return PARTES_DA_CONTA.filter((parte) => !parte.quando || mostra[parte.quando])
 }
@@ -125,5 +133,6 @@ export interface ContaDados {
   ai: { credits: AiCreditsView | null; voiceConfigured: boolean; pensaUnlocked: boolean } | null
   /** "Indicações": a inscrição; `null` sem a leitura ou fora da conta própria (a parte some). */
   indicacoes: AmbassadorEnrollmentView | null
+  cadastroIndisponivel?: boolean
   passwordSet: boolean
 }

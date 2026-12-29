@@ -84,6 +84,7 @@ export async function readConta(): Promise<ContaDados | null> {
         }
       : null,
     indicacoes,
+    cadastroIndisponivel: !(me?.status === 200 && me.body?.user),
     passwordSet: user.passwordSet !== false,
   }
 }
