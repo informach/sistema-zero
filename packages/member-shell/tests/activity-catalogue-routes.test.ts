@@ -559,3 +559,28 @@ test('o HTML transfere apenas o 503 transitório do acervo para a aba, sem reapr
     expect(result).toEqual(status === 503 && !retryAfter ? { retryCatalog: true } : null)
   }
 })
+
+test('a pista de simulados é opcional, booleana e só no documento avulso', async () => {
+  const { initialLibraryMap } = await import('../src/routes/activity-player')
+  const base = { page: empty, progress: [] }
+  for (const hint of [true, false, undefined, 'false']) {
+    const body = hint === undefined ? base : { ...base, hasAssessments: hint }
+    const got = await initialLibraryMap(
+      async (_, opts) => {
+        expect(opts.query).toEqual({
+          limit: '100',
+          withProgress: 'true',
+          withAssessmentHint: 'true',
+        })
+        return { status: 200, body }
+      },
+      library,
+      true,
+    )
+    expect(got).toEqual(typeof hint === 'string' ? null : body)
+  }
+  for (const status of [400, 403, 429]) {
+    const got = await initialLibraryMap(async () => ({ status, body: null }), library, true)
+    expect(got).toEqual(status === 400 ? { retryCatalog: true } : null)
+  }
+})

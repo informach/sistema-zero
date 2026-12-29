@@ -535,9 +535,14 @@ export function createMembersClient(
       gw.gatewayFetchReadonly('/members/usage/today'),
   )
   // Trilhas por faixa (U1): a página e o Início pedem no mesmo render. Request-scoped.
+  // O Início pode dispensar o resumo. Aprender e Desafios não têm o que
+  // mostrar sem as trilhas. Aguardar a mesma leitura, sem disparar outra ao vencer.
   const bandTracksReadonlyCached = cache(
-    (): Promise<GatewayResponse<unknown>> =>
-      gw.gatewayFetchReadonly('/members/band-tracks', homeReadOptions),
+    (purpose?: 'required'): Promise<GatewayResponse<unknown>> =>
+      gw.gatewayFetchReadonly(
+        '/members/band-tracks',
+        purpose === 'required' && audience === 'kids' ? { timeoutMs: 5000 } : homeReadOptions,
+      ),
   )
   const ageBandsReadonlyCached = cache(
     (): Promise<GatewayResponse<unknown>> => gw.gatewayFetchReadonly('/members/age-bands'),
@@ -639,8 +644,8 @@ export function createMembersClient(
      * Trilhas por faixa (U1): as trilhas de quem está na sessão (oficiais, desafio, livres, para
      * todas as idades e para relembrar). A resposta passa pelo contrato do Core; falha = `null`.
      */
-    async bandTracksReadonly(): Promise<LearnerTracksView | null> {
-      const result = await bandTracksReadonlyCached()
+    async bandTracksReadonly(purpose?: 'required'): Promise<LearnerTracksView | null> {
+      const result = await bandTracksReadonlyCached(purpose)
       if (result.status !== 200) return null
       const parsed = LearnerTracksViewSchema.safeParse(result.body)
       return parsed.success ? parsed.data : null
