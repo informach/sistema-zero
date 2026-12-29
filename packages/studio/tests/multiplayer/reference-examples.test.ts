@@ -16,6 +16,7 @@ import {
   multiplayerExamples,
   referenceExamples,
 } from '../../src/examples/multiplayer/catalog'
+import { BOLHAS_QUE_SE_DIVIDEM_MEDIA } from '../../src/examples/python/bolhasQueSeDividem.media.generated'
 import { MULTIPLAYER_REFERENCE_INDEX } from '../../src/examples/serverExamples'
 import { type ReferenceRun, runReferenceExample } from './reference-examples'
 
@@ -93,6 +94,35 @@ describe('o executor reprova exemplos quebrados', () => {
       { targets: false },
     )
     expect(failed(run)).toEqual(['abre-no-editor'])
+  }, 120_000)
+
+  test('um exemplo Python que não liga o personagem de cada jogador reprova a abertura', async () => {
+    // Sem `bind_player` e `use_player_controls`, a tela do Python (execução protegida) e o pacote
+    // local não mandam as setas para a sala: o personagem não anda (achado do e2e da MP-51).
+    const example = buildMultiplayerExample(definition('multiplayer:python-pygame:cooperacao'))
+    const main = example.project.files['main.py'] ?? ''
+    const start = main.indexOf('CORES = ')
+    const end = main.indexOf('@sz.when_started()')
+    expect(start).toBeGreaterThan(0)
+    expect(end).toBeGreaterThan(start)
+    const broken = (main.slice(0, start) + main.slice(end))
+      .replace('    ligar_personagens()\n', '')
+      .replace(
+        '    for personagem in personagens.values():\n        tela.blit(personagem.image, personagem.rect)\n',
+        '',
+      )
+    // Sem os personagens da tela (a regra `andar` continua igual).
+    expect(broken.includes('personagens')).toBe(false)
+    expect(broken.includes('sz.bind_player(')).toBe(false)
+    const run = await runReferenceExample(
+      {
+        ...example,
+        project: { ...example.project, files: { ...example.project.files, 'main.py': broken } },
+      },
+      { targets: false },
+    )
+    expect(failed(run)).toEqual(['abre-no-editor'])
+    expect(failures(run)).toContain('sz_py_multiplayer_use_player_controls')
   }, 120_000)
 
   test('uma bandeira ao lado de quem começa reprova o "longe é recusado"', async () => {
@@ -184,8 +214,14 @@ describe('o catálogo', () => {
   test('arte só do motor: nenhuma imagem, modelo ou som novo', () => {
     for (const example of multiplayerExamples) {
       const source = Object.values(example.project.files).join('\n')
-      expect(source).not.toMatch(
+      // O Pygame Zero só cria o personagem (Actor) de uma imagem do projeto: o desenho `jogador`
+      // que a galeria já tem (Bolhas que se Dividem), e nenhum outro.
+      const pgzero = example.engineId === 'python-pgzero'
+      expect(pgzero ? source.replaceAll('Actor("jogador")', '') : source).not.toMatch(
         /data:image|\.png|\.glb|\.gltf|\.wav|\.mp3|Actor\(|image\.load|load_texture|load_model/,
+      )
+      expect(example.project.assets.map((asset) => [asset.name, asset.dataUrl])).toEqual(
+        pgzero ? [['jogador', BOLHAS_QUE_SE_DIVIDEM_MEDIA['images/jogador.svg']]] : [],
       )
     }
   })

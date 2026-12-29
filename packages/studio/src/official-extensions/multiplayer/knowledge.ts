@@ -352,22 +352,37 @@ export function getMultiplayerKnowledge(input: MultiplayerKnowledgeInput): Knowl
   const ordered = (Object.keys(MODE_NAMES) as MultiplayerKnowledgeMode[]).sort(
     (left, right) => Number(right === mode) - Number(left === mode),
   )
-  const ways = ordered.flatMap((wayMode) => {
+  const recipeOf = (wayMode: MultiplayerKnowledgeMode) => {
     const reference = referenceFor(wayMode)
-    if (!reference) return []
+    if (!reference) return null
     const recipeLabels = reference.requiredBlocks.flatMap((id) => {
       const label = labels.get(id)
       return label ? [label] : []
     })
-    return [
-      [
-        `${MODE_NAMES[wayMode]}${wayMode === mode ? ' (o jeito deste projeto)' : ''}: ${reference.summary}`,
-        `Passo a passo: ${reference.steps.join(' ')}`,
-        ...(recipeLabels.length > 0 ? [`Blocos: ${quote([...new Set(recipeLabels)])}.`] : []),
-        `Da sala: ${reference.sharedState.join('; ')}. Só da tela: ${reference.localState.join('; ')}.`,
-      ].join(' '),
-    ]
+    return { wayMode, reference, labels: [...new Set(recipeLabels)] }
+  }
+  const recipes = ordered.flatMap((wayMode) => {
+    const recipe = recipeOf(wayMode)
+    return recipe ? [recipe] : []
   })
+  // Os blocos de todos os jeitos (as regras e, no Python, o personagem de cada jogador) aparecem
+  // uma vez só; cada jeito cita só os dele.
+  const everyWay =
+    recipes.length > 1
+      ? (recipes[0]?.labels ?? []).filter((label) =>
+          recipes.every((recipe) => recipe.labels.includes(label)),
+        )
+      : []
+  const ways = recipes.map(({ wayMode, reference, labels: recipeLabels }) => {
+    const own = recipeLabels.filter((label) => !everyWay.includes(label))
+    return [
+      `${MODE_NAMES[wayMode]}${wayMode === mode ? ' (o jeito deste projeto)' : ''}: ${reference.summary}`,
+      `Passo a passo: ${reference.steps.join(' ')}`,
+      ...(own.length > 0 ? [`Blocos: ${quote(own)}.`] : []),
+      `Da sala: ${reference.sharedState.join('; ')}. Só da tela: ${reference.localState.join('; ')}.`,
+    ].join(' ')
+  })
+  if (everyWay.length > 0) ways.push(`Em todos os jeitos: Blocos: ${quote(everyWay)}.`)
 
   const language = input.language === 'python' ? 'Python' : 'JavaScript'
   const title = `Multiplayer no ${support.name} (${language}, ${kind === 'pro' ? 'Pro' : 'Clássico'})`

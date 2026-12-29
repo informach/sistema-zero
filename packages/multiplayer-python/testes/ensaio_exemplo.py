@@ -290,8 +290,20 @@ class Jogador:
         if eu == 2:
             self.andar_ate(self.plano['chegada'], self.plano['alcance'] * 0.5)
 
+    def _pontos(self, vaga):
+        for entidade in self.publico()['entities']:
+            if entidade['playerBinding'] and entidade['ownerSlot'] == vaga:
+                for campo in entidade['fields']:
+                    if campo['fieldId'] == 'pontos':
+                        return campo['value']
+        return 0
+
     def _coleta(self, agora, eu, publico):
         itens = self.plano['itens']
+        if eu == 1 and self._pontos(2) < 1:
+            # O Jogador 2 pega o dele primeiro; depois o 1 junta os que dão a vitória.
+            self.direcao = (0, 0)
+            return
         rota = {1: [itens[0], *itens[2:]][:self.plano['paraVencer']], 2: [itens[1]]}.get(eu, [])
         if self.visitados < len(rota):
             if self.andar_ate(rota[self.visitados], self.plano['alcance'] * 0.5):

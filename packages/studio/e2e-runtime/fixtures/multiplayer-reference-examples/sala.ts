@@ -86,7 +86,22 @@ export async function abrirQuatroTelas(page: Page, prazo: number, erros: readonl
   // O quadro "O que a sala confirmou" (da equipe): aberto, ele publica o estado de cada tela.
   const quadro = page.getByRole('dialog').locator('details[data-lab-room]')
   await quadro.locator('summary').click()
-  await expect(page.locator('[data-lab-room-state]')).toHaveCount(1)
+  // As quatro telas já com o primeiro estado confirmado pela sala.
+  await expect
+    .poll(
+      async () => {
+        const bruto = await page
+          .locator('[data-lab-room-state]')
+          .getAttribute('data-lab-room-state', { timeout: 1_000 })
+          .catch(() => null)
+        if (!bruto) return 'sem o quadro da sala'
+        const atual = JSON.parse(bruto) as Sala
+        const faltam = VAGAS.filter((vaga) => !atual.views[String(vaga)]?.state)
+        return faltam.length ? `sem estado nas telas ${faltam.join(', ')}` : 'pronto'
+      },
+      { timeout: 60_000, intervals: [250] },
+    )
+    .toBe('pronto')
 }
 
 export async function sala(page: Page): Promise<Sala> {

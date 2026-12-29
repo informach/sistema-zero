@@ -384,12 +384,88 @@ function pyEvents(local: LocalPlan, refresh: string): string {
         `def ${PY_EVENT_NAME[event]}():`,
         '    global aviso',
         `    aviso = ${quotePy(message)}`,
+        // Quando a partida começa, cada jogador ganha o seu personagem na tela (MP-51).
+        ...(event === 'started' ? ['    ligar_personagens()'] : []),
         ...(refresh ? [`    ${refresh}`] : []),
         '',
         '',
       ].join('\n'),
     )
     .join('')
+}
+
+/** A cor de cada vaga, a mesma da camada da partida (`CORES_DAS_VAGAS` do pacote local). */
+const SLOT_COLORS = ['#38bdf8', '#f472b6', '#a3e635', '#fb923c'] as const
+
+/**
+ * Os personagens da partida na tela da criança (MP-51): um objeto do motor por jogador, ligado à
+ * partida (`sz.bind_player`), e o do próprio jogador recebe as setas (`sz.use_player_controls`).
+ * Sem isso as setas não andam: com a execução protegida, só o objeto que o programa liga e pede
+ * recebe os controles (no editor e no pacote local).
+ */
+function pyCharacters(create: string, colors: string): string {
+  return `CORES = ${colors}
+personagens = {}
+
+
+def ligar_personagens():
+    for jogador in sz.for_each_player():
+${indent(create, '        ')}
+        sz.bind_player(personagem, jogador)
+        personagens[jogador] = personagem
+        if jogador == sz.my_player():
+            sz.use_player_controls(personagem)
+
+`
+}
+
+const pyHexColors = () =>
+  `{${SLOT_COLORS.map((color, index) => `${index + 1}: "${color}"`).join(', ')}}`
+const pyRgbColors = (wrap: (rgb: string) => string) =>
+  `{${SLOT_COLORS.map((color, index) => `${index + 1}: ${wrap(rgb(color).join(', '))}`).join(', ')}}`
+
+/** O personagem de cada motor: só objetos e formas do próprio motor. */
+function pyCharacter(engineId: EngineId): string {
+  switch (engineId) {
+    case 'python-turtle':
+      return pyCharacters(
+        [
+          'personagem = turtle.Turtle()',
+          'personagem.shape("turtle")',
+          'personagem.color(CORES[jogador])',
+          'personagem.penup()',
+        ].join('\n'),
+        pyHexColors(),
+      )
+    case 'python-pgzero':
+      // O Actor precisa de uma imagem do projeto: o desenho `jogador` (troque pelo seu no Pinta).
+      return pyCharacters(
+        'personagem = Actor("jogador")',
+        pyRgbColors((color) => `(${color})`),
+      )
+    case 'python-pygame':
+      return pyCharacters(
+        [
+          'personagem = pygame.sprite.Sprite()',
+          'personagem.image = pygame.Surface((28, 28), pygame.SRCALPHA)',
+          'pygame.draw.circle(personagem.image, CORES[jogador], (14, 14), 14)',
+          'personagem.rect = personagem.image.get_rect()',
+        ].join('\n'),
+        pyRgbColors((color) => `(${color})`),
+      )
+    case 'python-raylib-2d':
+      return pyCharacters(
+        'personagem = Vector2(0, 0)',
+        pyRgbColors((color) => `Color(${color}, 255)`),
+      )
+    case 'python-raylib-3d':
+      return pyCharacters(
+        'personagem = Vector3(0, 0.5, 0)',
+        pyRgbColors((color) => `Color(${color}, 255)`),
+      )
+    default:
+      throw new Error(`O motor ${engineId} não é Python.`)
+  }
 }
 
 const WINNER_PY = `def vencedor():
@@ -442,6 +518,7 @@ export function pythonProgram(
         intro.trimEnd(),
         '\n',
         winner,
+        pyCharacter(engineId),
         `def mostrar():
     placar.clear()
     placar.goto(-220, 170)
@@ -478,10 +555,14 @@ def acabou():
         intro.trimEnd(),
         '\n',
         winner,
+        pyCharacter(engineId),
         pyEvents(local, ''),
         `def draw():
     screen.fill((${r}, ${g}, ${b}))
     screen.draw.filled_rect(Rect((0, 440), (640, 40)), (${fr}, ${fg}, ${fb}))
+    for jogador, personagem in personagens.items():
+        screen.draw.filled_circle(personagem.pos, 22, CORES[jogador])
+        personagem.draw()
     screen.draw.text(TITLE, (12, 10), color="white")
     screen.draw.text(${local.hud.python}, (12, 36), color="white")
     screen.draw.text(${quotePy(scene.help)}, (12, 450), color="white")
@@ -506,6 +587,7 @@ def acabou():
         intro.trimEnd(),
         '\n',
         winner,
+        pyCharacter(engineId),
         pyEvents(local, ''),
         'rodando = True',
         'while rodando:',
@@ -517,6 +599,8 @@ def acabou():
           : []),
         `    tela.fill((${r}, ${g}, ${b}))`,
         `    pygame.draw.rect(tela, (${fr}, ${fg}, ${fb}), pygame.Rect(0, 440, 640, 40))`,
+        '    for personagem in personagens.values():',
+        '        tela.blit(personagem.image, personagem.rect)',
         `    tela.blit(fonte.render(${quotePy(scene.title)}, True, (255, 255, 255)), (12, 10))`,
         `    tela.blit(fonte.render(${local.hud.python}, True, (255, 255, 255)), (12, 36))`,
         `    tela.blit(fonte.render(${quotePy(scene.help)}, True, (255, 255, 255)), (12, 450))`,
@@ -543,6 +627,7 @@ def acabou():
         intro.trimEnd(),
         '\n',
         winner,
+        pyCharacter(engineId),
         pyEvents(local, ''),
         'while not window_should_close():',
         ...(keys ? [indent(keys, '    ')] : []),
@@ -553,9 +638,15 @@ def acabou():
               '    begin_mode_3d(camera)',
               `    draw_plane(Vector3(0, 0, 0), Vector2(24, 24), Color(${fr}, ${fg}, ${fb}, 255))`,
               '    draw_grid(24, 1)',
+              '    for jogador, personagem in personagens.items():',
+              '        draw_sphere(personagem, 0.5, CORES[jogador])',
               '    end_mode_3d()',
             ]
-          : [`    draw_rectangle(0, 440, 640, 40, Color(${fr}, ${fg}, ${fb}, 255))`]),
+          : [
+              `    draw_rectangle(0, 440, 640, 40, Color(${fr}, ${fg}, ${fb}, 255))`,
+              '    for jogador, personagem in personagens.items():',
+              '        draw_circle_v(personagem, 14, CORES[jogador])',
+            ]),
         `    draw_text(${quotePy(scene.title)}, 12, 10, 20, RAYWHITE)`,
         `    draw_text(${local.hud.python}, 12, 36, 18, RAYWHITE)`,
         `    draw_text(${quotePy(scene.help)}, 12, 452, 16, RAYWHITE)`,
