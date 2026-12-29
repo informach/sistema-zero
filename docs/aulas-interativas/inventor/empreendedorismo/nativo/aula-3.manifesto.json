@@ -1,0 +1,228 @@
+{
+  "version": 5,
+  "courseSlug": "empreendedorismo-inventor",
+  "lessonSlug": "empreendedorismo-inventor-aula-3",
+  "title": "Lanche sem surpresas",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Lanche sem surpresas. Testar uma combinação de recursos. Mostre o bloco Faça você. Decida o que vai dentro da lancheira e como ela deve funcionar por fora. Mostre uma escolha na Oficina de Ideias e como usar a resposta do teste para decidir o que mudar."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Oficina de Ideias",
+        "instructions": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "hints": [
+                  "Decida o que vai dentro da lancheira e como ela deve funcionar por fora."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-iv-s3-1",
+                  "band": "inventor",
+                  "title": "Lanche sem surpresas",
+                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "help": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Lanche sem surpresas",
+                      "app": "Oficina de Ideias",
+                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "tip": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 1,
+                    "scenario": 3
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-iv-s3-1",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "0,1"]],
+                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outro pedido",
+              "rever": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "hints": [
+                  "Decida o que vai dentro da lancheira e como ela deve funcionar por fora."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-iv-s3-2",
+                  "band": "inventor",
+                  "title": "Lanche sem surpresas",
+                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "help": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Lanche sem surpresas",
+                      "app": "Oficina de Ideias",
+                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "tip": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 2,
+                    "scenario": 3
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-iv-s3-2",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "1,0"]],
+                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "hints": [
+                  "Decida o que vai dentro da lancheira e como ela deve funcionar por fora."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-iv-s3-3",
+                  "band": "inventor",
+                  "title": "Lanche sem surpresas",
+                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "help": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Lanche sem surpresas",
+                      "app": "Oficina de Ideias",
+                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "tip": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 3,
+                    "scenario": 3
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-iv-s3-3",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "2,2"]],
+                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Oficina de Ideias",
+      "objective": "Testar uma combinação de recursos.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

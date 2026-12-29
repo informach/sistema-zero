@@ -361,7 +361,12 @@ const schema = z.strictObject({
   steps: z.array(passo).min(1).max(6).optional(),
   panel: painel.optional(),
   /** Nível e rodada da prática avaliada, ambos contados a partir de 1. */
-  workshop: z.strictObject({ round: z.number().int().min(1).max(3) }).optional(),
+  workshop: z
+    .strictObject({
+      round: z.number().int().min(1).max(3),
+      scenario: z.number().int().min(1).max(18).optional(),
+    })
+    .optional(),
   typing: z
     .strictObject({
       level: z.number().int().min(1).max(4),

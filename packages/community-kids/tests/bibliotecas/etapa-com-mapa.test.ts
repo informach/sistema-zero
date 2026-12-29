@@ -146,11 +146,17 @@ test('as missões do computador seguem o número do título, em qualquer ordem q
 test('trocar o nível da Digitação preserva a trilha e não inclui outra faixa, curso ou desafio', () => {
   const items = [
     curso,
+    biblioteca('feira', ['A feirinha do Zappy', 'Um par de frutas', 'Um par diferente']),
     biblioteca('base', ['Ache a vogal', 'O eco da letra', 'Troca de tecla']),
     biblioteca('outra', ['Mãos na base', 'Folha por folha', 'Canteiros separados']),
     biblioteca('meio', ['Três batidas', 'Dois sons', 'Um toque por vez']),
     biblioteca('prova', ['Desafio final']),
   ]
+  expect(
+    niveisDaEtapa({ id: 't', items }, { faixa: 'faisca', materia: 'empreendedorismo' })?.map(
+      ({ id, href }) => [id, href],
+    ),
+  ).toEqual([['basico', '/trilhas/t/biblioteca/feira']])
   expect(
     niveisDaEtapa({ id: 't', items }, { faixa: 'faisca', materia: 'digitacao' })?.map(
       ({ id, href }) => [id, href],

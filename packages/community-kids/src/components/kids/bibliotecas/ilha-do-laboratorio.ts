@@ -44,6 +44,13 @@ interface Ilha {
 
 /** A ilha que o computador das atividades põe no mapa de cada matéria. */
 export const ILHA_DO_LABORATORIO: Readonly<Record<Materia, Ilha>> = {
+  empreendedorismo: {
+    nome: 'Oficina de Ideias',
+    marco: 'feira',
+    icones: [ShoppingBasket, Coins, ChartLine],
+    daFaisca: [Apple, ShoppingBasket, Coins],
+    treina: ['Identificar um pedido', 'Testar uma solução', 'Conferir o resultado'],
+  },
   digitacao: {
     nome: 'No teclado',
     marco: 'cabine',

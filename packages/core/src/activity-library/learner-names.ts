@@ -344,6 +344,52 @@ const OFICINA: Record<string, Nome> = {
 for (const [faixa, nome] of Object.entries(OFICINA))
   por(`empreendedorismo-${faixa}-basico`, nome, 'Oficina de Ideias')
 
+const EMPREENDEDORISMO: Record<string, Tres> = {
+  faisca: [
+    ['Festa das frutas', 'Conte três frutas e confira o que o cliente pediu.'],
+    ['Cestas de presente', 'Descubra qual fruta aparece duas vezes e complete a cesta.'],
+    ['A feira do bairro', 'Atenda três clientes e confira cada cesta antes de entregar.'],
+  ],
+  explorador: [
+    ['O preço da cesta', 'Some os preços de três frutas e use o valor combinado.'],
+    ['Clientes diferentes', 'Respeite o gosto de cada pessoa e o limite de moedas.'],
+    ['A última encomenda', 'Prepare três cestas com pedidos e orçamentos diferentes.'],
+  ],
+  construtor: [
+    ['O custo do suco', 'Ajuste a produção à procura e pague os ingredientes.'],
+    ['Limonada sem sobras', 'Mude o preço para alcançar a meta de vendas com lucro.'],
+    ['O festival de limonada', 'Planeje três vendas com custos e públicos diferentes.'],
+  ],
+  inventor: [
+    ['Ideias para a escola', 'Crie soluções acessíveis e teste como funcionam.'],
+    ['Testes com a comunidade', 'Ouça as pessoas e melhore um serviço de cada vez.'],
+    ['Um quiosque para todos', 'Adapte o atendimento e a entrega às necessidades de três pessoas.'],
+  ],
+  arquiteto: [
+    ['Da compra à entrega', 'Combine o prazo do fornecedor com o ritmo da equipe.'],
+    ['Produção sob medida', 'Atenda lotes diferentes preservando a margem de cada encomenda.'],
+    ['A gráfica do bairro', 'Entregue três lotes no prazo e garanta o lucro de cada contrato.'],
+  ],
+  visionario: [
+    ['O público do evento', 'Compare a demanda a diferentes preços e calcule os custos.'],
+    ['Impacto sem desperdício', 'Decida quando a divulgação compensa e evite capacidade ociosa.'],
+    [
+      'O circuito sustentável',
+      'Substitua descartáveis em três eventos e mantenha a operação viável.',
+    ],
+  ],
+  realizador: [
+    ['Caixa antes da entrega', 'Negocie um adiantamento que cubra o início do trabalho.'],
+    ['Contratos com margem', 'Ajuste preço e entrada aos limites de cada cliente.'],
+    ['A carteira de clientes', 'Feche três propostas com lucro sem ficar sem caixa.'],
+  ],
+}
+for (const [faixa, [meio, fim, desafio]] of Object.entries(EMPREENDEDORISMO)) {
+  por(`empreendedorismo-${faixa}-intermediario`, meio, 'Oficina de Ideias · 2 de 3')
+  por(`empreendedorismo-${faixa}-avancado`, fim, 'Oficina de Ideias · 3 de 3')
+  por(`empreendedorismo-${faixa}-desafio-final`, desafio, 'Oficina de Ideias · desafio final')
+}
+
 const DIGITACAO: Record<string, Tres> = {
   faisca: [
     ['O som das vogais', 'Ache a tecla igual e ouça o Zappy.'],
@@ -499,7 +545,7 @@ export function relatedLibraryScope(slug: string) {
   if (!familia || !faixa) return null
   const revisao = materia === 'educacao-financeira'
   const prova =
-    materia === 'digitacao'
+    materia === 'digitacao' || materia === 'empreendedorismo'
       ? { slug: `${familia}-desafio-final` }
       : materia === 'computacao'
         ? { slug: `${familia}-simulado-final` }

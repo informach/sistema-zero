@@ -15,7 +15,7 @@ import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useS
 import { adiantar, lerAcervo, lerMapa } from '@/components/kids/bibliotecas/adiantado'
 import { verificarAvaliacoes } from '@/components/kids/bibliotecas/avaliacoes'
 import { BibliotecaSemMapa } from '@/components/kids/bibliotecas/biblioteca-sem-mapa'
-import { ordemDaDigitacao } from '@/components/kids/bibliotecas/catalogo-digitacao'
+import { ordemDaPratica } from '@/components/kids/bibliotecas/catalogo-praticas'
 import {
   consumirDocumento,
   type MapaInicial,
@@ -24,7 +24,7 @@ import type { DesenhoDaEtapa } from '@/components/kids/bibliotecas/etapa-com-map
 import { separarLaboratorios } from '@/components/kids/bibliotecas/etapa-com-mapa'
 import { Laboratorios } from '@/components/kids/bibliotecas/ilha-do-laboratorio'
 import type { PropsDoMapaDasBibliotecas } from '@/components/kids/bibliotecas/mapa-das-bibliotecas'
-import { MapaDasMissoes, MapaDigitacao } from '@/components/kids/bibliotecas/mapa-das-missoes'
+import { MapaDaPratica, MapaDasMissoes } from '@/components/kids/bibliotecas/mapa-das-missoes'
 import { prepararMapa } from '@/components/kids/bibliotecas/preparar-mapa'
 import { ordemDosJogos } from '@/components/kids/computacao/catalogo'
 import { financeLibrary, financeSize } from '@/components/kids/construtor/financeira-progress'
@@ -170,7 +170,7 @@ export function LibraryActivities({
   )
   // Os mapas especializados só abrem quando o catálogo completo corresponde ao roteiro.
   const trilha = useMemo(() => (items ? faiscaTrilhaDaBiblioteca(items) : null), [items])
-  const digitacao = useMemo(() => (all ? ordemDaDigitacao(all) : null), [all])
+  const pratica = useMemo(() => (all ? ordemDaPratica(all) : null), [all])
   const computacao = useMemo(() => (items ? ordemDosJogos(items) : null), [items])
   const vila = items && vilaTier(items)
   const construtor = items && possibleConstructorLibrary(items)
@@ -191,11 +191,11 @@ export function LibraryActivities({
   }, [pending, catalog])
   if (desenho?.materia === 'computacao' && !catalog.page && !catalog.error)
     return <MapaComputacao espera />
-  if (digitacao && !catalog.page?.hasMore)
+  if (pratica && !catalog.page?.hasMore)
     return map(
-      <MapaDigitacao
+      <MapaDaPratica
         {...daBiblioteca}
-        {...digitacao}
+        {...pratica}
         origem={origem}
         niveisDaTrilha={niveisDaTrilha}
       />,

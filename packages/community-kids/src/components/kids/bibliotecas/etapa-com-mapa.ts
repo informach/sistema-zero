@@ -23,7 +23,7 @@ import {
   faiscaTrilhaDasParadas,
 } from '@/lib/faisca-biblioteca'
 import { faixaDaMatematica, nivelDaMatematica } from '../construtor/matematica/nomes'
-import { ordemDaDigitacao } from './catalogo-digitacao'
+import { ordemDaPratica } from './catalogo-praticas'
 import { MATERIAS, NOME_DO_NIVEL } from './dados'
 import type { PropsDoMapaDasBibliotecas } from './mapa-das-bibliotecas'
 import type { NivelDoMapa } from './mapas'
@@ -97,15 +97,15 @@ function desenhoDeComputacao(paradas: readonly ComTitulo[]) {
 export function desenhoDoDocumento(pagina?: { items: readonly ComTitulo[]; hasMore: boolean }) {
   if (!pagina || pagina.hasMore) return
   return (
-    ordemDaDigitacao(pagina.items)?.desenho ??
+    ordemDaPratica(pagina.items)?.desenho ??
     desenhoDeComputacao(separarLaboratorios(pagina.items).paradas)
   )
 }
 
 /** Identificar só a ilustração. A abertura ainda depende da consulta atual ao acervo e à licença. */
 export function mapaDaEtapa(atividades: readonly Atividade[]): { desenho: DesenhoDaEtapa } | null {
-  const digitacao = ordemDaDigitacao(atividades)
-  if (digitacao) return { desenho: digitacao.desenho }
+  const pratica = ordemDaPratica(atividades)
+  if (pratica) return { desenho: pratica.desenho }
   atividades = separarLaboratorios(atividades).paradas
   const computacao = desenhoDeComputacao(atividades)
   if (computacao) return { desenho: computacao }
@@ -151,16 +151,16 @@ export function niveisDaEtapa(
   trilha: { id: string; items: readonly LearnerTrackItemView[] },
   { materia, faixa }: Pick<DesenhoDaEtapa, 'materia' | 'faixa'>,
 ) {
-  if (materia !== 'digitacao' && materia !== 'computacao') return
+  if (materia !== 'digitacao' && materia !== 'empreendedorismo' && materia !== 'computacao') return
   // A trilha já trouxe o catálogo visível. Não consultar e auditar as mesmas
   // bibliotecas outra vez só para montar links. Cada destino valida o acesso.
   return trilha.items.flatMap(({ library }) => {
     if (!library) return []
     const desenho =
-      materia === 'digitacao'
-        ? ordemDaDigitacao(library.activities)?.desenho
+      materia !== 'computacao'
+        ? ordemDaPratica(library.activities)?.desenho
         : desenhoDeComputacao(separarLaboratorios(library.activities).paradas)
-    if (!desenho || desenho.faixa !== faixa) return []
+    if (!desenho || desenho.faixa !== faixa || desenho.materia !== materia) return []
     const id = desenho.nivel
     return [{ id, nome: NOME_DO_NIVEL[id], href: libraryStepHref(trilha.id, library.libraryId) }]
   })
@@ -175,14 +175,14 @@ export function provaDaEtapa(
   const prova = depois.find((item) => item.library?.activities.length === 1)?.library
   const [unica] = prova?.activities ?? []
   if (!prova || !unica) return null
+  const pratica = etapa.library && ordemDaPratica(etapa.library.activities)
   const financas = etapa.library && financeira(etapa.library.activities)
   return {
-    nome:
-      etapa.library && ordemDaDigitacao(etapa.library.activities)
-        ? MATERIAS.digitacao.final
-        : financas
-          ? MATERIAS.financas.final
-          : MATERIAS.matematica.final,
+    nome: pratica
+      ? MATERIAS[pratica.desenho.materia].final
+      : financas
+        ? MATERIAS.financas.final
+        : MATERIAS.matematica.final,
     href: libraryActivityHref(trilha.id, prova.libraryId, unica),
     feito: prova.done >= prova.total,
   }

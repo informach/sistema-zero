@@ -173,7 +173,7 @@ function acoesDe(c: SimConfig, s: Machine) {
       if (
         !tem('Oficina de Ideias') ||
         !c.workshop ||
-        !resolveuOficina(c.band, c.workshop.round - 1, valor)
+        !resolveuOficina(c.band, c.workshop.round - 1, valor, c.workshop.scenario)
       )
         return FORA
       v.oficina = 'sim'
