@@ -59,7 +59,19 @@ await runKidsComponentBrowser(
         const ficha = page.getByRole('dialog', { name: 'Para o adulto' })
         await ficha.waitFor()
         assert.equal(await ficha.locator('.kz-linhas-do-adulto > li').count(), 4, onde)
-        assert.ok(await ficha.locator('.kz-janela__rosto').isVisible(), onde)
+        const rosto = ficha.locator('.kz-janela__rosto')
+        await rosto.waitFor({ state: 'visible' })
+        const imagem = await rosto.evaluate(async (el) => {
+          const antes = el.getBoundingClientRect()
+          await el.decode()
+          const depois = el.getBoundingClientRect()
+          return {
+            carregou: el.naturalWidth > 0 && el.naturalHeight > 0,
+            estavel: antes.width === depois.width && antes.height === depois.height,
+          }
+        })
+        assert.ok(imagem.carregou && imagem.estavel, onde)
+        assert.ok(await rosto.isVisible(), onde)
         const largura = await ficha.evaluate((el) => {
           const r = el.getBoundingClientRect()
           return {
