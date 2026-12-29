@@ -7,6 +7,7 @@ describe('isFocusRoutePath', () => {
     expect(isFocusRoutePath('/cursos/corre-dino/aulas/abc123')).toBe(true)
     expect(isFocusRoutePath('/estudio')).toBe(true)
     expect(isFocusRoutePath('/molda')).toBe(true)
+    expect(isFocusRoutePath('/sonora')).toBe(true)
     expect(isFocusRoutePath('/meu-avatar')).toBe(true)
     expect(isFocusRoutePath('/quarto')).toBe(true)
   })

@@ -1,6 +1,7 @@
 'use client'
 import { SONORA } from '@sistemazero/core/activity-games/sonora'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useFocusMode } from '../creator/focus-mode'
 import './editor.css'
 import {
   BarraDoEditor,
@@ -935,6 +936,13 @@ export function Editor({ band: b, perfil, missao, onArranjo, bloqueado }) {
     flash = useRef(),
     atual = useRef(p)
   const [galeria, gal] = useState(!missao)
+  const { setWorkspaceActive } = useFocusMode()
+  const livre = !missao
+  useLayoutEffect(() => {
+    if (!livre || galeria) return
+    setWorkspaceActive(true)
+    return () => setWorkspaceActive(false)
+  }, [livre, galeria, setWorkspaceActive])
   const play = useControleDeTempo(audio, p, repetir, (i) => {
     setParte(Math.floor(i / 16))
     pag(Math.floor((i % 16) / 8))

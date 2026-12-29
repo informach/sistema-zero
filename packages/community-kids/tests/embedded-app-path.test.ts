@@ -7,6 +7,7 @@ describe('isEmbeddedAppPath', () => {
     expect(isEmbeddedAppPath('/pensa')).toBe(true)
     expect(isEmbeddedAppPath('/pinta')).toBe(true)
     expect(isEmbeddedAppPath('/molda')).toBe(true)
+    expect(isEmbeddedAppPath('/sonora')).toBe(true)
     // O configurador de avatar entrou em 19/09/2026, ao sair da tela cheia solta.
     expect(isEmbeddedAppPath('/meu-avatar')).toBe(true)
   })
@@ -20,6 +21,7 @@ describe('isEmbeddedAppPath', () => {
     // Um `startsWith` cru diria `true` aqui — o segmento tem que ser inteiro.
     expect(isEmbeddedAppPath('/estudiozinho')).toBe(false)
     expect(isEmbeddedAppPath('/pintassilgo')).toBe(false)
+    expect(isEmbeddedAppPath('/sonoramente')).toBe(false)
   })
 
   test('recusa as demais rotas do app', () => {
@@ -44,6 +46,7 @@ describe('isEmbeddedAppPath', () => {
       '/pensa',
       '/pinta',
       '/molda',
+      '/sonora',
       '/meu-avatar',
     ])
   })
