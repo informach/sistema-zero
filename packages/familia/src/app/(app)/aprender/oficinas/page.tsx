@@ -18,7 +18,7 @@ export default async function WorkshopsPage() {
       <CabecalhoAprender
         atual="oficinas"
         titulo="Oficinas ao vivo"
-        lead="Os encontros em que você tem vaga. Câmera e microfone só são pedidos dentro da sala."
+        lead="Confira seus encontros, entre na sala ou veja as gravações disponíveis. Só pedimos acesso à câmera e ao microfone dentro da sala."
         temCrianca={temCrianca}
       />
       <PageBody>
