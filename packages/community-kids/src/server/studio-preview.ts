@@ -56,7 +56,7 @@ export function studioGalleryOptions(
   const team = tools.catalog === 'all' && isPrivilegedRole(role)
   const preview = team && process.env.RAILWAY_ENVIRONMENT_NAME === 'staging'
   return {
-    previewWorld3D: preview,
+    teamPreview: preview,
     showExamples: team,
     multiplayerLab: team,
     showPythonCreation: preview || canShowPythonCreation(undefined, blocks),

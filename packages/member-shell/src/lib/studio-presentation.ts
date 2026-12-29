@@ -34,3 +34,18 @@ export function studioPresentationForTier(
     ...(projectRequiredExtensionIds ? { projectRequiredExtensionIds } : {}),
   })
 }
+
+/**
+ * A prévia individual não tem uma sala para atender a mp.*. Na homologação da equipe,
+ * um jogo Multiplayer começa pelas quatro telas. O botão de execução manual continua disponível.
+ */
+export function autoRunInStudio(
+  teamPreview: boolean,
+  project: { programmingLanguage?: string; installedExtensions?: readonly { id: string }[] },
+) {
+  return !(
+    teamPreview &&
+    project.programmingLanguage !== 'python' &&
+    project.installedExtensions?.some(({ id }) => id === 'multiplayer')
+  )
+}
