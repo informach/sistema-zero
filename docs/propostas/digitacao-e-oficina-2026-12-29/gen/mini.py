@@ -11,5 +11,5 @@ def mini(f, tela, nome, larg=900, prop=.625):
 for f in F:
     mini(f, 'DigMeio', f'dig-{f}'); mini(f, 'OfiMeio', f'ofi-{f}')
 for t, n in (('DigMeio', 'l-dig-bib'), ('DigAula', 'l-dig-aula'), ('DigPcTreino', 'l-dig-pc'), ('OfiMeio', 'l-ofi-bib'), ('OfiAula', 'l-ofi-aula'), ('OfiPc', 'l-ofi-pc'), ('DigAulaCerto', 'l-dig-fim'), ('OfiAulaCerto', 'l-ofi-fim')):
-    mini('construtor', t, n, 1100, .665 if n.endswith('fim') else .625)
+    mini('construtor', t, n, 1100, .71 if n.endswith('fim') or n.endswith('aula') else .625)
 print('ok')

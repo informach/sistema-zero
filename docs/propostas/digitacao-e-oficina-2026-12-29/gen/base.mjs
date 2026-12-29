@@ -2,6 +2,7 @@
     Os três lugares usam o MESMO miolo: biblioteca = bib(), aula = naAula(), Meu Computador = noPc(). */
 import { readFileSync } from 'node:fs'
 import * as PC from '../../computador-das-atividades-2026-12-28/gen/pc.mjs'
+import { peDaAula } from '../../padrao-plataforma-2026-12-24/gen/aula.mjs'
 export * from '../../computador-das-atividades-2026-12-28/gen/pc.mjs'
 const { T, J, K, V, cel, alto, desde, ate, ic, zap, estrelas, seguir, confirmar, denovo, outro, APP } = PC
 const ler = (n) => JSON.parse(readFileSync(new URL(n, import.meta.url), 'utf8')), MAIS = ler('icones-mais.json')
@@ -34,15 +35,29 @@ const juntinho = (f, h) => `<div style="display:grid;grid-auto-flow:column;grid-
 /** b = { t título, m 'dig'|'ofi', nv, fala, st, est, k, x miolo(w), auto, prox, des } */
 export const bib = (f, w, b) => J.junto(T.umOuvir(T.pagina(f, 'Aprender', w, J.barra(f, { t: b.t, m: b.m, nv: b.nv ?? 'Básico', et: 1 }, w, { est: b.est ?? 0, k: b.k ?? 1, dir: w > 900 ? outro(ate(f, 'explorador') ? 'Ver como' : 'Ver exemplo', 'eye') : '' }) + J.corpo(w, T.fala(f, dito(b.fala), { p: b.pose ?? POSE[b.st] ?? 'speaking', bg: BG[b.st] ?? '', r: desde(f, 'arquiteto') ? T.ouvir(1) : '', largo: 1 }) + b.x(w)) + (b.pe ?? pe(f, w, b.st, b)), { pad: '0', g: 0 })))
 /* ── 2. aula ── */
-/** O alto do bloco: “Faça você”, o nome e Ampliar, iguais aos de toda atividade da aula. */
-const topoBloco = (f, w, nome, i, c, cheia) => `<div class="linha" style="gap:12px;min-height:44px">${tile('hand', 'verde', 'max(34px,calc(var(--fx-ladrilho)*.8))')}<b class="d t3" style="white-space:nowrap">Faça você</b>${cel(w) ? '' : `<span class="mu" style="font-weight:900">${nome}</span>`}<span class="solto">${com(outro(cheia ? 'Diminuir' : 'Ampliar', 'circle'), cheia ? 'minimize-2' : 'maximize-2')}</span></div>`
-export const naAula = (f, w, b) => { const fim = b.st === 'certo', cheio = b.cheia
-  const x = `${topoBloco(f, w, b.nome, b.ic, b.cor, cheio)}${T.fala(f, dito(b.fala), { p: b.pose ?? POSE[b.st] ?? 'speaking', bg: BG[b.st] ?? (cheio ? '' : 'var(--sz-ground)'), r: desde(f, 'arquiteto') ? T.ouvir(1) : '', largo: 1 })}${b.x(w)}`
-  const apoio = botoes(f, 1440, b.st, { ...b, ver: 0 }), a = fim ? confirmar(b.ultimo === 0 ? 'Agora é com você' : 'Próxima parte', { i: 'arrow-right' }) : acao(f, b.st, b) || quieto(f, w)
-  const rod = cel(w) ? T.pe(`<div style="flex:1;display:grid;gap:12px">${juntinho(f, T.outro('Anterior', 'arrow-left') + apoio)}<div class="cheios" style="display:grid">${a.includes('<button') ? a : `<div style="display:grid;place-items:center;min-height:44px">${a}</div>`}</div></div>`, '', w) : T.pe((cheio ? '' : T.outro('Anterior', 'arrow-left')) + apoio, a, w)
-  /* cada bloco da aula fica no seu cartão, como `.sz-lesson-block` do Kids; ampliado, a atividade ocupa a tela e o cartão sai */
-  const miolo = cheio ? `<div style="flex:1;display:flex;flex-direction:column;gap:calc(var(--fx-vao)*.5)">${x}</div>` : `<section class="carta" aria-label="Faça você: ${b.nome}" style="flex:1;display:flex;flex-direction:column;gap:calc(var(--fx-vao)*.5);padding:${cel(w) ? '12px 10px 14px;margin:0 -8px' : `calc(var(--fx-vao)*${ate(f, 'explorador') ? .42 : .65})${ate(f, 'explorador') && w > 900 ? ';gap:calc(var(--fx-vao)*.4)' : ''}`}">${x}</section>`
-  return J.junto(T.umOuvir(cheio ? T.raiz(f, w, `<main style="flex:1;display:flex;flex-direction:column;padding:16px ${cel(w) ? 14 : 28}px 20px">${miolo}</main>${rod}`, 'display:flex;flex-direction:column') : T.aula(f, w, miolo, { topo: { aula: b.aula, k: 3, tot: 5 }, rod }))) }
+/** No celular, o botão perde só a folga dos lados, para a fileira caber. */
+const aperta = (w, h, st = '') => cel(w) ? h.replace(/class="([^"]*\bbt\b[^"]*)"( style=")?/g, (_, k, s) => `class="${k}" style="padding-inline:.6em;${st};${s ? '' : '"'}`) : h
+/** O alto do bloco, igual ao de toda atividade da aula: a tarja verde “Faça você”, o nome e Expandir (Reduzir, na tela toda). */
+const topoBloco = (f, w, nome, i, c, cheia) => `<div class="linha" style="gap:${cel(w) ? 8 : 12}px;min-height:44px"><span class="pi" style="background:var(--cor-verde);color:#fff;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap">${ix('hand', 0, 2.8)}Faça você</span>${cel(w) ? '' : `<b class="d t3">${nome}</b>`}<span class="solto">${aperta(w, com(outro(cheia ? 'Reduzir' : 'Expandir', 'circle'), cheia ? 'minimize-2' : 'maximize-2'), 'gap:.4em;font-size:var(--fx-apoio);min-height:48px')}</span></div>`
+/** Os controles da atividade moram no cartão dela, numa fileira só, no centro, como nas outras atividades da aula: a aula pode ter outros blocos, e cada um recomeça só o seu. No fim fica Fazer de novo, e o verde passa a ser o do pé da aula. */
+const controles = (f, w, b) => { const fim = b.st === 'certo', a = fim ? '' : acao(f, b.st, b) || quieto(f, w)
+  const x = fim ? refazer() : aperta(w, botoes(f, 1440, b.st, { ...b, ver: 0 }), f === 'faisca' ? 'gap:.4em' : '') + a
+  return b.cheia ? T.pe('', x, w).replace('<span class="solto linha">', '<span class="linha" style="flex:1;justify-content:center;flex-wrap:wrap;gap:calc(var(--fx-vao)*.5)">') : `<div role="group" aria-label="Botões da atividade" style="display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:${cel(w) ? '12px 10px' : 'calc(var(--fx-vao)*.5)'}">${x}</div>` }
+/** Na aula, no computador, a cena fica mais baixa: o cartão, os controles e o pé da aula cabem juntos na tela. */
+const baixinho = (f, h) => h.replace('min-height:470px', `min-height:${V(f, { faisca: 370, explorador: 390, construtor: 400 })}px`).replace('minmax(0,1.35fr)', V(f, { faisca: 'minmax(0,1fr)', construtor: 'minmax(0,1.08fr)' }))
+/** Um bloco “Faça você”: o cartão com o nome, o balão, a atividade e os controles dela. Ampliado, ocupa a tela e o cartão sai. */
+const blocoFaca = (f, w, b) => { const cheio = b.cheia
+  const x = `${topoBloco(f, w, b.nome, b.ic, b.cor, cheio)}${T.fala(f, dito(b.fala), { p: b.pose ?? POSE[b.st] ?? 'speaking', bg: BG[b.st] ?? (cheio ? '' : 'var(--sz-ground)'), r: desde(f, 'arquiteto') ? T.ouvir(1) : '', largo: 1 })}${cheio || w < 900 ? b.x(w) : baixinho(f, b.x(w))}`
+  return cheio ? `<div style="flex:1;display:flex;flex-direction:column;gap:calc(var(--fx-vao)*.5)">${x}</div>` : `<section class="carta" aria-label="Faça você: ${b.nome}" style="flex:1;display:flex;flex-direction:column;gap:calc(var(--fx-vao)*.5);padding:${cel(w) ? '12px 10px 14px;margin:0 -8px' : `calc(var(--fx-vao)*${ate(f, 'explorador') ? .42 : .65})${ate(f, 'explorador') && w > 900 ? ';gap:calc(var(--fx-vao)*.4)' : ''}`}">${x}${controles(f, w, b)}</section>` }
+/** A moldura da aula do padrão (t7-aula): a alça do menu, a alça da lista de aulas, as partes no alto e o pé. */
+const lado = (w) => cel(w) ? 16 : w < 900 ? 28 : 60
+const alcaLista = `<button type="button" aria-label="Mostrar lista de aulas" style="position:absolute;right:0;top:118px;z-index:3;display:grid;place-items:center;width:32px;height:56px;border:0;border-radius:16px 0 0 16px;background:var(--sz-surface);color:var(--sz-ink);box-shadow:0 0 0 2px var(--sz-line)">${ic('panel-right', 20)}</button>`
+/** O pé é o da aula, igual ao de toda parte: Anterior, o que falta, a ajuda e Próxima parte, que acende quando todos os blocos da parte terminam. */
+const peNaAula = (f, w, fim, n) => peDaAula({ anterior: cel(w) ? T.voltar('Parte anterior') : T.outro('Anterior', 'arrow-left'), caminho: T.faltaNoPe(f, w, { passos: ['faca'], agora: fim ? undefined : 'faca', frase: fim ? undefined : n > 1 ? 'Termine as atividades desta parte.' : 'Termine a atividade.' }), ajuda: T.ajudaNoPe(f, w), seguir: T.botao('verde', 'arrow-right', 'Próxima parte', { fim: 1, e: fim ? '' : 'desligado' }), duas: w < 900, pad: `${lado(w)}px` })
+export const naAula = (f, w, bs) => { const l = [bs].flat(), b = l[0], fim = l.every((x) => x.st === 'certo'), miolo = l.map((x) => blocoFaca(f, w, x)).join('')
+  if (b.cheia) return J.junto(T.umOuvir(T.raiz(f, w, `<main style="flex:1;display:flex;flex-direction:column;padding:16px ${cel(w) ? 14 : 28}px 20px">${miolo}</main>${controles(f, w, b)}`, 'display:flex;flex-direction:column')))
+  const topo = T.topoAula(f, { aula: b.aula, k: 3, tot: 5 }, w).replace('max-width:1180px', 'max-width:none').replace(/padding:([^;"]+?) (16|40)px/, `padding:$1 ${lado(w)}px`)
+  return J.junto(T.umOuvir(T.raiz(f, w, `${w < 900 ? '' : T.alca(f) + alcaLista}${topo}<main style="flex:1;width:100%;max-width:1180px;margin:0 auto;padding:0 ${cel(w) ? 16 : w < 900 ? 28 : 40}px ${w < 900 ? 32 : 24}px;display:flex;flex-direction:column;gap:var(--fx-vao)">${miolo}</main>${peNaAula(f, w, fim, l.length)}`, 'display:flex;flex-direction:column'))) }
 /* ── 3. Meu Computador, uso livre ── */
 export const noPc = (f, w, b) => { const c = cel(w)
   const dentro = b.solo ? b.x(w) : `${b.fala ? T.fala(f, dito(b.fala), { p: b.pose ?? POSE[b.st] ?? 'speaking', bg: BG[b.st] ?? 'var(--sz-ground)', r: desde(f, 'arquiteto') ? T.ouvir(1) : '', largo: 1 }).replaceAll('var(--fx-zappy)', c ? '56px' : 'calc(var(--fx-zappy)*.8)') : ''}${b.x(c ? 390 : w)}`

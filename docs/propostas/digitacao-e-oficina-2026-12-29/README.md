@@ -1,6 +1,6 @@
 # Digitação e Oficina de Ideias nas sete faixas, proposta (29/12/2026)
 
-Canvas: https://claude.ai/artifact/SapaNXj3eqfq5xy4DNP2Y7 (300 pranchas, 8 páginas). Só proposta: nada do app mudou, e nada
+Canvas: https://claude.ai/artifact/SapaNXj3eqfq5xy4DNP2Y7 (314 pranchas, 8 páginas). Só proposta: nada do app mudou, e nada
 entra no app antes do sim dela.
 
 O que ela pediu: os dois programas com o design system e a identidade da plataforma, com boa experiência, em todas as faixas e
@@ -19,10 +19,16 @@ nos três lugares: dentro do Meu Computador, no bloco da aula e na biblioteca. E
 ## O que vale na implementação
 
 - **Uma atividade só nos três lugares** (`packages/ui/src/kids/computador/programa.tsx`): o que muda é o que está em volta. O
-  pedido fica no balão do Zappy, com um Ouvir. O pé tem Dica e Recomeçar (e Desfazer na Oficina, do Construtor em diante) de um
+  pedido fica no balão do Zappy, com um Ouvir. Embaixo da atividade ficam Dica e Recomeçar (e Desfazer na Oficina, do Construtor em diante) de um
   lado e uma ação principal do outro. O retorno aparece no balão.
 - **Na aula, a atividade fica dentro do cartão do bloco** (`.sz-lesson-block`), como o Estúdio e as outras: uma aula pode ter vários
-  blocos. Só no Ampliar ela ocupa a tela toda, sem cartão.
+  blocos. Só no Expandir ela ocupa a tela toda, sem cartão.
+- **Na aula, os controles também ficam no cartão:** Dica, Recomeçar (Fazer de novo no fim), Desfazer e Conferir são da atividade.
+  O pé da aula tem só o que é da aula, nas sete faixas: Anterior, o que falta, a ajuda e Próxima parte, que acende quando todos os
+  blocos da parte terminam. No app, `MissaoNaAula` (`member-shell/src/components/simulador/na-aula.tsx`) leva esses botões para o
+  pé da aula com `createPortal`: é isso que sai, e vale para todo programa do computador.
+- **Nada muda no padrão da aula** (`faixas-no-padrao-2026-12-24`, `gen/t7-aula.mjs`): o alto com as partes, as duas alças, a tarja verde
+  "Faça você", Expandir e Reduzir, os botões da atividade numa fileira só, no centro, e o pé são os de sempre.
 - **O fim, como em `faisca-game-lesson.tsx`:** o que a pessoa fez fica na tela, Recomeçar vira Fazer de novo e o próximo passo
   acende (Próxima rodada, Próxima frase ou Próxima parte). Saem a janela "Rodada completa!" e o "Concluir rodada".
 - **Digitação:** não tem Conferir, porque a última letra certa termina a rodada. Amarelo é a tecla da vez. O ritmo para sozinho
