@@ -335,6 +335,31 @@ await runKidsComponentBrowser(
                 )
               }
             }
+            if (nome === 'Inicio' && !['faisca', 'explorador'].includes(faixa)) {
+              const titulos = page.locator(
+                '[aria-labelledby="inicio-lancamentos"] .kz-cartaz__texto > .kz-nome:visible',
+              )
+              const medidas = await titulos.evaluateAll((lista) =>
+                lista.map((titulo) => {
+                  const coluna = titulo.parentElement
+                  const cartao = titulo.closest('.kz-cartaz')
+                  return {
+                    largura: titulo.getBoundingClientRect().width,
+                    disponivel: coluna.getBoundingClientRect().width,
+                    intervalo: parseFloat(getComputedStyle(coluna).rowGap),
+                    corpo: parseFloat(getComputedStyle(coluna).fontSize),
+                    vao: getComputedStyle(cartao).rowGap,
+                    borda: getComputedStyle(cartao).paddingTop,
+                  }
+                }),
+              )
+              assert.ok(medidas.length > 0)
+              for (const item of medidas) {
+                assert.equal(item.largura, item.disponivel)
+                assert.equal(item.intervalo, item.corpo / 2)
+                assert.equal(item.vao, item.borda)
+              }
+            }
             if (nome === 'Inicio' && faixa === 'explorador' && largura === 1440) {
               const capa = page.locator('.kz-destaque[data-lugar="inicio"]')
               const selo = await capa.locator('.kz-destaque__placas .kz-selo').first().boundingBox()
