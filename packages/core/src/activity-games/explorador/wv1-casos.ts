@@ -204,8 +204,7 @@ export const CASOS_WV1: CasosDoVisionario = {
           'Isso! Metade de 36 é 18. Um terço de 18 é 6. Sobram 12: um terço da barra, porque 2/3 de 1/2 é 1/3.',
       },
       prever: {
-        pergunta:
-          'Da barra inteira, use metade e depois um terço do que restou. Que fração do inteiro sobra?',
+        pergunta: 'Que fração da barra vai sobrar no fim?',
         opcoes: ['Um sexto', 'Um terço', 'Metade'],
         certo: 1,
       },
@@ -365,8 +364,7 @@ export const CASOS_WV1: CasosDoVisionario = {
         explanation: 'Isso! 47 = 3 × 15 + 2. Sobra 2: o 2º do bloco é a estrela.',
       },
       prever: {
-        pergunta:
-          'O padrão repete três símbolos, sempre na mesma ordem. A posição 47 cai no começo, no meio ou no fim de um bloco?',
+        pergunta: 'A posição 47 cai no começo, no meio ou no fim de um bloco?',
         opcoes: ['Começo', 'Meio', 'Fim'],
         certo: 1,
       },
@@ -508,7 +506,7 @@ export const CASOS_WV1: CasosDoVisionario = {
       },
       prever: {
         pergunta:
-          'O segmento mede menos de 6 cm no mapa. Na escala 1 : 7500, representa mais ou menos que meio quilômetro na rua?',
+          'Na escala 1 : 7500, o segmento do mapa dá mais ou menos que meio quilômetro na rua?',
         opcoes: ['Mais de meio km', 'Menos de meio km'],
         certo: 1,
       },

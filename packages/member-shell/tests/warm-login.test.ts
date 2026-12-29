@@ -113,3 +113,53 @@ test('falhas do carregador e do JWKS não bloqueiam a saúde nem disparam tentat
   await warm()
   expect(n).toBe(2)
 })
+
+test('as chaves rápidas entram antes do trabalho síncrono de carregar as páginas', async () => {
+  const order: string[] = []
+  const keys = Promise.withResolvers<void>()
+  const warm = createLoginWarmup(
+    'familia',
+    staging('3007'),
+    async () => {
+      order.push('login')
+      return new Response('login')
+    },
+    async () => {
+      order.push('paginas')
+    },
+    async () => {
+      await keys.promise
+      order.push('chaves')
+    },
+  )
+  if (!warm) throw new Error('Esperada a sonda')
+  const pending = warm()
+  await Bun.sleep(5)
+  expect(order).toEqual([])
+  keys.resolve()
+  await pending
+  expect(order).toEqual(['chaves', 'login', 'paginas'])
+})
+
+test('uma consulta lenta de chaves não segura as páginas nem repete a consulta', async () => {
+  const keys = Promise.withResolvers<void>()
+  const pages = Promise.withResolvers<void>()
+  let calls = 0
+  const warm = createLoginWarmup(
+    'kids',
+    staging('3007'),
+    async () => new Response('login'),
+    async () => pages.resolve(),
+    async () => {
+      calls++
+      await keys.promise
+    },
+  )
+  if (!warm) throw new Error('Esperada a sonda')
+  const pending = warm()
+  await pages.promise
+  keys.resolve()
+  await pending
+  await warm()
+  expect(calls).toBe(1)
+}, 2000)

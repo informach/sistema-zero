@@ -41,7 +41,7 @@ const OK_20 = 'Isso! 4 casos com a mesma chance; só coroa-coroa fica sem cara: 
 const FIM_20 = 'Isso! A soma 7 ocupa 6 das 36 casas: 6/36 = 1/6.'
 const V20_M1: PassoVis = {
   prever: {
-    perg: 'Lançando duas moedas justas de forma independente, a chance de sair pelo menos uma cara passa de 1/2?',
+    perg: 'Ao menos uma cara em 2 moedas: a chance passa de 1/2?',
     ops: ['Passa', 'Não passa'],
     certo: 0,
   },

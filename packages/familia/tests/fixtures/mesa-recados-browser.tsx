@@ -16,6 +16,7 @@ import {
   CRIANCAS,
   conversaDaCrianca,
   conversaDoTheo,
+  estudoDoAdulto,
   FAROL,
   leituraDosRecados,
   NOITE,
@@ -59,7 +60,22 @@ const user = {
   avatarUrl: null,
 } as never
 
+const soAdulto = ['vivi', 'helena', 'sem-crianca', 'primeira'].includes(variacao ?? '')
 function leitura(): RecadosLeitura {
+  if (variacao === 'primeira')
+    return leituraDosRecados({
+      criancas: [],
+      itens: [],
+      novos: 0,
+      cursor: { adulto: null, criancas: {} },
+    })
+  if (variacao === 'vivi' || variacao === 'helena')
+    return leituraDosRecados({
+      criancas: [],
+      itens: [{ kind: 'adulto', thread: estudoDoAdulto(variacao === 'vivi').thread }],
+      cursor: { adulto: null, criancas: {} },
+    })
+
   if (variacao === 'vazio')
     return leituraDosRecados({ itens: [], novos: 0, cursor: { adulto: null, criancas: {} } })
   if (variacao === 'sem-crianca')
@@ -139,8 +155,8 @@ function Fixture() {
           <CommunityFrame
             user={user}
             banner={null}
-            temCrianca={variacao !== 'sem-crianca'}
-            criancas={variacao === 'sem-crianca' ? [] : CRIANCAS}
+            temCrianca={!soAdulto}
+            criancas={soAdulto ? [] : CRIANCAS}
             nickname="Lua Criadora"
           >
             <RecadosView leitura={leitura()} voce="M" viewerId={CONTA}>

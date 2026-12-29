@@ -23,8 +23,7 @@ import { type MudaRea, momentoDe, type PassoRea, realizador, temaRealizador } fr
  *   e a festa.
  * - R34: o M1 é a Parte 5 do vídeo, 300 → 360 → 270 (a R20 usa 200), com as falas e os erros
  *   ajustados a 300 (30, 20, 75 e 285).
- * - R25 M2: a diferença é zero. A revisão pede para conferir as barras iguais.
- * - R11, R20, R22, R23, R28, R29, R31, R32, R33 e R35: brinquedo, números e falas sem mudança.
+ * - R11, R20, R22, R23, R25, R28, R29, R31, R32, R33 e R35: brinquedo, números e falas sem mudança.
  *   Na R23 e na R32, como na base, o M1 já é a verificação do Realizador.
  */
 
@@ -1353,9 +1352,7 @@ export const RR2_AULAS: AulasFaiscaDoGrupo = {
   // R23 · Pares, ímpares e impossibilidades (base A08; o M1 já é a verificação)
   23: par(23, AULAS_ARQUITETO_BASE, 8, [R23_M1, R23_M2]),
   // R25 · Transformar relações em equações (base A09)
-  25: par(25, AULAS_ARQUITETO_BASE, 9, [R25_M1, R25_M2], {
-    m2: { rever: 'No vídeo: confira as duas condições, a soma e a diferença.' },
-  }),
+  25: par(25, AULAS_ARQUITETO_BASE, 9, [R25_M1, R25_M2]),
   // R27 · Pontos e movimentos no plano (base A14; o M1 é B = (18, 24))
   27: par(27, AULAS_ARQUITETO_BASE, 14, [R27_M1, R27_M2], { m1: R27_MUDA_M1, m2: R27_MUDA_M2 }),
   // R28 · Relações geométricas que explicam a figura (base V14)

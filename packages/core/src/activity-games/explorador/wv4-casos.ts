@@ -47,8 +47,7 @@ const V16_M1 = {
     explanation: 'Isso! O outro lado é 35: 35 × 35 = 1225 = 1369 − 144.',
   },
   prever: {
-    pergunta:
-      'Um retângulo tem um lado de 12 e diagonal de 37. O outro lado mede mais ou menos que 37 − 12 = 25?',
+    pergunta: 'O outro lado vai dar mais ou menos que 37 − 12 = 25?',
     opcoes: ['Mais que 25', 'Exatamente 25', 'Menos que 25'],
     certo: 0,
   },
@@ -177,8 +176,7 @@ const V17_M1 = {
     explanation: 'Isso! AB = 45. A reta é mais curta que os 63 pela malha.',
   },
   prever: {
-    pergunta:
-      'De A = (0, 0) a B = (36, 27), a distância em linha reta fica mais perto de 63 ou de 36?',
+    pergunta: 'A reta AB fica mais perto de 36 + 27 = 63 ou de 36, o maior lado?',
     opcoes: ['Mais perto de 63', 'Mais perto de 36'],
     certo: 1,
   },
@@ -312,7 +310,7 @@ const V18_M1 = {
   },
   prever: {
     pergunta:
-      'Uma pirâmide tem base de 63 unidades de área e altura 2. Seu volume é maior ou menor que uma camada de 63 cubinhos unitários?',
+      'Uma camada do prisma tem 63 cubinhos. A pirâmide vai ter mais ou menos que uma camada?',
     opcoes: ['Mais que uma camada', 'Menos que uma camada', 'Exatamente uma camada'],
     certo: 1,
   },
@@ -446,8 +444,7 @@ const V19_M1 = {
     explanation: 'Isso! sen θ = 32/40 = 4/5.',
   },
   prever: {
-    pergunta:
-      'Num triângulo retângulo de catetos 32 e 24, o seno do ângulo oposto ao lado de 32 fica mais perto de 1/2 ou de 1?',
+    pergunta: 'O seno de θ, o ângulo oposto ao 32, fica mais perto de 1/2 ou de 1?',
     opcoes: ['Mais perto de 1/2', 'Mais perto de 1'],
     certo: 1,
   },

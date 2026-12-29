@@ -50,8 +50,7 @@ export const CASOS_WV7: CasosDoVisionario = {
           'Isso! 33 + 14 + 25 = 72 usam pelo menos um. Com gente nos dois, nenhum = turma − 72: turma − A − B só vale com o meio vazio.',
       },
       prever: {
-        pergunta:
-          'Dos inscritos, 47 usam A, 39 usam B e 14 usam ambos. Quem usa pelo menos um totaliza 47 + 39?',
+        pergunta: 'Quem usa pelo menos um: o total é 47 + 39?',
         opcoes: ['É 47 + 39', 'É menos'],
         certo: 1,
       },
@@ -205,8 +204,7 @@ export const CASOS_WV7: CasosDoVisionario = {
           'Isso! Inteiro 24, reduzido 15: 2 × 24 + 15 = 63 e 24 + 15 = 39. Só esse par está nas duas retas ao mesmo tempo.',
       },
       prever: {
-        pergunta:
-          'Dois inteiros e um reduzido custam 63. Um inteiro e um reduzido custam 39. O inteiro custa mais que 21?',
+        pergunta: 'Se os três custassem igual, seriam 21 cada. O inteiro custa mais que 21?',
         opcoes: ['Mais que 21', '21 ou menos'],
         certo: 0,
       },
@@ -280,8 +278,7 @@ export const CASOS_WV7: CasosDoVisionario = {
           'Isso! Inteiro 27, reduzido 19: 2 × 27 + 19 = 73 e 27 + 19 = 46. As duas retas não são paralelas e se cruzam num ponto só.',
       },
       prever: {
-        pergunta:
-          'Dois inteiros e um reduzido custam 73. Um inteiro e um reduzido custam 46. O reduzido custa menos que 23?',
+        pergunta: 'Agora 73 e 46. O reduzido custa menos que a metade de 46?',
         opcoes: ['Menos que 23', '23 ou mais'],
         certo: 0,
       },
@@ -371,8 +368,7 @@ export const CASOS_WV7: CasosDoVisionario = {
           'Isso! (39 − 14) × 3 = 75, e 75 ÷ 3 + 14 = 39. Como ÷ e + não trocam de lugar, desfazer começa pelo último passo.',
       },
       prever: {
-        pergunta:
-          'A máquina divide por 3 e depois soma 14. A entrada é maior ou menor que a saída 39?',
+        pergunta: 'A entrada é maior ou menor que a saída 39?',
         opcoes: ['Maior', 'Menor'],
         certo: 0,
       },

@@ -133,7 +133,6 @@ const MUDOU: Readonly<
     solution: ['lacunas', 'proximos', 'diminui'],
     textos: true,
   },
-  '25-2': { textos: true },
   '27-1': { config: ['unidade'], solution: ['registro', 'realce'], textos: true },
   '27-2': { textos: true },
   '34-1': { config: ['base'], solution: ['registro', 'falas'], textos: true },
@@ -800,7 +799,7 @@ const PROTO: Readonly<Record<string, Proto>> = {
     prompt:
       'Agora somam 8 e a diferença é 0. Toque em “Comparar barras” e descubra quanto vale cada uma.',
     dica: 'Sem diferença, as duas barras são iguais: reparta a soma.',
-    rever: 'No vídeo: confira as duas condições, a soma e a diferença.',
+    rever: 'No vídeo: tire a diferença, reparta e devolva o pedaço ao maior.',
     plano: ['Comparar barras', 'Repartir a soma'],
     festa: 'Cada barra vale 4. Juntas somam 8 e a diferença é 0.',
     prever: 'Diferença 0: os dois números são iguais?',

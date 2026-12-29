@@ -123,8 +123,7 @@ const PASSO: Readonly<
   >
 > = {
   '20-1': {
-    prever:
-      'Lançando duas moedas justas de forma independente, a chance de sair pelo menos uma cara passa de 1/2?',
+    prever: 'Ao menos uma cara em 2 moedas: a chance passa de 1/2?',
     opcoes: ['Passa', 'Não passa'],
     previsao: 0,
     afirmacao: 'A chance de "A ou B" é sempre a de A mais a de B.',

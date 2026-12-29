@@ -188,8 +188,7 @@ export const CASOS_WV8: CasosDoVisionario = {
           'Isso! 12 minutos até as 21h. Depois das 21h: 144 − 12 = 132 minutos, até as 23h12.',
       },
       prever: {
-        pergunta:
-          'O campeonato começa às 20h48 e dura 144 minutos sem pausa. Termina mais de duas horas depois das 21h?',
+        pergunta: 'O campeonato passa das 21h por mais de 2 horas?',
         opcoes: ['Mais de 2 horas', 'Menos de 2 horas'],
         certo: 0,
       },
@@ -258,8 +257,7 @@ export const CASOS_WV8: CasosDoVisionario = {
         explanation: 'Isso! 18 minutos até as 18h. Depois: 198 − 18 = 180 minutos, até as 21h.',
       },
       prever: {
-        pergunta:
-          'O trajeto começa às 17h42 e dura 198 minutos. Termina mais, menos ou exatamente três horas depois das 18h?',
+        pergunta: 'O trajeto passa das 18h por mais, por menos ou por exatamente 3 horas?',
         opcoes: ['Mais de 3 horas', 'Menos de 3 horas', 'Exatamente 3 horas'],
         certo: 2,
       },
@@ -328,8 +326,7 @@ export const CASOS_WV8: CasosDoVisionario = {
           'Isso! O quadrado 3 × 3 tem o menor contorno: 12 = 4 × √9. Conferimos todas as escolhas.',
       },
       prever: {
-        pergunta:
-          'Queremos listar todos os retângulos com 9 quadradinhos, sem sobras. O quadrado de 3 × 3 entra na lista?',
+        pergunta: 'O 3 × 3 é um retângulo que entra na lista?',
         opcoes: ['Entra', 'Não entra'],
         certo: 0,
       },
@@ -884,8 +881,7 @@ export const CASOS_WV8: CasosDoVisionario = {
           'Isso! De 11 a 19 a soma é 135, e cada linha, coluna e diagonal soma 135 ÷ 3 = 45, três vezes o centro.',
       },
       prever: {
-        pergunta:
-          'Distribua os números de 11 a 19 sem repetir, em três linhas de mesma soma. A soma de cada linha passa de 40?',
+        pergunta: 'Os números vão de 11 a 19. A soma de cada linha passa de 40?',
         opcoes: ['Passa', 'Não passa'],
         certo: 0,
       },
