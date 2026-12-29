@@ -1749,6 +1749,8 @@
     --kz-logo: 13.25rem;
   }
   /* A mesma entrelinha no menu lateral, na conta e na barra inferior. */
+  .kids-menu.kz-lateral .kz-menu__nome,
+  .kz-menu--aberto .kz-menu__nome,
   .kids-menu.kz-menu--barra:not(:has(> :nth-child(6))) .kz-menu__nome,
   .kids-menu .kz-menu__item,
   .kids-menu .kz-menu__quadrado {
