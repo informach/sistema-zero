@@ -5,6 +5,10 @@
   "title": "Três batidas",
   "blocks": [
     {
+      "key": "video-1",
+      "plannedVideo": "Título: Três batidas. Seguir uma sequência de três números. Mostre o bloco Faça você. Acompanhe com o dedo. Pare depois do terceiro toque. Demonstre “123” no teclado e mostre como concluir a rodada e conferir."
+    },
+    {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
@@ -16,8 +20,8 @@
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Faça você",
-        "instructions": "Toque na tecla igual. Volte e confira.",
+        "title": "Digitação",
+        "instructions": "Toque na tecla igual. Conclua a rodada e confira.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Toque na tecla igual. Volte e confira.",
+                "prompt": "Toque na tecla igual. Conclua a rodada e confira.",
                 "hints": ["Acompanhe com o dedo. Pare depois do terceiro toque."],
                 "config": {
                   "mechanic": "simulador",
@@ -88,7 +92,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Toque na tecla igual. Volte e confira.",
+                "prompt": "Toque na tecla igual. Conclua a rodada e confira.",
                 "hints": ["Acompanhe com o dedo. Pare depois do terceiro toque."],
                 "config": {
                   "mechanic": "simulador",
@@ -146,7 +150,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Toque na tecla igual. Volte e confira.",
+                "prompt": "Toque na tecla igual. Conclua a rodada e confira.",
                 "hints": ["Acompanhe com o dedo. Pare depois do terceiro toque."],
                 "config": {
                   "mechanic": "simulador",
@@ -205,10 +209,10 @@
   "sections": [
     {
       "key": "faca-voce",
-      "title": "Faça você",
+      "title": "Digitação",
       "objective": "Seguir uma sequência de três números.",
       "intent": "application",
-      "blockKeys": ["orientacao", "faca-voce"],
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],

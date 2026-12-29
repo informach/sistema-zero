@@ -123,7 +123,7 @@ export function Trilha({
     </>
   )
   return (
-    <>
+    <div className="kz-trilha">
       {alto}
       {faixa === 'construtor' || faixa === 'inventor' ? (
         <Cartao
@@ -151,7 +151,7 @@ export function Trilha({
           {acompanha}
         </>
       )}
-    </>
+    </div>
   )
 }
 

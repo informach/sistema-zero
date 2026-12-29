@@ -417,6 +417,13 @@ export type CenaDaTrilha = 'cheia' | 'comeco' | 'bibliotecas' | 'fim' | 'vazia' 
 export function trilhaDe(faixa: AgeBand, cena: string): LearnerTrackView {
   const [jogos] = trilhasDa(faixa).official
   if (!jogos) throw Error('A trilha de exemplo sumiu')
+  if (cena === 'objetivo') {
+    return {
+      ...jogos,
+      objective:
+        'Aprender os fundamentos em vídeo, praticar com dificuldade progressiva e revisar as decisões.',
+    }
+  }
   if (cena === 'vazia') return { ...jogos, done: 0, total: 0, items: [], units: [], goals: [] }
   const feitas = cena === 'fim' ? 8 : cena === 'comeco' ? 0 : 3
   const items = jogos.items.map((item, i) => ({

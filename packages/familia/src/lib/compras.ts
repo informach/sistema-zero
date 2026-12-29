@@ -174,12 +174,12 @@ export function fraseDosAdultos(
       ? {
           destaque: `${outro.firstName} também vê o que a família contratou`,
           resto:
-            ' e pode pausar ou cancelar a renovação. Os dois recebem o aviso. Nova cobrança só com o seu aceite.',
+            ' e pode pausar ou cancelar a renovação. Os dois recebem o aviso. A pausa não reativa a cobrança automaticamente.',
         }
       : {
           destaque: 'O outro adulto da casa também vê o que a família contratou',
           resto:
-            ' e pode pausar ou cancelar a renovação. Os dois recebem o aviso. Nova cobrança só com o seu aceite.',
+            ' e pode pausar ou cancelar a renovação. Os dois recebem o aviso. A pausa não reativa a cobrança automaticamente.',
         }
   return {
     destaque: `${assinatura.quemPaga ?? 'O outro adulto da casa'} paga a assinatura da família.`,
@@ -352,4 +352,62 @@ export function prazoDaRenovacao(sub: AssinaturaNaTela | null, agora: number) {
       timeStyle: 'short',
     }).format(prazo),
   }
+}
+
+/** O recibo informa o período pago desta assinatura. Outros cursos podem ter vigência própria. */
+type Ciclo = Pick<
+  MySubscriptionView,
+  | 'status'
+  | 'billing'
+  | 'cyclesCompleted'
+  | 'pendingOperation'
+  | 'lastChargeAt'
+  | 'cancelRequestedAt'
+>
+export function fimDoCiclo(sub: Ciclo) {
+  const fim = sub.billing?.paidPeriod?.endsAt
+  if (!fim || !Number.isFinite(Date.parse(fim))) return null
+  return {
+    instante: Date.parse(fim),
+    texto: `${new Intl.DateTimeFormat('pt-BR', {
+      dateStyle: 'long',
+      timeStyle: 'short',
+      timeZone: 'America/Sao_Paulo',
+    }).format(new Date(fim))} (horário de Brasília)`,
+  }
+}
+
+export function efeitoDaSaida(sub: Ciclo, agora: number) {
+  const fim = fimDoCiclo(sub)
+  if (!fim) return 'O cancelamento preserva o período já pago. Confira a validade em Compras.'
+  if (fim.instante <= agora)
+    return (
+      'O período pago terminou em ' +
+      fim.texto +
+      '. Ao encerrar a renovação, o acesso desta assinatura pode terminar agora, mesmo durante a carência.'
+    )
+  return `O acesso vai até ${fim.texto}.`
+}
+
+/** Compras e o acesso direto à contratação consultam a mesma proteção. O Funil revalida a compra. */
+export function impedimentoParaVoltar(items: readonly Ciclo[], agora: number) {
+  if (
+    items.some(
+      (item) =>
+        primeiroCicloEmConferencia(item) || item.status === 'PENDING' || item.pendingOperation,
+    )
+  )
+    return 'Há uma operação em conferência. Acompanhe o resultado em Compras antes de assinar novamente.'
+  if (items.some((item) => item.status === 'ACTIVE' && item.cancelRequestedAt))
+    return 'A operadora ainda está confirmando o encerramento. Aguarde a atualização em Compras.'
+  if (items.some((item) => item.status === 'ACTIVE'))
+    return 'Sua família já tem uma assinatura ativa. Confira a renovação em Compras.'
+  for (const item of items) {
+    const fim = fimDoCiclo(item)
+    if (fim && fim.instante > agora)
+      return `O período já pago vai até ${fim.texto}. Você pode voltar a assinar depois dessa data.`
+    if (!fim && item.cyclesCompleted > 0 && item.status === 'CANCELED')
+      return 'Ainda não conseguimos confirmar o fim do período pago. Confira a assinatura em Compras ou peça ajuda antes de assinar novamente.'
+  }
+  return null
 }

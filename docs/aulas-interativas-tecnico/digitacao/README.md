@@ -31,7 +31,7 @@ bun test docs/aulas-interativas-tecnico/qa/digitacao.test.ts scripts/cursos/lib/
 O deploy precisa incluir o suporte a `typing.phrase` em Members, Kids e Admin antes da importação. O envio ao Git não publica o conteúdo. Use uma sessão autorizada da equipe.
 
 1. No Admin, confira ou cadastre a área **Digitação** com identificador `digitacao`, público de alunos e intervalo de Faísca a Realizador. Para cada faixa, crie ou localize o curso Kids com o identificador de `digitacao/nativo/curso.json`.
-2. Siga o [cadastro de cursos](../../operations/cursos-passo-a-passo.md) com a pasta `docs/aulas-interativas/<faixa>/digitacao/nativo` e a opção `--capa-do-curso` apontando para o arquivo `capa.jpg` dessa pasta. As aulas usam orientação do Zappy, exemplo e prática obrigatória. Não há vídeos pendentes. Vincule o PDF ao bloco de materiais da primeira aula e confira as vozes.
+2. Siga o [cadastro de cursos](../../operations/cursos-passo-a-passo.md) com a pasta `docs/aulas-interativas/<faixa>/digitacao/nativo` e a opção `--capa-do-curso` apontando para o arquivo `capa.jpg` dessa pasta. Cada aula reúne um vídeo planejado com capa própria, orientação do Zappy e prática obrigatória no bloco Faça você, sem abrir a área de trabalho. Vincule as gravações antes de publicar. O passo a passo é um download sem prévia de livro. Vincule o PDF ao bloco de materiais da primeira aula e confira as vozes.
 3. Use a [importação de bibliotecas](../../operations/publicar-bibliotecas.md) para os três arquivos de `bibliotecas/digitacao` e o arquivo de `digitacao/avaliacoes` da faixa. Confira a ordem das três atividades de cada nível e publique as bibliotecas.
 4. Para cada `digitacao/trilha.json`, use `scripts/cursos/trilha-por-faixa.ts` com os passos `inspecionar`, `marcar` e `trilha`. Exemplo de leitura para uma faixa com o identificador da pessoa responsável no Auth em `ATOR`.
 
@@ -40,3 +40,9 @@ bun scripts/cursos/trilha-por-faixa.ts inspecionar --ambiente staging --ator "$A
 ```
 
 5. Confira as cinco etapas em **Faixas e trilhas** e publique em staging. O campo `challenge` fica falso nas cinco etapas, pois controla a oferta para a faixa anterior. Confira com um perfil da faixa o acesso pelo Aprender, o retorno à atividade e o progresso após recarregar.
+
+## Edição de homologação de 29/12/2026
+
+As sete trilhas foram publicadas em staging. O mapa de cada nível reconhece a combinação completa dos três títulos e conserva os identificadores das revisões. Ao renomear uma prática, confira também o catálogo de títulos do Kids e rode `bun test tests/bibliotecas/digitacao.test.ts` na pasta `packages/community-kids`.
+
+Para o teste, as 63 aulas usam o mesmo [vídeo provisório de dois segundos](../recursos/video-provisorio/README.md), com uma única miniatura. Os roteiros e as capas individuais continuam disponíveis para a gravação definitiva. A primeira aula de cada faixa oferece o passo a passo em PDF no cartão **Consulte**, sem prévia de livro. Confira os [resultados e as ressalvas antes da promoção](../../qa/2026-12-29-aulas-e-mapas.md).

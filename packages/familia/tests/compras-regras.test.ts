@@ -94,7 +94,7 @@ describe('Compras: as assinaturas na tela', () => {
     expect(fraseDosAdultos(familia(), pagante)).toEqual({
       destaque: 'Rafael também vê o que a família contratou',
       resto:
-        ' e pode pausar ou cancelar a renovação. Os dois recebem o aviso. Nova cobrança só com o seu aceite.',
+        ' e pode pausar ou cancelar a renovação. Os dois recebem o aviso. A pausa não reativa a cobrança automaticamente.',
     })
     const outro = familia({
       items: [{ ...sub('fam'), payerFirstName: 'Mariana', isMine: false, canManageCard: false }],

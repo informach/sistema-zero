@@ -55,3 +55,21 @@ describe('o caminho da parte', () => {
     expect(caminho([passo('authoring'), passo('LESSON_COMING_SOON'), passo('locked')])).toEqual([])
   })
 })
+
+test('o rodapé repete a etiqueta Faça você do computador, da digitação e da oficina', () => {
+  for (const dados of [
+    { apps: ['Texto'] },
+    { apps: ['Digitação'], typing: {} },
+    { apps: ['Oficina de Ideias'], workshop: {} },
+  ]) {
+    const config = { mechanic: 'simulador', ...dados }
+    const content = { activity: { type: 'faisca-game', momentos: [{ interaction: { config } }] } }
+    const passos = passosDaParte({
+      steps: [passo('LEARNING_GATE_INCOMPLETE', false, 'j')],
+      blocks: [{ ...jogo, content }],
+      learningProgress: undefined,
+      localWatched: undefined,
+    })
+    expect(passos[0]).toMatchObject({ nome: 'Faça você', cor: 'verde', done: false })
+  }
+})

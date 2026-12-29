@@ -5,6 +5,10 @@
   "title": "Folha por folha",
   "blocks": [
     {
+      "key": "video-1",
+      "plannedVideo": "Título: Folha por folha. Alcançar as três fileiras de letras. Mostre o bloco Faça você. Suba para buscar o T e desça para o M. Mantenha os punhos relaxados. Demonstre “tomate” no teclado e mostre como concluir a rodada e conferir."
+    },
+    {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
@@ -16,8 +20,8 @@
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Faça você",
-        "instructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "title": "Digitação",
+        "instructions": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
                 "hints": ["Suba para buscar o T e desça para o M. Mantenha os punhos relaxados."],
                 "config": {
                   "mechanic": "simulador",
@@ -88,7 +92,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
                 "hints": ["Suba para buscar o T e desça para o M. Mantenha os punhos relaxados."],
                 "config": {
                   "mechanic": "simulador",
@@ -146,7 +150,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
                 "hints": ["Suba para buscar o T e desça para o M. Mantenha os punhos relaxados."],
                 "config": {
                   "mechanic": "simulador",
@@ -205,10 +209,10 @@
   "sections": [
     {
       "key": "faca-voce",
-      "title": "Faça você",
+      "title": "Digitação",
       "objective": "Alcançar as três fileiras de letras.",
       "intent": "application",
-      "blockKeys": ["orientacao", "faca-voce"],
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],

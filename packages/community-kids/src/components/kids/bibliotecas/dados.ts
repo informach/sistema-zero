@@ -109,6 +109,7 @@ export function partesDoMapa(faixa: AgeBand, materia: Materia): readonly [string
 export const MATERIAS = {
   matematica: { nome: 'Matemática', cor: 'azul', final: 'Simulado final' },
   financas: { nome: 'Educação financeira', cor: 'verde', final: 'Revisão final' },
+  digitacao: { nome: 'Digitação', cor: 'azul', final: 'Desafio final' },
   computacao: { nome: 'Computação', cor: 'roxo', final: 'Simulado final' },
 } as const satisfies Record<Materia, { nome: string; cor: string; final: string }>
 

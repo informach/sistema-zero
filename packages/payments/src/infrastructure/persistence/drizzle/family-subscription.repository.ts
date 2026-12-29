@@ -189,7 +189,7 @@ export class DrizzleFamilySubscriptionNoticeRepository
                 actorAccountId: current.actorAccountId,
                 reminderDays:
                   current.action === 'pause'
-                    ? (input.reminderDays ?? current.reminderDays ?? null)
+                    ? (current.reminderDays ?? input.reminderDays ?? null)
                     : null,
                 nextAttemptAt: input.now,
                 createdAt: input.now,

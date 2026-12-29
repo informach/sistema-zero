@@ -532,6 +532,9 @@
       gap: 8px;
     }
     dialog {
+      margin: auto;
+      max-height: 92dvh;
+      overflow: auto;
       border: none;
       background: white;
       border-radius: var(--fx-raio-janela);

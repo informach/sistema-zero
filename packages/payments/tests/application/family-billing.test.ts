@@ -848,6 +848,20 @@ describe('cobrança da família: uma ação só e o aviso aos dois adultos', () 
     expect((await other).status).toBe(409)
   })
 
+  test('dois prazos na mesma assinatura preservam a primeira escolha', async () => {
+    const f = setup()
+    const id = await f.seed(familySubscription())
+    const one = await pauseCall(f.app, id, adult(BRUNO), 60)
+    const two = await pauseCall(f.app, id, adult(ANA), 30)
+    expect(one.status).toBe(200)
+    expect(two.status).toBe(200)
+    expect(await two.json()).toMatchObject({ reminder: { days: 60 } })
+    expect(f.claimRows.get(id)?.reminderDays).toBe(60)
+    expect(await f.deliver()).toEqual(['sent', 'sent'])
+    for (const req of f.sent) expect(req.variables.dias).toBe('60')
+    expect(f.gateway.canceledSubscriptionIds).toHaveLength(1)
+  })
+
   test('o aviso vai aos dois adultos, com quem pediu, e repetir não duplica', async () => {
     const f = setup()
     const id = await f.seed(familySubscription())
@@ -865,11 +879,23 @@ describe('cobrança da família: uma ação só e o aviso aos dois adultos', () 
       channel: 'email',
       templateKey: FAMILY_SUBSCRIPTION_PAUSED_TEMPLATE_KEY,
       recipient: { name: 'Bruno', email: 'bruno@example.com' },
-      variables: { nome: 'Bruno', quem: 'Você', data: '05/01/2027', dias: '30' },
+      variables: {
+        nome: 'Bruno',
+        quem: 'Você',
+        data: '05/01/2027, 00:00 (horário de Brasília)',
+        dias: '30',
+        link: 'https://familia.example.invalid/conta/compras',
+      },
     })
     expect(byAccount.get(ANA)).toMatchObject({
       recipient: { name: 'Ana', email: 'ana@example.com' },
-      variables: { nome: 'Ana', quem: 'Bruno', data: '05/01/2027', dias: '30' },
+      variables: {
+        nome: 'Ana',
+        quem: 'Bruno',
+        data: '05/01/2027, 00:00 (horário de Brasília)',
+        dias: '30',
+        link: 'https://familia.example.invalid/conta/compras',
+      },
     })
     // A outra aba do Bruno e a Ana pedindo a mesma pausa: nenhum aviso novo, nenhum e-mail novo.
     expect((await pauseCall(f.app, id, adult(BRUNO), 30)).status).toBe(200)

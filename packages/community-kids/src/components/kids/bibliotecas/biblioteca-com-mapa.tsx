@@ -17,6 +17,7 @@ import { useVizinhas } from './vizinhas'
 const NO_ENDERECO: Record<Materia, string> = {
   matematica: 'matematica',
   financas: 'educacao-financeira',
+  digitacao: 'digitacao',
   computacao: 'computacao',
 }
 
@@ -105,7 +106,12 @@ export function BibliotecaComMapa({
         return missao ? { como: Link, prefetch: false, href: missao.href } : abrir(jogo)
       }}
       niveis={vizinhas.niveis}
-      final={final ?? vizinhas.final}
+      final={
+        final ??
+        (materia === 'digitacao' && vizinhas.final
+          ? { ...vizinhas.final, nome: MATERIAS.digitacao.final }
+          : vizinhas.final)
+      }
     />
   )
 }

@@ -81,6 +81,7 @@ const ROTEIROS = [
   ['para-fazer', 'faltou', 'ParaFazerNao'],
   ['para-fazer', 'falhou', 'ParaFazerFalha'],
   ['trilha', 'cheia', 'Trilha', null, { vista: 'path' }],
+  ['trilha', 'objetivo', 'TrilhaObjetivo', null, { vista: 'path' }],
   ['trilha', 'cheia', 'TrilhaLista', null, { vista: 'list' }],
   ['trilha', 'comeco', 'TrilhaComeco', null, { vista: 'path' }],
   ['trilha', 'bibliotecas', 'TrilhaBib', null, { vista: 'path' }],
@@ -206,7 +207,12 @@ await runKidsComponentBrowser(
     artifacts: 'jornada',
     sessionId: '11111111-1111-4111-8111-111111111111',
     emPartes: true,
-    api: (_req, _url, send) => send({ error: { code: 'NOT_USED' } }, 404),
+    api: (req, url, send) => {
+      // A barra do Kids consulta os recados mesmo nas páginas de aula e trilha.
+      if (req.method === 'GET' && url.pathname === '/api/members/teacher-threads/unread-count')
+        return send({ count: 0 })
+      return send({ error: { code: 'NOT_USED' } }, 404)
+    },
   },
   async ({ novaPagina, origin, artifacts }) => {
     const falhas = []
@@ -246,6 +252,31 @@ await runKidsComponentBrowser(
               )
               if (largura >= 1280 && altura >= 900)
                 assert.ok(fim < altura, 'a arte empurrou o caminho da trilha para fora da tela')
+            }
+            if (nome === 'Aprender' || nome === 'Curso') {
+              const capa = page.locator(
+                '.kz-destaque:is([data-lugar="aprender"], [data-lugar="curso"])',
+              )
+              const titulo = capa.locator('.kz-destaque__titulo')
+              if (faixa !== 'faisca' && (await titulo.count())) {
+                const escala = await titulo.evaluate((el) => {
+                  const estilo = getComputedStyle(el)
+                  const secao = parseFloat(estilo.getPropertyValue('--fx-secao'))
+                  return parseFloat(estilo.fontSize) / (secao * 16)
+                })
+                assert.ok(
+                  Math.abs(escala - (JOVENS.includes(faixa) ? 1.15 : 1.2)) < 0.001,
+                  'escala do título da capa',
+                )
+              }
+              for (const barra of await capa.locator('.kz-progresso').all()) {
+                assert.equal(await barra.evaluate((el) => getComputedStyle(el).maxWidth), '420px')
+              }
+              for (const barra of await page
+                .locator('[aria-labelledby^="aprender-desafio-"] .kz-progresso')
+                .all()) {
+                assert.equal(await barra.evaluate((el) => getComputedStyle(el).maxWidth), '380px')
+              }
             }
             if (nome === 'ParaFazerFalha') {
               const erro = page.locator('.kz-para-fazer-vazio[role="alert"]')
@@ -293,6 +324,34 @@ await runKidsComponentBrowser(
               const caixa = await ver.boundingBox()
               await conferirAtalho(ver, 'Ver o curso', '20px', 26, 26 * 0.42, 58 * 0.4)
               assert.equal(caixa.height, 58)
+            }
+            if (nome === 'TrilhaObjetivo') {
+              const resumo = page.locator('.kz-trilha-objetivo summary')
+              const texto = page.locator('.kz-trilha-objetivo p')
+              await resumo.waitFor()
+              assert.equal(await texto.isVisible(), false)
+              const abas = page.getByRole('tablist', { name: 'Visualização da trilha' })
+              const antes = await abas.boundingBox()
+              await resumo.focus()
+              await page.keyboard.press('Enter')
+              await texto.waitFor()
+              assert.match(await texto.innerText(), /dificuldade progressiva/)
+              assert.ok((await abas.boundingBox()).y > antes.y)
+              await page.keyboard.press('Space')
+              await texto.waitFor({ state: 'hidden' })
+              assert.equal((await abas.boundingBox()).y, antes.y)
+              if (faixa === 'faisca' || faixa === 'explorador') {
+                const ouvir = page.locator('.kz-trilha-alto__nome .kz-ouvir__palavra')
+                assert.ok((await ouvir.boundingBox()).width > 1)
+              }
+            }
+            if (nome === 'Aprender' && JOVENS.includes(faixa)) {
+              const passos = page.locator('.kz-passos-aprender > li')
+              assert.equal(await passos.count(), 3)
+              assert.equal(
+                await passos.first().evaluate((el) => getComputedStyle(el, '::after').content),
+                'none',
+              )
             }
             if (nome === 'Trilha' && faixa === 'faisca' && largura === 390) {
               const abas = page.getByRole('tablist', { name: 'Visualização da trilha' })
