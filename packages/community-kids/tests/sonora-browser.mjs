@@ -28,6 +28,8 @@ const TRES = [1440, 834, 390]
 
 const botao = (page, name) => page.getByRole('button', { name, exact: true })
 const tocar = (name) => (page) => botao(page, name).click()
+/** O botão se chama como a música: quem diz o que ele faz é a dica. */
+const mudarNome = (page) => page.getByTitle('Mudar o nome').click()
 const aba = (name) => (page) => page.getByRole('tab', { name, exact: true }).click()
 /** Na tela estreita, o que não cabe na barra fica em "Mais opções". */
 const daBarra = (name) => async (page) => {
@@ -75,7 +77,7 @@ const TELAS = [
   ['mesa', 'SonVersoes', JOVENS, daBarra('Versões'), TRES],
   ['mesa', 'SonBaixar', JOVENS, daBarra('Baixar'), TRES],
   ['mesa', 'SonAdulto', PEQUENOS, comFim('Baixar'), TRES],
-  ['mesa', 'SonNome', FAIXAS.slice(1, 3), tocar('Mudar o nome'), [1440]],
+  ['mesa', 'SonNome', FAIXAS.slice(1, 3), mudarNome, [1440]],
   ['aula', 'SonAula', FAIXAS, casasDoDedo, TRES],
 ]
 function comAba(name) {
@@ -137,7 +139,7 @@ async function guardarNaoPerde({ novaPagina, origin }) {
 
   // Sem espaço, voltar não pode deixar a única cópia na memória para trás.
   await semEspaco(true)
-  await botao(page, 'Mudar o nome').click()
+  await mudarNome(page)
   await page.getByRole('textbox', { name: 'Nome da música' }).fill('Minha edição')
   await botao(page, 'Guardar').click()
   await botao(page, 'Voltar para Minhas músicas').click()
@@ -179,7 +181,7 @@ await runKidsComponentBrowser(
     api: (_req, _url, send) => send({ error: { code: 'NOT_USED' } }, 404),
   },
   async (navegador) => {
-    if (!so) await guardarNaoPerde(navegador)
+    if (!so && !soFaixa) await guardarNaoPerde(navegador)
     if (process.argv.includes('--sem-telas')) return
     await conferirTelas(navegador, {
       fotos: process.argv.includes('--fotos'),
