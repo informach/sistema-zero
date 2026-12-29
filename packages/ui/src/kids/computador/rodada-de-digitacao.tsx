@@ -45,7 +45,8 @@ const ESCREVE =
   'input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="application"], [role="menu"], [role="listbox"], canvas, .blocklyDiv'
 
 function quantoAparece(el: HTMLElement): number {
-  const r = el.getBoundingClientRect()
+  // Na janela pequena, a instrução pode ocupar todo o espaço antes da primeira tecla.
+  const r = (el.closest('.kz-programa__dentro') ?? el).getBoundingClientRect()
   return (
     Math.max(0, Math.min(r.right, window.innerWidth) - Math.max(r.left, 0)) *
     Math.max(0, Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0))
@@ -61,6 +62,36 @@ function quemOuve(alvo: Element | null): HTMLElement | null {
   if (vivas.length < 2) return vivas[0] ?? null
   if (ultimaUsada && vivas.includes(ultimaUsada)) return ultimaUsada
   return vivas.reduce((a, b) => (quantoAparece(b) > quantoAparece(a) ? b : a))
+}
+
+// Só a área interna da janela rola. O balão pode mudar de altura depois da resposta.
+function enquadrarTreino(el: HTMLElement, mostrar: boolean) {
+  const area = el.closest<HTMLElement>('.kz-programa__dentro')
+  const folha = el.querySelector<HTMLElement>('.kz-dig-folha, .kz-dig-modelo')
+  if (!area || !folha) return
+  const pe = area.querySelector('.kz-pe-no-programa')
+  const caixa = area.getBoundingClientRect()
+  if (!caixa.height) return
+  const alto = caixa.top + 6
+  const base = Math.min(caixa.bottom, pe?.getBoundingClientRect().top ?? caixa.bottom) - 10
+  // Precisa sobrar ao menos uma tecla inteira, com relevo e espaço para o toque.
+  const alturaTecla =
+    el.querySelector<HTMLElement>('button[data-tecla]:not([data-extra])')?.offsetHeight ?? 0
+  const fixa =
+    folha.offsetHeight + alturaTecla + 24 <= base - alto && folha.classList.contains('kz-dig-folha')
+  folha.toggleAttribute('data-fixa', fixa)
+  const foco = el.querySelector('.kz-dig-tecla:focus-visible')
+  if (!mostrar && !foco) return
+  const guia = folha.getBoundingClientRect()
+  const tecla = (
+    foco ?? el.querySelector('.kz-dig-tecla[data-da-vez]:not([data-tecla="Shift"])')
+  )?.getBoundingClientRect()
+  const rodada = el.getBoundingClientRect()
+  const fim = rodada.height <= base - alto ? rodada.bottom : (tecla?.bottom ?? guia.bottom)
+  if (fixa && tecla && tecla.top < guia.bottom + 8) area.scrollTop += tecla.top - guia.bottom - 10
+  else if (guia.top < caixa.top || (!fixa && fim - guia.top > base - alto))
+    area.scrollTop += guia.top - alto
+  else if (fim > base) area.scrollTop += fim - base
 }
 
 /* ── Os sons das teclas: uma escolha só para a página inteira ── */
@@ -153,6 +184,25 @@ export function RodadaDeDigitacao({
       ((nivel === 2 || nivel === 3) && r.troca !== ''))
   const pistaAtiva = acesa ? alvo : null
   const digitou = r.hits + r.errors > 0
+  const naJanela = noPrograma && ativo && !fim
+  const mostrar = digitou || ajuda || !!r.acento || pausa === passo
+  useLayoutEffect(() => {
+    const el = raiz.current
+    if (!naJanela || !el || typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(() => enquadrarTreino(el, mostrar))
+    const area = el.closest('.kz-programa__dentro')
+    for (const item of [
+      area,
+      el.previousElementSibling,
+      el,
+      area?.querySelector('.kz-pe-no-programa'),
+    ])
+      if (item) observer.observe(item)
+    return () => observer.disconnect()
+  }, [naJanela, mostrar])
+  useLayoutEffect(() => {
+    if (naJanela && raiz.current) enquadrarTreino(raiz.current, mostrar)
+  })
   // Sobre a frase inteira: um engano na primeira letra não vira 0%.
   const palavras = ritmo(r.pos, r.elapsed)
 
@@ -318,7 +368,8 @@ export function RodadaDeDigitacao({
     e.preventDefault()
     if (e.repeat) return
     // Numa tela baixa, o teclado sobe para ficar inteiro à vista. Já à vista, nada se mexe.
-    raiz.current.querySelector('.kz-dig-teclado')?.scrollIntoView?.({ block: 'nearest' })
+    if (!noPrograma)
+      raiz.current.querySelector('.kz-dig-teclado')?.scrollIntoView?.({ block: 'nearest' })
     if (!pequeno) mudar({ caps: e.getModifierState('CapsLock') })
     if (lugar?.closest('button')) raiz.current.focus({ preventScroll: true })
     if (!morta) {
@@ -456,6 +507,14 @@ export function RodadaDeDigitacao({
   return (
     <div
       ref={raiz}
+      onFocus={
+        naJanela
+          ? (e) => {
+              if (e.target.matches('.kz-dig-tecla:focus-visible'))
+                enquadrarTreino(e.currentTarget, true)
+            }
+          : undefined
+      }
       className="kz-dig"
       tabIndex={-1}
       data-faixa={faixa}
