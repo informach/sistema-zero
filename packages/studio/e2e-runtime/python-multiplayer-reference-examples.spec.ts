@@ -11,6 +11,7 @@ import { MOTORES_PYTHON_DA_BANCADA } from './fixtures/multiplayer-python-downloa
 import {
   abrirQuatroTelas,
   type Focar,
+  focarTela,
   jogarExemplo,
   mesmaDecisao,
   type PlanoDoExemplo,
@@ -132,11 +133,14 @@ async function abrirEditor(page: Page, plano: PlanoDoExemplo, erros: string[]) {
 
 /** A tela Python do jogador recebe o foco: o clique num canto do quadro do jogo dele. */
 const focar: Focar = async (page, vaga) => {
-  await page
-    .frameLocator(`iframe[title="Tela do Jogador ${vaga}"]`)
-    .locator('canvas')
-    .first()
-    .click({ position: { x: 5, y: 5 }, timeout: 60_000 })
+  const quadro = page.locator(`iframe[title="Tela do Jogador ${vaga}"]`)
+  await focarTela(quadro, () =>
+    page
+      .frameLocator(`iframe[title="Tela do Jogador ${vaga}"]`)
+      .locator('canvas')
+      .first()
+      .click({ position: { x: 5, y: 5 }, timeout: 60_000 }),
+  )
 }
 
 test.describe('MP-51: a tela de cada exemplo de referência Python e o zip baixado', () => {

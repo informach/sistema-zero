@@ -5,6 +5,7 @@ import {
   abrirQuatroTelas,
   type EstadoDaTela,
   type Focar,
+  focarTela,
   jogarExemplo,
   mesmaDecisao,
   type PlanoDoExemplo,
@@ -47,7 +48,8 @@ async function importar(page: Page, plano: PlanoDoExemplo) {
 
 /** A tela do jogador recebe o foco do teclado: o clique no quadro do jogo dele. */
 const focar: Focar = async (page, vaga) => {
-  await page.getByRole('dialog').locator(`iframe[data-player="${vaga}"]`).click()
+  const quadro = page.getByRole('dialog').locator(`iframe[data-player="${vaga}"]`)
+  await focarTela(quadro, () => quadro.click())
 }
 
 async function quadro(page: Page, vaga: number): Promise<Frame> {

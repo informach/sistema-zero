@@ -8,7 +8,7 @@
  * Nada aqui fala com a sala: as teclas vão para a tela do jogador (o iframe dele), e o que se
  * confere é o estado que a sala local (o kernel qualificado num Worker) mandou para cada tela.
  */
-import { expect, type Page } from '@playwright/test'
+import { expect, type Locator, type Page } from '@playwright/test'
 import type { PlanoDoExemplo } from '../../../../../scripts/multiplayer/exemplos-de-referencia'
 
 export type { PlanoDoExemplo }
@@ -207,6 +207,24 @@ export async function esperarSala(
       { timeout: prazo, intervals: [150] },
     )
     .toBe('ok')
+}
+
+/**
+ * Dá o foco do teclado à tela de um jogador e confere que ELA ficou com o foco (o documento do
+ * quadro diz `hasFocus`). No WebKit, o clique no quadro de outra tela nem sempre leva o foco junto,
+ * e a tecla ia para a tela que estava com o foco antes.
+ */
+export async function focarTela(quadro: Locator, clicar: () => Promise<void>) {
+  await expect
+    .poll(
+      async () => {
+        await clicar()
+        const frame = await (await quadro.elementHandle())?.contentFrame()
+        return (await frame?.evaluate(() => document.hasFocus()).catch(() => false)) ?? false
+      },
+      { timeout: 20_000, intervals: [200, 400, 800] },
+    )
+    .toBe(true)
 }
 
 /** A tela de um jogador recebe o foco do teclado (a primeira tela sem botão em cima). */
