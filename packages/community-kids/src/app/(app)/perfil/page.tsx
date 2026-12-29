@@ -25,6 +25,7 @@ import { QuemEuSou, QuemEuSouNaFaisca } from '@/components/kids/espaco/quem-eu-s
 import { FocusRefresh } from '@/components/kids/focus-refresh'
 import { KidsBand } from '@/components/kids/kids-band'
 import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { PaginaNaoVeio } from '@/components/kids/moldura/nao-abriu'
 import { NumerosDaPagina } from '@/components/kids/moldura/numeros-da-pagina'
 import { OwnContinuationNotice } from '@/components/kids/platform-frame'
 import { ToolArt } from '@/components/kids/tool-art'
@@ -55,7 +56,10 @@ export const dynamic = 'force-dynamic'
 
 /** Só as leituras que mudam pela faixa esperam o contexto. */
 async function dadosDaFaixa() {
-  const faixa = (await getKidsPlatformContext()).presentationBand ?? 'construtor'
+  const plataforma = await getKidsPlatformContext()
+  // Não disparar liga e trilhas de outra faixa quando a leitura do perfil expirar.
+  if (plataforma.state === 'unavailable') return null
+  const faixa = plataforma.presentationBand ?? 'construtor'
   const naFaisca = faixa === 'faisca'
   const comPercurso = desde(faixa, 'construtor')
   const leitura = naFaisca ? lerBlocosDoPerfil() : null
@@ -79,16 +83,19 @@ export default async function MeuEspacoPage() {
   // Estas leituras não dependem da faixa. Menu e página compartilham as mesmas
   // promessas por requisição, inclusive quando o endereço é aberto diretamente.
   const [perfil, gam, avatar, catalogo, dados] = await Promise.all([
-    shell.auth.getMyProfileReadonly(),
+    shell.auth.getMyProfileReadonly().catch(() => null),
     getGamificationReadonly({ withRanking: true }).catch(() => null),
     getAvatarReadonly().catch(() => null),
     ageBandsReadonly().catch(() => null),
     dadosDaFaixa(),
   ])
-  const { faixa, naFaisca, comPercurso, leitura, ligaLida, trilhas } = dados
+  if (!perfil || perfil.status >= 500)
+    return <PaginaNaoVeio pagina="Meu espaço" titulo="Seu espaço não abriu agora" />
   const meu = perfil.status === 200 ? perfil.body.profile : null
   // A sessão da conta (sem perfil) ou um perfil que sumiu volta para a entrada do aluno.
   if (!meu || meu.id !== session.id) redirect('/perfis')
+  if (!dados) return <PaginaNaoVeio pagina="Meu espaço" titulo="Seu espaço não abriu agora" />
+  const { faixa, naFaisca, comPercurso, leitura, ligaLida, trilhas } = dados
 
   const gamification = gam?.status === 200 ? (gam.body ?? null) : null
   const comDias = gamification !== null && parentShowsStreak(gamification)

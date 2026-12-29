@@ -95,3 +95,35 @@ test('outra ferramenta liberada no menu não dá acesso aos blocos do Estúdio',
   expect(acesso).toHaveBeenCalledTimes(1)
   expect(cartao).toBeNull()
 })
+
+test('faixa indisponível oferece nova leitura sem montar o perfil de outra faixa', async () => {
+  contexto.mockResolvedValue({ presentationBand: null, state: 'unavailable' })
+  const pagina = await abrir()
+  expect(pagina.props.pagina).toBe('Meu espaço')
+  expect(liga).not.toHaveBeenCalled()
+  expect(trilhas).not.toHaveBeenCalled()
+  expect(acesso).not.toHaveBeenCalled()
+})
+
+test('falha temporária no perfil mantém a criança na página com nova tentativa', async () => {
+  perfil.mockResolvedValue({ status: 503 })
+  expect((await abrir()).props.pagina).toBe('Meu espaço')
+})
+
+test('falha no serviço de blocos permite tentar de novo sem exibir a coleção ou mudar o acesso', async () => {
+  acesso.mockResolvedValue({ status: 503 })
+  const cartao = await BlocosDoPerfil({
+    faixa: 'faisca',
+    gamification: null,
+    leitura: lerBlocosDoPerfil(),
+  })
+  expect(cartao?.props.titulo).toBe('Os blocos não abriram agora')
+  acesso.mockResolvedValue({ status: 403 })
+  expect(
+    await BlocosDoPerfil({
+      faixa: 'faisca',
+      gamification: null,
+      leitura: lerBlocosDoPerfil(),
+    }),
+  ).toBeNull()
+})

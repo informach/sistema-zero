@@ -116,4 +116,6 @@ Para conferir uma mudança de catálogo, rode `bun test tests/meu-espaco.test.ts
 
 Depois da validação da sessão, o navegador pode baixar estilos e fontes enquanto chegam a faixa e os apoios de uso. O conteúdo do perfil só aparece após a conferência de identidade. A leitura do perfil e a dos acessos às ferramentas são as mesmas do menu, compartilhadas somente dentro da requisição. A chave exigida para “Meus blocos” continua sendo a do Estúdio.
 
+Se o serviço de perfil ou de faixa estiver indisponível, a tela oferece “Tentar de novo” antes de apresentar informações de outra faixa. Se a falha temporária afetar apenas os blocos, a nova tentativa fica no cartão. Uma negativa de acesso ou uma coleção vazia mantém o cartão oculto. A nova leitura consulta o servidor e confere novamente a sessão.
+
 Na Faísca, a liga só é consultada quando o ranking pode aparecer. A partir do Construtor, a posição do mês completa a frase do cartão separadamente. Rode `bun test tests/meu-espaco-leitura.test.ts` em `packages/community-kids` para conferir a ordem das leituras e o controle de acesso. Em staging, abra `/perfil` com um perfil de teste, em contextos novos de navegador. Compare o primeiro byte, a primeira pintura e a exibição do cartão nas mesmas larguras. Confirme as ações e a quantidade de blocos antes de comparar os tempos.
