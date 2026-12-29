@@ -73,7 +73,7 @@ export const cursos: Record<Faixa, Curso> = {
           'Hora de entregar',
           'Entrega na feira',
           'Conferir antes da entrega.',
-          'Conte as frutas e confira os tipos. Toque em Entregar.',
+          'Conte as frutas e olhe os tipos. Depois, toque em Conferir.',
         ),
       ],
     ],

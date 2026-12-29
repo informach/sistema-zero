@@ -34,7 +34,7 @@ nos três lugares: dentro do Meu Computador, no bloco da aula e na biblioteca. E
 - **Digitação:** não tem Conferir, porque a última letra certa termina a rodada. Amarelo é a tecla da vez. O ritmo para sozinho
   quando a pessoa para. Do Construtor em diante, o fim mostra as teclas para treinar mais. No Visionário a tecla só acende
   quando a pessoa demora. O ritmo só informa: não vale estrela nem libera nada (Guia de Perfis).
-- **Oficina de Ideias:** "O combinado" fica à vista e só recebe os vistos depois de Conferir. Cada pedido é um lugar do mapa. No
+- **Oficina de Ideias:** "O combinado" fica à vista e só recebe os vistos depois de Conferir. O mapa tem três paradas no Básico, uma por pedido, e o desafio final, como no aplicativo. No
   Visionário a primeira rodada começa com 100 copos, porque com 60 copos a R$ 5 ela já abre resolvida.
 - **Meu Computador:** Digitação e Oficina de Ideias entram na mesa e continuam em "Programas".
 - **Palavra nunca parte no meio**, e alvo de 44 px ou mais (o submenu da plataforma fica como já é).

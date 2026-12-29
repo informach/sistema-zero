@@ -122,12 +122,12 @@ async function cenario(band: AgeBand, audience: 'adult' | 'kids', fonte: 'canoni
   let sync = abrir(a)
   try {
     const original = a.get(key)
-    await sync.atualizar()
+    expect(await sync.atualizar()).toBe(false)
     expect(a.get(key)).toBe(original)
     expect(String(estado)).toBe('aqui')
     expect(servidorCompartilhado.itens.size).toBe(0)
     conectado = true
-    await sync.atualizar()
+    expect(await sync.atualizar()).toBe(true)
     await sync.concluir()
     expect(servidorCompartilhado.itens.get('antiga')?.revision).toBe(1)
     expect(String(estado)).toBe('guardado')

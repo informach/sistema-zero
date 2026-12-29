@@ -349,6 +349,25 @@ await runKidsComponentBrowser(
                 assert.ok((await ouvir.boundingBox()).width > 1)
               }
             }
+            if (
+              ['Inicio', 'Aprender', 'Curso'].includes(nome) &&
+              ['explorador', 'construtor', 'inventor'].includes(faixa) &&
+              largura >= 640 &&
+              largura < 1024
+            ) {
+              const figura = page.locator('.kz-destaque[data-lugar] .kz-destaque__figura')
+              if (nome !== 'Curso' || (await figura.count())) {
+                const escala = await figura.first().evaluate((el) => {
+                  const regua = document.createElement('span')
+                  regua.style.cssText = 'position:absolute;width:var(--fx-zappy)'
+                  el.append(regua)
+                  const tamanho = regua.getBoundingClientRect().width
+                  regua.remove()
+                  return el.getBoundingClientRect().width / tamanho
+                })
+                assert.ok(Math.abs(escala - (nome === 'Inicio' ? 0.9 : 0.62)) < 0.001)
+              }
+            }
             if (nome === 'Aprender' && ['explorador', 'construtor', 'inventor'].includes(faixa)) {
               const etapas = page.locator('.kz-etapas-da-capa .kz-bolinhas')
               const medidas = await etapas.evaluate((fila) => {
@@ -387,6 +406,17 @@ await runKidsComponentBrowser(
               assert.equal(Math.round((await caminho.boundingBox()).width), 160)
             }
             if (nome === 'Aprender' && ['arquiteto', 'visionario', 'realizador'].includes(faixa)) {
+              const progresso = page.locator('.kz-destaque .kz-progresso')
+              const conta = await progresso.evaluate((barra) => {
+                const texto = barra.querySelector('.kz-progresso__conta')
+                return {
+                  largura: barra.getBoundingClientRect().width,
+                  fonte: getComputedStyle(texto).fontSize,
+                  corpo: getComputedStyle(barra).fontSize,
+                }
+              })
+              assert.ok(conta.largura <= 420)
+              assert.equal(conta.fonte, conta.corpo)
               const ajuda = page.getByRole('link', { name: 'Ver exemplos e pedir ajuda' })
               await ajuda.waitFor()
               const caixa = await ajuda.boundingBox()

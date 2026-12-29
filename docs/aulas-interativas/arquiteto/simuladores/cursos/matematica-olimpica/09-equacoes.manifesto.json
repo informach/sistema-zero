@@ -173,7 +173,7 @@
                   "momento": 2,
                   "soma": 35,
                   "diferenca": 9,
-                  "plano": ["Comparar barras", "Repartir a soma"],
+                  "plano": ["Tirar a diferença", "Achar o maior"],
                   "tema": "#7036a7",
                   "previsao": {
                     "pergunta": "Soma 35, diferença 9. O maior passa de 20?",

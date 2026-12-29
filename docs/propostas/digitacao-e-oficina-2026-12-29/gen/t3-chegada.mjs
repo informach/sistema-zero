@@ -4,11 +4,10 @@ import { telaDig, telaOfi } from './mapa-nosso.mjs'
 /* no celular da Faísca as letras são maiores: o título do mapa fica em duas linhas */
 const cabe = (f, w, h) => (cel(w) && f === 'faisca' ? h.replace(/padding:\.35em 1em \.35em 1em(;[^>]*><span style="min-width:0"><span class="d t3" style=")display:block/, 'padding:.35em .6em$1display:block;font-size:17px;white-space:normal') : h)
 const de = (tela, o) => (f, w) => cabe(f, w, J.junto(tela(f, w, 'comp', 0, { um: 0, topo: cel(w) ? 40 : 150, ...o })))
-const so = (tela, o) => (f, w) => cabe(f, w, J.junto(tela(f, w, 'comp', 0, { um: 1, topo: cel(w) ? 40 : 150, ...o })))
 pr('DigMapa', 'O mapa de Digitação', 1440, de(telaDig, { feitas: 1, meio: 1, r: 'Continuar' }), { nota: { faisca: 'O mesmo desenho de mapa de Matemática, Computação e Educação financeira. Os lugares e as paradas são os do app.', construtor: 'Cada nível tem três paradas, e o mapa termina no desafio que fecha a Digitação.' } })
 pr('DigMapaC', 'O mapa de Digitação no celular', 390, de(telaDig, { feitas: 1, meio: 1, r: 'Continuar' }))
-pr('OfiMapa', 'O mapa da Oficina de Ideias', 1440, so(telaOfi, { feitas: 1, r: 'Continuar' }), { nota: { faisca: 'Cada pedido é um lugar do mapa, no mesmo desenho das outras bibliotecas, e a criança vê quantos faltam.', construtor: 'Um lugar para cada dia da barraca. Quem já terminou volta ao dia que quiser.', arquiteto: 'Um lugar para cada encomenda.' } })
-pr('OfiMapaC', 'O mapa da Oficina no celular', 390, so(telaOfi, { feitas: 1, r: 'Continuar' }))
+pr('OfiMapa', 'O mapa da Oficina de Ideias', 1440, de(telaOfi, { feitas: 1, meio: 1, r: 'Continuar' }), { nota: { faisca: 'Igual ao de Digitação: três níveis, três paradas em cada um, e o desafio no fim. Os nomes e os lugares são os do app.', construtor: 'Cada nível tem três paradas, com três rodadas em cada uma, e o mapa termina no desafio que fecha a Oficina.' } })
+pr('OfiMapaC', 'O mapa da Oficina no celular', 390, de(telaOfi, { feitas: 1, meio: 1, r: 'Continuar' }))
 /* ══ a mesa do Meu Computador ══ */
 const HOJE = { faisca: ['arq', 'des', 'som'], explorador: ['arq', 'des', 'nav'], construtor: ['arq', 'aju', 'lix'], inventor: ['arq', 'txt', 'aju', 'lix'], arquiteto: ['arq', 'des', 'men', 'lix'], visionario: ['arq', 'txt', 'pla', 'lix'], realizador: ['arq', 'txt', 'men', 'lix'] }
 const JOV = (f) => desde(f, 'arquiteto')

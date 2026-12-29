@@ -11,17 +11,3 @@ html[data-faisca-tela-cheia] .kids-shell-row > :has(> main) > :not(main) {
 html[data-faisca-tela-cheia] #main-content {
   padding-bottom: 0;
 }
-
-@layer components {
-  /* Os blocos que abrem uma atividade têm cantos mais largos que os cartões de leitura. */
-  [data-band="faisca"] {
-    & .kz-galeria .kz-comeco,
-    & .kz-porta--mao,
-    & [aria-labelledby="aprender-outras"] .kz-carta--cor {
-      border-radius: calc(var(--fx-raio-carta) + 4px);
-    }
-    & .kz-dias-parte > .kz-botao--terminar {
-      border-radius: calc(var(--fx-raio) + 3px);
-    }
-  }
-}

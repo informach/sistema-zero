@@ -25,14 +25,23 @@ function navegarTeclas(e: KeyboardEvent<HTMLButtonElement>) {
   e.preventDefault()
   let destino: HTMLButtonElement | undefined
   if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-    const visiveis = teclas(linha)
+    const visiveis = teclas(linha).filter((b) => b.offsetTop === atual.offsetTop)
     destino = visiveis[visiveis.indexOf(atual) + (e.key === 'ArrowLeft' ? -1 : 1)]
   } else {
-    const centro = (b: HTMLElement) => b.offsetLeft + b.offsetWidth / 2
-    const distancia = (b: HTMLElement) => Math.abs(centro(atual) - centro(b))
-    destino = teclas(
-      e.key === 'ArrowUp' ? linha.previousElementSibling : linha.nextElementSibling,
-    ).sort((a, b) => distancia(a) - distancia(b))[0]
+    // No celular uma fileira do teclado pode ocupar duas linhas visuais.
+    const sentido = e.key === 'ArrowUp' ? -1 : 1
+    const centro = atual.offsetLeft + atual.offsetWidth / 2
+    let vertical = Infinity
+    let lateral = Infinity
+    for (const b of teclas(linha.parentElement)) {
+      const dy = sentido * (b.offsetTop - atual.offsetTop)
+      if (dy <= 0 || dy > vertical) continue
+      const dx = Math.abs(b.offsetLeft + b.offsetWidth / 2 - centro)
+      if (dy === vertical && dx >= lateral) continue
+      destino = b
+      vertical = dy
+      lateral = dx
+    }
   }
   destino?.focus()
 }
