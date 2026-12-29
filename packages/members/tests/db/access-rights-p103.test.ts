@@ -621,6 +621,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
     expect(coverage.profiles.map((item) => item.state)).toEqual(['covered', 'not_authorized'])
 
     let reads = 0
+    const writes: number[] = []
     const shadow = new AccessShadowService({
       rights: {
         evidence: async (selection) => {
@@ -632,7 +633,12 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
           return rights.toolEvidence(profile, resources)
         },
       },
-      operations,
+      operations: {
+        recordShadow: (rows) => {
+          writes.push(rows.length)
+          return operations.recordShadow(rows)
+        },
+      },
       clock,
       id: () => randomUUID(),
       logger,
@@ -650,6 +656,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
       counts: { outcome: string; total: number }[]
     }
     expect(reads).toBe(1)
+    expect(writes).toEqual([2])
     expect(Object.fromEntries(summary.counts.map((row) => [row.outcome, row.total]))).toEqual({
       legacy_only: 1,
       agree_denied: 1,
