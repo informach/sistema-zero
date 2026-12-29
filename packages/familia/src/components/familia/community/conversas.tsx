@@ -124,9 +124,16 @@ export function ComunidadeConversas({
             <NaoDeuParaLer>
               Não foi possível abrir as conversas. Tente de novo em alguns instantes.
             </NaoDeuParaLer>
+            {convite ? <VoltarAoConvite convite={convite} /> : null}
           </section>
         ) : (
           <>
+            {convite && !contexto && !escrevendo ? (
+              <div className="sz-card flex flex-wrap items-center justify-between gap-x-4 px-5 py-3">
+                <p className="m-0">O canal desse convite não está aberto aqui.</p>
+                <VoltarAoConvite convite={convite} />
+              </div>
+            ) : null}
             {dados.podeInteragir ? null : <ReadOnlyNote origem="community" />}
             <div
               className={cn(

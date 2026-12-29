@@ -116,6 +116,11 @@ const TELAS_DA_PROVA = [
   ['conversas-vivi', '/comunidade?canal=dia-a-dia-em-casa&de=vivi&solo=1', 'Comunidade'],
   ['conversas-helena', '/comunidade?canal=telas-e-aparelhos&de=helena&solo=1', 'Comunidade'],
   ['conversas-criar', '/comunidade?canal=criando-jogos&de=criar-helena', 'Comunidade'],
+  [
+    'conversas-sem-canal',
+    '/comunidade?canal=criando-jogos&de=criar-projeto&variacao=sem-canal-do-convite',
+    'Comunidade',
+  ],
   ['conversas-aceite', '/comunidade?canal=dia-a-dia-em-casa&de=vivi&nova=1&solo=1', 'Comunidade'],
   ['conversas-avulso', '/comunidade?variacao=fechado&solo=1', 'Comunidade'],
   ['conversas-visitante', '/comunidade?variacao=visitante', 'Comunidade'],
@@ -437,6 +442,16 @@ await runFamiliaComponentBrowser(
           await main.getByText('Não deu para ler agora').waitFor()
           await main.getByRole('navigation', { name: 'Canais' }).waitFor()
           assert.equal(await main.getByText(/Nenhuma conversa/).count(), 0)
+        }
+        if (nome === 'conversas-sem-canal') {
+          await main.getByText('O canal desse convite não está aberto aqui.').waitFor()
+          assert.equal(
+            await main.getByRole('link', { name: 'Voltar à ideia em Criar' }).getAttribute('href'),
+            '/criar?ideia=projeto',
+          )
+          assert.equal(await main.getByRole('link', { name: 'Escrever sobre isso' }).count(), 0)
+          const href = await main.getByRole('link', { name: 'Nova conversa' }).getAttribute('href')
+          assert.equal(href, '/comunidade?canal=geral&nova=1')
         }
         if (nome === 'conversas-aceite') {
           await main.getByRole('button', { name: 'Usar como título' }).click()

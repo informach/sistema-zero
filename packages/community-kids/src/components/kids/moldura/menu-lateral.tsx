@@ -9,6 +9,7 @@ import { cn } from '@/lib/cn'
 import type { FerramentaDoCriar } from '@/lib/ferramentas-do-criar'
 import {
   isNavActive,
+  menuPath,
   NAV_ITEMS,
   type NavChild,
   type NavItem,
@@ -120,7 +121,8 @@ export function MenuLateral({
   const [escolhido, setEscolhido] = useState<string | null>()
   // biome-ignore lint/correctness/useExhaustiveDependencies: só a página nova desfaz a escolha
   useEffect(() => setEscolhido(undefined), [pathname])
-  const aberto = openGroupFor(pathname, escolhido)
+  const atual = menuPath(pathname, faixa)
+  const aberto = openGroupFor(atual, escolhido)
   return (
     <aside
       id="kids-app-sidebar"
@@ -146,12 +148,12 @@ export function MenuLateral({
                 key={item.href}
                 item={item}
                 filhos={filhos}
-                pathname={pathname}
+                pathname={atual}
                 aberto={aberto === item.href}
                 onMudar={(abriu) => setEscolhido(abriu ? item.href : null)}
               />
             ) : (
-              <Lugar key={item.href} item={item} pathname={pathname} />
+              <Lugar key={item.href} item={item} pathname={atual} />
             )
           })}
         </nav>

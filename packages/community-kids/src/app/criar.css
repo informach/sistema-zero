@@ -244,6 +244,12 @@
   color: var(--sz-ink);
 }
 
+/* A prancha vazia tem proporção 4:3 e deve caber inteira no cartão. */
+.kz-comeco__arte > img.pz-inicio-vazio {
+  object-fit: contain;
+  background: var(--kz-pensa-papel);
+}
+
 .kz-arte-ferramenta {
   width: 3.25rem;
   height: 3.25rem;

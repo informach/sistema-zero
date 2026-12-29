@@ -342,6 +342,7 @@ export const ACABAMENTOS = {
   'noite-contorno': '#33415f',
   'personagem-fundo': '#ffd9a6',
   'quarto-fundo': '#dbe6f7',
+  'pensa-papel': '#fdf3e3',
   'medalha-contorno': '#b3c0d4',
   'por-ganhar': '#aebbd0',
   'certificado-fundo': '#fffdf5',

@@ -237,6 +237,18 @@ export function navSectionOf(pathname: string): NavItem | null {
 }
 
 /**
+ * A indicação visual não altera o endereço de volta. No menu direto, a seção
+ * continua acesa mesmo quando não há uma lista de filhos para abrir.
+ */
+export function menuPath(pathname: string, band: AgeBand | null): string {
+  if (underPrefix(pathname, '/ranking') || underPrefix(pathname, '/certificados')) return '/perfil'
+  if (!kidsPlatformPresentation(band).directNavigation) return pathname
+  const section = navSectionOf(pathname)
+  if (section?.href === '/comunidade') return CREATORS_WALL_HREF
+  return section?.href ?? pathname
+}
+
+/**
  * Qual grupo fica aberto: o que a criança escolheu nesta página (`null`, se ela fechou o grupo), ou
  * o da PÁGINA em que ela está. É o que faz o Pinta ficar a um clique de quem está no Estúdio.
  */
