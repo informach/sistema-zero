@@ -22,6 +22,8 @@ const gestures: Record<string, string> = {
   sentado: 'repouso',
   agachado: 'repouso',
 }
+export const gestosDoRoteiro = Object.values(gestures)
+
 // Cada dupla segue a ordem dos dois clipes da aula. São peças de ensaio, ainda sem coreografia final.
 const scenes: Record<string, string[][]> = {
   'computacao-faisca': [
