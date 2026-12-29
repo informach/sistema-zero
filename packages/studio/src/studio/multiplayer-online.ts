@@ -14,7 +14,8 @@ export interface StudioMultiplayerOnline {
   /**
    * Cria a sala do projeto salvo (a cópia guardada na conta de quem pede). A recusa pode trazer
    * `retryAfterMs` (o servidor ainda prepara o mapa do Mundo 3D: repita a MESMA criação depois) e
-   * `hint` (`world-pending`, `world`, `page` ou `world-budget`: por que o mundo foi recusado).
+   * `hint` (`world-pending`, `world`, `page`, `world-budget` ou `pro-host`: por que o mundo foi
+   * recusado).
    */
   createRoom(input: {
     readonly projectId: string

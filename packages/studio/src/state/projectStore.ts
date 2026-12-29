@@ -1647,6 +1647,24 @@ export function createProjectStore(
           return `${noun} inválido ou grande demais.`
         }
         const assets = p.assets ?? []
+        // Atualizar no Sonora preserva o nome usado nos blocos, o id e o caminho no Python.
+        if (kind === 'audio' && input.source === 'library' && input.libId?.startsWith('sonora:')) {
+          if (get().editingAccess !== 'author') return 'Este projeto está em observação.'
+          const original = assets.find(
+            (a) => a.kind === 'audio' && a.source === 'library' && a.libId === input.libId,
+          )
+          if (original) {
+            if (original.dataUrl === input.dataUrl) return null
+            const next = assets.map((a) => (a === original ? { ...a, dataUrl: input.dataUrl } : a))
+            if (
+              next.reduce((sum, a) => sum + projectAssetBudgetChars(a), 0) >
+              dataLimits.maxAssetsTotalChars
+            )
+              return 'Os sons e imagens ultrapassam o limite do projeto.'
+            set({ project: bump({ ...p, assets: next }), isDirty: true, saveError: null })
+            return null
+          }
+        }
         if (assets.length >= PROJECT_ASSET_LIMITS.maxAssetsCount) {
           return `Limite de ${PROJECT_ASSET_LIMITS.maxAssetsCount} arquivos por projeto.`
         }

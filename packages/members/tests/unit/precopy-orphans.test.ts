@@ -87,6 +87,8 @@ const adultKey = (rest: string) =>
 
 describe('lote V8: o item de um destino da pré-cópia', () => {
   test('os destinos canônicos das ferramentas livres dão o item', () => {
+    expect(precopyOrphanItem(kidIdentity, 'sonora', kidKey('sonora/som/2.json.gz'))).toBe('som')
+    expect(precopyOrphanItem(adultIdentity, 'sonora', adultKey('sonora/som/1.json.gz'))).toBe('som')
     expect(precopyOrphanItem(kidIdentity, 'molda', kidKey('molda/casa/2.json.gz'))).toBe('casa')
     expect(precopyOrphanItem(kidIdentity, 'pinta', kidKey('pinta/gato/1.json.gz'))).toBe('gato')
     expect(
@@ -112,6 +114,8 @@ describe('lote V8: o item de um destino da pré-cópia', () => {
         'molda',
         `subject-creations/v1/learner_profile/creations/${randomUUID()}/molda/casa/1.json.gz`,
       ],
+      [kidIdentity, 'sonora', adultKey('sonora/som/1.json.gz')],
+      [adultIdentity, 'sonora', kidKey('sonora/som/1.json.gz')],
       [kidIdentity, 'pinta', kidKey('molda/casa/2.json.gz')],
       [adultIdentity, 'molda', kidKey('molda/casa/2.json.gz')],
       [kidIdentity, 'molda', kidKey('molda/casa/nao-e-revisao.txt')],
@@ -273,15 +277,16 @@ describe('lote V8: o repositório dos órfãos da pré-cópia', () => {
         { target: kidKey('molda/casa/1.json.gz'), tool: 'molda' },
         { target: kidKey(`molda/casa/parts/${'b'.repeat(64)}.1.gz`), tool: 'molda' },
         { target: kidKey('pinta/gato/1.json.gz'), tool: 'pinta' },
+        { target: kidKey('sonora/som/1.json.gz'), tool: 'sonora' },
         // Nunca: o V1 e o rascunho da aula.
         { target: `creations/${kid}/molda/casa/1.json.gz`, tool: 'molda' },
         { target: kidKey(`lesson-molda/${randomUUID()}/1.json.gz`), tool: 'lesson-molda' },
       ],
     })
-    expect(await orphans.retire(input)).toBe(3)
+    expect(await orphans.retire(input)).toBe(4)
     const listing = log.find((text) => text.includes('select distinct p.subject_kind'))
     for (const condition of [
-      "p.tool::text in ('studio','pinta','molda')",
+      "p.tool::text in ('studio','pinta','molda','sonora')",
       "p.target_storage_key like 'subject-creations/v1/%'",
       'members.learner_profile_creations_closed(p.subject_id)',
       "k.state = 'activated'",
@@ -289,6 +294,7 @@ describe('lote V8: o repositório dos órfãos da pré-cópia', () => {
       'members.learning_pinta_causal_objects',
       'members.learning_studio_sealed_objects',
       'members.learning_molda_objects',
+      'members.learning_sonora_objects',
       'members.canonical_creation_retirement_receipts',
     ])
       expect(listing).toContain(condition)
@@ -305,6 +311,7 @@ describe('lote V8: o repositório dos órfãos da pré-cópia', () => {
     expect(inserts.filter((text) => text.includes('"learning_pinta_causal_objects"'))).toHaveLength(
       1,
     )
+    expect(inserts.filter((text) => text.includes('"learning_sonora_objects"'))).toHaveLength(1)
     expect(inserts.some((text) => text.includes('lesson'))).toBe(false)
     expect(subject.at(-1)).toBe('commit')
   })

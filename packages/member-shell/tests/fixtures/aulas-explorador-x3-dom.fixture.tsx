@@ -26,7 +26,7 @@ async function mount(item: AulaFaiscaMomento) {
   let marks: ReadonlySet<string> = new Set()
   let disabled = false
   let decided = 0
-  const said: string[] = []
+  const said: (string | null)[] = []
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)

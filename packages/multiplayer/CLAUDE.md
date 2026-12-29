@@ -5,6 +5,13 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
 
 ## Armadilhas
 
+- **Nome de quem convidou (MP-47, 29/12/2026):** o direito que o Members responde pode trazer
+  `inviterFirstName` (só com a fonte `invite`). O cartão do responsável (`GuardianRoomsService`)
+  repassa; o Admin (`AdminRoomsService.roomRights`) passa por `staffHostingRightsOf` e o contrato
+  `AdminRoomRightsSchema.current` é o `StaffHostingRightsSchema`, que recusa o nome. Deploy: o
+  serviço de salas e o Família antes do Members (o contrato estrito antigo recusaria o campo novo e o
+  cartão ficaria sem prazo até o deploy).
+
 - **Os limites moram no banco, não no código.** Três salas por autor TIPADO (`author_room_slots`,
   chave `(author_audience, profile_id, slot)`, slots 1 a 3; MP-09 do Passo 2, migration 0030: o
   adulto `adult` e o perfil infantil `kids` com o mesmo UUID são dois autores; o escopo da
@@ -385,7 +392,10 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   no disjuntor); o editor repete a MESMA criação. Mundo recusado: `RULES_INVALID` + `hint`; runtime
   fora do ar ou mapa recusado: `OWNERSHIP_UNRESOLVED`. O mapa publicado vai às telas no `engineData` do jogo da sala (e na cópia durável).
   Segredo próprio `MP_WORLD_MAP_SECRET` (+ `MP_WORLD_MAP_RUNTIME_URL`); sem os dois, o Mundo 3D é
-  recusado. Desenho: `docs/qa/multiplayer/mundo3d-online-studio-runtime.md`.
+  recusado. Desenho: `docs/qa/multiplayer/mundo3d-online-studio-runtime.md`. Desde a MP-44
+  (29/12/2026) o Mundo 3D do Pro também: o documento é a árvore do Pro montada pela execução leve
+  sem DOM (o mesmo `buildWorld3dCaptureDocument`); o que ela não monta (biblioteca além do `three`,
+  região do Pinta, cenário) volta com a dica `pro-host`, sem chamar o runtime.
 - **Regras na memória só com sala (revisão da 6.4).** O resolvedor só RESERVA o espaço
   (`RoomOriginHold`); o `RoomService.create` confirma depois da transação (também na repetição
   idempotente) e solta em qualquer outro desfecho. Nada sai para dar lugar a outra origem: sem

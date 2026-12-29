@@ -70,6 +70,7 @@ export function StudioProClient(props: Parameters<typeof StudioProClientSession>
 function StudioProClientSession({
   viewerId,
   audience = 'kids',
+  sonoraBand,
   projectId,
   taskId = null,
   zappyEnabled = false,
@@ -85,6 +86,7 @@ function StudioProClientSession({
 }: {
   viewerId: string | null
   audience?: 'adult' | 'kids'
+  sonoraBand?: import('@sistemazero/core/age-bands/vocabulary').AgeBand
   /** Virada, lote V6: onde as criações moram, pela leitura de acesso da página (o servidor decide). */
   creationSource?: ServerCreationSource
   projectId: string
@@ -136,14 +138,14 @@ function StudioProClientSession({
     () => (audience === 'kids' ? moldaHiddenModels(viewerId) : undefined),
     [audience, viewerId],
   )
-  const { pintaLibrary, moldaLibrary } = useStudioCreationLibraries(
+  const { pintaLibrary, moldaLibrary, sonoraLibrary } = useStudioCreationLibraries(
     localNamespace,
     pintaOwned,
     moldaOwned,
     viewerId,
     hiddenPinta,
     hiddenMolda,
-    { audience, creationSource },
+    { audience, creationSource, sonoraBand: sonoraBand },
   )
   // Carga COMPLETA (não soft-nav): sair da rota PRO larga o cross-origin isolation
   // (COEP) limpo, evitando que o /estudio clássico herde o COEP do documento isolado.
@@ -333,6 +335,7 @@ function StudioProClientSession({
             prepareProject={prepareProject}
             pintaLibrary={pintaLibrary}
             moldaLibrary={moldaLibrary}
+            sonoraLibrary={sonoraLibrary}
             teamLibrary={teamLibrary}
             taskSession={taskSession}
             onEditDrawing={pintaLibrary ? openDrawingInPinta : undefined}

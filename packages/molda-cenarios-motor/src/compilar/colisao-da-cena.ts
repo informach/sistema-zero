@@ -1,7 +1,8 @@
 import type { PacoteCompilado } from '@sistemazero/molda-cenarios-core/compilar'
+import { type AguaDeCenario, prepararConsultaDaAgua } from '@sistemazero/molda-cenarios-core/v2'
 import { Box3, Matrix4, Vector3 } from 'three'
 import { lerGlb, type ModeloCarregado } from '../modelos'
-import type { CampoDeColisao } from '../teste/campo'
+import { type CampoDeColisao, limitesDoCampo } from '../teste/campo'
 import { type FonteDeColisao, MundoDoTeste } from '../teste/colisoes'
 import { conferirConteudoCompilado } from './conteudo'
 
@@ -24,6 +25,26 @@ export interface ColisaoDaCena {
   readonly campo: CampoDeColisao | null
   /** A caixa de tudo o que colide (triângulos e campo); vazia numa cena sem colisão. */
   readonly volume: Box3
+  /**
+   * O chão mais baixo do `MundoDoTeste` (`limiteInferior`, a mesma conta do jogo individual: a caixa
+   * das fontes de colisão e do campo), ou `null` numa cena sem colisão. O Mundo 3D resgata quem cai
+   * 100 m abaixo dele (MP-38, 29/12/2026).
+   */
+  readonly limiteInferior: number | null
+  /**
+   * As águas da cena, como o jogo individual as consulta (`AguasDoTeste`, a lista inteira da cena;
+   * quem lê filtra as escondidas, as sem nado e as cachoeiras, como ele). MP-38, 29/12/2026.
+   */
+  readonly aguas: readonly AguaDeCenario[]
+  /**
+   * A lâmina de cada rio, os MESMOS triângulos em que o jogo consulta o nível dele
+   * (`prepararConsultaDaAgua(...).superficie`): posições (x, nível, z) e índices.
+   */
+  readonly laminas: readonly {
+    readonly id: string
+    readonly posicoes: readonly number[]
+    readonly indices: readonly number[]
+  }[]
 }
 
 /** O teto da consulta de triângulos do `MundoDoTeste` (a mesma régua dele). */
@@ -94,7 +115,36 @@ export async function lerColisaoDaCena(
         ),
       )
     }
-    return { triangulos, campo, volume }
+    // O jogo individual monta o `MundoDoTeste` com o campo (`runtime-three.ts`): o limite dele é a
+    // caixa das fontes unida à do campo (`teste/colisoes.ts`).
+    const fundoDasFontes = mundo.limiteInferior,
+      fundoDoCampo = campo ? limitesDoCampo(campo).min.y : null,
+      limiteInferior =
+        fundoDasFontes === null
+          ? fundoDoCampo
+          : fundoDoCampo === null
+            ? fundoDasFontes
+            : Math.min(fundoDasFontes, fundoDoCampo)
+    return {
+      triangulos,
+      campo,
+      volume,
+      limiteInferior,
+      aguas: structuredClone(dados.aguas),
+      laminas: dados.aguas.flatMap((agua) => {
+        if (agua.tipo !== 'rio') return []
+        const superficie = prepararConsultaDaAgua(agua).superficie
+        return superficie
+          ? [
+              {
+                id: agua.id,
+                posicoes: Array.from(superficie.posicoes),
+                indices: Array.from(superficie.indices),
+              },
+            ]
+          : []
+      }),
+    }
   } finally {
     mundo?.descartar()
     for (const m of modelos.values()) m.descartar()

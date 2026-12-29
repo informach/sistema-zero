@@ -7231,6 +7231,20 @@ cor feita à mão. O pedido, a dica, a devolutiva e o Ouvir moram só no balão 
   `tests/botoes-no-cartao.test.ts` reprova.
 - O selo do cartão e o do pé da aula são o mesmo (`ehFacaVoce`, `lib/passos-da-parte.ts`): basta um momento no computador para a
   atividade inteira ser "Faça você". O momento que não é no computador mostra o cabeçalho de sempre, sem um segundo selo.
+- **Digitação** (`rodada.tsx` e `digitacao.tsx`, 29/12/2026): a última letra certa grava e confere sozinha (`praticaDireta`,
+  `hasCheckButton` e `decides` do core dizem isso à aula, à biblioteca e ao Admin). O verde aparece na hora, antes de a resposta
+  voltar. Sem internet, a frase continua verde e o cartão oferece o Conferir. As rodadas da aula ficam na linha do selo, e "Próxima
+  rodada" é a do cartão. Na biblioteca da Faísca, os programas do computador não abrem a janela da estrela
+  (`partida-do-jogo.tsx`): o que a criança fez continua à vista. `paraTreinarMais` leva ao fim da atividade as teclas que trocaram.
+  Provas: `tests/digitacao-na-aula.test.ts`, com as sete faixas, o teclado de verdade e a queda da internet.
+- **Oficina de Ideias** (`simulador/oficina.tsx`, 29/12/2026): na aula e na biblioteca, `OficinaStage`
+  (`activity-library/games/faisca-game-stage.tsx`) põe o quadro inicial no estado e calcula o pedido, a dica e a resposta com as
+  funções do core, sem esperar o servidor para escrever a frase. O único Conferir é o da atividade. Do Construtor em diante há
+  Desfazer. Depois de acertar, "Fazer de novo" vira um treino local: a resposta que valeu continua gravada. `comMaisUma` guarda no
+  máximo 60 escolhas por rodada, para o registro não encher.
+- **Conferir a Digitação e a Oficina no navegador:** o fluxo `Práticas no navegador` (`.github/workflows/praticas-no-navegador.yml`) roda sozinho em
+  push nas branches `ensaio/**`. Ele joga as 798 rodadas publicadas errando e acertando (`playground/praticas-jogar.mjs`), procura palavra partida
+  (`palavras.mjs`), fotografa a biblioteca, a aula e o Meu Computador (`praticas-fotos.mjs`, artefatos `fotos-*`) e gera os cadernos em PDF.
 - **Página solta**, com o CSS do Kids e sem servidor: `bun playground/computador.mjs` monta `.cache/computador/index.html`.
   `?m=<arquivo>&a=<chave>&r=<rodada>&n=<ações|tudo>&faixa=<faixa>` abre uma rodada; `?aula=computacao/aula-8&parte=3&feitos=1`, a aula.
 - `node playground/computador-jogar.mjs 1280x800` joga cada rodada com toques de verdade: conferir sem fazer nada, pela metade e

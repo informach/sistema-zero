@@ -149,6 +149,7 @@ describe('a tela', () => {
     test(`${faixa}: as etapas todas, uma só de agora, o nome da trilha é o título`, () => {
       const view = na(faixa, tela(faixa))
       expect(view.getByRole('heading', { level: 1, name: 'Criação de Jogos' })).toBeTruthy()
+      expect(view.queryByText('Como aprender nesta trilha')).toBeNull()
       expect(view.getByRole('tab', { name: 'Caminho' }).getAttribute('aria-selected')).toBe('true')
       const etapas = view.container.querySelectorAll('a[aria-haspopup="dialog"]')
       expect(new Set(Array.from(etapas, (a) => a.getAttribute('href'))).size).toBe(3)
@@ -162,6 +163,7 @@ describe('a tela', () => {
   for (const faixa of AGE_BANDS)
     test(`${faixa}: respeita a preferência por Lista ao voltar à trilha`, () => {
       const view = na(faixa, tela(faixa, trilha(), { vista: 'list' }))
+      expect(view.queryByText('Como aprender nesta trilha')).toBeNull()
       expect(view.getByRole('tab', { name: 'Lista' }).getAttribute('aria-selected')).toBe('true')
     })
 
@@ -209,7 +211,6 @@ describe('a tela', () => {
       expect(view.getByText('Entender e praticar.')).toBeTruthy()
       const conta = view.getByRole('progressbar', { name: '1 de 3 feitos' })
       expect(conta.getAttribute('aria-valuenow')).toBe('1')
-      expect(view.queryByText('Como aprender nesta trilha') === null).toBe(true)
       view.unmount()
       const pronta = na(faixa, tela(faixa, trilha({ done: 3 })))
       expect(pronta.getByText('Percurso concluído.')).toBeTruthy()

@@ -426,11 +426,19 @@ dbTest('a fila das publicações: só as salas de publicação, com o post e a r
 dbTest('o direito de quem abriu: o gravado na sala e o que o Members resolve agora', async () => {
   const asked: HostingRightsRequest[] = []
   let down = false
+  let invite = false
   const rights: HostingRightsReader = {
     async rightsOf(subject) {
       asked.push(subject)
       if (down) throw new HostingRightsUnavailable('fora')
-      return { state: 'covered', accessEnd: '2027-03-31T03:00:00.000Z', sources: ['family-plan'] }
+      return invite
+        ? {
+            state: 'covered',
+            accessEnd: '2027-03-31T03:00:00.000Z',
+            sources: ['invite'],
+            inviterFirstName: 'Pedro',
+          }
+        : { state: 'covered', accessEnd: '2027-03-31T03:00:00.000Z', sources: ['family-plan'] }
     },
   }
   const { rig, admin, openRoom } = await setup({ rights })
@@ -459,6 +467,17 @@ dbTest('o direito de quem abriu: o gravado na sala e o que o Members resolve ago
     sources: ['family-plan'],
   })
   expect(asked).toEqual([{ audience: saved.audience, profileId: saved.authorProfileId }])
+  // MP-47 (29/12): o nome de quem convidou é só do responsável; a equipe vê o convite sem ele.
+  invite = true
+  const withInvite = await admin.roomRights(reader(), room.roomId)
+  expect(AdminRoomRightsSchema.parse(withInvite)).toEqual(withInvite)
+  expect(withInvite.current).toEqual({
+    state: 'covered',
+    accessEnd: '2027-03-31T03:00:00.000Z',
+    sources: ['invite'],
+  })
+  expect(JSON.stringify(withInvite).includes('Pedro')).toBe(false)
+  invite = false
   // O Members fora do ar: só o gravado, nunca um direito inventado.
   down = true
   expect((await admin.roomRights(reader(), room.roomId)).current).toBeNull()

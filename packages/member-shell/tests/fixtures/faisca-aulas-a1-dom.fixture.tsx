@@ -33,7 +33,7 @@ async function mount(item: AulaFaiscaMomento) {
   let state: ActivityFaiscaGameState = createFaiscaGameState(item.config)
   let marks: ReadonlySet<string> = new Set()
   let decided = 0
-  const said: string[] = []
+  const said: (string | null)[] = []
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
@@ -181,7 +181,7 @@ test('A04 M1: toque é errado (os cartões piscam); palma e a parte que recomeç
   await game.close()
 })
 
-test('Aula gravada: repete a conferência indisponível uma vez e permite tentar de novo sem refazer a jogada', async () => {
+function aulaGravada() {
   const content: InteractiveBlock = {
     kind: 'interactive',
     title: 'Faça você',
@@ -212,6 +212,25 @@ test('Aula gravada: repete a conferência indisponível uma vez e permite tentar
     blockRevision: 'r1',
     content: publicInteractiveBlock(content),
   }
+  return { content, block }
+}
+
+function criarTela() {
+  const container = document.createElement('div')
+  document.body.append(container)
+  const root = createRoot(container)
+  const tap = async (label: string) => {
+    const button = [...container.querySelectorAll('button')].find((b) =>
+      (b.getAttribute('aria-label') ?? b.textContent)?.startsWith(label),
+    )
+    if (!button) throw new Error(`Faltou ${label}: ${container.textContent?.slice(-295)}`)
+    await act(async () => button.click())
+  }
+  return { container, root, tap }
+}
+
+test('Aula gravada: repete a conferência indisponível uma vez e permite tentar de novo sem refazer a jogada', async () => {
+  const { content, block } = aulaGravada()
   const attempts: LearningAttemptCommand[] = []
   let saves = 0
   const adapter: LearningExecutionAdapter = {
@@ -242,16 +261,7 @@ test('Aula gravada: repete a conferência indisponível uma vez e permite tentar
       }
     },
   }
-  const container = document.createElement('div')
-  document.body.append(container)
-  const root = createRoot(container)
-  const tap = async (label: string) => {
-    const button = [...container.querySelectorAll('button')].find((b) =>
-      (b.getAttribute('aria-label') ?? b.textContent)?.startsWith(label),
-    )
-    if (!button) throw new Error(`Faltou ${label}: ${container.textContent?.slice(-295)}`)
-    await act(async () => button.click())
-  }
+  const { container, root, tap } = criarTela()
   const aguardar = async () =>
     act(async () => {
       await new Promise((resolve) => setTimeout(resolve, 440))
@@ -298,5 +308,70 @@ test('Aula gravada: repete a conferência indisponível uma vez e permite tentar
   } finally {
     await act(async () => root.unmount())
     container.remove()
+  }
+})
+
+test('Rascunho lento só envia a última edição na fila e a falha antiga não suja a atual', async () => {
+  const { block } = aulaGravada()
+  const { container, root, tap } = criarTela()
+  const liberar = Promise.withResolvers<void>()
+  const enviadas: unknown[] = []
+  const adapter: LearningExecutionAdapter = {
+    context: 'recorded',
+    viewerId: 'qa',
+    scopeId: 'qa-fila',
+    progress: [],
+    saveProgress: async (blockId, input) => {
+      enviadas.push(input.answers)
+      if (enviadas.length === 1) {
+        await liberar.promise
+        throw { status: 503, code: 'LEARNING_IDENTITY_UNAVAILABLE' }
+      }
+      return {
+        ...input,
+        blockId,
+        positionSeconds: null,
+        attemptsCount: 0,
+        updatedAt: new Date().toISOString(),
+        result: null,
+      }
+    },
+    attempt: async () => {
+      throw new Error('Sem tentativa')
+    },
+  }
+  const flush = () =>
+    act(async () => {
+      window.dispatchEvent(new Event('pagehide'))
+    })
+  try {
+    await act(async () =>
+      root.render(
+        <LearningExecutionProvider value={adapter}>
+          <InteractiveLessonBlock block={block} />
+        </LearningExecutionProvider>,
+      ),
+    )
+    for (const i of [1, 2, 3]) {
+      await tap(`Peça ${i}`)
+      await tap(`Lugar ${i}`)
+      await flush()
+    }
+    expect(enviadas).toHaveLength(1)
+    const ultima = JSON.parse(
+      localStorage.getItem('sz:learning:qa:qa-fila:faca:r1') ?? '{}',
+    ).answers
+    expect(ultima).toBeDefined()
+    expect(ultima).not.toEqual(enviadas[0])
+    await act(async () => liberar.resolve())
+    await flush()
+    expect(enviadas).toHaveLength(2)
+    expect(enviadas[1]).toEqual(ultima)
+    expect(container.textContent).toContain('Respostas salvas.')
+  } finally {
+    liberar.resolve()
+    await act(async () => root.unmount())
+    container.remove()
+    localStorage.removeItem('sz:learning:qa:qa-fila:faca:r1')
   }
 })

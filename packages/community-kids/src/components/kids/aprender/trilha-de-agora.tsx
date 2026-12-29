@@ -97,12 +97,10 @@ export function TrilhaDeAgora({ faixa, track }: { faixa: AgeBand; track: Learner
       {track.total === 0 ? null : jovem ? (
         <Progresso feito={track.done} total={track.total} rotulo="Etapas da trilha" conta={conta} />
       ) : (
-        <div>
+        <div className="kz-etapas-da-capa">
           <Bolinhas feitas={track.done} total={track.total} rotulo={conta} />
           {faixa === 'faisca' ? null : (
-            <p aria-hidden className="mt-1.5">
-              {faixa === 'explorador' ? `${nome} · ${conta}` : conta}
-            </p>
+            <p aria-hidden>{faixa === 'explorador' ? `${nome} · ${conta}` : conta}</p>
           )}
         </div>
       )}

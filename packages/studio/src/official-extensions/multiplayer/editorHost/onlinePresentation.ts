@@ -106,8 +106,7 @@ export async function presentOnlineRoomGame(input: {
   const project = javaScriptProject(prepared)
   if (!project) throw new OnlineRoomRefusal('engine')
   const support = labSupport(project)
-  if (!support.ok && (support.code === 'pro' || support.code === 'pro-world'))
-    throw new OnlineRoomRefusal(support.code)
+  if (!support.ok && support.code === 'pro') throw new OnlineRoomRefusal(support.code)
   if (!support.ok || isLabPythonEngine(support.engineId)) throw new OnlineRoomRefusal('engine')
   const engineId = support.engineId
   const request = {

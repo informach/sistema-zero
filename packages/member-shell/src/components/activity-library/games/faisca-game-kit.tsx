@@ -41,7 +41,7 @@ import {
 import type { FaiscaRound } from './faisca-av-kit'
 
 /** A fala curta no balão. `quase` marca o que não deu certo. */
-export type DizerNoBalao = (text: string, tipo?: 'dica' | 'quase') => void
+export type DizerNoBalao = (text: string | null, tipo?: 'dica' | 'quase') => void
 
 /**
  * Peças comuns dos jogos da Faísca (5–6 anos): sem leitura obrigatória, alvos grandes, e todo

@@ -21,6 +21,18 @@ export interface EnsureBuyerInput {
   source?: string
 }
 
+/**
+ * MP-47 (29/12/2026): quem convidou, no presente do link de convite de uma pessoa (embaixador ou
+ * conta). Só o primeiro nome (`inviterFirstNameOf` do Core) e a conta, quando a pessoa tem uma: o
+ * Members guarda o nome com a concessão para o cartão das salas da criança ("pelo convite de
+ * Pedro") e usa a conta só para apagar o nome quando essa pessoa pede a exclusão. Campanha e
+ * benefício de curso não levam.
+ */
+export interface GrantInviter {
+  firstName: string
+  accountId?: string
+}
+
 /** Corpo de `POST /members/webhooks/grant-manual` (gateway → members, resign). */
 export interface GrantManualCourseInput {
   userId: string
@@ -33,6 +45,7 @@ export interface GrantManualCourseInput {
   deliveryId: string
   /** Só no presente adulto; ausente = Kids (o corpo Kids continua byte a byte o de antes). */
   audience?: 'adult'
+  inviter?: GrantInviter
 }
 
 /**
@@ -51,12 +64,14 @@ export interface GrantManualOfferInput {
   accessPolicy?: GiftAccessPolicy
   audience: GiftAudience
   deliveryId: string
+  inviter?: GrantInviter
 }
 
 export interface GrantMuralVisitorInput {
   userId: string
   sourceId: string
   deliveryId: string
+  inviter?: GrantInviter
 }
 
 export interface GrantMuralTrialInput extends GrantMuralVisitorInput {

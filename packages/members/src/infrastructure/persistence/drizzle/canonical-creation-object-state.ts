@@ -12,6 +12,7 @@ import { learningSubjectCoordinates } from './learning-subject-coordinates'
 import {
   learningMoldaObjects,
   learningPintaCausalObjects,
+  learningSonoraObjects,
   learningStudioSealedObjects,
 } from './schema'
 
@@ -24,14 +25,14 @@ export async function assertCanonicalCreationObjectsPromotable(
   tx: Pick<Database, 'execute'>,
   input: {
     identity: LearningStorageIdentity
-    tool: 'pinta' | 'studio' | 'molda'
+    tool: 'pinta' | 'studio' | 'molda' | 'sonora'
     objectKeys: readonly string[]
     beforeSql: () => Promise<void>
   },
 ) {
   const identity = LearningStorageIdentitySchema.parse(input.identity),
     owner = learningSubjectCoordinates(identity),
-    tool = z.enum(['pinta', 'studio', 'molda']).parse(input.tool),
+    tool = z.enum(['pinta', 'studio', 'molda', 'sonora']).parse(input.tool),
     keys = z.array(z.string().min(1).max(1024)).min(1).max(4096).parse(input.objectKeys)
   if (new Set(keys).size !== keys.length) throw new CreationObjectNotPromotableError()
   const canonicalPrefix = `subject-creations/v1/${identity.kind}/`,
@@ -52,7 +53,9 @@ export async function assertCanonicalCreationObjectsPromotable(
         ? learningPintaCausalObjects
         : tool === 'studio'
           ? learningStudioSealedObjects
-          : learningMoldaObjects,
+          : tool === 'sonora'
+            ? learningSonoraObjects
+            : learningMoldaObjects,
     r = canonicalCreationRetirementReceipts
   await input.beforeSql()
   const denied =

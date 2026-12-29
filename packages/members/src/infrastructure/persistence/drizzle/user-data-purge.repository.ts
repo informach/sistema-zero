@@ -52,6 +52,7 @@ import {
   galleryCopyAttempts,
   gamificationProfiles,
   guardianCreationDrops,
+  inviteGiftInviters,
   kidsJourneyEarned,
   kidsJourneyPreparationOwners,
   leagueMembership,
@@ -450,6 +451,16 @@ export class DrizzleUserDataPurgeRepository
           ),
         )
       await tx.delete(entitlements).where(inArray(entitlements.userId, userIds))
+      // MP-47 (29/12/2026): o nome de quem convidou sai com a conta que recebeu o presente e com
+      // a conta de quem convidou (a exclusão de qualquer uma das duas apaga a linha).
+      await tx
+        .delete(inviteGiftInviters)
+        .where(
+          or(
+            inArray(inviteGiftInviters.userId, userIds),
+            inArray(inviteGiftInviters.inviterAccountId, userIds),
+          ),
+        )
       await tx.delete(lessonCompletions).where(inArray(lessonCompletions.userId, userIds))
       await tx.delete(lessonProgress).where(inArray(lessonProgress.userId, userIds))
       // O que a criança escreveu ou falou na aula (a reflexão, a previsão e o "aprendi").

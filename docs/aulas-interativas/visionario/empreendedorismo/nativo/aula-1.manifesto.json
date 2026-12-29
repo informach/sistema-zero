@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Copos que voltam. Estimar a adesão ao aluguel. Mostre o bloco Faça você. Consulte a previsão do público a R$ 5 antes de escolher a capacidade. Mostre uma escolha na Oficina de Ideias e como usar a resposta do teste para decidir o que mudar."
+      "plannedVideo": "Título: Copos que voltam. Estimar a adesão ao aluguel. Mostre o bloco Faça você. Consulte a previsão do público a R$ 5 antes de escolher a capacidade. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
     },
     {
       "key": "orientacao",
@@ -30,7 +30,7 @@
       "content": {
         "kind": "interactive",
         "title": "Oficina de Ideias",
-        "instructions": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "hints": [],
         "required": true,
         "activity": {
@@ -43,7 +43,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                 "hints": ["Consulte a previsão do público a R$ 5 antes de escolher a capacidade."],
                 "config": {
                   "mechanic": "simulador",
@@ -51,7 +51,7 @@
                   "id": "of-vs-s1-1",
                   "band": "visionario",
                   "title": "Copos que voltam",
-                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                   "help": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
@@ -64,7 +64,7 @@
                     {
                       "title": "Copos que voltam",
                       "app": "Oficina de Ideias",
-                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "tip": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade.",
                       "done": [
                         {
@@ -85,7 +85,7 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Alcance a meta da rodada e confira."
+                      "hint": "Mude uma escolha e toque em Conferir."
                     }
                   ],
                   "example": [["oficina", "70,5,0"]],
@@ -100,7 +100,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                 "hints": ["Consulte a previsão do público a R$ 5 antes de escolher a capacidade."],
                 "config": {
                   "mechanic": "simulador",
@@ -108,7 +108,7 @@
                   "id": "of-vs-s1-2",
                   "band": "visionario",
                   "title": "Copos que voltam",
-                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                   "help": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
@@ -121,7 +121,7 @@
                     {
                       "title": "Copos que voltam",
                       "app": "Oficina de Ideias",
-                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "tip": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade.",
                       "done": [
                         {
@@ -142,7 +142,7 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Alcance a meta da rodada e confira."
+                      "hint": "Mude uma escolha e toque em Conferir."
                     }
                   ],
                   "example": [["oficina", "90,5,0"]],
@@ -157,7 +157,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                 "hints": ["Consulte a previsão do público a R$ 5 antes de escolher a capacidade."],
                 "config": {
                   "mechanic": "simulador",
@@ -165,7 +165,7 @@
                   "id": "of-vs-s1-3",
                   "band": "visionario",
                   "title": "Copos que voltam",
-                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                   "help": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
@@ -178,7 +178,7 @@
                     {
                       "title": "Copos que voltam",
                       "app": "Oficina de Ideias",
-                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "tip": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade.",
                       "done": [
                         {
@@ -199,7 +199,7 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Alcance a meta da rodada e confira."
+                      "hint": "Mude uma escolha e toque em Conferir."
                     }
                   ],
                   "example": [["oficina", "50,5,0"]],

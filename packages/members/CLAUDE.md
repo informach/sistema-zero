@@ -84,8 +84,26 @@ constantes de `studio-work-continuity`. A decisão do jogo hospedado (`decide`) 
 classificação (o `intervalsOf` lê as mesmas fontes sem classificar). A conta da criança é a do
 registro; no adulto, um perfil infantil nunca vira conta adulta. Quem usa: o cartão das salas da
 criança no Família e o direito de quem abriu no Admin (pelo serviço de salas). O presente do link
-de convite (`scholarship:` na matrícula) é `invite`; a matrícula não guarda quem convidou.
+de convite (`scholarship:` na matrícula) é `invite`.
 Testes: `tests/unit/hosting-rights.test.ts`.
+
+**Nome de quem convidou (MP-47, 29/12/2026, tabela `invite_gift_inviters`, migration gerada):** o
+`POST /members/webhooks/grant-manual` aceita `inviter: { firstName, accountId? }` (o Referrals manda
+no presente de convite de uma pessoa). Depois da concessão e ANTES de marcar a entrega, o
+`InviteGiftInviterService` aplica de novo a régua do Core (`inviterFirstNameOf`: só a primeira
+palavra, NFC, sem caractere de controle ou de formatação, até 40 pontos de código cortados por
+grafema) e grava a linha por `source_id` (`scholarship:<resgate>`, CHECK), com a conta que recebeu
+(`user_id`) e a de quem convidou (`inviter_account_id`, só para a exclusão; nunca sai do Members).
+Nome que não vale ou sem o campo: nada é gravado (a reentrega antiga não apaga). Outra conta com o
+mesmo `source_id` não troca a linha. O `HostingRightsService` lê os nomes das origens `invite` que
+contaram (`SourcedRightsInterval.inviteSourceId`, pela conta que recebeu) e devolve
+`inviterFirstName` (com dois convites, o que vai mais longe); os nomes fora do ar = 503, como as
+outras leituras. A exclusão: a purga da conta (`user-data-purge`, por `user_id` OU
+`inviter_account_id`) e a remoção adulta (passo `invite_gift_inviters`, política
+`members-adult-namespace-v11`, as mesmas disposições da v10 do Sonora; a v11 entrou no Core). Na cobertura da
+exclusão da criança é `not_child`. Concessões anteriores não têm linha ("por um convite").
+Testes: `tests/unit/hosting-rights.test.ts`, `tests/integration/grant-manual-webhook.test.ts` e, no
+Postgres real, `tests/db/user-data-purge.test.ts` e `tests/db/adult-removal-peer.test.ts`.
 
 ## Jogo hospedado do Mural: T + 12 meses (MP-26, 24/12/2026)
 

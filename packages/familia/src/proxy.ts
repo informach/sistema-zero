@@ -35,6 +35,8 @@ export const proxy = createMemberProxy({
     '/criar',
     '/estudio',
     '/pinta',
+    '/sonora',
+    '/meu-computador',
     '/molda',
     '/pensa',
     '/como-fazer',

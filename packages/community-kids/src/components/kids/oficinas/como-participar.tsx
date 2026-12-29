@@ -65,7 +65,7 @@ export function ComoParticipar({ viewerId }: { viewerId: string | null }) {
         escolhidas={jeito ? [jeito] : []}
         onEscolher={escolher}
         emLinha
-        ladoALado
+        className="kz-participacao"
       />
       <p className="kz-apoio m-0">
         A sala começa com a câmera e o microfone desligados. Durante a oficina, Pedir ajuda chama só

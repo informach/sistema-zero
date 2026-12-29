@@ -1,3 +1,5 @@
+import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
+
 /** A ordem do roteiro. O acervo devolve os ids em ordem própria. */
 const digitacao = [
   ['faisca', 'basico', ['Ache a vogal', 'O eco da letra', 'Troca de tecla']],
@@ -50,6 +52,53 @@ const oficina = [
   ['realizador', 'intermediario', ['Saldo de abertura', 'Parcela final', 'Risco de caixa']],
   ['realizador', 'avancado', ['Resultado líquido', 'Dentro do orçamento', 'Condições finais']],
 ] as const
+/** O desafio que fecha a trilha de cada faixa. */
+const desafios = {
+  digitacao: {
+    faisca: 'A senha do Zappy',
+    explorador: 'Um convite no parque',
+    construtor: 'O anúncio da feira',
+    inventor: 'Alerta na estufa',
+    arquiteto: 'A entrega do pátio',
+    visionario: 'O balanço do festival',
+    realizador: 'Pedido confirmado',
+  },
+  empreendedorismo: {
+    faisca: 'A feira do bairro',
+    explorador: 'A última encomenda',
+    construtor: 'O festival de limonada',
+    inventor: 'Um quiosque para todos',
+    arquiteto: 'A gráfica do bairro',
+    visionario: 'O circuito sustentável',
+    realizador: 'A carteira de clientes',
+  },
+} as const satisfies Record<string, Record<AgeBand, string>>
+
+export type LugarDaPratica = Readonly<{
+  materia: keyof typeof desafios
+  faixa: AgeBand
+  nivel: 'basico' | 'intermediario' | 'avancado'
+  /** A parada no mapa do nível. `null`: é o desafio final da trilha. */
+  numero: number | null
+}>
+/** De que matéria, nível e parada é a atividade. Nenhum título se repete entre as faixas. */
+export function lugarDaPratica(titulo: string): LugarDaPratica | null {
+  const nome = titulo.trim()
+  for (const [materia, catalogo] of [
+    ['digitacao', digitacao],
+    ['empreendedorismo', oficina],
+  ] as const) {
+    for (const [faixa, nivel, titulos] of catalogo) {
+      const i = (titulos as readonly string[]).indexOf(nome)
+      if (i >= 0) return { materia, faixa, nivel, numero: i + 1 }
+    }
+    for (const [faixa, final] of Object.entries(desafios[materia]))
+      if (final === nome)
+        return { materia, faixa: faixa as AgeBand, nivel: 'avancado', numero: null }
+  }
+  return null
+}
+
 /** Exige a edição completa da mesma faixa, sem duplicatas, e conserva as revisões autorizadas. */
 export function ordemDaPratica<T extends { title: string }>(atividades: readonly T[]) {
   if (atividades.length !== 3) return null

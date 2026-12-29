@@ -140,7 +140,13 @@ describe('o cartão da criança no Início', () => {
     expect(screen.getByText('O tempo de hoje não carregou.')).toBeTruthy()
   })
 
-  test('sem curso em andamento, o convite para sugerir uma atividade', () => {
+  test.each([
+    { completed: 0, title: 'Por onde começar no Kids?' },
+    { completed: 1, title: 'Hora de escolher o próximo desafio.' },
+  ])('sem curso em andamento e com $completed concluído(s), sugere atividade para o perfil', ({
+    completed,
+    title,
+  }) => {
     render(
       withRouter(
         <ChildWeekCard
@@ -148,14 +154,22 @@ describe('o cartão da criança no Início', () => {
             stats: lido(
               stats({
                 courses: [],
-                counts: { badges: 0, coursesInProgress: 0, coursesCompleted: 1, submissions: 0 },
+                counts: {
+                  badges: 0,
+                  coursesInProgress: 0,
+                  coursesCompleted: completed,
+                  submissions: 0,
+                },
               }),
             ),
           })}
         />,
       ),
     )
-    expect(screen.getByText('Ainda não começou outro curso.')).toBeTruthy()
+    expect(screen.getByText(title)).toBeTruthy()
+    expect(
+      screen.getByText('Você pode sugerir uma atividade e deixar a escolha com Theo.'),
+    ).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Sugerir uma atividade' }).getAttribute('href')).toBe(
       `/aprender/bibliotecas?crianca=${ID}`,
     )

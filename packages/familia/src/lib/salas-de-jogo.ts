@@ -4,9 +4,10 @@ import {
   type GuardianRooms,
   GuardianRoomsSchema,
 } from '@sistemazero/core/multiplayer/guardian-rooms'
-import type {
-  HostingRights,
-  HostingRightsSource,
+import {
+  type HostingRights,
+  type HostingRightsSource,
+  isInviterFirstName,
 } from '@sistemazero/core/multiplayer/hosting-rights'
 import { GuardianStudioGamesSchema } from '@sistemazero/core/parent-controls/guardian-studio-games'
 import { diaPorExtenso, horaCurta } from './multiplayer-responsavel'
@@ -168,9 +169,20 @@ export const ORIGEM_DO_DIREITO: Readonly<Record<HostingRightsSource, string>> = 
   team: 'por uma liberação da equipe do Sistema Zero',
 }
 
-/** "pelo plano da família", "pelo plano da família e pela escola"; sem fonte, `null`. */
-export function origemDoDireito(sources: readonly HostingRightsSource[]): string | null {
-  const partes = sources.map((source) => ORIGEM_DO_DIREITO[source])
+/**
+ * "pelo plano da família", "pelo plano da família e pela escola"; sem fonte, `null`. Com o primeiro
+ * nome de quem convidou (MP-47, 29/12/2026), o convite vira "pelo convite de Pedro": a forma com
+ * "de" não adivinha o gênero pelo nome. Sem nome, ou com um nome fora da régua do Core (vazio, só
+ * espaços, caractere de controle), fica "por um convite".
+ */
+export function origemDoDireito(
+  sources: readonly HostingRightsSource[],
+  inviterFirstName?: string | null,
+): string | null {
+  const nome = isInviterFirstName(inviterFirstName) ? inviterFirstName : null
+  const partes = sources.map((source) =>
+    source === 'invite' && nome ? `pelo convite de ${nome}` : ORIGEM_DO_DIREITO[source],
+  )
   if (!partes.length) return null
   if (partes.length === 1) return partes[0] ?? null
   return `${partes.slice(0, -1).join(', ')} e ${partes.at(-1)}`
@@ -192,7 +204,7 @@ export function frasesDoDireito(
   agora: Date = new Date(),
 ): string[] {
   if (!rights || rights.state === 'none') return []
-  const origem = origemDoDireito(rights.sources)
+  const origem = origemDoDireito(rights.sources, rights.inviterFirstName)
   if (rights.state === 'covered') {
     const prazo = rights.accessEnd ? `até ${dataCompleta(rights.accessEnd)}` : null
     const partes = [prazo, origem].filter((parte): parte is string => parte !== null)

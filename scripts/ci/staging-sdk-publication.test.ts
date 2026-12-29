@@ -96,17 +96,37 @@ const sha256 = (bytes: string | Buffer) => createHash('sha256').update(bytes).di
 const policyFile = (sha: string) =>
   readFileSync(`packages/members/src/infrastructure/config/studio-authoring-catalogs/${sha}.json`)
 
-test('each environment entry pins its own permanent identity; production keeps its reviewed one', () => {
+test('the reviewed releases pin both environments to the same qualified image and SDK', () => {
   const releases = JSON.parse(
     readFileSync('scripts/release/objectives-python-releases.json', 'utf8'),
   )
   expect(Object.keys(releases).sort()).toEqual(['production', 'staging'])
+  const staging = JSON.parse(readFileSync('scripts/release/objectives-python-staging.json', 'utf8'))
+  const production = JSON.parse(
+    readFileSync('scripts/release/objectives-python-production.json', 'utf8'),
+  )
+  const worker = JSON.parse(readFileSync('packages/studio-runtime/wrangler.jsonc', 'utf8'))
   expect(releases.production).toEqual({
-    releaseId: '2026-12-12-objectives-1',
-    beforePolicySha256: JSON.parse(
-      readFileSync('scripts/release/objectives-python-production.json', 'utf8'),
-    ).beforePolicySha256,
+    releaseId: '2026-12-28-multiplayer-raylib-1',
+    schoolOrigin: 'https://escola-production-05542496.up.railway.app',
+    multiplayer: true,
+    multiplayerPgzero: true,
+    multiplayerPygame: true,
+    multiplayerRaylib2d: true,
+    multiplayerRaylib3d: true,
+    beforePolicySha256: '1d2224e29fd44e80811c276ba597807017b43b3541d8763a74808719e839c38d',
   })
+  expect(production.environment).toBe('production')
+  expect(production.beforePolicySha256).toBe(releases.production.beforePolicySha256)
+  expect(production.qualificationRun).toBe('52366301479')
+  expect(production.qualifiedSource).toBe('85b10e150b80401de9fcf0d11c1266f75ad3c54f')
+  expect(production.qualificationRun).toBe(staging.qualificationRun)
+  expect(production.qualifiedSource).toBe(staging.qualifiedSource)
+  expect(production.distributionSha256).toMatch(/^[0-9a-f]{64}$/)
+  expect(production.distributionSha256).toBe(staging.distributionSha256)
+  expect(worker.vars.STUDIO_PYTHON_DISTRIBUTIONS_SHA256).toBe(production.afterSha256)
+  expect(sha256(policyFile(production.afterPolicySha256))).toBe(production.afterPolicySha256)
+  expect(releases.staging.schoolOrigin).toBe('https://escola-staging.up.railway.app')
   expect(releases.staging.releaseId).not.toBe(releases.production.releaseId)
   expect(releases.staging.multiplayer).toBe(true)
   for (const entry of Object.values(releases) as { beforePolicySha256: string }[])

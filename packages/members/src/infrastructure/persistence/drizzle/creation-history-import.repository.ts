@@ -2032,6 +2032,9 @@ export async function readNativeCreationRowsOn(
       'learning_molda_objects:'||${fixed(['id', 'item_id', 'object_key'])} as f
       from members.learning_molda_objects c where c.creator_account_snapshot_id is not null`,
     sql`select c.subject_kind, c.subject_id, c.creator_account_snapshot_id, false as intent,
+      'learning_sonora_objects:'||${fixed(['id', 'item_id', 'object_key'])} as f
+      from members.learning_sonora_objects c where c.creator_account_snapshot_id is not null`,
+    sql`select c.subject_kind, c.subject_id, c.creator_account_snapshot_id, false as intent,
       'learning_lesson_creation_objects:'||${fixed(['id', 'operation_id', 'tool', 'block_id', 'revision', 'object_key', 'role', 'gzip_sha256', 'bytes'])} as f
       from members.learning_lesson_creation_objects c
       where c.provenance in ('native_intent','profile_merge') and c.creator_account_snapshot_id is not null`,

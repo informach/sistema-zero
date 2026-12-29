@@ -14,7 +14,7 @@ const DECISOES = ['Uma', 'Duas', 'Três', 'Quatro', 'Cinco', 'Seis', 'Sete', 'Oi
 
 /** "Três decisões esperam por você." / "Uma decisão espera por você." / sem nenhuma, o "nada". */
 export function decisoesFrase(count: number): string {
-  if (count <= 0) return 'Nada esperando por você hoje.'
+  if (count <= 0) return 'Tudo em dia com as decisões da família.'
   if (count === 1) return 'Uma decisão espera por você.'
   return `${DECISOES[count - 1] ?? count} decisões esperam por você.`
 }

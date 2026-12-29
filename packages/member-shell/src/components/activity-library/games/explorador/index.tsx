@@ -87,8 +87,14 @@ function AulaExpFinancas(props: ExploradorGameProps<'aula_exp_financas'>) {
   )
 }
 
+const Sonora = lazy(() => import('../../../sonora'))
 const MesaVirtual = lazy(() => import('../../../simulador'))
 const JOGOS: ExploradorJogos = {
+  sonora: (props) => (
+    <Suspense fallback={<EsperaDaFaixa ferramenta="jogo" />}>
+      <Sonora key={props.config.id} {...props} />
+    </Suspense>
+  ),
   simulador: (props) => (
     <Suspense fallback={<EsperaDaFaixa ferramenta="jogo" />}>
       <MesaVirtual key={props.config.id} {...props} />

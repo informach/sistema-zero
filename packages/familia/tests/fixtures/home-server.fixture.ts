@@ -273,7 +273,13 @@ mock.module('@sistemazero/member-shell/routes/live', () => ({
 mock.module('@/server/shell-context', () => ({
   shell: {
     members: {
-      bandTracksReadonly: async () => (falha('tracks') ? null : { official: [], free: [] }),
+      bandTracksReadonly: async () =>
+        falha('tracks')
+          ? null
+          : {
+              official: trilha ? [{ items: [{ kind: 'course', slug: trilha, done: false }] }] : [],
+              free: [],
+            },
       getGamificationReadonly: () =>
         resposta('rhythm', {
           streak: { current: 2, best: 4, weekDays: [true, false, true, true, false, false, false] },
@@ -348,11 +354,13 @@ async function inicio(): Promise<Home> {
   return home
 }
 
+let trilha: string | null = null
 let cursosPais: unknown[] = []
 let detalhe: unknown
 let esperaDaLista: Promise<void> | undefined
 let aoLerDetalhe: (() => void) | undefined
 function reset() {
+  trilha = null
   esperaDaLista = undefined
   aoLerDetalhe = undefined
   cursosPais = []
@@ -510,6 +518,7 @@ test('sem criança: nada da criança é lido, a vaga do plano decide o cartão',
   expect(home.workshops).toBeNull()
   expect(home.decisions).toEqual({ state: 'ok', value: { count: 0, items: [] } })
   expect(home.vagaParaCrianca).toBe(true)
+  expect(home.semPlanoConfirmado).toBe(false)
   expect(chamadas).toHaveLength(0)
   // A resposta das boas-vindas, a criação salva por último (sem a apagada) e o Mural da semana.
   expect(home.boasVindas).toBe('just_me')
@@ -644,6 +653,9 @@ test('duas compras para responsáveis sem filhos aparecem e a aula em andamento 
   const home = await inicio()
   expect(home.myCourses).toHaveLength(2)
   expect(home.nextCourse?.courseId).toBe('outro')
+  expect(home.semPlanoConfirmado).toBe(true)
+  falhar.add('plano')
+  expect((await inicio()).semPlanoConfirmado).toBe(false)
   expect(detalhe).toEqual({ slug: 'segundo', parents: true })
   expect(home.temCrianca).toBe(false)
   expect(home.escola).toBeNull()
@@ -674,4 +686,19 @@ test('a vitrine para responsáveis indisponível não prova que a família só t
   expect(home.cursosParaPaisFalharam).toBe(true)
   expect(home.escola).toBeNull()
   expect(home.children).toHaveLength(2)
+})
+
+test('a retomada da aula do adulto vem antes de uma trilha nova no Início', async () => {
+  reset()
+  criancas = []
+  trilha = 'novo'
+  cursos = ['novo', 'iniciado'].map((slug, i) => ({
+    courseId: slug,
+    courseSlug: slug,
+    progress: { completedLessons: i, totalLessons: 3 },
+    continueLessonId: i ? 'continuar' : null,
+  }))
+  const home = await inicio()
+  expect(home.nextCourse?.courseSlug).toBe('iniciado')
+  expect(home.semPlanoConfirmado).toBe(false)
 })

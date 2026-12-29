@@ -76,7 +76,7 @@ export interface LearningCreationsRepository<Context = LearningStorageContext> {
   remove(context: Context, input: LearningCreationDelete): Promise<CreationDeleteResult>
   numberedIntent(
     context: Context,
-    input: { tool: 'pinta' | 'molda'; itemId: string; operationId: string },
+    input: { tool: 'pinta' | 'molda' | 'sonora'; itemId: string; operationId: string },
   ): Promise<NumberedCreationIntentView>
   paletteHead(
     context: Context,

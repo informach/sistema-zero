@@ -12,14 +12,22 @@ export function PageTabs<K extends string>({
   label,
   tabs,
   current,
+  wrap = false,
 }: {
   label: string
   tabs: readonly PageTab<K>[]
   current: K
+  wrap?: boolean
 }) {
   return (
     <nav aria-label={label} className="mt-3 overflow-x-auto">
-      <ul className="sz-abas m-0 min-w-max list-none flex-nowrap p-0">
+      <ul
+        className={
+          wrap
+            ? 'sz-abas m-0 list-none flex-wrap p-0 max-md:[&_a]:px-2'
+            : 'sz-abas m-0 min-w-max list-none flex-nowrap p-0'
+        }
+      >
         {tabs.map((tab) => (
           <li key={tab.key}>
             <Link

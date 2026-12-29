@@ -1,195 +1,176 @@
 'use client'
-import type { CSSProperties } from 'react'
 
-type Tecla = [string, number, number]
-type Alvo = [string, number]
+import { clsx } from 'clsx'
+import { ArrowBigUp, CornerDownLeft, Delete } from 'lucide-react'
+import type { CSSProperties, KeyboardEvent } from 'react'
+import { Desenho } from '../icone'
+import type { Icone } from '../tipos'
+import { type Alvo, corDoDedo, maoDoShift, symbols, type TeclaDaRodada } from './teclas'
 
-import { ArrowBigUp, ArrowRightToLine, CornerDownLeft, Delete } from 'lucide-react'
-export const cores = [
-  '#f35286',
-  '#ff9639',
-  '#37b979',
-  '#4085ff',
-  '#deb11a',
-  '#deb11a',
-  '#9563f8',
-  '#14b5b7',
-  '#ff9639',
-  '#f35286',
-]
-const row = (chars: string, nums: string): Tecla[] =>
-  [...chars].map((c, i) => [c, Number(nums[i]), 1])
-export const rows: Tecla[][] = [
-  [["'", 0, 1], ...row('1234567890-=', '012336678999'), ['Apagar', 9, 2]],
-  [['Tab', 0, 1.5], ...row('qwertyuiop´[', '012336678999'), ['Enter', 9, 1.5]],
-  [['Caps', 0, 1.8], ...row('asdfghjklç~]', '012336678999'), ['↵', 9, 1.2]],
-  [['Shift', 0, 1.3], ...row('\\zxcvbnm,.;/', '0012336678999'), ['Shift', 9, 1.7]],
-  [
-    ['Ctrl', 0, 1.6],
-    ['Alt', 3, 1.6],
-    [' ', 5, 8.6],
-    ['Alt Gr', 6, 1.6],
-    ['Ctrl', 9, 1.6],
-  ],
-]
-const symbols: Record<string, string> = {
-  "'": '"',
-  1: '!',
-  2: '@',
-  3: '#',
-  4: '$',
-  5: '%',
-  6: '¨',
-  7: '&',
-  8: '*',
-  9: '(',
-  0: ')',
-  '-': '_',
-  '=': '+',
-  '´': '`',
-  '[': '{',
-  ']': '}',
-  '~': '^',
-  '\\': '|',
-  ',': '<',
-  '.': '>',
-  ';': ':',
-  '/': '?',
+const FIGURA: Record<string, Icone> = { Apagar: Delete, Enter: CornerDownLeft }
+const NOME: Record<string, string> = {
+  ' ': 'Espaço',
+  '´': 'Tecla do acento agudo',
+  '~': 'Tecla do til',
 }
-export const marks: Record<string, string> = {
-  '´': '\u0301',
-  '~': '\u0303',
-  '^': '\u0302',
-  '`': '\u0300',
-}
-const markFor = (c: string | undefined) => Object.keys(marks).find((m) => marks[m] === c)
-const letters = rows.flat().filter(([k]) => k.length === 1)
-export function nextKey(char: string, accent: string, shift: boolean, caps: boolean): Alvo {
-  const [base = char, mark] = [...char.normalize('NFD')]
-  const sinal = markFor(mark)
-  // Um acento incorreto pode ser trocado antes de digitar a vogal.
-  if (accent && !sinal) return ['Apagar', 9]
-  const first = sinal && sinal !== accent ? sinal : char.toLowerCase() === 'ç' ? char : base
-  const sym = Object.keys(symbols).find((k) => symbols[k] === first)
-  const key = sym || first.toLowerCase()
-  const finger = letters.find(([c]) => c === key)?.[1] ?? 9
-  const upper =
-    first.toLowerCase() !== first.toUpperCase() ? (first === first.toUpperCase()) !== caps : !!sym
-  if (upper !== shift) return ['Shift', finger < 5 ? 9 : 0]
-  return [key, finger]
-}
-export function virtualKey(k: string, shift: boolean, caps: boolean): string {
-  const alt = symbols[k]
-  if (alt) return shift ? alt : k
-  return shift !== caps ? k.toUpperCase() : k
-}
-// A pista e a tecla visível precisam mostrar o mesmo símbolo depois de Shift.
-export function nomeTecla(k: string, shift: boolean) {
-  return k === ' ' ? 'Espaço' : k.length === 1 ? virtualKey(k, shift, false).toUpperCase() : k
-}
-/** Uma única parada de Tab no teclado. As setas percorrem apenas teclas visíveis. */
-export function navegarTeclas(e: React.KeyboardEvent<HTMLButtonElement>) {
+
+/** Uma única parada de Tab no teclado. As setas percorrem só as teclas à vista. */
+function navegarTeclas(e: KeyboardEvent<HTMLButtonElement>) {
   if (e.altKey || e.metaKey || e.ctrlKey || !e.key.startsWith('Arrow')) return
   const atual = e.currentTarget
   const linha = atual.parentElement
   if (!linha) return
   const teclas = (el: Element | null) =>
-    Array.from(el?.querySelectorAll<HTMLButtonElement>('button:enabled') ?? []).filter(
-      (b) => b.offsetWidth,
-    )
+    Array.from(el?.querySelectorAll<HTMLButtonElement>('button') ?? []).filter((b) => b.offsetWidth)
   e.preventDefault()
   let destino: HTMLButtonElement | undefined
   if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-    const visiveis = teclas(linha)
+    const visiveis = teclas(linha).filter((b) => b.offsetTop === atual.offsetTop)
     destino = visiveis[visiveis.indexOf(atual) + (e.key === 'ArrowLeft' ? -1 : 1)]
   } else {
-    const centro = (b: HTMLElement) => b.offsetLeft + b.offsetWidth / 2
-    const distancia = (b: HTMLElement) => Math.abs(centro(atual) - centro(b))
-    destino = teclas(
-      e.key === 'ArrowUp' ? linha.previousElementSibling : linha.nextElementSibling,
-    ).sort((a, b) => distancia(a) - distancia(b))[0]
+    // No celular uma fileira do teclado pode ocupar duas linhas visuais.
+    const sentido = e.key === 'ArrowUp' ? -1 : 1
+    const centro = atual.offsetLeft + atual.offsetWidth / 2
+    let vertical = Infinity
+    let lateral = Infinity
+    for (const b of teclas(linha.parentElement)) {
+      const dy = sentido * (b.offsetTop - atual.offsetTop)
+      if (dy <= 0 || dy > vertical) continue
+      const dx = Math.abs(b.offsetLeft + b.offsetWidth / 2 - centro)
+      if (dy === vertical && dx >= lateral) continue
+      destino = b
+      vertical = dy
+      lateral = dx
+    }
   }
   destino?.focus()
 }
 
-const vogais = ['aeiou'.split('').map((letra): Tecla => [...nextKey(letra, '', false, false), 1])]
-const numeros = [row('123', '012')]
+/**
+ * O teclado da rodada, só com o que a frase pede. A tecla de agora é a amarela; quando ela pede
+ * Shift, as duas acendem. Tab, Caps, Enter, Ctrl e Alt são desenho: não fazem nada aqui.
+ */
 export function TecladoDoPc({
-  target,
-  tips,
-  onPress,
-  shift,
-  caps,
-  accent,
-  flash,
-  reduzido,
+  fileiras,
+  duasMaos,
+  alvo,
+  acesa,
+  errada,
+  tocada,
+  shift = false,
+  caps = false,
+  acento = '',
+  parado = false,
+  onTecla,
 }: {
-  target: Alvo
-  tips: boolean
-  onPress: (key: string) => void
-  shift: boolean
-  caps: boolean
-  accent: string
-  flash: string
-  reduzido?: boolean
+  fileiras: readonly (readonly TeclaDaRodada[])[]
+  /** Uma cor por mão, e não por dedo. */
+  duasMaos?: boolean
+  /** `null`: a frase acabou. */
+  alvo: Alvo | null
+  /** A tecla de agora aparece em amarelo. */
+  acesa: boolean
+  /** A última tecla trocada, até o próximo toque. */
+  errada?: string | null
+  /** A que acabou de ser tocada. */
+  tocada?: string
+  shift?: boolean
+  caps?: boolean
+  acento?: string
+  parado?: boolean
+  onTecla: (tecla: string) => void
 }) {
-  const layout = reduzido ? (/^[0-9]$/.test(target[0]) ? numeros : vogais) : rows
+  const visiveis = fileiras.flat().filter(([k]) => k.length === 1)
+  const parada =
+    alvo && acesa
+      ? alvo.shift && !shift
+        ? 'Shift'
+        : alvo.tecla
+      : visiveis.some(([k]) => k === 'f')
+        ? 'f'
+        : visiveis[0]?.[0]
   return (
     <div
-      data-reduzido={reduzido || undefined}
-      className="kz-dt-keyboard"
+      className="kz-dig-teclado"
       role="group"
-      aria-label={reduzido ? 'Teclado de treino' : 'Teclado brasileiro ABNT2'}
-      aria-description="Use as setas para navegar e Enter para pressionar uma tecla."
+      aria-label="Teclado"
+      aria-description="Use as setas para andar e Enter para tocar na tecla."
+      inert={parado}
     >
-      {layout.map((row, n) => (
-        <div className={`kz-dt-row kz-dt-r${n}`} key={row[0]?.[0]}>
-          {row.map(([k, f, w]) => {
-            const active = tips && k === target[0] && f === target[1]
-            const special = k.length > 1 || k === '↵'
-            const meta = ['Ctrl', 'Alt', 'Alt Gr', 'Tab', 'Enter', '↵'].includes(k)
-            const label = nomeTecla(k, shift)
-            const icon =
-              k === 'Apagar' ? (
-                <Delete />
-              ) : k === 'Shift' ? (
-                <ArrowBigUp />
-              ) : k === 'Tab' ? (
-                <ArrowRightToLine />
-              ) : k === '↵' ? (
-                <CornerDownLeft />
-              ) : null
+      {fileiras.map((fileira, n) => (
+        <div
+          key={fileira[0]?.[0]}
+          className="kz-dig-fileira"
+          data-recuo={fileiras.length - n}
+          data-so-espaco={fileira.length === 1 || undefined}
+        >
+          {fileira.map(([k, dedo, largura, soNoComputador]) => {
+            const estilo = {
+              '--dedo': corDoDedo(dedo, duasMaos),
+              '--largura': largura,
+            } as CSSProperties
+            const extra = soNoComputador || undefined
+            if (k.length > 1 && k !== 'Shift')
+              return (
+                <span
+                  key={k + dedo}
+                  className="kz-dig-tecla kz-dig-tecla--quieta"
+                  data-extra={extra}
+                  data-ligada={(k === 'Caps' && caps) || undefined}
+                  style={estilo}
+                  aria-hidden
+                >
+                  {FIGURA[k] ? <Desenho icone={FIGURA[k]} /> : k}
+                </span>
+              )
+            const deShift = k === 'Shift'
+            const daVez =
+              !!alvo &&
+              acesa &&
+              (deShift ? alvo.shift && dedo === maoDoShift(alvo.dedo) : k === alvo.tecla)
+            const cima = deShift ? undefined : symbols[k]
+            const nome = deShift
+              ? `Shift ${dedo ? 'direito' : 'esquerdo'}`
+              : (NOME[k] ?? `Tecla ${k.toUpperCase()}`)
             return (
               <button
-                key={k + f}
+                key={k + dedo}
                 type="button"
-                disabled={meta}
-                tabIndex={active || (!tips && (reduzido ? k === row[0]?.[0] : k === 'f')) ? 0 : -1}
+                className={clsx('kz-dig-tecla', k === ' ' && 'kz-dig-tecla--espaco')}
+                data-tecla={k}
+                data-extra={extra}
+                data-da-vez={daVez || undefined}
+                data-errada={(errada === k && !daVez) || undefined}
+                data-tocada={tocada === k || undefined}
+                data-ligada={
+                  (deShift && shift) || (!!acento && (k === acento || cima === acento)) || undefined
+                }
+                data-pede-shift={(daVez && !deShift && alvo.shift) || undefined}
+                aria-label={nome}
+                aria-pressed={deShift ? shift : undefined}
+                tabIndex={
+                  k === parada && (!deShift || dedo === maoDoShift(alvo?.dedo ?? 0)) ? 0 : -1
+                }
+                style={estilo}
                 onKeyDown={navegarTeclas}
-                aria-pressed={k === 'Caps' ? caps : k === 'Shift' ? shift : undefined}
-                data-key={k}
-                aria-label={k === 'Shift' ? (f === 0 ? 'Shift esquerdo' : 'Shift direito') : label}
-                title={label}
-                className={[
-                  'key',
-                  special ? 'special' : '',
-                  active ? 'next' : '',
-
-                  k === flash ? 'flash' : '',
-                  (k === 'Caps' && caps) ||
-                  (k === 'Shift' && shift) ||
-                  virtualKey(k, shift, caps) === accent
-                    ? 'held'
-                    : '',
-                ]
-                  .filter(Boolean)
-                  .map((c) => `kz-dt-${c}`)
-                  .join(' ')}
-                style={{ '--finger': cores[f], flex: w } as CSSProperties}
-                onClick={() => onPress(k)}
+                onClick={() => onTecla(k)}
               >
-                {icon || label}
-                {(k === 'f' || k === 'j') && <i />}
+                {deShift ? (
+                  <>
+                    <Desenho icone={ArrowBigUp} />
+                    <span className="kz-dig-tecla__nome">Shift</span>
+                  </>
+                ) : (
+                  <>
+                    {cima ? (
+                      <small className="kz-dig-tecla__cima" aria-hidden>
+                        {cima}
+                      </small>
+                    ) : null}
+                    {k === ' ' ? 'Espaço' : k.toUpperCase()}
+                    {k === 'f' || k === 'j' ? <i className="kz-dig-tecla__relevo" /> : null}
+                  </>
+                )}
               </button>
             )
           })}

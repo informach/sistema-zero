@@ -205,6 +205,13 @@ describe('MP-48 (28/12): encerradas, origem, direito e publicações', () => {
       AdminRoomRightsSchema.safeParse({ ...rights, recorded: { ...rights.recorded, token: 'x' } })
         .success,
     ).toBe(false)
+    // MP-47 (29/12): o nome de quem convidou nunca chega à equipe.
+    expect(
+      AdminRoomRightsSchema.safeParse({
+        ...rights,
+        current: { ...rights.current, sources: ['invite'], inviterFirstName: 'Pedro' },
+      }).success,
+    ).toBe(false)
   })
 
   test('o estado das publicações: ids com teto; aprovar e retirar pedem motivo', () => {

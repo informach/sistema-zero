@@ -162,6 +162,7 @@ function SemPlacar({ situacao }: { situacao: keyof typeof SEM_PLACAR }) {
       <Recado
         daPagina
         pose="happy"
+        className="kz-ranking-desligado"
         titulo="Aqui você brinca no seu ritmo"
         ouvir={['Aqui você brinca no seu ritmo.', 'O ranking está desligado.']}
         acoes={

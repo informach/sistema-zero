@@ -268,6 +268,76 @@ describe('POST /members/webhooks/grant-manual (bolsa do referrals)', () => {
     })
   })
 
+  test('MP-47 (29/12): guarda só o primeiro nome de quem convidou, com a concessão', async () => {
+    const { app, courses, inviteGiftInviters } = buildApp()
+    seedSampleCourse(courses, 'cade-todo-mundo', 'published', 'kids')
+    const INVITER = '55555555-5555-4555-8555-555555555555'
+    const raw = JSON.stringify({
+      userId: USER,
+      mode: 'course',
+      courseRef: 'cade-todo-mundo',
+      expiresAt: null,
+      sourceId: 'scholarship:red-nome',
+      inviter: { firstName: '  Pedro Alves Souza ', accountId: INVITER },
+    })
+    expect((await post(app, raw, 'course-nome')).status).toBe(200)
+    expect(inviteGiftInviters.rows.get('scholarship:red-nome')).toMatchObject({
+      userId: USER,
+      firstName: 'Pedro',
+      inviterAccountId: INVITER,
+    })
+    expect(await inviteGiftInviters.firstNamesOf(USER, ['scholarship:red-nome'])).toEqual(
+      new Map([['scholarship:red-nome', 'Pedro']]),
+    )
+    // Outra conta nunca lê o nome desta concessão.
+    expect((await inviteGiftInviters.firstNamesOf(INVITER, ['scholarship:red-nome'])).size).toBe(0)
+  })
+
+  test('MP-47 (29/12): nome vazio, de controle, sem convite ou sem o campo: nada guardado', async () => {
+    const { app, courses, inviteGiftInviters } = buildApp()
+    seedSampleCourse(courses, 'cade-todo-mundo', 'published', 'kids')
+    const cases: [string, Record<string, unknown>][] = [
+      [
+        'contato',
+        { sourceId: 'scholarship:r-contato', inviter: { firstName: 'ana@example.invalid' } },
+      ],
+      ['vazio', { sourceId: 'scholarship:r-vazio', inviter: { firstName: '   ' } }],
+      ['controle', { sourceId: 'scholarship:r-ctl', inviter: { firstName: 'Pe\u0007dro' } }],
+      ['bidi', { sourceId: 'scholarship:r-bidi', inviter: { firstName: '\u202ePedro' } }],
+      ['cortesia', { sourceId: 'manual:cortesia', inviter: { firstName: 'Pedro' } }],
+      ['antigo', { sourceId: 'scholarship:r-antigo' }],
+    ]
+    for (const [name, extra] of cases) {
+      const raw = JSON.stringify({
+        userId: USER,
+        mode: 'course',
+        courseRef: 'cade-todo-mundo',
+        expiresAt: null,
+        ...extra,
+      })
+      expect({ name, status: (await post(app, raw, `course-${name}`)).status }).toEqual({
+        name,
+        status: 200,
+      })
+    }
+    expect(inviteGiftInviters.rows.size).toBe(0)
+  })
+
+  test('MP-47 (29/12): o nome longo é cortado sem partir um caractere', async () => {
+    const { app, courses, inviteGiftInviters } = buildApp()
+    seedSampleCourse(courses, 'cade-todo-mundo', 'published', 'kids')
+    const raw = JSON.stringify({
+      userId: USER,
+      mode: 'course',
+      courseRef: 'cade-todo-mundo',
+      expiresAt: null,
+      sourceId: 'scholarship:r-longo',
+      inviter: { firstName: `${'b'.repeat(39)}🇧🇷 Silva` },
+    })
+    expect((await post(app, raw, 'course-longo')).status).toBe(200)
+    expect(inviteGiftInviters.rows.get('scholarship:r-longo')?.firstName).toBe('b'.repeat(39))
+  })
+
   test('curso-presente vence exatamente em expiresAt sem afetar outra concessão', async () => {
     const { app, courses, entitlements } = buildApp()
     seedSampleCourse(courses, 'cade-todo-mundo', 'published', 'kids')

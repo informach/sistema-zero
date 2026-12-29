@@ -46,8 +46,13 @@ export type StudioGameMarkResolution = (typeof STUDIO_GAME_MARK_RESOLUTIONS)[num
  * desenhos do Pinta, os modelos do Molda e as ideias do Pensa. As mesmas regras (tirar por 30 dias,
  * nome novo do adulto) valem para todas; a coluna `tool` da tabela separa uma da outra.
  */
-export const STUDIO_GAME_MARK_TOOLS = ['studio', 'pinta', 'molda', 'pensa'] as const
+export const STUDIO_GAME_MARK_TOOLS = ['studio', 'pinta', 'molda', 'pensa', 'sonora'] as const
 export type StudioGameMarkTool = (typeof STUDIO_GAME_MARK_TOOLS)[number]
+/**
+ * As que o responsável acompanha na página da criança. As músicas do Sonora (29/12/2026) têm só o
+ * lado da criança: tirar e trazer de volta.
+ */
+export type GuardianGameTool = Exclude<StudioGameMarkTool, 'sonora'>
 
 /** O teto do nome de um desenho no Pinta (`PINTA_LIMITS.maxNameChars`). */
 export const PINTA_DRAWING_NAME_MAX = 48

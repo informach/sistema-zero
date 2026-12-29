@@ -725,6 +725,37 @@ describe('serviço Multiplayer só no staging, atrás do portão (lote 6.1)', ()
   async function servicesOf(environment: 'staging' | 'production', id: string | undefined) {
     return (await resourcesOf(environment, id)).filter((resource) => resource.type === 'service')
   }
+  test('produção só inclui os quatro serviços provisionados com o portão próprio, sem o palco', async () => {
+    const previous = process.env.PRODUCTION_PLATFORM_ID
+    try {
+      process.env.PRODUCTION_PLATFORM_ID = 'invalido'
+      await expect(resourcesOf('production', undefined)).rejects.toThrow('Plataforma')
+      process.env.PRODUCTION_PLATFORM_ID = 'b17a9c56-af5d-47d6-b931-b68270c9fd16'
+      const resources = await resourcesOf('production', undefined)
+      for (const name of ['escola', 'institutions', 'ai', 'multiplayer']) {
+        expect(resources.find((r) => r.name === name)?.source).toEqual({
+          type: 'github',
+          repo: 'informach/sistema-zero',
+        })
+      }
+      expect(resources.find((r) => r.name === 'palco-gravacao')).toBeUndefined()
+      expect(resources.find((r) => r.name === 'redis-multiplayer')?.type).toBe('redis')
+      const keysFor = (name: string) =>
+        Object.keys(resources.find((r) => r.name === name)?.env ?? {})
+      expect(keysFor('api-gateway')).toContain('MULTIPLAYER_SOCKET_TICKET_KEYS')
+      expect(keysFor('members')).toContain('MEMBERS_COMMERCE_DELIVERY_TOKEN')
+      expect(keysFor('funnel')).toContain('FAMILY_COMMERCE_ENABLED')
+      expect(keysFor('messaging')).not.toContain('WA_TEST_RECIPIENT')
+      expect(keysFor('admin')).not.toContain('COURSE_PUBLICATION_SOURCE_TOKEN')
+      expect(resources.find((r) => r.name === 'multiplayer')?.replicas).toEqual({ 'us-west2': 2 })
+      expect(Object.keys(resources.find((r) => r.name === 'institutions')?.env ?? {})).toContain(
+        'ESCOLA_URL',
+      )
+    } finally {
+      if (previous === undefined) delete process.env.PRODUCTION_PLATFORM_ID
+      else process.env.PRODUCTION_PLATFORM_ID = previous
+    }
+  })
   async function resourcesOf(environment: 'staging' | 'production', id: string | undefined) {
     // Só a fronteira do SDK é trocada: a definição real lê as pastas e as listas reais.
     mock.module('railway/iac', () => ({

@@ -40,6 +40,30 @@ describe('MP-47/48: o direito resolvido pelo Members', () => {
     expect(await request?.json()).toEqual({ audience: 'kids', profileId: ANA })
   })
 
+  test('MP-47 (29/12): o primeiro nome de quem convidou passa; fora da régua, indisponível', async () => {
+    const comNome = { ...covered, sources: ['invite'], inviterFirstName: 'Pedro' }
+    const { rights } = reader(() =>
+      Response.json({ audience: 'kids', profileId: ANA, rights: comNome }),
+    )
+    expect(await rights.rightsOf({ audience: 'kids', profileId: ANA })).toEqual(comNome as never)
+    for (const ruim of [
+      { ...comNome, inviterFirstName: 'Pedro Alves' },
+      { ...comNome, inviterFirstName: '' },
+      { ...comNome, inviterFirstName: 'Pe\u0000dro' },
+      { ...comNome, sources: ['school'] },
+    ]) {
+      const { rights: outro } = reader(() =>
+        Response.json({ audience: 'kids', profileId: ANA, rights: ruim }),
+      )
+      expect(
+        await outro.rightsOf({ audience: 'kids', profileId: ANA }).then(
+          () => null,
+          (error: unknown) => error,
+        ),
+      ).toBeInstanceOf(HostingRightsUnavailable)
+    }
+  })
+
   test('resposta de outra pessoa, fora do contrato ou o Members fora do ar: indisponível', async () => {
     const cases: (() => Response | Promise<Response>)[] = [
       () => Response.json({ audience: 'kids', profileId: LEO, rights: covered }),

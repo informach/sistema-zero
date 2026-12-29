@@ -63,7 +63,7 @@ function ConviteDaFaisca({ mostrar }: { mostrar: Mostrar }) {
         {TOQUE}
       </Balao>
       {typeof mostrar === 'function' ? (
-        <Botao papel="outro" icone={Image} grande onClick={mostrar}>
+        <Botao className="kz-mural-mostrar" papel="outro" icone={Image} grande onClick={mostrar}>
           {conviteDeMostrar('faisca')}
         </Botao>
       ) : null}

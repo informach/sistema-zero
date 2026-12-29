@@ -157,44 +157,36 @@ test('a falha da porta da foto sobe a quem compila: nunca vira regra nem diagnó
   expect((failure as MultiplayerWorldCaptureFailure).reason).toBe(reason)
 })
 
-test('lote D: o cenário do Molda é recusado na compilação com o bloco, o lugar e o que trocar', async () => {
-  // No Jogo 3D Avançado o cenário entra na partida desde a MP-37 (`moldaScene.test.ts`); aqui fica o
-  // Mundo 3D, que continua recusado pelo motor.
-  const sources = [
-    [
-      'world-3d',
-      `${world3dProjectScript('cooperative', flatWorld3dMap())}\nSZWorld3D.loadScene("ilha-do-farol");`,
-      'terreno do próprio Mundo 3D',
-    ],
-  ] as const
-  for (const [engineId, source, swap] of sources) {
-    let asked = false
-    const result = await compileMultiplayerProject(
-      {
-        project: classicDocument(source, engineId, 'bridge'),
-        descriptor: descriptor(engineId),
-        kernelHash,
-        minimumPlayers: 2,
+test('MP-38: no Mundo 3D o cenário não é mais recusado pelo motor; sem o leitor da cena, a falha é fechada antes da foto', async () => {
+  // Antes (lote D) o cenário do Mundo 3D era recusado com "troque o cenário pelo terreno"; desde a
+  // MP-38 ele entra no mapa (`moldaScene.test.ts`). Sem o leitor aprovado, a recusa é a do leitor,
+  // no lugar do bloco, e o ambiente da foto não é chamado à toa.
+  const source = `${world3dProjectScript('cooperative', flatWorld3dMap())}\nSZWorld3D.loadScene("ilha-do-farol");`
+  let asked = false
+  const result = await compileMultiplayerProject(
+    {
+      project: classicDocument(source, 'world-3d', 'bridge'),
+      descriptor: descriptor('world-3d'),
+      kernelHash,
+      minimumPlayers: 2,
+    },
+    {
+      pythonParser,
+      async captureWorld3dCollisionMap() {
+        asked = true
+        return flatWorld3dMap()
       },
-      {
-        pythonParser,
-        async captureWorld3dCollisionMap() {
-          asked = true
-          return flatWorld3dMap()
-        },
-      },
-    )
-    if (result.ok) throw new Error(`${engineId}: o cenário do Molda foi aceito`)
-    expect(isMoldaSceneRefusal(result.diagnostics)).toBe(true)
-    const [diagnostic] = result.diagnostics
-    expect(diagnostic?.message).toContain('loadScene')
-    expect(diagnostic?.message).toContain(swap)
-    const location = (diagnostic as { location?: { start: number } }).location
-    // O trecho é a chamada da última linha (o bloco de cenário).
-    expect(location?.start).toBe(source.lastIndexOf('\n') + 1)
-    // A recusa vem antes da foto do mundo: nenhum ambiente aprovado é chamado à toa.
-    expect(asked).toBe(false)
-  }
+    },
+  )
+  if (result.ok) throw new Error('sem o leitor, o cenário foi aceito')
+  expect(isMoldaSceneRefusal(result.diagnostics)).toBe(true)
+  const [diagnostic] = result.diagnostics
+  expect(diagnostic?.message).toContain('ambiente aprovado')
+  expect(diagnostic?.message).not.toContain('terreno do próprio Mundo 3D')
+  const location = (diagnostic as { location?: { start: number } }).location
+  // O trecho é a chamada da última linha (o bloco de cenário).
+  expect(location?.start).toBe(source.lastIndexOf('\n') + 1)
+  expect(asked).toBe(false)
 })
 
 test('MP-37: no Jogo 3D Avançado o cenário não é mais recusado pelo motor; sem o leitor da cena, a falha é fechada', async () => {

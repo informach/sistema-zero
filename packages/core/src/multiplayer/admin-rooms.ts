@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { IdentityUuidSchema } from '../identity'
-import { HostingRightsSchema } from './hosting-rights'
+import { StaffHostingRightsSchema } from './hosting-rights'
 import { MULTIPLAYER_ENGINE_LANGUAGES } from './types'
 
 /**
@@ -166,7 +166,7 @@ export const AdminRoomRightsSchema = z.strictObject({
     /** A sala da turma (Multiplayer na escola). */
     school: z.boolean(),
   }),
-  current: HostingRightsSchema.nullable(),
+  current: StaffHostingRightsSchema.nullable(),
   currentSkipped: z.enum(['school', 'team-preview']).nullable(),
 })
 export type AdminRoomRights = z.infer<typeof AdminRoomRightsSchema>

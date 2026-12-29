@@ -19,7 +19,7 @@ import type { Database } from './db'
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
 
 const item = z.strictObject({
-  tool: z.enum(['studio', 'pinta', 'molda']),
+  tool: z.enum(['studio', 'pinta', 'molda', 'sonora']),
   itemId: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/),
 })
 const ticket = z.strictObject({ nonce: z.uuid(), revision: z.number().int().positive() })
@@ -62,11 +62,15 @@ class QualifiedLearningCreationsRepository<Context>
   }
   list(
     context: Context,
-    query: { tool: 'studio' | 'pinta' | 'molda'; limit: number; cursor?: CreationListCursor },
+    query: {
+      tool: 'studio' | 'pinta' | 'molda' | 'sonora'
+      limit: number
+      cursor?: CreationListCursor
+    },
   ) {
     const captured = structuredClone(query),
       { store, owner } = this.store(context)
-    z.enum(['studio', 'pinta', 'molda']).parse(captured.tool)
+    z.enum(['studio', 'pinta', 'molda', 'sonora']).parse(captured.tool)
     z.number().int().min(1).max(500).parse(captured.limit)
     return store.listPage(owner.userId, captured.tool, {
       limit: captured.limit,
@@ -126,11 +130,11 @@ class QualifiedLearningCreationsRepository<Context>
   }
   numberedIntent(
     context: Context,
-    input: { tool: 'pinta' | 'molda'; itemId: string; operationId: string },
+    input: { tool: 'pinta' | 'molda' | 'sonora'; itemId: string; operationId: string },
   ) {
     const captured = z
         .strictObject({
-          tool: z.enum(['pinta', 'molda']),
+          tool: z.enum(['pinta', 'molda', 'sonora']),
           itemId: item.shape.itemId,
           operationId: z.uuid(),
         })

@@ -466,10 +466,23 @@ const GiftAudienceField = t.Optional(t.Union([t.Literal('kids'), t.Literal('adul
 /** Query de `GET /members/webhooks/gift-course/:slug`: `audience` ausente = `kids`. */
 export const GiftCourseQuery = t.Object({ audience: GiftAudienceField })
 
+/**
+ * MP-47 (29/12/2026): quem convidou, no presente do link de convite (`scholarship:`). Só o primeiro
+ * nome (a régua do Core é aplicada de novo aqui) e a conta, quando a pessoa tem uma; a conta nunca
+ * sai do Members (serve para o nome sair na exclusão dela). Ausente: nada é guardado.
+ */
+const InviterField = t.Optional(
+  t.Object({
+    firstName: t.String({ maxLength: 200 }),
+    accountId: t.Optional(UUID),
+  }),
+)
+
 const ManualGrantBase = {
   userId: UUID,
   expiresAt: t.Optional(t.Union([t.String({ maxLength: 40 }), t.Null()])),
   sourceId: t.Optional(t.String({ minLength: 1, maxLength: 120 })),
+  inviter: InviterField,
 }
 
 export const GrantManualWebhookBody = t.Union([
@@ -1894,14 +1907,19 @@ export const ChallengeThemePatchBody = t.Object({
   archived: t.Optional(t.Boolean()),
 })
 
-// ── "Guardado na sua conta": criações do Estúdio Completo, do Pinta e do Molda ──
+// ── "Guardado na sua conta": criações do Estúdio Completo, do Pinta, do Molda e do Sonora ──
 /**
- * `studio` | `pinta` | `molda` | `lesson-studio` | `lesson-pinta` | `lesson-molda` (o enum
+ * `studio` | `pinta` | `molda` | `sonora` | `lesson-studio` | `lesson-pinta` | `lesson-molda` (o enum
  * `creation_tool`; espelho de `CREATION_TOOLS`). Os `lesson-*` são os rascunhos da fase (um item
  * por bloco).
  */
 /** As ferramentas de produto (a galeria livre): o `itemId` é o id do editor. */
-const PRODUCT_CREATION_TOOL = t.Union([t.Literal('studio'), t.Literal('pinta'), t.Literal('molda')])
+const PRODUCT_CREATION_TOOL = t.Union([
+  t.Literal('studio'),
+  t.Literal('pinta'),
+  t.Literal('molda'),
+  t.Literal('sonora'),
+])
 /** Os rascunhos da fase: o `itemId` é o uuid do bloco. */
 const LESSON_CREATION_TOOL = t.Union([
   t.Literal('lesson-studio'),

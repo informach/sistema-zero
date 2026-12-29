@@ -1,5 +1,5 @@
 /** Serve `.cache/computador` numa porta livre e abre o navegador: as fotos e a medição usam isto. */
-import { createReadStream, existsSync } from 'node:fs'
+import { createReadStream, existsSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
 import { dirname, extname, join, normalize, resolve } from 'node:path'
@@ -15,17 +15,26 @@ const TIPOS = {
   '.js': 'text/javascript',
   '.css': 'text/css',
   '.webp': 'image/webp',
+  '.json': 'application/json',
 }
 
 export async function abrir(raiz = PASTA) {
   const servidor = createServer((q, r) => {
     const nome = normalize(new URL(q.url, 'http://x').pathname).replace(/^[\\/]+/, '')
-    // As figuras do Zappy vêm do Kids.
-    const arquivo = [raiz, resolve(aqui, '../../community-kids/public')]
-      .map((pasta) => join(pasta, nome || 'index.html'))
-      .find((a) => existsSync(a))
+    // As figuras vêm do Kids. As do Zappy animado são copiadas para lá só no build: aqui saem da origem.
+    const arquivo = [
+      join(raiz, nome || 'index.html'),
+      join(resolve(aqui, '../../community-kids/public'), nome),
+      join(resolve(aqui, '../../edisvg/assets'), nome.replace(/^edisvg[\\/]/, '')),
+    ].find((a) => existsSync(a) && statSync(a).isFile())
     if (!arquivo) return r.writeHead(404).end()
-    r.writeHead(200, { 'content-type': TIPOS[extname(arquivo)] ?? 'application/octet-stream' })
+    r.writeHead(200, {
+      'content-type': TIPOS[extname(arquivo)] ?? 'application/octet-stream',
+      // A porta é nova a cada vez: numa corrida o navegador não relê o pacote a cada página. Sem o
+      // tamanho, ele guardaria pela metade o arquivo de uma página fechada cedo.
+      'content-length': statSync(arquivo).size,
+      'cache-control': 'max-age=3600',
+    })
     createReadStream(arquivo).pipe(r)
   })
   await new Promise((ok) => servidor.listen(0, '127.0.0.1', ok))

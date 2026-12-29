@@ -11,10 +11,12 @@ import {
 } from '@/lib/aprender-cursos'
 import { lessonNumbers, nextLessonOf } from '@/lib/course-outline'
 import { FALHOU, lido, type Read } from '@/lib/home-data'
+import { prazoDoCurso, soCompras } from '@/lib/inicio-adulto'
 import {
   bandTrackCards,
   continueWatching,
   learnCoursesOf,
+  proximoEstudo,
   type SavedCourseRef,
   withParentCourses,
 } from '@/lib/learn-shelves'
@@ -63,7 +65,9 @@ async function readEmAndamento(
   return {
     course,
     proxima:
-      next && !next.lesson.completed ? { number: next.number, lessonId: next.lesson.id } : null,
+      next && !next.lesson.completed && !next.lesson.locked
+        ? { number: next.number, lessonId: next.lesson.id, title: next.lesson.title }
+        : null,
     nota:
       notes.state !== 'ok'
         ? FALHOU
@@ -142,11 +146,12 @@ export async function readAprender(now: Date = new Date()): Promise<AprenderRead
       reply.status === 200 && Array.isArray(reply.body?.courses) ? reply.body.courses : null,
     )
     .catch(() => null)
+  const tracksRead = Promise.resolve()
+    .then(() => shell.members.bandTracksReadonly())
+    .catch(() => null)
   const complementos = Promise.all([
     listSavedCoursesReadonly().catch(() => null),
-    Promise.resolve()
-      .then(() => shell.members.bandTracksReadonly())
-      .catch(() => null),
+    tracksRead,
     readCriancas(catalogoPais),
   ])
   const [catalog, parentCourses, parentCollection, notes] = await Promise.all([
@@ -164,20 +169,46 @@ export async function readAprender(now: Date = new Date()): Promise<AprenderRead
   const parentStudy =
     parentCollection?.status === 200 ? studyCoursesOf(parentCollection.body) : null
   const parentAvailable = parentCourses !== null && parentStudy !== null
+  const matriculas = withParentCourses(myCourses, parentStudy ?? [])
+  const porId = new Map(matriculas.map((c) => [c.courseId, c]))
   const courses = withParentCourses(
     adultCourses,
     parentAvailable && parentCourses && parentStudy
       ? learnCoursesOf(parentCourses, parentStudy, { forParents: true })
       : [],
-  )
+  ).map((c) => {
+    const item = porId.get(c.courseId)
+    return c.hasAccess && item?.accessReason === 'direct-purchase'
+      ? { ...c, compraAvulsa: true, prazo: prazoDoCurso(item) }
+      : c
+  })
   const watching = ordemDeContinuar(
     continueWatching(courses),
     notes.state === 'ok' ? notes.value : null,
-  ).slice(0, 2)
+  )
+  const conviteRead = complementos
+    .then(async ([, , family]) => {
+      if (
+        !catalogAvailable ||
+        !parentAvailable ||
+        family.temCrianca ||
+        !soCompras(matriculas) ||
+        !courses.some((c) => c.compraAvulsa && (c.progress?.completedLessons ?? 0) > 0)
+      )
+        return false
+      return (await shell.familyPlans.readFamilyPlan()).state === 'none'
+    })
+    .catch(() => false)
+  if (watching.length > 1) {
+    const primeiro = proximoEstudo(await tracksRead, matriculas)
+    const index = watching.findIndex((c) => c.courseId === primeiro?.courseId)
+    if (index > 0) watching.unshift(...watching.splice(index, 1))
+  }
 
-  const [emAndamento, [savedRead, tracks, family]] = await Promise.all([
-    Promise.all(watching.map((course) => readEmAndamento(course, notes))),
+  const [emAndamento, [savedRead, tracks, family], convite] = await Promise.all([
+    Promise.all(watching.slice(0, 2).map((course) => readEmAndamento(course, notes))),
     complementos,
+    conviteRead,
   ])
   const saved: SavedCourseRef[] | null =
     savedRead?.status === 200 && Array.isArray(savedRead.body?.courses)
@@ -188,6 +219,7 @@ export async function readAprender(now: Date = new Date()): Promise<AprenderRead
     kind: 'aprender',
     data: {
       courses,
+      convite,
       catalogo: catalogAvailable ? 'ok' : 'falhou',
       paraResponsaveis: parentAvailable ? 'ok' : 'falhou',
       saved,

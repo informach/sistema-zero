@@ -3,6 +3,35 @@
    O desenho é o mesmo nas sete faixas; o tamanho vem da régua (`--fx-selo`, `--fx-selo-agora`, `--fx-trilha`).
    ============================================================ */
 @layer components {
+  [data-band="faisca"] [aria-labelledby="aprender-outras"] .kz-carta--cor {
+    border-radius: var(--kz-raio-bloco);
+  }
+  .kz-outras-capa {
+    width: calc(var(--fx-selo) * 0.9);
+  }
+  .kz-carta:not(.kz-carta--cor) .kz-outras-capa {
+    width: calc(var(--fx-selo) * 0.95);
+  }
+  [aria-labelledby="aprender-outras"] .kz-bolinhas--menor {
+    --kz-lado: 0.9375rem;
+  }
+  [data-band="faisca"] [aria-labelledby="aprender-outras"] .kz-bolinhas--menor {
+    --kz-lado: 1.125rem;
+    --kz-entre: 0.4375rem;
+  }
+  @media (width >= 64rem) {
+    [data-band="faisca"] [aria-labelledby="aprender-outras"] {
+      & .kz-secao {
+        line-height: 1.08;
+      }
+      & .kz-outras-capa {
+        width: 6.5rem;
+      }
+      & .kz-nome {
+        font-size: var(--fx-letra-g);
+      }
+    }
+  }
   /* As orientações usam a mesma régua no Aprender, no curso e na trilha. */
   .kz-passos-aprender {
     width: 100%;
@@ -934,5 +963,70 @@
 @media (width < 52rem) {
   .kz-avaliacoes-faisca {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Nas propostas compactas, o selo da matéria acompanha a figura e o texto.
+   O selo não é um botão e não precisa reservar o toque mínimo de Ouvir. */
+@media (width < 64rem) {
+  [data-band]:not([data-band="faisca"])
+    .kz-destaque:is([data-lugar="curso"], [data-lugar="aprender"])
+    .kz-destaque__titulo {
+    line-height: 1.12;
+  }
+  [data-band]:not([data-band="faisca"]) .kz-destaque[data-lugar="curso"] .kz-selo--materia {
+    min-height: 0;
+    padding: 0.3em 1em 0.3em 0.35em;
+    gap: 0.55em;
+    & > .kz-ladrilho {
+      --kz-lado: calc(var(--fx-ladrilho) * 0.7);
+    }
+  }
+}
+
+/* As abas da trilha usam uma escala própria. O curso mantém a escala das abas comuns. */
+.kz-trilha-troca .kz-abas button > svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+/* Na Faísca a apresentação da trilha tem a sua própria escala, distinta da retomada de aula. */
+@media (width >= 64rem) {
+  [data-band="faisca"] .kz-destaque:has(#aprender-agora) {
+    & .kz-destaque__texto {
+      padding: 2.25rem 1.5rem 2.5rem 2.75rem;
+    }
+    & .kz-destaque__sobre {
+      gap: 0.875rem;
+    }
+    & .kz-destaque__figura {
+      width: 6.5rem;
+      height: 6.5rem;
+    }
+    & .kz-destaque__sobre > p,
+    & .kz-destaque__titulo {
+      line-height: 1.08;
+    }
+    & .kz-destaque__acoes {
+      gap: 1rem;
+    }
+    & .kz-bolinhas {
+      --kz-lado: 2.875rem;
+      --kz-entre: 1.875rem;
+      & > i[data-estado="agora"] {
+        width: 3.75rem;
+      }
+    }
+  }
+}
+
+@media (width >= 64rem) {
+  [data-band="inventor"] .kz-destaque[data-lugar="curso"] .kz-selo--materia {
+    min-height: 0;
+    padding: 0.3em 1em 0.3em 0.35em;
+    gap: 0.55em;
+    & > .kz-ladrilho {
+      --kz-lado: calc(var(--fx-ladrilho) * 0.7);
+    }
   }
 }

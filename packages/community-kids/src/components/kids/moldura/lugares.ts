@@ -20,6 +20,7 @@ import {
   Map as Mapa,
   MessagesSquare,
   Monitor,
+  Music,
   Palette,
   Route,
   Sparkles,
@@ -72,6 +73,7 @@ const LUGARES: Readonly<Record<string, Lugar>> = {
   '/criar': lugar('roxo', Sparkles, 'O Criar'),
   '/estudio': lugar('azul', Blocks, 'O Estúdio', { titulo: 'Estúdio' }),
   '/pinta': lugar('roxo', Palette, 'O Pinta', { titulo: 'Pinta' }),
+  '/sonora': lugar('amarelo', Music, 'O Sonora', { titulo: 'Sonora', dentroDe: '/criar' }),
   '/meu-computador': lugar('azul', Monitor, 'O Meu Computador', {
     titulo: 'Meu Computador',
     dentroDe: '/criar',

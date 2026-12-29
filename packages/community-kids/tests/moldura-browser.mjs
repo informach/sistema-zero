@@ -34,6 +34,19 @@ await runKidsComponentBrowser(
     const conta = visivel(page.getByRole('button', { name: /^Menu da conta/ }))
     const navegacao = visivel(page.getByRole('navigation', { name: 'Navegação principal' }))
     for (const faixa of faixas) {
+      const conferirNomes = async (nomes) => {
+        const fora = await nomes.evaluateAll(
+          (itens) =>
+            itens.filter((item) => {
+              const estilo = getComputedStyle(item)
+              return (
+                Math.abs(parseFloat(estilo.lineHeight) / parseFloat(estilo.fontSize) - 1.35) >=
+                0.001
+              )
+            }).length,
+        )
+        assert.equal(fora, 0, `Altura dos nomes do menu em ${faixa} ${page.viewportSize().width}`)
+      }
       const foto = (nome) => page.screenshot({ path: join(artifacts, `${faixa}-${nome}.png`) })
       const abrir = async (rota, largura, altura, jogo = '&jogo') => {
         await page.setViewportSize({ width: largura, height: altura })
@@ -67,24 +80,21 @@ await runKidsComponentBrowser(
             `Entrelinha do menu em ${faixa} ${largura}`,
           )
           const nomes = visivel(
-            page.locator('.kids-menu.kz-menu--barra:not(:has(> :nth-child(6))) .kz-menu__nome'),
+            page.locator(
+              '.kids-menu:is(.kz-lateral, .kz-menu--barra:not(:has(> :nth-child(6)))) .kz-menu__nome',
+            ),
           )
-          const fora = await nomes.evaluateAll(
-            (itens) =>
-              itens.filter((item) => {
-                const estilo = getComputedStyle(item)
-                return (
-                  Math.abs(parseFloat(estilo.lineHeight) / parseFloat(estilo.fontSize) - 1.35) >=
-                  0.001
-                )
-              }).length,
-          )
-          assert.equal(fora, 0, `Altura dos nomes da barra em ${faixa} ${largura}`)
+          await conferirNomes(nomes)
         }
         if (recolhido) {
           await page.getByRole('button', { name: 'Mostrar menu' }).waitFor()
           assert.equal(await page.locator('#kids-app-sidebar').getAttribute('aria-hidden'), 'true')
         }
+      }
+      const mostrarMenu = async () => {
+        await page.getByRole('button', { name: 'Mostrar menu' }).click()
+        await navegacao.waitFor()
+        assert.equal(await navegacao.count(), 1, `${faixa}: um menu após abrir pela alça`)
       }
       const dedo = async (nome) => {
         const pequenos = await visivel(
@@ -104,6 +114,7 @@ await runKidsComponentBrowser(
         await abrir('/', 1440, 900, '&adulto')
         await page.getByRole('button', { name: 'Chamar um adulto', exact: true }).last().click()
         await janela.waitFor()
+        await conferirNomes(janela.locator('.kz-menu__nome'))
         await page.evaluate(() => document.fonts.ready)
         const principal = janela.getByRole('button', { name: 'Um adulto está aqui' })
         const secundaria = janela.getByRole('button', { name: 'Não precisa mais' })
@@ -123,6 +134,15 @@ await runKidsComponentBrowser(
       const menu = page.locator('#kids-app-sidebar')
       assert.equal(Math.round((await menu.boundingBox()).width), LARGURA_DO_MENU[faixa])
       if (faixa === 'faisca') {
+        const desenho = menu.locator('.kz-menu__item .kz-ladrilho > svg').first()
+        assert.deepEqual(
+          await desenho.evaluate((el) => {
+            const { width, height } = el.getBoundingClientRect()
+            return [width, height, getComputedStyle(el).strokeWidth]
+          }),
+          [29, 29, '2.5px'],
+          'Desenho do menu da Faísca',
+        )
         // A base do menu acompanha a janela, inclusive em páginas mais altas.
         for (const height of [1112, 900]) {
           await page.setViewportSize({ width: 1440, height })
@@ -141,6 +161,7 @@ await runKidsComponentBrowser(
       await foto('computador')
       await conta.click()
       await janela.waitFor()
+      await conferirNomes(janela.locator('.kz-menu__nome'))
       if (faixa === 'faisca') {
         const medidas = await janela.evaluate((el) => [
           el.offsetWidth,
@@ -198,11 +219,12 @@ await runKidsComponentBrowser(
       }
       await abrir('/quarto', 1440, 900)
       await foto('recolhido')
-      await page.getByRole('button', { name: 'Mostrar menu' }).click()
+      await mostrarMenu()
       await foto('alca')
 
       // ── Na galeria, só a Faísca começa com o menu recolhido ──
       await abrir('/pinta', 1440, 900)
+      if (faixa === 'faisca') await mostrarMenu()
       await page.getByRole('button', { name: 'Abrir criação' }).click()
       await page.waitForFunction(
         () => document.getElementById('kids-app-sidebar').offsetWidth === 0,
@@ -258,6 +280,7 @@ await runKidsComponentBrowser(
         if (nome === 'celular-pequeno') continue
         await conta.click()
         await janela.waitFor()
+        await conferirNomes(janela.locator('.kz-menu__nome'))
         await foto(`${nome}-conta`)
         await page.keyboard.press('Escape')
         if (!['faisca', 'explorador'].includes(faixa)) {

@@ -3,12 +3,12 @@
  * de verdade (qualify, pré-cópia, o trabalhador dos bytes, freeze, captura, classificação,
  * importação, selo e ativação).
  *
- * - O órfão: a revisão 1 da criança, pré-copiada antes de a obra mudar para a revisão 2 (com o
+ * - Os órfãos: as primeiras revisões de um modelo e uma música, substituídas pela criança (com o
  *   legado vivo), e a obra do adulto apagada antes do freeze, cuja cópia ficou planejada (o arquivo
  *   V1 não existia). Nenhuma linha canônica aponta para eles.
  * - Em `legacy` e na pausa, a limpeza recusa como os transportes; com a fonte virada, nada dentro da
- *   folga da ativação (a desativação continua possível); depois dela, os dois órfãos entram na fila
- *   de retirada do Molda e nada mais (as cópias importadas ficam); repetir não muda nada; a fila
+ *   folga da ativação (a desativação continua possível); depois dela, os órfãos entram nas filas
+ *   do Molda e do Sonora e nada mais (as cópias importadas ficam); repetir não muda nada; a fila
  *   confere as referências, retira e grava o recibo, e o órfão retirado não volta.
  * - A pré-cópia não copia mais com a fonte virada. O V1 nunca muda.
  */
@@ -135,6 +135,17 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         storageRef: kidRef(1),
         bytes: first.bytes,
       })
+      const songRef = (revision: number) => `creations/${ids.kid}/sonora/musica/${revision}.json.gz`
+      await seedV1Creation(database.connection, {
+        audience: 'kids',
+        user: ids.kid,
+        account: ids.parent,
+        tool: 'sonora',
+        item: 'musica',
+        kind: 'sonora-faisca',
+        storageRef: songRef(1),
+        bytes: storage.put(songRef(1), { version: 1 }).bytes,
+      })
       const adultRef = `creations/adult/${ids.adult}/molda/a-molda/1.json.gz`
       const adultFile = storage.put(adultRef, { molda: 'adulto' })
       await seedV1Creation(database.connection, {
@@ -179,40 +190,45 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const run = randomUUID()
       await s.cut.precopy(actor, { run, apply: true })
       expect(await drainCreationPrecopies(s.imports, storage)).toMatchObject({
-        measured: 2,
+        measured: 3,
         missing: 1,
       })
       // Com o legado vivo: a criança grava a revisão 2 e o adulto apaga a obra sem arquivo.
       const kids = new DrizzleCreationsRepository(db(), 'kids'),
         grown = new DrizzleCreationsRepository(db(), 'adult')
-      const second = storage.put(kidRef(2), { molda: 'revisão 2' })
-      expect(
-        await kids.reserveUpload({
-          userId: ids.kid,
-          accountId: ids.parent,
-          tool: 'molda',
-          itemId: 'k-molda',
-          name: 'Obra',
-          kind: 'model',
-          itemUpdatedAt: clock(),
-          now: clock(),
-          bytes: second.bytes,
-          baseRevision: 1,
-          thumb: null,
-          limits,
-        }),
-      ).toMatchObject({ ok: true })
-      expect(
-        await kids.commit({
-          userId: ids.kid,
-          tool: 'molda',
-          itemId: 'k-molda',
-          revision: 2,
-          storageRef: kidRef(2),
-          now: clock(),
-          limits,
-        }),
-      ).toMatchObject({ ok: true })
+      for (const [tool, itemId, name, kind, storageRef, contents] of [
+        ['molda', 'k-molda', 'Obra', 'model', kidRef(2), { molda: 'revisão 2' }],
+        ['sonora', 'musica', 'Música', 'sonora-faisca', songRef(2), { version: 2 }],
+      ] as const) {
+        const { bytes } = storage.put(storageRef, contents)
+        expect(
+          await kids.reserveUpload({
+            userId: ids.kid,
+            accountId: ids.parent,
+            tool,
+            itemId,
+            name,
+            kind,
+            itemUpdatedAt: clock(),
+            now: clock(),
+            bytes,
+            baseRevision: 1,
+            thumb: null,
+            limits,
+          }),
+        ).toMatchObject({ ok: true })
+        expect(
+          await kids.commit({
+            userId: ids.kid,
+            tool,
+            itemId,
+            revision: 2,
+            storageRef,
+            now: clock(),
+            limits,
+          }),
+        ).toMatchObject({ ok: true })
+      }
       expect(await grown.softDelete(ids.adult, 'molda', 'a-perdida', 1, clock())).toMatchObject({
         ok: true,
       })
@@ -247,6 +263,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         profileId: ids.kid,
         creatorAccountSnapshotId: ids.parent,
       }
+      const oldSong = canonicalCreationObjectKey(kidIdentity, songRef(1))
+      const liveSong = canonicalCreationObjectKey(kidIdentity, songRef(2))
       const oldRevision = canonicalCreationObjectKey(kidIdentity, kidRef(1)),
         liveRevision = canonicalCreationObjectKey(kidIdentity, kidRef(2)),
         adultCopy = canonicalCreationObjectKey(
@@ -259,6 +277,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         where subject_id=${ids.kid} and item_id='k-molda'`
       expect(live?.ref).toBe(liveRevision)
 
+      const [song] = await q()<{ ref: string | null }[]>`
+        select storage_ref as ref from members.learning_creations
+        where subject_id=${ids.kid} and tool='sonora' and item_id='musica'`
+      expect(song?.ref).toBe(liveSong)
+
       // Dentro da folga da ativação: nada, e a desativação continua possível.
       expect(await retire(new Date(clock().getTime() - DAY))).toBe(0)
       const before = await s.cut.deactivate(actor, { run: randomUUID(), apply: false })
@@ -266,8 +289,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       // O trabalhador dos bytes não copia mais com a fonte virada.
       expect(await s.imports.claimPrecopies({ after: null, limit: 100 })).toEqual([])
 
-      // Depois da folga: os dois órfãos para a fila do Molda; as cópias vivas ficam fora.
-      expect(await retire(new Date(clock().getTime() + DAY))).toBe(2)
+      // Depois da folga: cada órfão vai para a fila da sua ferramenta; as cópias vivas ficam fora.
+      expect(await retire(new Date(clock().getTime() + DAY))).toBe(3)
+      const songs = await q()<{ key: string }[]>`
+        select object_key as key from members.learning_sonora_objects where subject_id=${ids.kid}`
+      expect(songs.map((row) => row.key)).toEqual([oldSong])
       expect(await queued(oldRevision)).toBe(1)
       expect(await queued(lostTarget)).toBe(1)
       expect(await queued(liveRevision)).toBe(0)
@@ -289,7 +315,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         retired.push(job.objectKey)
         await retirement.confirm(job, clock())
       }
-      expect(retired.sort()).toEqual([lostTarget, oldRevision].sort())
+      expect(retired.sort()).toEqual([lostTarget, oldRevision, oldSong].sort())
       const receipts = await q()<{ count: number }[]>`
         select count(*)::int as count from members.canonical_creation_retirement_receipts
         where tool='molda'`

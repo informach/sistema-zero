@@ -84,11 +84,7 @@ test('cada rodada abre no começo, no meio e no fim, e o caminho certo passa na 
       const direta =
         config.apps.length === 1 && (config.typing || typeof config.workshop === 'object')
       expect(html, `${onde}, ação ${n}`).toContain(
-        direta
-          ? n === example.length
-            ? 'Rodada concluída!'
-            : 'kz-pratica-direta'
-          : 'kz-computador',
+        direta ? `class="${config.typing ? 'kz-dig' : 'kz-ofi'}"` : 'kz-computador',
       )
       expect(html, `${onde}, ação ${n}`).not.toMatch(/NaN|undefined|\[object/)
     }
@@ -293,11 +289,12 @@ test('a atividade abre a rodada de digitação pedida, sem trocar de missão', (
   }
   const tela = mesa(c, [])
   expect(tela).not.toContain('kz-computador')
-  expect(tela).toContain('kz-pratica-direta')
-  expect(tela).toContain('Voltar')
+  expect(tela).toContain('class="kz-dig"')
   expect(tela).not.toContain('aria-label="Fechar"')
-  expect(tela).toContain('A alface está viçosa.')
+  expect(tela).toContain('aria-label="A alface está viçosa."')
   expect(tela).not.toContain('Missões')
+  // O balão, a Dica e o Conferir são os da tela em volta. Aqui ficam só a frase e o teclado.
+  expect(tela).not.toMatch(/Voltar|Concluir rodada|Rodada completa|Pausar|Conferir/)
   const tarefa = mesa(
     {
       ...c,
@@ -315,14 +312,13 @@ test('a atividade abre a rodada de digitação pedida, sem trocar de missão', (
     },
     [],
   )
-  expect(tarefa).toContain('Hora e h juntos')
-  expect(tarefa).toContain('Às 10h, 4 caixas.')
-  expect(tarefa).toContain('Pausar e rever a dica')
+  expect(tarefa).toContain('aria-label="Às 10h, 4 caixas."')
   expect(tarefa).not.toContain('A alface está viçosa.')
+  // Reaberta depois de pronta: a frase inteira certa e o teclado parado continuam na tela.
   const retomada = mesa(c, [['digitar', 'A alface está viçosa.']])
-  expect(retomada).not.toContain('kz-digitacao')
-  expect(retomada).not.toContain('data-ampliado="true"')
-  expect(retomada).toContain('Digitação')
+  expect(retomada).toContain('data-fim="true"')
+  expect(retomada).toContain('aria-label="A alface está viçosa."')
+  expect(retomada).not.toContain('data-da-vez')
   expect(mesa({ ...c, typing: undefined }, [])).toContain('Missões')
 })
 
@@ -360,15 +356,13 @@ test('a Oficina abre sem mesa, menu ou controles de janela. No computador manté
       workshop: { round: 1 },
     }
     const tela = mesa(c, [])
-    expect(tela).toContain('kz-pratica-direta')
-    expect(tela).not.toContain('kz-computador')
-    expect(tela).toContain('Voltar')
-    expect(tela).not.toContain('aria-label="Fechar"')
+    expect(tela).toContain('class="kz-ofi"')
+    for (const fora of ['kz-computador', '<dialog', 'aria-label="Fechar"', 'Voltar', 'Conferir'])
+      expect(tela).not.toContain(fora)
     for (const app of ['Oficina de Ideias', 'Digitação'] as const) {
       const livre = mesa({ ...c, apps: [app], workshop: undefined }, [])
       expect(livre).toContain('kz-computador')
       expect(livre).toContain('aria-label="Fechar"')
-      expect(livre).not.toContain('kz-pratica-direta')
     }
   }
 })
@@ -379,6 +373,8 @@ test('o Meu Computador usa os programas da faixa e exemplos próprios para os pa
     expect(c.apps).toContain('Digitação')
     expect(c.apps).toContain('Oficina de Ideias')
     for (const app of naMesa[band]) expect(c.apps).toContain(app)
+    // As duas práticas são ícones da mesa em todas as faixas, sem passar por Programas.
+    expect(naMesa[band].slice(-2)).toEqual(['Digitação', 'Oficina de Ideias'])
     expect(c.apps.includes('Texto')).toBe(band !== 'faisca')
     expect(c.apps.includes('Calculadora')).toBe(!['faisca', 'explorador'].includes(band))
     for (const app of c.apps) {
@@ -440,10 +436,9 @@ test('na aula, as práticas ficam no cartão, sem mesa nem diálogo de tela chei
       )
       expect(tela).not.toContain('Meu Computador')
       expect(tela).toContain('Expandir')
-      expect(tela).toContain('kz-pratica-na-aula')
+      expect(tela).toContain(app === 'Digitação' ? 'class="kz-dig"' : 'class="kz-ofi"')
       expect(tela).not.toContain('kz-computador')
       expect(tela).toContain(app)
-      expect(tela).not.toContain('kz-pratica-direta')
       expect(tela).not.toContain('data-ampliado="true"')
       expect(tela).not.toContain('aria-label="Fechar"')
     }

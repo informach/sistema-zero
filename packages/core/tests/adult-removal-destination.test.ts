@@ -298,3 +298,40 @@ test('hub v4 (07/12/2026): moderação e antigos sem classificação não travam
       qualifyAdultRemovalPeerDestination({ ...v4, retained: { ...v4.retained, [key]: 1 } }),
     ).toEqual({ state: 'review_required', reason: 'unresolved_data' })
 })
+
+test('members v11 (29/12/2026, MP-47): as chaves da v10 do Sonora; sem elas, revisão', () => {
+  const base = receipt('members')
+  const v11 = {
+    ...base,
+    policy: 'members-adult-namespace-v11',
+    privateCleanup: {
+      purpose: 'activity_demo_private_retirement_v1',
+      state: 'confirmed',
+      operationId: base.operationId,
+      accountId: base.target.accountId,
+      manifestHash: 'd'.repeat(64),
+      objectCount: 0,
+      proofHash: 'e'.repeat(64),
+      completedAt: base.completedAt,
+      receiptHash: 'f'.repeat(64),
+    },
+    deleted: { invite_gift_inviters: 1 },
+    retained: { ...base.retained, ambiguous_legacy_teacher_threads: 0, learning_sonora_objects: 0 },
+  } as AdultRemovalPeerReceipt
+  expect(qualifyAdultRemovalPeerDestination(v11)).toEqual({ state: 'qualified' })
+  const { learning_sonora_objects: _, ...withoutSonora } = v11.retained
+  expect(qualifyAdultRemovalPeerDestination({ ...v11, retained: withoutSonora })).toEqual({
+    state: 'review_required',
+    reason: 'incomplete_inventory',
+  })
+  expect(qualifyAdultRemovalPeerDestination({ ...v11, privateCleanup: undefined })).toEqual({
+    state: 'review_required',
+    reason: 'incomplete_inventory',
+  })
+  expect(
+    qualifyAdultRemovalPeerDestination({
+      ...v11,
+      retained: { ...v11.retained, learning_sonora_objects: 1 },
+    }),
+  ).toEqual({ state: 'review_required', reason: 'unresolved_data' })
+})

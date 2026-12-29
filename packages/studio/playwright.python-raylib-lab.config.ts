@@ -12,6 +12,7 @@ const port = process.env.PYTHON_PROBE_PORT ?? '5298'
 const bench = process.env.MULTIPLAYER_PYTHON_LAB_PORT ?? '5309'
 
 export default defineConfig({
+  captureGitInfo: { diff: false },
   testDir: './e2e-runtime',
   testMatch: 'python-raylib-lab.spec.ts',
   fullyParallel: false,

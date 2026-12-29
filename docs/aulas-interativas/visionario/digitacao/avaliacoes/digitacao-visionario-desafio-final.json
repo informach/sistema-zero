@@ -65,7 +65,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo. A última letra já confere sozinha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -94,7 +94,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
               "Revise os milhares, os dois dígitos dos centavos e a posição do símbolo de porcentagem."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -108,7 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Revise os milhares, os dois dígitos dos centavos e a posição do símbolo de porcentagem."
                     ],
@@ -118,7 +118,7 @@
                       "id": "dg-vs-b-4-1-1",
                       "band": "visionario",
                       "title": "O balanço do festival",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Revise os milhares, os dois dígitos dos centavos e a posição do símbolo de porcentagem.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -131,7 +131,7 @@
                         {
                           "title": "Informe o público",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Revise os milhares, os dois dígitos dos centavos e a posição do símbolo de porcentagem.",
                           "done": [
                             {
@@ -153,7 +153,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "Público: 320"]],
@@ -180,7 +180,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Revise os milhares, os dois dígitos dos centavos e a posição do símbolo de porcentagem."
                     ],
@@ -190,7 +190,7 @@
                       "id": "dg-vs-b-4-1-2",
                       "band": "visionario",
                       "title": "O balanço do festival",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Revise os milhares, os dois dígitos dos centavos e a posição do símbolo de porcentagem.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -203,7 +203,7 @@
                         {
                           "title": "Registre a receita",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Revise os milhares, os dois dígitos dos centavos e a posição do símbolo de porcentagem.",
                           "done": [
                             {
@@ -225,7 +225,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "Renda: R$ 6.400,00"]],
@@ -252,7 +252,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Revise os milhares, os dois dígitos dos centavos e a posição do símbolo de porcentagem."
                     ],
@@ -262,7 +262,7 @@
                       "id": "dg-vs-b-4-1-3",
                       "band": "visionario",
                       "title": "O balanço do festival",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Revise os milhares, os dois dígitos dos centavos e a posição do símbolo de porcentagem.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -275,7 +275,7 @@
                         {
                           "title": "Confira a meta",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Revise os milhares, os dois dígitos dos centavos e a posição do símbolo de porcentagem.",
                           "done": [
                             {
@@ -297,7 +297,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "Meta atingida: 100%"]],
@@ -343,7 +343,7 @@
               "objective": "Digitar um boletim com público, receita e percentual da meta.",
               "prerequisites": ["Ter praticado o nível Avançado."],
               "supports": [
-                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
                 "Revise os milhares, os dois dígitos dos centavos e a posição do símbolo de porcentagem."
               ],
               "rubricVersion": 1

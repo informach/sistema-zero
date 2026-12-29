@@ -258,6 +258,10 @@ baixo), como o Criar; só a criação aberta recolhe. Quem diz é o `galleryNav`
 - **Diagnósticos e simulados** (`/bibliotecas/[libraryId]/avaliacoes`):
   `bibliotecas/lista-de-avaliacoes.tsx`. A frase de novidade é da faixa (`fraseDaNovidade`); o
   `ASSESSMENT_NOVELTY_TEXT` do core é o texto do adulto, na Família.
+- **Digitação e Oficina de Ideias na biblioteca** (29/12/2026): a matéria, o nível e a parada saem de `lugarDaPratica`
+  (`bibliotecas/catalogo-praticas.ts`), pelo título; é dele a placa, o desafio final das sete faixas e a "Próxima parada"
+  (`praticaDepois`). Atividade nova ou renomeada entra nesse catálogo, senão a placa diz Matemática e o fim só volta ao mapa.
+  Prévia: `tests/visual/serve-activity-interactive-preview.ts`, `?jogo=1&materia=digitacao&perfil=visionario&nivel=avancado`.
 - **Desafio final da Faísca** (`jogos/na-trilha.tsx`, `desafio`): o jogo de perguntas ou de escolhas
   que fecha a trilha. Placa escura com o troféu, histórias numeradas (`Rodadas historias`), acerto no
   balão com "Próxima história" no pé e "Você venceu o desafio final!" no fim. O nome vem do título.
@@ -5116,3 +5120,31 @@ elas dividem em `convivio/`. A faixa vem de `useFaixa()` dentro da tela.
 - `server/voz-do-nome.ts`: o "Falar" do nome segue a escolha da família. Nome de criação só é lido pela voz do
   aparelho; a voz do Zappy, só em frases fixas.
 - Prova: `node tests/galerias-de-verdade-browser.mjs [--fotos] [--so=pinta] [--faixa=faisca]`, em 1280, 768 e 390.
+
+## Arquivos públicos dos mapas de Computação (29/12/2026)
+
+O Kids usa a mesma URL no preload e no quadro. No Railway, só os JSON públicos com a revisão
+do próprio build na URL recebem cache imutável. Uma URL sem revisão ou de outra versão continua
+sujeita a revalidação. A página, o acervo autorizado, as licenças e o progresso ficam fora da regra.
+
+Na Faísca, a v2 reúne os cinco retratos em uma única moldura. O gerador confere a igualdade das
+imagens dos três níveis e mantém os arquivos v1 para as abas anteriores. Uma mudança na arte
+exclusiva de um nível exige separar os recursos antes de publicar. A prova fica em
+`tests/bibliotecas/pacotes-computacao.test.ts` e `tests/bibliotecas/ler-pacotes.test.ts`.
+
+### Desafio final pela trilha (29/12/2026)
+
+Quando a etapa contém a biblioteca correspondente com uma única atividade e o total
+confere, `itemHref` já usa `libraryActivityHref` com a revisão publicada e a origem da
+trilha. Isso evita baixar uma página de mapa só para redirecionar e permite adiantar
+a ficha e o histórico no clique. A rota antiga continua válida para links salvos e
+para listas incompletas. A ficha ainda resolve a biblioteca pela revisão no Members
+e confere a licença antes de oferecer o início. Abrir o link não cria tentativa.
+
+### Orientação da trilha no Construtor e no Inventor (29/12/2026)
+
+Em **Como fazer**, procure por **Como aprender nesta trilha**. A dica
+`aprender-na-trilha` em `src/lib/dicas-de-uso.ts` reutiliza o título e os três passos de
+`kidsLearningGuidance` da faixa. A busca considera as dicas mesmo sem tutoriais publicados.
+O texto fica na ajuda. O caminho da trilha e a liberdade de escolher etapas permanecem iguais.
+A cobertura fica em `tests/como-fazer.test.tsx` e `tests/trilha.test.tsx`.

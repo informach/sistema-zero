@@ -136,7 +136,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--mapa', action='store_true', help='Atualizar a tabela a partir dos manifestos')
     args = parser.parse_args()
-    executar(BASE / 'computacao/producao-flat2d/gerador/gerar.py')
     executar(FIN / 'faisca_derivados.py', '--faixa', 'inventor', '--check')
     executar(FIN / 'faisca_pratica.py', '--inventor', '--check')
     executar(MAT / 'inventor_video/checar.py')
@@ -144,7 +143,8 @@ if __name__ == '__main__':
     executar(BASE / 'matematica-olimpica/producao-flat2d/storyboards.py', '--check')
     for nome in CURSOS:
         executar(BASE / nome / 'producao-flat2d/conferir.py')
-    executar(BASE / 'simuladores/compor.py', '--check')
+    # Os cadernos têm cortes e revisões manuais. Confira a versão editada sem regenerá-la.
+    executar(BASE / 'conferir-producao.py')
     anterior = REVISAO.read_text(encoding='utf-8')
     exigir(anterior.count(INICIO) == 1, 'Falta o marcador da tabela de revisão')
     atualizado = anterior.split(INICIO)[0] + INICIO + '\n\n' + mapa()

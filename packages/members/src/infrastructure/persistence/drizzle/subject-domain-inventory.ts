@@ -98,6 +98,7 @@ export const SUBJECT_DOMAIN_INVENTORY: Readonly<Record<SubjectDomain, readonly S
       'learning_pinta_causal_units',
       'learning_pinta_causal_objects',
       'learning_molda_objects',
+      'learning_sonora_objects',
       'numbered_creation_intents',
       'lesson_creation_intents',
       'learning_lesson_creation_objects',

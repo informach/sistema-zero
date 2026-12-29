@@ -24,6 +24,7 @@ import { OficinaDePratica } from './oficinas-de-pratica'
 import { RetomadaRealizador } from './retomada-realizador'
 import { MolduraDaMissao } from './simulador/na-aula'
 import { praticaDireta } from './simulador/programas'
+import { aulaPronta } from './simulador/rodada'
 import { ZappyOuvirButton } from './zappy-ouvir-button'
 
 /** As mecânicas das aulas da Faísca: a criança ainda não lê, então a tela só mostra o que serve a ela. */
@@ -78,6 +79,7 @@ function estadoDo(
         config.mechanic === 'aula_vs_computacao' ||
         config.mechanic === 'aula_aq_computacao' ||
         config.mechanic === 'aula_iv_computacao' ||
+        config.mechanic === 'sonora' ||
         config.mechanic === 'simulador' ||
         config.mechanic === 'aula_ct_computacao' ||
         config.mechanic === 'aula_financas' ||
@@ -253,97 +255,107 @@ export function FaiscaGameMomentos({
 
   // No computador, o que vem depois mora na mesma fileira, no lugar do Conferir.
   const config = momento.interaction.config
-  const noComputador = config.mechanic === 'simulador'
-  const programa = noComputador ? praticaDireta(config) : null
+  const comMoldura = config.mechanic === 'simulador' || config.mechanic === 'sonora'
+  const programa =
+    config.mechanic === 'sonora'
+      ? 'Sonora'
+      : config.mechanic === 'simulador'
+        ? praticaDireta(config)
+        : null
   // Depois da Dica e do Rever, devolva o teclado a esta rodada.
   const retomarTeclado =
     programa === 'Digitação'
       ? () => {
-          cartao.current
-            ?.querySelector<HTMLElement>('[data-treino-da-aula]')
-            ?.focus({ preventScroll: true })
+          cartao.current?.querySelector<HTMLElement>('.kz-dig')?.focus({ preventScroll: true })
         }
       : undefined
   const proximo = activity.momentos[index + 1]?.title ?? 'Continuar'
   const falaAoAbrir = reverFalaAoAbrir(
     momento.interaction.config.mechanic,
-    momento.interaction.config.mechanic === 'simulador'
-      ? momento.interaction.config.band
-      : undefined,
+    comMoldura ? config.band : undefined,
   )
   /** Os botões redondos da linha dos momentos (Rever e Orientação). */
   const botaoDaLinha =
     'fg-rever flex min-h-14 min-w-14 shrink-0 items-center justify-center gap-2 rounded-full border-2 border-border bg-background px-4 font-bold text-lg sm:px-5'
 
+  /** No celular, os momentos e o Rever cabem numa linha: só o momento atual diz o nome. */
+  const linha = (
+    <div
+      className={cn(
+        'flex items-center justify-between gap-2 sm:gap-3',
+        comMoldura && 'kz-missao-momentos',
+      )}
+      data-compridos={activity.momentos.reduce((n, m) => n + m.title.length, 0) > 45 || undefined}
+    >
+      <ol className="flex min-w-0 items-center gap-2" aria-label="Momentos">
+        {activity.momentos.map((m, i) => (
+          <li
+            key={m.key}
+            aria-current={i === index ? 'step' : undefined}
+            className={cn(
+              'flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border-2 px-3 font-bold text-base sm:px-4',
+              i === index
+                ? 'border-primary bg-primary text-primary-foreground'
+                : 'border-border bg-background text-muted-foreground',
+            )}
+          >
+            <Star
+              aria-hidden
+              className={cn('size-5', momentoFeito(i) && 'fill-current text-amber-400')}
+            />
+            <span className={cn(!comMoldura && i !== index && 'sr-only sm:not-sr-only')}>
+              {m.interaction.config.mechanic === 'aula_rl_computacao' && m.title === 'Como no vídeo'
+                ? 'Primeiro teste'
+                : m.title}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        {/* A orientação mora na linha dos momentos (antes era uma faixa inteira acima deles). */}
+        {narrativas.length ? (
+          <button
+            type="button"
+            onClick={() => {
+              setOrientando((v) => !v)
+              setRevendo(false)
+            }}
+            aria-expanded={orientando}
+            className={botaoDaLinha}
+          >
+            <BookOpen aria-hidden className="size-6" />
+            <span className="sr-only sm:not-sr-only">Orientação</span>
+          </button>
+        ) : null}
+        {momento.rever ? (
+          <button
+            type="button"
+            onClick={() => {
+              retomarTeclado?.()
+              setRevendo((v) => !v)
+              setOrientando(false)
+            }}
+            aria-pressed={revendo}
+            className={botaoDaLinha}
+          >
+            <History aria-hidden className="size-6" />
+            <span className="sr-only sm:not-sr-only">Rever</span>
+          </button>
+        ) : null}
+      </div>
+    </div>
+  )
+
   const conteudo = (
     <div
-      className={cn('sz-faisca-faca', !noComputador && 'space-y-4')}
+      className={cn('sz-faisca-faca', !comMoldura && 'space-y-4')}
       ref={cartao}
       data-momento={momento.key}
       // A Faísca tem a tela dela; as outras faixas ficam mais enxutas no tablet deitado
       // (`faisca-games.css`).
       data-faca-da-faisca={DA_FAISCA.has(momento.interaction.config.mechanic) ? '' : undefined}
     >
-      {/* No celular, os momentos e o Rever cabem numa linha: só o momento atual diz o nome. */}
-      <div className="flex items-center justify-between gap-2 sm:gap-3">
-        <ol className="flex min-w-0 items-center gap-2" aria-label="Momentos">
-          {activity.momentos.map((m, i) => (
-            <li
-              key={m.key}
-              aria-current={i === index ? 'step' : undefined}
-              className={cn(
-                'flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border-2 px-3 font-bold text-base sm:px-4',
-                i === index
-                  ? 'border-primary bg-primary text-primary-foreground'
-                  : 'border-border bg-background text-muted-foreground',
-              )}
-            >
-              <Star
-                aria-hidden
-                className={cn('size-5', momentoFeito(i) && 'fill-current text-amber-400')}
-              />
-              <span className={cn(i !== index && 'sr-only sm:not-sr-only')}>
-                {m.interaction.config.mechanic === 'aula_rl_computacao' &&
-                m.title === 'Como no vídeo'
-                  ? 'Primeiro teste'
-                  : m.title}
-              </span>
-            </li>
-          ))}
-        </ol>
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          {/* A orientação mora na linha dos momentos (antes era uma faixa inteira acima deles). */}
-          {narrativas.length ? (
-            <button
-              type="button"
-              onClick={() => {
-                setOrientando((v) => !v)
-                setRevendo(false)
-              }}
-              aria-expanded={orientando}
-              className={botaoDaLinha}
-            >
-              <BookOpen aria-hidden className="size-6" />
-              <span className="sr-only sm:not-sr-only">Orientação</span>
-            </button>
-          ) : null}
-          {momento.rever ? (
-            <button
-              type="button"
-              onClick={() => {
-                retomarTeclado?.()
-                setRevendo((v) => !v)
-                setOrientando(false)
-              }}
-              aria-pressed={revendo}
-              className={botaoDaLinha}
-            >
-              <History aria-hidden className="size-6" />
-              <span className="sr-only sm:not-sr-only">Rever</span>
-            </button>
-          ) : null}
-        </div>
-      </div>
+      {comMoldura ? null : linha}
       {orientando && narrativas.length ? (
         <div className="space-y-2 rounded-3xl bg-primary/10 p-4" data-orientacao>
           <p className="font-bold">Ouvir ou ler a orientação</p>
@@ -367,7 +379,7 @@ export function FaiscaGameMomentos({
         >
           <span>
             <strong className="mr-2">
-              {noComputador || momento.interaction.config.mechanic === 'aula_rl_computacao'
+              {comMoldura || momento.interaction.config.mechanic === 'aula_rl_computacao'
                 ? 'Para lembrar'
                 : 'No vídeo:'}
             </strong>
@@ -402,10 +414,15 @@ export function FaiscaGameMomentos({
         naAula
         aoAlternarDica={retomarTeclado}
         aoAcertar={
-          !noComputador
+          !comMoldura
             ? undefined
             : ultimo
               ? {
+                  texto: aulaPronta(
+                    activity.momentos.map(({ interaction: { config: c } }) =>
+                      c.mechanic === 'simulador' && praticaDireta(c) === 'Digitação' ? c : null,
+                    ),
+                  ),
                   comandos: (
                     <BotaoComFigura acao="recomecar" emPeNoCelular onClick={deNovo}>
                       Fazer de novo
@@ -466,7 +483,7 @@ export function FaiscaGameMomentos({
           conferir()
         }}
       />
-      {passou && !noComputador ? (
+      {passou && !comMoldura ? (
         <div className="flex flex-wrap items-center justify-end gap-3">
           {!ultimo ? (
             <button
@@ -491,10 +508,11 @@ export function FaiscaGameMomentos({
       ) : null}
     </div>
   )
-  return noComputador ? (
+  return comMoldura ? (
     <MolduraDaMissao
       rotulo={rotulo}
       programa={programa}
+      momentos={linha}
       faixa={config.band}
       concluiu={ultimo && passou}
     >

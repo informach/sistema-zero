@@ -116,8 +116,8 @@ try {
       }
       const dicas = [
         'Abra a Oficina de Ideias no bloco Faça você.',
-        'Teste sua ideia. Se precisar, use a Dica e tente outra vez.',
-        'Quando terminar, toque em Concluir rodada e depois em Conferir.',
+        'Escolha e toque em Conferir. Se precisar, use a Dica e tente de novo.',
+        'Acertou? Toque em Próxima rodada. Você também pode fazer de novo.',
       ]
       const corpo = aulas
         .map(

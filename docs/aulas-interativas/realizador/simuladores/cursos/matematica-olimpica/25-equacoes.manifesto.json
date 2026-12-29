@@ -159,7 +159,7 @@
                   "momento": 2,
                   "soma": 38,
                   "diferenca": 12,
-                  "plano": ["Comparar barras", "Repartir a soma"],
+                  "plano": ["Tirar a diferença", "Achar o maior"],
                   "tema": "#a51957",
                   "previsao": {
                     "pergunta": "Soma 38 e diferença 12. O menor dos dois passa da diferença?",

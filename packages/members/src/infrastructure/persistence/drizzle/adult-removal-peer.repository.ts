@@ -48,6 +48,7 @@ import {
   creations,
   creatorJourneyCourseGrants,
   gamificationProfiles,
+  inviteGiftInviters,
   leagueMembership,
   learningAttempts,
   learningConversations,
@@ -85,7 +86,7 @@ import {
   xpEvents,
 } from './schema'
 
-export const MEMBERS_ADULT_NAMESPACE_POLICY = 'members-adult-namespace-v9'
+export const MEMBERS_ADULT_NAMESPACE_POLICY = 'members-adult-namespace-v11'
 
 type Step = { key: string; table: PgTable; where: (accountId: string) => SQL | undefined }
 
@@ -199,6 +200,13 @@ const LESSON_FACTS: {
 // Ordem respeita as FKs: submissões de maestria levam revisões/selos em cascata.
 const DELETE_STEPS: Step[] = [
   { key: 'adult_profiles', table: adultProfiles, where: (a) => eq(adultProfiles.userId, a) },
+  // v11 (29/12/2026, MP-47): o primeiro nome de quem convidou, guardado com o presente do convite,
+  // sai com a conta de quem convidou e com a conta que recebeu o presente.
+  {
+    key: 'invite_gift_inviters',
+    table: inviteGiftInviters,
+    where: (a) => or(eq(inviteGiftInviters.inviterAccountId, a), eq(inviteGiftInviters.userId, a)),
+  },
   // v6: as avaliações de curso do próprio adulto (sujeito adulto); a da criança de UUID igual fica.
   {
     key: 'course_ratings',

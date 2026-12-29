@@ -1,16 +1,25 @@
 'use client'
 
-import { OficinaDoPc } from '@sistemazero/ui/kids/computador'
-import { tocarNotas } from '../../lib/scene-sons'
+import { inicioDaOficina } from '@sistemazero/core/activity-games/oficina'
+import {
+  type Command,
+  executar,
+  iniciar,
+  reproduzir,
+} from '@sistemazero/core/activity-games/simulador'
+import { OficinaDoPc, RodadaDaOficina } from '@sistemazero/ui/kids/computador'
+import { useContext, useMemo } from 'react'
+import type { ExploradorGameProps } from '../activity-library/games/explorador/tipos'
+import { Balao } from '../kids'
 import { useLearningEntry } from '../learning-entry'
 import { useLearningExecution } from '../learning-execution-context'
 import { ZAPPY_SRC } from '../lesson-ui/mascot'
-import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import type { TelaDaPratica } from './comum'
+import { comMaisUma, diaDe, escolhasDe } from './registro'
+import { RodadaDoPrograma } from './rodada'
 
-/** A partida livre pertence à pessoa e à faixa, sem alterar a resposta da atividade aberta. */
+/** O programa na mesa do computador: as três rodadas livres ou a rodada que uma missão pede. */
 export function Oficina({
-  direta,
   perfilLivre,
   c,
   s,
@@ -23,46 +32,62 @@ export function Oficina({
   const pessoa = useLearningEntry()?.viewerId
   const aula = useLearningExecution()
   const perfil = perfilLivre ?? pessoa ?? aula?.viewerId
-  const storage =
-    typeof c.workshop !== 'object' && perfil ? `sz:oficina:1:${faixa}:${perfil}` : undefined
+  const dia = diaDe(c)
+  // A partida livre é da pessoa e da faixa, e não muda a resposta da atividade aberta.
+  const storage = dia === null && perfil ? `sz:oficina:2:${faixa}:${perfil}` : undefined
   return (
     <OficinaDoPc
-      key={JSON.stringify([faixa, storage, c.id, c.workshop])}
-      tarefa={
-        typeof c.workshop === 'object'
-          ? {
-              ...c.workshop,
-              naAula: direta === 'aula',
-              titulo: c.title,
-              concluir: (valor) => {
-                if (s.values.oficina === 'sim' || act('oficina', valor)) janela.onFechar?.()
-              },
-            }
-          : undefined
-      }
-      direta={direta}
+      key={JSON.stringify([faixa, storage, c.id, dia])}
       faixa={faixa}
       ativo={!!janela.emUso && !bloqueada}
       storage={storage}
       janela={{ programa, ...janela }}
       imagens={ZAPPY_SRC}
-      som={(f, conseguiu) =>
-        tocarNotas([
-          { f, em: 0, dura: 0.1, vol: 0.035, tipo: 'sine' },
-          ...(conseguiu
-            ? [{ f: f * 1.45, em: 0.11, dura: 0.16, vol: 0.035, tipo: 'sine' as const }]
-            : []),
-        ])
+      balao={Balao}
+      tarefa={
+        dia === null
+          ? undefined
+          : {
+              dia,
+              valor: s.values.plano ?? inicioDaOficina(faixa, dia),
+              onEscolher: (valor) => act('oficina', valor),
+              voltar: janela.onFechar,
+            }
       }
-      ouvir={(texto) => (
-        <ZappyOuvirButton
-          key={texto}
-          textos={[texto]}
-          compacto
-          textoLivre
-          rotulo="Ouvir orientação"
-        />
-      )}
+    />
+  )
+}
+
+/**
+ * Uma rodada só, na aula ou na biblioteca. O balão, a Dica, o Recomeçar e o Conferir são os de todo
+ * jogo: aqui fica o quadro em que a pessoa escolhe, que continua na tela depois de certo.
+ */
+export function RodadaDaOficinaNoJogo({
+  config: c,
+  play,
+  onPlay,
+  onSay,
+  disabled,
+}: Pick<ExploradorGameProps<'simulador'>, 'config' | 'play' | 'onPlay' | 'onSay' | 'disabled'>) {
+  const { ajuda, resultado } = useContext(RodadaDoPrograma)
+  const s = useMemo(() => reproduzir(c, play.steps), [c, play.steps])
+  return (
+    <RodadaDaOficina
+      faixa={c.band}
+      dia={diaDe(c) ?? 0}
+      valor={escolhasDe(c, play)}
+      resultado={resultado}
+      ajuda={ajuda}
+      parada={disabled}
+      imagens={ZAPPY_SRC}
+      onEscolher={(novo) => {
+        const acao: Command = ['oficina', novo]
+        // Uma tentativa de outra versão da rodada recomeça daqui.
+        const antes = s ? play.steps : []
+        const erro = executar(c, s ? structuredClone(s) : iniciar(c), acao)
+        if (erro) onSay(erro, 'quase')
+        else onPlay({ ...play, steps: comMaisUma(c, antes, acao) })
+      }}
     />
   )
 }

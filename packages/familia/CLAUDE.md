@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Salas de jogo: "pelo convite de Pedro" (MP-47, 29/12/2026)
+
+`origemDoDireito(sources, inviterFirstName)` (`src/lib/salas-de-jogo.ts`): com o primeiro nome que
+o Members guardou com o presente, o convite vira "pelo convite de Pedro" (a forma com "de" não
+adivinha gênero pelo nome); sem nome, ou fora da régua do Core (`isInviterFirstName`), continua
+"por um convite". Vale no prazo ("Pode abrir salas até 31/03/2027, pelo convite de Pedro.") e
+depois do fim ("O direito vinha pelo convite de Pedro."). Testes: `tests/salas-de-jogo.test.tsx`.
+
 ## Multiplayer: pedidos de outra família, amigos de jogo e convidados (22/12/2026)
 
 Telas aprovadas no canvas "Multiplayer: convites, outra família e convidados". Tudo só com
@@ -146,15 +154,20 @@ passos (`TicketSteps`, que saiu) é HISTÓRICO.
   código por e-mail": na prova, o modo é `{ name: 'Com código por e-mail', exact: true }`.
 - **Área fechada** (`/bloqueado`): o `AuthSplitShell` com a coluna "A área da família fica com os
   adultos." e o sucesso calmo (cadeado, o que aconteceu, "Entrar de novo"). A regra é a de antes.
-- **Boas-vindas:** três passos numerados (`Passo`; com `grupo`, `role="group"`). O 3 é o
-  `PreferenciasDeUsoCampos variante="caixas"` de `account/como-prefiro-usar.tsx` (que agora exporta
-  `OPCOES_DE_USO`, `opcoesDeUso`, `gravarPreferenciasDeUso` e os campos; a Conta usa `variante="lista"`
-  e ficou igual): aplica na hora (`aplicarPreferenciasDeUso`) e, DEPOIS de gravar nome e apelido,
-  manda `PUT /api/members/preferences` só com as chaves tocadas (não apaga o que a Conta guardou);
-  a falha não segura a pessoa: avisa "Dá para ajustar depois, em Conta." por
-  `AVISO_DAS_PREFERENCIAS_MS` e segue. "Disponível." só confere a régua local do apelido (o Auth
-  não tem unicidade). A frase do próximo passo só com "Acompanhar uma criança" marcado e sem
-  retorno. O `server/welcome.ts` não mudou.
+- **Boas-vindas** (atualização de 29/12/2026). A tela e o servidor usam
+  `proximoPasso` de `src/lib/welcome-next.ts`. A pessoa confirma o nome e escolhe o apelido.
+  Sem destino de retorno, pode marcar interesses em ordem de preferência e ajustar leitura,
+  legendas e movimento. Quem escolhe acompanhar agora vai ao cadastro no Kids. Se escolher
+  acompanhar mais tarde, vale o primeiro interesse pessoal, aprender ou criar. Sem interesse
+  pessoal, a pessoa segue para o Início. Editar preferências também leva ao Início.
+  Com destino de retorno aceito por `safeLoginNext`, esse destino tem prioridade. A tela
+  omite a pergunta de interesses e recolhe os ajustes opcionais. Para os cursos de retorno
+  reconhecidos, `boasVindasCurso` fornece dados públicos da capa em staging e produção.
+  O curso continua responsável pela conferência de acesso.
+  `PreferenciasDeUsoCampos` aplica as mudanças localmente. Após gravar o nome e o apelido,
+  o formulário envia a `PUT /api/members/preferences` só os campos alterados. Em caso de falha,
+  avisa que é possível ajustar depois em Conta e segue. A disponibilidade do apelido é local.
+  A validação definitiva cabe ao Auth.
 - **Convite:** a entrada pública (`GuardianInvitationEntry`, página inteira com a barra marinho) não
   mostra nome nenhum (a prévia exige a conta). O aceite tem o título "<primeiro nome> convidou você
   para acompanhar Theo e Sofia", as crianças em pílulas (sem a faixa: fica o marinho), "O que você
@@ -1443,8 +1456,8 @@ para lá (mantém `?canal=`); outros espaços seguem em `/comunidade/[slug]`.
 pergunta de boas-vindas organiza o Início sem obrigar a cadastrar criança."
 - **Tela:** `app/boas-vindas/` (fora do grupo `(app)`, protegida no `proxy.ts`): nome e sobrenome
   (privados, certificado), apelido público (a régua `adultNicknameIssue` do core, a mesma do Auth,
-  confere antes do envio) e "Com quem você vai usar o Sistema Zero?" (opcional; "Pular esta
-  pergunta" só antes da primeira resposta, porque o Auth não apaga a que valeu).
+  confere antes do envio) e "Por onde você quer começar?" quando não há destino de retorno.
+  A escolha é opcional. Consulte a seção de boas-vindas do lote 7 para os destinos.
 - **Quem chega lá:** o `(app)/layout.tsx` lê `GET /auth/me/public-identity`
   (`server/public-identity.ts`, somente leitura, 2,5 s) na conta adulta própria e manda para
   `/boas-vindas` quem está sem apelido (inclusive o moderado). Auth fora: segue sem mandar.
@@ -1452,7 +1465,7 @@ pergunta de boas-vindas organiza o Início sem obrigar a cadastrar criança."
   própria (suporte, perfil e Kids 403) → conta da página em `x-sz-viewer` (ausente/diferente: 409
   `SESSION_CHANGED`, antes de qualquer gravação) → corpo estrito → `PATCH /auth/me` só se o nome mudou (antes:
   o Auth confere o apelido contra o nome ATUAL) → `PUT /auth/me/public-identity` → `next`
-  (`me_and_child_now` → `/minha-familia/criancas`, o resto → Início). Erro do upstream volta só
+  (destino definido em `src/lib/welcome-next.ts`). Erro do upstream volta só
   com código e frase.
 - **Mudar depois:** cartão "Você no Sistema Zero" no Resumo de Minha família
   (`components/familia/parents/public-identity-card.tsx`).

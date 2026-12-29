@@ -474,7 +474,11 @@ describe('galeria da aula em casa: a galeria de sempre com a fonte em canonical'
     // Nada vai ao BFF da galeria da aula, à lista V1 nem aos rascunhos da aula.
     expect(seen.some((call) => call.url.startsWith(`/api/aulas/${AULA}/entregas/`))).toBe(false)
     expect(seen.some((call) => call.url.startsWith('/api/members/creations'))).toBe(false)
-    expect(seen.some((call) => call.url.includes('/rascunhos/'))).toBe(false)
+    expect(
+      seen
+        .filter((call) => call.url.includes('/rascunhos/'))
+        .map(({ method, url }) => [method, url]),
+    ).toEqual([])
   })
 
   test('legacy e frozen (sem o campo): a galeria da aula do D3, como antes', async () => {

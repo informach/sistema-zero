@@ -35,6 +35,7 @@ describe.skipIf(!url)('lembretes do curso e dias de surpresa: Postgres real', ()
   const profile = randomUUID()
   const shared = randomUUID() // perfil ligado a DUAS contas: fica de fora
 
+  // Só a preparação aplica o histórico completo de migrações no Postgres descartável.
   beforeAll(async () => {
     conn = await openKidsJourneyTestDatabase(url!)
     const sql = conn.sql
@@ -65,7 +66,7 @@ describe.skipIf(!url)('lembretes do curso e dias de surpresa: Postgres real', ()
       values (${randomUUID()}, ${profile}, ${lesson1}, ${course.id}, ${new Date(NOW.getTime() - 3 * DAY).toISOString()}, 'learner_profile'),
              (${randomUUID()}, ${profile}, ${lesson2}, ${course.id}, ${new Date(NOW.getTime() - 2 * DAY).toISOString()}, 'learner_profile'),
              (${randomUUID()}, ${acc[5]!}, ${parentsLesson}, ${parents.id}, ${new Date(NOW.getTime() - DAY).toISOString()}, 'adult_account')`
-  })
+  }, 30_000)
 
   afterAll(async () => {
     if (!conn) return

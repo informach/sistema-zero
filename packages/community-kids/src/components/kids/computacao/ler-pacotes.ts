@@ -31,7 +31,8 @@ function iniciar<T>(caminho: string, signal: AbortSignal) {
               // Um endereço distinto evita entrar na mesma espera do preload do HTML.
               // Uma falha da cópia não cancela um original que ainda possa chegar.
               if (recebeu || saida.signal.aborted) return resolve(original)
-              resolve(ler(`${caminho}?reserva=1`).catch(() => original))
+              const separador = caminho.includes('?') ? '&' : '?'
+              resolve(ler(`${caminho}${separador}reserva=1`).catch(() => original))
             }, ATRASO_MS)
           }),
       )
@@ -50,7 +51,13 @@ function iniciar<T>(caminho: string, signal: AbortSignal) {
 export function lerPacotes(nivel: Nivel, signal: AbortSignal) {
   signal.throwIfAborted()
   const nomes = pacotesDaTela(nivel)
-  const moldura = iniciar<Awaited<ReturnType<typeof molduraPublica>>>(nomes.moldura, signal)
-  const jogo = iniciar<Awaited<ReturnType<typeof jogoPublico>>>(nomes.jogo, signal)
-  return [moldura.aguardar(jogo.original), jogo.aguardar(moldura.original)] as const
+  type Jogo = Awaited<ReturnType<typeof jogoPublico>>
+  type Moldura = Awaited<ReturnType<typeof molduraPublica>> & { retratos?: Jogo['images'] }
+  const moldura = iniciar<Moldura>(nomes.moldura, signal)
+  const jogo = iniciar<Jogo>(nomes.jogo, signal)
+  const comum = moldura.aguardar(jogo.original)
+  const recursos = Promise.all([comum, jogo.aguardar(moldura.original)]).then(([faixa, dados]) =>
+    faixa.retratos ? { ...dados, images: faixa.retratos } : dados,
+  )
+  return [comum, recursos] as const
 }

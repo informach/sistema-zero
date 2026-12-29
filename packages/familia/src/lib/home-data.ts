@@ -165,6 +165,8 @@ export interface HomeData {
   community: HubRead<HomeCommunityChannel | null>
   /** Sem criança e com vaga no plano: o cartão de cadastrar uma criança (a falha esconde). */
   vagaParaCrianca: boolean
+  /** Só para compras avulsas. Uma falha de leitura nunca habilita a oferta. */
+  semPlanoConfirmado?: boolean
   /**
    * Sem criança: a resposta das boas-vindas ("Primeiro: …"). `null` com criança, sem a leitura do
    * Auth ou sem resposta: a linha sai.

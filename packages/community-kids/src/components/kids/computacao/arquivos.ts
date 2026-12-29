@@ -50,10 +50,19 @@ export function arquivosDaTela(nivel: Nivel) {
 
 // Os dois arquivos são gerados no build a partir dos mesmos endereços do modo de edição.
 // O primeiro é compartilhado pelos três níveis da faixa. Não há dados da sessão aqui.
-export function pacotesDaTela(nivel: Nivel) {
-  const raiz = '/computacao-mapas/v1/'
+export function arquivosDoPacote(nivel: Nivel, anterior = false) {
+  const faixa = faixaDeComputacao(nivel)
+  const raiz = faixa === 'faisca' && !anterior ? '/computacao-mapas/v2/' : '/computacao-mapas/v1/'
   return {
-    moldura: raiz + 'moldura-' + faixaDeComputacao(nivel) + '.json',
+    moldura: raiz + 'moldura-' + faixa + '.json',
     jogo: raiz + nivel + '.json',
   }
+}
+
+/** O preload e o quadro precisam pedir exatamente a mesma URL. */
+export function pacotesDaTela(nivel: Nivel, edicao = process.env.NEXT_PUBLIC_EDICAO_MAPAS) {
+  const caminhos = arquivosDoPacote(nivel)
+  if (!edicao) return caminhos
+  const query = `?edicao=${edicao}`
+  return { moldura: caminhos.moldura + query, jogo: caminhos.jogo + query }
 }

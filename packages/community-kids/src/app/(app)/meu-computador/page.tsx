@@ -1,7 +1,10 @@
+import { Voltar } from '@sistemazero/member-shell/components/kids'
 import { MeuComputador } from '@sistemazero/member-shell/components/simulador/meu-computador'
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import { learnerToolsForSession } from '@sistemazero/member-shell/lib/learner-tools'
+import Link from 'next/link'
 import { redirect } from 'next/navigation'
+import { ApoiosDaPagina } from '@/components/kids/moldura/apoios-da-pagina'
 import { getGamificationReadonly } from '@/server/members'
 import { getSession } from '@/server/session'
 
@@ -15,5 +18,12 @@ export default async function MeuComputadorPage() {
   const gam = await getGamificationReadonly().catch(() => null)
   const faixa = gam?.status === 200 ? learnerToolsForSession(gam.body, session)?.band : null
   if (!faixa) return <p role="status">Não foi possível carregar a sua faixa. Tente novamente.</p>
-  return <MeuComputador faixa={faixa} perfil={session.id} />
+  return (
+    <MeuComputador
+      faixa={faixa}
+      perfil={session.id}
+      voltar={<Voltar como={Link} href="/criar" para="Criar" prefetch={false} />}
+      apoios={<ApoiosDaPagina />}
+    />
+  )
 }

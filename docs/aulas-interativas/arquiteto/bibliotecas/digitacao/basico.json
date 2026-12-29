@@ -65,7 +65,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo. A última letra já confere sozinha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -94,7 +94,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
               "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -108,7 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras."
                     ],
@@ -118,7 +118,7 @@
                       "id": "dg-aq-b-1-1-1",
                       "band": "arquiteto",
                       "title": "Referência tátil",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -131,7 +131,7 @@
                         {
                           "title": "Alinhe os punhos",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras.",
                           "done": [
                             {
@@ -153,7 +153,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "quadra"]],
@@ -180,7 +180,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras."
                     ],
@@ -190,7 +190,7 @@
                       "id": "dg-aq-b-1-1-2",
                       "band": "arquiteto",
                       "title": "Referência tátil",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -203,7 +203,7 @@
                         {
                           "title": "Alinhe os punhos",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras.",
                           "done": [
                             {
@@ -225,7 +225,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "rampa"]],
@@ -252,7 +252,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras."
                     ],
@@ -262,7 +262,7 @@
                       "id": "dg-aq-b-1-1-3",
                       "band": "arquiteto",
                       "title": "Referência tátil",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -275,7 +275,7 @@
                         {
                           "title": "Alinhe os punhos",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras.",
                           "done": [
                             {
@@ -297,7 +297,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "canteiro"]],
@@ -343,7 +343,7 @@
               "objective": "Digitar nomes sem perder a posição das mãos.",
               "prerequisites": ["Pode começar com as indicações do teclado."],
               "supports": [
-                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
                 "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras."
               ],
               "rubricVersion": 1
@@ -415,7 +415,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo. A última letra já confere sozinha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -444,7 +444,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
               "Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -458,7 +458,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta."
                     ],
@@ -468,7 +468,7 @@
                       "id": "dg-aq-b-1-2-1",
                       "band": "arquiteto",
                       "title": "Legenda da planta",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -481,7 +481,7 @@
                         {
                           "title": "Confira as iniciais",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta.",
                           "done": [
                             {
@@ -503,7 +503,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "Salão"]],
@@ -530,7 +530,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta."
                     ],
@@ -540,7 +540,7 @@
                       "id": "dg-aq-b-1-2-2",
                       "band": "arquiteto",
                       "title": "Legenda da planta",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -553,7 +553,7 @@
                         {
                           "title": "Confira as iniciais",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta.",
                           "done": [
                             {
@@ -575,7 +575,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "Saída norte"]],
@@ -602,7 +602,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta."
                     ],
@@ -612,7 +612,7 @@
                       "id": "dg-aq-b-1-2-3",
                       "band": "arquiteto",
                       "title": "Legenda da planta",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -625,7 +625,7 @@
                         {
                           "title": "Confira as iniciais",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta.",
                           "done": [
                             {
@@ -647,7 +647,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "Praça da escola"]],
@@ -693,7 +693,7 @@
               "objective": "Usar Shift e acentos nos nomes de ambientes.",
               "prerequisites": ["Pode começar com as indicações do teclado."],
               "supports": [
-                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
                 "Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta."
               ],
               "rubricVersion": 1
@@ -765,7 +765,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo. A última letra já confere sozinha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -794,7 +794,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
               "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -808,7 +808,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços."
                     ],
@@ -818,7 +818,7 @@
                       "id": "dg-aq-b-1-3-1",
                       "band": "arquiteto",
                       "title": "Escala e medida",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -831,7 +831,7 @@
                         {
                           "title": "Espaço antes de m",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços.",
                           "done": [
                             {
@@ -853,7 +853,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "10 m"]],
@@ -880,7 +880,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços."
                     ],
@@ -890,7 +890,7 @@
                       "id": "dg-aq-b-1-3-2",
                       "band": "arquiteto",
                       "title": "Escala e medida",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -903,7 +903,7 @@
                         {
                           "title": "Espaço antes de m",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços.",
                           "done": [
                             {
@@ -925,7 +925,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "Banco de 2 m"]],
@@ -952,7 +952,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços."
                     ],
@@ -962,7 +962,7 @@
                       "id": "dg-aq-b-1-3-3",
                       "band": "arquiteto",
                       "title": "Escala e medida",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -975,7 +975,7 @@
                         {
                           "title": "Espaço antes de m",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços.",
                           "done": [
                             {
@@ -997,7 +997,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "Faixa de 1,2 m"]],
@@ -1043,7 +1043,7 @@
               "objective": "Alternar letras e números sem perder a unidade.",
               "prerequisites": ["Pode começar com as indicações do teclado."],
               "supports": [
-                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
                 "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços."
               ],
               "rubricVersion": 1

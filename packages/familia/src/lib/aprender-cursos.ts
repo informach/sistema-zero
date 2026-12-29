@@ -4,6 +4,7 @@ import { textoFalado } from '@sistemazero/core/learning/voice'
 import type { CourseNextStepEntry } from '@sistemazero/core/learning-identity'
 import type { PartTone } from '@/components/community/page'
 import { isCourseDone } from '@/lib/course-levels'
+import { entradaCurso } from '@/lib/entrada-curso'
 import type { Read } from '@/lib/home-data'
 import { diaDaAnotacao } from '@/lib/inicio'
 import type { BandTrackCard, LearnCourse, SavedCourseRef } from '@/lib/learn-shelves'
@@ -55,7 +56,7 @@ export interface NotaDoCurso {
 export interface CursoEmAndamento {
   course: LearnCourse
   /** A próxima aula (número e id), do detalhe; `null` quando o detalhe não veio. */
-  proxima: { number: number; lessonId: string } | null
+  proxima: { number: number; lessonId: string; title?: string } | null
   /** A anotação do curso; `null` (lida) = sem anotação. */
   nota: Read<NotaDoCurso | null>
 }
@@ -88,6 +89,7 @@ export interface AprenderData {
   /** A família tem criança (as abas mostram Bibliotecas). */
   temCrianca: boolean
   /** O relógio da leitura (ISO): "sexta-feira" no dia da anotação, igual no servidor e no navegador. */
+  convite?: boolean
   agora: string
 }
 
@@ -187,10 +189,23 @@ function paraBusca(texto: string) {
 export function filtrarPorBusca(cursos: LearnCourse[], busca: string): LearnCourse[] {
   const termo = paraBusca(busca.trim())
   if (!termo) return cursos
-  return cursos.filter(
-    (curso) =>
-      paraBusca(curso.title).includes(termo) || paraBusca(curso.subtitle ?? '').includes(termo),
-  )
+  return cursos.filter((curso) => {
+    const entrada = entradaCurso(curso.courseSlug)
+    const texto = paraBusca(
+      [
+        curso.title,
+        curso.subtitle,
+        curso.presenterName,
+        entrada?.name,
+        entrada?.intro,
+        entrada?.question,
+        entrada?.temas,
+      ]
+        .filter(Boolean)
+        .join(' '),
+    )
+    return termo.split(/\s+/).every((palavra) => texto.includes(palavra))
+  })
 }
 
 /** A ordem de "Todos os cursos": Mais recentes (o padrão da prancha) ou A a Z. */

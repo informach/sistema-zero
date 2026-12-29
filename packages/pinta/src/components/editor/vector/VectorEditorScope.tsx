@@ -203,6 +203,7 @@ export interface VectorEditorContextValue {
   stageRef: RefObject<HTMLDivElement | null>
   currentRef: () => ActiveFrameRef
   currentShapes: () => VectorShape[]
+  selectAll: () => void
   commitShapes: (next: VectorShape[], recordUndo?: boolean) => void
   updateSelected: (update: (shape: VectorShape) => VectorShape) => void
   rememberColor: (hex: string) => void
@@ -1637,6 +1638,7 @@ export function VectorEditorScope({ children }: { children: ReactNode }): JSX.El
     stageRef,
     currentRef,
     currentShapes,
+    selectAll,
     commitShapes,
     updateSelected,
     rememberColor,

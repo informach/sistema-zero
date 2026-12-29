@@ -24,7 +24,7 @@ function momento(aula: number, m: 1 | 2): AulaFaiscaMomento {
 async function mount(item: AulaFaiscaMomento) {
   let state: ActivityFaiscaGameState = createFaiscaGameState(item.config)
   let marks: ReadonlySet<string> = new Set()
-  const said: string[] = []
+  const said: (string | null)[] = []
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)

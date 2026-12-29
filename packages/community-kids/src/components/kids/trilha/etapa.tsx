@@ -213,6 +213,9 @@ function AbrirEtapa({
                     .then(({ prepararEtapa }) => prepararEtapa(activities))
                     .catch(() => undefined)
                 entry?.startLibrary(libraryId, (signal) => lerMapa(libraryId, signal))
+              } else if (href.startsWith('/bibliotecas/atividade/')) {
+                // O mesmo adianto do mapa: só ficha e histórico, sem iniciar uma tentativa.
+                entry?.navigate(href)
               }
             }}
           >

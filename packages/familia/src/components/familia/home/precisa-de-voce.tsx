@@ -395,7 +395,7 @@ function PrecisaDeVoceLido({ items, criancas }: Lido) {
             Precisa de você
           </h2>
           <span className="sz-tinta-parte-escura text-[0.85rem] max-md:hidden">
-            Só o que depende de uma decisão sua.
+            Confira os pedidos e escolha o que autorizar.
           </span>
         </div>
         <span className="sz-tag bg-(--parte) text-(--pen-cartao)">

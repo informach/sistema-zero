@@ -669,6 +669,83 @@ const common: Record<string, string[]> = {
   ],
 }
 
+const platformVariables: Record<string, string[]> = {
+  institutions: ['ESCOLA_URL', 'HOST'],
+  escola: ['STUDIO_CLASSIC_SHELL_ENABLED'],
+  ai: [],
+  multiplayer: [],
+}
+
+// Conexões dos serviços existentes na promoção integrada. Nunca herdar o conjunto
+// de staging, que contém configurações de homologação e restrições de teste.
+const productionConnections: Record<string, string[]> = {
+  auth: [
+    'ADULT_REMOVAL_V2_ENABLED',
+    'ARQUIPELAGO_BASE_URL',
+    'ARQUIPELAGO_INTERNAL_TOKEN',
+    'HELPDESK_BASE_URL',
+    'HELPDESK_INTERNAL_TOKEN',
+    'HUB_BASE_URL',
+    'HUB_INTERNAL_TOKEN',
+    'INSTITUTIONS_BASE_URL',
+    'INSTITUTIONS_INTERNAL_TOKEN',
+    'LEARNER_REMOVAL_ENABLED',
+    'MULTIPLAYER_REVOCATION_TOKEN',
+    'MULTIPLAYER_REVOCATION_URL',
+    'PROFILE_MERGE_ENABLED',
+  ],
+  members: [
+    'MEMBERS_COMMERCE_DELIVERY_TOKEN',
+    'MEMBERS_MULTIPLAYER_HOSTING_TOKEN',
+    'MULTIPLAYER_HOSTED_PLAY_RULE',
+    'MULTIPLAYER_REVOCATION_TOKEN',
+    'MULTIPLAYER_REVOCATION_URL',
+    'R2_ACCESS_KEY_ID',
+    'R2_ACCOUNT_ID',
+    'R2_PRIVATE_BUCKET',
+    'R2_SECRET_ACCESS_KEY',
+    'R2_UGC_BUCKET',
+    'VIMEO_ACCESS_TOKEN',
+  ],
+  admin: ['ADMIN_HMAC_SECRET'],
+  catalog: ['MEMBERS_BASE_URL', 'MEMBERS_INTERNAL_TOKEN'],
+  'api-gateway': [
+    'ADMIN_HMAC_SECRET',
+    'AI_HMAC_SECRET',
+    'AI_INTERNAL_TOKEN',
+    'AI_URL',
+    'INSTITUTIONS_HMAC_SECRET',
+    'INSTITUTIONS_INTERNAL_TOKEN',
+    'INSTITUTIONS_URL',
+    'MEMBERS_COMMERCE_DELIVERY_TOKEN',
+    'MULTIPLAYER_INTERNAL_TOKEN',
+    'MULTIPLAYER_SOCKET_ORIGINS',
+    'MULTIPLAYER_SOCKET_TICKET_KEYS',
+    'MULTIPLAYER_URL',
+  ],
+  community: [
+    'KIDS_COMMUNITY_URL',
+    'MULTIPLAYER_FAMILY_CONTROLS',
+    'MULTIPLAYER_HOSTED_PLAY_RULE',
+    'MULTIPLAYER_SOCKET_URL',
+  ],
+  'community-kids': [
+    'COMMUNITY_URL',
+    'MULTIPLAYER_FAMILY_CONTROLS',
+    'MULTIPLAYER_HOSTED_PLAY_RULE',
+    'MULTIPLAYER_SOCKET_URL',
+  ],
+  'arquipelago-api': ['AUTH_BASE_URL', 'AUTH_INTERNAL_TOKEN'],
+  helpdesk: ['AUTH_BASE_URL', 'AUTH_INTERNAL_TOKEN'],
+  hub: [
+    'AUTH_BASE_URL',
+    'AUTH_INTERNAL_TOKEN',
+    'MULTIPLAYER_REVOCATION_TOKEN',
+    'MULTIPLAYER_REVOCATION_URL',
+  ],
+  funnel: ['FAMILY_COMMERCE_ENABLED'],
+}
+
 const extra: Record<string, Record<string, string[]>> = {
   staging: {
     'arquipelago-api': [
@@ -869,10 +946,24 @@ const extra: Record<string, Record<string, string[]>> = {
  * definição (o `railway.ts` passa `process.env`): no staging, as variáveis dos portões abertos
  * entram junto (`ESCOLA_SERVICE_ID` válida põe a `ESCOLA_URL` no institutions).
  */
-export function preservedVariables(environment: string, service: string, gateEnv?: StagingGateEnv) {
+export function preservedVariables(
+  environment: string,
+  service: string,
+  gateEnv?: StagingGateEnv,
+  platform = false,
+) {
   if (!common[service] || !extra[environment]) throw new Error('Ambiente ou serviço desconhecido')
   const gated = environment === 'staging' ? gatedStagingVariables(service, gateEnv) : []
+  const specific =
+    platform && Object.hasOwn(platformVariables, service)
+      ? platformVariables[service]
+      : extra[environment][service]
   return Object.fromEntries(
-    [...common[service], ...extra[environment][service], ...gated].map((key) => [key, preserve()]),
+    [
+      ...common[service],
+      ...specific,
+      ...gated,
+      ...(platform && environment === 'production' ? (productionConnections[service] ?? []) : []),
+    ].map((key) => [key, preserve()]),
   )
 }
