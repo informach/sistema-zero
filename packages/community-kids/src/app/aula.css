@@ -341,9 +341,9 @@ body:has(.kz-internet--aula) .kz-internet:not(.kz-internet--aula) {
   }
 }
 
-/* O botão continua ocupando a capa inteira. Só o desenho sobe para
- * deixar a legenda livre. Na Faísca o desenho é maior e centralizado. */
-.sz-lesson-video-slot .kz-aula-reproduzir__icone {
+/* O vídeo nativo e o Vimeo compartilham a régua de reprodução. Só o
+ * nativo cobre a capa toda. No Vimeo preservamos os controles do iframe. */
+:is(.sz-lesson-video-slot .kz-aula-reproduzir__icone, .kz-aula-iniciar-video) {
   --kz-lado-reproduzir: calc(var(--fx-toque-g) * 1.2);
   position: absolute;
   top: 44%;
@@ -357,11 +357,13 @@ body:has(.kz-internet--aula) .kz-internet:not(.kz-internet--aula) {
   stroke-width: 2.6;
 }
 /* O desenho ocupa 46% da área interna do botão da proposta (1px 6px de respiro). */
-[data-band="explorador"] .sz-lesson-video-slot .kz-aula-reproduzir__icone {
+[data-band="explorador"]
+  :is(.sz-lesson-video-slot .kz-aula-reproduzir__icone, .kz-aula-iniciar-video) {
   padding: calc(var(--kz-lado-reproduzir) * 0.27 + 0.46px)
     calc(var(--kz-lado-reproduzir) * 0.27 + 2.76px);
 }
-.kids-aula:has(.kz-aula-alto > .kz-estrelas) .sz-lesson-video-slot .kz-aula-reproduzir__icone {
+.kids-aula:has(.kz-aula-alto > .kz-estrelas)
+  :is(.sz-lesson-video-slot .kz-aula-reproduzir__icone, .kz-aula-iniciar-video) {
   --kz-lado-reproduzir: 6.5rem;
   padding: 1.75rem;
   top: 50%;
@@ -2230,32 +2232,18 @@ aside#kids-lesson-outline:not([aria-hidden="true"]) {
   background: var(--kz-azul);
 }
 
-/* Botão inicial do Vimeo na aula. A barra nativa e a tela cheia ficam livres. */
 .kz-aula-iniciar-video {
-  position: absolute;
-  top: 44%;
-  left: 50%;
-  transform: translate(-50%, -50%);
   display: grid;
   place-items: center;
-  width: calc(var(--fx-toque-g) * 1.2);
-  aspect-ratio: 1;
-  padding: 0;
-  border: 0;
   border-radius: 50%;
   background: var(--sz-ink);
   color: var(--sz-card);
-  box-shadow: 0 0 0 5px var(--sz-card);
   cursor: pointer;
 }
 .kz-aula-iniciar-video > svg {
-  width: 46%;
-  height: 46%;
-}
-[data-band="faisca"] .kz-aula-iniciar-video {
-  top: 50%;
-  width: 6.5rem;
-  box-shadow: 0 0 0 6px var(--sz-card);
+  width: 100%;
+  height: 100%;
+  stroke-width: inherit;
 }
 .kz-aula-iniciar-video:is(:hover, :focus-visible) {
   background: var(--sz-action);
