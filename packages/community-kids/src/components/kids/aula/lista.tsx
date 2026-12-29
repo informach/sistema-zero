@@ -10,8 +10,9 @@ import {
 } from '@sistemazero/member-shell/components/kids'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { Janela } from '@sistemazero/ui/kids'
+import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
 import { Check, Lock, Play } from 'lucide-react'
-import { type ComponentProps, useId } from 'react'
+import { type ComponentProps, useEffect, useId, useState } from 'react'
 import { CourseRatingFlow, type RatingViewer } from '@/components/kids/course-rating-flow'
 import { capaDoCurso } from '@/components/kids/curso/capa'
 import Link from '@/components/kids/learning-link'
@@ -226,6 +227,25 @@ export function AulasAoLado({
   ...lista
 }: { aberta: boolean } & ComponentProps<typeof ListaDeAulas>) {
   const faixa = useFaixa()
+  // Abaixo de lg a gaveta cobre a aula. A coluna do computador deixa a aula
+  // acessível, e a Janela da Faísca já cuida do foco em todos os tamanhos.
+  const [estreita, setEstreita] = useState(false)
+  useEffect(() => {
+    if (faixa === 'faisca' || !window.matchMedia) return
+    const tela = window.matchMedia('(width < 64rem)')
+    const atualizar = () => setEstreita(tela.matches)
+    atualizar()
+    tela.addEventListener('change', atualizar)
+    return () => tela.removeEventListener('change', atualizar)
+  }, [faixa])
+  const gaveta = estreita && aberta && faixa !== 'faisca'
+  const painel = useModalA11y<HTMLElement>({
+    open: gaveta,
+    onClose: () => {
+      // A avaliação usa o dialog nativo sobre a gaveta. Só ela recebe o primeiro Esc.
+      if (!document.querySelector('dialog:modal')) onFechar()
+    },
+  })
   if (faixa === 'faisca') {
     // A janela abre sobre a aula sem encolher o palco nem o rodapé.
     return (
@@ -244,7 +264,8 @@ export function AulasAoLado({
         type="button"
         onClick={onFechar}
         aria-label="Fechar lista de aulas"
-        aria-hidden={!aberta}
+        tabIndex={-1}
+        aria-hidden="true"
         inert={!aberta}
         className={cn(
           'fixed inset-0 z-[60] bg-foreground/25 transition-opacity duration-300 motion-reduce:transition-none lg:hidden',
@@ -252,6 +273,9 @@ export function AulasAoLado({
         )}
       />
       <aside
+        ref={painel}
+        aria-label="Aulas do curso"
+        {...(gaveta ? { role: 'dialog', 'aria-modal': true, tabIndex: -1 } : {})}
         id="kids-lesson-outline"
         aria-hidden={!aberta || undefined}
         inert={!aberta}
