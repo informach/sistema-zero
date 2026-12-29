@@ -9,7 +9,7 @@
     /* A largura da barraca que cabe na altura da tela. `--ofi-fora`: tudo o que não é a rodada. O mínimo
        deixa cada fruta com 44 px de toque: daí em diante, a tela rola. */
     --ofi-cena: clamp(
-      18rem,
+      18.75rem,
       calc((100dvh - var(--ofi-fora, 21rem) - var(--ofi-janela, 0rem)) * 1.2766),
       36.75rem
     );
