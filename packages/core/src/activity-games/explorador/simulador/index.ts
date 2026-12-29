@@ -14,6 +14,10 @@ export * from './painel'
 /** O Zappy, quando todos os passos já foram feitos. */
 export const PRONTO_PARA_CONFERIR = 'Pronto! Agora toque em Conferir.'
 
+/** A missão inteira é uma rodada de digitação. */
+const soDigitar = (c: SimConfig) =>
+  c.apps.length === 1 && c.apps[0] === 'Digitação' && c.typing !== undefined
+
 type Falha = [string[], string]
 const LUGARES = ['pc', 'lixo', 'nuvem']
 
@@ -184,7 +188,9 @@ export const simLogica = defineExplorador(
       p.id !== c.id || JSON.stringify(p).length > 7400 || !reproduzir(c, p.steps)
         ? 'A tentativa não pertence a este cenário.'
         : null,
-    hasCheckButton: () => true,
+    // Só uma frase para digitar: a última letra certa já confere.
+    hasCheckButton: (c) => !soDigitar(c),
+    decides: (c, antes, agora) => soDigitar(c) && agora.steps.length > antes.steps.length,
     answered: (_, p) => p.steps.length > 0,
     evaluate(c, s, p) {
       const estado = reproduzir(c, p.steps)

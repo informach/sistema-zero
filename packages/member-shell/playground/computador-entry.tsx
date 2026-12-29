@@ -7,10 +7,11 @@ import type { ActivityFaiscaGameState, FaiscaGameConfig } from '@sistemazero/cor
 import { createFaiscaGameState } from '@sistemazero/core/activity-games'
 import { reproduzir, simLogica } from '@sistemazero/core/activity-games/simulador'
 import { BarraDoJogo } from '@sistemazero/ui/kids/jogo'
+import { ArrowRight } from 'lucide-react'
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { FaiscaGameStage } from '../src/components/activity-library/games/faisca-game-stage'
-import { Placa, Voltar } from '../src/components/kids'
+import { Botao, Placa, Voltar } from '../src/components/kids'
 import { MeuComputador } from '../src/components/simulador/meu-computador'
 import { type AulaDaAmostra, PaginaDaAula } from './computador-aula'
 
@@ -62,8 +63,8 @@ function Pagina({ missao }: { missao: Missao }) {
   Object.assign(window, {
     PC: { config, solution, steps, s: reproduzir(config, steps), passou: result?.result },
   })
-  const conferir = () => {
-    const r = simLogica.evaluate(config, solution as never, state.play as never, {} as never)
+  const conferir = (agora = state) => {
+    const r = simLogica.evaluate(config, solution as never, agora.play as never, {} as never)
     dar({
       result: r.result,
       feedback: r.feedback,
@@ -90,12 +91,16 @@ function Pagina({ missao }: { missao: Missao }) {
         dar(undefined)
         mudar(s)
       }}
-      onDecide={mudar}
+      onDecide={(s) => {
+        mudar(s)
+        // A resposta do servidor não volta na hora.
+        setTimeout(() => conferir(s), 250)
+      }}
       onReset={() => {
         dar(undefined)
         mudar(createFaiscaGameState(config))
       }}
-      onCheck={conferir}
+      onCheck={() => conferir()}
       naAula={aula}
       tela={
         aula
@@ -109,6 +114,13 @@ function Pagina({ missao }: { missao: Missao }) {
                 />
               ),
               conferindo: false,
+              lugar: 'praca',
+              adiante:
+                result?.result === 'passed' ? (
+                  <Botao papel="seguir" icone={ArrowRight} onClick={() => location.reload()}>
+                    Próxima rodada
+                  </Botao>
+                ) : undefined,
               comDesfazer: true,
             }
       }

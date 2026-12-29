@@ -49,12 +49,11 @@ export function lerHistorico(texto: string | null, missoes: Missoes): Historico 
   try {
     const salvo = JSON.parse(texto)
     if (!salvo || typeof salvo !== 'object' || Array.isArray(salvo)) return dados
-    for (const [i, m] of missoes.entries()) {
-      for (const [j, frase] of m.lines.entries()) {
-        const id = `${i}-${j}`
-        const r = salvo[id] as Resultado
-        if (valido(r, frase)) dados[id] = r
-      }
+    // A ordem é a em que as rodadas foram feitas: a última é a "Última rodada" da Evolução.
+    for (const [id, r] of Object.entries(salvo as Record<string, Resultado>)) {
+      const [i, j] = id.split('-').map(Number)
+      const frase = missoes[i ?? -1]?.lines[j ?? -1]
+      if (frase !== undefined && id === `${i}-${j}` && valido(r, frase)) dados[id] = r
     }
   } catch {
     // Um valor inválido não impede começar um novo treino.
@@ -80,7 +79,10 @@ export function registrar(
   rodada: Resultado,
 ) {
   const atual = carregar(chave, missoes)
-  const dados = { ...anterior, ...atual, [id]: rodada }
+  const dados: Historico = { ...anterior, ...atual }
+  // Refeita, ela vai para o fim da fila.
+  delete dados[id]
+  dados[id] = rodada
   if (chave && atual) {
     try {
       localStorage.setItem(chave, JSON.stringify(dados))
@@ -92,6 +94,9 @@ export function registrar(
   return { dados, salvo: false }
 }
 
+/** Quantas de cada cem teclas entraram certas de primeira. A frase inteira conta desde o começo. */
+export const precisao = (chars: number, erros: number) =>
+  Math.round((100 * chars) / (chars + erros))
 export function ritmo(chars: number, elapsed: number) {
-  return elapsed > 600 && chars >= 2 ? Math.max(1, Math.round((12000 * chars) / elapsed)) : null
+  return elapsed > 200 && chars >= 2 ? Math.max(1, Math.round((12000 * chars) / elapsed)) : null
 }

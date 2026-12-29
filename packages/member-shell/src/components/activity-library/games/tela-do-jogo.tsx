@@ -208,6 +208,7 @@ export function TelaDoExemplo({
 export function PeDaRodada({
   dica,
   recomecar,
+  deNovo,
   verComo,
   desligado,
   acao,
@@ -216,6 +217,8 @@ export function PeDaRodada({
   /** Tocar de novo com a dica à vista traz a pergunta de volta. */
   dica?: { aberta: boolean; onClick: () => void } | null
   recomecar: () => void
+  /** A rodada certa pode ser feita outra vez, no lugar do Recomeçar. Não vale outra estrela. */
+  deNovo?: () => void
   verComo?: ApoioDoJogo
   desligado: boolean
   acao?: ReactNode
@@ -237,7 +240,13 @@ export function PeDaRodada({
       apoio={verComo}
       acao={acao}
     >
-      <BotaoComFigura acao="recomecar" disabled={desligado} onClick={recomecar} />
+      {deNovo ? (
+        <Botao papel="outro" icone={RotateCcw} onClick={deNovo}>
+          Fazer de novo
+        </Botao>
+      ) : (
+        <BotaoComFigura acao="recomecar" disabled={desligado} onClick={recomecar} />
+      )}
       {children}
     </PeDoJogo>
   )

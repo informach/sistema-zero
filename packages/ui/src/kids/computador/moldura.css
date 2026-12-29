@@ -199,6 +199,20 @@
       padding-inline: 0.35rem;
       text-align: center;
     }
+    .kz-missao-na-aula .kz-missao-momentos li {
+      gap: 0.375rem;
+      &[aria-current] {
+        padding-inline: 0.65rem;
+        white-space: nowrap;
+      }
+    }
+    .kz-missao-na-aula :is(.kz-missao-momentos, .kz-missao-momentos ol) {
+      gap: 0.375rem;
+    }
+  }
+  /* O cartão já é branco: a fala fica no cinza do fundo da plataforma. */
+  .kz-missao-na-aula:not([data-cheia]) .kz-balao__caixa:not([data-resposta]) {
+    background: var(--sz-ground);
   }
   .kz-missao-na-aula > header {
     display: flex;
@@ -223,6 +237,54 @@
   .kz-missao-na-aula > header :is(.kz-rotulo, .sz-lesson-chip) {
     align-self: center;
     flex: none;
+  }
+  /* As rodadas e o Rever descem para a segunda linha só quando não cabem ao lado do selo. */
+  .kz-missao-na-aula > header > .kz-missao-momentos {
+    flex: 1 0 100%;
+    order: 1;
+    margin: 0;
+  }
+  @container pratica (width >= 44rem) {
+    .kz-missao-na-aula > header {
+      flex-wrap: nowrap;
+    }
+    .kz-missao-na-aula > header > .kz-missao-momentos {
+      flex: 1 1 0;
+      order: 0;
+      margin-inline-start: calc(var(--fx-vao) * 0.5);
+    }
+    .kz-missao-momentos :is(li, .fg-rever) {
+      min-height: 2.75rem;
+      padding-inline: 0.75rem;
+      font-size: var(--fx-apoio);
+      white-space: nowrap;
+    }
+    .kz-missao-na-aula .kz-missao-momentos[data-compridos] li:not([aria-current]) > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+  /* Até o Explorador as letras são maiores: só a rodada de agora diz o nome. */
+  .kz-missao-na-aula:is([data-band="faisca"], [data-band="explorador"]) .kz-missao-momentos
+    li:not([aria-current])
+    > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  @container pratica (44rem <= width < 64rem) {
+    .kz-missao-na-aula .kz-missao-momentos li:not([aria-current]) > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
   }
   .kz-missao-na-aula[data-cheia] {
     position: fixed;
@@ -271,6 +333,9 @@
   }
   /* No celular, os quatro botões cabem numa linha: sobra mais tela para o computador. */
   @media (width < 40rem) {
+    .kz-pe-da-missao .kz-confere-sozinho__quando {
+      display: none;
+    }
     .kz-pe-da-missao {
       gap: 0.375rem;
     }

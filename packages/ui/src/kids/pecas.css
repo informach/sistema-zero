@@ -3411,6 +3411,35 @@
     margin: 0;
     overflow-wrap: break-word;
   }
+  /* O lugar do Conferir quando a rodada confere sozinha: um aviso, sem cara de botão. */
+  .kz-confere-sozinho {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    color: var(--sz-ink-muted);
+    font-size: var(--fx-apoio, 0.95em);
+    font-weight: 800;
+  }
+  .kz-confere-sozinho > svg {
+    flex: none;
+    width: 1.5em;
+    height: 1.5em;
+  }
+  /* No celular ele vai para baixo dos botões, no meio e só com o que importa. */
+  @container kz-jogo (width < 40rem) {
+    .kz-pe-do-jogo > .kz-pe-do-jogo__acao:has(> .kz-confere-sozinho) {
+      flex: 1 1 100%;
+      grid-column: 1 / -1;
+      justify-content: center;
+    }
+    .kz-confere-sozinho__quando {
+      display: none;
+    }
+  }
+  .kz-balao__apoio {
+    font-size: var(--fx-texto);
+    font-weight: 700;
+  }
   .kz-balao__caixa[data-sem-bico]::before {
     display: none;
   }
@@ -10158,6 +10187,12 @@
   .kz-fim__carta > .kz-botao,
   .kz-fim__carta > .kz-ouvir {
     align-self: flex-start;
+  }
+  /* Na tela baixa a turma encolhe um pouco: o próximo passo fica à vista, sem rolar. */
+  @media (height < 52rem) {
+    .kz-fim:not([data-com-carta]) {
+      --kz-cena: 33dvh;
+    }
   }
   @container kz-jogo (width < 56.25rem) {
     .kz-fim[data-com-carta] {

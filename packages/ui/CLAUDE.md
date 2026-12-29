@@ -43,6 +43,14 @@ O design system "Sistema Zero Kids" (fonte: `docs/propostas/padrao-plataforma-20
   começo de `moldura.css`. A janela é um container (`kz-janela`) e se arruma pela largura dela: duas
   lado a lado no tablet ficam como no celular; `kz-pc` é o computador inteiro. Gráfico desenha na
   largura real, para a letra não encolher. Proposta: `docs/propostas/computador-das-atividades-2026-12-28/`.
+- **A Digitação** (29/12/2026) é uma peça só nos três lugares: `RodadaDeDigitacao` (`rodada-de-digitacao.tsx`), na aula, na
+  biblioteca e no Meu Computador. Ela confere sozinha na última letra certa: não existe Conferir, "Concluir rodada" nem janela no
+  fim. A frase fica verde, o balão conta, e quem usa a peça oferece Fazer de novo e o próximo passo. A tecla errada não anda e o
+  balão diz onde está a certa. As falas moram em `fala-da-digitacao.ts` (`./kids/computador/fala`) e as teclas de cada faixa em
+  `teclas.ts`. Do Construtor em diante aparecem Precisão, Ritmo e "Para treinar mais"; até o Explorador, nunca. O teclado de
+  verdade vale para a rodada à vista quando a aula tem duas.
+- **Tudo numa tela só:** em tela baixa (notebook de 768 px) a peça encolhe folha, mãos e teclas, nunca abaixo de 44 px, para o
+  teclado inteiro ficar à vista junto do pé. As regras estão no fim de `digitacao.css` e valem na aula e na biblioteca.
 - **Conferir:** `bun run pecas:amostra` monta a página com tudo nas sete faixas (`.cache/pecas/`);
   `--conferir [Peça]` fotografa e compara altura, letra, canto e cor com as fichas da proposta.
 - **A trava:** `community-kids/tests/design-system/trava.test.ts` conta o que ainda está fora do

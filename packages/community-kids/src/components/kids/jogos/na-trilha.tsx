@@ -12,6 +12,7 @@ import { LugarDoJogo, type LugarDoPalco } from '@sistemazero/ui/kids/jogo'
 import { Trophy } from 'lucide-react'
 import type { CSSProperties, ReactNode } from 'react'
 import { faiscaParadaDoJogo } from '@/lib/faisca-biblioteca'
+import { lugarDaPratica } from '../bibliotecas/catalogo-praticas'
 import { MATERIAS, NOME_DO_NIVEL } from '../bibliotecas/dados'
 
 /**
@@ -71,6 +72,8 @@ export type JogoNaTrilha = Readonly<{
   nome: string
   /** O desafio final da trilha da Faísca: histórias numeradas, sem mapa e sem próxima parada. */
   desafio: boolean
+  /** O desafio que fecha a trilha, com ou sem histórias: o fim é a festa do desafio. */
+  final: boolean
   placa: ReactNode
   lugar?: LugarDoPalco
   /** De quem é a biblioteca do jogo; fora de trilha, a Faísca. */
@@ -105,25 +108,34 @@ export function jogoNaTrilha(
   // As missões do computador das atividades dizem a matéria, o nível e a faixa delas.
   const missao = config?.mechanic === 'simulador' ? config : null
   const lugarDaMissao = missao?.id.match(/^lab-([012])-([012])-/)
+  // Digitação e Oficina de Ideias têm mapa próprio: o lugar vem do catálogo delas.
+  const pratica = mecanica === 'simulador' ? lugarDaPratica(titulo) : null
   const parada = faiscaParadaDoJogo(titulo, mecanica)
-  const desafio = !parada && DESAFIO_FINAL.test(titulo)
+  // O desafio da Digitação e o da Oficina têm as rodadas de sempre, na mesma tela.
+  const desafio = !pratica && !parada && DESAFIO_FINAL.test(titulo)
+  const final = desafio || pratica?.numero === null
   const nome = nomeDoJogo(titulo)
-  const nivel = parada?.trail.level ?? NIVEIS[Number(lugarDaMissao?.[2] ?? 0)] ?? 'basico'
+  const nivel =
+    pratica?.nivel ?? parada?.trail.level ?? NIVEIS[Number(lugarDaMissao?.[2] ?? 0)] ?? 'basico'
   const materia =
+    pratica?.materia ??
     MATERIA_DA_MISSAO[Number(lugarDaMissao?.[1])] ??
     (nivel.startsWith('financas-') ? 'financas' : 'matematica')
   const { nome: nomeDaMateria, cor } = MATERIAS[materia]
   // Nos dois últimos níveis de Finanças da Faísca, cada parada do mapa tem dois jogos.
   const emPares = nivel === 'financas-intermediario' || nivel === 'financas-avancado'
-  const numero = parada && Math.ceil(parada.stop.number / (emPares ? 2 : 1))
-  const faixa = parada?.trail.perfil ?? missao?.band ?? 'faisca'
+  const numero = pratica
+    ? pratica.numero
+    : parada && Math.ceil(parada.stop.number / (emPares ? 2 : 1))
+  const faixa = pratica?.faixa ?? parada?.trail.perfil ?? missao?.band ?? 'faisca'
   return {
     faixa,
     parada,
     pagina: parada && faiscaPagina(parada.trail.level, parada.stop.number, parada.trail.perfil),
     nome,
     desafio,
-    // Na Faísca a placa tem o número da parada; no Explorador e no Construtor, a matéria e o nível.
+    final,
+    // Na Faísca a placa tem o número da parada; nas outras faixas, a matéria e o nível.
     placa: desafio ? (
       <Placa nome="Desafio final" cor="noite" icone={Trophy} />
     ) : faixa !== 'faisca' ? (
@@ -134,15 +146,22 @@ export function jogoNaTrilha(
           <LugarDoJogo
             materia={nomeDaMateria}
             faixa={AGE_BAND_DEFINITIONS[faixa].defaultName}
-            nivel={NOME_DO_NIVEL[nivel.replace('financas-', '') as keyof typeof NOME_DO_NIVEL]}
+            nivel={
+              final
+                ? 'Desafio final'
+                : NOME_DO_NIVEL[nivel.replace('financas-', '') as keyof typeof NOME_DO_NIVEL]
+            }
           />
         }
       />
     ) : (
-      <Placa nome={nome} cor={cor} numero={numero} />
+      <Placa nome={nome} cor={cor} numero={numero} icone={final ? Trophy : undefined} />
     ),
     lugar: LUGAR_DA_FAIXA[faixa],
-    cores: CORES_DAS_PECAS[materia] as CSSProperties,
+    // As práticas do computador têm as cores do próprio programa.
+    cores: pratica
+      ? {}
+      : (CORES_DAS_PECAS[materia as keyof typeof CORES_DAS_PECAS] as CSSProperties),
   }
 }
 

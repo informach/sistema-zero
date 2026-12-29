@@ -20,6 +20,12 @@ import {
 } from './faisca-game-chrome'
 import type { TelaDoPlayer } from './tela-do-jogo'
 
+/** A rodada é um programa do computador das atividades (Digitação, Oficina de Ideias, missões)? */
+const noComputador = (step: Partida['step']) =>
+  step?.workspace.kind === 'interactive' &&
+  step.workspace.interaction.kind === 'faisca_game' &&
+  step.workspace.interaction.config.mechanic === 'simulador'
+
 /** A decisão da rodada que acabou de passar, para a janela da estrela. */
 function decisaoDe(
   { view }: Partida,
@@ -40,7 +46,8 @@ function decisaoDe(
 
 /**
  * O jogo das bibliotecas: rodadas, estrelas e a tela do design system. A Faísca abre uma janela a
- * cada estrela; nas outras faixas a estrela acende na barra e o Zappy conta.
+ * cada estrela, menos nos programas do computador; nas outras faixas a estrela acende na barra e o
+ * Zappy conta.
  */
 export function PartidaDoJogo({
   partida,
@@ -76,15 +83,17 @@ export function PartidaDoJogo({
   const doneBefore = useRef(new Set(view.steps.filter((s) => s.done).map((s) => s.stepId)))
   const naFaisca = game.faixa === 'faisca'
   const { desafio = false } = game
+  const comJanela = naFaisca && !desafio && !noComputador(step)
 
   // Na Faísca, a rodada que acabou de passar abre a janela da estrela (não ao abrir uma tentativa já
-  // andada). No desafio e nas outras faixas, a barra marca a rodada e o balão conta.
+  // andada). No desafio, nas outras faixas e nos programas do computador, a barra marca a rodada, o
+  // balão conta e o que a criança fez continua à vista, sem janela por cima.
   useEffect(() => {
     const now = view.steps.filter((entry) => entry.done).map((entry) => entry.stepId)
     const fresh = now.find((stepId) => !doneBefore.current.has(stepId))
     doneBefore.current = new Set(now)
-    if (fresh && naFaisca && !desafio && estaAberta(view.attempt.state)) setWin(fresh)
-  }, [view.steps, view.attempt.state, naFaisca, desafio])
+    if (fresh && comJanela && estaAberta(view.attempt.state)) setWin(fresh)
+  }, [view.steps, view.attempt.state, comJanela])
 
   // Quem parou e guardou volta jogando: a pausa da tela de jogo se desfaz sozinha ao abrir.
   // Só a pausa que veio na abertura. A que acabamos de gravar ao sair precisa permanecer.

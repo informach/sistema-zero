@@ -23,6 +23,7 @@ export const DentroDoBloco = createContext<boolean | null>(null)
 export function MolduraDaMissao({
   rotulo,
   programa,
+  momentos,
   faixa,
   concluiu,
   children,
@@ -30,6 +31,8 @@ export function MolduraDaMissao({
   faixa: AgeBand
   programa?: 'Digitação' | 'Oficina de Ideias' | null
   rotulo?: ReactNode
+  /** As rodadas e o Rever: na tela larga, na mesma linha do selo e do Expandir. */
+  momentos?: ReactNode
   concluiu?: boolean
   children: ReactNode
 }) {
@@ -56,9 +59,8 @@ export function MolduraDaMissao({
   const mudou = useRef(cheia)
   useLayoutEffect(() => {
     if (mudou.current !== cheia) {
-      const treino =
-        barra.current?.parentElement?.querySelector<HTMLElement>('[data-treino-da-aula]')
-      const botao = barra.current?.querySelector<HTMLElement>('button:last-child')
+      const treino = barra.current?.parentElement?.querySelector<HTMLElement>('.kz-dig')
+      const botao = barra.current?.querySelector<HTMLElement>(':scope > button:last-child')
       const alvo = treino ?? botao
       alvo?.focus({ preventScroll: true })
     }
@@ -84,6 +86,7 @@ export function MolduraDaMissao({
             ))}
           <h3>{nome}</h3>
         </div>
+        {momentos}
         <AcoesDaAtividade
           cheia={cheia}
           outras={[]}

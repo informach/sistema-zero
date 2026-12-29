@@ -200,7 +200,7 @@ export function oQueFalta(
   if (!falta && c.workshop && v.oficina !== 'sim')
     return { key: 'oficina', hint: 'Complete a rodada da Oficina de Ideias e volte à atividade.' }
   if (!falta && c.typing && v.digitou !== 'sim')
-    return { key: 'digitou', hint: 'Complete a rodada de digitação e volte à atividade.' }
+    return { key: 'digitou', hint: 'Digite o texto até a última letra.' }
   if (!falta) return undefined
   const tem = v[falta.key]
   const engano = falta.when?.find((w) => confere(falta.key, w.is, tem))
