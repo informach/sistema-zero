@@ -1,12 +1,12 @@
 'use client'
 
-import type { CreativeToolId } from '@sistemazero/core/journey'
 import { ArquipelagoNavLink } from '@sistemazero/member-shell/components/arquipelago-nav-link'
 import { desde, ItemDoMenu } from '@sistemazero/member-shell/components/kids'
 import { ChevronDown } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { cn } from '@/lib/cn'
+import type { FerramentaDoCriar } from '@/lib/ferramentas-do-criar'
 import {
   isNavActive,
   NAV_ITEMS,
@@ -109,7 +109,7 @@ export function MenuLateral({
 }: {
   conta: ContaDoMenu
   /** As ferramentas que a criança pode abrir. `null` (dado indisponível) mostra todas. */
-  tools?: CreativeToolId[] | null
+  tools?: FerramentaDoCriar[] | null
   arquipelagoLiberado?: boolean
   /** Os murais da criança; `null` (a leitura falhou ou não há perfil) mostra o menu de sempre. */
   walls?: NavWalls | null

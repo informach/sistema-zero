@@ -1,7 +1,6 @@
 'use client'
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
-import type { CreativeToolId } from '@sistemazero/core/journey'
 import { ArquipelagoNavLink } from '@sistemazero/member-shell/components/arquipelago-nav-link'
 import { ItemDoMenu, Ladrilho, MenuAberto } from '@sistemazero/member-shell/components/kids'
 import { useLessonTabsHeight } from '@sistemazero/member-shell/lib/use-lesson-tabs-height'
@@ -9,6 +8,7 @@ import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { cn } from '@/lib/cn'
+import type { FerramentaDoCriar } from '@/lib/ferramentas-do-criar'
 import {
   barraNavItems,
   isNavActive,
@@ -66,7 +66,7 @@ export function BarraDoCelular({
   walls = null,
 }: {
   faixa?: AgeBand | null
-  tools?: CreativeToolId[] | null
+  tools?: FerramentaDoCriar[] | null
   arquipelagoLiberado?: boolean
   walls?: NavWalls | null
 }) {

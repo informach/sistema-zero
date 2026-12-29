@@ -86,7 +86,7 @@ function inicial(b, chave, missao) {
     return { lista: [{ ...missao.arranjo, band: b, id: missao.id, nome: 'Sonora' }], versoes: {} }
   try {
     const db = lerGaleria(chave, b)
-    if (db) return { ...db, lida: true }
+    if (db?.lista.length) return { ...db, lida: true }
   } catch {
     // A gravação é bloqueada abaixo para preservar o original.
     return { lista: [criar(b, 'Minha música')], versoes: {}, bloqueada: true }
@@ -913,11 +913,16 @@ function Lateral({
     </aside>
   )
 }
-export function Editor({ band: b, perfil, conta, missao, onArranjo, bloqueado }) {
+/** A música `id` no começo da lista: é ela que o editor abre. */
+function naFrente(base, id) {
+  const musica = base.lista.find((m) => m.id === id)
+  return musica ? { ...base, lista: [musica, ...base.lista.filter((m) => m !== musica)] } : base
+}
+export function Editor({ band: b, perfil, conta, musica, missao, onArranjo, bloqueado }) {
   const root = useRef(null)
   const [audio] = useState(() => new AudioSonora())
   const chave = chaveSonora(perfil, b)
-  const [db, guardar] = useState(() => inicial(b, chave, missao)),
+  const [db, guardar] = useState(() => naFrente(inicial(b, chave, missao), musica)),
     p = db.lista[0]
   const [local, salvo] = useState('guardado')
   const [estadoConta, situacao] = useState('guardando')
@@ -928,6 +933,8 @@ export function Editor({ band: b, perfil, conta, missao, onArranjo, bloqueado })
   const editando = useRef(false)
   const falhaLocal = useRef(false)
   const relerGaleria = useRef(null)
+  // O `?musica=` vale uma vez: se ela não estiver aqui nem na conta, fica a galeria.
+  const pedida = useRef(p.id === musica ? undefined : musica)
   const exemplo = useRef(conta && !db.lida && !db.bloqueada ? p.id : null)
   const [modal, abrir] = useState(''),
     [msg, aviso] = useState(''),
@@ -945,7 +952,7 @@ export function Editor({ band: b, perfil, conta, missao, onArranjo, bloqueado })
     futuro = useRef([]),
     flash = useRef(),
     atual = useRef(p)
-  const [galeria, gal] = useState(!missao)
+  const [galeria, gal] = useState(!missao && p.id !== musica)
   const { setWorkspaceActive } = useFocusMode()
   const livre = !missao
   useLayoutEffect(() => {
@@ -978,15 +985,19 @@ export function Editor({ band: b, perfil, conta, missao, onArranjo, bloqueado })
   useLayoutEffect(() => {
     if (!conta || !livre || persistida.current?.bloqueada) return
     function receber(base, duplicada) {
-      if (falhaLocal.current) return
+      if (falhaLocal.current || !base.lista.length) return
       if (duplicada) informarCopia(true)
       const id = atual.current.id
       const mudouId = duplicada?.original === id
       // Não trocar a música aberta por uma atualização de outra aba ou de outro projeto.
       if (editando.current && !mudouId) return
-      const primeiro =
-        base.lista.find((x) => x.id === (mudouId ? duplicada.nova : id)) ?? base.lista[0]
-      const nova = { ...base, lista: [primeiro, ...base.lista.filter((m) => m.id !== primeiro.id)] }
+      const chegou = base.lista.some((m) => m.id === pedida.current)
+      const nova = naFrente(base, chegou ? pedida.current : mudouId ? duplicada.nova : id)
+      const primeiro = nova.lista[0]
+      if (chegou) {
+        pedida.current = undefined
+        gal(false)
+      }
       persistida.current = nova
       atual.current = primeiro
       guardar(nova)
@@ -997,7 +1008,9 @@ export function Editor({ band: b, perfil, conta, missao, onArranjo, bloqueado })
     sincronizador.current = sync
     const atualizar = () => {
       void sync.atualizar().then((ok) => {
-        if (sincronizador.current === sync) avisarLeitura(!ok)
+        if (sincronizador.current !== sync) return
+        avisarLeitura(!ok)
+        pedida.current = undefined
       })
     }
     const reler = () => {

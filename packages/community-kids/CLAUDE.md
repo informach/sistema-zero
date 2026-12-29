@@ -207,7 +207,7 @@ lugar do servidor (sem login, backend nem dados de alunos).
 
 Atalhos `api/criacoes/modelos-do-molda` e `api/criacoes/ideias-do-pensa` (GET, `.../tirados` POST e
 `.../[markId]/resolver` POST), sobre `createStudioGameMarksRoutes({..., tool})`. O
-`hiddenCreationIds` (`server/hidden-creations.ts`) lê as marcas das quatro ferramentas, então os
+`hiddenCreationIds` (`server/hidden-creations.ts`) lê as marcas das cinco ferramentas com criações, então os
 modelos tirados também saem do Início, do Criar e do acervo pelo `listOwnCreationIndex`; as ideias
 tiradas saem pelo `boardRead` (`lib/home-data-read.ts`, que lê `/members/pensa-idea-marks` junto da
 lista dos quadros; falha = nada escondido).
@@ -486,10 +486,15 @@ Canvas D4LynS8T4XhUbqWrAtQAgj; a cópia (geradores e uma foto por prancha) fica 
 ## Criar e Minhas criações, nas sete faixas (25/12/2026)
 
 - Uma tela só, `components/kids/criar/`: `criar.tsx` (a ordem da página), `continuar.tsx`,
-  `escolhas.tsx` (as quatro ferramentas), `minhas-criacoes.tsx`, `todas.tsx` (`/criar/acervo` do
+  `escolhas.tsx` (as seis entradas), `minhas-criacoes.tsx`, `todas.tsx` (`/criar/acervo` do
   Explorador), `por-ferramenta.tsx` (do Visionário em diante e `/criar/acervo` do Construtor ao
   Arquiteto), `orientacao.tsx`, `oficinas.tsx`. As cores, os verbos e as frases de cada ferramenta
   ficam em `ferramentas.ts`; a página (`app/(app)/criar/page.tsx`) só lê os dados.
+- **Sonora e Meu Computador** (29/12/2026) vêm no fim e abrem para todo perfil com faixa (não são
+  `CreativeToolId`: não têm licença própria). O Sonora tem criações, então entra em Minhas criações, no
+  filtro e em "Ver por ferramenta"; o Meu Computador é só o cartão e o menu. A tabela única de quem tem
+  índice na conta e do endereço de cada criação é `lib/ferramentas-do-criar.ts`
+  (`/sonora?musica=<id>` abre direto na música).
 - **O amarelo é o Continuar** (a criação mais recente que abre). Sem ela, é "Novo projeto" ou "Nova
   criação"; a Faísca e o Explorador não têm botão de novo: as escolhas já são.
 - O que muda pela faixa: a Faísca e o Explorador escolhem pelo verbo, em blocos grandes; o Construtor e

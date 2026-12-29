@@ -34,12 +34,11 @@ async function conferirCapa(page) {
         return [x, Math.round(y), width, height]
       }),
     )
-    assert.deepEqual(medidas, [
-      [16, 819, 171, 167],
-      [203, 819, 171, 167],
-      [16, 1002, 171, 167],
-      [203, 1002, 171, 167],
-    ])
+    const topo = medidas[0][1]
+    assert.deepEqual(
+      medidas,
+      [0, 1, 2, 3, 4, 5].map((i) => [i % 2 ? 203 : 16, topo + 183 * (i >> 1), 171, 167]),
+    )
   }
   if (['construtor', 'inventor', 'arquiteto', 'visionario', 'realizador'].includes(faixa)) {
     const artes = page.locator('.kz-arte-ferramenta')
@@ -84,7 +83,9 @@ async function conferirCapa(page) {
       )
     assert.deepEqual(
       alturas,
-      page.viewportSize().width === 390 ? [176, 176, 176, 193] : [177, 177, 205, 205],
+      page.viewportSize().width === 390
+        ? [176, 176, 176, 193, 176, 176]
+        : [177, 177, 205, 205, 205, 205],
     )
   }
   const quadro = await arte.boundingBox()

@@ -1,6 +1,5 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { MyWallsView } from '@sistemazero/core/institutions'
-import type { CreativeToolId } from '@sistemazero/core/journey'
 import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
 import type { CorDeFuncao } from '@sistemazero/ui/kids'
 import {
@@ -19,6 +18,8 @@ import {
   type LucideIcon,
   Mail,
   MessagesSquare,
+  Monitor,
+  Music,
   Palette,
   Route,
   Sparkles,
@@ -26,6 +27,7 @@ import {
   UserRound,
   Users,
 } from 'lucide-react'
+import type { FerramentaDoCriar } from '@/lib/ferramentas-do-criar'
 
 /** Um destino DENTRO de uma parte, aberto pelo menu sem passar pela página-hub. */
 export interface NavChild {
@@ -37,9 +39,10 @@ export interface NavChild {
   /**
    * Ferramenta de criação que este link abre. O menu só a oferece quando a criança
    * PODE abrir (posse + capacidades da política), pela mesma régua da página de destino
-   * (`getCreativeTools`). Ausente = link incondicional.
+   * (`getCreativeTools`). Ausente = link incondicional. O Sonora e o Meu Computador abrem para todo
+   * perfil com faixa: chegam sempre liberados.
    */
-  tool?: CreativeToolId
+  tool?: FerramentaDoCriar
 }
 
 export interface NavItem {
@@ -100,6 +103,13 @@ export const NAV_ITEMS: NavItem[] = [
       { href: '/pinta', label: 'Pinta', icon: Palette, tool: 'pinta' },
       { href: '/pensa', label: 'Pensa', icon: Lightbulb, tool: 'pensa' },
       { href: '/molda', label: 'Molda', icon: Box, tool: 'molda' },
+      { href: '/sonora', label: 'Sonora', icon: Music, tool: 'sonora' },
+      {
+        href: '/meu-computador',
+        label: 'Meu Computador',
+        icon: Monitor,
+        tool: 'meu-computador',
+      },
     ],
   },
   {
@@ -196,7 +206,7 @@ function withWalls(item: NavItem, walls: NavWalls | null): NavChild[] {
  */
 export function visibleChildren(
   item: NavItem,
-  tools: CreativeToolId[] | null,
+  tools: FerramentaDoCriar[] | null,
   walls: NavWalls | null = null,
 ): NavChild[] {
   const visiveis = withWalls(item, walls).filter(

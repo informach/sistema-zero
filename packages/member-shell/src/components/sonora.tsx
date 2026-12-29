@@ -12,10 +12,13 @@ export function SonoraLivre({
   faixa,
   perfil,
   conta,
+  musica,
 }: {
   faixa: AgeBand
   perfil: string
   conta?: Conta
+  /** A música escolhida em Criar: abre direto nela. */
+  musica?: string
 }) {
   const [pronto, mostrar] = useState(false)
   useEffect(() => mostrar(true), [])
@@ -26,6 +29,7 @@ export function SonoraLivre({
         band={faixa}
         perfil={perfil}
         conta={conta}
+        musica={musica}
         missao={null}
         bloqueado={false}
         onArranjo={null}
@@ -51,6 +55,7 @@ export default function SonoraNaAtividade({
         band={config.band}
         perfil={null}
         conta={undefined}
+        musica={undefined}
         missao={play}
         bloqueado={disabled}
         onArranjo={(arranjo: Arranjo) => onPlay({ ...play, arranjo })}

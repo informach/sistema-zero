@@ -7,8 +7,12 @@ import { getSession } from '@/server/session'
 
 export const dynamic = 'force-dynamic'
 
-// Acesso direto, sem entrada em Criar. A faixa vem do perfil, nunca da URL.
-export default async function SonoraPage() {
+// A faixa vem do perfil, nunca da URL. `?musica=` abre a música escolhida em Criar.
+export default async function SonoraPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ musica?: string | string[] }>
+}) {
   const session = await getSession()
   if (!session) redirect('/login/aluno')
   if (!session.activeProfile || isReadonlyImpersonation(session)) redirect('/perfis')
@@ -17,12 +21,14 @@ export default async function SonoraPage() {
     checkCreativeToolsAccessReadonly().catch(() => null),
   ])
   const faixa = gam?.status === 200 ? learnerToolsForSession(gam.body, session)?.band : null
+  const { musica } = await searchParams
   if (!faixa) return <p role="status">Não foi possível carregar sua faixa. Tente novamente.</p>
   return (
     <SonoraLivre
       key={`${session.id}:${faixa}`}
       faixa={faixa}
       perfil={session.id}
+      musica={typeof musica === 'string' ? musica : undefined}
       conta={{ viewerId: session.id, audience: 'kids', source: acesso?.body?.creationSource }}
     />
   )

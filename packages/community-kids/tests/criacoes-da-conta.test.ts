@@ -20,11 +20,17 @@ test('o leitor junta as ferramentas da mais nova para a mais antiga', async () =
         ? pagina('desenho', '2026-12-11T10:00:00Z')
         : tool === 'studio'
           ? pagina('jogo', '2026-12-09T10:00:00Z')
-          : pagina('ponte', '2026-12-10T10:00:00Z'),
-    available: ['estudio-completo', 'pinta'],
+          : tool === 'molda'
+            ? pagina('ponte', '2026-12-10T10:00:00Z')
+            : pagina('canção', '2026-12-08T10:00:00Z'),
+    available: ['estudio-completo', 'pinta', 'sonora'],
     plannerAvailable: false,
   })
-  expect(acervo.items.map((item) => item.title)).toEqual(['desenho', 'ponte', 'jogo'])
+  expect(acervo.items.map((item) => item.title)).toEqual(['desenho', 'ponte', 'jogo', 'canção'])
+  expect(acervo.items.at(-1)).toMatchObject({
+    tool: 'sonora',
+    href: `/sonora?musica=${encodeURIComponent('canção')}`,
+  })
   expect(acervo.items.find((item) => item.title === 'ponte')?.href).toBe('/criar#acervo')
   expect(acervo.complete).toBe(true)
 })

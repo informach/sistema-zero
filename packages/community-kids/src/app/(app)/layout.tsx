@@ -1,5 +1,4 @@
 import { TRACK_REWARD_CELEBRATION_DAYS } from '@sistemazero/core/age-bands'
-import type { CreativeToolId } from '@sistemazero/core/journey'
 import { PintaAccountSession } from '@sistemazero/member-shell/components/creator/pinta-account-session'
 import { ImpersonationBanner } from '@sistemazero/member-shell/components/impersonation-banner'
 import { LearningEntryProvider } from '@sistemazero/member-shell/components/learning-entry'
@@ -101,11 +100,15 @@ async function contaDoMenu(session: Session): Promise<ContaDoMenu> {
  * ⚠️ `unavailable` (a consulta falhou) ENTRA na lista: um soluço de rede não pode
  * encolher o menu na cara dela, e a página tem a tela de "tente de novo".
  */
-async function menuTools(): Promise<CreativeToolId[]> {
-  const { tools } = await getCreativeTools()
-  return tools
-    .filter((tool) => tool.state !== 'not-included' && tool.state !== 'band-locked')
-    .map((tool) => tool.id)
+async function menuTools(): Promise<FerramentaDoCriar[]> {
+  const { tools, learner } = await getCreativeTools()
+  return [
+    ...tools
+      .filter((tool) => tool.state !== 'not-included' && tool.state !== 'band-locked')
+      .map((tool) => tool.id),
+    // As duas abrem para todo perfil com faixa.
+    ...(!learner || learner.band ? (['sonora', 'meu-computador'] as const) : []),
+  ]
 }
 
 // A mesma consulta é compartilhada entre sidebar e barra móvel apenas nesta requisição.

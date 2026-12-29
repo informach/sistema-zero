@@ -95,7 +95,7 @@
   }
 }
 
-/* Na primeira visita da Faísca as quatro ferramentas ficam acima do convite. */
+/* Na primeira visita da Faísca todas as ferramentas ficam acima do convite. */
 @media (width >= 80rem) {
   [data-band="faisca"] .kz-balao:has(+ section > .kz-primeira-criacao) {
     width: 100%;
@@ -111,7 +111,7 @@
     }
   }
   [data-band="faisca"] .kz-primeira-criacao {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
     & .kz-comeco {
       min-height: 13.125rem;
