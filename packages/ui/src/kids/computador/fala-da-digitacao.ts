@@ -4,9 +4,9 @@ import { alvoDe, lugarDaTecla, marks } from './teclas'
 
 /** O que o Zappy diz: a frase forte e, se couber, a linha de baixo. */
 export type Fala = readonly [frase: string, apoio?: string]
-/** A letra solta não fica sozinha na linha de baixo: "toque no E". */
+/** A letra solta não fica sozinha na linha de baixo ("toque no E"), nem o valor longe do cifrão. */
 export const juntaALetra = (texto: string) =>
-  texto.replace(/ (?=[^\p{Ll}\s“][.,:?]?(?:\s|$))/gu, '\u00a0')
+  texto.replace(/ (?=[^\p{Ll}\s“][.,:?]?(?:\s|$))|(?<=R\$) (?=\d)/gu, '\u00a0')
 export const umaFrase = ([frase, apoio]: Fala, entre = ' ') =>
   apoio ? `${frase}${entre}${apoio}` : frase
 /** A resposta no lugar do pedido, que já está escrito na folha: não há o que ler duas vezes. */

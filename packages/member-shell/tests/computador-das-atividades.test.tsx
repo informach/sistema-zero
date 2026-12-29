@@ -84,11 +84,7 @@ test('cada rodada abre no começo, no meio e no fim, e o caminho certo passa na 
       const direta =
         config.apps.length === 1 && (config.typing || typeof config.workshop === 'object')
       expect(html, `${onde}, ação ${n}`).toContain(
-        direta
-          ? n === example.length
-            ? 'Rodada concluída!'
-            : 'kz-pratica-direta'
-          : 'kz-computador',
+        direta ? `class="${config.typing ? 'kz-dig' : 'kz-ofi'}"` : 'kz-computador',
       )
       expect(html, `${onde}, ação ${n}`).not.toMatch(/NaN|undefined|\[object/)
     }
@@ -360,15 +356,13 @@ test('a Oficina abre sem mesa, menu ou controles de janela. No computador manté
       workshop: { round: 1 },
     }
     const tela = mesa(c, [])
-    expect(tela).toContain('kz-pratica-direta')
-    expect(tela).not.toContain('kz-computador')
-    expect(tela).toContain('Voltar')
-    expect(tela).not.toContain('aria-label="Fechar"')
+    expect(tela).toContain('class="kz-ofi"')
+    for (const fora of ['kz-computador', '<dialog', 'aria-label="Fechar"', 'Voltar', 'Conferir'])
+      expect(tela).not.toContain(fora)
     for (const app of ['Oficina de Ideias', 'Digitação'] as const) {
       const livre = mesa({ ...c, apps: [app], workshop: undefined }, [])
       expect(livre).toContain('kz-computador')
       expect(livre).toContain('aria-label="Fechar"')
-      expect(livre).not.toContain('kz-pratica-direta')
     }
   }
 })
@@ -440,10 +434,9 @@ test('na aula, as práticas ficam no cartão, sem mesa nem diálogo de tela chei
       )
       expect(tela).not.toContain('Meu Computador')
       expect(tela).toContain('Expandir')
-      expect(tela).toContain(app === 'Digitação' ? 'class="kz-dig"' : 'kz-pratica-na-aula')
+      expect(tela).toContain(app === 'Digitação' ? 'class="kz-dig"' : 'class="kz-ofi"')
       expect(tela).not.toContain('kz-computador')
       expect(tela).toContain(app)
-      expect(tela).not.toContain('kz-pratica-direta')
       expect(tela).not.toContain('data-ampliado="true"')
       expect(tela).not.toContain('aria-label="Fechar"')
     }

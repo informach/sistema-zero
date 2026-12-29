@@ -3,6 +3,7 @@
 import type { ActivityInteractionView } from '@sistemazero/core/activity-attempts'
 import {
   type ActivityFaiscaGameState,
+  createFaiscaGameState,
   type FaiscaGameConfig,
   faiscaGameClaim,
   faiscaGameDecides,
@@ -11,6 +12,13 @@ import {
   isFaiscaGameAnswered,
   leituraDasCartas,
 } from '@sistemazero/core/activity-games'
+import {
+  conferirOficina,
+  dicaDaOficina,
+  falaDaOficina,
+  prontaParaConferir,
+} from '@sistemazero/core/activity-games/oficina'
+import type { Command } from '@sistemazero/core/activity-games/simulador'
 import { juntaALetra, noLugarDoPedido } from '@sistemazero/ui/kids/computador/fala'
 import { ConfereSozinho, Palco, PeDoJogo, TelaDoJogo } from '@sistemazero/ui/kids/jogo'
 import { ArrowLeft, Check, Lightbulb, RotateCcw, ToyBrick } from 'lucide-react'
@@ -37,7 +45,7 @@ import { ZappyStill } from '../../lesson-ui/mascot'
 import { DiarioDoComputador, temDiario } from '../../simulador/diario'
 import { MissaoNaAula } from '../../simulador/na-aula'
 import { OFICINA, praticaDireta } from '../../simulador/programas'
-import { semAUltima, usePedidoDoComputador } from '../../simulador/registro'
+import { diaDe, escolhasDe, semAUltima, usePedidoDoComputador } from '../../simulador/registro'
 import { ConferirSozinho, frasePronta, pedidoDe, RodadaDoPrograma } from '../../simulador/rodada'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { AreaDoJogo } from './area-do-jogo'
@@ -150,13 +158,99 @@ export type GameStageProps = Readonly<{
   /** O computador na aula: o que vem depois de acertar, no pé, onde estava o Conferir. */
   aoAcertar?: Readonly<{ comandos?: ReactNode; acao?: ReactNode; texto?: string }>
   tela?: TelaDoPlayer
+  /** "Fazer de novo" de quem guarda o treino fora do palco: a Oficina de Ideias. */
+  aoFazerDeNovo?: () => void
+  /** Já valeu: esta vez é só treino, e nada vai para o registro. */
+  treinando?: boolean
 }>
 export function FaiscaGameStage(props: GameStageProps) {
   if (props.config.mechanic === 'decisoes')
     return <DecisaoStage key={props.stepId} {...props} config={props.config} />
   if (props.config.mechanic === 'planejamento')
     return <PlanoStage key={props.stepId} {...props} config={props.config} />
+  if (props.config.mechanic === 'simulador' && praticaDireta(props.config) === OFICINA)
+    return <OficinaStage key={props.stepId} {...props} config={props.config} />
   return <GameStage {...props} />
+}
+/**
+ * A rodada da Oficina de Ideias: tudo o que ela mostra e responde sai das escolhas de agora. O
+ * "Fazer de novo" da biblioteca é um treino que fica nesta tela, porque a rodada já valeu.
+ */
+function OficinaStage(
+  props: Omit<GameStageProps, 'config'> & {
+    config: Extract<FaiscaGameConfig, { mechanic: 'simulador' }>
+  },
+) {
+  const { config } = props
+  const dia = diaDe(config) ?? 0
+  const [treino, treinar] = useState<{
+    state: ActivityFaiscaGameState
+    result?: ActivityInteractionView
+  } | null>(null)
+  const guardado = treino?.state ?? props.state
+  const jogado = guardado.play.mechanic === 'simulador' ? guardado.play : null
+  const semEscolha = !jogado?.steps.length
+  // Sem nenhuma escolha, vale o quadro como ele abre: dá para conferir o plano que já veio pronto.
+  const state = useMemo(
+    () =>
+      jogado && semEscolha
+        ? {
+            ...guardado,
+            play: { ...jogado, steps: [['oficina', escolhasDe(config, jogado)] as Command] },
+          }
+        : guardado,
+    [guardado, jogado, semEscolha, config],
+  )
+  const valor = state.play.mechanic === 'simulador' ? escolhasDe(config, state.play) : ''
+  const conferido = treino ? treino.result : props.result
+  const result = useMemo(
+    () =>
+      conferido?.result === 'passed' || conferido?.result === 'not_yet'
+        ? { ...conferido, feedback: conferirOficina(config.band, dia, valor).fala.join('\n') }
+        : conferido,
+    [conferido, config.band, dia, valor],
+  )
+  const comecar = () => treinar({ state: createFaiscaGameState(config) })
+  const corrigir = (next: ActivityFaiscaGameState) =>
+    treinar({
+      state: next,
+      result: {
+        stepId: props.stepId,
+        state: next,
+        result: conferirOficina(
+          config.band,
+          dia,
+          next.play.mechanic === 'simulador' ? escolhasDe(config, next.play) : '',
+        ).certo
+          ? 'passed'
+          : 'not_yet',
+        feedback: '',
+        summary: '',
+        withSupport: false,
+        recordedAt: new Date().toISOString(),
+      },
+    })
+  return (
+    <GameStage
+      {...props}
+      state={state}
+      result={result}
+      canCheck={!props.disabled && prontaParaConferir(config.band, dia, valor)}
+      onCheck={() =>
+        treino ? corrigir(state) : semEscolha ? props.onDecide(state) : props.onCheck()
+      }
+      {...(treino
+        ? {
+            treinando: true,
+            onHint: () => {},
+            onChange: (next) => treinar({ state: next }),
+            onDecide: corrigir,
+            onReset: comecar,
+          }
+        : {})}
+      aoFazerDeNovo={props.tela && comecar}
+    />
+  )
 }
 function GameStage({
   stepId,
@@ -180,6 +274,8 @@ function GameStage({
   aoAlternarDica,
   aoAcertar,
   tela,
+  aoFazerDeNovo,
+  treinando = false,
 }: GameStageProps) {
   const [said, falar] = useState<string | null>(null)
   const [mesa, reiniciarMesa] = useState(0)
@@ -192,6 +288,7 @@ function GameStage({
         : null
   /** A frase de digitar confere sozinha na última letra: não há Conferir. */
   const digitando = programa === 'Digitação'
+  const naOficina = programa === OFICINA
   const faixaDoPrograma = config.mechanic === 'simulador' ? config.band : 'faisca'
   const certo = digitando
     ? (aoAcertar?.texto ?? (config.mechanic === 'simulador' ? frasePronta(config) : ''))
@@ -298,8 +395,14 @@ function GameStage({
       : null
   // Na Faísca, a rodada que troca de pedido no meio também pode trazer a dica do segundo.
   const segundoPedido = fixa ? pedidoDaVez(config, state) : null
-  const dicas =
-    segundaDoAno || (segundoPedido && hints.length > 1)
+  const aDica = useMemo(
+    () =>
+      naOficina && config.mechanic === 'simulador' ? [dicaDaOficina[config.band].join(' ')] : null,
+    [naOficina, config],
+  )
+  const dicas = aDica
+    ? aDica
+    : segundaDoAno || (segundoPedido && hints.length > 1)
       ? hints.slice(1)
       : dicasDaParte(config, hints, pedidos)
   /** No computador, o pedido e a dica são os do passo da vez. */
@@ -316,15 +419,22 @@ function GameStage({
     config.mechanic === 'ninhos' &&
     state.play.mechanic === 'ninhos' &&
     state.play.nestOf.filter((n) => n !== null).length < Math.min(config.birds, config.nests)
-  const escrita = (t: string) => (digitando ? juntaALetra(t) : t)
-  /** Na digitação, a segunda linha da resposta vem depois da quebra. */
+  const escrita = (t: string) => (digitando || naOficina ? juntaALetra(t) : t)
+  /** Na digitação e na Oficina, a segunda linha da resposta vem depois da quebra. */
   const lida = (t: string) => t.replace('\n', ' ')
   const responder = (tipo: 'dica' | 'certa' | 'quase' | undefined, texto: string) =>
-    digitando && (tipo === 'certa' || tipo === 'quase')
+    (digitando || naOficina) && (tipo === 'certa' || tipo === 'quase')
       ? noLugarDoPedido(tipo, texto.split('\n'))
       : { tipo, texto: escrita(texto) }
   // Enquanto o programa carrega, o balão já diz o pedido dele.
-  const daFrase = digitando && config.mechanic === 'simulador' ? pedidoDe(config) : null
+  const daFrase =
+    config.mechanic !== 'simulador' || state.play.mechanic !== 'simulador'
+      ? null
+      : digitando
+        ? pedidoDe(config)
+        : naOficina
+          ? falaDaOficina(config.band, diaDe(config) ?? 0, escolhasDe(config, state.play))
+          : null
   const apoio = pedidos.parte === null ? daFrase?.[1] : pedidos.apoio
   const pergunta =
     (doComputador && pedidos.parte) ??
@@ -446,8 +556,8 @@ function GameStage({
       onDecide(next)
     else onChange(next)
   }
-  const praticaEmAndamento =
-    programa === OFICINA && state.play.mechanic === 'simulador' && state.play.steps.length === 0
+  /** Na Oficina o Conferir acende quando já há o que conferir: uma fruta na cesta, as duas partes. */
+  const nadaAConferir = naOficina && !canCheck
   const temConferir =
     confirmar ||
     (delayed && !digitando) ||
@@ -456,6 +566,11 @@ function GameStage({
       // A estimativa, o registro e as cartas conferem no próprio toque.
       (!doCon || doCon.etapa === 'quadro'))
   function pedirDica() {
+    if (aDica) {
+      if (hintCount < hints.length) onHint()
+      setSaid(aDica[0] ?? null, 'dica')
+      return
+    }
     if (doComputador?.dica) {
       if (hintCount < hints.length) onHint()
       setSaid(doComputador.dica, 'dica')
@@ -489,11 +604,12 @@ function GameStage({
     setSaid(null)
     repetir(true)
   }
+  const resultado: 'certa' | 'quase' | undefined = passed ? 'certa' : checked ? 'quase' : undefined
   /** Um só objeto por vez, para a frase não ser desenhada a cada fala. */
   const dicaAVista = tipo === 'dica' && said !== null
   const rodada = useMemo(
-    () => ({ ajuda: dicaAVista, repetindo, aoTerminar: () => repetir(false) }),
-    [dicaAVista, repetindo],
+    () => ({ ajuda: dicaAVista, repetindo, aoTerminar: () => repetir(false), resultado }),
+    [dicaAVista, repetindo, resultado],
   )
   /** Do Construtor em diante, o computador volta uma ação de cada vez. */
   const desfazer =
@@ -501,11 +617,12 @@ function GameStage({
     state.play.mechanic === 'simulador' &&
     desde(config.band, 'construtor')
       ? {
-          disabled: locked || !state.play.steps.length,
+          // O primeiro quadro da Oficina é o de quando ela abre: não há o que desfazer.
+          disabled: locked || state.play.steps.length <= (naOficina ? 1 : 0),
           onClick: () => {
             if (state.play.mechanic !== 'simulador') return
             play({ ...state, play: semAUltima(state.play) })
-            setSaid('Última ação desfeita.')
+            if (!naOficina) setSaid('Última ação desfeita.')
           },
         }
       : null
@@ -701,7 +818,7 @@ function GameStage({
                 if (tela.comDesfazer && !digitando) setAntes(state)
                 recomecar()
               }}
-              deNovo={digitando && passed && !readOnly ? fazerDeNovo : undefined}
+              deNovo={passed && !readOnly ? (digitando ? fazerDeNovo : aoFazerDeNovo) : undefined}
               verComo={verComo}
               desligado={locked}
               acao={
@@ -709,18 +826,25 @@ function GameStage({
                   <ConfereSozinho faixa={faixaDoPrograma} />
                 ) : (
                   <AcaoDaRodada
-                    tela={tela}
+                    // No treino, o Conferir volta com a primeira escolha.
+                    tela={
+                      treinando && !passed && state.play.mechanic === 'simulador' && canCheck
+                        ? { ...tela, adiante: undefined }
+                        : tela
+                    }
                     passou={passed || readOnly}
                     quase={quase && !dito}
                     onTentar={largar}
-                    desligado={disabled || toy || praticaEmAndamento}
+                    desligado={disabled || toy || nadaAConferir}
                     onConferir={temConferir ? conferir : undefined}
                   />
                 )
               }
             >
-              {desfazer && !digitando ? <BotaoComFigura acao="desfazer" {...desfazer} /> : null}
-              {diario && !digitando && config.mechanic === 'simulador' && temDiario(config) ? (
+              {desfazer && !digitando && !(naOficina && passed) ? (
+                <BotaoComFigura acao="desfazer" {...desfazer} />
+              ) : null}
+              {diario && !programa && config.mechanic === 'simulador' && temDiario(config) ? (
                 <DiarioDoComputador guardado={diario} faixa={config.band} />
               ) : null}
             </PeDaRodada>
@@ -728,7 +852,7 @@ function GameStage({
         }
       >
         <Palco
-          lugar={digitando ? undefined : tela.lugar}
+          lugar={digitando || naOficina ? undefined : tela.lugar}
           solto={noPrograma}
           aviso={
             antes ? (
@@ -767,14 +891,7 @@ function GameStage({
     )
   }
   if (noPrograma) {
-    // As edições anteriores à prática embutida ainda citam o botão da biblioteca.
-    const pedido = digitando
-      ? pergunta
-      : programa
-        ? asked
-            .replace('Voltar à atividade', 'Concluir rodada')
-            .replace('Volte e confira.', 'Conclua a rodada e confira.')
-        : asked
+    const pedido = digitando || naOficina ? pergunta : asked
     const quase = checked && !passed && !largou
     const texto = passed || quase || dito ? balloon : null
     const respondido = texto === asked ? null : texto
@@ -811,15 +928,13 @@ function GameStage({
                   }}
                 />
               ) : null}
-              {!praticaEmAndamento && (
-                <BotaoComFigura
-                  acao="recomecar"
-                  emPeNoCelular
-                  disabled={locked}
-                  onClick={recomecar}
-                />
-              )}
-              {desfazer && !programa ? (
+              <BotaoComFigura
+                acao="recomecar"
+                emPeNoCelular
+                disabled={locked}
+                onClick={recomecar}
+              />
+              {desfazer && !digitando ? (
                 <BotaoComFigura acao="desfazer" emPeNoCelular {...desfazer} />
               ) : null}
             </>
@@ -840,11 +955,7 @@ function GameStage({
               Tentar de novo
             </Botao>
           ) : (
-            <Botao
-              papel="terminar"
-              disabled={disabled || !canCheck || praticaEmAndamento}
-              onClick={conferir}
-            >
+            <Botao papel="terminar" disabled={disabled || !canCheck} onClick={conferir}>
               Conferir
             </Botao>
           )

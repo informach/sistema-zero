@@ -130,7 +130,7 @@ No editor da aula, "Ver missões" abre a página **Missões do computador**: esc
 
 ## Prática direta e uso livre
 
-Na biblioteca ou na aula, uma rodada com apenas Digitação e `typing` ou apenas Oficina de Ideias e `workshop` abre a prática diretamente. Voltar sai sem registrar uma solução. Depois de atingir a meta, Voltar à atividade registra a resposta para Conferir. A máquina valida a frase ou recalcula o resultado das escolhas no servidor.
+Na biblioteca ou na aula, uma rodada com apenas Digitação e `typing` ou apenas Oficina de Ideias e `workshop` abre a prática diretamente. Voltar sai sem registrar uma solução. A Digitação confere sozinha na última letra certa. Na Oficina, a pessoa escolhe e toca em Conferir, e pode mudar as escolhas até acertar. A máquina valida a frase ou recalcula o resultado das escolhas no servidor.
 
 No Kids, `/meu-computador` usa a faixa do perfil ativo. A mesa reproduz os ícones de `NAMESA` na prancha Mesa da proposta de 28/12/2026. O menu reúne os programas que aparecem nas missões da faixa, mais Digitação e Oficina de Ideias. O X fecha a janela. As práticas livres e os arquivos ficam separados por perfil e faixa neste navegador. A busca, as mensagens e a nuvem são simuladas. O uso livre não dá crédito nas atividades.
 

@@ -801,6 +801,14 @@
       margin-inline-start: auto;
     }
   }
+  /* Em tela baixa o miolo rola, e o próximo passo continua à vista. */
+  @container kz-janela (width >= 48rem) {
+    .kz-pe-no-programa {
+      position: sticky;
+      z-index: 2;
+      bottom: calc(var(--fx-vao) * -0.55);
+    }
+  }
   .kz-dig-missoes {
     display: grid;
     flex: 1;

@@ -40,6 +40,8 @@ export function cestaDoDia(dia: number) {
     c === 'a' ? 'maçã' : c === 'b' ? 'banana' : 'uva',
   )
 }
+/** O que o pedido da quitanda exige das frutas, além da quantidade e do valor. */
+export type RegraDaCompra = '' | 'iguais' | 'variadas' | 'com' | 'sem' | 'cada'
 export function compraDoDia(dia: number) {
   const { aula, rodada, biblioteca } = contexto(dia)
   const pares = ['aa', 'ab', 'bb', 'bu', 'uu', 'au']
@@ -96,7 +98,8 @@ export function compraDoDia(dia: number) {
       return 'O cliente pediu uma cesta sem ' + item + '.'
     return ''
   }
-  return { quantidade, limite, texto, conferir }
+  const exige: RegraDaCompra = (regra === 'com' || regra === 'sem') && !item ? 'cada' : regra
+  return { quantidade, limite, texto, conferir, ate, regra: exige, item }
 }
 
 const locais = [

@@ -1,392 +1,250 @@
 'use client'
-import {
-  dinheiro as brl,
-  capitalInicial,
-  diaDaOficina,
-  respostaOficina,
-  simular,
-  soma,
-} from '@sistemazero/core/activity-games/oficina'
-import {
-  CalendarDays,
-  Check,
-  ChevronRight,
-  CircleHelp,
-  History,
-  Lightbulb,
-  Recycle,
-  RotateCcw,
-  ShoppingBasket,
-  Star,
-  Trophy,
-  Undo2,
-  Volume2,
-  VolumeX,
-} from 'lucide-react'
-import { type ComponentProps, useEffect, useRef, useState } from 'react'
-import { Botao } from '../../botao'
-import { PraticaDireta, PraticaNaAula, Programa } from '../programa'
-import { Fruta, Moeda } from './arte'
-import { ajudas, historico, inicial, type Partida, retomar, titulos } from './partida'
-import { Linha, Modal } from './pecas'
-import { Projeto, perfis } from './projeto'
-import { Quitanda } from './quitanda'
-import { type Recursos, type Rodada, type TelaAjuda, titulosAjuda } from './tipos'
-import { Explicacao, Negocio, Relatorio } from './vendas'
 
-type Props = Recursos & {
-  storage?: string
-  som: (frequencia: number, conseguiu: boolean) => void
+import {
+  conferirOficina,
+  dicaDaOficina,
+  falaDaOficina,
+  inicioDaOficina,
+  lerEscolhas,
+  prontaParaConferir,
+} from '@sistemazero/core/activity-games/oficina'
+import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
+import { ArrowRight, RotateCcw } from 'lucide-react'
+import { type ComponentProps, useEffect, useState } from 'react'
+import { Botao, BotaoComFigura } from '../../botao'
+import { desde } from '../../regua'
+import { Estrelas } from '../../selo'
+import type { BalaoComVoz } from '../digitacao'
+import { juntaALetra, noLugarDoPedido } from '../fala-da-digitacao'
+import { Programa } from '../programa'
+import { RodadaDaOficina, type ZappyDaBarraca } from './rodada'
+
+export { RodadaDaOficina }
+
+/** O nome da oficina de cada faixa. */
+export const nomeDaOficina: Record<AgeBand, string> = {
+  faisca: 'A feirinha do Zappy',
+  explorador: 'Minha quitanda',
+  construtor: 'Barraca de limonada',
+  inventor: 'Laboratório de ideias',
+  arquiteto: 'Fábrica de cadernos',
+  visionario: 'Copo Circular',
+  realizador: 'Proposta de serviço',
 }
 
+/** As três rodadas livres: em qual está, as escolhas de cada uma e as que já deram certo. */
+type Partida = { rodada: number; escolhas: readonly string[][]; certas: readonly boolean[] }
+const comeco = (faixa: AgeBand): Partida => ({
+  rodada: 0,
+  escolhas: [0, 1, 2].map((r) => [inicioDaOficina(faixa, r)]),
+  certas: [false, false, false],
+})
+/** O que ficou guardado, se ainda for desta faixa. */
+export function retomarPartida(faixa: AgeBand, guardado: string | null): Partida {
+  const nova = comeco(faixa)
+  try {
+    const { rodada, escolhas, certas } = JSON.parse(guardado ?? '') as {
+      rodada?: unknown
+      escolhas?: unknown[]
+      certas?: unknown[]
+    }
+    return {
+      rodada: rodada === 1 || rodada === 2 ? rodada : 0,
+      escolhas: nova.escolhas.map((inicio, r) => {
+        const v = escolhas?.[r]
+        return typeof v === 'string' && lerEscolhas(faixa, r, v) ? [v] : inicio
+      }),
+      certas: nova.certas.map((_, r) => certas?.[r] === true),
+    }
+  } catch {
+    return nova
+  }
+}
+
+/** A Oficina de Ideias do Meu Computador: as três rodadas, com o mesmo quadro da aula e da biblioteca. */
 export function OficinaDoPc({
-  direta,
-  janela: moldura,
-  ...props
-}: Props & {
-  direta?: boolean | 'aula'
+  janela,
+  faixa,
+  tarefa,
+  storage,
+  ativo,
+  imagens,
+  balao: Fala,
+}: {
   janela: Omit<ComponentProps<typeof Programa>, 'children'>
+  faixa: AgeBand
+  /** Numa missão com outros programas, quem guarda e confere é ela. */
+  tarefa?: {
+    dia: number
+    valor: string
+    onEscolher: (valor: string) => void
+    /** Fecha a Oficina e volta ao que a missão pediu. */
+    voltar?: () => void
+  }
+  storage?: string
+  ativo: boolean
+  imagens: ZappyDaBarraca
+  balao: BalaoComVoz
 }) {
-  const Moldura = direta === 'aula' ? PraticaNaAula : direta ? PraticaDireta : Programa
-  const { faixa, imagens, ativo, tarefa, storage, som } = props
-  const [janela, abrir] = useState<TelaAjuda | null>(null)
-  const [ligado, volume] = useState(true)
-  const conteudo = useRef<HTMLDivElement>(null)
-  const chave = tarefa ? undefined : storage
-  const comeco = () => ({ ...inicial(faixa), dia: tarefa ? diaDaOficina(tarefa) : 0 })
-  const [vez, reiniciar] = useState(0)
-  const [dados, salvar] = useState<Partida>(comeco)
-  const [pronto, carregado] = useState(!chave)
+  const [partida, jogar] = useState<Partida>(() => comeco(faixa))
+  const [pronta, carregar] = useState(false)
+  const [conferida, conferir] = useState(false)
+  const [dica, ajudar] = useState(false)
   useEffect(() => {
-    if (!chave) return
-    try {
-      salvar(retomar(faixa, localStorage.getItem(chave)))
-    } catch {}
-    carregado(true)
-  }, [chave, faixa])
-  useEffect(() => {
-    if (chave && pronto)
+    if (storage)
       try {
-        localStorage.setItem(chave, JSON.stringify(dados))
+        jogar(retomarPartida(faixa, localStorage.getItem(storage)))
       } catch {}
-  }, [dados, chave, pronto])
+    carregar(true)
+  }, [storage, faixa])
   useEffect(() => {
-    if (!ativo) abrir(null)
-  }, [ativo])
-  const { etapa, dia, plano, anteriores } = dados
-  const topo = () => conteudo.current?.parentElement?.scrollTo?.(0, 0)
-  useEffect(() => {
-    if (ativo && pronto && conteudo.current) {
-      conteudo.current.parentElement?.scrollTo?.(0, 0)
-    }
-  }, [ativo, pronto])
-  const feira = faixa === 'faisca' || faixa === 'explorador'
-  const v = faixa === 'visionario'
-  const negocio = v || faixa === 'construtor'
-  const projeto =
-    faixa === 'inventor' || faixa === 'arquiteto' || faixa === 'realizador' ? faixa : null
-  const perfil = projeto ? perfis[projeto] : null
-  const fim = etapa === 'fim'
-  const resultado = etapa === 'resultado'
-  const lista = negocio ? historico(v, anteriores) : []
-  const caixa = tarefa
-    ? capitalInicial(faixa, dia)
-    : (lista.at(-1)?.fim ?? capitalInicial(faixa, 0))
-  const conta = negocio ? simular(v, dia, plano, caixa) : null
-  if (conta && (resultado || fim)) lista.push(conta)
-  const estrelas = negocio ? lista.filter((x) => x.meta).length : 3
-  const saldo = conta && (resultado || fim) ? conta.fim : caixa
-  const bip = (f: number, ok = false) => {
-    if (ativo && ligado) som(f, ok)
+    if (!storage || !pronta) return
+    try {
+      const escolhas = partida.escolhas.map((e) => e.at(-1))
+      localStorage.setItem(storage, JSON.stringify({ ...partida, escolhas }))
+    } catch {}
+  }, [partida, storage, pronta])
+
+  const { rodada, escolhas, certas } = partida
+  const dia = tarefa?.dia ?? rodada
+  const historico = escolhas[rodada] ?? []
+  const valor = tarefa?.valor ?? historico.at(-1) ?? ''
+  const resposta = conferida ? conferirOficina(faixa, dia, valor) : null
+  const resultado = resposta ? (resposta.certo ? 'certa' : 'quase') : undefined
+  const guardar = (lista: string[]) => {
+    conferir(false)
+    ajudar(false)
+    jogar((p) => ({ ...p, escolhas: p.escolhas.map((e, r) => (r === rodada ? lista : e)) }))
   }
-  function atualiza(patch: Partial<Partida>) {
-    if (ativo) salvar((prev) => ({ ...prev, ...patch }))
+  const ir = (r: number, nova: Partida = partida) => {
+    conferir(false)
+    ajudar(false)
+    jogar({ ...nova, rodada: r })
   }
-  function novo() {
-    reiniciar((x) => x + 1)
-    salvar(comeco())
-    abrir(null)
-    bip(600)
-    topo()
-  }
-  function repetir() {
-    bip(480)
-    atualiza({ etapa: 'plano' })
-  }
-  function proximo() {
-    if (!resultado || !ativo) return
-    if (tarefa) {
-      tarefa.concluir(respostaOficina(faixa, dados))
-      return
-    }
-    bip(680, true)
-    if (dia === 2) {
-      atualiza({ etapa: 'fim' })
-      return
-    }
-    const novoDia = dia + 1
-    const prox = { ...inicial(faixa), dia: novoDia, tentativas: dados.tentativas }
-    if (negocio) {
-      prox.anteriores = [...anteriores, plano]
-      prox.plano = { ...plano }
-      while (simular(v, novoDia, prox.plano, saldo).custo > saldo) {
-        if (prox.plano.quantidade > (v ? 10 : 1)) prox.plano.quantidade -= v ? 10 : 1
-        else if (prox.plano.divulgar) prox.plano.divulgar = false
-        else break
-      }
-    }
-    salvar(prox)
-  }
-  const rodada: Rodada = {
-    ...props,
-    dados,
-    atualiza,
-    proximo,
-    bip,
-    ouvir: (texto) => (ativo ? props.ouvir(texto) : null),
-  }
-  const titulo = tarefa?.titulo ?? titulos[faixa]
-  const rotulo = tarefa
-    ? 'Rodada'
-    : feira
-      ? 'Pedido'
-      : v
-        ? 'Evento'
-        : negocio
-          ? 'Dia'
-          : faixa === 'inventor'
-            ? 'Ideia'
-            : faixa === 'arquiteto'
-              ? 'Encomenda'
-              : 'Proposta'
-  const Icone = perfil?.icone ?? (v ? Recycle : ShoppingBasket)
+  const pedido = falaDaOficina(faixa, dia, valor)
+  const aDica = dicaDaOficina[faixa]
+  const linhas = (dica ? aDica : (resposta?.fala ?? pedido)).filter((t) => t !== undefined)
+  const acabou = resultado === 'certa' && rodada === 2 && certas.every(Boolean)
   return (
-    <Moldura
-      {...moldura}
-      className="kz-oficina"
-      onFechar={() => {
-        if (direta && JSON.stringify(dados) !== JSON.stringify(comeco())) abrir('sair')
-        else moldura.onFechar?.()
-      }}
-    >
-      <div ref={conteudo} className="kz-of-conteudo">
-        <div className="miolo">
-          <div className="topo">
-            <h1>
-              {faixa === 'construtor' ? (
-                <Fruta />
-              ) : (
-                <span className="logo">
-                  <Icone />
-                </span>
-              )}
-              {titulo}
-            </h1>
-            <div className="dados">
-              <div className="tempo">
-                {feira ? <Star /> : <CalendarDays />}
-                {dia < 0 ? 'Encomenda da aula' : `${rotulo} ${tarefa?.round ?? dia + 1} de 3`}
-                {!tarefa && (
-                  <span className="pontos">
-                    {[0, 1, 2].map((i) => (
-                      <i
-                        key={i}
-                        className={
-                          i < dia || (i === dia && (resultado || fim))
-                            ? 'feito'
-                            : i === dia
-                              ? 'atual'
-                              : ''
-                        }
-                      />
-                    ))}
-                  </span>
-                )}
-              </div>
-              {negocio && (
-                <div className="saldo">
-                  <Moeda size={32} />
-                  Caixa <b>{brl(saldo)}</b>
-                </div>
-              )}
-              <div className="utils">
-                <button
-                  type="button"
-                  className="ferramenta"
-                  aria-label={ligado ? 'Desligar som' : 'Ligar som'}
-                  onClick={() => {
-                    if (!ligado) som(620, false)
-                    volume(!ligado)
-                  }}
-                >
-                  {ligado ? <Volume2 /> : <VolumeX />}
-                </button>
-                <button
-                  type="button"
-                  className="ferramenta"
-                  aria-label="Como jogar"
-                  onClick={() => abrir('ajuda')}
-                >
-                  <CircleHelp />
-                </button>
-              </div>
-            </div>
-          </div>
-          {fim ? (
-            <section className="caixa fim" aria-live="polite">
-              <div>
-                {faixa === 'realizador' ? (
-                  <Trophy className="trofeu" />
-                ) : (
-                  <img src={imagens.celebrating} alt="Zappy comemorando" />
-                )}
-                <div className="estrelas">
-                  {[0, 1, 2].map((i) => (
-                    <Star
-                      key={i}
-                      fill={i < estrelas ? 'var(--kz-amarelo)' : 'none'}
-                      color={i < estrelas ? 'var(--kz-amarelo-degrau)' : 'var(--sz-line)'}
-                    />
-                  ))}
-                </div>
-                <h2>
-                  {feira
-                    ? 'Feirinha completa!'
-                    : estrelas === 3
-                      ? 'Todas as metas atingidas!'
-                      : 'Simulação concluída!'}
-                </h2>
-                <p>
-                  {perfil
-                    ? perfil.fim
-                    : feira
-                      ? faixa === 'explorador'
-                        ? 'Você montou as três cestas respeitando os preços e os pedidos!'
-                        : 'Você entregou as frutas certas para os três clientes.'
-                      : (v
-                          ? `Você evitou ${soma(lista, 'vendas')} copos descartáveis`
-                          : `Você vendeu ${soma(lista, 'vendas')} copos`) +
-                        ' e atingiu ' +
-                        estrelas +
-                        ' de 3 metas.'}
-                </p>
-              </div>
-              <div>
-                {negocio && (
-                  <>
-                    <Relatorio lista={lista} v={v} />
-                    <Linha nome="Receita total" valor={brl(soma(lista, 'receita'))} />
-                    <Linha nome="Custos totais" valor={brl(soma(lista, 'custo'))} />
-                    <Linha
-                      nome="Resultado"
-                      valor={brl(soma(lista, 'lucro'))}
-                      destaque={soma(lista, 'lucro') < 0 ? 'total baixo' : 'total'}
-                    />
-                  </>
-                )}
-                {projeto && <Linha nome="Planos testados" valor={dados.tentativas} />}
-                <Botao cheio grande papel="denovo" onClick={novo}>
-                  Jogar de novo
-                </Botao>
-              </div>
-            </section>
-          ) : feira ? (
-            <Quitanda key={vez * 3 + dia} {...rodada} />
-          ) : projeto ? (
-            <Projeto key={vez * 3 + dia} {...rodada} faixa={projeto} />
-          ) : (
-            <Negocio {...rodada} caixa={caixa} abrir={abrir} repetir={repetir} />
-          )}
-          {!fim && (
-            <div className="rodape">
-              {negocio && resultado ? (
-                <button type="button" className="dica" onClick={repetir}>
-                  <Undo2 />
-                  {v ? 'Rever plano' : 'Refazer o dia'}
-                </button>
-              ) : negocio ? (
-                <button
-                  type="button"
-                  className="dica"
-                  onClick={() => abrir(v ? 'pesquisa' : 'dica')}
-                >
-                  <Lightbulb />
-                  {v ? 'Consultar pesquisa' : 'Dica do Zappy'}
-                  <ChevronRight />
-                </button>
-              ) : (
-                <span />
-              )}
-              <div>
-                {!tarefa && lista.length > 0 && (
-                  <button type="button" onClick={() => abrir('historico')}>
-                    <History />
-                    Histórico
-                  </button>
-                )}
-                <button type="button" onClick={() => abrir('reset')}>
-                  <RotateCcw />
-                  Recomeçar
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-        {ativo && janela && (
-          <Modal titulo={titulosAjuda[janela]} fechar={() => abrir(null)}>
-            {janela === 'sair' ? (
-              <>
-                <p>Ao voltar, você perde as escolhas desta rodada.</p>
-                <div className="acoes">
-                  <Botao papel="outro" onClick={() => abrir(null)}>
-                    Continuar aqui
-                  </Botao>
-                  <Botao papel="tirar" onClick={moldura.onFechar}>
-                    Voltar
-                  </Botao>
-                </div>
-              </>
-            ) : janela === 'reset' ? (
-              <>
-                <p>
-                  {tarefa ? 'Recomeçar esta rodada?' : 'Apagar esta partida e voltar ao início?'}
-                </p>
-                <div className="acoes">
-                  <Botao papel="outro" onClick={() => abrir(null)}>
-                    Cancelar
-                  </Botao>
-                  <Botao papel="denovo" icone={RotateCcw} onClick={novo}>
-                    Recomeçar
-                  </Botao>
-                </div>
-              </>
+    <Programa {...janela}>
+      <Fala
+        largo
+        pose={resultado === 'certa' ? 'celebrating' : dica || resultado ? 'thinking' : 'speaking'}
+        ouvir={dica ? [linhas.join(' '), pedido.join(' ')] : [linhas.join(' ')]}
+        apoio={pedido[1] && juntaALetra(pedido[1])}
+        resposta={
+          dica
+            ? { tipo: 'dica', texto: juntaALetra(linhas.join(' ')) }
+            : resultado
+              ? noLugarDoPedido(resultado, linhas)
+              : null
+        }
+      >
+        {juntaALetra(pedido[0])}
+      </Fala>
+      <RodadaDaOficina
+        faixa={faixa}
+        dia={dia}
+        valor={valor}
+        resultado={resultado}
+        ajuda={dica}
+        parada={!ativo || resultado === 'certa'}
+        noPrograma
+        imagens={imagens}
+        onEscolher={(v) => {
+          ajudar(false)
+          if (tarefa) tarefa.onEscolher(v)
+          else guardar([...historico.slice(-59), v])
+        }}
+      />
+      <div className="kz-pe-no-programa">
+        <BotaoComFigura
+          acao="dica"
+          emPeNoCelular
+          disabled={resultado === 'certa'}
+          aria-pressed={dica}
+          onClick={() => ajudar(!dica)}
+        />
+        {tarefa ? (
+          tarefa.voltar && (
+            <Botao
+              papel="seguir"
+              icone={ArrowRight}
+              iconeNoFim
+              disabled={!prontaParaConferir(faixa, dia, valor)}
+              onClick={tarefa.voltar}
+            >
+              Voltar ao desafio
+            </Botao>
+          )
+        ) : (
+          <>
+            {resultado === 'certa' ? (
+              <Botao
+                papel="outro"
+                icone={RotateCcw}
+                emPeNoCelular
+                onClick={() => guardar([inicioDaOficina(faixa, dia)])}
+              >
+                Fazer de novo
+              </Botao>
             ) : (
-              <>
-                {janela === 'ajuda' ? (
-                  <>
-                    <p>{ajudas[faixa]}</p>
-                    {tarefa && (
-                      <p>
-                        {tarefa.naAula
-                          ? 'Ao atingir a meta, conclua a rodada e confira.'
-                          : 'Ao atingir a meta, volte à atividade para conferir.'}
-                      </p>
-                    )}
-                    {!feira && <small>Você está usando valores e situações de treino.</small>}
-                  </>
-                ) : janela === 'historico' ? (
-                  <Relatorio lista={lista} v={v} />
-                ) : (
-                  <Explicacao {...rodada} caixa={caixa} janela={janela} />
-                )}
-                <Botao papel="seguir" cheio icone={Check} onClick={() => abrir(null)}>
-                  Entendi
-                </Botao>
-              </>
+              <BotaoComFigura
+                acao="recomecar"
+                emPeNoCelular
+                onClick={() => guardar([inicioDaOficina(faixa, dia)])}
+              />
             )}
-          </Modal>
+            {desde(faixa, 'construtor') && resultado !== 'certa' ? (
+              <BotaoComFigura
+                acao="desfazer"
+                emPeNoCelular
+                disabled={historico.length < 2}
+                onClick={() => guardar(historico.slice(0, -1))}
+              />
+            ) : null}
+            <span className="kz-ofi-rodadas">
+              {/* Quem ainda não lê conta pelas estrelas. */}
+              <span className={desde(faixa, 'explorador') ? undefined : 'sr-only'}>
+                Rodada {rodada + 1} de 3
+              </span>
+              <Estrelas
+                acesas={certas.filter(Boolean).length}
+                lado="calc(var(--fx-ladrilho) * 0.6)"
+              />
+            </span>
+            {resultado === 'certa' ? (
+              <Botao
+                papel="seguir"
+                icone={acabou ? RotateCcw : ArrowRight}
+                onClick={() => {
+                  if (acabou) return ir(0, comeco(faixa))
+                  ir((rodada + 1) % 3)
+                }}
+              >
+                {acabou ? 'Começar outra vez' : 'Próxima rodada'}
+              </Botao>
+            ) : resultado ? (
+              <Botao papel="denovo" onClick={() => conferir(false)}>
+                Tentar de novo
+              </Botao>
+            ) : (
+              <Botao
+                papel="terminar"
+                disabled={!ativo || !prontaParaConferir(faixa, dia, valor)}
+                onClick={() => {
+                  ajudar(false)
+                  conferir(true)
+                  if (conferirOficina(faixa, dia, valor).certo)
+                    jogar((p) => ({ ...p, certas: p.certas.map((c, r) => c || r === rodada) }))
+                }}
+              >
+                Conferir
+              </Botao>
+            )}
+          </>
         )}
       </div>
-    </Moldura>
+    </Programa>
   )
 }

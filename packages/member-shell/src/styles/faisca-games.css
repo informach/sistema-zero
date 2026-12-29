@@ -6,13 +6,10 @@
 @import "./faisca-aula-financas.css";
 @import "./faisca-planos.css";
 @import "./faisca-decisoes.css";
-/* ============================================================
-   JOGOS DA FAÍSCA (15/12/2026): o movimento dos jogos `faisca_game` (biblioteca
-   Matemática · Faísca · Básico). Mora no member-shell porque dois hosts desenham o jogo:
-   o player da criança no kids e o "Testar" do admin. Importado pelo `globals.css` dos dois.
-   Em `@layer components`, para as utilitárias do Tailwind continuarem vencendo.
-   Quem pede menos movimento fica sem as animações (só a mudança de estado).
-   ============================================================ */
+/* Os jogos da Faísca: o movimento dos jogos `faisca_game`. Mora no member-shell porque dois hosts
+   desenham o jogo: o player da criança no Kids e o "Testar" do Admin. Importado pelo `globals.css`
+   dos dois. Em `@layer components`, para as utilitárias do Tailwind continuarem vencendo.
+   Quem pede menos movimento fica sem as animações (só a mudança de estado). */
 @layer components {
   .fg-stage {
     --fg-sombra: 0 5px 0 rgb(15 23 42 / 0.12);

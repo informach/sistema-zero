@@ -7237,6 +7237,11 @@ cor feita à mão. O pedido, a dica, a devolutiva e o Ouvir moram só no balão 
   rodada" é a do cartão. Na biblioteca da Faísca, os programas do computador não abrem a janela da estrela
   (`partida-do-jogo.tsx`): o que a criança fez continua à vista. `paraTreinarMais` leva ao fim da atividade as teclas que trocaram.
   Provas: `tests/digitacao-na-aula.test.ts`, com as sete faixas, o teclado de verdade e a queda da internet.
+- **Oficina de Ideias** (`simulador/oficina.tsx`, 29/12/2026): na aula e na biblioteca, `OficinaStage`
+  (`activity-library/games/faisca-game-stage.tsx`) põe o quadro inicial no estado e calcula o pedido, a dica e a resposta com as
+  funções do core, sem esperar o servidor para escrever a frase. O único Conferir é o da atividade. Do Construtor em diante há
+  Desfazer. Depois de acertar, "Fazer de novo" vira um treino local: a resposta que valeu continua gravada. `comMaisUma` guarda no
+  máximo 60 escolhas por rodada, para o registro não encher.
 - **Página solta**, com o CSS do Kids e sem servidor: `bun playground/computador.mjs` monta `.cache/computador/index.html`.
   `?m=<arquivo>&a=<chave>&r=<rodada>&n=<ações|tudo>&faixa=<faixa>` abre uma rodada; `?aula=computacao/aula-8&parte=3&feitos=1`, a aula.
 - `node playground/computador-jogar.mjs 1280x800` joga cada rodada com toques de verdade: conferir sem fazer nada, pela metade e

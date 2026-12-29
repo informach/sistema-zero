@@ -1,4 +1,4 @@
-import { type ReactNode, useId, useLayoutEffect, useRef, useState } from 'react'
+import { type ReactNode, useId } from 'react'
 
 const seq = (n: number, fn: (i: number) => ReactNode) => Array.from({ length: n }, (_, i) => fn(i))
 
@@ -178,7 +178,7 @@ function Parque({ rain, evening }: { rain: boolean; evening: boolean }) {
           <circle r="36" fill="#ffda43" stroke="#fff7a2" strokeWidth="5" />
         </g>
       )}
-      <g className="nuvens" opacity=".92">
+      <g opacity=".92">
         <use href={`#${id}nuvem`} x="18" y="100" />
         <use href={`#${id}nuvem`} transform="translate(571 143) scale(.6)" />
         <use href={`#${id}nuvem`} transform="translate(695 115) scale(.8)" />
@@ -253,7 +253,7 @@ function Parque({ rain, evening }: { rain: boolean; evening: boolean }) {
         </g>
       ))}
       {rain && (
-        <g className="chuva">
+        <g>
           {seq(59, (i) => (
             <path
               key={i}
@@ -296,13 +296,6 @@ function Copo() {
       <Fatia x={6} y={-9} r={0.58} />
       <path d="M19 21l4 33" stroke="white" opacity=".77" strokeWidth="6" strokeLinecap="round" />
     </g>
-  )
-}
-export function Drink() {
-  return (
-    <svg viewBox="-22 -62 108 146" aria-hidden width="38" height="46">
-      <Copo />
-    </svg>
   )
 }
 function Suco() {
@@ -371,6 +364,11 @@ function Suco() {
     </g>
   )
 }
+/** O pedaço da cena que aparece: a barraca de ponta a ponta. Os toques nas frutas usam as mesmas medidas. */
+export const VISTA = { x: 76, y: 8, w: 600, h: 470 }
+/** O meio de cada fruta no balcão. */
+export const FRUTA_NO_BALCAO: Record<string, number> = { maçã: 382, banana: 476, uva: 570 }
+
 export function Feira({
   faisca = false,
   price,
@@ -379,7 +377,6 @@ export function Feira({
   sold,
   order = [],
   limite,
-  adicionar,
 }: {
   faisca?: boolean
   price?: number
@@ -387,33 +384,16 @@ export function Feira({
   imagem: string
   sold?: number | null
   order?: readonly string[]
+  /** As moedas do pedido, no quadro da quitanda. */
   limite?: number
-  adicionar?: (t: string) => void
 }) {
   const id = useId()
-  const cena = useRef<SVGSVGElement>(null)
-  const [view, ajustar] = useState('0 0 740 496')
-  useLayoutEffect(() => {
-    if (!cena.current || typeof ResizeObserver === 'undefined') return
-    const observer = new ResizeObserver(([entry]) => {
-      if (!entry) return
-      const { width, height } = entry.contentRect
-      if (!width || !height) return
-      const ratio = width / height
-      const w = Math.max(626, ratio * 496),
-        h = w / ratio
-      ajustar([370 - w / 2, 248 - h / 2, w, h].join(' '))
-    })
-    observer.observe(cena.current)
-    return () => observer.disconnect()
-  }, [])
   const colors = faisca ? ['#ef5966', '#c43b4a'] : ['#17b590', '#087f73']
   return (
     <svg
-      ref={cena}
-      viewBox={view}
+      viewBox={`${VISTA.x} ${VISTA.y} ${VISTA.w} ${VISTA.h}`}
       preserveAspectRatio="xMidYMid meet"
-      className="feira"
+      className="kz-ofi-feira"
       role="img"
       aria-label={
         faisca ? 'Zappy na feira de frutas' : `Barraca do Zappy. Limonada a ${price} reais.`
@@ -452,14 +432,7 @@ export function Feira({
         <rect width="740" height="318" />
       </clipPath>
       <g clipPath={`url(#${id}atrasDaBanca)`}>
-        <image
-          href={imagem}
-          x={faisca ? 122 : 255}
-          y="133"
-          width="234"
-          height="242"
-          className="mascote"
-        />
+        <image href={imagem} x={faisca ? 122 : 255} y="133" width="234" height="242" />
       </g>
       <rect x="108" y="324" width="524" height="29" rx="7" fill="#9c4b29" />
       <rect x="104" y="315" width="532" height="30" rx="8" fill="#ec8b41" />
@@ -469,12 +442,7 @@ export function Feira({
       ) : (
         <g>
           {['maçã', 'banana', 'uva'].map((t, i) => (
-            <g
-              key={t}
-              onPointerUp={() => adicionar?.(t)}
-              className={adicionar ? 'pegar' : ''}
-              transform={`translate(${333 + i * 94} 239)`}
-            >
+            <g key={t} transform={`translate(${333 + i * 94} 239)`}>
               <Fruta size={98} tipo={t} />
             </g>
           ))}
@@ -510,15 +478,7 @@ export function Feira({
             strokeWidth="4"
           />
           <rect x="-126" y="-30" width="252" height="59" rx="13" fill="#fff6ce" />
-          <text
-            x="0"
-            y="14"
-            fontSize="43"
-            fill="#70381f"
-            textAnchor="middle"
-            fontFamily="Baloo 2"
-            fontWeight="800"
-          >
+          <text x="0" y="14" fontSize="43" fill="#70381f" textAnchor="middle" fontWeight="800">
             {faisca ? 'Feirinha' : 'Limonada'}
           </text>
           {[-118, 118].map((x) => (
@@ -532,7 +492,7 @@ export function Feira({
         <rect x="-102" y="-44" width="204" height="81" rx="7" fill="#164449" />
         {limite ? (
           <text textAnchor="middle" fontSize="34" fontWeight="800" fill="#fffce3" y="9">
-            {limite} moedas
+            {limite} {limite === 1 ? 'moeda' : 'moedas'}
           </text>
         ) : faisca ? (
           <g transform="translate(-79 -36)">
@@ -547,14 +507,7 @@ export function Feira({
           </g>
         ) : (
           <>
-            <text
-              y="14"
-              fill="#fffce3"
-              textAnchor="middle"
-              fontFamily="Baloo 2"
-              fontWeight="800"
-              fontSize="51"
-            >
+            <text y="14" fill="#fffce3" textAnchor="middle" fontWeight="800" fontSize="51">
               R$ {price}
             </text>
             {[-1, 1].map((k) => (
@@ -577,7 +530,7 @@ export function Feira({
         </g>
       )}
       {sold != null && (
-        <g className="placa">
+        <g>
           <rect
             x="226"
             y="17"
@@ -588,15 +541,7 @@ export function Feira({
             stroke="#ffdc78"
             strokeWidth="7"
           />
-          <text
-            x="370"
-            y="74"
-            fill="white"
-            textAnchor="middle"
-            fontFamily="Baloo 2"
-            fontWeight="800"
-            fontSize="37"
-          >
+          <text x="370" y="74" fill="white" textAnchor="middle" fontWeight="800" fontSize="37">
             {sold} {sold === 1 ? 'venda' : 'vendas'}
           </text>
         </g>

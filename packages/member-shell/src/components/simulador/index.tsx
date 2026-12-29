@@ -38,7 +38,7 @@ import { Laboratorio } from './laboratorios'
 import { chaveLivre, exemploLivre, naMesa, type Paineis, restaurar } from './livre'
 import { DentroDoBloco } from './na-aula'
 import { Navegador } from './navegador'
-import { Oficina } from './oficina'
+import { Oficina, RodadaDaOficinaNoJogo } from './oficina'
 import { PerguntasDaMissao } from './perguntas'
 import { Planilha } from './planilha'
 import {
@@ -102,64 +102,8 @@ export default function MesaVirtual(props: Props) {
   const c = props.config
   const direta = praticaDireta(c)
   if (direta === 'Digitação') return <RodadaDaDigitacao key={c.id} {...props} />
-  if (direta) return <AtividadeDireta key={c.id} {...props} app={direta} />
+  if (direta) return <RodadaDaOficinaNoJogo key={c.id} {...props} />
   return <Mesa {...props} />
-}
-
-function AtividadeDireta({
-  config: c,
-  play,
-  onPlay,
-  onSay,
-  disabled,
-  app,
-}: Props & { app: typeof OFICINA }) {
-  const naAula = useContext(DentroDoBloco) !== null
-  const [saiu, sair] = useState(false)
-  const s = useMemo(() => reproduzir(c, play.steps), [c, play.steps])
-  const feita = s?.values.oficina === 'sim'
-  return (
-    <div data-band={c.band} className={naAula && !feita ? 'kz-pratica-embutida' : undefined}>
-      {s && !disabled && !saiu && !feita ? (
-        <Oficina
-          direta={naAula ? 'aula' : true}
-          c={c}
-          s={s}
-          faixa={c.band}
-          programa={programaDe(c.band, app)}
-          janela={{ emUso: true, onFechar: () => sair(true) }}
-          act={(chave, valor) => {
-            const acao: Command = [chave, String(valor)]
-            const erro = executar(c, structuredClone(s), acao)
-            if (erro) {
-              onSay(erro, 'quase')
-              return false
-            }
-            onPlay({ ...play, steps: [acao] })
-            return true
-          }}
-        />
-      ) : (
-        <>
-          <p className="kz-texto">
-            {app}
-            {feita ? ' · Rodada concluída!' : ''}
-          </p>
-          {!disabled && !feita && (
-            <Botao
-              papel="seguir"
-              onClick={() => {
-                if (!s) onPlay({ ...play, steps: [] })
-                sair(false)
-              }}
-            >
-              Abrir prática
-            </Botao>
-          )}
-        </>
-      )}
-    </div>
-  )
 }
 
 function Mesa({
@@ -189,7 +133,6 @@ function Mesa({
       return disabled || play.steps.some(([acao]) => acao === 'oficina') ? [] : [OFICINA]
     }
     if (c.apps.length !== 1) return []
-    if (disabled && c.apps[0] === OFICINA) return []
     return c.apps
   }
   const [abertos, setAbertos] = useState<AppDoComputador[]>(iniciarAberto)
