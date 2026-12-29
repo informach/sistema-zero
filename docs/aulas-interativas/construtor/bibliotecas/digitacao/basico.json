@@ -1,0 +1,1070 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.digitacao",
+  "key": "digitacao-construtor-basico",
+  "contentVersion": 2,
+  "library": {
+    "slug": "digitacao-construtor-basico",
+    "title": "Digitação · Construtor · Básico",
+    "description": "Escreva os nomes das plantas e os lugares da horta.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Sementes e teclas",
+      "invitation": "Escreva os nomes das plantas e os lugares da horta.",
+      "label": "Digitação · 1 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.digitacao",
+      "key": "ct.digitacao.1.1",
+      "contentVersion": 2,
+      "content": {
+        "title": "Mãos na base",
+        "description": "Alternar as mãos a partir das teclas F e J.",
+        "objectives": [
+          {
+            "key": "digitar",
+            "observableResult": "Alternar as mãos a partir das teclas F e J.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Digitar a sequência 1 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Digitar a sequência 2 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Digitar a sequência 3 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF15LP08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Apoie os indicadores nas marquinhas de F e J. Mova um dedo por vez e volte à base."
+        ],
+        "professionalGuidance": [
+          "Observe a ordem dos toques nas três rodadas. Apoie os indicadores nas marquinhas de F e J. Mova um dedo por vez e volte à base.",
+          "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
+        ],
+        "variants": [
+          {
+            "key": "digitar",
+            "title": "Praticar no teclado",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Digitar cada sequência, conferir e corrigir quando necessário.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": [
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Apoie os indicadores nas marquinhas de F e J. Mova um dedo por vez e volte à base."
+            ],
+            "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Mãos na base",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Apoie os indicadores nas marquinhas de F e J. Mova um dedo por vez e volte à base."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-ct-b-1-1-1",
+                      "band": "construtor",
+                      "title": "Mãos na base",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Apoie os indicadores nas marquinhas de F e J. Mova um dedo por vez e volte à base.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Volte à base",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Apoie os indicadores nas marquinhas de F e J. Mova um dedo por vez e volte à base.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 1,
+                        "round": 1,
+                        "phrase": "lima"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-ct-b-1-1-1",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "lima"]],
+                      "explanation": "Você digitou “lima” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "ct.digitacao.1.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.digitacao.1.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Mãos na base",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Apoie os indicadores nas marquinhas de F e J. Mova um dedo por vez e volte à base."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-ct-b-1-1-2",
+                      "band": "construtor",
+                      "title": "Mãos na base",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Apoie os indicadores nas marquinhas de F e J. Mova um dedo por vez e volte à base.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Volte à base",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Apoie os indicadores nas marquinhas de F e J. Mova um dedo por vez e volte à base.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 1,
+                        "round": 2,
+                        "phrase": "salsa"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-ct-b-1-1-2",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "salsa"]],
+                      "explanation": "Você digitou “salsa” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "ct.digitacao.1.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.digitacao.1.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Mãos na base",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Apoie os indicadores nas marquinhas de F e J. Mova um dedo por vez e volte à base."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-ct-b-1-1-3",
+                      "band": "construtor",
+                      "title": "Mãos na base",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Apoie os indicadores nas marquinhas de F e J. Mova um dedo por vez e volte à base.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Volte à base",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Apoie os indicadores nas marquinhas de F e J. Mova um dedo por vez e volte à base.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 1,
+                        "round": 3,
+                        "phrase": "salada"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-ct-b-1-1-3",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "salada"]],
+                      "explanation": "Você digitou “salada” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "ct.digitacao.1.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.digitacao.1.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 3,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Mãos na base",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com indicação visual e correção por tecla. Alternar as mãos a partir das teclas F e J.",
+              "objective": "Alternar as mãos a partir das teclas F e J.",
+              "prerequisites": ["Pode começar com as indicações do teclado."],
+              "supports": [
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Apoie os indicadores nas marquinhas de F e J. Mova um dedo por vez e volte à base."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "digitacao",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.digitacao",
+          "sourceKey": "ct.digitacao.1.1",
+          "skillKeys": ["pc-codigos-maquinas"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["digitacao-construtor"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 3,
+            "to": 5
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.digitacao",
+      "key": "ct.digitacao.1.2",
+      "contentVersion": 2,
+      "content": {
+        "title": "Folha por folha",
+        "description": "Alcançar as três fileiras de letras.",
+        "objectives": [
+          {
+            "key": "digitar",
+            "observableResult": "Alcançar as três fileiras de letras.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Digitar a sequência 1 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Digitar a sequência 2 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Digitar a sequência 3 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF15LP08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Suba para buscar o T e desça para o M. Mantenha os punhos relaxados."
+        ],
+        "professionalGuidance": [
+          "Observe a ordem dos toques nas três rodadas. Suba para buscar o T e desça para o M. Mantenha os punhos relaxados.",
+          "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
+        ],
+        "variants": [
+          {
+            "key": "digitar",
+            "title": "Praticar no teclado",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Digitar cada sequência, conferir e corrigir quando necessário.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": [
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Suba para buscar o T e desça para o M. Mantenha os punhos relaxados."
+            ],
+            "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Folha por folha",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Suba para buscar o T e desça para o M. Mantenha os punhos relaxados."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-ct-b-1-2-1",
+                      "band": "construtor",
+                      "title": "Folha por folha",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Suba para buscar o T e desça para o M. Mantenha os punhos relaxados.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Relaxe os punhos",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Suba para buscar o T e desça para o M. Mantenha os punhos relaxados.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 1,
+                        "round": 1,
+                        "phrase": "milho"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-ct-b-1-2-1",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "milho"]],
+                      "explanation": "Você digitou “milho” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "ct.digitacao.1.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.digitacao.1.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Folha por folha",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Suba para buscar o T e desça para o M. Mantenha os punhos relaxados."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-ct-b-1-2-2",
+                      "band": "construtor",
+                      "title": "Folha por folha",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Suba para buscar o T e desça para o M. Mantenha os punhos relaxados.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Relaxe os punhos",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Suba para buscar o T e desça para o M. Mantenha os punhos relaxados.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 1,
+                        "round": 2,
+                        "phrase": "pepino"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-ct-b-1-2-2",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "pepino"]],
+                      "explanation": "Você digitou “pepino” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "ct.digitacao.1.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.digitacao.1.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Folha por folha",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Suba para buscar o T e desça para o M. Mantenha os punhos relaxados."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-ct-b-1-2-3",
+                      "band": "construtor",
+                      "title": "Folha por folha",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Suba para buscar o T e desça para o M. Mantenha os punhos relaxados.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Relaxe os punhos",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Suba para buscar o T e desça para o M. Mantenha os punhos relaxados.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 1,
+                        "round": 3,
+                        "phrase": "batata"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-ct-b-1-2-3",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "batata"]],
+                      "explanation": "Você digitou “batata” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "ct.digitacao.1.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.digitacao.1.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 3,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Folha por folha",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com indicação visual e correção por tecla. Alcançar as três fileiras de letras.",
+              "objective": "Alcançar as três fileiras de letras.",
+              "prerequisites": ["Pode começar com as indicações do teclado."],
+              "supports": [
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Suba para buscar o T e desça para o M. Mantenha os punhos relaxados."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "digitacao",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.digitacao",
+          "sourceKey": "ct.digitacao.1.2",
+          "skillKeys": ["pc-codigos-maquinas"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["digitacao-construtor"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 3,
+            "to": 5
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.digitacao",
+      "key": "ct.digitacao.1.3",
+      "contentVersion": 2,
+      "content": {
+        "title": "Canteiros separados",
+        "description": "Usar o polegar para criar um espaço entre palavras.",
+        "objectives": [
+          {
+            "key": "digitar",
+            "observableResult": "Usar o polegar para criar um espaço entre palavras.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Digitar a sequência 1 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Digitar a sequência 2 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Digitar a sequência 3 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF15LP08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço."
+        ],
+        "professionalGuidance": [
+          "Observe a ordem dos toques nas três rodadas. Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço.",
+          "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
+        ],
+        "variants": [
+          {
+            "key": "digitar",
+            "title": "Praticar no teclado",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Digitar cada sequência, conferir e corrigir quando necessário.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": [
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço."
+            ],
+            "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Canteiros separados",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-ct-b-1-3-1",
+                      "band": "construtor",
+                      "title": "Canteiros separados",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Espaço entre palavras",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 1,
+                        "round": 1,
+                        "phrase": "minha horta"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-ct-b-1-3-1",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "minha horta"]],
+                      "explanation": "Você digitou “minha horta” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "ct.digitacao.1.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.digitacao.1.3:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Canteiros separados",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-ct-b-1-3-2",
+                      "band": "construtor",
+                      "title": "Canteiros separados",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Espaço entre palavras",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 1,
+                        "round": 2,
+                        "phrase": "pote de barro"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-ct-b-1-3-2",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "pote de barro"]],
+                      "explanation": "Você digitou “pote de barro” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "ct.digitacao.1.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.digitacao.1.3:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Canteiros separados",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-ct-b-1-3-3",
+                      "band": "construtor",
+                      "title": "Canteiros separados",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Espaço entre palavras",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 1,
+                        "round": 3,
+                        "phrase": "rega de tarde"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-ct-b-1-3-3",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "rega de tarde"]],
+                      "explanation": "Você digitou “rega de tarde” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "ct.digitacao.1.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.digitacao.1.3:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 3,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Canteiros separados",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com indicação visual e correção por tecla. Usar o polegar para criar um espaço entre palavras.",
+              "objective": "Usar o polegar para criar um espaço entre palavras.",
+              "prerequisites": ["Pode começar com as indicações do teclado."],
+              "supports": [
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "digitacao",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.digitacao",
+          "sourceKey": "ct.digitacao.1.3",
+          "skillKeys": ["pc-codigos-maquinas"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["digitacao-construtor"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 3,
+            "to": 5
+          }
+        }
+      }
+    }
+  ]
+}

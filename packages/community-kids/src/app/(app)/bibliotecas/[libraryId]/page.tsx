@@ -25,7 +25,7 @@ export default async function BibliotecaPage({
   // O "Treinar: jogo NN" do simulado abre o mapa direto no jogo.
   const jogo = jogoPedido((await searchParams)?.jogo)
   if (!UUID.test(libraryId)) notFound()
-  const primeiraLeitura = await mapaInicial(session, libraryId)
+  const primeiraLeitura = await mapaInicial(session, libraryId, true)
   if (!primeiraLeitura)
     return (
       <LibraryActivities

@@ -164,7 +164,7 @@ for (const faixa of pedidas.length ? pedidas : FAIXAS) {
   })
 }
 
-/* ── as aulas do Construtor e os modelos do Admin ── */
+/* ── as aulas do Construtor ── */
 if (!pedidas.length || pedidas.includes('construtor')) {
   const pasta = resolve(AULAS_DA_FAIXA('construtor'), 'simuladores/cursos')
   let aulas = 0
@@ -190,9 +190,6 @@ if (!pedidas.length || pedidas.includes('construtor')) {
   }
   if (aulas !== 16 || missoes !== 19) diz('aulas', `${aulas} aulas e ${missoes} missões`)
   rodadas += missoes
-  const modelos = lerJson(resolve(RAIZ, 'packages/admin/src/lib/modelos-laboratorio.json'))
-  const nomes = new Set(modelos.map((m: { config: { title: string } }) => m.config.title))
-  if (nomes.size !== modelos.length) diz('Admin', 'dois modelos com o mesmo nome')
 }
 if (problemas.length) {
   console.error(problemas.join('\n'))

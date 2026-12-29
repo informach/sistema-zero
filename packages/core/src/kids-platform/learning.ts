@@ -70,7 +70,7 @@ const GUIDANCE: Record<
     steps: [
       'Escolha o que quer desenvolver e os fundamentos que precisa retomar.',
       'Planeje uma versão possível com os recursos disponíveis.',
-      'Teste, revise e registre o próximo passo. Os exemplos e o apoio continuam disponíveis.',
+      'Teste, revise e registre o próximo passo.',
     ],
     visible: 8,
     view: 'list',

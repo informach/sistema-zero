@@ -1,0 +1,221 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-construtor",
+  "lessonSlug": "digitacao-construtor-aula-2",
+  "title": "Folha por folha",
+  "blocks": [
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Suba para buscar o T e desça para o M. Mantenha os punhos relaxados. Comece com “tomate”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Suba para buscar o T e desça para o M. Mantenha os punhos relaxados.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": ["Suba para buscar o T e desça para o M. Mantenha os punhos relaxados."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-ct-a-2-1",
+                  "band": "construtor",
+                  "title": "Folha por folha",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Suba para buscar o T e desça para o M. Mantenha os punhos relaxados.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Relaxe os punhos",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Suba para buscar o T e desça para o M. Mantenha os punhos relaxados.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 1,
+                    "round": 1,
+                    "phrase": "tomate"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-ct-a-2-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "tomate"]],
+                  "explanation": "Você digitou “tomate” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Suba para buscar o T e desça para o M. Mantenha os punhos relaxados.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": ["Suba para buscar o T e desça para o M. Mantenha os punhos relaxados."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-ct-a-2-2",
+                  "band": "construtor",
+                  "title": "Folha por folha",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Suba para buscar o T e desça para o M. Mantenha os punhos relaxados.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Relaxe os punhos",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Suba para buscar o T e desça para o M. Mantenha os punhos relaxados.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 1,
+                    "round": 2,
+                    "phrase": "menta"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-ct-a-2-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "menta"]],
+                  "explanation": "Você digitou “menta” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Suba para buscar o T e desça para o M. Mantenha os punhos relaxados.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": ["Suba para buscar o T e desça para o M. Mantenha os punhos relaxados."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-ct-a-2-3",
+                  "band": "construtor",
+                  "title": "Folha por folha",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Suba para buscar o T e desça para o M. Mantenha os punhos relaxados.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Relaxe os punhos",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Suba para buscar o T e desça para o M. Mantenha os punhos relaxados.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 1,
+                    "round": 3,
+                    "phrase": "broto"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-ct-a-2-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "broto"]],
+                  "explanation": "Você digitou “broto” na ordem certa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Alcançar as três fileiras de letras.",
+      "intent": "application",
+      "blockKeys": ["orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

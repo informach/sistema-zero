@@ -1,0 +1,227 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-explorador",
+  "lessonSlug": "digitacao-explorador-aula-3",
+  "title": "Perto do espaço",
+  "blocks": [
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Procure B, V e M perto da barra comprida. Dê um toque leve em cada letra. Comece com “bola”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Procure B, V e M perto da barra comprida. Dê um toque leve em cada letra.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Procure B, V e M perto da barra comprida. Dê um toque leve em cada letra."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-ex-a-3-1",
+                  "band": "explorador",
+                  "title": "Perto do espaço",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Procure B, V e M perto da barra comprida. Dê um toque leve em cada letra.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Desça uma fileira",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Procure B, V e M perto da barra comprida. Dê um toque leve em cada letra.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 1,
+                    "round": 1,
+                    "phrase": "bola"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-ex-a-3-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "bola"]],
+                  "explanation": "Você digitou “bola” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Procure B, V e M perto da barra comprida. Dê um toque leve em cada letra.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Procure B, V e M perto da barra comprida. Dê um toque leve em cada letra."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-ex-a-3-2",
+                  "band": "explorador",
+                  "title": "Perto do espaço",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Procure B, V e M perto da barra comprida. Dê um toque leve em cada letra.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Desça uma fileira",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Procure B, V e M perto da barra comprida. Dê um toque leve em cada letra.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 1,
+                    "round": 2,
+                    "phrase": "vela"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-ex-a-3-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "vela"]],
+                  "explanation": "Você digitou “vela” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Procure B, V e M perto da barra comprida. Dê um toque leve em cada letra.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Procure B, V e M perto da barra comprida. Dê um toque leve em cada letra."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-ex-a-3-3",
+                  "band": "explorador",
+                  "title": "Perto do espaço",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Procure B, V e M perto da barra comprida. Dê um toque leve em cada letra.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Desça uma fileira",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Procure B, V e M perto da barra comprida. Dê um toque leve em cada letra.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 1,
+                    "round": 3,
+                    "phrase": "mala"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-ex-a-3-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "mala"]],
+                  "explanation": "Você digitou “mala” na ordem certa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Usar as letras da fileira de baixo.",
+      "intent": "application",
+      "blockKeys": ["orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

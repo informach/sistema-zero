@@ -1,0 +1,227 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-inventor",
+  "lessonSlug": "digitacao-inventor-aula-6",
+  "title": "Dados com unidade",
+  "blocks": [
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade. Comece com “5 V”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-iv-a-6-1",
+                  "band": "inventor",
+                  "title": "Dados com unidade",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Separe a unidade",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 1,
+                    "phrase": "5 V"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-iv-a-6-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "5 V"]],
+                  "explanation": "Você digitou “5 V” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-iv-a-6-2",
+                  "band": "inventor",
+                  "title": "Dados com unidade",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Separe a unidade",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 2,
+                    "phrase": "2,5 m"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-iv-a-6-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "2,5 m"]],
+                  "explanation": "Você digitou “2,5 m” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-iv-a-6-3",
+                  "band": "inventor",
+                  "title": "Dados com unidade",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Separe a unidade",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 3,
+                    "phrase": "Volume de 50 mL"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-iv-a-6-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "Volume de 50 mL"]],
+                  "explanation": "Você digitou “Volume de 50 mL” na ordem certa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Copiar medidas respeitando vírgula, unidade e caixa.",
+      "intent": "application",
+      "blockKeys": ["orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

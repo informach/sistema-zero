@@ -50,6 +50,8 @@ class Conexao:
         self._fechada = False
         self.vaga = None
         self.endereco_da_sala = None
+        # Só nos ensaios (`jogar_em_rede.py --registro`): o hash de cada estado que chegou.
+        self.registro = None
         self._mudou = threading.Condition(self._trava)
 
     # ------------------------------------------------------------- entrada
@@ -98,6 +100,8 @@ class Conexao:
                 break
             with self._trava:
                 if tipo == 'mp.snapshot':
+                    if self.registro is not None:
+                        self._registrar(dados)
                     if len(self._fila) >= LIMITE_DA_FILA:
                         self._fim = ('atraso', 'Este computador ficou atrasado demais na partida.')
                         self._mudou.notify_all()
@@ -125,6 +129,14 @@ class Conexao:
                 self._mudou.notify_all()
                 return
         self._voltar()
+
+    def _registrar(self, estado):
+        from .registro import hash_publico
+        try:
+            publico = estado['publicState']
+            self.registro.escrever(vaga=self.vaga, tick=publico['tick'], hash=hash_publico(publico))
+        except (KeyError, TypeError, ValueError) as erro:
+            self.registro.escrever(vaga=self.vaga, erro=repr(erro))
 
     def _voltar(self):
         """A conexão caiu: tenta voltar com a mesma chave enquanto a sala guarda o lugar."""

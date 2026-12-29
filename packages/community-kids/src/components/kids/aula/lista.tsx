@@ -139,7 +139,7 @@ export function ListaDeAulas({
   }
   return (
     <div className="kz-lista-de-aulas">
-      <div className="kz-lista-de-aulas__alto">
+      <div className="kz-linha kz-lista-de-aulas__alto">
         <h2 className="kz-secao min-w-0 flex-1">{curso.title}</h2>
         {jovem ? null : (
           <ZappyOuvirButton

@@ -96,7 +96,7 @@ As chaves são as de `fatos`, em `packages/core/src/activity-games/explorador/si
 
 Não existe chave para "abriu o programa": o passo se prova pelo que a pessoa fez nele.
 
-Quando a missão pede um texto por partes (`escrever.lines`), abrir outro texto não troca o que a pessoa está escrevendo: ele aparece em uma ficha ao lado, só para ler. Os botões de citar fonte só aparecem quando algum passo pede (`citar`, `fontes` ou `independentes`).
+Quando a missão pede um texto por partes (`escrever.lines`), abrir outro texto não troca o que a pessoa está escrevendo: ele aparece em uma ficha ao lado, só para ler. O texto (`body`) de uma tabela aparece na Planilha, com cada frase numa linha, e o de um som aparece embaixo do nome. Cada programa lembra o arquivo que abriu: a pessoa compara um texto com uma tabela sem perder nenhum dos dois. Os botões de citar fonte só aparecem quando algum passo pede (`citar`, `fontes` ou `independentes`).
 
 No `carrinhos`, a porcentagem conta sempre sobre a primeira linha. Para um desconto em cima do outro, escreva o segundo em reais.
 
@@ -121,3 +121,9 @@ No `carrinhos`, a porcentagem conta sempre sobre a primeira linha. Para um desco
 Cada parada vira uma atividade com o título `Laboratório <número> · <nome>`. O número é o lugar dela na ilha: o acervo chega sem ordem, e o mapa arruma as três por ele. A criança só lê o nome. Mudou o texto ou a regra de uma missão já publicada? Suba `VERSAO_DO_CONTEUDO` em [bibliotecas.ts](bibliotecas.ts).
 
 O conteúdo mora no banco. Depois de gerar, siga `docs/operations/publicar-bibliotecas.md`. Confira a prévia de cada missão alterada. O Admin compara o conteúdo mesmo com a mesma versão. Preserve a chave para manter o progresso e publique apenas as revisões esperadas.
+
+## As missões no Admin
+
+O gerador grava também o catálogo que a professora usa para montar a aula: `packages/admin/src/lib/missoes-do-computador/<faixa>.json`, com as missões das bibliotecas e as das aulas do Construtor. Não edite esses arquivos à mão.
+
+No editor da aula, "Ver missões" abre a página **Missões do computador**: escolher por faixa, matéria e programa, testar na tela da criança, conferir as regras e copiar a missão. As regras e o caminho do exemplo aparecem em frases, montadas por `em-palavras.ts`. Chave nova em `confere`, ação nova em `faz` ou programa novo precisa ganhar a frase ali: `packages/admin/tests/missoes-do-computador.test.ts` lê todas as missões e reprova a que ficar sem frase, repetida ou sem exemplo que cumpra as regras.

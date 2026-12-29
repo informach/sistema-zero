@@ -1,0 +1,1061 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.digitacao",
+  "key": "digitacao-realizador-avancado",
+  "contentVersion": 2,
+  "library": {
+    "slug": "digitacao-realizador-avancado",
+    "title": "Digitação · Realizador · Avançado",
+    "description": "Digite mensagens profissionais curtas e confira cada detalhe.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Respostas ao cliente",
+      "invitation": "Digite mensagens profissionais curtas e confira cada detalhe.",
+      "label": "Digitação · 3 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.digitacao",
+      "key": "rl.digitacao.3.1",
+      "contentVersion": 2,
+      "content": {
+        "title": "Abertura da mensagem",
+        "description": "Usar vírgula e pontuação no cumprimento.",
+        "objectives": [
+          {
+            "key": "digitar",
+            "observableResult": "Usar vírgula e pontuação no cumprimento.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Digitar a sequência 1 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Digitar a sequência 2 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Digitar a sequência 3 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13LP18",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/BNCC_EM/BNCC_EM_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final."
+        ],
+        "professionalGuidance": [
+          "Observe a ordem dos toques nas três rodadas. Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final.",
+          "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
+        ],
+        "variants": [
+          {
+            "key": "digitar",
+            "title": "Praticar no teclado",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Digitar cada sequência, conferir e corrigir quando necessário.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final."
+            ],
+            "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Abertura da mensagem",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-rl-b-3-1-1",
+                      "band": "realizador",
+                      "title": "Abertura da mensagem",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Vírgula antes do nome",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 1,
+                        "phrase": "Olá, Caio!"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-rl-b-3-1-1",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "Olá, Caio!"]],
+                      "explanation": "Você digitou “Olá, Caio!” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "rl.digitacao.3.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.digitacao.3.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Abertura da mensagem",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-rl-b-3-1-2",
+                      "band": "realizador",
+                      "title": "Abertura da mensagem",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Vírgula antes do nome",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 2,
+                        "phrase": "Bom dia, Célia."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-rl-b-3-1-2",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "Bom dia, Célia."]],
+                      "explanation": "Você digitou “Bom dia, Célia.” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "rl.digitacao.3.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.digitacao.3.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Abertura da mensagem",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-rl-b-3-1-3",
+                      "band": "realizador",
+                      "title": "Abertura da mensagem",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Vírgula antes do nome",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 3,
+                        "phrase": "Boa noite, Luís."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-rl-b-3-1-3",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "Boa noite, Luís."]],
+                      "explanation": "Você digitou “Boa noite, Luís.” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "rl.digitacao.3.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.digitacao.3.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Abertura da mensagem",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com indicação visual e correção por tecla. Usar vírgula e pontuação no cumprimento.",
+              "objective": "Usar vírgula e pontuação no cumprimento.",
+              "prerequisites": ["Ter praticado o nível Intermediário."],
+              "supports": [
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "digitacao",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.digitacao",
+          "sourceKey": "rl.digitacao.3.1",
+          "skillKeys": ["pc-codigos-maquinas"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["digitacao-realizador"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.digitacao",
+      "key": "rl.digitacao.3.2",
+      "contentVersion": 2,
+      "content": {
+        "title": "Canal de contato",
+        "description": "Transcrever endereços fictícios com arroba e ponto.",
+        "objectives": [
+          {
+            "key": "digitar",
+            "observableResult": "Transcrever endereços fictícios com arroba e ponto.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Digitar a sequência 1 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Digitar a sequência 2 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Digitar a sequência 3 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13LP18",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/BNCC_EM/BNCC_EM_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal."
+        ],
+        "professionalGuidance": [
+          "Observe a ordem dos toques nas três rodadas. Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
+          "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
+        ],
+        "variants": [
+          {
+            "key": "digitar",
+            "title": "Praticar no teclado",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Digitar cada sequência, conferir e corrigir quando necessário.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal."
+            ],
+            "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Canal de contato",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-rl-b-3-2-1",
+                      "band": "realizador",
+                      "title": "Canal de contato",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Digite sem espaços",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 1,
+                        "phrase": "apoio@loja.test"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-rl-b-3-2-1",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "apoio@loja.test"]],
+                      "explanation": "Você digitou “apoio@loja.test” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "rl.digitacao.3.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.digitacao.3.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Canal de contato",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-rl-b-3-2-2",
+                      "band": "realizador",
+                      "title": "Canal de contato",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Digite sem espaços",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 2,
+                        "phrase": "caixa@loja.test"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-rl-b-3-2-2",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "caixa@loja.test"]],
+                      "explanation": "Você digitou “caixa@loja.test” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "rl.digitacao.3.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.digitacao.3.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Canal de contato",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-rl-b-3-2-3",
+                      "band": "realizador",
+                      "title": "Canal de contato",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Digite sem espaços",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 3,
+                        "phrase": "vendas@site.test"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-rl-b-3-2-3",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "vendas@site.test"]],
+                      "explanation": "Você digitou “vendas@site.test” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "rl.digitacao.3.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.digitacao.3.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Canal de contato",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com indicação visual e correção por tecla. Transcrever endereços fictícios com arroba e ponto.",
+              "objective": "Transcrever endereços fictícios com arroba e ponto.",
+              "prerequisites": ["Ter praticado o nível Intermediário."],
+              "supports": [
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "digitacao",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.digitacao",
+          "sourceKey": "rl.digitacao.3.2",
+          "skillKeys": ["pc-codigos-maquinas"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["digitacao-realizador"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.digitacao",
+      "key": "rl.digitacao.3.3",
+      "contentVersion": 2,
+      "content": {
+        "title": "Confirmação escrita",
+        "description": "Distinguir perguntas e confirmações ao concluir uma mensagem.",
+        "objectives": [
+          {
+            "key": "digitar",
+            "observableResult": "Distinguir perguntas e confirmações ao concluir uma mensagem.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Digitar a sequência 1 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Digitar a sequência 2 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Digitar a sequência 3 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13LP18",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/BNCC_EM/BNCC_EM_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado."
+        ],
+        "professionalGuidance": [
+          "Observe a ordem dos toques nas três rodadas. Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
+          "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
+        ],
+        "variants": [
+          {
+            "key": "digitar",
+            "title": "Praticar no teclado",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Digitar cada sequência, conferir e corrigir quando necessário.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado."
+            ],
+            "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Confirmação escrita",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-rl-b-3-3-1",
+                      "band": "realizador",
+                      "title": "Confirmação escrita",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Confira o sinal final",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 1,
+                        "phrase": "Está de acordo?"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-rl-b-3-3-1",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "Está de acordo?"]],
+                      "explanation": "Você digitou “Está de acordo?” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "rl.digitacao.3.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.digitacao.3.3:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Confirmação escrita",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-rl-b-3-3-2",
+                      "band": "realizador",
+                      "title": "Confirmação escrita",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Confira o sinal final",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 2,
+                        "phrase": "Pedido recebido."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-rl-b-3-3-2",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "Pedido recebido."]],
+                      "explanation": "Você digitou “Pedido recebido.” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "rl.digitacao.3.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.digitacao.3.3:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Confirmação escrita",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "hints": [
+                      "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-rl-b-3-3-3",
+                      "band": "realizador",
+                      "title": "Confirmação escrita",
+                      "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "help": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Confira o sinal final",
+                          "app": "Digitação",
+                          "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "tip": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 3,
+                        "round": 3,
+                        "phrase": "Até logo, João!"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-rl-b-3-3-3",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "Até logo, João!"]],
+                      "explanation": "Você digitou “Até logo, João!” na ordem certa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "rl.digitacao.3.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.digitacao.3.3:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Confirmação escrita",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com indicação visual e correção por tecla. Distinguir perguntas e confirmações ao concluir uma mensagem.",
+              "objective": "Distinguir perguntas e confirmações ao concluir uma mensagem.",
+              "prerequisites": ["Ter praticado o nível Intermediário."],
+              "supports": [
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "digitacao",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.digitacao",
+          "sourceKey": "rl.digitacao.3.3",
+          "skillKeys": ["pc-codigos-maquinas"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["digitacao-realizador"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 12
+          }
+        }
+      }
+    }
+  ]
+}

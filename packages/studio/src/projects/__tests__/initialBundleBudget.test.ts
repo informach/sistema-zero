@@ -79,7 +79,7 @@ test('a lista inicial não pré-carrega o editor nem os catálogos pesados', asy
     configFile: join(import.meta.dir, '../../../playground/vite.config.ts'),
     mode: 'production',
     logLevel: 'silent',
-    build: { write: false },
+    build: { write: false, reportCompressedSize: false },
   }).finally(() => {
     if (previousNodeEnv === undefined) delete process.env.NODE_ENV
     else process.env.NODE_ENV = previousNodeEnv
@@ -193,10 +193,19 @@ test('a lista inicial não pré-carrega o editor nem os catálogos pesados', asy
     (total, fileName) => total + Buffer.byteLength(chunkByFile.get(fileName)?.code ?? ''),
     0,
   )
-  const routeGzipBytes = [...routeFiles].reduce(
-    (total, fileName) => total + gzipSync(chunkByFile.get(fileName)?.code ?? '').byteLength,
-    0,
-  )
+  // A rota e os três modos dividem arquivos. Contar em cada orçamento,
+  // mas comprimir cada arquivo uma única vez neste build.
+  const gzipByFile = new Map<string, number>()
+  const gzipBytes = (fileName: string) => {
+    const cached = gzipByFile.get(fileName)
+    if (cached !== undefined) return cached
+    const chunk = chunkByFile.get(fileName)
+    if (!chunk) throw new Error(`Arquivo ausente do build: ${fileName}`)
+    const bytes = gzipSync(chunk.code).byteLength
+    gzipByFile.set(fileName, bytes)
+    return bytes
+  }
+  const routeGzipBytes = [...routeFiles].reduce((total, fileName) => total + gzipBytes(fileName), 0)
 
   const transitiveFiles = (entryFile: string): Set<string> => {
     const files = new Set<string>()
@@ -235,10 +244,7 @@ test('a lista inicial não pré-carrega o editor nem os catálogos pesados', asy
       (total, fileName) => total + Buffer.byteLength(chunkByFile.get(fileName)?.code ?? ''),
       0,
     )
-    const gzip = [...files].reduce(
-      (total, fileName) => total + gzipSync(chunkByFile.get(fileName)?.code ?? '').byteLength,
-      0,
-    )
+    const gzip = [...files].reduce((total, fileName) => total + gzipBytes(fileName), 0)
     modeMeasurements.push({ modeName, budget, files: [...files], raw, gzip })
   }
   // O catálogo de malhas cresce a cada curso. Nem o índice nem os modelos devem
@@ -300,8 +306,7 @@ test('a lista inicial não pré-carrega o editor nem os catálogos pesados', asy
     expect(raw, evidence).toBeLessThanOrEqual(budget.raw)
     expect(gzip, evidence).toBeLessThanOrEqual(budget.gzip)
   }
-  // This builds every lazy editor/catalog chunk to inspect the dependency graph.
-  // After the Python gallery expansion it took 23.75 s in a loaded Windows run
-  // (15.56 s serial). Bound the build tool separately from the unchanged byte/
-  // gzip/file budgets above; this is not an execution or UI-latency allowance.
-}, 60_000)
+  // O Vite monta inclusive os editores carregados sob demanda. Em 28/12 o
+  // build completo levou 79 s localmente e ultrapassou 60 s no CI. O tempo
+  // da ferramenta é separado dos tetos de bytes, gzip e arquivos acima.
+}, 150_000)

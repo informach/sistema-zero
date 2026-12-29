@@ -1,0 +1,227 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-explorador",
+  "lessonSlug": "digitacao-explorador-aula-4",
+  "title": "A barra comprida",
+  "blocks": [
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Quando aparecer o sinal de espaço, toque na barra comprida com o polegar. Comece com “o pato”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Quando aparecer o sinal de espaço, toque na barra comprida com o polegar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Quando aparecer o sinal de espaço, toque na barra comprida com o polegar."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-ex-a-4-1",
+                  "band": "explorador",
+                  "title": "A barra comprida",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Quando aparecer o sinal de espaço, toque na barra comprida com o polegar.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Use o polegar",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Quando aparecer o sinal de espaço, toque na barra comprida com o polegar.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 1,
+                    "phrase": "o pato"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-ex-a-4-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "o pato"]],
+                  "explanation": "Você digitou “o pato” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Quando aparecer o sinal de espaço, toque na barra comprida com o polegar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Quando aparecer o sinal de espaço, toque na barra comprida com o polegar."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-ex-a-4-2",
+                  "band": "explorador",
+                  "title": "A barra comprida",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Quando aparecer o sinal de espaço, toque na barra comprida com o polegar.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Use o polegar",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Quando aparecer o sinal de espaço, toque na barra comprida com o polegar.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 2,
+                    "phrase": "a pipa"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-ex-a-4-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "a pipa"]],
+                  "explanation": "Você digitou “a pipa” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Quando aparecer o sinal de espaço, toque na barra comprida com o polegar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Quando aparecer o sinal de espaço, toque na barra comprida com o polegar."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-ex-a-4-3",
+                  "band": "explorador",
+                  "title": "A barra comprida",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Quando aparecer o sinal de espaço, toque na barra comprida com o polegar.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Use o polegar",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Quando aparecer o sinal de espaço, toque na barra comprida com o polegar.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 2,
+                    "round": 3,
+                    "phrase": "um gato"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-ex-a-4-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "um gato"]],
+                  "explanation": "Você digitou “um gato” na ordem certa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Separar duas palavras com um espaço.",
+      "intent": "application",
+      "blockKeys": ["orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

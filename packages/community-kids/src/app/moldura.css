@@ -64,12 +64,16 @@
   }
   .kz-lateral[data-band="faisca"] .kz-lateral__miolo {
     padding-inline: 1.125rem;
+    padding-block-end: 1.375rem;
   }
   .kz-lateral[data-band="faisca"] .kz-lateral__logo {
     min-height: 3.75rem;
   }
-  .kz-lateral[data-band="faisca"] .kz-lateral__lista {
+  .kz-lateral[data-band="faisca"] .kz-menu__lista {
     gap: 0.5rem;
+  }
+  .kz-lateral[data-band="faisca"] .kz-menu__item--pessoa {
+    margin-top: 0.625rem;
   }
   .kz-lateral__logo {
     display: block;
@@ -1086,6 +1090,7 @@
     }
     & .kz-janela__titulo .kz-secao {
       font-size: 2.25rem;
+      line-height: 1.08;
     }
     & .kz-ajuda__figuras .kz-escolha {
       gap: 0.75rem;
@@ -1416,32 +1421,6 @@
   }
   .kz-orientacao > .kz-figura {
     margin-inline-end: calc(var(--fx-vao) * 0.9 - var(--fx-icone) * 0.6);
-  }
-}
-
-/* Novidades da próxima faixa, junto às ferramentas que a criança já usa. */
-.kz-proxima-faixa {
-  display: flex;
-  align-items: center;
-  gap: var(--fx-vao);
-  border-radius: var(--fx-raio);
-  padding: var(--fx-vao);
-  background: color-mix(in srgb, var(--kz-roxo) 9%, var(--sz-card));
-  box-shadow: 0 var(--fx-relevo) var(--sz-card-step);
-}
-.kz-proxima-faixa > .kz-medalha {
-  --kz-lado-medalha: clamp(4rem, 10vw, 7rem);
-}
-.kz-proxima-faixa p {
-  margin-top: 0.4em;
-}
-@media (width < 32rem) {
-  .kz-proxima-faixa {
-    flex-direction: column;
-    text-align: center;
-  }
-  .kz-proxima-faixa .kz-linha {
-    justify-content: center;
   }
 }
 
@@ -1851,5 +1830,148 @@
   }
   [data-band="explorador"] .kz-janela--apoios .kz-janela__miolo > .kz-acoes:last-child {
     padding-block-start: 0;
+  }
+}
+
+@layer components {
+  /* As opções da Faísca mostram a confirmação também pelo desenho, além da cor. */
+  [data-band="faisca"] .kz-janela--apoios [aria-checked="true"] > .kz-chave::before {
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    z-index: 1;
+    height: calc(100% - 10px);
+    aspect-ratio: 1;
+    transform: translateY(-50%);
+    background: var(--kz-verde);
+    clip-path: polygon(19% 51%, 26% 44%, 43% 61%, 76% 28%, 83% 35%, 43% 75%);
+    content: "";
+  }
+  [data-band="faisca"] .kz-janela--apoios [aria-checked="false"] > .kz-chave {
+    background: var(--kz-chave-desligada);
+  }
+  @media (width >= 64rem) {
+    [data-band="faisca"] :is(.kz-janela--apoios, .kz-janela--conta) {
+      width: 55rem;
+      padding: 2.75rem 3rem 2.625rem;
+      border-radius: 2.25rem;
+      & .kz-janela__fechar {
+        top: 1.375rem;
+        right: 1.375rem;
+      }
+      & .kz-janela__miolo {
+        gap: 1.5rem;
+      }
+      & .kz-janela__titulo {
+        gap: 1.125rem;
+        padding-inline: 0 4.375rem;
+      }
+      & .kz-janela__titulo .kz-secao {
+        font-size: 2.75rem;
+      }
+      & .kz-janela__titulo > .kz-ladrilho {
+        --kz-lado: 4.5rem;
+        border-radius: 1.375rem;
+      }
+      & .kz-lista {
+        gap: 1.125rem;
+      }
+      & .kz-item {
+        min-height: 5.5rem;
+        padding: 0 1.25rem;
+        gap: 0.75rem;
+        border-radius: 1.375rem;
+      }
+      & .kz-item > .kz-ladrilho {
+        --kz-lado: 3.75rem;
+        border-radius: 1.125rem;
+      }
+      & .kz-item > svg {
+        display: none;
+      }
+      & .kz-item .kz-nome {
+        font-family: inherit;
+        font-weight: 900;
+        font-size: 1.5rem;
+      }
+      & .kz-chave {
+        width: 5.75rem;
+        height: 3.25rem;
+      }
+      & .kz-botao--terminar {
+        min-height: 5.25rem;
+        border-radius: 1.5625rem;
+        font-size: 1.75rem;
+      }
+      & .kz-botao--terminar > svg {
+        width: 2rem;
+        height: 2rem;
+      }
+    }
+    [data-band="faisca"] .kz-janela--conta {
+      & .kz-janela__titulo {
+        gap: 1.375rem;
+      }
+      & .kz-janela__titulo .kz-secao {
+        font-size: 2.875rem;
+        line-height: 1.08;
+      }
+      & .kz-item .kz-nome {
+        font-size: 1.5625rem;
+      }
+      & .kz-botao--adulto {
+        min-height: 4.25rem;
+      }
+    }
+  }
+  [data-band="faisca"] .kz-conta__adultos {
+    border-top: 3px solid var(--sz-line);
+    padding-top: min(1.5rem, var(--fx-vao));
+  }
+}
+
+@layer components {
+  /* A retomada mostra os números da aula nas mesmas bolinhas no celular e no computador. */
+  :is([data-band="construtor"], [data-band="inventor"])
+    .kz-destaque[data-lugar="inicio"]
+    .kz-partes {
+    gap: calc(var(--fx-vao) * 0.55);
+    & > ol {
+      gap: 0.375rem;
+    }
+    & li {
+      gap: 0.375rem;
+      line-height: 1.35;
+    }
+    & .kz-partes__bola {
+      width: 2.125rem;
+      height: 2.125rem;
+      font-size: 1.0625rem;
+    }
+    @media (width >= 40rem) {
+      & > ol {
+        gap: 0.625rem;
+      }
+      & li {
+        padding-inline-end: 0.75rem;
+      }
+    }
+  }
+  .kz-destaque[data-lugar="inicio"] {
+    & .kz-nota > .kz-ladrilho {
+      --kz-lado: 1.875rem;
+    }
+    & .kz-destaque__acoes > .kz-recolhivel {
+      min-width: 0;
+      max-width: 100%;
+      &[open] {
+        flex-basis: 100%;
+      }
+      & > summary {
+        gap: 0.375rem;
+        font-size: var(--fx-texto);
+        line-height: 1.35;
+      }
+    }
   }
 }

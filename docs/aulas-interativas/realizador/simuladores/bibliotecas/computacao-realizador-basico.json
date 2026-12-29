@@ -1,0 +1,2178 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-realizador-basico",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-realizador-basico",
+    "title": "Computação · Realizador · Básico",
+    "description": "Balcão da cooperativa. Organize a recepção, confira os dados e proteja quem usa o serviço.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Balcão da Cooperativa",
+      "invitation": "Organize a recepção, confira os dados e proteja quem usa o serviço.",
+      "label": "Computação · 1 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "rl.lab.0.0.0",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 1 · Documentos do balcão",
+        "description": "Contratos, recibos, acessos, assinatura digital e dados de clientes.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Achar, guardar, proteger e enviar o documento certo, com prova do que foi combinado.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"A segunda via do contrato\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Os recibos de novembro\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"O anexo da contadora\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Escolha um documento importante seu. Em quantos lugares ele está guardado?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: A segunda via do contrato. Uma cliente pediu a segunda via do contrato. Ache a versão assinada e guarde uma cópia no computador. → A cópia do contrato assinado está em Este PC, e o original segue na Nuvem. Data e tamanho ajudam, mas quem decide é a assinatura.",
+          "Rodada 2: Os recibos de novembro. O scanner deu nomes estranhos aos recibos. Descubra o que é cada um, dê o nome certo e guarde em Novembro. → Aluguel e luz estão na pasta Novembro, com nome que explica. O cardápio ficou de fora. Hoje foram três papéis; em um ano, são centenas.",
+          "Rodada 3: O anexo da contadora. A contadora pediu o caixa fechado de novembro. Mande o arquivo que já foi conferido. → A contadora recebeu o caixa completo, do dia 1º ao 30. Mês, situação e uma frase clara poupam uma semana de mensagens."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A segunda via do contrato",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Uma cliente pediu a segunda via do contrato. Ache a versão assinada e guarde uma cópia no computador.",
+                    "hints": [
+                      "Os documentos estão na Nuvem da cooperativa. A situação de cada um aparece na lista."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-0-0",
+                      "band": "realizador",
+                      "title": "A segunda via do contrato",
+                      "goal": "Uma cliente pediu a segunda via do contrato. Ache a versão assinada e guarde uma cópia no computador.",
+                      "help": "Os documentos estão na Nuvem da cooperativa. A situação de cada um aparece na lista.",
+                      "apps": ["Arquivos", "Texto", "Lixeira"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "rascunho",
+                          "name": "Contrato, rascunho",
+                          "body": "Prazo da obra: a combinar.",
+                          "folder": "nuvem",
+                          "kind": "texto",
+                          "info": {
+                            "size": "4 páginas",
+                            "when": "2 de dezembro",
+                            "status": "Sem assinatura"
+                          }
+                        },
+                        {
+                          "id": "assinado",
+                          "name": "Contrato assinado",
+                          "body": "Prazo da obra: 30 dias. Assinado pelas duas partes.",
+                          "folder": "nuvem",
+                          "kind": "texto",
+                          "info": {
+                            "size": "4 páginas",
+                            "when": "5 de dezembro",
+                            "status": "Assinado"
+                          }
+                        },
+                        {
+                          "id": "telhado",
+                          "name": "Orçamento do telhado",
+                          "body": "Telhas, madeira e mão de obra.",
+                          "folder": "nuvem",
+                          "kind": "tabela",
+                          "info": {
+                            "size": "18 linhas",
+                            "when": "segunda"
+                          }
+                        },
+                        {
+                          "id": "reuniao",
+                          "name": "Reunião de dezembro",
+                          "body": "Resultado do mês e próximo passo.",
+                          "folder": "pc",
+                          "kind": "slides",
+                          "info": {
+                            "size": "2 telas",
+                            "when": "ontem"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Por que o rascunho não serve para a cliente?",
+                          "choices": ["Ninguém assinou", "Ele tem menos páginas", "Ele é mais novo"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Achar a versão assinada",
+                          "app": "Arquivos",
+                          "say": "Abra a Nuvem e leia a situação dos contratos. Abra o que foi assinado.",
+                          "tip": "Os dois têm 4 páginas. O tamanho não ajuda aqui.",
+                          "done": [
+                            {
+                              "key": "abriu:assinado"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Copiar",
+                          "app": "Arquivos",
+                          "say": "Escolha Contrato assinado e toque em Copiar.",
+                          "tip": "Copiar deixa o original na Nuvem, onde a equipe precisa dele.",
+                          "done": [
+                            {
+                              "key": "abriu:assinado"
+                            },
+                            {
+                              "key": "pegou:assinado"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Colar em Este PC",
+                          "app": "Arquivos",
+                          "say": "Abra Este PC e toque em Colar.",
+                          "tip": "O contrato está na mão. Falta escolher o lugar.",
+                          "done": [
+                            {
+                              "key": "em:assinado:pc"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Conferir a cópia",
+                          "say": "A cópia está em Este PC. Responda embaixo.",
+                          "tip": "Volte à Nuvem e veja se o original continua lá.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-0-0",
+                      "rules": [
+                        {
+                          "key": "abriu:assinado",
+                          "accept": ["sim"],
+                          "hint": "Falta abrir o Contrato assinado para conferir o que ele diz."
+                        },
+                        {
+                          "key": "em:rascunho:pc",
+                          "accept": ["nao"],
+                          "hint": "O rascunho não tem assinatura nem prazo. Ele não vale como contrato."
+                        },
+                        {
+                          "key": "em:assinado:pc",
+                          "accept": ["sim"],
+                          "hint": "A cópia do Contrato assinado ainda não está em Este PC."
+                        },
+                        {
+                          "key": "em:assinado:nuvem",
+                          "accept": ["sim"],
+                          "hint": "O original saiu da Nuvem, e a equipe precisa dele. Use Copiar, e não Recortar."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Ninguém assinou"],
+                          "hint": "Compare a coluna Situação dos dois contratos.",
+                          "when": [
+                            {
+                              "is": "Ele tem menos páginas",
+                              "say": "Os dois têm 4 páginas. O que muda está na situação."
+                            },
+                            {
+                              "is": "Ele é mais novo",
+                              "say": "O rascunho é do dia 2, antes do assinado."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["abrir", "assinado"],
+                        ["copiar", "assinado"],
+                        ["colar", "pc"],
+                        ["campo:fim", "Ninguém assinou"]
+                      ],
+                      "explanation": "A cópia do contrato assinado está em Este PC, e o original segue na Nuvem. Data e tamanho ajudam, mas quem decide é a assinatura."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.0.0:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Os recibos de novembro",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O scanner deu nomes estranhos aos recibos. Descubra o que é cada um, dê o nome certo e guarde em Novembro.",
+                    "hints": ["Quem abrir a pasta daqui a um ano só vai ter o nome para se guiar."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-0-1",
+                      "band": "realizador",
+                      "title": "Os recibos de novembro",
+                      "goal": "O scanner deu nomes estranhos aos recibos. Descubra o que é cada um, dê o nome certo e guarde em Novembro.",
+                      "help": "Quem abrir a pasta daqui a um ano só vai ter o nome para se guiar.",
+                      "apps": ["Arquivos", "Texto", "Lixeira"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "novembro",
+                          "name": "Novembro",
+                          "body": "",
+                          "folder": "pc",
+                          "kind": "pasta",
+                          "info": {
+                            "when": "dia 1º"
+                          }
+                        },
+                        {
+                          "id": "scan-a",
+                          "name": "Scan 0412",
+                          "body": "Recibo do aluguel de novembro: R$ 900.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "hoje, 8:10"
+                          }
+                        },
+                        {
+                          "id": "scan-b",
+                          "name": "Scan 0413",
+                          "body": "Conta de luz de novembro: R$ 260.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "hoje, 8:11"
+                          }
+                        },
+                        {
+                          "id": "scan-c",
+                          "name": "Scan 0414",
+                          "body": "Cardápio do almoço de sexta.",
+                          "folder": "pc",
+                          "kind": "texto",
+                          "info": {
+                            "size": "1 página",
+                            "when": "hoje, 8:12"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Por que pôr o mês e o assunto no nome?",
+                          "choices": [
+                            "Para achar sem abrir cada um",
+                            "Para o arquivo ficar menor",
+                            "Porque o scanner exige"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Abrir os três",
+                          "app": "Arquivos",
+                          "say": "Abra cada Scan e veja o que há dentro.",
+                          "tip": "O número do scanner só diz a ordem. O conteúdo está dentro.",
+                          "done": [
+                            {
+                              "key": "abriu:scan-a"
+                            },
+                            {
+                              "key": "abriu:scan-b"
+                            },
+                            {
+                              "key": "abriu:scan-c"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Dar nome aos recibos",
+                          "app": "Arquivos",
+                          "say": "Mude o nome dos dois recibos: Novembro, aluguel e Novembro, luz.",
+                          "tip": "Escolha um arquivo e toque em Renomear.",
+                          "done": [
+                            {
+                              "key": "nome:scan-a",
+                              "is": "novembro-aluguel"
+                            },
+                            {
+                              "key": "nome:scan-b",
+                              "is": "novembro-luz"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Guardar na pasta",
+                          "app": "Arquivos",
+                          "say": "Recorte os dois recibos e cole na pasta Novembro.",
+                          "tip": "O terceiro papel não é um recibo.",
+                          "done": [
+                            {
+                              "key": "moveu:scan-a"
+                            },
+                            {
+                              "key": "moveu:scan-b"
+                            },
+                            {
+                              "key": "em:scan-a:novembro"
+                            },
+                            {
+                              "key": "em:scan-b:novembro"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Os recibos estão no lugar. Responda embaixo.",
+                          "tip": "Pense em alguém que nunca viu esses papéis.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "names": ["Novembro, aluguel", "Novembro, luz"]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-0-1",
+                      "rules": [
+                        {
+                          "key": "nome:scan-a",
+                          "accept": ["novembro-aluguel"],
+                          "hint": "O Scan 0412 é do aluguel. O nome ainda não diz isso."
+                        },
+                        {
+                          "key": "nome:scan-b",
+                          "accept": ["novembro-luz"],
+                          "hint": "O Scan 0413 é a conta de luz. O nome ainda não diz isso."
+                        },
+                        {
+                          "key": "em:scan-c:novembro",
+                          "accept": ["nao"],
+                          "hint": "O cardápio não é um recibo. Tire da pasta Novembro."
+                        },
+                        {
+                          "key": "em:scan-a:novembro",
+                          "accept": ["sim"],
+                          "hint": "Falta o recibo do aluguel na pasta Novembro."
+                        },
+                        {
+                          "key": "em:scan-b:novembro",
+                          "accept": ["sim"],
+                          "hint": "Falta a conta de luz na pasta Novembro."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Para achar sem abrir cada um"],
+                          "hint": "Quantos arquivos você teve de abrir para descobrir o que eram?",
+                          "when": [
+                            {
+                              "is": "Para o arquivo ficar menor",
+                              "say": "O nome não muda o tamanho. Ele muda o tempo da busca."
+                            },
+                            {
+                              "is": "Porque o scanner exige",
+                              "say": "O scanner aceita qualquer nome. Ele só pôs um número."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["abrir", "scan-a"],
+                        ["abrir", "scan-b"],
+                        ["abrir", "scan-c"],
+                        ["renomear:scan-a", "Novembro, aluguel"],
+                        ["renomear:scan-b", "Novembro, luz"],
+                        ["recortar", "scan-a,scan-b"],
+                        ["colar", "novembro"],
+                        ["campo:fim", "Para achar sem abrir cada um"]
+                      ],
+                      "explanation": "Aluguel e luz estão na pasta Novembro, com nome que explica. O cardápio ficou de fora. Hoje foram três papéis; em um ano, são centenas."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.0.0:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O anexo da contadora",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A contadora pediu o caixa fechado de novembro. Mande o arquivo que já foi conferido.",
+                    "hints": [
+                      "Leia o mês e a situação. Um arquivo parecido pode estar pela metade."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-0-2",
+                      "band": "realizador",
+                      "title": "O anexo da contadora",
+                      "goal": "A contadora pediu o caixa fechado de novembro. Mande o arquivo que já foi conferido.",
+                      "help": "Leia o mês e a situação. Um arquivo parecido pode estar pela metade.",
+                      "apps": ["Mensagens", "Arquivos", "Planilha"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [
+                        {
+                          "id": "aberto",
+                          "name": "Caixa de novembro, parcial",
+                          "body": "Entradas até o dia 20.",
+                          "folder": "pc",
+                          "kind": "tabela",
+                          "info": {
+                            "size": "20 linhas",
+                            "when": "dia 20",
+                            "status": "Em aberto"
+                          }
+                        },
+                        {
+                          "id": "fechado",
+                          "name": "Caixa de novembro",
+                          "body": "Entradas e saídas do dia 1º ao dia 30.",
+                          "folder": "pc",
+                          "kind": "tabela",
+                          "info": {
+                            "size": "46 linhas",
+                            "when": "dia 2",
+                            "status": "Conferido"
+                          }
+                        },
+                        {
+                          "id": "outubro",
+                          "name": "Caixa de outubro",
+                          "body": "Entradas e saídas do dia 1º ao dia 31.",
+                          "folder": "pc",
+                          "kind": "tabela",
+                          "info": {
+                            "size": "51 linhas",
+                            "when": "dia 3 do mês passado",
+                            "status": "Conferido"
+                          }
+                        }
+                      ],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Um dia depois, você acha um recibo que faltou. O que fazer?",
+                          "choices": [
+                            "Corrigir, reenviar e dizer o que mudou",
+                            "Reenviar sem avisar",
+                            "Deixar para o ano que vem"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Escolher o anexo",
+                          "app": "Mensagens",
+                          "say": "Em Mensagens, anexe o caixa de novembro que está completo e conferido.",
+                          "tip": "São dois de novembro. Veja até que dia vai cada um.",
+                          "done": [
+                            {
+                              "key": "anexoDe",
+                              "is": "fechado"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Escrever e enviar",
+                          "app": "Mensagens",
+                          "say": "Escreva um recado que diga o mês e a situação do arquivo. Depois, envie.",
+                          "tip": "Uma frase basta. Ela evita que a contadora pergunte de volta.",
+                          "done": [
+                            {
+                              "key": "enviadoDe",
+                              "is": "fechado"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Enviado. Pense no que ficou de fora e responda embaixo.",
+                          "tip": "A contadora vai ter dois arquivos com o mesmo nome. Como saber qual vale?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "mail": {
+                        "to": "Contadora"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-0-2",
+                      "rules": [
+                        {
+                          "key": "enviadoDe",
+                          "accept": ["fechado"],
+                          "hint": "Falta enviar o recado com Caixa de novembro no anexo.",
+                          "when": [
+                            {
+                              "is": "aberto",
+                              "say": "Esse para no dia 20. Faltam dez dias de novembro."
+                            },
+                            {
+                              "is": "outubro",
+                              "say": "Esse está conferido, mas é de outubro."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Corrigir, reenviar e dizer o que mudou"],
+                          "hint": "A contadora vai ter dois arquivos com o mesmo nome. Como saber qual vale?",
+                          "when": [
+                            {
+                              "is": "Reenviar sem avisar",
+                              "say": "Com dois arquivos iguais no nome, a contadora pode usar o velho."
+                            },
+                            {
+                              "is": "Deixar para o ano que vem",
+                              "say": "O imposto de novembro sairia errado."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["anexo", "fechado"],
+                        ["enviar", "Segue o caixa de novembro, já conferido."],
+                        ["campo:fim", "Corrigir, reenviar e dizer o que mudou"]
+                      ],
+                      "explanation": "A contadora recebeu o caixa completo, do dia 1º ao 30. Mês, situação e uma frase clara poupam uma semana de mensagens."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.0.0:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Documentos do balcão",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Achar, guardar, proteger e enviar o documento certo, com prova do que foi combinado.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "rl.lab.0.0.0",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "rl.lab.0.0.1",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 2 · Antes de repassar",
+        "description": "Avisos falsos, golpes, saúde, leis, assistentes automáticos e conteúdo pago.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Conferir na origem antes de pagar, assinar ou passar adiante.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"Antes de repassar\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"O número novo\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"O lote recolhido\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO14",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Pegue a última mensagem que você encaminhou. Quem escreveu e em que dia?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: Antes de repassar. Uma mensagem diz que a taxa de lixo vence hoje. Confira antes de pagar ou repassar. → Prefeitura e jornal dizem 20 de dezembro. A mensagem não dizia quem falava nem quando. Repassar também é publicar.",
+          "Rodada 2: O número novo. Chegou uma mensagem: “Oi, é André, troquei de número. Preciso de R$ 600 no Pix agora”. Descubra o que fazer. → Pressa, número novo e recusa de falar por voz são os três sinais. Uma ligação para o número antigo resolve em um minuto.",
+          "Rodada 3: O lote recolhido. Dizem no grupo que um leite foi proibido. Na sua cozinha há uma caixa do lote 52. Descubra se dá para usar. → Só o lote 47 saiu do mercado. A sua caixa é do 52 e está liberada. Um alerta útil diz qual produto, qual lote e o que fazer."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Antes de repassar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Uma mensagem diz que a taxa de lixo vence hoje. Confira antes de pagar ou repassar.",
+                    "hints": ["Procure quem cobra a taxa. Quem cobra é quem sabe o prazo."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-1-0",
+                      "band": "realizador",
+                      "title": "Antes de repassar",
+                      "goal": "Uma mensagem diz que a taxa de lixo vence hoje. Confira antes de pagar ou repassar.",
+                      "help": "Procure quem cobra a taxa. Quem cobra é quem sabe o prazo.",
+                      "apps": ["Navegador", "Arquivos"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "prefeitura",
+                          "title": "Taxa de lixo vence em 20 de dezembro",
+                          "author": "Prefeitura",
+                          "date": "10 de dezembro",
+                          "body": "O pagamento pode ser feito até 20 de dezembro, no site ou no banco.",
+                          "source": "prefeitura",
+                          "tags": "prazo taxa lixo vence",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "10 de dezembro"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "É quem cobra a taxa"
+                            }
+                          ],
+                          "kind": "noticia"
+                        },
+                        {
+                          "id": "urgente",
+                          "title": "Urgente: taxa vence hoje",
+                          "author": "Mensagem encaminhada",
+                          "date": "Sem data",
+                          "body": "Pague hoje ou vem multa! Repasse para os vizinhos.",
+                          "source": "mensagem",
+                          "tags": "prazo taxa lixo vence urgente",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Sem data"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Não conta"
+                            }
+                          ],
+                          "kind": "encaminhada"
+                        },
+                        {
+                          "id": "jornal",
+                          "title": "Prazo da taxa vai até o dia 20",
+                          "author": "Jornal da região",
+                          "date": "11 de dezembro",
+                          "body": "O jornal falou com a prefeitura, que confirmou o prazo de 20 de dezembro.",
+                          "source": "jornal",
+                          "tags": "prazo taxa lixo dia",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "11 de dezembro"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Perguntou à prefeitura"
+                            }
+                          ],
+                          "kind": "noticia"
+                        },
+                        {
+                          "id": "despachante",
+                          "title": "Pagamos suas contas",
+                          "author": "Despachante Já",
+                          "date": "15 de dezembro",
+                          "body": "Não perca o prazo da taxa de lixo. Pague com a gente.",
+                          "source": "despachante",
+                          "tags": "prazo taxa lixo pagar contas",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "15 de dezembro"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Quer vender o serviço"
+                            }
+                          ],
+                          "ad": true
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "separar",
+                          "label": "Quem cobra a taxa de lixo?",
+                          "choices": ["A prefeitura", "O despachante", "Quem mandou a mensagem"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Qual é o prazo?",
+                          "choices": ["Hoje", "20 de dezembro", "15 de dezembro"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Pesquisar",
+                          "app": "Navegador",
+                          "say": "No Navegador, pesquise prazo da taxa de lixo.",
+                          "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                          "done": [
+                            {
+                              "key": "busca"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Conferir quem publicou",
+                          "app": "Navegador",
+                          "say": "Leia as páginas e veja quem escreveu cada uma. Quem cobra a taxa? Responda embaixo.",
+                          "tip": "O nome de quem publicou fica logo abaixo do título.",
+                          "done": [
+                            {
+                              "key": "campo:separar"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Citar duas fontes",
+                          "app": "Navegador",
+                          "say": "Cite a página de quem cobra a taxa e a do jornal que foi perguntar.",
+                          "tip": "Veja a data e a linha Como sabe? de cada página.",
+                          "done": [
+                            {
+                              "key": "fontes",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você citou e conclua embaixo.",
+                          "tip": "As duas fontes que você citou dizem o mesmo dia.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-1-0",
+                      "rules": [
+                        {
+                          "key": "citar",
+                          "accept": ["jornal,prefeitura"],
+                          "hint": "Cite as duas páginas que têm autor, data e uma forma de conferir.",
+                          "when": [
+                            {
+                              "is": "urgente",
+                              "say": "A mensagem não tem autor nem data. “Hoje” pode ser de meses atrás."
+                            },
+                            {
+                              "is": "jornal,urgente",
+                              "say": "A mensagem não tem autor nem data. “Hoje” pode ser de meses atrás."
+                            },
+                            {
+                              "is": "prefeitura,urgente",
+                              "say": "A mensagem não tem autor nem data. “Hoje” pode ser de meses atrás."
+                            },
+                            {
+                              "is": "despachante,urgente",
+                              "say": "A mensagem não tem autor nem data. “Hoje” pode ser de meses atrás."
+                            },
+                            {
+                              "is": "despachante",
+                              "say": "O anúncio quer vender o serviço. Ele nem diz o prazo."
+                            },
+                            {
+                              "is": "despachante,jornal",
+                              "say": "O anúncio quer vender o serviço. Ele nem diz o prazo."
+                            },
+                            {
+                              "is": "despachante,prefeitura",
+                              "say": "O anúncio quer vender o serviço. Ele nem diz o prazo."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:separar",
+                          "accept": ["A prefeitura"],
+                          "hint": "Uma das páginas é do próprio órgão que recebe o pagamento.",
+                          "when": [
+                            {
+                              "is": "O despachante",
+                              "say": "O despachante paga por você e cobra por isso. A taxa não é dele."
+                            },
+                            {
+                              "is": "Quem mandou a mensagem",
+                              "say": "A mensagem não tem nome nem data."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["20 de dezembro"],
+                          "hint": "As duas fontes que você citou dizem o mesmo dia.",
+                          "when": [
+                            {
+                              "is": "Hoje",
+                              "say": "Quem disse “hoje” não tem nome nem data."
+                            },
+                            {
+                              "is": "15 de dezembro",
+                              "say": "Esse é o dia do anúncio do despachante."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["busca", "prazo da taxa de lixo"],
+                        ["pagina", "prefeitura"],
+                        ["citar", "prefeitura"],
+                        ["pagina", "jornal"],
+                        ["citar", "jornal"],
+                        ["campo:separar", "A prefeitura"],
+                        ["campo:p1", "20 de dezembro"]
+                      ],
+                      "explanation": "Prefeitura e jornal dizem 20 de dezembro. A mensagem não dizia quem falava nem quando. Repassar também é publicar."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.0.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O número novo",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Chegou uma mensagem: “Oi, é André, troquei de número. Preciso de R$ 600 no Pix agora”. Descubra o que fazer.",
+                    "hints": ["A foto e o nome de um perfil são fáceis de copiar."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-1-1",
+                      "band": "realizador",
+                      "title": "O número novo",
+                      "goal": "Chegou uma mensagem: “Oi, é André, troquei de número. Preciso de R$ 600 no Pix agora”. Descubra o que fazer.",
+                      "help": "A foto e o nome de um perfil são fáceis de copiar.",
+                      "apps": ["Navegador", "Arquivos"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "delegacia",
+                          "title": "Troquei de número: como é o golpe",
+                          "author": "Delegacia de crimes digitais",
+                          "date": "Este mês",
+                          "body": "O golpista copia a foto e pede dinheiro com pressa. Ligue para o número antigo.",
+                          "source": "delegacia",
+                          "tags": "numero novo pedindo pix golpe",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Este mês"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Investiga esses casos"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "banco",
+                          "title": "Pediram Pix por mensagem? Pare e ligue",
+                          "author": "Central de segurança do banco",
+                          "date": "Este mês",
+                          "body": "Confirme por voz antes de pagar. Se já pagou, avise o banco na mesma hora.",
+                          "source": "banco",
+                          "tags": "numero novo pedindo pix mensagem",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Este mês"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Atende quem caiu no golpe"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "mensagem",
+                          "title": "Oi, é André, troquei de número",
+                          "author": "Número desconhecido",
+                          "date": "Hoje, 14:02",
+                          "body": "Preciso de R$ 600 agora, estou sem o aplicativo do banco. Não consigo falar por voz.",
+                          "source": "desconhecido",
+                          "tags": "numero novo pedindo pix andre",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Hoje, 14:02"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Não prova quem é"
+                            }
+                          ],
+                          "kind": "encaminhada"
+                        },
+                        {
+                          "id": "recupera",
+                          "title": "Recupere o seu Pix em minutos",
+                          "author": "Recupera Já",
+                          "date": "Hoje",
+                          "body": "Caiu em golpe? Pague R$ 50 e recuperamos tudo.",
+                          "source": "recupera",
+                          "tags": "numero novo pedindo pix golpe recuperar",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Hoje"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Quer vender"
+                            }
+                          ],
+                          "ad": true
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O que fazer agora?",
+                          "choices": [
+                            "Ligar para o número antigo de André",
+                            "Pedir uma foto pelo número novo",
+                            "Mandar metade para ajudar"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Pesquisar",
+                          "app": "Navegador",
+                          "say": "No Navegador, pesquise número novo pedindo Pix.",
+                          "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                          "done": [
+                            {
+                              "key": "busca"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Citar duas fontes",
+                          "app": "Navegador",
+                          "say": "Cite as duas páginas que explicam esse golpe e dizem o que fazer.",
+                          "tip": "Procure quem investiga e quem atende as vítimas.",
+                          "done": [
+                            {
+                              "key": "fontes",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você citou e conclua embaixo.",
+                          "tip": "Fale com André por um caminho que você já conhecia.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-1-1",
+                      "rules": [
+                        {
+                          "key": "citar",
+                          "accept": ["banco,delegacia"],
+                          "hint": "Cite quem investiga o golpe e quem atende as vítimas.",
+                          "when": [
+                            {
+                              "is": "mensagem",
+                              "say": "Essa é a mensagem que você está conferindo. Ela não prova a si mesma."
+                            },
+                            {
+                              "is": "banco,mensagem",
+                              "say": "Essa é a mensagem que você está conferindo. Ela não prova a si mesma."
+                            },
+                            {
+                              "is": "delegacia,mensagem",
+                              "say": "Essa é a mensagem que você está conferindo. Ela não prova a si mesma."
+                            },
+                            {
+                              "is": "mensagem,recupera",
+                              "say": "Essa é a mensagem que você está conferindo. Ela não prova a si mesma."
+                            },
+                            {
+                              "is": "recupera",
+                              "say": "Cobrar para recuperar o Pix costuma ser um segundo golpe."
+                            },
+                            {
+                              "is": "banco,recupera",
+                              "say": "Cobrar para recuperar o Pix costuma ser um segundo golpe."
+                            },
+                            {
+                              "is": "delegacia,recupera",
+                              "say": "Cobrar para recuperar o Pix costuma ser um segundo golpe."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Ligar para o número antigo de André"],
+                          "hint": "Fale com André por um caminho que você já conhecia.",
+                          "when": [
+                            {
+                              "is": "Pedir uma foto pelo número novo",
+                              "say": "Foto se copia. Use um caminho que já era seu."
+                            },
+                            {
+                              "is": "Mandar metade para ajudar",
+                              "say": "Metade também não volta. Confirme primeiro."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["busca", "número novo pedindo Pix"],
+                        ["pagina", "delegacia"],
+                        ["citar", "delegacia"],
+                        ["pagina", "banco"],
+                        ["citar", "banco"],
+                        ["campo:fim", "Ligar para o número antigo de André"]
+                      ],
+                      "explanation": "Pressa, número novo e recusa de falar por voz são os três sinais. Uma ligação para o número antigo resolve em um minuto."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.0.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O lote recolhido",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Dizem no grupo que um leite foi proibido. Na sua cozinha há uma caixa do lote 52. Descubra se dá para usar.",
+                    "hints": ["Produto recolhido tem marca, lote e data. Compare com a sua caixa."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-1-2",
+                      "band": "realizador",
+                      "title": "O lote recolhido",
+                      "goal": "Dizem no grupo que um leite foi proibido. Na sua cozinha há uma caixa do lote 52. Descubra se dá para usar.",
+                      "help": "Produto recolhido tem marca, lote e data. Compare com a sua caixa.",
+                      "apps": ["Navegador", "Arquivos"],
+                      "model": "pesquisa",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [
+                        {
+                          "id": "vigilancia",
+                          "title": "Leite Serra: lote 47 é recolhido",
+                          "author": "Vigilância sanitária",
+                          "date": "Ontem",
+                          "body": "Só o lote 47 teve falha na embalagem. Os outros lotes estão liberados.",
+                          "source": "vigilancia",
+                          "tags": "leite recolhido lote proibido",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Ontem"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Testou as caixas"
+                            },
+                            {
+                              "label": "Lote",
+                              "value": "47"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "fabrica",
+                          "title": "Como trocar o lote 47",
+                          "author": "Leite Serra",
+                          "date": "Ontem",
+                          "body": "Quem comprou o lote 47 pode trocar a caixa no mercado, sem pagar.",
+                          "source": "fabrica",
+                          "tags": "leite recolhido lote trocar",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Ontem"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Fabrica o leite"
+                            },
+                            {
+                              "label": "Lote",
+                              "value": "47"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "grupo",
+                          "title": "TODOS os leites foram proibidos",
+                          "author": "Mensagem encaminhada",
+                          "date": "Sem data",
+                          "body": "Joguem tudo fora! Nenhum leite presta. Avisem as escolas.",
+                          "source": "mensagem",
+                          "tags": "leite recolhido lote proibido todos",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Sem data"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Não conta"
+                            }
+                          ],
+                          "kind": "encaminhada"
+                        },
+                        {
+                          "id": "vegetal",
+                          "title": "Troque o leite pela nossa bebida",
+                          "author": "Bebida Campo Bom",
+                          "date": "Hoje",
+                          "body": "Com o leite recolhido, experimente a nossa bebida de aveia.",
+                          "source": "campo",
+                          "tags": "leite recolhido lote trocar bebida",
+                          "facts": [
+                            {
+                              "label": "Quando",
+                              "value": "Hoje"
+                            },
+                            {
+                              "label": "Como sabe?",
+                              "value": "Quer vender"
+                            }
+                          ],
+                          "ad": true
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "E a sua caixa, do lote 52?",
+                          "choices": [
+                            "Pode usar",
+                            "Precisa jogar fora",
+                            "Precisa trocar no mercado"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Pesquisar",
+                          "app": "Navegador",
+                          "say": "No Navegador, pesquise leite recolhido lote.",
+                          "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                          "done": [
+                            {
+                              "key": "busca"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Citar duas fontes",
+                          "app": "Navegador",
+                          "say": "Leia a linha Lote. Cite as duas páginas que dizem qual lote foi recolhido.",
+                          "tip": "Uma testou as caixas. A outra fabrica o leite.",
+                          "done": [
+                            {
+                              "key": "fontes",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Releia o que você citou e conclua embaixo.",
+                          "tip": "Compare o número da sua caixa com o da notícia.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-1-2",
+                      "rules": [
+                        {
+                          "key": "citar",
+                          "accept": ["fabrica,vigilancia"],
+                          "hint": "Cite as duas páginas que dizem o número do lote.",
+                          "when": [
+                            {
+                              "is": "grupo",
+                              "say": "A mensagem não diz marca nem lote. “Todos” não ajuda a conferir a sua caixa."
+                            },
+                            {
+                              "is": "fabrica,grupo",
+                              "say": "A mensagem não diz marca nem lote. “Todos” não ajuda a conferir a sua caixa."
+                            },
+                            {
+                              "is": "grupo,vigilancia",
+                              "say": "A mensagem não diz marca nem lote. “Todos” não ajuda a conferir a sua caixa."
+                            },
+                            {
+                              "is": "grupo,vegetal",
+                              "say": "A mensagem não diz marca nem lote. “Todos” não ajuda a conferir a sua caixa."
+                            },
+                            {
+                              "is": "vegetal",
+                              "say": "O anúncio aproveita o susto para vender outra bebida."
+                            },
+                            {
+                              "is": "fabrica,vegetal",
+                              "say": "O anúncio aproveita o susto para vender outra bebida."
+                            },
+                            {
+                              "is": "vegetal,vigilancia",
+                              "say": "O anúncio aproveita o susto para vender outra bebida."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Pode usar"],
+                          "hint": "Compare o número da sua caixa com o da notícia.",
+                          "when": [
+                            {
+                              "is": "Precisa jogar fora",
+                              "say": "O recolhido é o 47. Jogar o 52 seria desperdício."
+                            },
+                            {
+                              "is": "Precisa trocar no mercado",
+                              "say": "A troca é para o lote 47."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["busca", "leite recolhido lote"],
+                        ["pagina", "vigilancia"],
+                        ["citar", "vigilancia"],
+                        ["pagina", "fabrica"],
+                        ["citar", "fabrica"],
+                        ["campo:fim", "Pode usar"]
+                      ],
+                      "explanation": "Só o lote 47 saiu do mercado. A sua caixa é do 52 e está liberada. Um alerta útil diz qual produto, qual lote e o que fazer."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.0.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Antes de repassar",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Conferir na origem antes de pagar, assinar ou passar adiante.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "rl.lab.0.0.1",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "rl.lab.0.0.2",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 3 · O relatório do mês",
+        "description": "Planilha, slides, desenho e texto para fechar o mês e decidir em grupo.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Transformar os números do trabalho em uma decisão clara, com responsável e data.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"O relatório do mês\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"O mês em dois slides\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"O selo da cooperativa\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["organizar", "pesquisar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO12",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Escreva a última decisão da sua casa em três linhas: o quê, quem e até quando."
+        ],
+        "professionalGuidance": [
+          "Rodada 1: O relatório do mês. Feche o mês da cooperativa: some, compare as semanas e registre a decisão. → Entraram R$ 4.200. A 3ª semana rendeu R$ 350 por entrega, e a 4ª, só R$ 133, com 6 saídas. Juntar entregas no mesmo dia pode ajudar.",
+          "Rodada 2: O mês em dois slides. Mostre o mês à cooperativa em dois slides: o resultado e o próximo passo. → Dois slides bastam: um diz como foi, o outro, o que vem. Com um nome e uma data, a ideia sai do slide.",
+          "Rodada 3: O selo da cooperativa. Desenhe um selo simples para os documentos da cooperativa. Depois, salve o projeto e exporte a imagem. → O projeto fica guardado para ajustes, e a imagem vai para os documentos. O mesmo selo em tudo mostra de onde vem cada papel."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O relatório do mês",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Feche o mês da cooperativa: some, compare as semanas e registre a decisão.",
+                    "hints": [
+                      "A semana que mais recebeu nem sempre é a que mais rendeu por entrega."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-2-0",
+                      "band": "realizador",
+                      "title": "O relatório do mês",
+                      "goal": "Feche o mês da cooperativa: some, compare as semanas e registre a decisão.",
+                      "help": "A semana que mais recebeu nem sempre é a que mais rendeu por entrega.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quanto entrou no mês?",
+                          "choices": ["R$ 1.050", "R$ 1.400", "R$ 4.200"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Que semana rendeu mais por entrega?",
+                          "choices": ["2ª", "3ª", "4ª"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Somar",
+                          "app": "Planilha",
+                          "say": "Toque em Somar para juntar os números da coluna.",
+                          "tip": "O resultado aparece embaixo da tabela.",
+                          "done": [
+                            {
+                              "key": "soma:usou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Fazer o gráfico",
+                          "app": "Planilha",
+                          "say": "Toque em Gráfico de barras e compare o tamanho delas.",
+                          "tip": "O botão fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "soma:usou"
+                            },
+                            {
+                              "key": "grafico",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo. São duas perguntas.",
+                          "tip": "A soma aparece embaixo da tabela.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "O relatório do mês",
+                        "colunas": ["Semana", "Entradas", "Entregas"],
+                        "linhas": [
+                          {
+                            "nome": "1ª",
+                            "valores": [900, 5]
+                          },
+                          {
+                            "nome": "2ª",
+                            "valores": [1100, 4]
+                          },
+                          {
+                            "nome": "3ª",
+                            "valores": [1400, 4]
+                          },
+                          {
+                            "nome": "4ª",
+                            "valores": [800, 6]
+                          }
+                        ],
+                        "coluna": 1,
+                        "comandos": ["soma", "media", "grafico", "ordem"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-2-0",
+                      "rules": [
+                        {
+                          "key": "soma:usou",
+                          "accept": ["sim"],
+                          "hint": "Falta somar a coluna."
+                        },
+                        {
+                          "key": "grafico",
+                          "accept": ["2"],
+                          "hint": "Falta fazer o gráfico de barras."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["R$ 4.200"],
+                          "hint": "A soma aparece embaixo da tabela.",
+                          "when": [
+                            {
+                              "is": "R$ 1.050",
+                              "say": "Essa é a média de cada semana."
+                            },
+                            {
+                              "is": "R$ 1.400",
+                              "say": "Essa é só a maior semana."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["3ª"],
+                          "hint": "Divida as entradas pelas entregas de cada semana.",
+                          "when": [
+                            {
+                              "is": "2ª",
+                              "say": "Na 2ª foram R$ 275 por entrega. Há uma maior."
+                            },
+                            {
+                              "is": "4ª",
+                              "say": "A 4ª fez mais entregas, e cada uma rendeu cerca de R$ 133."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["soma", "sim"],
+                        ["grafico", "2"],
+                        ["campo:fim", "R$ 4.200"],
+                        ["campo:p1", "3ª"]
+                      ],
+                      "explanation": "Entraram R$ 4.200. A 3ª semana rendeu R$ 350 por entrega, e a 4ª, só R$ 133, com 6 saídas. Juntar entregas no mesmo dia pode ajudar."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.0.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O mês em dois slides",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Mostre o mês à cooperativa em dois slides: o resultado e o próximo passo.",
+                    "hints": ["O primeiro diz como foi. O segundo diz o que fazer com isso."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-2-1",
+                      "band": "realizador",
+                      "title": "O mês em dois slides",
+                      "goal": "Mostre o mês à cooperativa em dois slides: o resultado e o próximo passo.",
+                      "help": "O primeiro diz como foi. O segundo diz o que fazer com isso.",
+                      "apps": ["Slides", "Arquivos"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "O que falta dizer na reunião para o passo acontecer?",
+                          "choices": [
+                            "Quem faz e até quando",
+                            "Mais cinco números",
+                            "Os erros de cada pessoa"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Slide 1",
+                          "app": "Slides",
+                          "say": "No primeiro slide, escreva em poucas palavras como o mês terminou.",
+                          "tip": "Entrou mais do que saiu. Diga isso em uma frase.",
+                          "done": [
+                            {
+                              "key": "slide:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Slide 2",
+                          "app": "Slides",
+                          "say": "No segundo, escreva o que a cooperativa vai fazer agora.",
+                          "tip": "Comece por “Próximo passo” e diga uma ação só.",
+                          "done": [
+                            {
+                              "key": "slide:0"
+                            },
+                            {
+                              "key": "slide:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Salvar e apresentar",
+                          "app": "Slides",
+                          "say": "Salve com um nome. Depois, toque em Apresentar e veja como quem assiste.",
+                          "tip": "Mudou alguma frase? Salve de novo antes de apresentar.",
+                          "done": [
+                            {
+                              "key": "criou:slides"
+                            },
+                            {
+                              "key": "apresentar"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Pense em quem assiste e responda embaixo.",
+                          "tip": "Uma boa ideia sem dono costuma ficar para o mês seguinte.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "slides": {
+                        "asks": ["O resultado", "O próximo passo"],
+                        "art": ["mercado"],
+                        "name": "Reunião de dezembro"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-2-1",
+                      "rules": [
+                        {
+                          "key": "criou:slides",
+                          "accept": ["sim"],
+                          "hint": "Escreva em todos os slides e salve a apresentação."
+                        },
+                        {
+                          "key": "apresentar",
+                          "accept": ["sim"],
+                          "hint": "Falta tocar em Apresentar para ver os slides passando."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Quem faz e até quando"],
+                          "hint": "Uma boa ideia sem dono costuma ficar para o mês seguinte.",
+                          "when": [
+                            {
+                              "is": "Mais cinco números",
+                              "say": "O resultado já está claro. Falta alguém para agir."
+                            },
+                            {
+                              "is": "Os erros de cada pessoa",
+                              "say": "Isso trava a conversa. O slide aponta para a frente."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        [
+                          "rascunho:Slides",
+                          "Dezembro fechou com sobra~Próximo passo: juntar as entregas da semana num dia só."
+                        ],
+                        [
+                          "salvar:pc",
+                          "slides|Reunião de dezembro|Dezembro fechou com sobra~Próximo passo: juntar as entregas da semana num dia só."
+                        ],
+                        [
+                          "apresentar",
+                          "Dezembro fechou com sobra~Próximo passo: juntar as entregas da semana num dia só."
+                        ],
+                        ["campo:fim", "Quem faz e até quando"]
+                      ],
+                      "explanation": "Dois slides bastam: um diz como foi, o outro, o que vem. Com um nome e uma data, a ideia sai do slide."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.0.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O selo da cooperativa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Desenhe um selo simples para os documentos da cooperativa. Depois, salve o projeto e exporte a imagem.",
+                    "hints": [
+                      "O selo sai pequeno no canto da folha. Poucas formas e poucas cores funcionam melhor."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-0-0-2-2",
+                      "band": "realizador",
+                      "title": "O selo da cooperativa",
+                      "goal": "Desenhe um selo simples para os documentos da cooperativa. Depois, salve o projeto e exporte a imagem.",
+                      "help": "O selo sai pequeno no canto da folha. Poucas formas e poucas cores funcionam melhor.",
+                      "apps": ["Desenho", "Arquivos"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual arquivo vai para o papel do contrato?",
+                          "choices": ["A imagem exportada", "O projeto", "Os dois juntos"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Desenhar",
+                          "app": "Desenho",
+                          "say": "Desenhe um selo com duas cores ou mais. Uma casa, uma folha ou uma letra servem.",
+                          "tip": "Comece pela forma maior e deixe um espaço vazio em volta.",
+                          "done": [
+                            {
+                              "key": "coloriu"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Salvar o projeto",
+                          "app": "Desenho",
+                          "say": "Dê um nome ao desenho e toque em Salvar o projeto.",
+                          "tip": "O nome fica no pé da janela. Selo da cooperativa é um bom nome.",
+                          "done": [
+                            {
+                              "key": "coloriu"
+                            },
+                            {
+                              "key": "pintou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Exportar a imagem",
+                          "app": "Desenho",
+                          "say": "Agora toque em Exportar imagem.",
+                          "tip": "Mudou alguma coisa depois de salvar? Salve o projeto de novo antes de exportar.",
+                          "done": [
+                            {
+                              "key": "coloriu"
+                            },
+                            {
+                              "key": "exportou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Você tem dois arquivos do mesmo desenho. Responda embaixo.",
+                          "tip": "Quem monta o contrato não precisa mudar o desenho.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "draw": {
+                        "colors": ["verde", "laranja", "azul"],
+                        "size": 8
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-0-0-2-2",
+                      "rules": [
+                        {
+                          "key": "cores",
+                          "accept": ["2", "3", "4", "5"],
+                          "hint": "O pedido quer duas cores ou mais no desenho."
+                        },
+                        {
+                          "key": "pintou",
+                          "accept": ["sim"],
+                          "hint": "Pinte o desenho e salve o projeto em Este PC."
+                        },
+                        {
+                          "key": "exportou",
+                          "accept": ["sim"],
+                          "hint": "Falta a imagem do mesmo desenho. Use Exportar imagem."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["A imagem exportada"],
+                          "hint": "Quem monta o contrato não precisa mudar o desenho.",
+                          "when": [
+                            {
+                              "is": "O projeto",
+                              "say": "O projeto fica com você, para ajustar depois. Ele não entra no texto."
+                            },
+                            {
+                              "is": "Os dois juntos",
+                              "say": "No contrato entra só uma figura. O projeto fica guardado."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        [
+                          "rascunho:Desenho",
+                          "0001100000111100011111101111111102222220022002200220022002200220"
+                        ],
+                        [
+                          "salvar:pc",
+                          "projeto|Selo da cooperativa|0001100000111100011111101111111102222220022002200220022002200220"
+                        ],
+                        [
+                          "salvar:pc",
+                          "imagem|Selo da cooperativa.png|0001100000111100011111101111111102222220022002200220022002200220"
+                        ],
+                        ["campo:fim", "A imagem exportada"]
+                      ],
+                      "explanation": "O projeto fica guardado para ajustes, e a imagem vai para os documentos. O mesmo selo em tudo mostra de onde vem cada papel."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-dados-organizados",
+                  "problemFamilyKey": "rl:lab:0-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "rl.lab.0.0.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "O relatório do mês",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Transformar os números do trabalho em uma decisão clara, com responsável e data.",
+              "prerequisites": ["Nenhum: os passos mostram onde tocar."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "informach.computacao",
+          "sourceKey": "rl.lab.0.0.2",
+          "skillKeys": ["pc-dados-organizados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 12
+          }
+        }
+      }
+    }
+  ]
+}

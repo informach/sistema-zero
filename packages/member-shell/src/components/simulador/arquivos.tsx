@@ -549,6 +549,7 @@ function Visto({ tela, f }: { tela: Tela; f: MachineFile }) {
           imagemDe(f, tintasDe(tela.c.draw?.colors ?? []))
         )}
         <figcaption className="kz-nome">{f.name}</figcaption>
+        {f.kind === 'som' && f.body ? <p>{f.body}</p> : null}
       </figure>
     )
   return (

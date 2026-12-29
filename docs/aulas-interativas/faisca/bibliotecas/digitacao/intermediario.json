@@ -1,0 +1,1052 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.digitacao",
+  "key": "digitacao-faisca-intermediario",
+  "contentVersion": 2,
+  "library": {
+    "slug": "digitacao-faisca-intermediario",
+    "title": "Digitação · Faísca · Intermediário",
+    "description": "Toque nos números no ritmo que quiser.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Os passos do tambor",
+      "invitation": "Toque nos números no ritmo que quiser.",
+      "label": "Digitação · 2 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.digitacao",
+      "key": "fa.digitacao.2.1",
+      "contentVersion": 2,
+      "content": {
+        "title": "Um toque por vez",
+        "description": "Encontrar os números de 1 a 3.",
+        "objectives": [
+          {
+            "key": "digitar",
+            "observableResult": "Encontrar os números de 1 a 3.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Digitar a sequência 1 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Digitar a sequência 2 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Digitar a sequência 3 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EI03CG05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Ache o número igual. Dê um toque só por vez."
+        ],
+        "professionalGuidance": [
+          "Observe a ordem dos toques nas três rodadas. Ache o número igual. Dê um toque só por vez.",
+          "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
+        ],
+        "variants": [
+          {
+            "key": "digitar",
+            "title": "Praticar no teclado",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Digitar cada sequência, conferir e corrigir quando necessário.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Ache o número igual. Dê um toque só por vez."
+            ],
+            "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Um toque por vez",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                    "hints": ["Ache o número igual. Dê um toque só por vez."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-fa-b-2-1-1",
+                      "band": "faisca",
+                      "title": "Um toque por vez",
+                      "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "help": "Ache o número igual. Dê um toque só por vez.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Ache o número",
+                          "app": "Digitação",
+                          "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                          "tip": "Ache o número igual. Dê um toque só por vez.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 1,
+                        "phrase": "11"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-fa-b-2-1-1",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "11"]],
+                      "explanation": "Você tocou nas teclas na ordem certa!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "fa.digitacao.2.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.digitacao.2.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Um toque por vez",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                    "hints": ["Ache o número igual. Dê um toque só por vez."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-fa-b-2-1-2",
+                      "band": "faisca",
+                      "title": "Um toque por vez",
+                      "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "help": "Ache o número igual. Dê um toque só por vez.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Ache o número",
+                          "app": "Digitação",
+                          "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                          "tip": "Ache o número igual. Dê um toque só por vez.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 2,
+                        "phrase": "22"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-fa-b-2-1-2",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "22"]],
+                      "explanation": "Você tocou nas teclas na ordem certa!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "fa.digitacao.2.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.digitacao.2.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Um toque por vez",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                    "hints": ["Ache o número igual. Dê um toque só por vez."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-fa-b-2-1-3",
+                      "band": "faisca",
+                      "title": "Um toque por vez",
+                      "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "help": "Ache o número igual. Dê um toque só por vez.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Ache o número",
+                          "app": "Digitação",
+                          "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                          "tip": "Ache o número igual. Dê um toque só por vez.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 3,
+                        "phrase": "33"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-fa-b-2-1-3",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "33"]],
+                      "explanation": "Você tocou nas teclas na ordem certa!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "fa.digitacao.2.1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.digitacao.2.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Um toque por vez",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com indicação visual e correção por tecla. Encontrar os números de 1 a 3.",
+              "objective": "Encontrar os números de 1 a 3.",
+              "prerequisites": ["Ter praticado o nível Básico."],
+              "supports": [
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Ache o número igual. Dê um toque só por vez."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "digitacao",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.digitacao",
+          "sourceKey": "fa.digitacao.2.1",
+          "skillKeys": ["pc-codigos-maquinas"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["digitacao-faisca"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.digitacao",
+      "key": "fa.digitacao.2.2",
+      "contentVersion": 2,
+      "content": {
+        "title": "Dois sons",
+        "description": "Tocar dois números diferentes em ordem.",
+        "objectives": [
+          {
+            "key": "digitar",
+            "observableResult": "Tocar dois números diferentes em ordem.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Digitar a sequência 1 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Digitar a sequência 2 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Digitar a sequência 3 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EI03CG05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Veja qual vem primeiro. Depois, mude de tecla."
+        ],
+        "professionalGuidance": [
+          "Observe a ordem dos toques nas três rodadas. Veja qual vem primeiro. Depois, mude de tecla.",
+          "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
+        ],
+        "variants": [
+          {
+            "key": "digitar",
+            "title": "Praticar no teclado",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Digitar cada sequência, conferir e corrigir quando necessário.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Veja qual vem primeiro. Depois, mude de tecla."
+            ],
+            "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Dois sons",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                    "hints": ["Veja qual vem primeiro. Depois, mude de tecla."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-fa-b-2-2-1",
+                      "band": "faisca",
+                      "title": "Dois sons",
+                      "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "help": "Veja qual vem primeiro. Depois, mude de tecla.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Mude de número",
+                          "app": "Digitação",
+                          "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                          "tip": "Veja qual vem primeiro. Depois, mude de tecla.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 1,
+                        "phrase": "21"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-fa-b-2-2-1",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "21"]],
+                      "explanation": "Você tocou nas teclas na ordem certa!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "fa.digitacao.2.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.digitacao.2.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Dois sons",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                    "hints": ["Veja qual vem primeiro. Depois, mude de tecla."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-fa-b-2-2-2",
+                      "band": "faisca",
+                      "title": "Dois sons",
+                      "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "help": "Veja qual vem primeiro. Depois, mude de tecla.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Mude de número",
+                          "app": "Digitação",
+                          "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                          "tip": "Veja qual vem primeiro. Depois, mude de tecla.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 2,
+                        "phrase": "32"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-fa-b-2-2-2",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "32"]],
+                      "explanation": "Você tocou nas teclas na ordem certa!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "fa.digitacao.2.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.digitacao.2.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Dois sons",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                    "hints": ["Veja qual vem primeiro. Depois, mude de tecla."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-fa-b-2-2-3",
+                      "band": "faisca",
+                      "title": "Dois sons",
+                      "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "help": "Veja qual vem primeiro. Depois, mude de tecla.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Mude de número",
+                          "app": "Digitação",
+                          "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                          "tip": "Veja qual vem primeiro. Depois, mude de tecla.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 3,
+                        "phrase": "13"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-fa-b-2-2-3",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "13"]],
+                      "explanation": "Você tocou nas teclas na ordem certa!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "fa.digitacao.2.2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.digitacao.2.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Dois sons",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com indicação visual e correção por tecla. Tocar dois números diferentes em ordem.",
+              "objective": "Tocar dois números diferentes em ordem.",
+              "prerequisites": ["Ter praticado o nível Básico."],
+              "supports": [
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Veja qual vem primeiro. Depois, mude de tecla."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "digitacao",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.digitacao",
+          "sourceKey": "fa.digitacao.2.2",
+          "skillKeys": ["pc-codigos-maquinas"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["digitacao-faisca"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.digitacao",
+      "key": "fa.digitacao.2.3",
+      "contentVersion": 2,
+      "content": {
+        "title": "Três batidas",
+        "description": "Seguir uma sequência de três números.",
+        "objectives": [
+          {
+            "key": "digitar",
+            "observableResult": "Seguir uma sequência de três números.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Digitar a sequência 1 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Digitar a sequência 2 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Digitar a sequência 3 na ordem apresentada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EI03CG05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Acompanhe com o dedo. Pare depois do terceiro toque."
+        ],
+        "professionalGuidance": [
+          "Observe a ordem dos toques nas três rodadas. Acompanhe com o dedo. Pare depois do terceiro toque.",
+          "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
+        ],
+        "variants": [
+          {
+            "key": "digitar",
+            "title": "Praticar no teclado",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Digitar cada sequência, conferir e corrigir quando necessário.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Acompanhe com o dedo. Pare depois do terceiro toque."
+            ],
+            "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Parte 1 · Três batidas",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                    "hints": ["Acompanhe com o dedo. Pare depois do terceiro toque."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-fa-b-2-3-1",
+                      "band": "faisca",
+                      "title": "Três batidas",
+                      "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "help": "Acompanhe com o dedo. Pare depois do terceiro toque.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Conte três toques",
+                          "app": "Digitação",
+                          "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                          "tip": "Acompanhe com o dedo. Pare depois do terceiro toque.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 1,
+                        "phrase": "231"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-fa-b-2-3-1",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "231"]],
+                      "explanation": "Você tocou nas teclas na ordem certa!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "fa.digitacao.2.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.digitacao.2.3:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Parte 2 · Três batidas",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                    "hints": ["Acompanhe com o dedo. Pare depois do terceiro toque."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-fa-b-2-3-2",
+                      "band": "faisca",
+                      "title": "Três batidas",
+                      "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "help": "Acompanhe com o dedo. Pare depois do terceiro toque.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Conte três toques",
+                          "app": "Digitação",
+                          "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                          "tip": "Acompanhe com o dedo. Pare depois do terceiro toque.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 2,
+                        "phrase": "312"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-fa-b-2-3-2",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "312"]],
+                      "explanation": "Você tocou nas teclas na ordem certa!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "fa.digitacao.2.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.digitacao.2.3:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Parte 3 · Três batidas",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                    "hints": ["Acompanhe com o dedo. Pare depois do terceiro toque."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "dg-fa-b-2-3-3",
+                      "band": "faisca",
+                      "title": "Três batidas",
+                      "goal": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                      "help": "Acompanhe com o dedo. Pare depois do terceiro toque.",
+                      "apps": ["Digitação"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "steps": [
+                        {
+                          "title": "Conte três toques",
+                          "app": "Digitação",
+                          "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
+                          "tip": "Acompanhe com o dedo. Pare depois do terceiro toque.",
+                          "done": [
+                            {
+                              "key": "digitou"
+                            }
+                          ]
+                        }
+                      ],
+                      "typing": {
+                        "level": 2,
+                        "round": 3,
+                        "phrase": "132"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "dg-fa-b-2-3-3",
+                      "rules": [
+                        {
+                          "key": "digitou",
+                          "accept": ["sim"],
+                          "hint": "Complete a sequência e volte à atividade."
+                        }
+                      ],
+                      "example": [["digitar", "132"]],
+                      "explanation": "Você tocou nas teclas na ordem certa!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pc-codigos-maquinas",
+                  "problemFamilyKey": "fa.digitacao.2.3",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "fa.digitacao.2.3:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Três batidas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Prática em três rodadas com indicação visual e correção por tecla. Seguir uma sequência de três números.",
+              "objective": "Seguir uma sequência de três números.",
+              "prerequisites": ["Ter praticado o nível Básico."],
+              "supports": [
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Acompanhe com o dedo. Pare depois do terceiro toque."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "digitacao",
+          "socioSkills": ["persistir-diante-do-erro", "rever-uma-decisao"]
+        },
+        "learning": {
+          "sourceNamespace": "informach.digitacao",
+          "sourceKey": "fa.digitacao.2.3",
+          "skillKeys": ["pc-codigos-maquinas"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["digitacao-faisca"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    }
+  ]
+}

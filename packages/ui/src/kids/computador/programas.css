@@ -1597,6 +1597,12 @@
     width: auto;
     height: 1.9rem;
   }
+  /* A tabela aberta só para ler: a frase inteira, sem rolar de lado. */
+  .kz-planilha-do-pc[data-lendo] td {
+    width: 100%;
+    padding-block: 0.6em;
+    white-space: normal;
+  }
   .kz-planilha-do-pc tr[data-nomes] > td {
     color: var(--sz-ink-muted);
     font-weight: 900;

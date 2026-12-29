@@ -3,9 +3,10 @@ import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-n
 import { AGE_BAND_DEFINITIONS } from '@sistemazero/core/age-bands'
 import { NOME_DO_NIVEL } from '../bibliotecas/dados'
 import { lerComoDados, lerRecurso } from '../bibliotecas/quadro/recursos'
-import { arquivosDaTela, pacotesDaTela } from './arquivos'
+import { arquivosDaTela } from './arquivos'
 import { faixaDeComputacao, type Nivel, nivelDoMapa } from './catalogo'
 import { textosDoJogo } from './falas'
+import { lerPacotes } from './ler-pacotes'
 import { jogoPublico, molduraPublica } from './recursos-publicos'
 
 /** O nome que a criança lê neste mapa, com a matéria e a ordem ("Computação · 1 de 3"). */
@@ -43,15 +44,13 @@ async function recursos(signal: AbortSignal, nivel: Nivel) {
   const { pasta } = arquivosDaTela(nivel)
   const text = async (caminho: string) => (await resource(caminho)).text()
   const url = (path: string) => lerComoDados(path, signal)
-  const pacotes = pacotesDaTela(nivel)
-  // Em desenvolvimento, ler as artes e o código em edição sem precisar refazer o build.
+  // Em edição, ler os arquivos locais sem precisar refazer os pacotes.
+  const pacotes =
+    process.env.NODE_ENV === 'production'
+      ? lerPacotes(nivel, signal)
+      : ([molduraPublica(nivel, signal, url, text), jogoPublico(nivel, url, text)] as const)
   const [comum, jogo, estudo, missao] = await Promise.all([
-    process.env.NODE_ENV === 'production'
-      ? resource(pacotes.moldura).then((r) => r.json() as ReturnType<typeof molduraPublica>)
-      : molduraPublica(nivel, signal, url, text),
-    process.env.NODE_ENV === 'production'
-      ? resource(pacotes.jogo).then((r) => r.json() as ReturnType<typeof jogoPublico>)
-      : jogoPublico(nivel, url, text),
+    ...pacotes,
     nivel === 'arquiteto-intermediario'
       ? Promise.all([import('./estudio'), url(pasta + 'chamada.mp4')]).then(([m, video]) =>
           m.prepararEstudio(video),

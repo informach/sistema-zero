@@ -1,0 +1,227 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-arquiteto",
+  "lessonSlug": "digitacao-arquiteto-aula-8",
+  "title": "Teste de espaço",
+  "blocks": [
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço. Comece com “lado > 3”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-aq-a-8-1",
+                  "band": "arquiteto",
+                  "title": "Teste de espaço",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Compare os valores",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 1,
+                    "phrase": "lado > 3"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-aq-a-8-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "lado > 3"]],
+                  "explanation": "Você digitou “lado > 3” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-aq-a-8-2",
+                  "band": "arquiteto",
+                  "title": "Teste de espaço",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Compare os valores",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 2,
+                    "phrase": "base >= 5"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-aq-a-8-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "base >= 5"]],
+                  "explanation": "Você digitou “base >= 5” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-aq-a-8-3",
+                  "band": "arquiteto",
+                  "title": "Teste de espaço",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Compare os valores",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 3,
+                    "phrase": "area <= 100"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-aq-a-8-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "area <= 100"]],
+                  "explanation": "Você digitou “area <= 100” na ordem certa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Preservar operadores compostos em uma condição.",
+      "intent": "application",
+      "blockKeys": ["orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

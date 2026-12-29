@@ -17,6 +17,7 @@ import type {
 } from '../convivio/tipos'
 import { AltoDaPagina } from '../moldura/alto-da-pagina'
 import { useCrianca, useFaixa } from '../moldura/faixa'
+import { FRASE_DO_MURAL } from '../nav'
 import { AvisosDaEquipe } from './avisos'
 import { Convite, type Mostrar, SemJogos } from './convite'
 import { JanelaJaLiberado, JanelaNoAr } from './janelas'
@@ -159,7 +160,7 @@ function TodosOsJogos({
     <>
       <AltoDaPagina
         titulo={titulo}
-        frase={context.space.description || 'Jogue, comente e mostre o que você criou.'}
+        frase={context.space.description || FRASE_DO_MURAL}
         fala={[
           `${titulo}.`,
           'Aqui você joga os jogos de outras crianças.',

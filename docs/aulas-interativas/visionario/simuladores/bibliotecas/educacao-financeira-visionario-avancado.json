@@ -1,0 +1,1774 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.educacao-financeira",
+  "key": "educacao-financeira-visionario-avancado",
+  "contentVersion": 3,
+  "library": {
+    "slug": "educacao-financeira-visionario-avancado",
+    "title": "Educação financeira · Visionário · Avançado",
+    "description": "48 atividades para investigar escolhas financeiras. Três estrelas por atividade, com demonstrações, caderno e comparação de resultados.",
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Jogo Longo",
+      "invitation": "Começar cedo, esperar ou vender? Teste decisões que só aparecem anos depois.",
+      "label": "Educação financeira · 3 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "vs.lab.2.2.0",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 1 · O preço por unidade",
+        "description": "Unidade, promoção, margem, câmbio, inflação e seguro em decisões do festival.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Escolher a comparação certa antes de decidir: por unidade, por custo ou por risco.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"A inflação de cada um\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"O desconto de verdade\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"Vale a pena o seguro?\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "planejar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT104",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Ache um produto com dois tamanhos. Qual tem o menor preço por quilo ou por litro?"
+        ],
+        "professionalGuidance": [
+          "Rodada 1: A inflação de cada um. Uma pessoa gastava R$ 100 com três coisas. Um ano depois, comprou as mesmas. Some as colunas e meça a inflação dela. → A cesta foi de R$ 100 para R$ 105: 5%. Sem internet, de 80 para 89: 11,25%. O IPCA usa a cesta de muitas famílias, e a sua pode ser diferente.",
+          "Rodada 2: O desconto de verdade. No mês passado, a caixa de luz custava R$ 200 nas duas lojas. Hoje, uma anuncia 30% e a outra, 5%. Veja quem baixou o preço. → A loja A subiu para 280 e tirou 30%: R$ 196, só 2% abaixo do mês passado. B cobra R$ 190. Anotar o preço antes mostra o desconto de verdade.",
+          "Rodada 3: Vale a pena o seguro?. Em 100 festivais, a equipe anotou quantas vezes o som quebrou e quanto custou. O seguro custa R$ 40 por festival. → Foram 4 × 200 + 1.500 = 2.300 em 100 festivais: R$ 23 cada. O seguro custa mais que isso, e troca um risco grande por um gasto certo."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A inflação de cada um",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Uma pessoa gastava R$ 100 com três coisas. Um ano depois, comprou as mesmas. Some as colunas e meça a inflação dela.",
+                    "hints": [
+                      "A inflação compara o preço da mesma cesta em duas datas. O item que pesa mais no gasto pesa mais na conta."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-0-0",
+                      "band": "visionario",
+                      "title": "A inflação de cada um",
+                      "goal": "Uma pessoa gastava R$ 100 com três coisas. Um ano depois, comprou as mesmas. Some as colunas e meça a inflação dela.",
+                      "help": "A inflação compara o preço da mesma cesta em duas datas. O item que pesa mais no gasto pesa mais na conta.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quanto a cesta inteira subiu?",
+                          "choices": ["5%", "12%", "22%"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "E para quem não paga internet?",
+                          "choices": ["5%", "11,25%", "25%"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Somar",
+                          "app": "Planilha",
+                          "say": "Toque em Somar para juntar os números da coluna.",
+                          "tip": "O resultado aparece embaixo da tabela.",
+                          "done": [
+                            {
+                              "key": "soma:usou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo. São duas perguntas.",
+                          "tip": "A cesta custava R$ 100. Some a coluna Depois.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "A mesma cesta, um ano depois",
+                        "colunas": ["Item", "Antes", "Depois"],
+                        "linhas": [
+                          {
+                            "nome": "Comida",
+                            "valores": [50, 56]
+                          },
+                          {
+                            "nome": "Transporte",
+                            "valores": [30, 33]
+                          },
+                          {
+                            "nome": "Internet",
+                            "valores": [20, 16]
+                          }
+                        ],
+                        "coluna": 1,
+                        "comandos": ["soma", "grafico"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-0-0",
+                      "rules": [
+                        {
+                          "key": "soma:usou",
+                          "accept": ["sim"],
+                          "hint": "Falta somar a coluna."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["5%"],
+                          "hint": "A cesta custava R$ 100. Some a coluna Depois.",
+                          "when": [
+                            {
+                              "is": "12%",
+                              "say": "Doze por cento é só a comida. A cesta tem três itens."
+                            },
+                            {
+                              "is": "22%",
+                              "say": "Você somou 12% e 10%. Porcentagens de itens diferentes não se somam."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["11,25%"],
+                          "hint": "Tire a linha da internet das duas colunas e refaça a comparação.",
+                          "when": [
+                            {
+                              "is": "5%",
+                              "say": "Sem a internet, que ficou mais barata, a conta muda."
+                            },
+                            {
+                              "is": "25%",
+                              "say": "Vinte e cinco compara com outro total. Antes, comida e transporte somavam R$ 80."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["soma", "sim"], ["campo:fim", "5%"], ["campo:p1", "11,25%"]],
+                      "explanation": "A cesta foi de R$ 100 para R$ 105: 5%. Sem internet, de 80 para 89: 11,25%. O IPCA usa a cesta de muitas famílias, e a sua pode ser diferente."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "vs:lab:2-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.2.2.0:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O desconto de verdade",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "No mês passado, a caixa de luz custava R$ 200 nas duas lojas. Hoje, uma anuncia 30% e a outra, 5%. Veja quem baixou o preço.",
+                    "hints": [
+                      "Compare o preço final com o do mês passado, e não com o da etiqueta de hoje."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-0-1",
+                      "band": "visionario",
+                      "title": "O desconto de verdade",
+                      "goal": "No mês passado, a caixa de luz custava R$ 200 nas duas lojas. Hoje, uma anuncia 30% e a outra, 5%. Veja quem baixou o preço.",
+                      "help": "Compare o preço final com o do mês passado, e não com o da etiqueta de hoje.",
+                      "apps": ["Mercado", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Onde a caixa de luz sai mais barata?",
+                          "choices": ["Na loja A", "Na loja B", "Dá no mesmo"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Contra os R$ 200 do mês passado, de quanto é o desconto de A?",
+                          "choices": ["2%", "4%", "30%"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ver o total de A",
+                          "app": "Mercado",
+                          "say": "Toque na loja A para ver o total.",
+                          "tip": "O total soma todas as linhas, com o frete e o desconto.",
+                          "done": [
+                            {
+                              "key": "somou:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Ver o total de B",
+                          "app": "Mercado",
+                          "say": "Agora abra a loja B e compare com o que você já viu.",
+                          "tip": "O total soma todas as linhas, com o frete e o desconto.",
+                          "done": [
+                            {
+                              "key": "somou:0"
+                            },
+                            {
+                              "key": "somou:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Compare os totais e responda embaixo. São duas perguntas.",
+                          "tip": "Olhe o total de cada loja.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "carrinhos",
+                        "nome": "Loja",
+                        "lojas": [
+                          {
+                            "linhas": [
+                              {
+                                "nome": "Preço de hoje",
+                                "valor": 280
+                              },
+                              {
+                                "nome": "Desconto de 30%",
+                                "porcento": -30
+                              }
+                            ]
+                          },
+                          {
+                            "linhas": [
+                              {
+                                "nome": "Preço de hoje",
+                                "valor": 200
+                              },
+                              {
+                                "nome": "Desconto de 5%",
+                                "porcento": -5
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-0-1",
+                      "rules": [
+                        {
+                          "key": "somou:0",
+                          "accept": ["sim"],
+                          "hint": "Falta ver o total da loja A."
+                        },
+                        {
+                          "key": "somou:1",
+                          "accept": ["sim"],
+                          "hint": "Falta ver o total da loja B."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Na loja B"],
+                          "hint": "Olhe o total de cada loja.",
+                          "when": [
+                            {
+                              "is": "Na loja A",
+                              "say": "O desconto de A é maior, sobre um preço que também é maior."
+                            },
+                            {
+                              "is": "Dá no mesmo",
+                              "say": "Os totais são diferentes. Leia os dois."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["2%"],
+                          "hint": "Quantos reais o total de A está abaixo de 200? Que parte de 200 é isso?",
+                          "when": [
+                            {
+                              "is": "4%",
+                              "say": "Quatro é a diferença em reais. A pergunta quer a porcentagem de 200."
+                            },
+                            {
+                              "is": "30%",
+                              "say": "Trinta compara com R$ 280, um preço que a loja acabou de subir."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["produto", "0"],
+                        ["produto", "1"],
+                        ["campo:fim", "Na loja B"],
+                        ["campo:p1", "2%"]
+                      ],
+                      "explanation": "A loja A subiu para 280 e tirou 30%: R$ 196, só 2% abaixo do mês passado. B cobra R$ 190. Anotar o preço antes mostra o desconto de verdade."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "vs:lab:2-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.2.2.0:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Vale a pena o seguro?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Em 100 festivais, a equipe anotou quantas vezes o som quebrou e quanto custou. O seguro custa R$ 40 por festival.",
+                    "hints": [
+                      "Multiplique cada conserto por quantas vezes ele aconteceu. Depois, divida por 100 festivais."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-0-2",
+                      "band": "visionario",
+                      "title": "Vale a pena o seguro?",
+                      "goal": "Em 100 festivais, a equipe anotou quantas vezes o som quebrou e quanto custou. O seguro custa R$ 40 por festival.",
+                      "help": "Multiplique cada conserto por quantas vezes ele aconteceu. Depois, divida por 100 festivais.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Em média, quanto o conserto custa por festival?",
+                          "choices": ["R$ 17", "R$ 23", "R$ 1.700"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Se a média é menor que o seguro, por que alguém paga por ele?",
+                          "choices": [
+                            "Para não ter que pagar R$ 1.500 de uma vez",
+                            "Porque sai mais barato na média",
+                            "Porque o som quebra quase sempre"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Somar",
+                          "app": "Planilha",
+                          "say": "Toque em Somar para juntar os números da coluna.",
+                          "tip": "O resultado aparece embaixo da tabela.",
+                          "done": [
+                            {
+                              "key": "soma:usou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo. São duas perguntas.",
+                          "tip": "Quatro cabos e uma mesa: quanto foi gasto nos 100 festivais?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "O que quebrou em 100 festivais",
+                        "colunas": ["Situação", "Vezes", "Conserto"],
+                        "linhas": [
+                          {
+                            "nome": "Nada",
+                            "valores": [95, 0]
+                          },
+                          {
+                            "nome": "Um cabo",
+                            "valores": [4, 200]
+                          },
+                          {
+                            "nome": "A mesa de som",
+                            "valores": [1, 1500]
+                          }
+                        ],
+                        "coluna": 1,
+                        "comandos": ["grafico", "soma"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-0-2",
+                      "rules": [
+                        {
+                          "key": "soma:usou",
+                          "accept": ["sim"],
+                          "hint": "Falta somar a coluna."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["R$ 23"],
+                          "hint": "Quatro cabos e uma mesa: quanto foi gasto nos 100 festivais?",
+                          "when": [
+                            {
+                              "is": "R$ 17",
+                              "say": "Você contou um cabo só. Foram quatro."
+                            },
+                            {
+                              "is": "R$ 1.700",
+                              "say": "Você somou um conserto de cada. Falta repetir os cabos e dividir por 100."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["Para não ter que pagar R$ 1.500 de uma vez"],
+                          "hint": "A média esconde o pior caso. O caixa da equipe aguentaria ele?",
+                          "when": [
+                            {
+                              "is": "Porque sai mais barato na média",
+                              "say": "Na média, o conserto custa menos que os R$ 40."
+                            },
+                            {
+                              "is": "Porque o som quebra quase sempre",
+                              "say": "Em 95 de 100 festivais, nada quebrou."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["soma", "sim"],
+                        ["campo:fim", "R$ 23"],
+                        ["campo:p1", "Para não ter que pagar R$ 1.500 de uma vez"]
+                      ],
+                      "explanation": "Foram 4 × 200 + 1.500 = 2.300 em 100 festivais: R$ 23 cada. O seguro custa mais que isso, e troca um risco grande por um gasto certo."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "vs:lab:2-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.2.2.0:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "O preço por unidade",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Escolher a comparação certa antes de decidir: por unidade, por custo ou por risco.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "vs.lab.2.2.0",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "vs.lab.2.2.1",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 2 · Juro sobre juro",
+        "description": "Juro composto a favor e contra: aplicação, cartão, parcelas e promessas.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Prever como um valor cresce no tempo e desconfiar de promessa boa demais.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"O ganho de verdade\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"O dobro do tempo\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"A promessa de 8% ao mês\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "planejar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Procure uma taxa ao mês em uma propaganda. Quanto ela dá em um ano?"],
+        "professionalGuidance": [
+          "Rodada 1: O ganho de verdade. A aplicação cresceu, e os preços também. Descubra quantas cestas o dinheiro compra em cada ano. Esse é o ganho de verdade. → De 2 para 2,1 cestas: 5% de juro real. A conta exata divide 1,092 por 1,04. Se a inflação passa do rendimento, o saldo sobe e compra menos.",
+          "Rodada 2: O dobro do tempo. R$ 1.000 rendem 9% ao ano. Uma pessoa deixa 8 anos e outra, 16. Avance até 16 e compare o que cada uma ganhou. → Em 8 anos, R$ 1.000 viraram perto de 1.993. Em 16, perto de 3.970. A cada 8 anos o saldo dobra: é o crescimento exponencial.",
+          "Rodada 3: A promessa de 8% ao mês. Um anúncio promete 8% ao mês, garantido. Avance 12 meses com R$ 100 e veja o que essa promessa diz para um ano. → Oito por cento ao mês dariam 152% ao ano, garantidos. Ninguém garante isso. A CVM mostra quem tem autorização para oferecer investimento."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O ganho de verdade",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A aplicação cresceu, e os preços também. Descubra quantas cestas o dinheiro compra em cada ano. Esse é o ganho de verdade.",
+                    "hints": ["Divida o saldo pelo preço da cesta nas duas edições."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-1-0",
+                      "band": "visionario",
+                      "title": "O ganho de verdade",
+                      "goal": "A aplicação cresceu, e os preços também. Descubra quantas cestas o dinheiro compra em cada ano. Esse é o ganho de verdade.",
+                      "help": "Divida o saldo pelo preço da cesta nas duas edições.",
+                      "apps": ["Jornal", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantas cestas o dinheiro compra agora?",
+                          "choices": ["1,9", "2", "2,1"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "O saldo subiu 9,2% e a cesta, 4%. Quanto o poder de compra subiu?",
+                          "choices": ["5%", "5,2%", "13,2%"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ler ano passado",
+                          "app": "Jornal",
+                          "say": "Toque em Ano passado e leia os números.",
+                          "tip": "Os números estão na manchete e no texto.",
+                          "done": [
+                            {
+                              "key": "linha:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Ler este ano",
+                          "app": "Jornal",
+                          "say": "Agora toque em Este ano e veja o que mudou.",
+                          "tip": "Os números estão na manchete e no texto.",
+                          "done": [
+                            {
+                              "key": "linha:0"
+                            },
+                            {
+                              "key": "linha:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Compare as edições e responda embaixo. São duas perguntas.",
+                          "tip": "Quantas vezes R$ 520 cabem em R$ 1.092?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "jornal",
+                        "edicoes": [
+                          {
+                            "nome": "Ano passado",
+                            "manchete": "Aplicação: R$ 1.000",
+                            "texto": "A cesta do mês custa R$ 500."
+                          },
+                          {
+                            "nome": "Este ano",
+                            "manchete": "Aplicação: R$ 1.092",
+                            "texto": "A mesma cesta custa R$ 520."
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-1-0",
+                      "rules": [
+                        {
+                          "key": "linha:0",
+                          "accept": ["sim"],
+                          "hint": "Falta tocar em Ano passado."
+                        },
+                        {
+                          "key": "linha:1",
+                          "accept": ["sim"],
+                          "hint": "Falta tocar em Este ano."
+                        },
+                        {
+                          "key": "linha",
+                          "accept": ["1"],
+                          "hint": "Deixe aberta a edição mais recente."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["2,1"],
+                          "hint": "Quantas vezes R$ 520 cabem em R$ 1.092?",
+                          "when": [
+                            {
+                              "is": "2",
+                              "say": "Duas era no ano passado. Sobram R$ 52 depois de comprar duas."
+                            },
+                            {
+                              "is": "1,9",
+                              "say": "Confira a divisão: duas cestas já custam R$ 1.040, e ainda sobra."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["5%"],
+                          "hint": "De 2 cestas para 2,1. Que parte de 2 é esse aumento?",
+                          "when": [
+                            {
+                              "is": "5,2%",
+                              "say": "Tirar uma taxa da outra chega perto, mas não é exato. Use as cestas."
+                            },
+                            {
+                              "is": "13,2%",
+                              "say": "Você somou. O aumento dos preços tira parte do ganho."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["linha", "0"],
+                        ["linha", "1"],
+                        ["campo:fim", "2,1"],
+                        ["campo:p1", "5%"]
+                      ],
+                      "explanation": "De 2 para 2,1 cestas: 5% de juro real. A conta exata divide 1,092 por 1,04. Se a inflação passa do rendimento, o saldo sobe e compra menos."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "vs:lab:2-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.2.2.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O dobro do tempo",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "R$ 1.000 rendem 9% ao ano. Uma pessoa deixa 8 anos e outra, 16. Avance até 16 e compare o que cada uma ganhou.",
+                    "hints": [
+                      "Passe devagar pelo ano 8 e anote o saldo. O ganho é o que passa de R$ 1.000."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-1-1",
+                      "band": "visionario",
+                      "title": "O dobro do tempo",
+                      "goal": "R$ 1.000 rendem 9% ao ano. Uma pessoa deixa 8 anos e outra, 16. Avance até 16 e compare o que cada uma ganhou.",
+                      "help": "Passe devagar pelo ano 8 e anote o saldo. O ganho é o que passa de R$ 1.000.",
+                      "apps": ["Investimentos", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Com o dobro do tempo, o que acontece com o ganho?",
+                          "choices": ["Dobra", "Quase triplica", "Fica igual"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "De 0 a 8 anos, o saldo quase dobrou. E de 8 a 16?",
+                          "choices": ["Quase dobrou de novo", "Subiu o mesmo valor", "Subiu menos"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Avançar 16 anos",
+                          "app": "Investimentos",
+                          "say": "Em Investimentos, avance até o ano 16, um passo de cada vez.",
+                          "tip": "Leia o valor a cada avanço. O gráfico mostra o caminho.",
+                          "done": [
+                            {
+                              "key": "periodos",
+                              "is": "16"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia o valor e responda embaixo. São duas perguntas.",
+                          "tip": "Nos primeiros 8 anos, o ganho foi perto de R$ 993. E em 16?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "periodos",
+                        "nome": "Anos",
+                        "max": 20,
+                        "inicio": 1000,
+                        "conta": {
+                          "tipo": "juro",
+                          "porcento": 9,
+                          "composto": true
+                        },
+                        "rotulo": "Saldo"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-1-1",
+                      "rules": [
+                        {
+                          "key": "periodos",
+                          "accept": ["16"],
+                          "hint": "A comparação termina no ano 16. Avance ou volte até lá."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Quase triplica"],
+                          "hint": "Nos primeiros 8 anos, o ganho foi perto de R$ 993. E em 16?",
+                          "when": [
+                            {
+                              "is": "Dobra",
+                              "say": "Dobraria com juro simples. Divida um ganho pelo outro."
+                            },
+                            {
+                              "is": "Fica igual",
+                              "say": "Compare os saldos do ano 8 e do ano 16."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["Quase dobrou de novo"],
+                          "hint": "Divida o saldo do ano 16 pelo do ano 8.",
+                          "when": [
+                            {
+                              "is": "Subiu o mesmo valor",
+                              "say": "O valor cresceu mais: foi de 1.993 para 3.970."
+                            },
+                            {
+                              "is": "Subiu menos",
+                              "say": "Olhe o gráfico: a curva fica mais inclinada."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["periodos", "16"],
+                        ["campo:fim", "Quase triplica"],
+                        ["campo:p1", "Quase dobrou de novo"]
+                      ],
+                      "explanation": "Em 8 anos, R$ 1.000 viraram perto de 1.993. Em 16, perto de 3.970. A cada 8 anos o saldo dobra: é o crescimento exponencial."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "vs:lab:2-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.2.2.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "A promessa de 8% ao mês",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Um anúncio promete 8% ao mês, garantido. Avance 12 meses com R$ 100 e veja o que essa promessa diz para um ano.",
+                    "hints": [
+                      "Compare o resultado com a Selic, a taxa básica do país, que fica perto de 1% ao mês quando está alta."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-1-2",
+                      "band": "visionario",
+                      "title": "A promessa de 8% ao mês",
+                      "goal": "Um anúncio promete 8% ao mês, garantido. Avance 12 meses com R$ 100 e veja o que essa promessa diz para um ano.",
+                      "help": "Compare o resultado com a Selic, a taxa básica do país, que fica perto de 1% ao mês quando está alta.",
+                      "apps": ["Investimentos", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quanto o anúncio promete em um ano?",
+                          "choices": ["8%", "96%", "Cerca de 152%"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "O que fazer diante dessa promessa?",
+                          "choices": [
+                            "Desconfiar e conferir na CVM",
+                            "Pôr pouco dinheiro para testar",
+                            "Chamar amigos para ganhar mais"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Avançar 12 meses",
+                          "app": "Investimentos",
+                          "say": "Em Investimentos, avance até o mês 12, um passo de cada vez.",
+                          "tip": "Leia o valor a cada avanço. O gráfico mostra o caminho.",
+                          "done": [
+                            {
+                              "key": "periodos",
+                              "is": "12"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia o valor e responda embaixo. São duas perguntas.",
+                          "tip": "Quanto há a mais que R$ 100 no mês 12?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "periodos",
+                        "nome": "Meses",
+                        "max": 12,
+                        "inicio": 100,
+                        "conta": {
+                          "tipo": "juro",
+                          "porcento": 8,
+                          "composto": true
+                        },
+                        "rotulo": "Promessa"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-1-2",
+                      "rules": [
+                        {
+                          "key": "periodos",
+                          "accept": ["12"],
+                          "hint": "A promessa é para um ano. Avance até o mês 12."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Cerca de 152%"],
+                          "hint": "Quanto há a mais que R$ 100 no mês 12?",
+                          "when": [
+                            {
+                              "is": "8%",
+                              "say": "Oito por cento é em um mês."
+                            },
+                            {
+                              "is": "96%",
+                              "say": "Noventa e seis é 12 × 8, a conta do juro simples."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["Desconfiar e conferir na CVM"],
+                          "hint": "Quem pode garantir um ganho tão maior que o do mercado?",
+                          "when": [
+                            {
+                              "is": "Pôr pouco dinheiro para testar",
+                              "say": "Golpes assim pagam o começo para a pessoa confiar e pôr mais."
+                            },
+                            {
+                              "is": "Chamar amigos para ganhar mais",
+                              "say": "Ganhar por trazer gente é o sinal da pirâmide: quem entra paga quem já estava."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["periodos", "12"],
+                        ["campo:fim", "Cerca de 152%"],
+                        ["campo:p1", "Desconfiar e conferir na CVM"]
+                      ],
+                      "explanation": "Oito por cento ao mês dariam 152% ao ano, garantidos. Ninguém garante isso. A CVM mostra quem tem autorização para oferecer investimento."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "vs:lab:2-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.2.2.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Juro sobre juro",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Prever como um valor cresce no tempo e desconfiar de promessa boa demais.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "vs.lab.2.2.1",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "vs.lab.2.2.2",
+      "contentVersion": 5,
+      "content": {
+        "title": "Laboratório 3 · Dividendo e venda",
+        "description": "Resultado, prazo, risco, imposto e o que um número do mercado permite dizer.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Ler um investimento por inteiro: o que entrou, em quanto tempo e com que risco.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver \"O que sobra depois do imposto\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver \"Quando o juro sobe\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver \"A média e o caminho\".",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["comparar", "planejar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o pedido e use os programas que precisar. No fim, confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Leia uma notícia sobre ações. O que é fato ali e o que é previsão?"],
+        "professionalGuidance": [
+          "Rodada 1: O que sobra depois do imposto. R$ 1.000 ficaram 11 meses em cada aplicação. Uma paga imposto sobre o que rendeu e a outra não. Compare o que sobra. → CDB: 120 − 24 = 96. LCI: 100. Para empatar, o CDB precisaria de 100 ÷ 0,8 = R$ 125. Compare sempre depois do imposto.",
+          "Rodada 2: Quando o juro sobe. Um título paga R$ 1.265 daqui a um ano. O juro do país subiu. Calcule quanto alguém aceita pagar por ele hoje. → O preço foi de 1.150 para 1.265 ÷ 1,15 = 1.100. Quando o juro sobe, o título antigo vale menos para quem vende antes do fim.",
+          "Rodada 3: A média e o caminho. A tabela mostra em quanto R$ 100 se transformaram em cada ano. O anúncio diz “média de 10% ao ano”. Confira o que sobrou. → Foi 100 → 130 → 104 → 124,80, e não 133,10. A queda age sobre tudo o que você já tinha. Pergunte pelo caminho, e não só pela média."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Usar os programas do computador, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+            ],
+            "alternatives": ["Tocar em Dica ou desfazer a última ação antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O que sobra depois do imposto",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "R$ 1.000 ficaram 11 meses em cada aplicação. Uma paga imposto sobre o que rendeu e a outra não. Compare o que sobra.",
+                    "hints": [
+                      "O imposto conta só sobre o rendimento. O dinheiro que você pôs não paga."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-2-0",
+                      "band": "visionario",
+                      "title": "O que sobra depois do imposto",
+                      "goal": "R$ 1.000 ficaram 11 meses em cada aplicação. Uma paga imposto sobre o que rendeu e a outra não. Compare o que sobra.",
+                      "help": "O imposto conta só sobre o rendimento. O dinheiro que você pôs não paga.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quem deixa mais dinheiro no bolso?",
+                          "choices": ["CDB", "LCI", "Poupança"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Quanto o CDB precisa render, com 20% de imposto, para empatar com a LCI?",
+                          "choices": ["R$ 120", "R$ 124", "R$ 125"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Fazer o gráfico",
+                          "app": "Planilha",
+                          "say": "Toque em Gráfico de barras e compare o tamanho delas.",
+                          "tip": "O botão fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "grafico",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo. São duas perguntas.",
+                          "tip": "Tire o imposto de cada rendimento.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "Onze meses com R$ 1.000",
+                        "colunas": ["Aplicação", "Rendeu", "Imposto"],
+                        "linhas": [
+                          {
+                            "nome": "CDB",
+                            "valores": [120, 24]
+                          },
+                          {
+                            "nome": "LCI",
+                            "valores": [100, 0]
+                          },
+                          {
+                            "nome": "Poupança",
+                            "valores": [70, 0]
+                          }
+                        ],
+                        "coluna": 1,
+                        "comandos": ["grafico", "ordem"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-2-0",
+                      "rules": [
+                        {
+                          "key": "grafico",
+                          "accept": ["2"],
+                          "hint": "Falta fazer o gráfico de barras."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["LCI"],
+                          "hint": "Tire o imposto de cada rendimento.",
+                          "when": [
+                            {
+                              "is": "CDB",
+                              "say": "O CDB rendeu mais, mas pagou R$ 24 de imposto."
+                            },
+                            {
+                              "is": "Poupança",
+                              "say": "A poupança não paga imposto, e rendeu menos que a LCI."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["R$ 125"],
+                          "hint": "Depois do imposto, sobram 80% do que rendeu. Oitenta por cento de quanto dá 100?",
+                          "when": [
+                            {
+                              "is": "R$ 120",
+                              "say": "Com 120, sobram 96. Falta um pouco."
+                            },
+                            {
+                              "is": "R$ 124",
+                              "say": "Você somou o imposto de antes. Com 124, sobram 99,20."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [["grafico", "2"], ["campo:fim", "LCI"], ["campo:p1", "R$ 125"]],
+                      "explanation": "CDB: 120 − 24 = 96. LCI: 100. Para empatar, o CDB precisaria de 100 ÷ 0,8 = R$ 125. Compare sempre depois do imposto."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "vs:lab:2-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.2.2.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Quando o juro sobe",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Um título paga R$ 1.265 daqui a um ano. O juro do país subiu. Calcule quanto alguém aceita pagar por ele hoje.",
+                    "hints": [
+                      "O preço é o valor que, crescendo com a taxa, chega a R$ 1.265 em um ano."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-2-1",
+                      "band": "visionario",
+                      "title": "Quando o juro sobe",
+                      "goal": "Um título paga R$ 1.265 daqui a um ano. O juro do país subiu. Calcule quanto alguém aceita pagar por ele hoje.",
+                      "help": "O preço é o valor que, crescendo com a taxa, chega a R$ 1.265 em um ano.",
+                      "apps": ["Jornal", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quanto pagar hoje para ganhar 15% em um ano?",
+                          "choices": ["R$ 1.075,25", "R$ 1.100", "R$ 1.150"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "E quem já tinha o título e espera até o fim?",
+                          "choices": ["Recebe R$ 1.265", "Perde R$ 50", "Recebe 15%"]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Ler ontem",
+                          "app": "Jornal",
+                          "say": "Toque em Ontem e leia os números.",
+                          "tip": "Os números estão na manchete e no texto.",
+                          "done": [
+                            {
+                              "key": "linha:0"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Ler hoje",
+                          "app": "Jornal",
+                          "say": "Agora toque em Hoje e veja o que mudou.",
+                          "tip": "Os números estão na manchete e no texto.",
+                          "done": [
+                            {
+                              "key": "linha:0"
+                            },
+                            {
+                              "key": "linha:1"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Compare as edições e responda embaixo. São duas perguntas.",
+                          "tip": "Que valor vezes 1,15 dá 1.265?",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "jornal",
+                        "edicoes": [
+                          {
+                            "nome": "Ontem",
+                            "manchete": "Meta da Selic: 10% ao ano",
+                            "texto": "O título custa R$ 1.150."
+                          },
+                          {
+                            "nome": "Hoje",
+                            "manchete": "Meta da Selic: 15% ao ano",
+                            "texto": "O título ainda paga R$ 1.265 em um ano."
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-2-1",
+                      "rules": [
+                        {
+                          "key": "linha:0",
+                          "accept": ["sim"],
+                          "hint": "Falta tocar em Ontem."
+                        },
+                        {
+                          "key": "linha:1",
+                          "accept": ["sim"],
+                          "hint": "Falta tocar em Hoje."
+                        },
+                        {
+                          "key": "linha",
+                          "accept": ["1"],
+                          "hint": "Deixe aberta a edição mais recente."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["R$ 1.100"],
+                          "hint": "Que valor vezes 1,15 dá 1.265?",
+                          "when": [
+                            {
+                              "is": "R$ 1.075,25",
+                              "say": "Você tirou 15% de 1.265. Os 15% contam sobre o preço, e não sobre o final."
+                            },
+                            {
+                              "is": "R$ 1.150",
+                              "say": "Com 1.150, o ganho seria de 10%, a taxa de ontem."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["Recebe R$ 1.265"],
+                          "hint": "O que foi combinado para daqui a um ano mudou?",
+                          "when": [
+                            {
+                              "is": "Perde R$ 50",
+                              "say": "Só perde se vender hoje. No fim do prazo, o valor é o combinado."
+                            },
+                            {
+                              "is": "Recebe 15%",
+                              "say": "Quem comprou por R$ 1.150 continua ganhando 10%."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["linha", "0"],
+                        ["linha", "1"],
+                        ["campo:fim", "R$ 1.100"],
+                        ["campo:p1", "Recebe R$ 1.265"]
+                      ],
+                      "explanation": "O preço foi de 1.150 para 1.265 ÷ 1,15 = 1.100. Quando o juro sobe, o título antigo vale menos para quem vende antes do fim."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "vs:lab:2-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.2.2.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "A média e o caminho",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A tabela mostra em quanto R$ 100 se transformaram em cada ano. O anúncio diz “média de 10% ao ano”. Confira o que sobrou.",
+                    "hints": [
+                      "O segundo ano começa com o que sobrou do primeiro, e não com R$ 100."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "id": "lab-2-2-2-2",
+                      "band": "visionario",
+                      "title": "A média e o caminho",
+                      "goal": "A tabela mostra em quanto R$ 100 se transformaram em cada ano. O anúncio diz “média de 10% ao ano”. Confira o que sobrou.",
+                      "help": "O segundo ano começa com o que sobrou do primeiro, e não com R$ 100.",
+                      "apps": ["Planilha", "Calculadora"],
+                      "model": "desktop",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quem deixou R$ 100 pelos três anos ficou com quanto?",
+                          "choices": ["R$ 110", "R$ 124,80", "R$ 133,10"]
+                        },
+                        {
+                          "id": "p1",
+                          "label": "O que o anúncio esconde?",
+                          "choices": [
+                            "Um ano de queda pesa mais que a média",
+                            "A média está errada",
+                            "Nada, deu na mesma"
+                          ]
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "title": "Achar a média",
+                          "app": "Planilha",
+                          "say": "Toque em Média.",
+                          "tip": "A média divide o total em partes iguais, uma para cada linha.",
+                          "done": [
+                            {
+                              "key": "media:usou"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Fazer o gráfico",
+                          "app": "Planilha",
+                          "say": "Toque em Gráfico de barras e compare o tamanho delas.",
+                          "tip": "O botão fica no alto da planilha.",
+                          "done": [
+                            {
+                              "key": "media:usou"
+                            },
+                            {
+                              "key": "grafico",
+                              "is": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Responder",
+                          "say": "Leia a planilha e responda embaixo. São duas perguntas.",
+                          "tip": "Faça 100 × 1,3. Depois, multiplique por 0,8 e por 1,2.",
+                          "done": [
+                            {
+                              "key": "respondeu"
+                            }
+                          ]
+                        }
+                      ],
+                      "panel": {
+                        "tipo": "tabela",
+                        "titulo": "R$ 100 viram quanto no ano?",
+                        "colunas": ["Ano", "Viram"],
+                        "linhas": [
+                          {
+                            "nome": "Ano 1",
+                            "valores": [130]
+                          },
+                          {
+                            "nome": "Ano 2",
+                            "valores": [80]
+                          },
+                          {
+                            "nome": "Ano 3",
+                            "valores": [120]
+                          }
+                        ],
+                        "coluna": 1,
+                        "comandos": ["media", "grafico"]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "id": "lab-2-2-2-2",
+                      "rules": [
+                        {
+                          "key": "media:usou",
+                          "accept": ["sim"],
+                          "hint": "Falta tocar em Média."
+                        },
+                        {
+                          "key": "grafico",
+                          "accept": ["2"],
+                          "hint": "Falta fazer o gráfico de barras."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["R$ 124,80"],
+                          "hint": "Faça 100 × 1,3. Depois, multiplique por 0,8 e por 1,2.",
+                          "when": [
+                            {
+                              "is": "R$ 110",
+                              "say": "Esse é o valor médio de um ano. Aqui são três, um depois do outro."
+                            },
+                            {
+                              "is": "R$ 133,10",
+                              "say": "Isso seria com 10% certos nos três anos. O caminho foi outro."
+                            }
+                          ]
+                        },
+                        {
+                          "key": "campo:p1",
+                          "accept": ["Um ano de queda pesa mais que a média"],
+                          "hint": "A média das taxas está certa. Por que o resultado ficou menor que R$ 133,10?",
+                          "when": [
+                            {
+                              "is": "A média está errada",
+                              "say": "De +30, −20 e +20, a média é 10. A conta está certa."
+                            },
+                            {
+                              "is": "Nada, deu na mesma",
+                              "say": "Faltaram mais de R$ 8 para chegar ao que a média sugere."
+                            }
+                          ]
+                        }
+                      ],
+                      "example": [
+                        ["media", "sim"],
+                        ["grafico", "2"],
+                        ["campo:fim", "R$ 124,80"],
+                        ["campo:p1", "Um ano de queda pesa mais que a média"]
+                      ],
+                      "explanation": "Foi 100 → 130 → 104 → 124,80, e não 133,10. A queda age sobre tudo o que você já tinha. Pergunte pelo caminho, e não só pela média."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "vs:lab:2-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "vs.lab.2.2.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Dividendo e venda",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas no computador, com conferência e recado próprio para cada engano.",
+              "objective": "Ler um investimento por inteiro: o que entrou, em quanto tempo e com que risco.",
+              "prerequisites": ["Ter jogado a mesma parada no nível anterior."],
+              "supports": [
+                "Passos à vista, dica em cada passo, atalhos de teclado e o botão de desfazer."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "vs.lab.2.2.2",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    }
+  ]
+}

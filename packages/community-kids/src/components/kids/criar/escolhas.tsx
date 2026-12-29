@@ -85,7 +85,7 @@ function EscolhaDeProjeto({
         como={Link}
         href={href}
         prefetch={false}
-        className="h-full"
+        className="kz-escolha-projeto h-full"
         figura={<ArteDaFerramenta id={id} className="size-18 rounded-(--fx-raio) sm:size-24" />}
         nome={
           <span className="flex flex-wrap items-center gap-x-2 gap-y-1">

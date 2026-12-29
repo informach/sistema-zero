@@ -3,6 +3,8 @@
 @import "@sistemazero/ui/console.css";
 @import "@sistemazero/ui/styles/console-scrollbars.css";
 /* As peças do Kids: o Estúdio do Explorador, na prévia de uma faixa, é montado com elas. */
+/* As cores do Kids (`--sz-card`, `--sz-line`…): sem elas a prévia da criança perde fundo e borda. */
+@import "@sistemazero/ui/palettes.css";
 @import "@sistemazero/ui/kids/regua.css";
 @import "@sistemazero/ui/kids/pecas.css";
 @import "@sistemazero/ui/kids/computador.css";

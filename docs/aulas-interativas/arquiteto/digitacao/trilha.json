@@ -1,0 +1,28 @@
+{
+  "versao": 1,
+  "publico": "kids",
+  "faixa": "arquiteto",
+  "area": "digitacao",
+  "nome": "Digitação",
+  "objetivo": "Registre espaços da escola e suas medidas. Digite as expressões que ajudam a dimensionar o projeto. Passe os dados da planta para pequenas linhas de código. Confira a medida, o cálculo e o código do painel.",
+  "metas": [
+    "Digitar legendas e medidas de uma planta com postura confortável.",
+    "Registrar dimensões e digitar operações com parênteses.",
+    "Transcrever variáveis, comparações e comandos de exibição.",
+    "Transcrever os dados de um pátio quadrado até a exibição da área."
+  ],
+  "cursos": [
+    {
+      "slug": "digitacao-arquiteto",
+      "titulo": "Digitação · Arquiteto",
+      "bncc": ["EF69LP56"],
+      "competencias": ["persistir-diante-do-erro", "rever-uma-decisao"]
+    }
+  ],
+  "bibliotecas": [
+    "digitacao-arquiteto-basico",
+    "digitacao-arquiteto-intermediario",
+    "digitacao-arquiteto-avancado",
+    "digitacao-arquiteto-desafio-final"
+  ]
+}

@@ -26,8 +26,8 @@ afterEach(async () => {
   await Promise.all(rigs.splice(0).map((rig) => rig.dispose()))
 })
 
-async function setup() {
-  const rig = await createMultiplayerRig()
+async function setup(options: { isolatedDatabase?: boolean } = {}) {
+  const rig = await createMultiplayerRig(options)
   rigs.push(rig)
   const kernel = await loadCommittedKernel()
   const processId = randomUUID()
@@ -59,15 +59,14 @@ async function status(rig: MultiplayerRig, roomId: string) {
 dbTest(
   'sala aberta sem dono que renove a posse fecha na varredura e devolve slot e vaga',
   async () => {
-    const { rig, rooms, store, created } = await setup()
+    // A varredura é global. Os testes de origem gravam salas sem slots para
+    // testar as constraints. Em uma suíte longa essas salas também vencem.
+    const { rig, rooms, store, created } = await setup({ isolatedDatabase: true })
     await store.open(created.roomId)
     expect((await status(rig, created.roomId))?.status).toBe('lobby')
     rig.clock.set(new Date(rig.clock.now().getTime() + limits.processLeaseMs + 1_000).toISOString())
-    // O banco dos testes é compartilhado: a varredura também fecha salas abandonadas por outros
-    // testes. A prova é sobre a sala deste teste (logo abaixo), não sobre a contagem global.
-    const swept = await rooms.sweepAbandoned()
-    expect(swept.failed).toBe(0)
-    expect(swept.closed).toBeGreaterThanOrEqual(1)
+    expect(await rooms.sweepAbandoned()).toEqual({ closed: 1, failed: 0 })
+    expect(await rooms.sweepAbandoned()).toEqual({ closed: 0, failed: 0 })
     expect(await status(rig, created.roomId)).toEqual({
       status: 'closed',
       close_reason: 'owner-lost',

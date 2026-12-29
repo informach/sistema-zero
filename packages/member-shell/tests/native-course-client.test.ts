@@ -98,3 +98,17 @@ test('consultas auxiliares Kids têm prazo no transporte e conservam readonly', 
   expect(calls.every((call) => call.options?.timeoutMs === 1500)).toBe(true)
   expect(calls.every((call) => !call.options?.method || call.options.method === 'GET')).toBe(true)
 })
+
+test('em Aprender e Desafios o pedido principal de trilhas tolera 1,5 s sem repetir a leitura', async () => {
+  const calls: { path: string; options?: CallOpts }[] = []
+  const read = async <T>(path: string, options?: CallOpts): Promise<GatewayResponse<T>> => {
+    calls.push({ path, options })
+    return { status: 503, body: null as T }
+  }
+  const members = createMembersClient(
+    { gatewayFetch: read, gatewayFetchReadonly: read, gatewayFetchHmac: read },
+    { audience: 'kids' },
+  )
+  expect(await members.bandTracksReadonly('required')).toBeNull()
+  expect(calls).toEqual([{ path: '/members/band-tracks', options: { timeoutMs: 5000 } }])
+})

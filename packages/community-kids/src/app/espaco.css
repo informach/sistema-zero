@@ -283,6 +283,18 @@
     gap: calc(var(--fx-vao) * 0.5);
     min-width: 0;
   }
+  .kz-numeros-grandes.kz-percurso > li {
+    gap: calc(var(--fx-icone) * 0.6);
+  }
+  .kz-numeros-grandes.kz-percurso > li > span:last-child,
+  .kz-percurso .kz-nome {
+    display: block;
+  }
+  /* A segunda linha mantém a altura do texto da faixa, inclusive ao quebrar. */
+  .kz-percurso .kz-apoio,
+  [aria-labelledby="meu-percurso"] + nav .kz-porta__texto .kz-apoio {
+    display: inline;
+  }
   .kz-numeros-grandes > li > .kz-ladrilho {
     --kz-lado: calc(var(--fx-ladrilho) * 1.2);
   }
@@ -577,7 +589,8 @@
     & .kz-escolhas--linha {
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
     }
-    & .kz-escolha {
+    & .kz-escolha,
+    & .kz-escolhas--linha .kz-escolha {
       align-items: center;
       font-size: var(--fx-texto);
       line-height: normal;
@@ -1475,6 +1488,29 @@
       font-size: 0;
       gap: 0;
       padding: 0;
+    }
+  }
+}
+
+/* Nas telas pequenas, as partes e o público ficam juntos antes da lista de tipos. */
+@layer utilities {
+  @container kz-montar (width < 40rem) {
+    .kz-montar__painel
+      > .kz-filtros-personagem:has(.kz-partes-do-personagem + .kz-filtro--lista):has(
+        .kz-abas--naturais
+      ) {
+      display: flex;
+      flex-direction: column;
+      reading-flow: flex-visual;
+      gap: inherit;
+      & > :first-child {
+        display: contents;
+      }
+      & .kz-filtro--lista {
+        /* Na coluna, a base de 8rem usada para a largura passaria a ser altura. */
+        flex: none;
+        order: 1;
+      }
     }
   }
 }

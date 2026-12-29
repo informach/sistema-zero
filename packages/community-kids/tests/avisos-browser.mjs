@@ -33,6 +33,7 @@ const TELAS = lista('TELA', [
   'bau-aberto',
   'bau-nao-abriu',
   'ajuda',
+  'ajuda-com-voz',
   'ajuda-escrita',
   'ajuda-foi',
   'ajuda-guardada',
@@ -157,6 +158,25 @@ await runKidsComponentBrowser(
           await page.setViewportSize({ width: largura, height: altura })
           await page.waitForTimeout(largura === 1440 ? 700 : 120)
           await conferir(`${faixa} ${tela} ${largura}`, largura)
+          if (
+            tela === 'ajuda-com-voz' &&
+            faixa === 'faisca' &&
+            largura === 1440 &&
+            altura === 900
+          ) {
+            await page.evaluate(() => document.fonts.ready)
+            const titulo = await page
+              .locator('.kz-ajuda--aula .kz-janela__titulo .kz-secao')
+              .boundingBox()
+            assert.deepEqual([titulo.x, titulo.y, titulo.height].map(Math.round), [470, 221, 39])
+            // Com a mesma fonte, a largura do texto no Chromium arredonda para 454
+            // ou 455 conforme o sistema. A posição e a altura de uma linha são fixas.
+            const larguraDoTexto = Math.round(titulo.width)
+            assert.ok(
+              larguraDoTexto === 454 || larguraDoTexto === 455,
+              `Largura inesperada do título da ajuda: ${titulo.width}px`,
+            )
+          }
           await page.screenshot({ path: join(artifacts, `${faixa}-${tela}-${largura}.png`) })
         }
         await page.setViewportSize({ width: 1440, height: 900 })

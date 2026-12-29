@@ -45,7 +45,7 @@ export function Percurso({ dias, xp, moedas, trilhas }: NumerosDoPercurso) {
     ])
   return (
     <Parte id="meu-percurso" titulo="Meu percurso">
-      <Cartao como="ul" className="kz-numeros-grandes">
+      <Cartao como="ul" className="kz-numeros-grandes kz-percurso">
         {numeros.map(([icone, cor, nome, frase]) => (
           <li key={frase}>
             <Ladrilho icone={icone} cor={cor} />

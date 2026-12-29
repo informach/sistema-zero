@@ -83,6 +83,10 @@ export function virtualKey(k: string, shift: boolean, caps: boolean): string {
   if (alt) return shift ? alt : k
   return shift !== caps ? k.toUpperCase() : k
 }
+// A pista e a tecla visível precisam mostrar o mesmo símbolo depois de Shift.
+export function nomeTecla(k: string, shift: boolean) {
+  return k === ' ' ? 'Espaço' : k.length === 1 ? virtualKey(k, shift, false).toUpperCase() : k
+}
 /** Uma única parada de Tab no teclado. As setas percorrem apenas teclas visíveis. */
 export function navegarTeclas(e: React.KeyboardEvent<HTMLButtonElement>) {
   if (e.altKey || e.metaKey || e.ctrlKey || !e.key.startsWith('Arrow')) return
@@ -144,8 +148,7 @@ export function TecladoDoPc({
             const active = tips && k === target[0] && f === target[1]
             const special = k.length > 1 || k === '↵'
             const meta = ['Ctrl', 'Alt', 'Alt Gr', 'Tab', 'Enter', '↵'].includes(k)
-            const label =
-              k === ' ' ? 'Espaço' : k.length === 1 ? virtualKey(k, shift, false).toUpperCase() : k
+            const label = nomeTecla(k, shift)
             const icon =
               k === 'Apagar' ? (
                 <Delete />

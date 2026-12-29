@@ -96,6 +96,11 @@ export const simLogica = defineExplorador(
         return [['apps'], 'Revise os aplicativos.']
       if (c.typing && !c.apps.includes('Digitação'))
         return [['apps'], 'Inclua o aplicativo Digitação.']
+      const alvo = c.typing?.phrase
+      if (alvo && c.band === 'faisca' && !/^(?:[aeiou]+|[123]+)$/.test(alvo))
+        return [['typing', 'phrase'], 'Use apenas vogais ou apenas os números de 1 a 3.']
+      if (alvo && c.band === 'explorador' && alvo !== alvo.toLowerCase())
+        return [['typing', 'phrase'], 'Use letras minúsculas.']
       if (!c.panel) {
         if (
           c.model === 'temperatura' &&

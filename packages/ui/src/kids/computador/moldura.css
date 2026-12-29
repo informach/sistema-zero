@@ -1063,6 +1063,11 @@
     margin: 0;
   }
   .kz-grafico-do-pc > figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 16px;
     margin-bottom: 6px;
     font-family: var(--font-display, "Baloo 2", sans-serif);
     font-weight: 800;
@@ -1119,15 +1124,28 @@
     stroke: #46536e;
     stroke-width: 4;
   }
-  .kz-grafico-do-pc [data-marca] > path {
+  .kz-grafico-do-pc path[data-marca] {
     stroke: var(--kz-laranja);
     stroke-dasharray: 10 10;
     stroke-width: 4;
   }
-  .kz-grafico-do-pc [data-marca] > text {
-    fill: var(--kz-laranja-degrau);
-    font-size: 18px;
-    text-anchor: end;
+  .kz-grafico-do-pc text[data-valor] {
+    paint-order: stroke;
+    stroke: var(--sz-card);
+    stroke-width: 6px;
+    stroke-linejoin: round;
+  }
+  .kz-grafico-do-pc > figcaption > [data-marca] {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--kz-laranja-degrau);
+    font-size: var(--fx-apoio);
+  }
+  .kz-grafico-do-pc > figcaption > [data-marca]::before {
+    width: 28px;
+    border-top: 4px dashed var(--kz-laranja);
+    content: "";
   }
 
   /* ── Folha, desenho e slide ── */

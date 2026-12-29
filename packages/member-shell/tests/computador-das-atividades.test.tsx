@@ -198,6 +198,24 @@ test('o convite da mesa diz a ação e o programa, com o nome que a criança vê
   )
 })
 
+test('todo texto e toda tabela que a missão deixa abrir aparecem inteiros no programa', () => {
+  const quem = { texto: 'Texto', tabela: 'Planilha' } as const
+  let lidos = 0
+  for (const { onde, config } of rodadas())
+    for (const { id, name, body, kind, folder } of config.files) {
+      const app = kind === 'texto' || kind === 'tabela' ? quem[kind] : undefined
+      // O que está na Lixeira só abre depois de restaurado.
+      if (!app || !body || folder === 'lixo' || !config.apps.includes(app)) continue
+      // Com um programa só, a mesa já abre com ele na frente. A internet se liga em Ajustes.
+      const solta = { ...config, apps: [app], steps: undefined, offline: undefined }
+      const html = mesa(solta, [['abrir', id]]).replaceAll('&#x27;', "'")
+      for (const parte of body.split(/(?<=[.!?])\s+|[~\n]/))
+        expect(html, `${onde}: ${name}`).toContain(parte.replaceAll('&', '&amp;'))
+      lidos++
+    }
+  expect(lidos).toBeGreaterThan(100)
+}, 60_000)
+
 test('no Explorador, a resposta pode ser a própria página', () => {
   const { config, solution } = doExplorador('Notícia ou anúncio?')
   const antes = mesa(config, [])
@@ -256,6 +274,27 @@ test('a atividade abre a rodada de digitação pedida, sem trocar de missão', (
   const tela = mesa(c, [])
   expect(tela).toContain('A alface está viçosa.')
   expect(tela).not.toContain('Missões')
+  const tarefa = mesa(
+    {
+      ...c,
+      title: 'Hora da venda',
+      steps: [
+        {
+          title: 'Hora e h juntos',
+          app: 'Digitação',
+          say: c.goal,
+          tip: c.help,
+          done: [{ key: 'digitou' }],
+        },
+      ],
+      typing: { level: 3, round: 2, phrase: 'Às 10h, 4 caixas.' },
+    },
+    [],
+  )
+  expect(tarefa).toContain('Hora e h juntos')
+  expect(tarefa).toContain('Às 10h, 4 caixas.')
+  expect(tarefa).toContain('Pausar e rever a dica')
+  expect(tarefa).not.toContain('A alface está viçosa.')
   const retomada = mesa(c, [['digitar', 'A alface está viçosa.']])
   expect(retomada).not.toContain('kz-digitacao')
   expect(retomada).not.toContain('data-ampliado="true"')

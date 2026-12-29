@@ -248,6 +248,22 @@ describe('a página', () => {
     )
   })
 
+  test('o aviso da próxima faixa vem depois das criações, em uma linha da lista', () => {
+    criar('construtor', {
+      proximaFaixa: {
+        faixa: 'inventor',
+        titulo: 'Na faixa Inventor chegam mais coisas',
+        frase: 'A Ponte, que leva os blocos para o código.',
+      },
+    })
+    const aviso = screen.getByText(
+      'Na faixa Inventor chegam mais coisas: a Ponte, que leva os blocos para o código.',
+    )
+    const acervo = screen.getByRole('heading', { name: 'Minhas criações' })
+    expect(aviso.closest('li')).toBeTruthy()
+    expect(acervo.compareDocumentPosition(aviso) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
   test('a Ponte só aparece para quem a tem', () => {
     criar('inventor', { comPonte: true })
     expect(screen.getByRole('link', { name: 'Abrir o Estúdio' }).getAttribute('href')).toBe(

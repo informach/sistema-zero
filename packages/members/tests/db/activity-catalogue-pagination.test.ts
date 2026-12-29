@@ -243,6 +243,12 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(page.items).toHaveLength(1)
       expect(progress).toEqual([])
       expect(await count()).toBe(before + 1)
+      const withHint = path + '&withAssessmentHint=true'
+      const partial = await h.call(h.studentHeaders(kid), 'GET', withHint)
+      expect(partial.status).toBe(200)
+      expect(partial.body).toEqual(result.body)
+      expect(await count()).toBe(before + 2)
+      expect((await h.call(h.studentHeaders(h.child()), 'GET', withHint)).status).toBe(403)
       expect((await h.call(h.studentHeaders(h.child()), 'GET', path)).status).toBe(403)
       expect((await h.call(h.studentHeaders(kid), 'GET', path + '&after=x')).status).toBe(400)
     })

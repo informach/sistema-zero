@@ -94,10 +94,33 @@ await runKidsComponentBrowser(
       if (faixa === faixas[0]) await assertFonts()
       const menu = page.locator('#kids-app-sidebar')
       assert.equal(Math.round((await menu.boundingBox()).width), LARGURA_DO_MENU[faixa])
+      if (faixa === 'faisca') {
+        // A base do menu acompanha a janela, inclusive em páginas mais altas.
+        for (const height of [1112, 900]) {
+          await page.setViewportSize({ width: 1440, height })
+          const base = await menu
+            .locator('.kz-lateral__miolo > div.kz-menu__lista')
+            .evaluate((el) =>
+              Array.from(
+                el.querySelectorAll('.kz-menu__item'),
+                (item) => window.innerHeight - item.getBoundingClientRect().bottom,
+              ),
+            )
+          assert.deepEqual(base.slice(-3), [192, 116, 22])
+        }
+      }
       await dedo('computador')
       await foto('computador')
       await conta.click()
       await janela.waitFor()
+      if (faixa === 'faisca') {
+        const medidas = await janela.evaluate((el) => [
+          el.offsetWidth,
+          el.offsetHeight,
+          ...Array.from(el.querySelectorAll('.kz-item'), (item) => item.offsetHeight),
+        ])
+        assert.deepEqual(medidas, [880, 641, 88, 88, 88])
+      }
       await foto('conta')
       await janela.getByRole('button', { name: 'Sair', exact: true }).click()
       if (perguntaAntes.includes(faixa)) {
