@@ -11,6 +11,7 @@ import { FAIXA_NO_PIXEL } from '@sistemazero/core/creations/named-versions'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import type { ReactNode } from 'react'
+import { createPintaPensaSketch } from '../../../assets/pensaSketch'
 import { COPY } from '../../../core/copy'
 import {
   createPixelSpriteAsset,
@@ -438,6 +439,43 @@ describe('formas, peças e o Mexer', () => {
       },
       { timeout: 4000 },
     )
+  })
+
+  test('Caprichar no Pinta: o Mexer muda um traço do Pensa e o Apagar alcança até um ponto', async () => {
+    const personagem = createPintaPensaSketch('pensa-123', 'meu-personagem', [
+      [
+        { x: 0, y: 0 },
+        { x: 50, y: 50 },
+        { x: 100, y: 100 },
+      ],
+      [{ x: 100, y: 0 }],
+    ])
+    await abrir(personagem, { pensaPlanReturn: { assetId: personagem.id, apply: async () => {} } })
+    const voltar = screen.getByRole('button', { name: 'Usar no meu plano' })
+    expect(voltar.querySelector('svg')).not.toBeNull()
+    const riscos = () => [...palco().querySelectorAll('path[d][stroke]')]
+    const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+    expect(riscos()).toHaveLength(2)
+    fireEvent.click(instrumento('Mexer'))
+    tocarNoPalco(240, 180)
+    click('Vermelho')
+    expect(riscos()[0]?.getAttribute('stroke')?.toLowerCase()).toBe('#ff5a4e')
+    click('Tirar')
+    expect(riscos()).toHaveLength(1)
+    fireEvent.click(instrumento('Apagar'))
+    tocarNoPalco(450, 22.5)
+    expect(riscos()).toHaveLength(0)
+    fireEvent.click(desfazer())
+    expect(riscos()).toHaveLength(1)
+    fireEvent.click(desfazer())
+    expect(riscos()).toHaveLength(2)
+    fireEvent.click(instrumento('Mexer'))
+    click('Tudo')
+    expect(riscos()).toHaveLength(2)
+    click('Tirar')
+    expect(riscos()).toHaveLength(0)
+    fireEvent.click(desfazer())
+    expect(riscos()).toHaveLength(2)
   })
 
   test('Maior, Menor, Copiar e Tirar mudam a forma escolhida', async () => {
