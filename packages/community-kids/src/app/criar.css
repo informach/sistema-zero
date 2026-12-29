@@ -1,4 +1,14 @@
 @layer components {
+  [data-band="explorador"] .kz-grade .kz-comeco__pe {
+    min-height: 11rem;
+    font-size: var(--fx-texto);
+  }
+  [data-band="explorador"] .kz-grade .kz-comeco__texto {
+    display: contents;
+  }
+  [data-band="explorador"] .kz-grade .kz-comeco__texto > .kz-apoio {
+    margin-top: 0;
+  }
   .kz-item.kz-escolha-projeto {
     padding-block: calc(var(--fx-vao) * 0.6);
   }
@@ -150,16 +160,6 @@
       text-wrap: balance;
       font-weight: 800;
     }
-  }
-  [data-band="explorador"] .kz-grade .kz-comeco__pe {
-    min-height: 11rem;
-    font-size: var(--fx-texto);
-  }
-  [data-band="explorador"] .kz-grade .kz-comeco__texto {
-    display: contents;
-  }
-  [data-band="explorador"] .kz-grade .kz-comeco__texto > .kz-apoio {
-    margin-top: 0;
   }
   [data-band="explorador"] .kz-grade .kz-comeco__arte {
     aspect-ratio: 4 / 3;

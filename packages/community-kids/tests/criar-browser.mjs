@@ -29,6 +29,20 @@ async function conferirCapa(page) {
   const img = arte.locator('img').first()
   await img.waitFor()
   await page.evaluate(() => document.fonts.ready)
+  if (
+    searchParams.get('faixa') === 'explorador' &&
+    [390, 834].includes(page.viewportSize().width)
+  ) {
+    const alturas = await page
+      .locator('.kz-grade .kz-comeco')
+      .evaluateAll((cartoes) =>
+        cartoes.map((cartao) => Math.round(cartao.getBoundingClientRect().height)),
+      )
+    assert.deepEqual(
+      alturas,
+      page.viewportSize().width === 390 ? [176, 176, 176, 193] : [177, 177, 205, 205],
+    )
+  }
   const quadro = await arte.boundingBox()
   const capa = await img.boundingBox()
   assert.deepEqual(capa, quadro, 'a capa ocupa toda a coluna')
