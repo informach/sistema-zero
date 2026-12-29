@@ -197,6 +197,7 @@ test('a Faísca mostra as duas mãos e marca só o dedo da tecla atual, inclusiv
     renderToStaticMarkup(
       <RodadaDeDigitacao
         faixa="faisca"
+        nivel={1}
         frase={frase}
         ativo
         noPrograma={noPrograma}
@@ -230,6 +231,30 @@ test('a Faísca mostra as duas mãos e marca só o dedo da tecla atual, inclusiv
     expect(fim).not.toContain('data-da-vez')
     expect(fim).not.toContain('data-dedo-ativo')
   }
+})
+
+test('as duas mãos permanecem em todas as faixas, a pista inicial depende do nível', () => {
+  for (const faixa of FAIXAS)
+    for (const nivel of [1, 2, 3, 4])
+      for (const ajuda of [false, true]) {
+        const tela = renderToStaticMarkup(
+          <RodadaDeDigitacao
+            faixa={faixa}
+            nivel={nivel}
+            frase="eu"
+            ativo
+            ajuda={ajuda}
+            som={() => {}}
+            onPedido={() => {}}
+            onResposta={() => {}}
+            onFim={() => {}}
+          />,
+        )
+        expect(tela.match(/class="kz-dig-mao"/g)).toHaveLength(2)
+        expect(tela.includes('data-dedo-ativo="2"')).toBe(nivel === 1 || ajuda)
+        expect(tela.includes('data-da-vez')).toBe(nivel === 1 || ajuda)
+        expect(tela.includes('Médio')).toBe(nivel === 1 || ajuda)
+      }
 })
 
 test('cada faixa vê o teclado que a frase pede', () => {

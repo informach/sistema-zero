@@ -155,6 +155,7 @@ export function DigitacaoDoPc({
         key={`${missao}-${rodada}-${vez}`}
         faixa={faixa}
         frase={frase}
+        nivel={missao + 1}
         pedido={doTreino}
         ativo={ativo}
         feita={vez === 0 && !!tarefa?.feita}
