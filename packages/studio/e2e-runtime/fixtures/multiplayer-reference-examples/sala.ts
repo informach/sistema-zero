@@ -31,6 +31,8 @@ export interface EstadoDaTela {
     readonly completed: boolean
   }[]
   readonly currentPlayer: number | null
+  /** O passo em que a vez atual acaba (o relógio da vez é da sala). */
+  readonly turnDeadlineTick: number | null
   readonly finished: boolean
   readonly winner: number | null
   readonly phaseId: string
@@ -44,7 +46,15 @@ export interface Sala {
   readonly winner: number | null
   readonly failure: string | null
   readonly views: Readonly<
-    Record<string, { readonly tick: number; readonly state: EstadoDaTela | null }>
+    Record<
+      string,
+      {
+        readonly tick: number
+        readonly state: EstadoDaTela | null
+        /** Os últimos pedidos da tela e a resposta da sala (`code` diz o motivo da recusa). */
+        readonly actions: readonly { action: string; state: string; code: string | null }[]
+      }
+    >
   >
 }
 
@@ -63,6 +73,17 @@ export async function usarExemplo(page: Page, plano: PlanoDoExemplo) {
 }
 
 export const fase = (page: Page) => page.getByRole('dialog').locator('[role="status"][data-phase]')
+
+/** O laboratório parou (uma tela falhou): reprova já, com a frase e o detalhe da equipe. */
+export async function semFalha(page: Page) {
+  if ((await fase(page).getAttribute('data-phase')) !== 'failed') return
+  const detalhe = await page
+    .getByRole('dialog')
+    .locator('details pre')
+    .textContent()
+    .catch(() => '')
+  throw new Error(`O laboratório parou: ${await fase(page).textContent()} ${detalhe}`)
+}
 
 /** Abre as quatro telas e espera a partida; um problema reprova já, com a frase e o detalhe. */
 export async function abrirQuatroTelas(page: Page, prazo: number, erros: readonly string[]) {
@@ -173,10 +194,18 @@ export async function esperarSala(
   prazo = 20_000,
 ) {
   await expect
-    .poll(async () => (condicao(await sala(page)) ? 'ok' : motivo), {
-      timeout: prazo,
-      intervals: [150],
-    })
+    .poll(
+      async () => {
+        const atual = await sala(page)
+        if (condicao(atual)) return 'ok'
+        // Os últimos pedidos de cada tela entram no motivo: aceitos, recusados e por quê.
+        const pedidos = VAGAS.map(
+          (vaga) => `${vaga}: ${JSON.stringify(atual.views[String(vaga)]?.actions ?? [])}`,
+        )
+        return `${motivo} (pedidos ${pedidos.join('; ')})`
+      },
+      { timeout: prazo, intervals: [150] },
+    )
     .toBe('ok')
 }
 
@@ -194,24 +223,33 @@ export async function andarSo(
   vaga: number,
   seta: 'ArrowRight' | 'ArrowLeft' | 'ArrowUp' | 'ArrowDown' = 'ArrowRight',
 ): Promise<[number, number]> {
+  await semFalha(page)
   const antes = await sala(page)
   const inicio = VAGAS.map((dono) => heroi(antes, vaga, dono, plano))
-  await focar(page, vaga)
-  await page.keyboard.down(seta)
-  try {
-    await esperarSala(
-      page,
-      (atual) =>
-        VAGAS.every((vista) => {
-          const [x, y] = heroi(atual, vista, vaga, plano)
-          const [x0, y0] = inicio[vaga - 1]!
-          return Math.hypot(x - x0, y - y0) > 0.4
-        }),
-      `o personagem do Jogador ${vaga} não andou com a seta da tela dele`,
-    )
-  } finally {
-    await page.keyboard.up(seta)
+  const andou = (atual: Sala) =>
+    VAGAS.every((vista) => {
+      const [x, y] = heroi(atual, vista, vaga, plano)
+      const [x0, y0] = inicio[vaga - 1]!
+      return Math.hypot(x - x0, y - y0) > 0.4
+    })
+  // A tela só manda as setas depois que o programa pede os controles do personagem (no Python,
+  // quando a partida começa): uma seta apertada antes disso não conta, e quem joga aperta de novo.
+  for (let tentativa = 0; tentativa < 8; tentativa++) {
+    await focar(page, vaga)
+    await page.keyboard.down(seta)
+    try {
+      await expect
+        .poll(async () => andou(await sala(page)), { timeout: 4_000, intervals: [150] })
+        .toBe(true)
+      break
+    } catch {
+      await semFalha(page)
+    } finally {
+      await page.keyboard.up(seta)
+    }
   }
+  if (!andou(await sala(page)))
+    throw new Error(`o personagem do Jogador ${vaga} não andou com a seta da tela dele`)
   // Parado: a posição fica (sem inércia) e nenhum outro personagem mexeu.
   await page.waitForTimeout(400)
   const depois = await sala(page)
@@ -248,37 +286,51 @@ export async function levarAte(
 ) {
   const [tx, ty] = plano2d(plano, alvo)
   await focar(page, vaga)
-  for (let passo = 0; passo < 120; passo++) {
+  for (let passo = 0; passo < 160; passo++) {
+    await semFalha(page)
     const [x, y] = heroi(await sala(page), vaga, vaga, plano)
     const dx = tx - x
     const dy = ty - y
     const distancia = Math.hypot(dx, dy)
     if (distancia <= tolerancia) return
+    // Uma seta de cada vez, a do eixo que falta mais (duas juntas podem perder uma soltura).
     const lado = dx * direita[0] + dy * direita[1]
     const frente = dx * cima[0] + dy * cima[1]
-    const teclas: string[] = []
-    if (Math.abs(lado) > tolerancia / 3) teclas.push(lado > 0 ? 'ArrowRight' : 'ArrowLeft')
-    if (Math.abs(frente) > tolerancia / 3) teclas.push(frente > 0 ? 'ArrowUp' : 'ArrowDown')
-    if (!teclas.length)
-      teclas.push(
-        Math.abs(lado) > Math.abs(frente)
-          ? lado > 0
-            ? 'ArrowRight'
-            : 'ArrowLeft'
-          : frente > 0
-            ? 'ArrowUp'
-            : 'ArrowDown',
-      )
+    const tecla =
+      Math.abs(lado) >= Math.abs(frente)
+        ? lado > 0
+          ? 'ArrowRight'
+          : 'ArrowLeft'
+        : frente > 0
+          ? 'ArrowUp'
+          : 'ArrowDown'
     const tempo = distancia > 3 * tolerancia ? 160 : 50
-    for (const tecla of teclas) await page.keyboard.down(tecla)
+    await page.keyboard.down(tecla)
     await page.waitForTimeout(tempo)
-    for (const tecla of teclas) await page.keyboard.up(tecla)
+    await page.keyboard.up(tecla)
     await page.waitForTimeout(160)
   }
   const [x, y] = heroi(await sala(page), vaga, vaga, plano)
   throw new Error(
     `O Jogador ${vaga} não chegou em ${JSON.stringify(alvo)} pelas setas: está em ${x}, ${y}.`,
   )
+}
+
+/** Espera uma vez com pelo menos 12 s pela frente (o relógio da vez é da sala) e devolve de quem é. */
+export async function vezComFolga(page: Page): Promise<number> {
+  let vez = 0
+  await expect
+    .poll(
+      async () => {
+        const tela = estado(await sala(page), 1)
+        if (tela.currentPlayer === null || tela.turnDeadlineTick === null) return 'sem vez'
+        vez = tela.currentPlayer
+        return tela.turnDeadlineTick - tela.tick >= 360 ? 'folga' : 'acabando'
+      },
+      { timeout: 30_000, intervals: [250] },
+    )
+    .toBe('folga')
+  return vez
 }
 
 /** O item mais perto do personagem que ainda está na partida (o kernel tira o que foi pego). */
@@ -318,32 +370,44 @@ const paraFora = (vaga: number) => (vaga % 2 === 1 ? 'ArrowLeft' : 'ArrowRight')
  */
 export async function jogarExemplo(page: Page, focar: Focar, plano: PlanoDoExemplo) {
   if (plano.tipo === 'turnos') {
-    for (const vaga of VAGAS) {
-      await esperarSala(
-        page,
-        (atual) => VAGAS.every((vista) => estado(atual, vista).currentPlayer === vaga),
-        `a vez não chegou ao Jogador ${vaga}`,
-      )
-      await andarSo(page, focar, plano, vaga, paraFora(vaga))
-      if (vaga === 1) {
-        // Fora da vez: o Jogador 2 aperta e a sala recusa (nada muda em nenhuma tela).
-        await focar(page, 2)
+    // A vez dura 20 s (600 passos) e passa sozinha: cada jogada começa numa vez com folga, e a
+    // conta é das jogadas feitas (uma vez que acabou pelo relógio não soma).
+    let total = 0
+    const jogaram = new Set<number>()
+    let recusou = false
+    for (let jogada = 0; jogaram.size < VAGAS.length && jogada < 12; jogada++) {
+      const vez = await vezComFolga(page)
+      if (!recusou) {
+        // Fora da vez: outra pessoa aperta e a sala recusa (nada muda em nenhuma tela).
+        const fora = VAGAS.find((vaga) => vaga !== vez)!
+        await focar(page, fora)
         await page.keyboard.press(plano.teclas.um)
         await page.waitForTimeout(1500)
         const recusada = await mesmaDecisao(page)
-        expect(valor(recusada, 'total'), 'a jogada fora da vez mudou o total').toBe(0)
-        expect(recusada.currentPlayer).toBe(1)
+        expect(valor(recusada, 'total'), 'a jogada fora da vez mudou o total').toBe(total)
+        expect(recusada.currentPlayer, 'a jogada fora da vez mudou a vez').toBe(vez)
+        recusou = true
       }
-      await focar(page, vaga)
+      // Na sua vez, cada um anda só o seu personagem e soma 1.
+      if (!jogaram.has(vez)) await andarSo(page, focar, plano, vez, paraFora(vez))
+      await focar(page, vez)
       await page.keyboard.press(plano.teclas.um)
+      total += 1
       await esperarSala(
         page,
-        (atual) => VAGAS.every((vista) => valor(estado(atual, vista), 'total') === vaga),
-        `o total não chegou a ${vaga} em todas as telas`,
+        (atual) =>
+          VAGAS.every(
+            (vista) =>
+              valor(estado(atual, vista), 'total') === total &&
+              estado(atual, vista).currentPlayer !== vez,
+          ),
+        `a jogada do Jogador ${vez} não levou o total a ${total} em todas as telas`,
       )
+      jogaram.add(vez)
     }
+    expect([...jogaram].sort(), 'a vez não passou pelos quatro').toEqual([...VAGAS])
     const decidida = await mesmaDecisao(page)
-    expect(decidida.currentPlayer).toBe(1)
+    expect(valor(decidida, 'total')).toBe(total)
     expect(decidida.finished).toBe(false)
     return
   }

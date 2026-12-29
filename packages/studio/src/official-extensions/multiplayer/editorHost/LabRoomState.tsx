@@ -20,6 +20,12 @@ type ConfirmedPublicState = NonNullable<PlayerViewState['confirmed']>['publicSta
 export interface LabRoomView {
   readonly tick: number
   readonly state: ConfirmedPublicState | null
+  /** Os últimos pedidos desta tela e o que a sala respondeu (aceito, recusado e o motivo). */
+  readonly actions: readonly {
+    readonly action: string
+    readonly state: string
+    readonly code: string | null
+  }[]
 }
 
 /** O estado de cada tela, como o laboratório recebeu da sala (o que os e2e conferem). */
@@ -27,7 +33,12 @@ export function labRoomState(snapshot: RoomSnapshot) {
   const views: Partial<Record<PlayerSlot, LabRoomView>> = {}
   for (const slot of PLAYER_SLOTS) {
     const view = snapshot.views[slot]
-    if (view) views[slot] = { tick: view.tick, state: view.confirmed?.publicState ?? null }
+    if (view)
+      views[slot] = {
+        tick: view.tick,
+        state: view.confirmed?.publicState ?? null,
+        actions: view.actions.slice(-3).map(({ action, state, code }) => ({ action, state, code })),
+      }
   }
   const { stats } = snapshot
   return {
@@ -71,6 +82,8 @@ export function labRoomLine(view: LabRoomView): string {
           .join(', '),
       }),
     )
+  const last = view.actions.at(-1)
+  if (last) parts.push(t('lastAction', { action: last.action, state: t(`action.${last.state}`) }))
   return parts.join(' · ')
 }
 

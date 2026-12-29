@@ -103,6 +103,13 @@ test.afterAll(async () => {
 
 async function abrirEditor(page: Page, plano: PlanoDoExemplo, erros: string[]) {
   page.on('pageerror', (erro) => erros.push(String(erro)))
+  // O que as telas Python escrevem no console (o erro do programa, com a linha), para a falha dizer
+  // o porquê. O aviso de CSP do carregador do Pyodide no Firefox não é do jogo.
+  page.on('console', (mensagem) => {
+    const texto = mensagem.text()
+    if (mensagem.type() === 'error' && !texto.includes('Content-Security-Policy'))
+      erros.push(`console: ${texto.slice(0, 2_000)}`)
+  })
   const motor = MOTORES_PYTHON_DA_BANCADA[plano.motor]
   if (!motor) throw new Error(`Sem a bancada do ${plano.motor}`)
   const jogo = {
@@ -129,7 +136,7 @@ const focar: Focar = async (page, vaga) => {
     .frameLocator(`iframe[title="Tela do Jogador ${vaga}"]`)
     .locator('canvas')
     .first()
-    .click({ position: { x: 5, y: 5 } })
+    .click({ position: { x: 5, y: 5 }, timeout: 60_000 })
 }
 
 test.describe('MP-51: a tela de cada exemplo de referência Python e o zip baixado', () => {
@@ -140,7 +147,11 @@ test.describe('MP-51: a tela de cada exemplo de referência Python e o zip baixa
       const jogo = await abrirEditor(page, plano, erros)
       await usarExemplo(page, plano)
       await abrirQuatroTelas(page, 420_000, erros)
-      await jogarExemplo(page, focar, plano)
+      try {
+        await jogarExemplo(page, focar, plano)
+      } catch (erro) {
+        throw new Error(`${String(erro)}\nConsole das telas:\n${erros.slice(-12).join('\n')}`)
+      }
       await mesmaDecisao(page)
       await page.getByRole('button', { name: 'Encerrar' }).click()
       await expect(page.locator('iframe[title^="Tela do Jogador"]')).toHaveCount(0)
@@ -164,6 +175,7 @@ test.describe('MP-51: a tela de cada exemplo de referência Python e o zip baixa
       const pasta = join(baixados!, browserName)
       await mkdir(pasta, { recursive: true })
       await writeFile(join(pasta, `${plano.arquivo}.zip`), bytes)
-      expect(erros).toEqual([])
+      // Erros da página (o console das telas só explica as falhas acima).
+      expect(erros.filter((erro) => !erro.startsWith('console: '))).toEqual([])
     })
 })

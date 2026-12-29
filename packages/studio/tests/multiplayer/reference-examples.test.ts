@@ -212,6 +212,8 @@ describe('o catálogo', () => {
   })
 
   test('arte só do motor: nenhuma imagem, modelo ou som novo', () => {
+    const jogador = BOLHAS_QUE_SE_DIVIDEM_MEDIA['images/jogador.svg']
+    if (!jogador) throw new Error('A galeria do Pygame Zero não tem images/jogador.svg.')
     for (const example of multiplayerExamples) {
       const source = Object.values(example.project.files).join('\n')
       // O Pygame Zero só cria o personagem (Actor) de uma imagem do projeto: o desenho `jogador`
@@ -221,7 +223,7 @@ describe('o catálogo', () => {
         /data:image|\.png|\.glb|\.gltf|\.wav|\.mp3|Actor\(|image\.load|load_texture|load_model/,
       )
       expect(example.project.assets.map((asset) => [asset.name, asset.dataUrl])).toEqual(
-        pgzero ? [['jogador', BOLHAS_QUE_SE_DIVIDEM_MEDIA['images/jogador.svg']]] : [],
+        pgzero ? [['jogador', jogador]] : [],
       )
     }
   })

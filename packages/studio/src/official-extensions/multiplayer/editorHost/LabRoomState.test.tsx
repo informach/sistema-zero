@@ -43,6 +43,9 @@ function snapshot(states: Partial<Record<PlayerSlot, PublicState | null>>): Room
       slot: Number(slot) as PlayerSlot,
       tick: 14,
       confirmed: state ? { publicState: state, privateState: {} } : null,
+      actions: [
+        { operationId: 'a', action: 'somar', state: 'refused', code: 'RULES', attempts: 1 },
+      ],
     } as unknown as PlayerViewState
   return {
     stats: { tick: 15, finished: false, winner: null, failure: null } as unknown as LocalRoomStats,
@@ -70,11 +73,14 @@ describe('O que a sala confirmou (laboratório da equipe)', () => {
     const data = JSON.parse(published?.getAttribute('data-lab-room-state') ?? 'null')
     expect(data).toEqual(JSON.parse(JSON.stringify(labRoomState(room))))
     expect(data.tick).toBe(15)
-    expect(data.views['1']).toEqual({ tick: 14, state: JSON.parse(JSON.stringify(state)) })
-    expect(data.views['4']).toEqual({ tick: 14, state: null })
+    const actions = [{ action: 'somar', state: 'refused', code: 'RULES' }]
+    expect(data.views['1']).toEqual({ tick: 14, state: JSON.parse(JSON.stringify(state)), actions })
+    expect(data.views['4']).toEqual({ tick: 14, state: null, actions })
     const lines = [...(published?.querySelectorAll('li') ?? [])].map((item) => item.textContent)
     expect(lines).toHaveLength(4)
-    expect(lines[0]).toContain('Passo 14 · Vez do Jogador 2 · valores: total 3 · equipes: turma 0')
+    expect(lines[0]).toContain(
+      'Passo 14 · Vez do Jogador 2 · valores: total 3 · equipes: turma 0 · Última ação: somar (recusada)',
+    )
     expect(lines[3]).toContain('Passo 14 · Ainda sem estado confirmado.')
   })
 
@@ -82,6 +88,7 @@ describe('O que a sala confirmou (laboratório da equipe)', () => {
     expect(
       labRoomLine({
         tick: 40,
+        actions: [],
         state: publicState({
           finished: true,
           winner: 3,
@@ -95,7 +102,7 @@ describe('O que a sala confirmou (laboratório da equipe)', () => {
       'Passo 40 · Jogador 3 venceu · valores: terminou true · equipes: turma 0 · metas: meta 6 ✓',
     )
     expect(
-      labRoomLine({ tick: 2, state: publicState({ finished: true, winner: null }) }),
+      labRoomLine({ tick: 2, actions: [], state: publicState({ finished: true, winner: null }) }),
     ).toContain('Fim de jogo')
   })
 })

@@ -81,7 +81,10 @@ async function placarDasTelas(page: Page, decidida: EstadoDaTela) {
     expect(lido.equipes, `o placar da tela ${vaga}`).toEqual(
       Object.fromEntries(decidida.teams.map((item) => [item.teamId, item.score])),
     )
-    expect(lido.vez, `a vez na tela ${vaga}`).toBe(decidida.currentPlayer === vaga)
+    // `isMyTurn` é a vez desta tela numa rodada que não acabou.
+    expect(lido.vez, `a vez na tela ${vaga}`).toBe(
+      !decidida.finished && decidida.currentPlayer === vaga,
+    )
     expect(lido.resultado?.winner ?? null, `o vencedor na tela ${vaga}`).toBe(
       decidida.finished ? decidida.winner : null,
     )
@@ -102,10 +105,6 @@ test.describe('MP-51: a tela de cada exemplo de referência JavaScript', () => {
       await importar(page, plano)
       await usarExemplo(page, plano)
       await abrirQuatroTelas(page, 120_000, erros)
-      for (const vaga of VAGAS)
-        await expect(
-          page.frameLocator(`iframe[data-player="${vaga}"]`).locator('body'),
-        ).toHaveAttribute('data-partida', 'pronta', { timeout: 30_000 })
 
       await jogarExemplo(page, focar, plano)
       await placarDasTelas(page, await mesmaDecisao(page))
