@@ -199,7 +199,7 @@ describe('Compras: a assinatura da família', () => {
     expect(screen.getByRole('button', { name: 'Pausar' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Cancelar a renovação' })).toBeTruthy()
     expect(screen.getByText('Rafael também vê o que a família contratou')).toBeTruthy()
-    expect(screen.getByText(/Nova cobrança só com o seu aceite\./)).toBeTruthy()
+    expect(screen.getByText(/A pausa não reativa a cobrança automaticamente\./)).toBeTruthy()
   })
 
   test('pausar pela rota da família; o login antigo leva ao "Confirme que é você"', async () => {

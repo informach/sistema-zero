@@ -303,7 +303,7 @@ export function SubscriptionsSection({
   const fim = fimDoCiclo(destaque)
   const aindaPago = fim && fim.instante > agora
   const next = conferindo || prazo ? null : proximaCobranca(destaque)
-  const frase = familia ? fraseDosAdultos(familia, destaque) : null
+  const frase = familia && ativa && destaque.daFamilia ? fraseDosAdultos(familia, destaque) : null
   const adultos = familia && destaque.daFamilia ? nomesDosAdultos(familia.adults) : null
   const preco = formatCentsStr(destaque.amountInCents)
   const faixa = Boolean(frase || (ativa && destaque.daFamilia))
@@ -622,18 +622,19 @@ export function SubscriptionsSection({
           }
         >
           <p className="text-muted-foreground">
-            A pausa cancela as próximas renovações e agenda um único lembrete por e-mail para quem
-            paga. <strong className="text-foreground">{efeitoDaSaida(pausing, agora)}</strong> O
-            histórico e os projetos ficam guardados. Para voltar, você precisa confirmar uma nova
-            assinatura.
+            A pausa interrompe as renovações. Quem paga recebe um lembrete por e-mail.{' '}
+            <strong className="text-foreground">{efeitoDaSaida(pausing, agora)}</strong> O histórico
+            e os projetos ficam guardados. Para voltar, você precisa confirmar uma nova assinatura.
             {pausing.daFamilia && familia && familia.adults.length > 1
               ? ' Os adultos da família recebem o aviso.'
               : ''}
           </p>
           <fieldset className="mt-4" disabled={sendingPause}>
             <legend className="font-medium">
-              Quando enviar o lembrete? A contagem começa no fim do período pago. Se ele já terminou
-              ou a data ainda não está disponível, contamos a partir de hoje.
+              Quando enviar o lembrete?{' '}
+              {(fimDoCiclo(pausing)?.instante ?? 0) > agora
+                ? 'Contamos a partir do fim do período pago.'
+                : 'Contamos a partir de hoje.'}
             </legend>
             {([30, 60] as const).map((days) => (
               <label key={days} className="mt-2 flex min-h-11 items-center gap-2">
@@ -691,10 +692,10 @@ export function SubscriptionsSection({
               'O cancelamento interrompe as renovações. A primeira cobrança ainda está em conferência.'
             ) : (
               <>
-                A renovação desta assinatura será interrompida.{' '}
+                A renovação vai parar.{' '}
                 <strong className="text-foreground">{efeitoDaSaida(confirming, agora)}</strong>
                 {confirming.daFamilia
-                  ? ' O histórico e os projetos ficam guardados. Os cursos avulsos mantêm os próprios prazos.'
+                  ? ' Os projetos ficam guardados. Cursos avulsos mantêm seus prazos.'
                   : null}
               </>
             )}
@@ -703,7 +704,7 @@ export function SubscriptionsSection({
               : ''}
           </p>
           <label className="mt-4 block">
-            <span className="block font-medium">Quer contar por que está saindo? (opcional)</span>
+            <span className="block font-medium">Motivo da saída (opcional)</span>
             <select
               className="mt-1 min-h-11 w-full rounded-md border border-border bg-background p-2"
               value={reason}
@@ -742,8 +743,8 @@ export function SubscriptionsSection({
                 <>
                   <p>
                     {reason === 'perdeu_interesse'
-                      ? 'O Kids pode esperar. Você pode continuar sua formação no Família e voltar aos projetos com seu filho quando fizer sentido.'
-                      : 'Mesmo sem usar o Kids, você pode escolher uma aula para uma situação que sua família está vivendo agora.'}
+                      ? 'O Kids pode esperar. Sua formação no Família continua disponível com a assinatura.'
+                      : 'Mesmo sem usar o Kids, você pode escolher uma aula para um desafio em casa.'}
                   </p>
                   <Link
                     href={FAMILIA_ROUTES.aprender}
@@ -758,9 +759,9 @@ export function SubscriptionsSection({
                 <>
                   <p>
                     {reason === 'preco'
-                      ? 'Se o orçamento apertou, você pode parar as renovações e decidir mais tarde se quer voltar.'
-                      : 'Se a rotina apertou, você pode parar as renovações e escolher um lembrete para quando tiver mais tempo.'}{' '}
-                    A pausa não gera cobrança automática.
+                      ? 'Se o orçamento apertou, pause e decida depois.'
+                      : 'Sem tempo agora? A pausa inclui um lembrete.'}{' '}
+                    Nada recomeça sozinho.
                   </p>
                   <button
                     type="button"

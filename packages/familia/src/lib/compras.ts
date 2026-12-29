@@ -174,12 +174,12 @@ export function fraseDosAdultos(
       ? {
           destaque: `${outro.firstName} também vê o que a família contratou`,
           resto:
-            ' e pode pausar ou cancelar a renovação. Os dois recebem o aviso. Nova cobrança só com o seu aceite.',
+            ' e pode pausar ou cancelar a renovação. Os dois recebem o aviso. A pausa não reativa a cobrança automaticamente.',
         }
       : {
           destaque: 'O outro adulto da casa também vê o que a família contratou',
           resto:
-            ' e pode pausar ou cancelar a renovação. Os dois recebem o aviso. Nova cobrança só com o seu aceite.',
+            ' e pode pausar ou cancelar a renovação. Os dois recebem o aviso. A pausa não reativa a cobrança automaticamente.',
         }
   return {
     destaque: `${assinatura.quemPaga ?? 'O outro adulto da casa'} paga a assinatura da família.`,
@@ -386,7 +386,7 @@ export function efeitoDaSaida(sub: Ciclo, agora: number) {
       fim.texto +
       '. Ao encerrar a renovação, o acesso desta assinatura pode terminar agora, mesmo durante a carência.'
     )
-  return `O acesso desta assinatura continua até ${fim.texto}.`
+  return `O acesso vai até ${fim.texto}.`
 }
 
 /** Compras e o acesso direto à contratação consultam a mesma proteção. O Funil revalida a compra. */
