@@ -56,18 +56,30 @@ async function conferirCartaoDaFaisca(page) {
 async function conferirApelido(page) {
   await page.evaluate(() => document.fonts.ready)
   const { searchParams } = new URL(page.url())
+  // A largura depende das métricas da fonte e da coluna. Verifique as medidas do
+  // estilo também em 1280, a largura de computador usada pelo CI.
   const medidas = {
-    explorador: [317, 58, 381, 70],
-    construtor: [286, 52, 335, 62],
-    inventor: [270, 50, 306, 58],
+    explorador: { inicial: [58, 20, 23.2], principal: [70, 24, 31.5] },
+    construtor: { inicial: [52, 18, 20.8], principal: [62, 21, 27.9] },
+    inventor: { inicial: [50, 17, 20], principal: [58, 19, 26.1] },
   }[searchParams.get('faixa')]
-  if (medidas && page.viewportSize().width === 1440) {
+  if (medidas && page.viewportSize().width >= 1280) {
     const mudar = page.getByRole('link', { name: 'Mudar meu personagem' })
-    const { width, height } = await mudar.boundingBox()
-    const inicio = searchParams.get('cena') === 'vazia' ? 0 : 2
+    const dadosDoBotao = await mudar.evaluate((el) => {
+      const estilo = getComputedStyle(el)
+      return {
+        medidas: [
+          Math.round(el.getBoundingClientRect().height),
+          Number.parseFloat(estilo.fontSize),
+          Number.parseFloat(estilo.paddingInlineStart),
+        ],
+        cabe: el.scrollWidth <= el.clientWidth + 1,
+      }
+    })
+    assert.ok(dadosDoBotao.cabe, 'o nome da ação cabe no botão')
     assert.deepEqual(
-      [Math.round(width), Math.round(height)],
-      medidas.slice(inicio, inicio + 2),
+      dadosDoBotao.medidas,
+      searchParams.get('cena') === 'vazia' ? medidas.inicial : medidas.principal,
       'Mudar meu personagem só assume o tamanho principal após a primeira conquista',
     )
   }
