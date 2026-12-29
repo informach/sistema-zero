@@ -62,6 +62,8 @@ export interface StageSpec {
   /** Qual publicação cada sala usa (o rollback: a única que o nó N-1 conhece). */
   publicationOf?: (index: number) => number
   chaos?: (context: ChaosContext) => Promise<ChaosPlan[]>
+  /** MP-58: o protocolo dos jogadores (2: deltas, o padrão; 1: o retrato inteiro, como antes). */
+  protocol?: 1 | 2
 }
 
 export interface StageExtra {
@@ -74,6 +76,9 @@ export interface StageExtra {
   outputBytesPerRoomSecond: number
   peakRssBytes: number
   clientCpuSeconds: number
+  /** MP-58: o protocolo dos jogadores e as mensagens de estado que eles receberam. */
+  protocol: 1 | 2
+  stateMessages: { full: number; delta: number; discarded: number }
   roomsStarted: number
   roomsFailed: number
   ackServerP95Ms: number | null
@@ -149,6 +154,7 @@ export async function runStage(
     rooms: [],
     outFile: resolve(outDir, `${spec.name.replace(/[^a-z0-9@-]/gi, '_')}-w${worker}.json`),
     concurrency: spec.concurrency,
+    protocol: spec.protocol ?? 2,
   }))
   for (const [index, scenario] of scenarios.entries())
     configs[index % spec.workers]!.rooms.push({
@@ -346,6 +352,15 @@ export async function runStage(
     outputBytesPerRoomSecond: totalOutput / roomSeconds,
     peakRssBytes: peakRss,
     clientCpuSeconds: workers.reduce((total, worker) => total + worker.cpuSeconds, 0),
+    protocol: spec.protocol ?? 2,
+    stateMessages: workers.reduce(
+      (total, worker) => ({
+        full: total.full + (worker.states?.full ?? 0),
+        delta: total.delta + (worker.states?.delta ?? 0),
+        discarded: total.discarded + (worker.states?.discarded ?? 0),
+      }),
+      { full: 0, delta: 0, discarded: 0 },
+    ),
     roomsStarted,
     roomsFailed: workers.reduce((total, worker) => total + worker.roomsFailed, 0),
     ackServerP95Ms: ackServer ? histogramQuantileOrNull(ackServer, 0.95) : null,
