@@ -66,9 +66,12 @@ MP-49) e a revisão de 07/12/2026 no topo do plano. Recibo: `docs/qa/multiplayer
   --baixados <pasta> --exemplos` joga os zips dos exemplos Python que o e2e baixou. O venv do ensaio
   recebe `testes/ensaio_exemplo.py` por um `.pth` (como o `mac_gl_por_software.py`); ele só age com
   `SZ_ENSAIO_EXEMPLO` (o plano do exemplo, dado só aos computadores): envolve a `Partida` no ponto
-  seguro, põe a direção das setas no `direcao()` da porta do motor e as teclas do exemplo na
-  biblioteca gráfica (evento `KEYDOWN` do pygame, `is_key_pressed` do pyray, `onkey` da tela do
-  Turtle), e imprime `RELATORIO` com a decisão da sala no fim. Nada disso vai no zip.
+  seguro, põe a direção das setas no `direcao()` da porta do motor e as teclas do exemplo onde o
+  programa e a porta as leem (evento `KEYDOWN` e `key.get_pressed` do pygame, `is_key_pressed` do
+  pyray, o `onkey` da tela e o ouvinte de teclas da porta no Turtle), e imprime `RELATORIO` com a
+  decisão da sala no fim. Nada disso vai no zip. O Espaço dos exemplos (marcar, pegar a bandeira) é
+  o botão do controle do personagem (`teclas_de_acao`), não um pedido do programa: um ensaio que
+  só chame o ouvinte do programa não marca nada.
 - **`--registro` (escondido, só ensaios):** a sala escreve o `publicHash` do kernel por tick e as
   entradas (vaga e endereço); cada `jogar_em_rede.py` escreve o hash que `registro.hash_publico`
   recalcula do estado público recebido (JSON do kernel: ordem dos campos e números do JavaScript). Mudou o

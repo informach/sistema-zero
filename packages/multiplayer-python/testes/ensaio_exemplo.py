@@ -10,9 +10,11 @@ O que é de mentira: ninguém aperta teclas. O resto é o de verdade:
   só a manda para a sala se o programa da criança pediu os controles do próprio personagem
   (`sz.use_player_controls`), como com as setas de verdade.
 - As TECLAS do exemplo (1, 2, 3, Espaço, S, L) entram pela biblioteca gráfica, onde o programa
-  da criança as lê: evento `KEYDOWN` do pygame (pygame-ce e Pygame Zero), `is_key_pressed` do
-  pyray (Raylib) e o `onkey` da tela (Turtle, chamado pelo relógio do Tk, como uma tecla). Quem
-  pede a jogada à sala é o código do exemplo.
+  da criança e a porta do motor as leem, como uma tecla de verdade chega aos dois: evento
+  `KEYDOWN` e `key.get_pressed` do pygame (pygame-ce e Pygame Zero), `is_key_pressed` do pyray
+  (Raylib) e, no Turtle, o `onkey` da tela (chamado pelo relógio do Tk) e o ouvinte de teclas da
+  porta. Quem pede a jogada à sala é o código do exemplo ou, no Espaço, os controles do
+  personagem (a primeira ação sem valores), como no navegador.
 - O que se confere é o que a sala confirmou, lido da vista da partida (`vista.atual`).
 
 No fim, cada computador imprime `RELATORIO {...}` com o que viu e fecha o jogo.
@@ -46,7 +48,26 @@ class _Teclas:
         self.raylib = None
         self.turtle_ouvintes = {}
         self.fechar_turtle = False
-        if motor in ('python-raylib-2d', 'python-raylib-3d'):
+        if motor in ('python-pygame', 'python-pgzero'):
+            import pygame
+            pendentes = self.pendentes
+            apertadas = pygame.key.get_pressed
+
+            class _Apertadas:
+                def __init__(self, reais):
+                    self.reais = reais
+
+                def __getitem__(self, tecla):
+                    return tecla in pendentes or self.reais[tecla]
+
+                def __len__(self):
+                    return len(self.reais)
+
+            def get_pressed():
+                return _Apertadas(apertadas())
+
+            pygame.key.get_pressed = get_pressed
+        elif motor in ('python-raylib-2d', 'python-raylib-3d'):
             import pyray
             self.raylib = pyray
             original = pyray.is_key_pressed
@@ -91,7 +112,7 @@ class _Teclas:
             turtle.Screen().ontimer(turtle.bye, 1)
 
     def novo_quadro(self):
-        """Uma tecla do Raylib fica 'apertada agora' durante um quadro do programa."""
+        """Uma tecla do Raylib e do pygame fica apertada durante um ponto seguro."""
         self.pendentes.clear()
 
     def apertar(self, nome):
@@ -102,12 +123,18 @@ class _Teclas:
             if funcao is not None:
                 # Como uma tecla de verdade: o Tk chama o ouvinte fora do ponto seguro.
                 turtle.Screen().ontimer(funcao, 1)
-            return funcao is not None
+            # A mesma tecla chega à porta do motor (os botões do controle do personagem).
+            porta = self.partida._motor
+            evento = type('Tecla', (), {'keysym': tecla})()
+            porta._apertou(evento)
+            porta._soltou(evento)
+            return True
         if self.raylib is not None:
             self.pendentes.add(self._codigo(nome))
             return True
         import pygame
         codigo = self._codigo(nome)
+        self.pendentes.add(codigo)
         caractere = {'espaco': ' '}.get(nome, nome)
         pygame.event.post(pygame.event.Event(pygame.KEYDOWN, key=codigo, mod=0,
                                              unicode=caractere, scancode=0))
