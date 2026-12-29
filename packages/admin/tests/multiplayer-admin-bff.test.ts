@@ -343,3 +343,168 @@ describe('MP-54: a capacidade e o custo pelo BFF', () => {
     expect(customer.calls).toEqual([])
   })
 })
+
+describe('MP-48 (28/12): encerradas, direito de quem abriu e a fila das publicações', () => {
+  const POST_ID = '7f8ca8ea-78e5-4e45-9f0d-4c235e82f125'
+  const PLAY = '0b6f3c1d-2e4a-4b5c-8d9e-0f1a2b3c4d5e'
+  const publicationRoom = {
+    roomId: ROOM,
+    code: '5f1c2a90',
+    engineId: 'game-2d',
+    projectId: null,
+    title: null,
+    author: { profileId: ANA, accountId: SOUZA, audience: 'kids' },
+    hostProfileId: ANA,
+    players: 2,
+    capacity: 4,
+    state: 'playing',
+    openedAt: '2026-12-28T12:00:00.000Z',
+    openReports: 0,
+    origin: { kind: 'publication', publicationId: PLAY, revision: 'r'.repeat(64) },
+    closedAt: null,
+    closeReason: null,
+  }
+  const rights = {
+    roomId: ROOM,
+    code: '5f1c2a90',
+    author: { profileId: ANA, accountId: SOUZA, audience: 'kids' },
+    open: true,
+    recorded: {
+      accessEnd: '2027-03-31T03:00:00.000Z',
+      recheckAt: '2026-12-28T12:05:00.000Z',
+      policyVersion: 2,
+      rightsEpoch: 0,
+      origin: 'publication',
+      space: 'public',
+      school: false,
+    },
+    current: { state: 'covered', accessEnd: '2027-03-31T03:00:00.000Z', sources: ['family-plan'] },
+    currentSkipped: null,
+  }
+
+  test('a lista cadastrada ganhou só o direito (leitura) e a fila com as duas ações do Hub', () => {
+    expect(multiplayerAdminUpstream('GET', ['rooms', ROOM, 'rights'])).toEqual({
+      kind: 'room-rights',
+      path: `/multiplayer/v1/admin/rooms/${ROOM}/rights`,
+      query: {},
+      write: false,
+    })
+    expect(multiplayerAdminRouteAllowed('POST', ['rooms', ROOM, 'rights'])).toBe(false)
+    expect(multiplayerAdminRouteAllowed('GET', ['rooms', 'r1', 'rights'])).toBe(false)
+    expect(
+      multiplayerAdminUpstream(
+        'GET',
+        ['publications'],
+        new URLSearchParams({ status: 'closed', origin: 'saved-project', engine: 'game-2d' }),
+      ),
+    ).toEqual({
+      kind: 'publications',
+      path: '/multiplayer/v1/admin/rooms',
+      // A origem da fila é sempre a publicação, mesmo que a página peça outra.
+      query: { status: 'closed', engine: 'game-2d', origin: 'publication' },
+      write: false,
+    })
+    expect(multiplayerAdminUpstream('POST', ['publications', POST_ID, 'approve'])?.path).toBe(
+      `/hub/admin/threads/${POST_ID}/approve`,
+    )
+    expect(multiplayerAdminUpstream('POST', ['publications', POST_ID, 'withdraw'])?.path).toBe(
+      `/hub/admin/threads/${POST_ID}/hide`,
+    )
+    for (const action of ['delete', 'reject', 'pin', 'hide'])
+      expect(multiplayerAdminRouteAllowed('POST', ['publications', POST_ID, action])).toBe(false)
+    expect(multiplayerAdminRouteAllowed('GET', ['publications', POST_ID, 'approve'])).toBe(false)
+    expect(
+      multiplayerAdminUpstream('GET', ['rooms'], new URLSearchParams({ status: 'closed' }))?.query,
+    ).toEqual({ status: 'closed' })
+  })
+
+  test('a fila lê as salas das publicações e o estado de cada post no Hub', async () => {
+    const s = setup('staff', (path) =>
+      path === '/hub/admin/showcase-plays'
+        ? {
+            status: 200,
+            body: {
+              plays: [
+                {
+                  playId: PLAY,
+                  threadId: POST_ID,
+                  status: 'visible',
+                  audience: 'kids',
+                  createdAt: '2026-12-20T12:00:00.000Z',
+                },
+                // Post de outro jogo não entra na fila.
+                {
+                  playId: REPORT,
+                  threadId: REPORT,
+                  status: 'pending',
+                  audience: 'kids',
+                  createdAt: '2026-12-20T12:00:00.000Z',
+                },
+              ],
+            },
+          }
+        : { status: 200, body: { rooms: [publicationRoom], total: 1, nextCursor: null } },
+    )
+    const response = await s.call('GET', 'publications')
+    expect(response.status).toBe(200)
+    expect(s.calls.map((call) => [call.path, call.query])).toEqual([
+      ['/multiplayer/v1/admin/rooms', { origin: 'publication' }],
+      ['/hub/admin/showcase-plays', { playIds: PLAY }],
+    ])
+    const body = (await response.json()) as { plays: { threadId: string }[] | null }
+    expect(body.plays?.map((play) => play.threadId)).toEqual([POST_ID])
+  })
+
+  test('sem o Hub, a fila sai com as salas e sem o estado do Mural', async () => {
+    const s = setup('staff', (path) =>
+      path === '/hub/admin/showcase-plays'
+        ? { status: 503, body: {} }
+        : { status: 200, body: { rooms: [publicationRoom], total: 1, nextCursor: null } },
+    )
+    const response = await s.call('GET', 'publications')
+    expect(response.status).toBe(200)
+    expect(((await response.json()) as { plays: unknown }).plays).toBeNull()
+  })
+
+  test('aprovar e retirar pedem a moderação e o motivo; seguem ao Hub com o motivo', async () => {
+    const staff = setup('staff')
+    expect(
+      (await staff.call('POST', `publications/${POST_ID}/withdraw`, { reason: 'Motivo.' })).status,
+    ).toBe(403)
+    expect(staff.calls).toEqual([])
+    const admin = setup('admin', () => ({ status: 200, body: { ok: true } }))
+    for (const body of [{}, { reason: ' ' }, { reason: 'Motivo.', threadId: POST_ID }])
+      expect((await admin.call('POST', `publications/${POST_ID}/withdraw`, body)).status).toBe(400)
+    expect(admin.calls).toEqual([])
+    const operationId = '3b1f2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d'
+    const done = await admin.call('POST', `publications/${POST_ID}/withdraw`, {
+      reason: ' Jogo com conteúdo impróprio. ',
+      operationId,
+    })
+    expect(done.status).toBe(200)
+    expect(admin.calls).toEqual([
+      {
+        path: `/hub/admin/threads/${POST_ID}/hide`,
+        method: 'POST',
+        body: { reason: 'Jogo com conteúdo impróprio.', operationId },
+        query: {},
+      },
+    ])
+    const approve = setup('admin', () => ({ status: 200, body: { ok: true } }))
+    await approve.call('POST', `publications/${POST_ID}/approve`, { reason: 'Revisado.' })
+    expect(approve.calls[0]?.path).toBe(`/hub/admin/threads/${POST_ID}/approve`)
+  })
+
+  test('o direito de quem abriu sai conferido e com o nome de quem abriu', async () => {
+    const s = setup('staff', () => ({ status: 200, body: rights }))
+    const response = await s.call('GET', `rooms/${ROOM}/rights`)
+    expect(response.status).toBe(200)
+    const body = (await response.json()) as { people: Record<string, { name: string }> }
+    expect(body.people[ANA]?.name).toBe('Ana')
+    const odd = setup('staff', () => ({
+      status: 200,
+      body: { ...rights, current: { state: 'covered', accessEnd: null, sources: ['compra'] } },
+    }))
+    expect((await odd.call('GET', `rooms/${ROOM}/rights`)).status).toBe(502)
+  })
+})

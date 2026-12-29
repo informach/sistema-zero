@@ -2239,14 +2239,16 @@ jobs:
 
       # MP-47 e MP-48: as telas do responsável e do Admin com o BFF, a borda e o serviço de salas de
       # verdade (o ensaio `multiplayer/tests/e2e/supervision-stack.ts`). O Família fixa o próprio
-      # Playwright, com o Chromium e o WebKit dele. Os casos mudam as salas do ensaio: cada navegador
-      # roda com o seu ensaio, que nasce com as salas de novo.
+      # Playwright, com os navegadores dele. Os casos mudam as salas do ensaio: cada navegador
+      # roda com o seu ensaio, que nasce com as salas de novo. O Axe do Admin (MP-48, 28/12) só lê:
+      # os três navegadores dividem um ensaio, com a folha de estilos de verdade do Admin.
       - name: Telas do responsável e do Admin com a sala de verdade
         working-directory: packages/familia
         run: |
-          bunx playwright install --with-deps chromium webkit
+          bunx playwright install --with-deps chromium firefox webkit
           bunx playwright test --config playwright.multiplayer-supervisao.config.ts --project=chromium
           bunx playwright test --config playwright.multiplayer-supervisao.config.ts --project=webkit
+          bunx playwright test --config playwright.multiplayer-admin-axe.config.ts
 
       # MP-22: o CPython exato do analisador Python, que o serviço de salas do ensaio usa.
       - uses: actions/setup-python@v5
@@ -2373,6 +2375,7 @@ jobs:
             packages/studio/.cache/python-raylib-online-results
             packages/studio/.cache/python-raylib-lab-results
             packages/familia/.cache/multiplayer-supervisao-results
+            packages/familia/.cache/multiplayer-admin-axe-results
           retention-days: 7
           include-hidden-files: true
 

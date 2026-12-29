@@ -238,6 +238,7 @@
     "./multiplayer/publication-withdrawal": "./src/multiplayer/publication-withdrawal.ts",
     "./multiplayer/subject-purge": "./src/multiplayer/subject-purge.ts",
     "./multiplayer/guardian-rooms": "./src/multiplayer/guardian-rooms.ts",
+    "./multiplayer/hosting-rights": "./src/multiplayer/hosting-rights.ts",
     "./multiplayer/admin-rooms": "./src/multiplayer/admin-rooms.ts",
     "./multiplayer/school-rooms": "./src/multiplayer/school-rooms.ts",
     "./multiplayer/hosted-play": "./src/multiplayer/hosted-play.ts",

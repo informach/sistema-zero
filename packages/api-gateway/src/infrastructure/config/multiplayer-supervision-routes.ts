@@ -61,6 +61,16 @@ export function multiplayerSupervisionRoutes(token: string): Route[] {
       }),
     ),
     {
+      // MP-48 (28/12): o direito de quem abriu a sala, só leitura: o que a sala gravou ao abrir
+      // (prazo, reconferência, política) e o que o Members resolve agora (fonte e prazo).
+      ...base,
+      id: 'multiplayer-admin-room-rights',
+      methods: ['GET'],
+      pathPattern: '/multiplayer/v1/admin/rooms/:roomId/rights',
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
       ...base,
       id: 'multiplayer-admin-room-close',
       methods: ['POST'],
