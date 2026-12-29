@@ -567,6 +567,34 @@ await runKidsComponentBrowser(
                     { faisca: 104, explorador: 84, construtor: 74, inventor: 70 }[faixa] ?? 62
                   assert.equal(Math.round(icone.width), lado, 'tamanho do play da faixa')
                   assert.equal(icone.width, icone.height)
+                  if (pequena || faixa === 'explorador') {
+                    // O Vimeo recebe o clique só no círculo. No player nativo a capa toda é clicável.
+                    const medidas = await page
+                      .locator('.kz-aula-reproduzir__icone')
+                      .evaluate((el) => {
+                        const botao = document.createElement('button')
+                        botao.className = 'kz-aula-iniciar-video'
+                        const svg = el.cloneNode(true)
+                        svg.removeAttribute('class')
+                        botao.append(svg)
+                        el.parentElement.parentElement.append(botao)
+                        const nativo = getComputedStyle(el)
+                        const lado = el.getBoundingClientRect().width
+                        const desenho = svg.getBoundingClientRect()
+                        const resultado = {
+                          largura: desenho.width,
+                          altura: desenho.height,
+                          traco: getComputedStyle(svg).strokeWidth,
+                          larguraNativa: lado - 2 * parseFloat(nativo.paddingLeft),
+                          alturaNativa: lado - 2 * parseFloat(nativo.paddingTop),
+                        }
+                        botao.remove()
+                        return resultado
+                      })
+                    assert.ok(Math.abs(medidas.largura - medidas.larguraNativa) < 0.05)
+                    assert.ok(Math.abs(medidas.altura - medidas.alturaNativa) < 0.05)
+                    assert.equal(medidas.traco, '2.6px')
+                  }
                   const centro = capa.y + capa.height * (pequena ? 0.5 : 0.44)
                   assert.ok(Math.abs(icone.y + icone.height / 2 - centro) < 1, 'play sobre a capa')
                 }
