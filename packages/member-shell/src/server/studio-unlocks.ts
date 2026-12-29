@@ -37,6 +37,18 @@ export function canShowPythonCreation(
   return hasStudioLanguageAchievement('python', blocks)
 }
 
+/**
+ * A oferta de Python no Estúdio pela leitura das ferramentas: a prévia da equipe (`catalog: 'all'`,
+ * que só vem da prova do Members, a do `free-options` no Kids) tem o catálogo inteiro
+ * (29/12/2026); quem aprende, pela conquista da linguagem. O papel da sessão sozinho nunca abre.
+ */
+export function canShowPythonCreationForTools(
+  tools: Pick<LearnerToolsView, 'catalog'>,
+  blocks: readonly string[],
+): boolean {
+  return tools.catalog === 'all' || hasStudioLanguageAchievement('python', blocks)
+}
+
 /** JavaScript creation has the same language-specific requirement as Python. */
 export function canShowJavaScriptCreation(_role: string | undefined, blocks: readonly string[]) {
   return hasStudioLanguageAchievement('javascript', blocks)

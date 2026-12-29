@@ -6,6 +6,7 @@ import { isBlockTypeAllowed } from '../../studio/src/core/levels'
 import {
   canShowJavaScriptCreation,
   canShowPythonCreation,
+  canShowPythonCreationForTools,
   drawerSnapshotsForBlocks,
   drawersForBlocks,
   extensionsForBlocks,
@@ -65,6 +66,18 @@ describe('Python creation offer follows earned language', () => {
       expect(canShowPythonCreation(role, [])).toBe(false)
     for (const role of [undefined, '', 'member', 'god', 'ADMIN'])
       expect(canShowPythonCreation(role, [])).toBe(false)
+  })
+})
+
+describe('canShowPythonCreationForTools: a prévia da equipe pelo catálogo do Members', () => {
+  test('o catálogo inteiro (a prévia da equipe) oferece Python sem conquista', () => {
+    expect(canShowPythonCreationForTools(staffToolsFixture(), [])).toBe(true)
+  })
+  test('quem aprende (`earned`) precisa da conquista Python, qualquer que seja o papel', () => {
+    const tools = learnerToolsFixture(['studio', 'bridge', 'pro'])
+    expect(canShowPythonCreationForTools(tools, [])).toBe(false)
+    expect(canShowPythonCreationForTools(tools, ['sz_js_array_push'])).toBe(false)
+    expect(canShowPythonCreationForTools(tools, ['sz_py_print'])).toBe(true)
   })
 })
 

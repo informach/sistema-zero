@@ -142,12 +142,14 @@ export class MultiplayerHostingService {
     if (rights === 'denied') return deny('editor_rights')
     // Prova da staging (25/12/2026): a criança importou um projeto com uma extensão que ainda vai
     // ganhar; o editor dela não o abria, mas a sala abria. Abrir sala segue a MESMA regra do editor
-    // (os blocos conquistados liberam a extensão). A prévia da equipe tem o catálogo inteiro.
+    // (os blocos conquistados liberam a extensão). O catálogo inteiro é a resposta do PRÓPRIO
+    // editor (`blocks: null`, a prévia da equipe), nunca o papel deduzido aqui: o aceite de
+    // 29/12/2026 achou a sala abrindo o que o editor recusava ao perfil da equipe.
     if (
       request.purpose === 'host' &&
       request.edge !== null &&
       request.extensions !== undefined &&
-      !actor.privileged &&
+      rights.blocks !== null &&
       extensionsStillToEarn(request.extensions, rights.blocks, request.language).length > 0
     )
       return deny('extension_locked')

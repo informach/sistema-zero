@@ -6,7 +6,7 @@ import {
 } from '@sistemazero/member-shell/lib/learner-tools'
 import { isPrivilegedRole } from '@sistemazero/member-shell/lib/studio-tier'
 import { studioExampleFilesBase } from '@sistemazero/member-shell/server/studio-example-files'
-import { canShowPythonCreation } from '@sistemazero/member-shell/server/studio-unlocks'
+import { canShowPythonCreationForTools } from '@sistemazero/member-shell/server/studio-unlocks'
 import {
   EstudioSemBlocos,
   FerramentaDeOutraFaixa,
@@ -133,8 +133,10 @@ export default async function EstudioPage({
       // "Abrir salas com os jogos que criou"). O servidor das salas decide de novo a cada sala.
       multiplayerRooms={childMayOpenRooms(session, gam.body) ? 'child' : undefined}
       exampleFilesBaseUrl={studioExampleFilesBase()}
-      showPythonCreation={canShowPythonCreation(
-        tools.catalog === 'all' ? session?.role : undefined,
+      // A prévia da equipe (`tools` do Estúdio com `catalog: 'all'`) oferece Python sem conquista,
+      // como o `free-options` dela já libera; quem aprende, pela conquista Python.
+      showPythonCreation={canShowPythonCreationForTools(
+        tools,
         unlocksRes?.status === 200 && unlocksRes.body ? unlocksRes.body.blocks : [],
       )}
       taskId={missao ?? null}

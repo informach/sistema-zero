@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## A prévia da equipe nas portas do Estúdio (29/12/2026)
+
+`/estudio` e o Estúdio do jogo (`api/arquipelago/ferramentas/estudio`) usam as ferramentas do
+Estúdio da sessão (`studioToolsForSession`, `server/studio-preview.ts`, só staging): o portão, a
+galeria de exemplos, o laboratório "Quatro jogadores" (`multiplayerLab`) e a oferta de Python
+(`canShowPythonCreationForTools`). Os serviços (Zappy, voz) seguem as ferramentas do perfil
+(`learner`). A criança comum continua com `earned`. Teste: `tests/fixtures/arquipelago-tool-access.ts`
+(pelo `tests/arquipelago-tool-access.test.ts`).
+
 ## Multiplayer: o jogo de outro autor e o adulto pelo convite (MP-45/MP-46, 28/12/2026)
 
 - `/jogar/<id>` mostra "Jogar junto" também no jogo de OUTRA pessoa do Mural
