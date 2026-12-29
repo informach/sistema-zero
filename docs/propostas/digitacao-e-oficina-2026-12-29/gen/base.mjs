@@ -37,10 +37,11 @@ export const bib = (f, w, b) => J.junto(T.umOuvir(T.pagina(f, 'Aprender', w, J.b
 /** O alto do bloco: “Faça você”, o nome e Ampliar, iguais aos de toda atividade da aula. */
 const topoBloco = (f, w, nome, i, c, cheia) => `<div class="linha" style="gap:12px;min-height:44px">${tile('hand', 'verde', 'max(34px,calc(var(--fx-ladrilho)*.8))')}<b class="d t3" style="white-space:nowrap">Faça você</b>${cel(w) ? '' : `<span class="mu" style="font-weight:900">${nome}</span>`}<span class="solto">${com(outro(cheia ? 'Diminuir' : 'Ampliar', 'circle'), cheia ? 'minimize-2' : 'maximize-2')}</span></div>`
 export const naAula = (f, w, b) => { const fim = b.st === 'certo', cheio = b.cheia
-  const x = `${topoBloco(f, w, b.nome, b.ic, b.cor, cheio)}${T.fala(f, dito(b.fala), { p: b.pose ?? POSE[b.st] ?? 'speaking', bg: BG[b.st] ?? '', r: desde(f, 'arquiteto') ? T.ouvir(1) : '', largo: 1 })}${b.x(w)}`
+  const x = `${topoBloco(f, w, b.nome, b.ic, b.cor, cheio)}${T.fala(f, dito(b.fala), { p: b.pose ?? POSE[b.st] ?? 'speaking', bg: BG[b.st] ?? (cheio ? '' : 'var(--sz-ground)'), r: desde(f, 'arquiteto') ? T.ouvir(1) : '', largo: 1 })}${b.x(w)}`
   const apoio = botoes(f, 1440, b.st, { ...b, ver: 0 }), a = fim ? confirmar(b.ultimo === 0 ? 'Agora é com você' : 'Próxima parte', { i: 'arrow-right' }) : acao(f, b.st, b) || quieto(f, w)
   const rod = cel(w) ? T.pe(`<div style="flex:1;display:grid;gap:12px">${juntinho(f, T.outro('Anterior', 'arrow-left') + apoio)}<div class="cheios" style="display:grid">${a.includes('<button') ? a : `<div style="display:grid;place-items:center;min-height:44px">${a}</div>`}</div></div>`, '', w) : T.pe((cheio ? '' : T.outro('Anterior', 'arrow-left')) + apoio, a, w)
-  const miolo = `<div style="flex:1;display:flex;flex-direction:column;gap:calc(var(--fx-vao)*.5)">${x}</div>`
+  /* cada bloco da aula fica no seu cartão, como `.sz-lesson-block` do Kids; ampliado, a atividade ocupa a tela e o cartão sai */
+  const miolo = cheio ? `<div style="flex:1;display:flex;flex-direction:column;gap:calc(var(--fx-vao)*.5)">${x}</div>` : `<section class="carta" aria-label="Faça você: ${b.nome}" style="flex:1;display:flex;flex-direction:column;gap:calc(var(--fx-vao)*.5);padding:${cel(w) ? '12px 10px 14px;margin:0 -8px' : `calc(var(--fx-vao)*${ate(f, 'explorador') ? .42 : .65})${ate(f, 'explorador') && w > 900 ? ';gap:calc(var(--fx-vao)*.4)' : ''}`}">${x}</section>`
   return J.junto(T.umOuvir(cheio ? T.raiz(f, w, `<main style="flex:1;display:flex;flex-direction:column;padding:16px ${cel(w) ? 14 : 28}px 20px">${miolo}</main>${rod}`, 'display:flex;flex-direction:column') : T.aula(f, w, miolo, { topo: { aula: b.aula, k: 3, tot: 5 }, rod }))) }
 /* ── 3. Meu Computador, uso livre ── */
 export const noPc = (f, w, b) => { const c = cel(w)

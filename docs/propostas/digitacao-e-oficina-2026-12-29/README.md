@@ -21,6 +21,8 @@ nos três lugares: dentro do Meu Computador, no bloco da aula e na biblioteca. E
 - **Uma atividade só nos três lugares** (`packages/ui/src/kids/computador/programa.tsx`): o que muda é o que está em volta. O
   pedido fica no balão do Zappy, com um Ouvir. O pé tem Dica e Recomeçar (e Desfazer na Oficina, do Construtor em diante) de um
   lado e uma ação principal do outro. O retorno aparece no balão.
+- **Na aula, a atividade fica dentro do cartão do bloco** (`.sz-lesson-block`), como o Estúdio e as outras: uma aula pode ter vários
+  blocos. Só no Ampliar ela ocupa a tela toda, sem cartão.
 - **O fim, como em `faisca-game-lesson.tsx`:** o que a pessoa fez fica na tela, Recomeçar vira Fazer de novo e o próximo passo
   acende (Próxima rodada, Próxima frase ou Próxima parte). Saem a janela "Rodada completa!" e o "Concluir rodada".
 - **Digitação:** não tem Conferir, porque a última letra certa termina a rodada. Amarelo é a tecla da vez. O ritmo para sozinho
