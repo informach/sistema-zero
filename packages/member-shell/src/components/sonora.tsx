@@ -22,7 +22,7 @@ export function SonoraLivre({
   return pronto ? (
     <div className="sonora-limites h-full min-h-0 overflow-auto">
       <Editor
-        key={perfil + ':' + faixa}
+        key={`${perfil}:${faixa}`}
         band={faixa}
         perfil={perfil}
         conta={conta}

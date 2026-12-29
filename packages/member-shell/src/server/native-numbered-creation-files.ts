@@ -367,7 +367,7 @@ async function documentMatches(text: string, ticket: NumberedCreationTicket) {
     const doc = documentoSonora.parse(raw)
     if (
       doc.musica.id !== ticket.itemId ||
-      'sonora-' + doc.musica.band !== ticket.metadata.kind ||
+      `sonora-${doc.musica.band}` !== ticket.metadata.kind ||
       doc.musica.nome.trim() !== ticket.metadata.name ||
       ticket.metadata.formatVersion !== 1
     )

@@ -29,11 +29,11 @@ function servidor() {
       return new Response(objetos.get(k))
     }
     const meio = url.pathname.startsWith('/api/criacoes/livres/sonora')
-    const itemId = meio ? id : url.pathname.split('/')[4]
+    const itemId = meio ? id : ferramenta
     const op = meio ? acao : id
     if (!itemId) return resposta({ items: [...itens.values()], nextCursor: null })
     const item = itens.get(itemId)
-    const endereco = 'https://r2.test/' + itemId
+    const endereco = `https://r2.test/${itemId}`
     if (op === 'download' || op === 'baixar')
       return resposta({ downloadUrl: endereco, revision: item?.revision, item, parts: [] })
     if (op === 'upload' || op === 'reservar') {
@@ -75,7 +75,7 @@ function servidor() {
 }
 async function cenario(band: AgeBand, audience: 'adult' | 'kids', fonte: 'canonical' | 'legacy') {
   const viewerId = crypto.randomUUID()
-  const perfil = audience === 'kids' ? viewerId : 'adult:' + viewerId
+  const perfil = audience === 'kids' ? viewerId : `adult:${viewerId}`
   const key = chaveSonora(perfil, band)
   const anterior = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
   const servidorCompartilhado = servidor()
@@ -89,6 +89,7 @@ async function cenario(band: AgeBand, audience: 'adult' | 'kids', fonte: 'canoni
   const a = new Map([[key, JSON.stringify({ lista: [musica], versoes })]]),
     b = new Map<string, string>()
   let estado: EstadoSonora = 'aqui'
+  let conectado = false
   const abrir = (disco: Map<string, string>) => {
     Object.defineProperty(globalThis, 'localStorage', {
       configurable: true,
@@ -110,13 +111,22 @@ async function cenario(band: AgeBand, audience: 'adult' | 'kids', fonte: 'canoni
         viewerId,
         audience,
         maxFormatVersion: 1,
-        fetch: servidorCompartilhado.fetch,
+        fetch: (input, init) =>
+          conectado
+            ? servidorCompartilhado.fetch(input, init)
+            : Promise.reject(new TypeError('Sem conexão')),
         idleMs: 1,
       }),
     )
   }
   let sync = abrir(a)
   try {
+    const original = a.get(key)
+    await sync.atualizar()
+    expect(a.get(key)).toBe(original)
+    expect(String(estado)).toBe('aqui')
+    expect(servidorCompartilhado.itens.size).toBe(0)
+    conectado = true
     await sync.atualizar()
     await sync.concluir()
     expect(servidorCompartilhado.itens.get('antiga')?.revision).toBe(1)
@@ -160,10 +170,8 @@ async function cenario(band: AgeBand, audience: 'adult' | 'kids', fonte: 'canoni
 }
 for (const fonte of ['legacy', 'canonical'] as const) {
   for (const faixa of AGE_BANDS)
-    test('Sonora ' + fonte + ' migra, restaura e conserva edições simultâneas em ' + faixa, () =>
-      cenario(faixa, 'kids', fonte),
-    )
-  test('Sonora Família ' + fonte + ' recupera a galeria de adulto', () =>
-    cenario('realizador', 'adult', fonte),
-  )
+    test(`Sonora ${fonte} migra, restaura e conserva edições simultâneas em ${faixa}`, () =>
+      cenario(faixa, 'kids', fonte))
+  test(`Sonora Família ${fonte} recupera a galeria de adulto`, () =>
+    cenario('realizador', 'adult', fonte))
 }

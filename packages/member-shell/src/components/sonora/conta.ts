@@ -28,7 +28,7 @@ function copia(db: Galeria, p: Musica) {
   const renomear = (m: Musica) => ({
     ...m,
     id,
-    nome: m.nome.slice(0, 112).replace(/[\uD800-\uDBFF]$/, '') + ' (cópia)',
+    nome: `${m.nome.slice(0, 112).replace(/[\uD800-\uDBFF]$/, '')} (cópia)`,
   })
   db.versoes[id] = (db.versoes[p.id] ?? []).map((v) => ({ ...v, p: renomear(v.p) }))
   return renomear(p)
@@ -64,10 +64,10 @@ export class ContaSonora {
     ),
   ) {
     this.chave = chaveSonora(
-      conta.audience === 'adult' ? 'adult:' + conta.viewerId : conta.viewerId,
+      conta.audience === 'adult' ? `adult:${conta.viewerId}` : conta.viewerId,
       faixa,
     )
-    this.tipo = 'sonora-' + faixa
+    this.tipo = `sonora-${faixa}`
     this.cancelar = cloud.subscribe(() => this.indicar())
   }
   ler() {

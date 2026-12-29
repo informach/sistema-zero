@@ -548,6 +548,7 @@ export const MERGE_COPIED_TOOLS = new Set([
   'lesson-pensa',
   'studio',
   'molda',
+  'sonora',
   'pinta',
 ])
 export const MERGE_LESSON_TOOLS = new Set([
