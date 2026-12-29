@@ -324,10 +324,11 @@ function conferirExemplo(
     return relatorio.final
   })
   // Quem fecha o jogo por último pode já não ver os que saíram: os pontos de cada um se comparam
-  // só entre as vagas que todos os computadores ainda viam no fim.
+  // só entre as vagas que todos os computadores ainda viam no fim, e a vez fica de fora (com a
+  // rodada encerrada, a saída de quem tinha a vez passa a vez adiante; não é decisão da partida).
   const vistas = decisoes.map((decisao) => Object.keys(decisao.pontos))
   const emTodos = (vistas[0] ?? []).filter((vaga) => vistas.every((vista) => vista.includes(vaga)))
-  const finais = decisoes.map(({ tick: _tick, pontos, ...decisao }) =>
+  const finais = decisoes.map(({ tick: _tick, vez: _vez, pontos, ...decisao }) =>
     JSON.stringify({
       ...decisao,
       pontos: Object.fromEntries(emTodos.map((vaga) => [vaga, pontos[vaga]])),
